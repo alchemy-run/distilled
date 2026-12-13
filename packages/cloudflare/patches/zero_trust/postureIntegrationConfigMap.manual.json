@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DevicesPostureIntegrationsCreateRequestConfig",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateDevicePostureIntegrationRequestConfig",
       "value": {
         "type": "map",
         "key": {
@@ -16,7 +16,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DevicesPostureIntegrationsEditRequestConfig",
+      "path": "/shapes/com.cloudflare.zero_trust#PatchDevicePostureIntegrationRequestConfig",
       "value": {
         "type": "map",
         "key": {

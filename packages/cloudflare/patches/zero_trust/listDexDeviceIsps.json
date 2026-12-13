@@ -2,24 +2,9 @@
   "description": "Align zero_trust#DexDevicesIspsList with distilled cloudflare/zero-trust listDexDeviceIsps",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#DexDevicesIspsList",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexDeviceIsps"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#DexDevicesIspsListRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexDeviceIspsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ListDexDeviceIsps/input/target",
       "value": "com.cloudflare.zero_trust#ListDexDeviceIspsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#DexDevicesIspsListResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexDeviceIspsResponse"
     },
     {
       "op": "replace",

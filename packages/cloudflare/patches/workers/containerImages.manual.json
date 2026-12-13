@@ -16,14 +16,14 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateRequestContainersItem/members/name",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/name",
       "value": {
         "target": "smithy.api#String"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateRequestContainersItem/members/images",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/images",
       "value": {
         "target": "com.cloudflare.workers#ContainerImageMap",
         "traits": {
@@ -33,14 +33,14 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateResponseContainersItem/members/name",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/name",
       "value": {
         "target": "smithy.api#String"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateResponseContainersItem/members/images",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/images",
       "value": {
         "target": "com.cloudflare.workers#ContainerImageMap",
         "traits": {
@@ -50,14 +50,14 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsGetResponseContainersItem/members/name",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/name",
       "value": {
         "target": "smithy.api#String"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsGetResponseContainersItem/members/images",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/images",
       "value": {
         "target": "com.cloudflare.workers#ContainerImageMap",
         "traits": {
@@ -67,14 +67,14 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsListResultItemContainersItem/members/name",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/name",
       "value": {
         "target": "smithy.api#String"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsListResultItemContainersItem/members/images",
+      "path": "/shapes/com.cloudflare.workers#WorkersContainerItem/members/images",
       "value": {
         "target": "com.cloudflare.workers#ContainerImageMap",
         "traits": {
@@ -84,16 +84,16 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsVersionsCreateResponseResourcesScriptRuntime/members/containers",
+      "path": "/shapes/com.cloudflare.workers#CreateScriptVersionResponseResourcesScriptRuntime/members/containers",
       "value": {
-        "target": "com.cloudflare.workers#BetaWorkersVersionsCreateResponseContainersList"
+        "target": "com.cloudflare.workers#WorkersContainers"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsVersionsGetResponseResourcesScriptRuntime/members/containers",
+      "path": "/shapes/com.cloudflare.workers#GetScriptVersionResponseResourcesScriptRuntime/members/containers",
       "value": {
-        "target": "com.cloudflare.workers#BetaWorkersVersionsGetResponseContainersList"
+        "target": "com.cloudflare.workers#WorkersContainers"
       }
     }
   ]

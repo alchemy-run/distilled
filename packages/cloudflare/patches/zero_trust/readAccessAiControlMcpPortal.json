@@ -2,24 +2,9 @@
   "description": "Align zero_trust#AccessAiControlsMcpPortalsRead with distilled cloudflare/zero-trust readAccessAiControlMcpPortal",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#AccessAiControlsMcpPortalsRead",
-      "path": "/shapes/com.cloudflare.zero_trust#ReadAccessAiControlMcpPortal"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#AccessAiControlsMcpPortalsReadRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#ReadAccessAiControlMcpPortalRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ReadAccessAiControlMcpPortal/input/target",
       "value": "com.cloudflare.zero_trust#ReadAccessAiControlMcpPortalRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#AccessAiControlsMcpPortalsReadResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#ReadAccessAiControlMcpPortalResponse"
     },
     {
       "op": "replace",

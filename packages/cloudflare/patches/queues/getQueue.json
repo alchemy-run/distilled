@@ -2,24 +2,9 @@
   "description": "Align queues#Get with distilled cloudflare/queues getQueue",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#Get",
-      "path": "/shapes/com.cloudflare.queues#GetQueue"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#GetRequest",
-      "path": "/shapes/com.cloudflare.queues#GetQueueRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.queues#GetQueue/input/target",
       "value": "com.cloudflare.queues#GetQueueRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#GetResponse",
-      "path": "/shapes/com.cloudflare.queues#GetQueueResponse"
     },
     {
       "op": "replace",

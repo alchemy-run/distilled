@@ -2,16 +2,6 @@
   "description": "Align resource_tagging#ZoneTagsDelete with distilled cloudflare/resource-tagging deleteZoneTag",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#ZoneTagsDelete",
-      "path": "/shapes/com.cloudflare.resource_tagging#DeleteZoneTag"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#ZoneTagsDeleteRequest",
-      "path": "/shapes/com.cloudflare.resource_tagging#DeleteZoneTagRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.resource_tagging#DeleteZoneTag/input/target",
       "value": "com.cloudflare.resource_tagging#DeleteZoneTagRequest"
@@ -27,7 +17,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#DeleteZoneTagRequest/members/If_Match",
+      "from": "/shapes/com.cloudflare.resource_tagging#DeleteZoneTagRequest/members/ifMatch",
       "path": "/shapes/com.cloudflare.resource_tagging#DeleteZoneTagRequest/members/ifMatch"
     }
   ]

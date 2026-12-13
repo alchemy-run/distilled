@@ -2,24 +2,9 @@
   "description": "Align magic_transit#SitesList with distilled cloudflare/magic-transit listSites",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#SitesList",
-      "path": "/shapes/com.cloudflare.magic_transit#ListSites"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#SitesListRequest",
-      "path": "/shapes/com.cloudflare.magic_transit#ListSitesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.magic_transit#ListSites/input/target",
       "value": "com.cloudflare.magic_transit#ListSitesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#SitesListResponse",
-      "path": "/shapes/com.cloudflare.magic_transit#ListSitesResponse"
     },
     {
       "op": "replace",

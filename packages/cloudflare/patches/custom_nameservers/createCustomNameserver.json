@@ -2,24 +2,9 @@
   "description": "Align custom_nameservers#Create with distilled cloudflare/custom-nameservers createCustomNameserver",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#Create",
-      "path": "/shapes/com.cloudflare.custom_nameservers#CreateCustomNameserver"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#CreateRequest",
-      "path": "/shapes/com.cloudflare.custom_nameservers#CreateCustomNameserverRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.custom_nameservers#CreateCustomNameserver/input/target",
       "value": "com.cloudflare.custom_nameservers#CreateCustomNameserverRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#CreateResponse",
-      "path": "/shapes/com.cloudflare.custom_nameservers#CreateCustomNameserverResponse"
     },
     {
       "op": "replace",

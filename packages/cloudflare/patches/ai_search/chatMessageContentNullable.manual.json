@@ -3,29 +3,29 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.ai_search#InstancesChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.ai_search#ChatCompletionsInstanceRequestMessagesItem/members/content/traits/smithy.api#required"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#InstancesChatCompletionsRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
+      "path": "/shapes/com.cloudflare.ai_search#ChatCompletionsInstanceRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
       "value": {}
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.ai_search#ChatCompletionsNamespaceRequestMessagesItem/members/content/traits/smithy.api#required"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesChatCompletionsRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
+      "path": "/shapes/com.cloudflare.ai_search#ChatCompletionsNamespaceRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
       "value": {}
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.ai_search#ChatCompletionsNamespaceInstanceRequestMessagesItem/members/content/traits/smithy.api#required"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesChatCompletionsRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
+      "path": "/shapes/com.cloudflare.ai_search#ChatCompletionsNamespaceInstanceRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
       "value": {}
     }
   ]

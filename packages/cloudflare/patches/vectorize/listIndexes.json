@@ -2,24 +2,9 @@
   "description": "Align vectorize#IndexesList with distilled cloudflare/vectorize listIndexes",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.vectorize#IndexesList",
-      "path": "/shapes/com.cloudflare.vectorize#ListIndexes"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.vectorize#IndexesListRequest",
-      "path": "/shapes/com.cloudflare.vectorize#ListIndexesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.vectorize#ListIndexes/input/target",
       "value": "com.cloudflare.vectorize#ListIndexesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.vectorize#IndexesListResponse",
-      "path": "/shapes/com.cloudflare.vectorize#ListIndexesResponse"
     },
     {
       "op": "replace",

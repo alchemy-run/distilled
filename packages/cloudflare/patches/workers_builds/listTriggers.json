@@ -236,7 +236,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_builds#TriggersListResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.workers_builds#ListTriggersResponse/members/result/target",
       "value": "com.cloudflare.workers_builds#ListTriggersResultList"
     }
   ]

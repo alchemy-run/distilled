@@ -90,509 +90,124 @@ export class PageRuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type CreateRequestActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface CreateRequestActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: CreateRequestActionsItemAlwaysUseHTTPSId | (string & {}) | undefined;
+/** If enabled, any `http://`` URL is converted to `https://` through a 301 redirect. */
+export type ZonesAlwaysUseHttpsId = "always_use_https";
+export interface ZonesAlwaysUseHttps {
+  /** If enabled, any `http://`` URL is converted to `https://` through a 301 redirect. */
+  id?: ZonesAlwaysUseHttpsId | (string & {}) | null | undefined;
 }
-export type CreateRequestActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type CreateRequestActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface CreateRequestActionsItemAutomaticHTTPSRewrites {
+/** Turn on or off Automatic HTTPS Rewrites. */
+export type ZonesAutomaticHttpsRewritesId = "automatic_https_rewrites";
+/** The status of Automatic HTTPS Rewrites. */
+export type ZonesAutomaticHttpsRewritesValue = "on" | "off";
+export interface ZonesAutomaticHttpsRewrites {
   /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: CreateRequestActionsItemAutomaticHTTPSRewritesId | (string & {}) | undefined;
+  id?: ZonesAutomaticHttpsRewritesId | (string & {}) | null | undefined;
   /** The status of Automatic HTTPS Rewrites. */
-  value?: CreateRequestActionsItemAutomaticHTTPSRewritesValue | (string & {}) | undefined;
+  value?: ZonesAutomaticHttpsRewritesValue | (string & {}) | null | undefined;
 }
-export type CreateRequestActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface CreateRequestActionsItemBrowserCacheTTL {
+/** Control how long resources cached by client browsers remain valid. */
+export type ZonesBrowserCacheTtlId = "browser_cache_ttl";
+export interface ZonesBrowserCacheTtl {
   /** Control how long resources cached by client browsers remain valid. */
-  id?: CreateRequestActionsItemBrowserCacheTTLId | (string & {}) | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | undefined;
-}
-export type CreateRequestActionsItemBrowserCheckId = "browser_check";
-export type CreateRequestActionsItemBrowserCheckValue = "on" | "off";
-export interface CreateRequestActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: CreateRequestActionsItemBrowserCheckId | (string & {}) | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: CreateRequestActionsItemBrowserCheckValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface CreateRequestActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: CreateRequestActionsItemBypassCacheOnCookieId | (string & {}) | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | undefined;
-}
-export type CreateRequestActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type CreateRequestActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface CreateRequestActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: CreateRequestActionsItemCacheByDeviceTypeId | (string & {}) | undefined;
-  /** The status of Cache By Device Type. */
-  value?: CreateRequestActionsItemCacheByDeviceTypeValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type CreateRequestActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface CreateRequestActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: CreateRequestActionsItemCacheDeceptionArmorId | (string & {}) | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: CreateRequestActionsItemCacheDeceptionArmorValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type CreateRequestActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type CreateRequestActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface CreateRequestActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?: CreateRequestActionsItemCacheKeyFieldsValueCookieCheckPresenceList | undefined;
-  /** A list of cookies to include. */
-  include?: CreateRequestActionsItemCacheKeyFieldsValueCookieIncludeList | undefined;
-}
-export type CreateRequestActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type CreateRequestActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type CreateRequestActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface CreateRequestActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?: CreateRequestActionsItemCacheKeyFieldsValueHeaderCheckPresenceList | undefined;
-  /** A list of headers to ignore. */
-  exclude?: CreateRequestActionsItemCacheKeyFieldsValueHeaderExcludeList | undefined;
-  /** A list of headers to include. */
-  include?: CreateRequestActionsItemCacheKeyFieldsValueHeaderIncludeList | undefined;
-}
-export interface CreateRequestActionsItemCacheKeyFieldsValueHost {
-  /** Whether to include the Host header in the HTTP request sent to the origin. */
-  resolved?: boolean | undefined;
-}
-export type CreateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type CreateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type CreateRequestActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | CreateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | (string & {})
-  | CreateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type CreateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type CreateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type CreateRequestActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | CreateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | (string & {})
-  | CreateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface CreateRequestActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: CreateRequestActionsItemCacheKeyFieldsValueQueryStringExclude | undefined;
-  /** Include all query string parameters. */
-  include?: CreateRequestActionsItemCacheKeyFieldsValueQueryStringInclude | undefined;
-}
-export interface CreateRequestActionsItemCacheKeyFieldsValueUser {
-  /** Classifies a request as `mobile`, `desktop`, or `tablet` based on the User Agent. */
-  deviceType?: boolean | undefined;
-  /** Includes the client's country, derived from the IP address. */
-  geo?: boolean | undefined;
-  /** Includes the first language code contained in the `Accept-Language` header sent by the client. */
-  lang?: boolean | undefined;
-}
-export interface CreateRequestActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: CreateRequestActionsItemCacheKeyFieldsValueCookie | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: CreateRequestActionsItemCacheKeyFieldsValueHeader | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateRequestActionsItemCacheKeyFieldsValueHost | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: CreateRequestActionsItemCacheKeyFieldsValueQueryString | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateRequestActionsItemCacheKeyFieldsValueUser | undefined;
-}
-export interface CreateRequestActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: CreateRequestActionsItemCacheKeyFieldsId | (string & {}) | undefined;
-  value?: CreateRequestActionsItemCacheKeyFieldsValue | undefined;
-}
-export type CreateRequestActionsItemCacheLevelId = "cache_level";
-export type CreateRequestActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface CreateRequestActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: CreateRequestActionsItemCacheLevelId | (string & {}) | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: CreateRequestActionsItemCacheLevelValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface CreateRequestActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: CreateRequestActionsItemCacheOnCookieId | (string & {}) | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | undefined;
-}
-export type CreateRequestActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type CreateRequestActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type CreateRequestActionsItemCacheTTLByStatusValueValue =
-  | number
-  | CreateRequestActionsItemCacheTTLByStatusValueValueCase0
-  | (string & {});
-export type CreateRequestActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: CreateRequestActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface CreateRequestActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: CreateRequestActionsItemCacheTTLByStatusId | (string & {}) | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: CreateRequestActionsItemCacheTTLByStatusValueMap | undefined;
-}
-export type CreateRequestActionsItemDisableAppsId = "disable_apps";
-export interface CreateRequestActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: CreateRequestActionsItemDisableAppsId | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemDisablePerformanceId = "disable_performance";
-export interface CreateRequestActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: CreateRequestActionsItemDisablePerformanceId | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemDisableSecurityId = "disable_security";
-export interface CreateRequestActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: CreateRequestActionsItemDisableSecurityId | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemDisableZarazId = "disable_zaraz";
-export interface CreateRequestActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: CreateRequestActionsItemDisableZarazId | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface CreateRequestActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: CreateRequestActionsItemEdgeCacheTTLId | (string & {}) | undefined;
-  value?: number | undefined;
-}
-export type CreateRequestActionsItemEmailObfuscationId = "email_obfuscation";
-export type CreateRequestActionsItemEmailObfuscationValue = "on" | "off";
-export interface CreateRequestActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: CreateRequestActionsItemEmailObfuscationId | (string & {}) | undefined;
-  /** The status of Email Obfuscation. */
-  value?: CreateRequestActionsItemEmailObfuscationValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type CreateRequestActionsItemExplicitCacheControlValue = "on" | "off";
-export interface CreateRequestActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: CreateRequestActionsItemExplicitCacheControlId | (string & {}) | undefined;
-  /** The status of Origin Cache Control. */
-  value?: CreateRequestActionsItemExplicitCacheControlValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemForwardingURLId = "forwarding_url";
-export type CreateRequestActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface CreateRequestActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: CreateRequestActionsItemForwardingURLValueStatusCode | (number & {}) | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | undefined;
-}
-export interface CreateRequestActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: CreateRequestActionsItemForwardingURLId | (string & {}) | undefined;
-  value?: CreateRequestActionsItemForwardingURLValue | undefined;
-}
-export type CreateRequestActionsItemHostHeaderOverrideId = "host_header_override";
-export interface CreateRequestActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: CreateRequestActionsItemHostHeaderOverrideId | (string & {}) | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | undefined;
-}
-export type CreateRequestActionsItemIPGeolocationId = "ip_geolocation";
-export type CreateRequestActionsItemIPGeolocationValue = "on" | "off";
-export interface CreateRequestActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: CreateRequestActionsItemIPGeolocationId | (string & {}) | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: CreateRequestActionsItemIPGeolocationValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemMirageId = "mirage";
-export type CreateRequestActionsItemMirageValue = "on" | "off";
-export interface CreateRequestActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: CreateRequestActionsItemMirageId | (string & {}) | undefined;
-  /** The status of Mirage. */
-  value?: CreateRequestActionsItemMirageValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type CreateRequestActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface CreateRequestActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: CreateRequestActionsItemOpportunisticEncryptionId | (string & {}) | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: CreateRequestActionsItemOpportunisticEncryptionValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type CreateRequestActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface CreateRequestActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: CreateRequestActionsItemOriginErrorPagePassThruId | (string & {}) | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: CreateRequestActionsItemOriginErrorPagePassThruValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemPolishId = "polish";
-export type CreateRequestActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface CreateRequestActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: CreateRequestActionsItemPolishId | (string & {}) | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: CreateRequestActionsItemPolishValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemResolveOverrideId = "resolve_override";
-export interface CreateRequestActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: CreateRequestActionsItemResolveOverrideId | (string & {}) | undefined;
-  /** The origin address you want to override with. */
-  value?: string | undefined;
-}
-export type CreateRequestActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type CreateRequestActionsItemRespectStrongEtagValue = "on" | "off";
-export interface CreateRequestActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: CreateRequestActionsItemRespectStrongEtagId | (string & {}) | undefined;
-  /** The status of Respect Strong ETags */
-  value?: CreateRequestActionsItemRespectStrongEtagValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemResponseBufferingId = "response_buffering";
-export type CreateRequestActionsItemResponseBufferingValue = "on" | "off";
-export interface CreateRequestActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: CreateRequestActionsItemResponseBufferingId | (string & {}) | undefined;
-  /** The status of Response Buffering */
-  value?: CreateRequestActionsItemResponseBufferingValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemRocketLoaderId = "rocket_loader";
-export type CreateRequestActionsItemRocketLoaderValue = "on" | "off";
-export interface CreateRequestActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: CreateRequestActionsItemRocketLoaderId | (string & {}) | undefined;
-  /** The status of Rocket Loader */
-  value?: CreateRequestActionsItemRocketLoaderValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemSecurityLevelId = "security_level";
-export type CreateRequestActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface CreateRequestActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: CreateRequestActionsItemSecurityLevelId | (string & {}) | undefined;
-  value?: CreateRequestActionsItemSecurityLevelValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type CreateRequestActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface CreateRequestActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: CreateRequestActionsItemSortQueryStringForCacheId | (string & {}) | undefined;
-  /** The status of Query String Sort */
-  value?: CreateRequestActionsItemSortQueryStringForCacheValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemSSLId = "ssl";
-export type CreateRequestActionsItemSSLValue =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-export interface CreateRequestActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: CreateRequestActionsItemSSLId | (string & {}) | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: CreateRequestActionsItemSSLValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type CreateRequestActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface CreateRequestActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: CreateRequestActionsItemTrueClientIPHeaderId | (string & {}) | undefined;
-  /** The status of True Client IP Header. */
-  value?: CreateRequestActionsItemTrueClientIPHeaderValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItemWAFId = "waf";
-export type CreateRequestActionsItemWAFValue = "on" | "off";
-export interface CreateRequestActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: CreateRequestActionsItemWAFId | (string & {}) | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: CreateRequestActionsItemWAFValue | (string & {}) | undefined;
-}
-export type CreateRequestActionsItem =
-  | CreateRequestActionsItemAlwaysUseHTTPS
-  | CreateRequestActionsItemAutomaticHTTPSRewrites
-  | CreateRequestActionsItemBrowserCacheTTL
-  | CreateRequestActionsItemBrowserCheck
-  | CreateRequestActionsItemBypassCacheOnCookie
-  | CreateRequestActionsItemCacheByDeviceType
-  | CreateRequestActionsItemCacheDeceptionArmor
-  | CreateRequestActionsItemCacheKeyFields
-  | CreateRequestActionsItemCacheLevel
-  | CreateRequestActionsItemCacheOnCookie
-  | CreateRequestActionsItemCacheTTLByStatus
-  | CreateRequestActionsItemDisableApps
-  | CreateRequestActionsItemDisablePerformance
-  | CreateRequestActionsItemDisableSecurity
-  | CreateRequestActionsItemDisableZaraz
-  | CreateRequestActionsItemEdgeCacheTTL
-  | CreateRequestActionsItemEmailObfuscation
-  | CreateRequestActionsItemExplicitCacheControl
-  | CreateRequestActionsItemForwardingURL
-  | CreateRequestActionsItemHostHeaderOverride
-  | CreateRequestActionsItemIPGeolocation
-  | CreateRequestActionsItemMirage
-  | CreateRequestActionsItemOpportunisticEncryption
-  | CreateRequestActionsItemOriginErrorPagePassThru
-  | CreateRequestActionsItemPolish
-  | CreateRequestActionsItemResolveOverride
-  | CreateRequestActionsItemRespectStrongEtag
-  | CreateRequestActionsItemResponseBuffering
-  | CreateRequestActionsItemRocketLoader
-  | CreateRequestActionsItemSecurityLevel
-  | CreateRequestActionsItemSortQueryStringForCache
-  | CreateRequestActionsItemSSL
-  | CreateRequestActionsItemTrueClientIPHeader
-  | CreateRequestActionsItemWAF;
-export type CreateRequestActionsList = Array<CreateRequestActionsItem>;
-export type CreateRequestTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface CreateRequestTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: CreateRequestTargetsItemConstraintOperator | (string & {});
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type CreateRequestTargetsItemTarget = "url";
-export interface CreateRequestTargetsItem {
-  /** String constraint. */
-  constraint?: CreateRequestTargetsItemConstraint | undefined;
-  /** A target based on the URL of the request. */
-  target?: CreateRequestTargetsItemTarget | (string & {}) | undefined;
-}
-export type CreateRequestTargetsList = Array<CreateRequestTargetsItem>;
-export type CreateRequestStatus = "active" | "disabled";
-export interface CreatePageRuleRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: CreateRequestActionsList;
-  /** The rule targets to evaluate on each request. */
-  targets: CreateRequestTargetsList;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
-  priority?: number | undefined;
-  /** The status of the Page Rule. */
-  status?: CreateRequestStatus | (string & {}) | undefined;
-}
-export type CreateResponseActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface CreateResponseActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: CreateResponseActionsItemAlwaysUseHTTPSId | null | undefined;
-}
-export type CreateResponseActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type CreateResponseActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface CreateResponseActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: CreateResponseActionsItemAutomaticHTTPSRewritesId | null | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: CreateResponseActionsItemAutomaticHTTPSRewritesValue | null | undefined;
-}
-export type CreateResponseActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface CreateResponseActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: CreateResponseActionsItemBrowserCacheTTLId | null | undefined;
+  id?: ZonesBrowserCacheTtlId | (string & {}) | null | undefined;
   /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
   value?: number | null | undefined;
 }
-export type CreateResponseActionsItemBrowserCheckId = "browser_check";
-export type CreateResponseActionsItemBrowserCheckValue = "on" | "off";
-export interface CreateResponseActionsItemBrowserCheck {
+/** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
+export type ZonesBrowserCheckId = "browser_check";
+/** The status of Browser Integrity Check. */
+export type ZonesBrowserCheckValue = "on" | "off";
+export interface ZonesBrowserCheck {
   /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: CreateResponseActionsItemBrowserCheckId | null | undefined;
+  id?: ZonesBrowserCheckId | (string & {}) | null | undefined;
   /** The status of Browser Integrity Check. */
-  value?: CreateResponseActionsItemBrowserCheckValue | null | undefined;
+  value?: ZonesBrowserCheckValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface CreateResponseActionsItemBypassCacheOnCookie {
+/** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
+export type ZonesBypassCacheOnCookieId = "bypass_cache_on_cookie";
+export interface ZonesBypassCacheOnCookie {
   /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: CreateResponseActionsItemBypassCacheOnCookieId | null | undefined;
+  id?: ZonesBypassCacheOnCookieId | (string & {}) | null | undefined;
   /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
   value?: string | null | undefined;
 }
-export type CreateResponseActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type CreateResponseActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface CreateResponseActionsItemCacheByDeviceType {
+/** Separate cached content based on the visitor's device type. */
+export type ZonesCacheByDeviceTypeId = "cache_by_device_type";
+/** The status of Cache By Device Type. */
+export type ZonesCacheByDeviceTypeValue = "on" | "off";
+export interface ZonesCacheByDeviceType {
   /** Separate cached content based on the visitor's device type. */
-  id?: CreateResponseActionsItemCacheByDeviceTypeId | null | undefined;
+  id?: ZonesCacheByDeviceTypeId | (string & {}) | null | undefined;
   /** The status of Cache By Device Type. */
-  value?: CreateResponseActionsItemCacheByDeviceTypeValue | null | undefined;
+  value?: ZonesCacheByDeviceTypeValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type CreateResponseActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface CreateResponseActionsItemCacheDeceptionArmor {
+/** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
+export type ZonesCacheDeceptionArmorId = "cache_deception_armor";
+/** The status of Cache Deception Armor. */
+export type ZonesCacheDeceptionArmorValue = "on" | "off";
+export interface ZonesCacheDeceptionArmor {
   /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: CreateResponseActionsItemCacheDeceptionArmorId | null | undefined;
+  id?: ZonesCacheDeceptionArmorId | (string & {}) | null | undefined;
   /** The status of Cache Deception Armor. */
-  value?: CreateResponseActionsItemCacheDeceptionArmorValue | null | undefined;
+  value?: ZonesCacheDeceptionArmorValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type CreateResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type CreateResponseActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface CreateResponseActionsItemCacheKeyFieldsValueCookie {
+/** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
+export type ZonesCacheKeyFieldsId = "cache_key_fields";
+/** A list of cookies to check for the presence of, without including their actual values. */
+export type ZonesCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
+/** A list of cookies to include. */
+export type ZonesCacheKeyFieldsValueCookieIncludeList = Array<string>;
+/** Controls which cookies appear in the Cache Key. */
+export interface ZonesCacheKeyFieldsValueCookie {
   /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | CreateResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList
-    | null
-    | undefined;
+  checkPresence?: ZonesCacheKeyFieldsValueCookieCheckPresenceList | null | undefined;
   /** A list of cookies to include. */
-  include?: CreateResponseActionsItemCacheKeyFieldsValueCookieIncludeList | null | undefined;
+  include?: ZonesCacheKeyFieldsValueCookieIncludeList | null | undefined;
 }
-export type CreateResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type CreateResponseActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type CreateResponseActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface CreateResponseActionsItemCacheKeyFieldsValueHeader {
+/** A list of headers to check for the presence of, without including their actual values. */
+export type ZonesCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
+/** A list of headers to ignore. */
+export type ZonesCacheKeyFieldsValueHeaderExcludeList = Array<string>;
+/** A list of headers to include. */
+export type ZonesCacheKeyFieldsValueHeaderIncludeList = Array<string>;
+/** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
+export interface ZonesCacheKeyFieldsValueHeader {
   /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | CreateResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList
-    | null
-    | undefined;
+  checkPresence?: ZonesCacheKeyFieldsValueHeaderCheckPresenceList | null | undefined;
   /** A list of headers to ignore. */
-  exclude?: CreateResponseActionsItemCacheKeyFieldsValueHeaderExcludeList | null | undefined;
+  exclude?: ZonesCacheKeyFieldsValueHeaderExcludeList | null | undefined;
   /** A list of headers to include. */
-  include?: CreateResponseActionsItemCacheKeyFieldsValueHeaderIncludeList | null | undefined;
+  include?: ZonesCacheKeyFieldsValueHeaderIncludeList | null | undefined;
 }
-export interface CreateResponseActionsItemCacheKeyFieldsValueHost {
+/** Determines which host header to include in the Cache Key. */
+export interface ZonesCacheKeyFieldsValueHost {
   /** Whether to include the Host header in the HTTP request sent to the origin. */
   resolved?: boolean | null | undefined;
 }
-export type CreateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type CreateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type CreateResponseActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | CreateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | CreateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type CreateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type CreateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type CreateResponseActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | CreateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | CreateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface CreateResponseActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: CreateResponseActionsItemCacheKeyFieldsValueQueryStringExclude | null | undefined;
-  /** Include all query string parameters. */
-  include?: CreateResponseActionsItemCacheKeyFieldsValueQueryStringInclude | null | undefined;
+/** Ignore all query string parameters. */
+export type ZonesCacheKeyFieldsValueQueryStringExcludeCase0 = "*";
+/** A list of query string parameters to ignore. */
+export type ZonesCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
+export type ZonesCacheKeyFieldsValueQueryStringExclude =
+  | ZonesCacheKeyFieldsValueQueryStringExcludeCase0
+  | (string & {})
+  | ZonesCacheKeyFieldsValueQueryStringExcludeCase1List;
+/** Include all query string parameters. */
+export type ZonesCacheKeyFieldsValueQueryStringIncludeCase0 = "*";
+/** A list of query string parameters to include. */
+export type ZonesCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
+export type ZonesCacheKeyFieldsValueQueryStringInclude =
+  | ZonesCacheKeyFieldsValueQueryStringIncludeCase0
+  | (string & {})
+  | ZonesCacheKeyFieldsValueQueryStringIncludeCase1List;
+/** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
+export interface ZonesCacheKeyFieldsValueQueryString {
+  exclude?: ZonesCacheKeyFieldsValueQueryStringExclude | null | undefined;
+  include?: ZonesCacheKeyFieldsValueQueryStringInclude | null | undefined;
 }
-export interface CreateResponseActionsItemCacheKeyFieldsValueUser {
+/** Feature fields to add features about the end-user (client) into the Cache Key. */
+export interface ZonesCacheKeyFieldsValueUser {
   /** Classifies a request as `mobile`, `desktop`, or `tablet` based on the User Agent. */
   deviceType?: boolean | null | undefined;
   /** Includes the client's country, derived from the IP address. */
@@ -600,313 +215,360 @@ export interface CreateResponseActionsItemCacheKeyFieldsValueUser {
   /** Includes the first language code contained in the `Accept-Language` header sent by the client. */
   lang?: boolean | null | undefined;
 }
-export interface CreateResponseActionsItemCacheKeyFieldsValue {
+export interface ZonesCacheKeyFieldsValue {
   /** Controls which cookies appear in the Cache Key. */
-  cookie?: CreateResponseActionsItemCacheKeyFieldsValueCookie | null | undefined;
+  cookie?: ZonesCacheKeyFieldsValueCookie | null | undefined;
   /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: CreateResponseActionsItemCacheKeyFieldsValueHeader | null | undefined;
+  header?: ZonesCacheKeyFieldsValueHeader | null | undefined;
   /** Determines which host header to include in the Cache Key. */
-  host?: CreateResponseActionsItemCacheKeyFieldsValueHost | null | undefined;
+  host?: ZonesCacheKeyFieldsValueHost | null | undefined;
   /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: CreateResponseActionsItemCacheKeyFieldsValueQueryString | null | undefined;
+  queryString?: ZonesCacheKeyFieldsValueQueryString | null | undefined;
   /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateResponseActionsItemCacheKeyFieldsValueUser | null | undefined;
+  user?: ZonesCacheKeyFieldsValueUser | null | undefined;
 }
-export interface CreateResponseActionsItemCacheKeyFields {
+export interface ZonesCacheKeyFields {
   /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: CreateResponseActionsItemCacheKeyFieldsId | null | undefined;
-  value?: CreateResponseActionsItemCacheKeyFieldsValue | null | undefined;
+  id?: ZonesCacheKeyFieldsId | (string & {}) | null | undefined;
+  value?: ZonesCacheKeyFieldsValue | null | undefined;
 }
-export type CreateResponseActionsItemCacheLevelId = "cache_level";
-export type CreateResponseActionsItemCacheLevelValue =
+/** Apply custom caching based on the option selected. */
+export type ZonesCacheLevelId = "cache_level";
+/** * `bypass`: Cloudflare does not cache. * `basic`: Delivers resources from cache when there is no query string. * `simplified`: Delivers the same resource to everyone independent of the query string. * `aggressive`: Caches all static content that has a query string. * `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
+export type ZonesCacheLevelValue =
   | "bypass"
   | "basic"
   | "simplified"
   | "aggressive"
   | "cache_everything";
-export interface CreateResponseActionsItemCacheLevel {
+export interface ZonesCacheLevel {
   /** Apply custom caching based on the option selected. */
-  id?: CreateResponseActionsItemCacheLevelId | null | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: CreateResponseActionsItemCacheLevelValue | null | undefined;
+  id?: ZonesCacheLevelId | (string & {}) | null | undefined;
+  /** * `bypass`: Cloudflare does not cache. * `basic`: Delivers resources from cache when there is no query string. * `simplified`: Delivers the same resource to everyone independent of the query string. * `aggressive`: Caches all static content that has a query string. * `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
+  value?: ZonesCacheLevelValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface CreateResponseActionsItemCacheOnCookie {
+/** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
+export type ZonesCacheOnCookieId = "cache_on_cookie";
+export interface ZonesCacheOnCookie {
   /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: CreateResponseActionsItemCacheOnCookieId | null | undefined;
+  id?: ZonesCacheOnCookieId | (string & {}) | null | undefined;
   /** The regular expression to use for matching cookie names in the request. */
   value?: string | null | undefined;
 }
-export type CreateResponseActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type CreateResponseActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type CreateResponseActionsItemCacheTTLByStatusValueValue =
-  | number
-  | CreateResponseActionsItemCacheTTLByStatusValueValueCase0;
-export type CreateResponseActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: CreateResponseActionsItemCacheTTLByStatusValueValue | undefined;
+/** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
+export type ZonesCacheTtlByStatusId = "cache_ttl_by_status";
+/** `no-store` (equivalent to -1), `no-cache` (equivalent to 0) */
+export type ZonesCacheTtlByStatusValueValueCase0 = "no-cache" | "no-store";
+export type ZonesCacheTtlByStatusValueValue =
+  | ZonesCacheTtlByStatusValueValueCase0
+  | (string & {})
+  | number;
+/** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax - `status_code`: An integer value such as 200 or 500. status_code matches the exact status code from the origin web server. Valid status codes are between 100-999. - `status_code_range`: Integer values for from and to. status_code_range matches any status code from the origin web server within the specified range. - `value`: An integer value that defines the duration an asset is valid in seconds or one of the following strings: no-store (equivalent to -1), no-cache (equivalent to 0). */
+export type ZonesCacheTtlByStatusValueMap = {
+  [key: string]: ZonesCacheTtlByStatusValueValue | undefined;
 };
-export interface CreateResponseActionsItemCacheTTLByStatus {
+export interface ZonesCacheTtlByStatus {
   /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: CreateResponseActionsItemCacheTTLByStatusId | null | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: CreateResponseActionsItemCacheTTLByStatusValueMap | null | undefined;
+  id?: ZonesCacheTtlByStatusId | (string & {}) | null | undefined;
+  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax - `status_code`: An integer value such as 200 or 500. status_code matches the exact status code from the origin web server. Valid status codes are between 100-999. - `status_code_range`: Integer values for from and to. status_code_range matches any status code from the origin web server within the specified range. - `value`: An integer value that defines the duration an asset is valid in seconds or one of the following strings: no-store (equivalent to -1), no-cache (equivalent to 0). */
+  value?: ZonesCacheTtlByStatusValueMap | null | undefined;
 }
-export type CreateResponseActionsItemDisableAppsId = "disable_apps";
-export interface CreateResponseActionsItemDisableApps {
+/** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
+export type ZonesDisableAppsId = "disable_apps";
+export interface ZonesDisableApps {
   /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: CreateResponseActionsItemDisableAppsId | null | undefined;
+  id?: ZonesDisableAppsId | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemDisablePerformanceId = "disable_performance";
-export interface CreateResponseActionsItemDisablePerformance {
+/** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
+export type ZonesDisablePerformanceId = "disable_performance";
+export interface ZonesDisablePerformance {
   /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: CreateResponseActionsItemDisablePerformanceId | null | undefined;
+  id?: ZonesDisablePerformanceId | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemDisableSecurityId = "disable_security";
-export interface CreateResponseActionsItemDisableSecurity {
+/** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
+export type ZonesDisableSecurityId = "disable_security";
+export interface ZonesDisableSecurity {
   /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: CreateResponseActionsItemDisableSecurityId | null | undefined;
+  id?: ZonesDisableSecurityId | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemDisableZarazId = "disable_zaraz";
-export interface CreateResponseActionsItemDisableZaraz {
+/** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
+export type ZonesDisableZarazId = "disable_zaraz";
+export interface ZonesDisableZaraz {
   /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: CreateResponseActionsItemDisableZarazId | null | undefined;
+  id?: ZonesDisableZarazId | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface CreateResponseActionsItemEdgeCacheTTL {
+/** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
+export type ZonesEdgeCacheTtlId = "edge_cache_ttl";
+export interface ZonesEdgeCacheTtl {
   /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: CreateResponseActionsItemEdgeCacheTTLId | null | undefined;
+  id?: ZonesEdgeCacheTtlId | (string & {}) | null | undefined;
   value?: number | null | undefined;
 }
-export type CreateResponseActionsItemEmailObfuscationId = "email_obfuscation";
-export type CreateResponseActionsItemEmailObfuscationValue = "on" | "off";
-export interface CreateResponseActionsItemEmailObfuscation {
+/** Turn on or off **Email Obfuscation**. */
+export type ZonesEmailObfuscationId = "email_obfuscation";
+/** The status of Email Obfuscation. */
+export type ZonesEmailObfuscationValue = "on" | "off";
+export interface ZonesEmailObfuscation {
   /** Turn on or off **Email Obfuscation**. */
-  id?: CreateResponseActionsItemEmailObfuscationId | null | undefined;
+  id?: ZonesEmailObfuscationId | (string & {}) | null | undefined;
   /** The status of Email Obfuscation. */
-  value?: CreateResponseActionsItemEmailObfuscationValue | null | undefined;
+  value?: ZonesEmailObfuscationValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type CreateResponseActionsItemExplicitCacheControlValue = "on" | "off";
-export interface CreateResponseActionsItemExplicitCacheControl {
+/** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
+export type ZonesExplicitCacheControlId = "explicit_cache_control";
+/** The status of Origin Cache Control. */
+export type ZonesExplicitCacheControlValue = "on" | "off";
+export interface ZonesExplicitCacheControl {
   /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: CreateResponseActionsItemExplicitCacheControlId | null | undefined;
+  id?: ZonesExplicitCacheControlId | (string & {}) | null | undefined;
   /** The status of Origin Cache Control. */
-  value?: CreateResponseActionsItemExplicitCacheControlValue | null | undefined;
+  value?: ZonesExplicitCacheControlValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemForwardingURLId = "forwarding_url";
-export type CreateResponseActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface CreateResponseActionsItemForwardingURLValue {
+/** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
+export type ZonesForwardingUrlId = "forwarding_url";
+/** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
+export type ZonesForwardingUrlValueStatusCode = 301 | 302;
+export interface ZonesForwardingUrlValue {
   /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: CreateResponseActionsItemForwardingURLValueStatusCode | null | undefined;
+  statusCode?: ZonesForwardingUrlValueStatusCode | (number & {}) | null | undefined;
   /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
   url?: string | null | undefined;
 }
-export interface CreateResponseActionsItemForwardingURL {
+export interface ZonesForwardingUrl {
   /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: CreateResponseActionsItemForwardingURLId | null | undefined;
-  value?: CreateResponseActionsItemForwardingURLValue | null | undefined;
+  id?: ZonesForwardingUrlId | (string & {}) | null | undefined;
+  value?: ZonesForwardingUrlValue | null | undefined;
 }
-export type CreateResponseActionsItemHostHeaderOverrideId = "host_header_override";
-export interface CreateResponseActionsItemHostHeaderOverride {
+/** Apply a specific host header. */
+export type ZonesHostHeaderOverrideId = "host_header_override";
+export interface ZonesHostHeaderOverride {
   /** Apply a specific host header. */
-  id?: CreateResponseActionsItemHostHeaderOverrideId | null | undefined;
+  id?: ZonesHostHeaderOverrideId | (string & {}) | null | undefined;
   /** The hostname to use in the `Host` header */
   value?: string | null | undefined;
 }
-export type CreateResponseActionsItemIPGeolocationId = "ip_geolocation";
-export type CreateResponseActionsItemIPGeolocationValue = "on" | "off";
-export interface CreateResponseActionsItemIPGeolocation {
+/** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
+export type ZonesIpGeolocationId = "ip_geolocation";
+/** The status of adding the IP Geolocation Header. */
+export type ZonesIpGeolocationValue = "on" | "off";
+export interface ZonesIpGeolocation {
   /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: CreateResponseActionsItemIPGeolocationId | null | undefined;
+  id?: ZonesIpGeolocationId | (string & {}) | null | undefined;
   /** The status of adding the IP Geolocation Header. */
-  value?: CreateResponseActionsItemIPGeolocationValue | null | undefined;
+  value?: ZonesIpGeolocationValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemMirageId = "mirage";
-export type CreateResponseActionsItemMirageValue = "on" | "off";
-export interface CreateResponseActionsItemMirage {
+/** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
+export type ZonesMirageId = "mirage";
+/** The status of Mirage. */
+export type ZonesMirageValue = "on" | "off";
+export interface ZonesMirage {
   /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: CreateResponseActionsItemMirageId | null | undefined;
+  id?: ZonesMirageId | (string & {}) | null | undefined;
   /** The status of Mirage. */
-  value?: CreateResponseActionsItemMirageValue | null | undefined;
+  value?: ZonesMirageValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type CreateResponseActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface CreateResponseActionsItemOpportunisticEncryption {
+/** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
+export type ZonesOpportunisticEncryptionId = "opportunistic_encryption";
+/** The status of Opportunistic Encryption. */
+export type ZonesOpportunisticEncryptionValue = "on" | "off";
+export interface ZonesOpportunisticEncryption {
   /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: CreateResponseActionsItemOpportunisticEncryptionId | null | undefined;
+  id?: ZonesOpportunisticEncryptionId | (string & {}) | null | undefined;
   /** The status of Opportunistic Encryption. */
-  value?: CreateResponseActionsItemOpportunisticEncryptionValue | null | undefined;
+  value?: ZonesOpportunisticEncryptionValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type CreateResponseActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface CreateResponseActionsItemOriginErrorPagePassThru {
+/** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
+export type ZonesOriginErrorPagePassThruId = "origin_error_page_pass_thru";
+/** The status of Origin Error Page Passthru. */
+export type ZonesOriginErrorPagePassThruValue = "on" | "off";
+export interface ZonesOriginErrorPagePassThru {
   /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: CreateResponseActionsItemOriginErrorPagePassThruId | null | undefined;
+  id?: ZonesOriginErrorPagePassThruId | (string & {}) | null | undefined;
   /** The status of Origin Error Page Passthru. */
-  value?: CreateResponseActionsItemOriginErrorPagePassThruValue | null | undefined;
+  value?: ZonesOriginErrorPagePassThruValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemPolishId = "polish";
-export type CreateResponseActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface CreateResponseActionsItemPolish {
+/** Apply options from the Polish feature of the Cloudflare Speed app. */
+export type ZonesPolishId = "polish";
+/** The level of Polish you want applied to your origin. */
+export type ZonesPolishValue = "off" | "lossless" | "lossy";
+export interface ZonesPolish {
   /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: CreateResponseActionsItemPolishId | null | undefined;
+  id?: ZonesPolishId | (string & {}) | null | undefined;
   /** The level of Polish you want applied to your origin. */
-  value?: CreateResponseActionsItemPolishValue | null | undefined;
+  value?: ZonesPolishValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemResolveOverrideId = "resolve_override";
-export interface CreateResponseActionsItemResolveOverride {
+/** Change the origin address to the value specified in this setting. */
+export type ZonesResolveOverrideId = "resolve_override";
+export interface ZonesResolveOverride {
   /** Change the origin address to the value specified in this setting. */
-  id?: CreateResponseActionsItemResolveOverrideId | null | undefined;
+  id?: ZonesResolveOverrideId | (string & {}) | null | undefined;
   /** The origin address you want to override with. */
   value?: string | null | undefined;
 }
-export type CreateResponseActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type CreateResponseActionsItemRespectStrongEtagValue = "on" | "off";
-export interface CreateResponseActionsItemRespectStrongEtag {
+/** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
+export type ZonesRespectStrongEtagId = "respect_strong_etag";
+/** The status of Respect Strong ETags */
+export type ZonesRespectStrongEtagValue = "on" | "off";
+export interface ZonesRespectStrongEtag {
   /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: CreateResponseActionsItemRespectStrongEtagId | null | undefined;
+  id?: ZonesRespectStrongEtagId | (string & {}) | null | undefined;
   /** The status of Respect Strong ETags */
-  value?: CreateResponseActionsItemRespectStrongEtagValue | null | undefined;
+  value?: ZonesRespectStrongEtagValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemResponseBufferingId = "response_buffering";
-export type CreateResponseActionsItemResponseBufferingValue = "on" | "off";
-export interface CreateResponseActionsItemResponseBuffering {
+/** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
+export type ZonesResponseBufferingId = "response_buffering";
+/** The status of Response Buffering */
+export type ZonesResponseBufferingValue = "on" | "off";
+export interface ZonesResponseBuffering {
   /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: CreateResponseActionsItemResponseBufferingId | null | undefined;
+  id?: ZonesResponseBufferingId | (string & {}) | null | undefined;
   /** The status of Response Buffering */
-  value?: CreateResponseActionsItemResponseBufferingValue | null | undefined;
+  value?: ZonesResponseBufferingValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemRocketLoaderId = "rocket_loader";
-export type CreateResponseActionsItemRocketLoaderValue = "on" | "off";
-export interface CreateResponseActionsItemRocketLoader {
+/** Turn on or off Rocket Loader in the Cloudflare Speed app. */
+export type ZonesRocketLoaderId = "rocket_loader";
+/** The status of Rocket Loader */
+export type ZonesRocketLoaderValue = "on" | "off";
+export interface ZonesRocketLoader {
   /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: CreateResponseActionsItemRocketLoaderId | null | undefined;
+  id?: ZonesRocketLoaderId | (string & {}) | null | undefined;
   /** The status of Rocket Loader */
-  value?: CreateResponseActionsItemRocketLoaderValue | null | undefined;
+  value?: ZonesRocketLoaderValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemSecurityLevelId = "security_level";
-export type CreateResponseActionsItemSecurityLevelValue =
+/** Control options for the **Security Level** feature from the **Security** app. */
+export type ZonesSecurityLevelId = "security_level";
+export type ZonesSecurityLevelValue =
   | "off"
   | "essentially_off"
   | "low"
   | "medium"
   | "high"
   | "under_attack";
-export interface CreateResponseActionsItemSecurityLevel {
+export interface ZonesSecurityLevel {
   /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: CreateResponseActionsItemSecurityLevelId | null | undefined;
-  value?: CreateResponseActionsItemSecurityLevelValue | null | undefined;
+  id?: ZonesSecurityLevelId | (string & {}) | null | undefined;
+  value?: ZonesSecurityLevelValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type CreateResponseActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface CreateResponseActionsItemSortQueryStringForCache {
+/** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
+export type ZonesSortQueryStringForCacheId = "sort_query_string_for_cache";
+/** The status of Query String Sort */
+export type ZonesSortQueryStringForCacheValue = "on" | "off";
+export interface ZonesSortQueryStringForCache {
   /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: CreateResponseActionsItemSortQueryStringForCacheId | null | undefined;
+  id?: ZonesSortQueryStringForCacheId | (string & {}) | null | undefined;
   /** The status of Query String Sort */
-  value?: CreateResponseActionsItemSortQueryStringForCacheValue | null | undefined;
+  value?: ZonesSortQueryStringForCacheValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemSSLId = "ssl";
-export type CreateResponseActionsItemSSLValue =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-export interface CreateResponseActionsItemSSL {
+/** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
+export type ZonesSslId = "ssl";
+/** The encryption mode that Cloudflare uses to connect to your origin server. */
+export type ZonesSslValue = "off" | "flexible" | "full" | "strict" | "origin_pull";
+export interface ZonesSsl {
   /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: CreateResponseActionsItemSSLId | null | undefined;
+  id?: ZonesSslId | (string & {}) | null | undefined;
   /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: CreateResponseActionsItemSSLValue | null | undefined;
+  value?: ZonesSslValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type CreateResponseActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface CreateResponseActionsItemTrueClientIPHeader {
+/** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
+export type ZonesTrueClientIpHeaderId = "true_client_ip_header";
+/** The status of True Client IP Header. */
+export type ZonesTrueClientIpHeaderValue = "on" | "off";
+export interface ZonesTrueClientIpHeader {
   /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: CreateResponseActionsItemTrueClientIPHeaderId | null | undefined;
+  id?: ZonesTrueClientIpHeaderId | (string & {}) | null | undefined;
   /** The status of True Client IP Header. */
-  value?: CreateResponseActionsItemTrueClientIPHeaderValue | null | undefined;
+  value?: ZonesTrueClientIpHeaderValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItemWAFId = "waf";
-export type CreateResponseActionsItemWAFValue = "on" | "off";
-export interface CreateResponseActionsItemWAF {
+/** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
+export type ZonesWafId = "waf";
+/** The status of WAF managed rules (previous version). */
+export type ZonesWafValue = "on" | "off";
+export interface ZonesWaf {
   /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: CreateResponseActionsItemWAFId | null | undefined;
+  id?: ZonesWafId | (string & {}) | null | undefined;
   /** The status of WAF managed rules (previous version). */
-  value?: CreateResponseActionsItemWAFValue | null | undefined;
+  value?: ZonesWafValue | (string & {}) | null | undefined;
 }
-export type CreateResponseActionsItem =
-  | CreateResponseActionsItemAlwaysUseHTTPS
-  | CreateResponseActionsItemAutomaticHTTPSRewrites
-  | CreateResponseActionsItemBrowserCacheTTL
-  | CreateResponseActionsItemBrowserCheck
-  | CreateResponseActionsItemBypassCacheOnCookie
-  | CreateResponseActionsItemCacheByDeviceType
-  | CreateResponseActionsItemCacheDeceptionArmor
-  | CreateResponseActionsItemCacheKeyFields
-  | CreateResponseActionsItemCacheLevel
-  | CreateResponseActionsItemCacheOnCookie
-  | CreateResponseActionsItemCacheTTLByStatus
-  | CreateResponseActionsItemDisableApps
-  | CreateResponseActionsItemDisablePerformance
-  | CreateResponseActionsItemDisableSecurity
-  | CreateResponseActionsItemDisableZaraz
-  | CreateResponseActionsItemEdgeCacheTTL
-  | CreateResponseActionsItemEmailObfuscation
-  | CreateResponseActionsItemExplicitCacheControl
-  | CreateResponseActionsItemForwardingURL
-  | CreateResponseActionsItemHostHeaderOverride
-  | CreateResponseActionsItemIPGeolocation
-  | CreateResponseActionsItemMirage
-  | CreateResponseActionsItemOpportunisticEncryption
-  | CreateResponseActionsItemOriginErrorPagePassThru
-  | CreateResponseActionsItemPolish
-  | CreateResponseActionsItemResolveOverride
-  | CreateResponseActionsItemRespectStrongEtag
-  | CreateResponseActionsItemResponseBuffering
-  | CreateResponseActionsItemRocketLoader
-  | CreateResponseActionsItemSecurityLevel
-  | CreateResponseActionsItemSortQueryStringForCache
-  | CreateResponseActionsItemSSL
-  | CreateResponseActionsItemTrueClientIPHeader
-  | CreateResponseActionsItemWAF;
-export type CreateResponseActionsList = Array<CreateResponseActionsItem>;
-export type CreateResponseStatus = "active" | "disabled";
-export type CreateResponseTargetsItemConstraintOperator =
+export type ZonesActionsItem =
+  | ZonesAlwaysUseHttps
+  | ZonesAutomaticHttpsRewrites
+  | ZonesBrowserCacheTtl
+  | ZonesBrowserCheck
+  | ZonesBypassCacheOnCookie
+  | ZonesCacheByDeviceType
+  | ZonesCacheDeceptionArmor
+  | ZonesCacheKeyFields
+  | ZonesCacheLevel
+  | ZonesCacheOnCookie
+  | ZonesCacheTtlByStatus
+  | ZonesDisableApps
+  | ZonesDisablePerformance
+  | ZonesDisableSecurity
+  | ZonesDisableZaraz
+  | ZonesEdgeCacheTtl
+  | ZonesEmailObfuscation
+  | ZonesExplicitCacheControl
+  | ZonesForwardingUrl
+  | ZonesHostHeaderOverride
+  | ZonesIpGeolocation
+  | ZonesMirage
+  | ZonesOpportunisticEncryption
+  | ZonesOriginErrorPagePassThru
+  | ZonesPolish
+  | ZonesResolveOverride
+  | ZonesRespectStrongEtag
+  | ZonesResponseBuffering
+  | ZonesRocketLoader
+  | ZonesSecurityLevel
+  | ZonesSortQueryStringForCache
+  | ZonesSsl
+  | ZonesTrueClientIpHeader
+  | ZonesWaf;
+/** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
+export type ZonesActions = Array<ZonesActionsItem>;
+/** The status of the Page Rule. */
+export type ZonesStatus = "active" | "disabled";
+/** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
+export type ZonesUrlTargetConstraintOperator =
   | "matches"
   | "contains"
   | "equals"
   | "not_equal"
   | "not_contain";
-export interface CreateResponseTargetsItemConstraint {
+/** The constraint of a target. */
+export interface ZonesUrlTargetConstraint {
   /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: CreateResponseTargetsItemConstraintOperator;
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
+  operator: ZonesUrlTargetConstraintOperator | (string & {});
+  /** The value to apply the operator to. */
   value: string;
 }
-export type CreateResponseTargetsItemTarget = "url";
-export interface CreateResponseTargetsItem {
-  /** String constraint. */
-  constraint?: CreateResponseTargetsItemConstraint | null | undefined;
+/** A target based on the URL of the request. */
+export type ZonesUrlTargetTarget = "url";
+/** URL target. */
+export interface ZonesUrlTarget {
+  /** The constraint of a target. */
+  constraint?: ZonesUrlTargetConstraint | null | undefined;
   /** A target based on the URL of the request. */
-  target?: CreateResponseTargetsItemTarget | null | undefined;
+  target?: ZonesUrlTargetTarget | (string & {}) | null | undefined;
 }
-export type CreateResponseTargetsList = Array<CreateResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreatePageRuleResponse {
+/** The rule targets to evaluate on each request. */
+export type ZonesTargets = Array<ZonesUrlTarget>;
+export interface CreatePageRuleRequest {
   /** Identifier. */
-  id: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: CreateResponseActionsList;
-  /** The timestamp of when the Page Rule was created. */
+  zoneId: string;
+  actions: ZonesActions;
+  priority?: number | undefined;
+  status?: ZonesStatus | (string & {}) | undefined;
+  targets: ZonesTargets;
+}
+export interface CreatePageRuleResponse {
+  actions: ZonesActions;
   createdOn: string;
-  /** The timestamp of when the Page Rule was last modified. */
+  id: string;
   modifiedOn: string;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
-  /** The status of the Page Rule. */
-  status: CreateResponseStatus;
-  /** The rule targets to evaluate on each request. */
-  targets: CreateResponseTargetsList;
+  status: ZonesStatus;
+  targets: ZonesTargets;
 }
 export interface DeletePageRuleRequest {
   /** Identifier. */
@@ -914,9 +576,7 @@ export interface DeletePageRuleRequest {
   /** Identifier. */
   pageruleId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeletePageRuleResponse {
-  /** Identifier. */
   id: string;
 }
 export interface GetPageRuleRequest {
@@ -925,2433 +585,86 @@ export interface GetPageRuleRequest {
   /** Identifier. */
   pageruleId: string;
 }
-export type GetResponseActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface GetResponseActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: GetResponseActionsItemAlwaysUseHTTPSId | null | undefined;
-}
-export type GetResponseActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type GetResponseActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface GetResponseActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: GetResponseActionsItemAutomaticHTTPSRewritesId | null | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: GetResponseActionsItemAutomaticHTTPSRewritesValue | null | undefined;
-}
-export type GetResponseActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface GetResponseActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: GetResponseActionsItemBrowserCacheTTLId | null | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | null | undefined;
-}
-export type GetResponseActionsItemBrowserCheckId = "browser_check";
-export type GetResponseActionsItemBrowserCheckValue = "on" | "off";
-export interface GetResponseActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: GetResponseActionsItemBrowserCheckId | null | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: GetResponseActionsItemBrowserCheckValue | null | undefined;
-}
-export type GetResponseActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface GetResponseActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: GetResponseActionsItemBypassCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | null | undefined;
-}
-export type GetResponseActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type GetResponseActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface GetResponseActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: GetResponseActionsItemCacheByDeviceTypeId | null | undefined;
-  /** The status of Cache By Device Type. */
-  value?: GetResponseActionsItemCacheByDeviceTypeValue | null | undefined;
-}
-export type GetResponseActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type GetResponseActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface GetResponseActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: GetResponseActionsItemCacheDeceptionArmorId | null | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: GetResponseActionsItemCacheDeceptionArmorValue | null | undefined;
-}
-export type GetResponseActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type GetResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type GetResponseActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface GetResponseActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | GetResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList
-    | null
-    | undefined;
-  /** A list of cookies to include. */
-  include?: GetResponseActionsItemCacheKeyFieldsValueCookieIncludeList | null | undefined;
-}
-export type GetResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type GetResponseActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type GetResponseActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface GetResponseActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | GetResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList
-    | null
-    | undefined;
-  /** A list of headers to ignore. */
-  exclude?: GetResponseActionsItemCacheKeyFieldsValueHeaderExcludeList | null | undefined;
-  /** A list of headers to include. */
-  include?: GetResponseActionsItemCacheKeyFieldsValueHeaderIncludeList | null | undefined;
-}
-export type GetResponseActionsItemCacheKeyFieldsValueHost =
-  CreateResponseActionsItemCacheKeyFieldsValueHost;
-export type GetResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type GetResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type GetResponseActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | GetResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | GetResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type GetResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type GetResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type GetResponseActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | GetResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | GetResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface GetResponseActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: GetResponseActionsItemCacheKeyFieldsValueQueryStringExclude | null | undefined;
-  /** Include all query string parameters. */
-  include?: GetResponseActionsItemCacheKeyFieldsValueQueryStringInclude | null | undefined;
-}
-export type GetResponseActionsItemCacheKeyFieldsValueUser =
-  CreateResponseActionsItemCacheKeyFieldsValueUser;
-export interface GetResponseActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: GetResponseActionsItemCacheKeyFieldsValueCookie | null | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: GetResponseActionsItemCacheKeyFieldsValueHeader | null | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateResponseActionsItemCacheKeyFieldsValueHost | null | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: GetResponseActionsItemCacheKeyFieldsValueQueryString | null | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateResponseActionsItemCacheKeyFieldsValueUser | null | undefined;
-}
-export interface GetResponseActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: GetResponseActionsItemCacheKeyFieldsId | null | undefined;
-  value?: GetResponseActionsItemCacheKeyFieldsValue | null | undefined;
-}
-export type GetResponseActionsItemCacheLevelId = "cache_level";
-export type GetResponseActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface GetResponseActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: GetResponseActionsItemCacheLevelId | null | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: GetResponseActionsItemCacheLevelValue | null | undefined;
-}
-export type GetResponseActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface GetResponseActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: GetResponseActionsItemCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | null | undefined;
-}
-export type GetResponseActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type GetResponseActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type GetResponseActionsItemCacheTTLByStatusValueValue =
-  | number
-  | GetResponseActionsItemCacheTTLByStatusValueValueCase0;
-export type GetResponseActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: GetResponseActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface GetResponseActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: GetResponseActionsItemCacheTTLByStatusId | null | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: GetResponseActionsItemCacheTTLByStatusValueMap | null | undefined;
-}
-export type GetResponseActionsItemDisableAppsId = "disable_apps";
-export interface GetResponseActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: GetResponseActionsItemDisableAppsId | null | undefined;
-}
-export type GetResponseActionsItemDisablePerformanceId = "disable_performance";
-export interface GetResponseActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: GetResponseActionsItemDisablePerformanceId | null | undefined;
-}
-export type GetResponseActionsItemDisableSecurityId = "disable_security";
-export interface GetResponseActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: GetResponseActionsItemDisableSecurityId | null | undefined;
-}
-export type GetResponseActionsItemDisableZarazId = "disable_zaraz";
-export interface GetResponseActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: GetResponseActionsItemDisableZarazId | null | undefined;
-}
-export type GetResponseActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface GetResponseActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: GetResponseActionsItemEdgeCacheTTLId | null | undefined;
-  value?: number | null | undefined;
-}
-export type GetResponseActionsItemEmailObfuscationId = "email_obfuscation";
-export type GetResponseActionsItemEmailObfuscationValue = "on" | "off";
-export interface GetResponseActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: GetResponseActionsItemEmailObfuscationId | null | undefined;
-  /** The status of Email Obfuscation. */
-  value?: GetResponseActionsItemEmailObfuscationValue | null | undefined;
-}
-export type GetResponseActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type GetResponseActionsItemExplicitCacheControlValue = "on" | "off";
-export interface GetResponseActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: GetResponseActionsItemExplicitCacheControlId | null | undefined;
-  /** The status of Origin Cache Control. */
-  value?: GetResponseActionsItemExplicitCacheControlValue | null | undefined;
-}
-export type GetResponseActionsItemForwardingURLId = "forwarding_url";
-export type GetResponseActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface GetResponseActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: GetResponseActionsItemForwardingURLValueStatusCode | null | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | null | undefined;
-}
-export interface GetResponseActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: GetResponseActionsItemForwardingURLId | null | undefined;
-  value?: GetResponseActionsItemForwardingURLValue | null | undefined;
-}
-export type GetResponseActionsItemHostHeaderOverrideId = "host_header_override";
-export interface GetResponseActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: GetResponseActionsItemHostHeaderOverrideId | null | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | null | undefined;
-}
-export type GetResponseActionsItemIPGeolocationId = "ip_geolocation";
-export type GetResponseActionsItemIPGeolocationValue = "on" | "off";
-export interface GetResponseActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: GetResponseActionsItemIPGeolocationId | null | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: GetResponseActionsItemIPGeolocationValue | null | undefined;
-}
-export type GetResponseActionsItemMirageId = "mirage";
-export type GetResponseActionsItemMirageValue = "on" | "off";
-export interface GetResponseActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: GetResponseActionsItemMirageId | null | undefined;
-  /** The status of Mirage. */
-  value?: GetResponseActionsItemMirageValue | null | undefined;
-}
-export type GetResponseActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type GetResponseActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface GetResponseActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: GetResponseActionsItemOpportunisticEncryptionId | null | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: GetResponseActionsItemOpportunisticEncryptionValue | null | undefined;
-}
-export type GetResponseActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type GetResponseActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface GetResponseActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: GetResponseActionsItemOriginErrorPagePassThruId | null | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: GetResponseActionsItemOriginErrorPagePassThruValue | null | undefined;
-}
-export type GetResponseActionsItemPolishId = "polish";
-export type GetResponseActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface GetResponseActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: GetResponseActionsItemPolishId | null | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: GetResponseActionsItemPolishValue | null | undefined;
-}
-export type GetResponseActionsItemResolveOverrideId = "resolve_override";
-export interface GetResponseActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: GetResponseActionsItemResolveOverrideId | null | undefined;
-  /** The origin address you want to override with. */
-  value?: string | null | undefined;
-}
-export type GetResponseActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type GetResponseActionsItemRespectStrongEtagValue = "on" | "off";
-export interface GetResponseActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: GetResponseActionsItemRespectStrongEtagId | null | undefined;
-  /** The status of Respect Strong ETags */
-  value?: GetResponseActionsItemRespectStrongEtagValue | null | undefined;
-}
-export type GetResponseActionsItemResponseBufferingId = "response_buffering";
-export type GetResponseActionsItemResponseBufferingValue = "on" | "off";
-export interface GetResponseActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: GetResponseActionsItemResponseBufferingId | null | undefined;
-  /** The status of Response Buffering */
-  value?: GetResponseActionsItemResponseBufferingValue | null | undefined;
-}
-export type GetResponseActionsItemRocketLoaderId = "rocket_loader";
-export type GetResponseActionsItemRocketLoaderValue = "on" | "off";
-export interface GetResponseActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: GetResponseActionsItemRocketLoaderId | null | undefined;
-  /** The status of Rocket Loader */
-  value?: GetResponseActionsItemRocketLoaderValue | null | undefined;
-}
-export type GetResponseActionsItemSecurityLevelId = "security_level";
-export type GetResponseActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface GetResponseActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: GetResponseActionsItemSecurityLevelId | null | undefined;
-  value?: GetResponseActionsItemSecurityLevelValue | null | undefined;
-}
-export type GetResponseActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type GetResponseActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface GetResponseActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: GetResponseActionsItemSortQueryStringForCacheId | null | undefined;
-  /** The status of Query String Sort */
-  value?: GetResponseActionsItemSortQueryStringForCacheValue | null | undefined;
-}
-export type GetResponseActionsItemSSLId = "ssl";
-export type GetResponseActionsItemSSLValue = "off" | "flexible" | "full" | "strict" | "origin_pull";
-export interface GetResponseActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: GetResponseActionsItemSSLId | null | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: GetResponseActionsItemSSLValue | null | undefined;
-}
-export type GetResponseActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type GetResponseActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface GetResponseActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: GetResponseActionsItemTrueClientIPHeaderId | null | undefined;
-  /** The status of True Client IP Header. */
-  value?: GetResponseActionsItemTrueClientIPHeaderValue | null | undefined;
-}
-export type GetResponseActionsItemWAFId = "waf";
-export type GetResponseActionsItemWAFValue = "on" | "off";
-export interface GetResponseActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: GetResponseActionsItemWAFId | null | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: GetResponseActionsItemWAFValue | null | undefined;
-}
-export type GetResponseActionsItem =
-  | GetResponseActionsItemAlwaysUseHTTPS
-  | GetResponseActionsItemAutomaticHTTPSRewrites
-  | GetResponseActionsItemBrowserCacheTTL
-  | GetResponseActionsItemBrowserCheck
-  | GetResponseActionsItemBypassCacheOnCookie
-  | GetResponseActionsItemCacheByDeviceType
-  | GetResponseActionsItemCacheDeceptionArmor
-  | GetResponseActionsItemCacheKeyFields
-  | GetResponseActionsItemCacheLevel
-  | GetResponseActionsItemCacheOnCookie
-  | GetResponseActionsItemCacheTTLByStatus
-  | GetResponseActionsItemDisableApps
-  | GetResponseActionsItemDisablePerformance
-  | GetResponseActionsItemDisableSecurity
-  | GetResponseActionsItemDisableZaraz
-  | GetResponseActionsItemEdgeCacheTTL
-  | GetResponseActionsItemEmailObfuscation
-  | GetResponseActionsItemExplicitCacheControl
-  | GetResponseActionsItemForwardingURL
-  | GetResponseActionsItemHostHeaderOverride
-  | GetResponseActionsItemIPGeolocation
-  | GetResponseActionsItemMirage
-  | GetResponseActionsItemOpportunisticEncryption
-  | GetResponseActionsItemOriginErrorPagePassThru
-  | GetResponseActionsItemPolish
-  | GetResponseActionsItemResolveOverride
-  | GetResponseActionsItemRespectStrongEtag
-  | GetResponseActionsItemResponseBuffering
-  | GetResponseActionsItemRocketLoader
-  | GetResponseActionsItemSecurityLevel
-  | GetResponseActionsItemSortQueryStringForCache
-  | GetResponseActionsItemSSL
-  | GetResponseActionsItemTrueClientIPHeader
-  | GetResponseActionsItemWAF;
-export type GetResponseActionsList = Array<GetResponseActionsItem>;
-export type GetResponseStatus = "active" | "disabled";
-export type GetResponseTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface GetResponseTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: GetResponseTargetsItemConstraintOperator;
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type GetResponseTargetsItemTarget = "url";
-export interface GetResponseTargetsItem {
-  /** String constraint. */
-  constraint?: GetResponseTargetsItemConstraint | null | undefined;
-  /** A target based on the URL of the request. */
-  target?: GetResponseTargetsItemTarget | null | undefined;
-}
-export type GetResponseTargetsList = Array<GetResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPageRuleResponse {
-  /** Identifier. */
-  id: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: GetResponseActionsList;
-  /** The timestamp of when the Page Rule was created. */
+  actions: ZonesActions;
   createdOn: string;
-  /** The timestamp of when the Page Rule was last modified. */
+  id: string;
   modifiedOn: string;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
-  /** The status of the Page Rule. */
-  status: GetResponseStatus;
-  /** The rule targets to evaluate on each request. */
-  targets: GetResponseTargetsList;
+  status: ZonesStatus;
+  targets: ZonesTargets;
 }
-export type ListRequestDirection = "asc" | "desc";
-export type ListRequestMatch = "any" | "all";
-export type ListRequestOrder = "status" | "priority";
-export type ListRequestStatus = "active" | "disabled";
+/** The field used to sort returned Page Rules. */
+export type ListPageRulesRequestOrder = "status" | "priority";
+/** The direction used to sort returned Page Rules. */
+export type ListPageRulesRequestDirection = "asc" | "desc";
+/** When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
+export type ListPageRulesRequestMatch = "any" | "all";
+/** The status of the Page Rule. */
+export type ListPageRulesRequestStatus = "active" | "disabled";
 export interface ListPageRulesRequest {
   /** Identifier. */
   zoneId: string;
-  /** The direction used to sort returned Page Rules. */
-  direction?: ListRequestDirection | (string & {}) | undefined;
-  /** When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
-  match?: ListRequestMatch | (string & {}) | undefined;
   /** The field used to sort returned Page Rules. */
-  order?: ListRequestOrder | (string & {}) | undefined;
+  order?: ListPageRulesRequestOrder | (string & {}) | undefined;
+  /** The direction used to sort returned Page Rules. */
+  direction?: ListPageRulesRequestDirection | (string & {}) | undefined;
+  /** When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
+  match?: ListPageRulesRequestMatch | (string & {}) | undefined;
   /** The status of the Page Rule. */
-  status?: ListRequestStatus | (string & {}) | undefined;
+  status?: ListPageRulesRequestStatus | (string & {}) | undefined;
 }
-export type ListResultItemActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface ListResultItemActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: ListResultItemActionsItemAlwaysUseHTTPSId | null | undefined;
-}
-export type ListResultItemActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type ListResultItemActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface ListResultItemActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: ListResultItemActionsItemAutomaticHTTPSRewritesId | null | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: ListResultItemActionsItemAutomaticHTTPSRewritesValue | null | undefined;
-}
-export type ListResultItemActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface ListResultItemActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: ListResultItemActionsItemBrowserCacheTTLId | null | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | null | undefined;
-}
-export type ListResultItemActionsItemBrowserCheckId = "browser_check";
-export type ListResultItemActionsItemBrowserCheckValue = "on" | "off";
-export interface ListResultItemActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: ListResultItemActionsItemBrowserCheckId | null | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: ListResultItemActionsItemBrowserCheckValue | null | undefined;
-}
-export type ListResultItemActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface ListResultItemActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: ListResultItemActionsItemBypassCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | null | undefined;
-}
-export type ListResultItemActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type ListResultItemActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface ListResultItemActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: ListResultItemActionsItemCacheByDeviceTypeId | null | undefined;
-  /** The status of Cache By Device Type. */
-  value?: ListResultItemActionsItemCacheByDeviceTypeValue | null | undefined;
-}
-export type ListResultItemActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type ListResultItemActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface ListResultItemActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: ListResultItemActionsItemCacheDeceptionArmorId | null | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: ListResultItemActionsItemCacheDeceptionArmorValue | null | undefined;
-}
-export type ListResultItemActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type ListResultItemActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type ListResultItemActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface ListResultItemActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | ListResultItemActionsItemCacheKeyFieldsValueCookieCheckPresenceList
-    | null
-    | undefined;
-  /** A list of cookies to include. */
-  include?: ListResultItemActionsItemCacheKeyFieldsValueCookieIncludeList | null | undefined;
-}
-export type ListResultItemActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type ListResultItemActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type ListResultItemActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface ListResultItemActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | ListResultItemActionsItemCacheKeyFieldsValueHeaderCheckPresenceList
-    | null
-    | undefined;
-  /** A list of headers to ignore. */
-  exclude?: ListResultItemActionsItemCacheKeyFieldsValueHeaderExcludeList | null | undefined;
-  /** A list of headers to include. */
-  include?: ListResultItemActionsItemCacheKeyFieldsValueHeaderIncludeList | null | undefined;
-}
-export type ListResultItemActionsItemCacheKeyFieldsValueHost =
-  CreateResponseActionsItemCacheKeyFieldsValueHost;
-export type ListResultItemActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type ListResultItemActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type ListResultItemActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | ListResultItemActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | ListResultItemActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type ListResultItemActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type ListResultItemActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type ListResultItemActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | ListResultItemActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | ListResultItemActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface ListResultItemActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: ListResultItemActionsItemCacheKeyFieldsValueQueryStringExclude | null | undefined;
-  /** Include all query string parameters. */
-  include?: ListResultItemActionsItemCacheKeyFieldsValueQueryStringInclude | null | undefined;
-}
-export type ListResultItemActionsItemCacheKeyFieldsValueUser =
-  CreateResponseActionsItemCacheKeyFieldsValueUser;
-export interface ListResultItemActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: ListResultItemActionsItemCacheKeyFieldsValueCookie | null | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: ListResultItemActionsItemCacheKeyFieldsValueHeader | null | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateResponseActionsItemCacheKeyFieldsValueHost | null | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: ListResultItemActionsItemCacheKeyFieldsValueQueryString | null | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateResponseActionsItemCacheKeyFieldsValueUser | null | undefined;
-}
-export interface ListResultItemActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: ListResultItemActionsItemCacheKeyFieldsId | null | undefined;
-  value?: ListResultItemActionsItemCacheKeyFieldsValue | null | undefined;
-}
-export type ListResultItemActionsItemCacheLevelId = "cache_level";
-export type ListResultItemActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface ListResultItemActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: ListResultItemActionsItemCacheLevelId | null | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: ListResultItemActionsItemCacheLevelValue | null | undefined;
-}
-export type ListResultItemActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface ListResultItemActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: ListResultItemActionsItemCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | null | undefined;
-}
-export type ListResultItemActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type ListResultItemActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type ListResultItemActionsItemCacheTTLByStatusValueValue =
-  | number
-  | ListResultItemActionsItemCacheTTLByStatusValueValueCase0;
-export type ListResultItemActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: ListResultItemActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface ListResultItemActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: ListResultItemActionsItemCacheTTLByStatusId | null | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: ListResultItemActionsItemCacheTTLByStatusValueMap | null | undefined;
-}
-export type ListResultItemActionsItemDisableAppsId = "disable_apps";
-export interface ListResultItemActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: ListResultItemActionsItemDisableAppsId | null | undefined;
-}
-export type ListResultItemActionsItemDisablePerformanceId = "disable_performance";
-export interface ListResultItemActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: ListResultItemActionsItemDisablePerformanceId | null | undefined;
-}
-export type ListResultItemActionsItemDisableSecurityId = "disable_security";
-export interface ListResultItemActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: ListResultItemActionsItemDisableSecurityId | null | undefined;
-}
-export type ListResultItemActionsItemDisableZarazId = "disable_zaraz";
-export interface ListResultItemActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: ListResultItemActionsItemDisableZarazId | null | undefined;
-}
-export type ListResultItemActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface ListResultItemActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: ListResultItemActionsItemEdgeCacheTTLId | null | undefined;
-  value?: number | null | undefined;
-}
-export type ListResultItemActionsItemEmailObfuscationId = "email_obfuscation";
-export type ListResultItemActionsItemEmailObfuscationValue = "on" | "off";
-export interface ListResultItemActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: ListResultItemActionsItemEmailObfuscationId | null | undefined;
-  /** The status of Email Obfuscation. */
-  value?: ListResultItemActionsItemEmailObfuscationValue | null | undefined;
-}
-export type ListResultItemActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type ListResultItemActionsItemExplicitCacheControlValue = "on" | "off";
-export interface ListResultItemActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: ListResultItemActionsItemExplicitCacheControlId | null | undefined;
-  /** The status of Origin Cache Control. */
-  value?: ListResultItemActionsItemExplicitCacheControlValue | null | undefined;
-}
-export type ListResultItemActionsItemForwardingURLId = "forwarding_url";
-export type ListResultItemActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface ListResultItemActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: ListResultItemActionsItemForwardingURLValueStatusCode | null | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | null | undefined;
-}
-export interface ListResultItemActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: ListResultItemActionsItemForwardingURLId | null | undefined;
-  value?: ListResultItemActionsItemForwardingURLValue | null | undefined;
-}
-export type ListResultItemActionsItemHostHeaderOverrideId = "host_header_override";
-export interface ListResultItemActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: ListResultItemActionsItemHostHeaderOverrideId | null | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | null | undefined;
-}
-export type ListResultItemActionsItemIPGeolocationId = "ip_geolocation";
-export type ListResultItemActionsItemIPGeolocationValue = "on" | "off";
-export interface ListResultItemActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: ListResultItemActionsItemIPGeolocationId | null | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: ListResultItemActionsItemIPGeolocationValue | null | undefined;
-}
-export type ListResultItemActionsItemMirageId = "mirage";
-export type ListResultItemActionsItemMirageValue = "on" | "off";
-export interface ListResultItemActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: ListResultItemActionsItemMirageId | null | undefined;
-  /** The status of Mirage. */
-  value?: ListResultItemActionsItemMirageValue | null | undefined;
-}
-export type ListResultItemActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type ListResultItemActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface ListResultItemActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: ListResultItemActionsItemOpportunisticEncryptionId | null | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: ListResultItemActionsItemOpportunisticEncryptionValue | null | undefined;
-}
-export type ListResultItemActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type ListResultItemActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface ListResultItemActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: ListResultItemActionsItemOriginErrorPagePassThruId | null | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: ListResultItemActionsItemOriginErrorPagePassThruValue | null | undefined;
-}
-export type ListResultItemActionsItemPolishId = "polish";
-export type ListResultItemActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface ListResultItemActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: ListResultItemActionsItemPolishId | null | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: ListResultItemActionsItemPolishValue | null | undefined;
-}
-export type ListResultItemActionsItemResolveOverrideId = "resolve_override";
-export interface ListResultItemActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: ListResultItemActionsItemResolveOverrideId | null | undefined;
-  /** The origin address you want to override with. */
-  value?: string | null | undefined;
-}
-export type ListResultItemActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type ListResultItemActionsItemRespectStrongEtagValue = "on" | "off";
-export interface ListResultItemActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: ListResultItemActionsItemRespectStrongEtagId | null | undefined;
-  /** The status of Respect Strong ETags */
-  value?: ListResultItemActionsItemRespectStrongEtagValue | null | undefined;
-}
-export type ListResultItemActionsItemResponseBufferingId = "response_buffering";
-export type ListResultItemActionsItemResponseBufferingValue = "on" | "off";
-export interface ListResultItemActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: ListResultItemActionsItemResponseBufferingId | null | undefined;
-  /** The status of Response Buffering */
-  value?: ListResultItemActionsItemResponseBufferingValue | null | undefined;
-}
-export type ListResultItemActionsItemRocketLoaderId = "rocket_loader";
-export type ListResultItemActionsItemRocketLoaderValue = "on" | "off";
-export interface ListResultItemActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: ListResultItemActionsItemRocketLoaderId | null | undefined;
-  /** The status of Rocket Loader */
-  value?: ListResultItemActionsItemRocketLoaderValue | null | undefined;
-}
-export type ListResultItemActionsItemSecurityLevelId = "security_level";
-export type ListResultItemActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface ListResultItemActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: ListResultItemActionsItemSecurityLevelId | null | undefined;
-  value?: ListResultItemActionsItemSecurityLevelValue | null | undefined;
-}
-export type ListResultItemActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type ListResultItemActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface ListResultItemActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: ListResultItemActionsItemSortQueryStringForCacheId | null | undefined;
-  /** The status of Query String Sort */
-  value?: ListResultItemActionsItemSortQueryStringForCacheValue | null | undefined;
-}
-export type ListResultItemActionsItemSSLId = "ssl";
-export type ListResultItemActionsItemSSLValue =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-export interface ListResultItemActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: ListResultItemActionsItemSSLId | null | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: ListResultItemActionsItemSSLValue | null | undefined;
-}
-export type ListResultItemActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type ListResultItemActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface ListResultItemActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: ListResultItemActionsItemTrueClientIPHeaderId | null | undefined;
-  /** The status of True Client IP Header. */
-  value?: ListResultItemActionsItemTrueClientIPHeaderValue | null | undefined;
-}
-export type ListResultItemActionsItemWAFId = "waf";
-export type ListResultItemActionsItemWAFValue = "on" | "off";
-export interface ListResultItemActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: ListResultItemActionsItemWAFId | null | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: ListResultItemActionsItemWAFValue | null | undefined;
-}
-export type ListResultItemActionsItem =
-  | ListResultItemActionsItemAlwaysUseHTTPS
-  | ListResultItemActionsItemAutomaticHTTPSRewrites
-  | ListResultItemActionsItemBrowserCacheTTL
-  | ListResultItemActionsItemBrowserCheck
-  | ListResultItemActionsItemBypassCacheOnCookie
-  | ListResultItemActionsItemCacheByDeviceType
-  | ListResultItemActionsItemCacheDeceptionArmor
-  | ListResultItemActionsItemCacheKeyFields
-  | ListResultItemActionsItemCacheLevel
-  | ListResultItemActionsItemCacheOnCookie
-  | ListResultItemActionsItemCacheTTLByStatus
-  | ListResultItemActionsItemDisableApps
-  | ListResultItemActionsItemDisablePerformance
-  | ListResultItemActionsItemDisableSecurity
-  | ListResultItemActionsItemDisableZaraz
-  | ListResultItemActionsItemEdgeCacheTTL
-  | ListResultItemActionsItemEmailObfuscation
-  | ListResultItemActionsItemExplicitCacheControl
-  | ListResultItemActionsItemForwardingURL
-  | ListResultItemActionsItemHostHeaderOverride
-  | ListResultItemActionsItemIPGeolocation
-  | ListResultItemActionsItemMirage
-  | ListResultItemActionsItemOpportunisticEncryption
-  | ListResultItemActionsItemOriginErrorPagePassThru
-  | ListResultItemActionsItemPolish
-  | ListResultItemActionsItemResolveOverride
-  | ListResultItemActionsItemRespectStrongEtag
-  | ListResultItemActionsItemResponseBuffering
-  | ListResultItemActionsItemRocketLoader
-  | ListResultItemActionsItemSecurityLevel
-  | ListResultItemActionsItemSortQueryStringForCache
-  | ListResultItemActionsItemSSL
-  | ListResultItemActionsItemTrueClientIPHeader
-  | ListResultItemActionsItemWAF;
-export type ListResultItemActionsList = Array<ListResultItemActionsItem>;
-export type ListResultItemStatus = "active" | "disabled";
-export type ListResultItemTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface ListResultItemTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: ListResultItemTargetsItemConstraintOperator;
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type ListResultItemTargetsItemTarget = "url";
-export interface ListResultItemTargetsItem {
-  /** String constraint. */
-  constraint?: ListResultItemTargetsItemConstraint | null | undefined;
-  /** A target based on the URL of the request. */
-  target?: ListResultItemTargetsItemTarget | null | undefined;
-}
-export type ListResultItemTargetsList = Array<ListResultItemTargetsItem>;
-export interface ListResultItem {
-  /** Identifier. */
-  id: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: ListResultItemActionsList;
-  /** The timestamp of when the Page Rule was created. */
+export interface ZonesPageRule {
+  actions: ZonesActions;
   createdOn: string;
-  /** The timestamp of when the Page Rule was last modified. */
+  id: string;
   modifiedOn: string;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
-  /** The status of the Page Rule. */
-  status: ListResultItemStatus;
-  /** The rule targets to evaluate on each request. */
-  targets: ListResultItemTargetsList;
+  status: ZonesStatus;
+  targets: ZonesTargets;
 }
-export type ListResultList = Array<ListResultItem>;
-export type ListPageRulesResponse = ListResultList;
-export type EditRequestActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface EditRequestActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: EditRequestActionsItemAlwaysUseHTTPSId | (string & {}) | undefined;
-}
-export type EditRequestActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type EditRequestActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface EditRequestActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: EditRequestActionsItemAutomaticHTTPSRewritesId | (string & {}) | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: EditRequestActionsItemAutomaticHTTPSRewritesValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface EditRequestActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: EditRequestActionsItemBrowserCacheTTLId | (string & {}) | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | undefined;
-}
-export type EditRequestActionsItemBrowserCheckId = "browser_check";
-export type EditRequestActionsItemBrowserCheckValue = "on" | "off";
-export interface EditRequestActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: EditRequestActionsItemBrowserCheckId | (string & {}) | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: EditRequestActionsItemBrowserCheckValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface EditRequestActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: EditRequestActionsItemBypassCacheOnCookieId | (string & {}) | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | undefined;
-}
-export type EditRequestActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type EditRequestActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface EditRequestActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: EditRequestActionsItemCacheByDeviceTypeId | (string & {}) | undefined;
-  /** The status of Cache By Device Type. */
-  value?: EditRequestActionsItemCacheByDeviceTypeValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type EditRequestActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface EditRequestActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: EditRequestActionsItemCacheDeceptionArmorId | (string & {}) | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: EditRequestActionsItemCacheDeceptionArmorValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type EditRequestActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type EditRequestActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface EditRequestActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?: EditRequestActionsItemCacheKeyFieldsValueCookieCheckPresenceList | undefined;
-  /** A list of cookies to include. */
-  include?: EditRequestActionsItemCacheKeyFieldsValueCookieIncludeList | undefined;
-}
-export type EditRequestActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type EditRequestActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type EditRequestActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface EditRequestActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?: EditRequestActionsItemCacheKeyFieldsValueHeaderCheckPresenceList | undefined;
-  /** A list of headers to ignore. */
-  exclude?: EditRequestActionsItemCacheKeyFieldsValueHeaderExcludeList | undefined;
-  /** A list of headers to include. */
-  include?: EditRequestActionsItemCacheKeyFieldsValueHeaderIncludeList | undefined;
-}
-export type EditRequestActionsItemCacheKeyFieldsValueHost =
-  CreateRequestActionsItemCacheKeyFieldsValueHost;
-export type EditRequestActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type EditRequestActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type EditRequestActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | EditRequestActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | (string & {})
-  | EditRequestActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type EditRequestActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type EditRequestActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type EditRequestActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | EditRequestActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | (string & {})
-  | EditRequestActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface EditRequestActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: EditRequestActionsItemCacheKeyFieldsValueQueryStringExclude | undefined;
-  /** Include all query string parameters. */
-  include?: EditRequestActionsItemCacheKeyFieldsValueQueryStringInclude | undefined;
-}
-export type EditRequestActionsItemCacheKeyFieldsValueUser =
-  CreateRequestActionsItemCacheKeyFieldsValueUser;
-export interface EditRequestActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: EditRequestActionsItemCacheKeyFieldsValueCookie | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: EditRequestActionsItemCacheKeyFieldsValueHeader | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateRequestActionsItemCacheKeyFieldsValueHost | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: EditRequestActionsItemCacheKeyFieldsValueQueryString | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateRequestActionsItemCacheKeyFieldsValueUser | undefined;
-}
-export interface EditRequestActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: EditRequestActionsItemCacheKeyFieldsId | (string & {}) | undefined;
-  value?: EditRequestActionsItemCacheKeyFieldsValue | undefined;
-}
-export type EditRequestActionsItemCacheLevelId = "cache_level";
-export type EditRequestActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface EditRequestActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: EditRequestActionsItemCacheLevelId | (string & {}) | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: EditRequestActionsItemCacheLevelValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface EditRequestActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: EditRequestActionsItemCacheOnCookieId | (string & {}) | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | undefined;
-}
-export type EditRequestActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type EditRequestActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type EditRequestActionsItemCacheTTLByStatusValueValue =
-  | number
-  | EditRequestActionsItemCacheTTLByStatusValueValueCase0
-  | (string & {});
-export type EditRequestActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: EditRequestActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface EditRequestActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: EditRequestActionsItemCacheTTLByStatusId | (string & {}) | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: EditRequestActionsItemCacheTTLByStatusValueMap | undefined;
-}
-export type EditRequestActionsItemDisableAppsId = "disable_apps";
-export interface EditRequestActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: EditRequestActionsItemDisableAppsId | (string & {}) | undefined;
-}
-export type EditRequestActionsItemDisablePerformanceId = "disable_performance";
-export interface EditRequestActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: EditRequestActionsItemDisablePerformanceId | (string & {}) | undefined;
-}
-export type EditRequestActionsItemDisableSecurityId = "disable_security";
-export interface EditRequestActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: EditRequestActionsItemDisableSecurityId | (string & {}) | undefined;
-}
-export type EditRequestActionsItemDisableZarazId = "disable_zaraz";
-export interface EditRequestActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: EditRequestActionsItemDisableZarazId | (string & {}) | undefined;
-}
-export type EditRequestActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface EditRequestActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: EditRequestActionsItemEdgeCacheTTLId | (string & {}) | undefined;
-  value?: number | undefined;
-}
-export type EditRequestActionsItemEmailObfuscationId = "email_obfuscation";
-export type EditRequestActionsItemEmailObfuscationValue = "on" | "off";
-export interface EditRequestActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: EditRequestActionsItemEmailObfuscationId | (string & {}) | undefined;
-  /** The status of Email Obfuscation. */
-  value?: EditRequestActionsItemEmailObfuscationValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type EditRequestActionsItemExplicitCacheControlValue = "on" | "off";
-export interface EditRequestActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: EditRequestActionsItemExplicitCacheControlId | (string & {}) | undefined;
-  /** The status of Origin Cache Control. */
-  value?: EditRequestActionsItemExplicitCacheControlValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemForwardingURLId = "forwarding_url";
-export type EditRequestActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface EditRequestActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: EditRequestActionsItemForwardingURLValueStatusCode | (number & {}) | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | undefined;
-}
-export interface EditRequestActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: EditRequestActionsItemForwardingURLId | (string & {}) | undefined;
-  value?: EditRequestActionsItemForwardingURLValue | undefined;
-}
-export type EditRequestActionsItemHostHeaderOverrideId = "host_header_override";
-export interface EditRequestActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: EditRequestActionsItemHostHeaderOverrideId | (string & {}) | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | undefined;
-}
-export type EditRequestActionsItemIPGeolocationId = "ip_geolocation";
-export type EditRequestActionsItemIPGeolocationValue = "on" | "off";
-export interface EditRequestActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: EditRequestActionsItemIPGeolocationId | (string & {}) | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: EditRequestActionsItemIPGeolocationValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemMirageId = "mirage";
-export type EditRequestActionsItemMirageValue = "on" | "off";
-export interface EditRequestActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: EditRequestActionsItemMirageId | (string & {}) | undefined;
-  /** The status of Mirage. */
-  value?: EditRequestActionsItemMirageValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type EditRequestActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface EditRequestActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: EditRequestActionsItemOpportunisticEncryptionId | (string & {}) | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: EditRequestActionsItemOpportunisticEncryptionValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type EditRequestActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface EditRequestActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: EditRequestActionsItemOriginErrorPagePassThruId | (string & {}) | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: EditRequestActionsItemOriginErrorPagePassThruValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemPolishId = "polish";
-export type EditRequestActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface EditRequestActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: EditRequestActionsItemPolishId | (string & {}) | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: EditRequestActionsItemPolishValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemResolveOverrideId = "resolve_override";
-export interface EditRequestActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: EditRequestActionsItemResolveOverrideId | (string & {}) | undefined;
-  /** The origin address you want to override with. */
-  value?: string | undefined;
-}
-export type EditRequestActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type EditRequestActionsItemRespectStrongEtagValue = "on" | "off";
-export interface EditRequestActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: EditRequestActionsItemRespectStrongEtagId | (string & {}) | undefined;
-  /** The status of Respect Strong ETags */
-  value?: EditRequestActionsItemRespectStrongEtagValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemResponseBufferingId = "response_buffering";
-export type EditRequestActionsItemResponseBufferingValue = "on" | "off";
-export interface EditRequestActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: EditRequestActionsItemResponseBufferingId | (string & {}) | undefined;
-  /** The status of Response Buffering */
-  value?: EditRequestActionsItemResponseBufferingValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemRocketLoaderId = "rocket_loader";
-export type EditRequestActionsItemRocketLoaderValue = "on" | "off";
-export interface EditRequestActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: EditRequestActionsItemRocketLoaderId | (string & {}) | undefined;
-  /** The status of Rocket Loader */
-  value?: EditRequestActionsItemRocketLoaderValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemSecurityLevelId = "security_level";
-export type EditRequestActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface EditRequestActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: EditRequestActionsItemSecurityLevelId | (string & {}) | undefined;
-  value?: EditRequestActionsItemSecurityLevelValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type EditRequestActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface EditRequestActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: EditRequestActionsItemSortQueryStringForCacheId | (string & {}) | undefined;
-  /** The status of Query String Sort */
-  value?: EditRequestActionsItemSortQueryStringForCacheValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemSSLId = "ssl";
-export type EditRequestActionsItemSSLValue = "off" | "flexible" | "full" | "strict" | "origin_pull";
-export interface EditRequestActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: EditRequestActionsItemSSLId | (string & {}) | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: EditRequestActionsItemSSLValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type EditRequestActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface EditRequestActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: EditRequestActionsItemTrueClientIPHeaderId | (string & {}) | undefined;
-  /** The status of True Client IP Header. */
-  value?: EditRequestActionsItemTrueClientIPHeaderValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItemWAFId = "waf";
-export type EditRequestActionsItemWAFValue = "on" | "off";
-export interface EditRequestActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: EditRequestActionsItemWAFId | (string & {}) | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: EditRequestActionsItemWAFValue | (string & {}) | undefined;
-}
-export type EditRequestActionsItem =
-  | EditRequestActionsItemAlwaysUseHTTPS
-  | EditRequestActionsItemAutomaticHTTPSRewrites
-  | EditRequestActionsItemBrowserCacheTTL
-  | EditRequestActionsItemBrowserCheck
-  | EditRequestActionsItemBypassCacheOnCookie
-  | EditRequestActionsItemCacheByDeviceType
-  | EditRequestActionsItemCacheDeceptionArmor
-  | EditRequestActionsItemCacheKeyFields
-  | EditRequestActionsItemCacheLevel
-  | EditRequestActionsItemCacheOnCookie
-  | EditRequestActionsItemCacheTTLByStatus
-  | EditRequestActionsItemDisableApps
-  | EditRequestActionsItemDisablePerformance
-  | EditRequestActionsItemDisableSecurity
-  | EditRequestActionsItemDisableZaraz
-  | EditRequestActionsItemEdgeCacheTTL
-  | EditRequestActionsItemEmailObfuscation
-  | EditRequestActionsItemExplicitCacheControl
-  | EditRequestActionsItemForwardingURL
-  | EditRequestActionsItemHostHeaderOverride
-  | EditRequestActionsItemIPGeolocation
-  | EditRequestActionsItemMirage
-  | EditRequestActionsItemOpportunisticEncryption
-  | EditRequestActionsItemOriginErrorPagePassThru
-  | EditRequestActionsItemPolish
-  | EditRequestActionsItemResolveOverride
-  | EditRequestActionsItemRespectStrongEtag
-  | EditRequestActionsItemResponseBuffering
-  | EditRequestActionsItemRocketLoader
-  | EditRequestActionsItemSecurityLevel
-  | EditRequestActionsItemSortQueryStringForCache
-  | EditRequestActionsItemSSL
-  | EditRequestActionsItemTrueClientIPHeader
-  | EditRequestActionsItemWAF;
-export type EditRequestActionsList = Array<EditRequestActionsItem>;
-export type EditRequestStatus = "active" | "disabled";
-export type EditRequestTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface EditRequestTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: EditRequestTargetsItemConstraintOperator | (string & {});
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type EditRequestTargetsItemTarget = "url";
-export interface EditRequestTargetsItem {
-  /** String constraint. */
-  constraint?: EditRequestTargetsItemConstraint | undefined;
-  /** A target based on the URL of the request. */
-  target?: EditRequestTargetsItemTarget | (string & {}) | undefined;
-}
-export type EditRequestTargetsList = Array<EditRequestTargetsItem>;
+export type ListPageRulesResponseBodyList = Array<ZonesPageRule>;
+export type ListPageRulesResponse = ListPageRulesResponseBodyList;
 export interface PatchPageRuleRequest {
   /** Identifier. */
   zoneId: string;
   /** Identifier. */
   pageruleId: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions?: EditRequestActionsList | undefined;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
+  actions?: ZonesActions | undefined;
   priority?: number | undefined;
-  /** The status of the Page Rule. */
-  status?: EditRequestStatus | (string & {}) | undefined;
-  /** The rule targets to evaluate on each request. */
-  targets?: EditRequestTargetsList | undefined;
+  status?: ZonesStatus | (string & {}) | undefined;
+  targets?: ZonesTargets | undefined;
 }
-export type EditResponseActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface EditResponseActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: EditResponseActionsItemAlwaysUseHTTPSId | null | undefined;
-}
-export type EditResponseActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type EditResponseActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface EditResponseActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: EditResponseActionsItemAutomaticHTTPSRewritesId | null | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: EditResponseActionsItemAutomaticHTTPSRewritesValue | null | undefined;
-}
-export type EditResponseActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface EditResponseActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: EditResponseActionsItemBrowserCacheTTLId | null | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | null | undefined;
-}
-export type EditResponseActionsItemBrowserCheckId = "browser_check";
-export type EditResponseActionsItemBrowserCheckValue = "on" | "off";
-export interface EditResponseActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: EditResponseActionsItemBrowserCheckId | null | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: EditResponseActionsItemBrowserCheckValue | null | undefined;
-}
-export type EditResponseActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface EditResponseActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: EditResponseActionsItemBypassCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | null | undefined;
-}
-export type EditResponseActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type EditResponseActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface EditResponseActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: EditResponseActionsItemCacheByDeviceTypeId | null | undefined;
-  /** The status of Cache By Device Type. */
-  value?: EditResponseActionsItemCacheByDeviceTypeValue | null | undefined;
-}
-export type EditResponseActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type EditResponseActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface EditResponseActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: EditResponseActionsItemCacheDeceptionArmorId | null | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: EditResponseActionsItemCacheDeceptionArmorValue | null | undefined;
-}
-export type EditResponseActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type EditResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type EditResponseActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface EditResponseActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | EditResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList
-    | null
-    | undefined;
-  /** A list of cookies to include. */
-  include?: EditResponseActionsItemCacheKeyFieldsValueCookieIncludeList | null | undefined;
-}
-export type EditResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type EditResponseActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type EditResponseActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface EditResponseActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | EditResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList
-    | null
-    | undefined;
-  /** A list of headers to ignore. */
-  exclude?: EditResponseActionsItemCacheKeyFieldsValueHeaderExcludeList | null | undefined;
-  /** A list of headers to include. */
-  include?: EditResponseActionsItemCacheKeyFieldsValueHeaderIncludeList | null | undefined;
-}
-export type EditResponseActionsItemCacheKeyFieldsValueHost =
-  CreateResponseActionsItemCacheKeyFieldsValueHost;
-export type EditResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type EditResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type EditResponseActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | EditResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | EditResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type EditResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type EditResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type EditResponseActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | EditResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | EditResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface EditResponseActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: EditResponseActionsItemCacheKeyFieldsValueQueryStringExclude | null | undefined;
-  /** Include all query string parameters. */
-  include?: EditResponseActionsItemCacheKeyFieldsValueQueryStringInclude | null | undefined;
-}
-export type EditResponseActionsItemCacheKeyFieldsValueUser =
-  CreateResponseActionsItemCacheKeyFieldsValueUser;
-export interface EditResponseActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: EditResponseActionsItemCacheKeyFieldsValueCookie | null | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: EditResponseActionsItemCacheKeyFieldsValueHeader | null | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateResponseActionsItemCacheKeyFieldsValueHost | null | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: EditResponseActionsItemCacheKeyFieldsValueQueryString | null | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateResponseActionsItemCacheKeyFieldsValueUser | null | undefined;
-}
-export interface EditResponseActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: EditResponseActionsItemCacheKeyFieldsId | null | undefined;
-  value?: EditResponseActionsItemCacheKeyFieldsValue | null | undefined;
-}
-export type EditResponseActionsItemCacheLevelId = "cache_level";
-export type EditResponseActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface EditResponseActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: EditResponseActionsItemCacheLevelId | null | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: EditResponseActionsItemCacheLevelValue | null | undefined;
-}
-export type EditResponseActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface EditResponseActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: EditResponseActionsItemCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | null | undefined;
-}
-export type EditResponseActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type EditResponseActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type EditResponseActionsItemCacheTTLByStatusValueValue =
-  | number
-  | EditResponseActionsItemCacheTTLByStatusValueValueCase0;
-export type EditResponseActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: EditResponseActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface EditResponseActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: EditResponseActionsItemCacheTTLByStatusId | null | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: EditResponseActionsItemCacheTTLByStatusValueMap | null | undefined;
-}
-export type EditResponseActionsItemDisableAppsId = "disable_apps";
-export interface EditResponseActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: EditResponseActionsItemDisableAppsId | null | undefined;
-}
-export type EditResponseActionsItemDisablePerformanceId = "disable_performance";
-export interface EditResponseActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: EditResponseActionsItemDisablePerformanceId | null | undefined;
-}
-export type EditResponseActionsItemDisableSecurityId = "disable_security";
-export interface EditResponseActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: EditResponseActionsItemDisableSecurityId | null | undefined;
-}
-export type EditResponseActionsItemDisableZarazId = "disable_zaraz";
-export interface EditResponseActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: EditResponseActionsItemDisableZarazId | null | undefined;
-}
-export type EditResponseActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface EditResponseActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: EditResponseActionsItemEdgeCacheTTLId | null | undefined;
-  value?: number | null | undefined;
-}
-export type EditResponseActionsItemEmailObfuscationId = "email_obfuscation";
-export type EditResponseActionsItemEmailObfuscationValue = "on" | "off";
-export interface EditResponseActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: EditResponseActionsItemEmailObfuscationId | null | undefined;
-  /** The status of Email Obfuscation. */
-  value?: EditResponseActionsItemEmailObfuscationValue | null | undefined;
-}
-export type EditResponseActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type EditResponseActionsItemExplicitCacheControlValue = "on" | "off";
-export interface EditResponseActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: EditResponseActionsItemExplicitCacheControlId | null | undefined;
-  /** The status of Origin Cache Control. */
-  value?: EditResponseActionsItemExplicitCacheControlValue | null | undefined;
-}
-export type EditResponseActionsItemForwardingURLId = "forwarding_url";
-export type EditResponseActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface EditResponseActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: EditResponseActionsItemForwardingURLValueStatusCode | null | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | null | undefined;
-}
-export interface EditResponseActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: EditResponseActionsItemForwardingURLId | null | undefined;
-  value?: EditResponseActionsItemForwardingURLValue | null | undefined;
-}
-export type EditResponseActionsItemHostHeaderOverrideId = "host_header_override";
-export interface EditResponseActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: EditResponseActionsItemHostHeaderOverrideId | null | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | null | undefined;
-}
-export type EditResponseActionsItemIPGeolocationId = "ip_geolocation";
-export type EditResponseActionsItemIPGeolocationValue = "on" | "off";
-export interface EditResponseActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: EditResponseActionsItemIPGeolocationId | null | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: EditResponseActionsItemIPGeolocationValue | null | undefined;
-}
-export type EditResponseActionsItemMirageId = "mirage";
-export type EditResponseActionsItemMirageValue = "on" | "off";
-export interface EditResponseActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: EditResponseActionsItemMirageId | null | undefined;
-  /** The status of Mirage. */
-  value?: EditResponseActionsItemMirageValue | null | undefined;
-}
-export type EditResponseActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type EditResponseActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface EditResponseActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: EditResponseActionsItemOpportunisticEncryptionId | null | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: EditResponseActionsItemOpportunisticEncryptionValue | null | undefined;
-}
-export type EditResponseActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type EditResponseActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface EditResponseActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: EditResponseActionsItemOriginErrorPagePassThruId | null | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: EditResponseActionsItemOriginErrorPagePassThruValue | null | undefined;
-}
-export type EditResponseActionsItemPolishId = "polish";
-export type EditResponseActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface EditResponseActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: EditResponseActionsItemPolishId | null | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: EditResponseActionsItemPolishValue | null | undefined;
-}
-export type EditResponseActionsItemResolveOverrideId = "resolve_override";
-export interface EditResponseActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: EditResponseActionsItemResolveOverrideId | null | undefined;
-  /** The origin address you want to override with. */
-  value?: string | null | undefined;
-}
-export type EditResponseActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type EditResponseActionsItemRespectStrongEtagValue = "on" | "off";
-export interface EditResponseActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: EditResponseActionsItemRespectStrongEtagId | null | undefined;
-  /** The status of Respect Strong ETags */
-  value?: EditResponseActionsItemRespectStrongEtagValue | null | undefined;
-}
-export type EditResponseActionsItemResponseBufferingId = "response_buffering";
-export type EditResponseActionsItemResponseBufferingValue = "on" | "off";
-export interface EditResponseActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: EditResponseActionsItemResponseBufferingId | null | undefined;
-  /** The status of Response Buffering */
-  value?: EditResponseActionsItemResponseBufferingValue | null | undefined;
-}
-export type EditResponseActionsItemRocketLoaderId = "rocket_loader";
-export type EditResponseActionsItemRocketLoaderValue = "on" | "off";
-export interface EditResponseActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: EditResponseActionsItemRocketLoaderId | null | undefined;
-  /** The status of Rocket Loader */
-  value?: EditResponseActionsItemRocketLoaderValue | null | undefined;
-}
-export type EditResponseActionsItemSecurityLevelId = "security_level";
-export type EditResponseActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface EditResponseActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: EditResponseActionsItemSecurityLevelId | null | undefined;
-  value?: EditResponseActionsItemSecurityLevelValue | null | undefined;
-}
-export type EditResponseActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type EditResponseActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface EditResponseActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: EditResponseActionsItemSortQueryStringForCacheId | null | undefined;
-  /** The status of Query String Sort */
-  value?: EditResponseActionsItemSortQueryStringForCacheValue | null | undefined;
-}
-export type EditResponseActionsItemSSLId = "ssl";
-export type EditResponseActionsItemSSLValue =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-export interface EditResponseActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: EditResponseActionsItemSSLId | null | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: EditResponseActionsItemSSLValue | null | undefined;
-}
-export type EditResponseActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type EditResponseActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface EditResponseActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: EditResponseActionsItemTrueClientIPHeaderId | null | undefined;
-  /** The status of True Client IP Header. */
-  value?: EditResponseActionsItemTrueClientIPHeaderValue | null | undefined;
-}
-export type EditResponseActionsItemWAFId = "waf";
-export type EditResponseActionsItemWAFValue = "on" | "off";
-export interface EditResponseActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: EditResponseActionsItemWAFId | null | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: EditResponseActionsItemWAFValue | null | undefined;
-}
-export type EditResponseActionsItem =
-  | EditResponseActionsItemAlwaysUseHTTPS
-  | EditResponseActionsItemAutomaticHTTPSRewrites
-  | EditResponseActionsItemBrowserCacheTTL
-  | EditResponseActionsItemBrowserCheck
-  | EditResponseActionsItemBypassCacheOnCookie
-  | EditResponseActionsItemCacheByDeviceType
-  | EditResponseActionsItemCacheDeceptionArmor
-  | EditResponseActionsItemCacheKeyFields
-  | EditResponseActionsItemCacheLevel
-  | EditResponseActionsItemCacheOnCookie
-  | EditResponseActionsItemCacheTTLByStatus
-  | EditResponseActionsItemDisableApps
-  | EditResponseActionsItemDisablePerformance
-  | EditResponseActionsItemDisableSecurity
-  | EditResponseActionsItemDisableZaraz
-  | EditResponseActionsItemEdgeCacheTTL
-  | EditResponseActionsItemEmailObfuscation
-  | EditResponseActionsItemExplicitCacheControl
-  | EditResponseActionsItemForwardingURL
-  | EditResponseActionsItemHostHeaderOverride
-  | EditResponseActionsItemIPGeolocation
-  | EditResponseActionsItemMirage
-  | EditResponseActionsItemOpportunisticEncryption
-  | EditResponseActionsItemOriginErrorPagePassThru
-  | EditResponseActionsItemPolish
-  | EditResponseActionsItemResolveOverride
-  | EditResponseActionsItemRespectStrongEtag
-  | EditResponseActionsItemResponseBuffering
-  | EditResponseActionsItemRocketLoader
-  | EditResponseActionsItemSecurityLevel
-  | EditResponseActionsItemSortQueryStringForCache
-  | EditResponseActionsItemSSL
-  | EditResponseActionsItemTrueClientIPHeader
-  | EditResponseActionsItemWAF;
-export type EditResponseActionsList = Array<EditResponseActionsItem>;
-export type EditResponseStatus = "active" | "disabled";
-export type EditResponseTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface EditResponseTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: EditResponseTargetsItemConstraintOperator;
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type EditResponseTargetsItemTarget = "url";
-export interface EditResponseTargetsItem {
-  /** String constraint. */
-  constraint?: EditResponseTargetsItemConstraint | null | undefined;
-  /** A target based on the URL of the request. */
-  target?: EditResponseTargetsItemTarget | null | undefined;
-}
-export type EditResponseTargetsList = Array<EditResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchPageRuleResponse {
-  /** Identifier. */
-  id: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: EditResponseActionsList;
-  /** The timestamp of when the Page Rule was created. */
+  actions: ZonesActions;
   createdOn: string;
-  /** The timestamp of when the Page Rule was last modified. */
+  id: string;
   modifiedOn: string;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
-  /** The status of the Page Rule. */
-  status: EditResponseStatus;
-  /** The rule targets to evaluate on each request. */
-  targets: EditResponseTargetsList;
+  status: ZonesStatus;
+  targets: ZonesTargets;
 }
-export type UpdateRequestActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface UpdateRequestActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: UpdateRequestActionsItemAlwaysUseHTTPSId | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type UpdateRequestActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface UpdateRequestActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: UpdateRequestActionsItemAutomaticHTTPSRewritesId | (string & {}) | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: UpdateRequestActionsItemAutomaticHTTPSRewritesValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface UpdateRequestActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: UpdateRequestActionsItemBrowserCacheTTLId | (string & {}) | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | undefined;
-}
-export type UpdateRequestActionsItemBrowserCheckId = "browser_check";
-export type UpdateRequestActionsItemBrowserCheckValue = "on" | "off";
-export interface UpdateRequestActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: UpdateRequestActionsItemBrowserCheckId | (string & {}) | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: UpdateRequestActionsItemBrowserCheckValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface UpdateRequestActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: UpdateRequestActionsItemBypassCacheOnCookieId | (string & {}) | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | undefined;
-}
-export type UpdateRequestActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type UpdateRequestActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface UpdateRequestActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: UpdateRequestActionsItemCacheByDeviceTypeId | (string & {}) | undefined;
-  /** The status of Cache By Device Type. */
-  value?: UpdateRequestActionsItemCacheByDeviceTypeValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type UpdateRequestActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface UpdateRequestActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: UpdateRequestActionsItemCacheDeceptionArmorId | (string & {}) | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: UpdateRequestActionsItemCacheDeceptionArmorValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type UpdateRequestActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type UpdateRequestActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface UpdateRequestActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?: UpdateRequestActionsItemCacheKeyFieldsValueCookieCheckPresenceList | undefined;
-  /** A list of cookies to include. */
-  include?: UpdateRequestActionsItemCacheKeyFieldsValueCookieIncludeList | undefined;
-}
-export type UpdateRequestActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type UpdateRequestActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type UpdateRequestActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface UpdateRequestActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?: UpdateRequestActionsItemCacheKeyFieldsValueHeaderCheckPresenceList | undefined;
-  /** A list of headers to ignore. */
-  exclude?: UpdateRequestActionsItemCacheKeyFieldsValueHeaderExcludeList | undefined;
-  /** A list of headers to include. */
-  include?: UpdateRequestActionsItemCacheKeyFieldsValueHeaderIncludeList | undefined;
-}
-export type UpdateRequestActionsItemCacheKeyFieldsValueHost =
-  CreateRequestActionsItemCacheKeyFieldsValueHost;
-export type UpdateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type UpdateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type UpdateRequestActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | UpdateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | (string & {})
-  | UpdateRequestActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type UpdateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type UpdateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type UpdateRequestActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | UpdateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | (string & {})
-  | UpdateRequestActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface UpdateRequestActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: UpdateRequestActionsItemCacheKeyFieldsValueQueryStringExclude | undefined;
-  /** Include all query string parameters. */
-  include?: UpdateRequestActionsItemCacheKeyFieldsValueQueryStringInclude | undefined;
-}
-export type UpdateRequestActionsItemCacheKeyFieldsValueUser =
-  CreateRequestActionsItemCacheKeyFieldsValueUser;
-export interface UpdateRequestActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: UpdateRequestActionsItemCacheKeyFieldsValueCookie | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: UpdateRequestActionsItemCacheKeyFieldsValueHeader | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateRequestActionsItemCacheKeyFieldsValueHost | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: UpdateRequestActionsItemCacheKeyFieldsValueQueryString | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateRequestActionsItemCacheKeyFieldsValueUser | undefined;
-}
-export interface UpdateRequestActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: UpdateRequestActionsItemCacheKeyFieldsId | (string & {}) | undefined;
-  value?: UpdateRequestActionsItemCacheKeyFieldsValue | undefined;
-}
-export type UpdateRequestActionsItemCacheLevelId = "cache_level";
-export type UpdateRequestActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface UpdateRequestActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: UpdateRequestActionsItemCacheLevelId | (string & {}) | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: UpdateRequestActionsItemCacheLevelValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface UpdateRequestActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: UpdateRequestActionsItemCacheOnCookieId | (string & {}) | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | undefined;
-}
-export type UpdateRequestActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type UpdateRequestActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type UpdateRequestActionsItemCacheTTLByStatusValueValue =
-  | number
-  | UpdateRequestActionsItemCacheTTLByStatusValueValueCase0
-  | (string & {});
-export type UpdateRequestActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: UpdateRequestActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface UpdateRequestActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: UpdateRequestActionsItemCacheTTLByStatusId | (string & {}) | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: UpdateRequestActionsItemCacheTTLByStatusValueMap | undefined;
-}
-export type UpdateRequestActionsItemDisableAppsId = "disable_apps";
-export interface UpdateRequestActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: UpdateRequestActionsItemDisableAppsId | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemDisablePerformanceId = "disable_performance";
-export interface UpdateRequestActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: UpdateRequestActionsItemDisablePerformanceId | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemDisableSecurityId = "disable_security";
-export interface UpdateRequestActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: UpdateRequestActionsItemDisableSecurityId | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemDisableZarazId = "disable_zaraz";
-export interface UpdateRequestActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: UpdateRequestActionsItemDisableZarazId | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface UpdateRequestActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: UpdateRequestActionsItemEdgeCacheTTLId | (string & {}) | undefined;
-  value?: number | undefined;
-}
-export type UpdateRequestActionsItemEmailObfuscationId = "email_obfuscation";
-export type UpdateRequestActionsItemEmailObfuscationValue = "on" | "off";
-export interface UpdateRequestActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: UpdateRequestActionsItemEmailObfuscationId | (string & {}) | undefined;
-  /** The status of Email Obfuscation. */
-  value?: UpdateRequestActionsItemEmailObfuscationValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type UpdateRequestActionsItemExplicitCacheControlValue = "on" | "off";
-export interface UpdateRequestActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: UpdateRequestActionsItemExplicitCacheControlId | (string & {}) | undefined;
-  /** The status of Origin Cache Control. */
-  value?: UpdateRequestActionsItemExplicitCacheControlValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemForwardingURLId = "forwarding_url";
-export type UpdateRequestActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface UpdateRequestActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: UpdateRequestActionsItemForwardingURLValueStatusCode | (number & {}) | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | undefined;
-}
-export interface UpdateRequestActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: UpdateRequestActionsItemForwardingURLId | (string & {}) | undefined;
-  value?: UpdateRequestActionsItemForwardingURLValue | undefined;
-}
-export type UpdateRequestActionsItemHostHeaderOverrideId = "host_header_override";
-export interface UpdateRequestActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: UpdateRequestActionsItemHostHeaderOverrideId | (string & {}) | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | undefined;
-}
-export type UpdateRequestActionsItemIPGeolocationId = "ip_geolocation";
-export type UpdateRequestActionsItemIPGeolocationValue = "on" | "off";
-export interface UpdateRequestActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: UpdateRequestActionsItemIPGeolocationId | (string & {}) | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: UpdateRequestActionsItemIPGeolocationValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemMirageId = "mirage";
-export type UpdateRequestActionsItemMirageValue = "on" | "off";
-export interface UpdateRequestActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: UpdateRequestActionsItemMirageId | (string & {}) | undefined;
-  /** The status of Mirage. */
-  value?: UpdateRequestActionsItemMirageValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type UpdateRequestActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface UpdateRequestActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: UpdateRequestActionsItemOpportunisticEncryptionId | (string & {}) | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: UpdateRequestActionsItemOpportunisticEncryptionValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type UpdateRequestActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface UpdateRequestActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: UpdateRequestActionsItemOriginErrorPagePassThruId | (string & {}) | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: UpdateRequestActionsItemOriginErrorPagePassThruValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemPolishId = "polish";
-export type UpdateRequestActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface UpdateRequestActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: UpdateRequestActionsItemPolishId | (string & {}) | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: UpdateRequestActionsItemPolishValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemResolveOverrideId = "resolve_override";
-export interface UpdateRequestActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: UpdateRequestActionsItemResolveOverrideId | (string & {}) | undefined;
-  /** The origin address you want to override with. */
-  value?: string | undefined;
-}
-export type UpdateRequestActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type UpdateRequestActionsItemRespectStrongEtagValue = "on" | "off";
-export interface UpdateRequestActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: UpdateRequestActionsItemRespectStrongEtagId | (string & {}) | undefined;
-  /** The status of Respect Strong ETags */
-  value?: UpdateRequestActionsItemRespectStrongEtagValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemResponseBufferingId = "response_buffering";
-export type UpdateRequestActionsItemResponseBufferingValue = "on" | "off";
-export interface UpdateRequestActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: UpdateRequestActionsItemResponseBufferingId | (string & {}) | undefined;
-  /** The status of Response Buffering */
-  value?: UpdateRequestActionsItemResponseBufferingValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemRocketLoaderId = "rocket_loader";
-export type UpdateRequestActionsItemRocketLoaderValue = "on" | "off";
-export interface UpdateRequestActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: UpdateRequestActionsItemRocketLoaderId | (string & {}) | undefined;
-  /** The status of Rocket Loader */
-  value?: UpdateRequestActionsItemRocketLoaderValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemSecurityLevelId = "security_level";
-export type UpdateRequestActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface UpdateRequestActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: UpdateRequestActionsItemSecurityLevelId | (string & {}) | undefined;
-  value?: UpdateRequestActionsItemSecurityLevelValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type UpdateRequestActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface UpdateRequestActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: UpdateRequestActionsItemSortQueryStringForCacheId | (string & {}) | undefined;
-  /** The status of Query String Sort */
-  value?: UpdateRequestActionsItemSortQueryStringForCacheValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemSSLId = "ssl";
-export type UpdateRequestActionsItemSSLValue =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-export interface UpdateRequestActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: UpdateRequestActionsItemSSLId | (string & {}) | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: UpdateRequestActionsItemSSLValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type UpdateRequestActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface UpdateRequestActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: UpdateRequestActionsItemTrueClientIPHeaderId | (string & {}) | undefined;
-  /** The status of True Client IP Header. */
-  value?: UpdateRequestActionsItemTrueClientIPHeaderValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItemWAFId = "waf";
-export type UpdateRequestActionsItemWAFValue = "on" | "off";
-export interface UpdateRequestActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: UpdateRequestActionsItemWAFId | (string & {}) | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: UpdateRequestActionsItemWAFValue | (string & {}) | undefined;
-}
-export type UpdateRequestActionsItem =
-  | UpdateRequestActionsItemAlwaysUseHTTPS
-  | UpdateRequestActionsItemAutomaticHTTPSRewrites
-  | UpdateRequestActionsItemBrowserCacheTTL
-  | UpdateRequestActionsItemBrowserCheck
-  | UpdateRequestActionsItemBypassCacheOnCookie
-  | UpdateRequestActionsItemCacheByDeviceType
-  | UpdateRequestActionsItemCacheDeceptionArmor
-  | UpdateRequestActionsItemCacheKeyFields
-  | UpdateRequestActionsItemCacheLevel
-  | UpdateRequestActionsItemCacheOnCookie
-  | UpdateRequestActionsItemCacheTTLByStatus
-  | UpdateRequestActionsItemDisableApps
-  | UpdateRequestActionsItemDisablePerformance
-  | UpdateRequestActionsItemDisableSecurity
-  | UpdateRequestActionsItemDisableZaraz
-  | UpdateRequestActionsItemEdgeCacheTTL
-  | UpdateRequestActionsItemEmailObfuscation
-  | UpdateRequestActionsItemExplicitCacheControl
-  | UpdateRequestActionsItemForwardingURL
-  | UpdateRequestActionsItemHostHeaderOverride
-  | UpdateRequestActionsItemIPGeolocation
-  | UpdateRequestActionsItemMirage
-  | UpdateRequestActionsItemOpportunisticEncryption
-  | UpdateRequestActionsItemOriginErrorPagePassThru
-  | UpdateRequestActionsItemPolish
-  | UpdateRequestActionsItemResolveOverride
-  | UpdateRequestActionsItemRespectStrongEtag
-  | UpdateRequestActionsItemResponseBuffering
-  | UpdateRequestActionsItemRocketLoader
-  | UpdateRequestActionsItemSecurityLevel
-  | UpdateRequestActionsItemSortQueryStringForCache
-  | UpdateRequestActionsItemSSL
-  | UpdateRequestActionsItemTrueClientIPHeader
-  | UpdateRequestActionsItemWAF;
-export type UpdateRequestActionsList = Array<UpdateRequestActionsItem>;
-export type UpdateRequestTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface UpdateRequestTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: UpdateRequestTargetsItemConstraintOperator | (string & {});
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type UpdateRequestTargetsItemTarget = "url";
-export interface UpdateRequestTargetsItem {
-  /** String constraint. */
-  constraint?: UpdateRequestTargetsItemConstraint | undefined;
-  /** A target based on the URL of the request. */
-  target?: UpdateRequestTargetsItemTarget | (string & {}) | undefined;
-}
-export type UpdateRequestTargetsList = Array<UpdateRequestTargetsItem>;
-export type UpdateRequestStatus = "active" | "disabled";
 export interface UpdatePageRuleRequest {
   /** Identifier. */
   zoneId: string;
   /** Identifier. */
   pageruleId: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: UpdateRequestActionsList;
-  /** The rule targets to evaluate on each request. */
-  targets: UpdateRequestTargetsList;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
+  actions: ZonesActions;
   priority?: number | undefined;
-  /** The status of the Page Rule. */
-  status?: UpdateRequestStatus | (string & {}) | undefined;
+  status?: ZonesStatus | (string & {}) | undefined;
+  targets: ZonesTargets;
 }
-export type UpdateResponseActionsItemAlwaysUseHTTPSId = "always_use_https";
-export interface UpdateResponseActionsItemAlwaysUseHTTPS {
-  /** If enabled, any `http://`` URL is converted to` https://` through a 301 redirect. */
-  id?: UpdateResponseActionsItemAlwaysUseHTTPSId | null | undefined;
-}
-export type UpdateResponseActionsItemAutomaticHTTPSRewritesId = "automatic_https_rewrites";
-export type UpdateResponseActionsItemAutomaticHTTPSRewritesValue = "on" | "off";
-export interface UpdateResponseActionsItemAutomaticHTTPSRewrites {
-  /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: UpdateResponseActionsItemAutomaticHTTPSRewritesId | null | undefined;
-  /** The status of Automatic HTTPS Rewrites. */
-  value?: UpdateResponseActionsItemAutomaticHTTPSRewritesValue | null | undefined;
-}
-export type UpdateResponseActionsItemBrowserCacheTTLId = "browser_cache_ttl";
-export interface UpdateResponseActionsItemBrowserCacheTTL {
-  /** Control how long resources cached by client browsers remain valid. */
-  id?: UpdateResponseActionsItemBrowserCacheTTLId | null | undefined;
-  /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
-  value?: number | null | undefined;
-}
-export type UpdateResponseActionsItemBrowserCheckId = "browser_check";
-export type UpdateResponseActionsItemBrowserCheckValue = "on" | "off";
-export interface UpdateResponseActionsItemBrowserCheck {
-  /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: UpdateResponseActionsItemBrowserCheckId | null | undefined;
-  /** The status of Browser Integrity Check. */
-  value?: UpdateResponseActionsItemBrowserCheckValue | null | undefined;
-}
-export type UpdateResponseActionsItemBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface UpdateResponseActionsItemBypassCacheOnCookie {
-  /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: UpdateResponseActionsItemBypassCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
-  value?: string | null | undefined;
-}
-export type UpdateResponseActionsItemCacheByDeviceTypeId = "cache_by_device_type";
-export type UpdateResponseActionsItemCacheByDeviceTypeValue = "on" | "off";
-export interface UpdateResponseActionsItemCacheByDeviceType {
-  /** Separate cached content based on the visitor's device type. */
-  id?: UpdateResponseActionsItemCacheByDeviceTypeId | null | undefined;
-  /** The status of Cache By Device Type. */
-  value?: UpdateResponseActionsItemCacheByDeviceTypeValue | null | undefined;
-}
-export type UpdateResponseActionsItemCacheDeceptionArmorId = "cache_deception_armor";
-export type UpdateResponseActionsItemCacheDeceptionArmorValue = "on" | "off";
-export interface UpdateResponseActionsItemCacheDeceptionArmor {
-  /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: UpdateResponseActionsItemCacheDeceptionArmorId | null | undefined;
-  /** The status of Cache Deception Armor. */
-  value?: UpdateResponseActionsItemCacheDeceptionArmorValue | null | undefined;
-}
-export type UpdateResponseActionsItemCacheKeyFieldsId = "cache_key_fields";
-export type UpdateResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
-export type UpdateResponseActionsItemCacheKeyFieldsValueCookieIncludeList = Array<string>;
-export interface UpdateResponseActionsItemCacheKeyFieldsValueCookie {
-  /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | UpdateResponseActionsItemCacheKeyFieldsValueCookieCheckPresenceList
-    | null
-    | undefined;
-  /** A list of cookies to include. */
-  include?: UpdateResponseActionsItemCacheKeyFieldsValueCookieIncludeList | null | undefined;
-}
-export type UpdateResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
-export type UpdateResponseActionsItemCacheKeyFieldsValueHeaderExcludeList = Array<string>;
-export type UpdateResponseActionsItemCacheKeyFieldsValueHeaderIncludeList = Array<string>;
-export interface UpdateResponseActionsItemCacheKeyFieldsValueHeader {
-  /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?:
-    | UpdateResponseActionsItemCacheKeyFieldsValueHeaderCheckPresenceList
-    | null
-    | undefined;
-  /** A list of headers to ignore. */
-  exclude?: UpdateResponseActionsItemCacheKeyFieldsValueHeaderExcludeList | null | undefined;
-  /** A list of headers to include. */
-  include?: UpdateResponseActionsItemCacheKeyFieldsValueHeaderIncludeList | null | undefined;
-}
-export type UpdateResponseActionsItemCacheKeyFieldsValueHost =
-  CreateResponseActionsItemCacheKeyFieldsValueHost;
-export type UpdateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum = "*";
-export type UpdateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type UpdateResponseActionsItemCacheKeyFieldsValueQueryStringExclude =
-  | UpdateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeEnum
-  | UpdateResponseActionsItemCacheKeyFieldsValueQueryStringExcludeCase1List;
-export type UpdateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum = "*";
-export type UpdateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type UpdateResponseActionsItemCacheKeyFieldsValueQueryStringInclude =
-  | UpdateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeEnum
-  | UpdateResponseActionsItemCacheKeyFieldsValueQueryStringIncludeCase1List;
-export interface UpdateResponseActionsItemCacheKeyFieldsValueQueryString {
-  /** Ignore all query string parameters. */
-  exclude?: UpdateResponseActionsItemCacheKeyFieldsValueQueryStringExclude | null | undefined;
-  /** Include all query string parameters. */
-  include?: UpdateResponseActionsItemCacheKeyFieldsValueQueryStringInclude | null | undefined;
-}
-export type UpdateResponseActionsItemCacheKeyFieldsValueUser =
-  CreateResponseActionsItemCacheKeyFieldsValueUser;
-export interface UpdateResponseActionsItemCacheKeyFieldsValue {
-  /** Controls which cookies appear in the Cache Key. */
-  cookie?: UpdateResponseActionsItemCacheKeyFieldsValueCookie | null | undefined;
-  /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: UpdateResponseActionsItemCacheKeyFieldsValueHeader | null | undefined;
-  /** Determines which host header to include in the Cache Key. */
-  host?: CreateResponseActionsItemCacheKeyFieldsValueHost | null | undefined;
-  /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: UpdateResponseActionsItemCacheKeyFieldsValueQueryString | null | undefined;
-  /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: CreateResponseActionsItemCacheKeyFieldsValueUser | null | undefined;
-}
-export interface UpdateResponseActionsItemCacheKeyFields {
-  /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: UpdateResponseActionsItemCacheKeyFieldsId | null | undefined;
-  value?: UpdateResponseActionsItemCacheKeyFieldsValue | null | undefined;
-}
-export type UpdateResponseActionsItemCacheLevelId = "cache_level";
-export type UpdateResponseActionsItemCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface UpdateResponseActionsItemCacheLevel {
-  /** Apply custom caching based on the option selected. */
-  id?: UpdateResponseActionsItemCacheLevelId | null | undefined;
-  /** - `bypass`: Cloudflare does not cache. - `basic`: Delivers resources from cache when there is no query string. - `simplified`: Delivers the same resource to everyone independent of the query string. - `aggressive`: Caches all static content that has a query string. - `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: UpdateResponseActionsItemCacheLevelValue | null | undefined;
-}
-export type UpdateResponseActionsItemCacheOnCookieId = "cache_on_cookie";
-export interface UpdateResponseActionsItemCacheOnCookie {
-  /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: UpdateResponseActionsItemCacheOnCookieId | null | undefined;
-  /** The regular expression to use for matching cookie names in the request. */
-  value?: string | null | undefined;
-}
-export type UpdateResponseActionsItemCacheTTLByStatusId = "cache_ttl_by_status";
-export type UpdateResponseActionsItemCacheTTLByStatusValueValueCase0 = "no-cache" | "no-store";
-export type UpdateResponseActionsItemCacheTTLByStatusValueValue =
-  | number
-  | UpdateResponseActionsItemCacheTTLByStatusValueValueCase0;
-export type UpdateResponseActionsItemCacheTTLByStatusValueMap = {
-  [key: string]: UpdateResponseActionsItemCacheTTLByStatusValueValue | undefined;
-};
-export interface UpdateResponseActionsItemCacheTTLByStatus {
-  /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: UpdateResponseActionsItemCacheTTLByStatusId | null | undefined;
-  /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax */
-  value?: UpdateResponseActionsItemCacheTTLByStatusValueMap | null | undefined;
-}
-export type UpdateResponseActionsItemDisableAppsId = "disable_apps";
-export interface UpdateResponseActionsItemDisableApps {
-  /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: UpdateResponseActionsItemDisableAppsId | null | undefined;
-}
-export type UpdateResponseActionsItemDisablePerformanceId = "disable_performance";
-export interface UpdateResponseActionsItemDisablePerformance {
-  /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: UpdateResponseActionsItemDisablePerformanceId | null | undefined;
-}
-export type UpdateResponseActionsItemDisableSecurityId = "disable_security";
-export interface UpdateResponseActionsItemDisableSecurity {
-  /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: UpdateResponseActionsItemDisableSecurityId | null | undefined;
-}
-export type UpdateResponseActionsItemDisableZarazId = "disable_zaraz";
-export interface UpdateResponseActionsItemDisableZaraz {
-  /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: UpdateResponseActionsItemDisableZarazId | null | undefined;
-}
-export type UpdateResponseActionsItemEdgeCacheTTLId = "edge_cache_ttl";
-export interface UpdateResponseActionsItemEdgeCacheTTL {
-  /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: UpdateResponseActionsItemEdgeCacheTTLId | null | undefined;
-  value?: number | null | undefined;
-}
-export type UpdateResponseActionsItemEmailObfuscationId = "email_obfuscation";
-export type UpdateResponseActionsItemEmailObfuscationValue = "on" | "off";
-export interface UpdateResponseActionsItemEmailObfuscation {
-  /** Turn on or off **Email Obfuscation**. */
-  id?: UpdateResponseActionsItemEmailObfuscationId | null | undefined;
-  /** The status of Email Obfuscation. */
-  value?: UpdateResponseActionsItemEmailObfuscationValue | null | undefined;
-}
-export type UpdateResponseActionsItemExplicitCacheControlId = "explicit_cache_control";
-export type UpdateResponseActionsItemExplicitCacheControlValue = "on" | "off";
-export interface UpdateResponseActionsItemExplicitCacheControl {
-  /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: UpdateResponseActionsItemExplicitCacheControlId | null | undefined;
-  /** The status of Origin Cache Control. */
-  value?: UpdateResponseActionsItemExplicitCacheControlValue | null | undefined;
-}
-export type UpdateResponseActionsItemForwardingURLId = "forwarding_url";
-export type UpdateResponseActionsItemForwardingURLValueStatusCode = 301 | 302;
-export interface UpdateResponseActionsItemForwardingURLValue {
-  /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: UpdateResponseActionsItemForwardingURLValueStatusCode | null | undefined;
-  /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
-  url?: string | null | undefined;
-}
-export interface UpdateResponseActionsItemForwardingURL {
-  /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: UpdateResponseActionsItemForwardingURLId | null | undefined;
-  value?: UpdateResponseActionsItemForwardingURLValue | null | undefined;
-}
-export type UpdateResponseActionsItemHostHeaderOverrideId = "host_header_override";
-export interface UpdateResponseActionsItemHostHeaderOverride {
-  /** Apply a specific host header. */
-  id?: UpdateResponseActionsItemHostHeaderOverrideId | null | undefined;
-  /** The hostname to use in the `Host` header */
-  value?: string | null | undefined;
-}
-export type UpdateResponseActionsItemIPGeolocationId = "ip_geolocation";
-export type UpdateResponseActionsItemIPGeolocationValue = "on" | "off";
-export interface UpdateResponseActionsItemIPGeolocation {
-  /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: UpdateResponseActionsItemIPGeolocationId | null | undefined;
-  /** The status of adding the IP Geolocation Header. */
-  value?: UpdateResponseActionsItemIPGeolocationValue | null | undefined;
-}
-export type UpdateResponseActionsItemMirageId = "mirage";
-export type UpdateResponseActionsItemMirageValue = "on" | "off";
-export interface UpdateResponseActionsItemMirage {
-  /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
-  id?: UpdateResponseActionsItemMirageId | null | undefined;
-  /** The status of Mirage. */
-  value?: UpdateResponseActionsItemMirageValue | null | undefined;
-}
-export type UpdateResponseActionsItemOpportunisticEncryptionId = "opportunistic_encryption";
-export type UpdateResponseActionsItemOpportunisticEncryptionValue = "on" | "off";
-export interface UpdateResponseActionsItemOpportunisticEncryption {
-  /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: UpdateResponseActionsItemOpportunisticEncryptionId | null | undefined;
-  /** The status of Opportunistic Encryption. */
-  value?: UpdateResponseActionsItemOpportunisticEncryptionValue | null | undefined;
-}
-export type UpdateResponseActionsItemOriginErrorPagePassThruId = "origin_error_page_pass_thru";
-export type UpdateResponseActionsItemOriginErrorPagePassThruValue = "on" | "off";
-export interface UpdateResponseActionsItemOriginErrorPagePassThru {
-  /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: UpdateResponseActionsItemOriginErrorPagePassThruId | null | undefined;
-  /** The status of Origin Error Page Passthru. */
-  value?: UpdateResponseActionsItemOriginErrorPagePassThruValue | null | undefined;
-}
-export type UpdateResponseActionsItemPolishId = "polish";
-export type UpdateResponseActionsItemPolishValue = "off" | "lossless" | "lossy";
-export interface UpdateResponseActionsItemPolish {
-  /** Apply options from the Polish feature of the Cloudflare Speed app. */
-  id?: UpdateResponseActionsItemPolishId | null | undefined;
-  /** The level of Polish you want applied to your origin. */
-  value?: UpdateResponseActionsItemPolishValue | null | undefined;
-}
-export type UpdateResponseActionsItemResolveOverrideId = "resolve_override";
-export interface UpdateResponseActionsItemResolveOverride {
-  /** Change the origin address to the value specified in this setting. */
-  id?: UpdateResponseActionsItemResolveOverrideId | null | undefined;
-  /** The origin address you want to override with. */
-  value?: string | null | undefined;
-}
-export type UpdateResponseActionsItemRespectStrongEtagId = "respect_strong_etag";
-export type UpdateResponseActionsItemRespectStrongEtagValue = "on" | "off";
-export interface UpdateResponseActionsItemRespectStrongEtag {
-  /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: UpdateResponseActionsItemRespectStrongEtagId | null | undefined;
-  /** The status of Respect Strong ETags */
-  value?: UpdateResponseActionsItemRespectStrongEtagValue | null | undefined;
-}
-export type UpdateResponseActionsItemResponseBufferingId = "response_buffering";
-export type UpdateResponseActionsItemResponseBufferingValue = "on" | "off";
-export interface UpdateResponseActionsItemResponseBuffering {
-  /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: UpdateResponseActionsItemResponseBufferingId | null | undefined;
-  /** The status of Response Buffering */
-  value?: UpdateResponseActionsItemResponseBufferingValue | null | undefined;
-}
-export type UpdateResponseActionsItemRocketLoaderId = "rocket_loader";
-export type UpdateResponseActionsItemRocketLoaderValue = "on" | "off";
-export interface UpdateResponseActionsItemRocketLoader {
-  /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: UpdateResponseActionsItemRocketLoaderId | null | undefined;
-  /** The status of Rocket Loader */
-  value?: UpdateResponseActionsItemRocketLoaderValue | null | undefined;
-}
-export type UpdateResponseActionsItemSecurityLevelId = "security_level";
-export type UpdateResponseActionsItemSecurityLevelValue =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-export interface UpdateResponseActionsItemSecurityLevel {
-  /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: UpdateResponseActionsItemSecurityLevelId | null | undefined;
-  value?: UpdateResponseActionsItemSecurityLevelValue | null | undefined;
-}
-export type UpdateResponseActionsItemSortQueryStringForCacheId = "sort_query_string_for_cache";
-export type UpdateResponseActionsItemSortQueryStringForCacheValue = "on" | "off";
-export interface UpdateResponseActionsItemSortQueryStringForCache {
-  /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: UpdateResponseActionsItemSortQueryStringForCacheId | null | undefined;
-  /** The status of Query String Sort */
-  value?: UpdateResponseActionsItemSortQueryStringForCacheValue | null | undefined;
-}
-export type UpdateResponseActionsItemSSLId = "ssl";
-export type UpdateResponseActionsItemSSLValue =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-export interface UpdateResponseActionsItemSSL {
-  /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
-  id?: UpdateResponseActionsItemSSLId | null | undefined;
-  /** The encryption mode that Cloudflare uses to connect to your origin server. */
-  value?: UpdateResponseActionsItemSSLValue | null | undefined;
-}
-export type UpdateResponseActionsItemTrueClientIPHeaderId = "true_client_ip_header";
-export type UpdateResponseActionsItemTrueClientIPHeaderValue = "on" | "off";
-export interface UpdateResponseActionsItemTrueClientIPHeader {
-  /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: UpdateResponseActionsItemTrueClientIPHeaderId | null | undefined;
-  /** The status of True Client IP Header. */
-  value?: UpdateResponseActionsItemTrueClientIPHeaderValue | null | undefined;
-}
-export type UpdateResponseActionsItemWAFId = "waf";
-export type UpdateResponseActionsItemWAFValue = "on" | "off";
-export interface UpdateResponseActionsItemWAF {
-  /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
-  id?: UpdateResponseActionsItemWAFId | null | undefined;
-  /** The status of WAF managed rules (previous version). */
-  value?: UpdateResponseActionsItemWAFValue | null | undefined;
-}
-export type UpdateResponseActionsItem =
-  | UpdateResponseActionsItemAlwaysUseHTTPS
-  | UpdateResponseActionsItemAutomaticHTTPSRewrites
-  | UpdateResponseActionsItemBrowserCacheTTL
-  | UpdateResponseActionsItemBrowserCheck
-  | UpdateResponseActionsItemBypassCacheOnCookie
-  | UpdateResponseActionsItemCacheByDeviceType
-  | UpdateResponseActionsItemCacheDeceptionArmor
-  | UpdateResponseActionsItemCacheKeyFields
-  | UpdateResponseActionsItemCacheLevel
-  | UpdateResponseActionsItemCacheOnCookie
-  | UpdateResponseActionsItemCacheTTLByStatus
-  | UpdateResponseActionsItemDisableApps
-  | UpdateResponseActionsItemDisablePerformance
-  | UpdateResponseActionsItemDisableSecurity
-  | UpdateResponseActionsItemDisableZaraz
-  | UpdateResponseActionsItemEdgeCacheTTL
-  | UpdateResponseActionsItemEmailObfuscation
-  | UpdateResponseActionsItemExplicitCacheControl
-  | UpdateResponseActionsItemForwardingURL
-  | UpdateResponseActionsItemHostHeaderOverride
-  | UpdateResponseActionsItemIPGeolocation
-  | UpdateResponseActionsItemMirage
-  | UpdateResponseActionsItemOpportunisticEncryption
-  | UpdateResponseActionsItemOriginErrorPagePassThru
-  | UpdateResponseActionsItemPolish
-  | UpdateResponseActionsItemResolveOverride
-  | UpdateResponseActionsItemRespectStrongEtag
-  | UpdateResponseActionsItemResponseBuffering
-  | UpdateResponseActionsItemRocketLoader
-  | UpdateResponseActionsItemSecurityLevel
-  | UpdateResponseActionsItemSortQueryStringForCache
-  | UpdateResponseActionsItemSSL
-  | UpdateResponseActionsItemTrueClientIPHeader
-  | UpdateResponseActionsItemWAF;
-export type UpdateResponseActionsList = Array<UpdateResponseActionsItem>;
-export type UpdateResponseStatus = "active" | "disabled";
-export type UpdateResponseTargetsItemConstraintOperator =
-  | "matches"
-  | "contains"
-  | "equals"
-  | "not_equal"
-  | "not_contain";
-export interface UpdateResponseTargetsItemConstraint {
-  /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: UpdateResponseTargetsItemConstraintOperator;
-  /** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders. */
-  value: string;
-}
-export type UpdateResponseTargetsItemTarget = "url";
-export interface UpdateResponseTargetsItem {
-  /** String constraint. */
-  constraint?: UpdateResponseTargetsItemConstraint | null | undefined;
-  /** A target based on the URL of the request. */
-  target?: UpdateResponseTargetsItemTarget | null | undefined;
-}
-export type UpdateResponseTargetsList = Array<UpdateResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdatePageRuleResponse {
-  /** Identifier. */
-  id: string;
-  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-  actions: UpdateResponseActionsList;
-  /** The timestamp of when the Page Rule was created. */
+  actions: ZonesActions;
   createdOn: string;
-  /** The timestamp of when the Page Rule was last modified. */
+  id: string;
   modifiedOn: string;
-  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
-  /** The status of the Page Rule. */
-  status: UpdateResponseStatus;
-  /** The rule targets to evaluate on each request. */
-  targets: UpdateResponseTargetsList;
+  status: ZonesStatus;
+  targets: ZonesTargets;
 }
 export type CreatePageRuleError = Forbidden | CloudflareOpError;
-/** Creates a new Page Rule. */
+/** Create a Page Rule Creates a new Page Rule. */
 export const createPageRule: API.OperationMethod<
   CreatePageRuleRequest,
   CreatePageRuleResponse,
@@ -3369,15 +682,15 @@ export const createPageRule: API.OperationMethod<
 }));
 
 export type DeletePageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
-/** Deletes an existing Page Rule. */
+/** Delete a Page Rule Deletes an existing Page Rule. */
 export const deletePageRule: API.OperationMethod<
   DeletePageRuleRequest,
   DeletePageRuleResponse,
   DeletePageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<DeletePageRuleRequest>,
-  output: __S(129, __c4, 1) as any as S.Schema<DeletePageRuleResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<DeletePageRuleRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<DeletePageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3387,14 +700,14 @@ export const deletePageRule: API.OperationMethod<
 }));
 
 export type GetPageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
-/** Fetches the details of a Page Rule. */
+/** Get a Page Rule Fetches the details of a Page Rule. */
 export const getPageRule: API.OperationMethod<
   GetPageRuleRequest,
   GetPageRuleResponse,
   GetPageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetPageRuleRequest>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetPageRuleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<GetPageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -3405,15 +718,15 @@ export const getPageRule: API.OperationMethod<
 }));
 
 export type ListPageRulesError = Forbidden | InvalidZoneIdentifier | CloudflareOpError;
-/** Fetches Page Rules in a zone. */
+/** List Page Rules Fetches Page Rules in a zone. */
 export const listPageRules: API.OperationMethod<
   ListPageRulesRequest,
   ListPageRulesResponse,
   ListPageRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<ListPageRulesRequest>,
-  output: __S(195, __c6, 3) as any as S.Schema<ListPageRulesResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListPageRulesRequest>,
+  output: __S(163, __c5, 3) as any as S.Schema<ListPageRulesResponse>,
   errors: [Forbidden, InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3423,14 +736,14 @@ export const listPageRules: API.OperationMethod<
 }));
 
 export type PatchPageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
-/** Updates one or more fields of an existing Page Rule. */
+/** Edit a Page Rule Updates one or more fields of an existing Page Rule. */
 export const patchPageRule: API.OperationMethod<
   PatchPageRuleRequest,
   PatchPageRuleResponse,
   PatchPageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<PatchPageRuleRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<PatchPageRuleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<PatchPageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -3441,14 +754,14 @@ export const patchPageRule: API.OperationMethod<
 }));
 
 export type UpdatePageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
-/** Replaces the configuration of an existing Page Rule. The configuration of the updated Page Rule will exactly match the data passed in the API request. */
+/** Update a Page Rule Replaces the configuration of an existing Page Rule. The configuration of the updated Page Rule will exactly match the data passed in the API request. */
 export const updatePageRule: API.OperationMethod<
   UpdatePageRuleRequest,
   UpdatePageRuleResponse,
   UpdatePageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdatePageRuleRequest>,
+  input: __S(224, __c7, 0) as any as S.Schema<UpdatePageRuleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UpdatePageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -3465,10 +778,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          actions: __S(111, __c3, 15),
-          targets: __S(113, __c3, 17),
+          actions: __S(51, __c1, 19),
           priority: S.optional(S.Number),
           status: S.optional(S.String),
+          targets: __S(54, __c1, 22),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/pagerules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3478,167 +791,167 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.Union([S.String, __S(32, __c1, 0)]);
-    case 2:
-      return S.Union([S.Number, S.String]);
-    case 3:
-      return S.Record(S.String, __S(34, __c1, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          operator: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "CreateRequestTargetsItemConstraint" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemAlwaysUseHTTPS" });
-    case 6:
+      ).annotate({ identifier: "ZonesAlwaysUseHttps" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemAutomaticHTTPSRewrites" });
-    case 7:
+      ).annotate({ identifier: "ZonesAutomaticHttpsRewrites" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemBrowserCacheTTL" });
-    case 8:
+      ).annotate({ identifier: "ZonesBrowserCacheTtl" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemBypassCacheOnCookie" });
-    case 9:
+      ).annotate({ identifier: "ZonesBypassCacheOnCookie" });
+    case 4:
+      return S.Array(S.String);
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          checkPresence: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("check_presence"))),
-          include: S.optional(S.NullOr(__S(32, __c1, 0))),
+          checkPresence: S.optional(S.NullOr(__S(36, __c1, 4)).pipe(T.Body("check_presence"))),
+          include: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueCookie" });
-    case 10:
+      ).annotate({ identifier: "ZonesCacheKeyFieldsValueCookie" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          checkPresence: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("check_presence"))),
-          exclude: S.optional(S.NullOr(__S(32, __c1, 0))),
-          include: S.optional(S.NullOr(__S(32, __c1, 0))),
+          checkPresence: S.optional(S.NullOr(__S(36, __c1, 4)).pipe(T.Body("check_presence"))),
+          exclude: S.optional(S.NullOr(__S(36, __c1, 4))),
+          include: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueHeader" });
-    case 11:
+      ).annotate({ identifier: "ZonesCacheKeyFieldsValueHeader" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           resolved: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueHost" });
-    case 12:
+      ).annotate({ identifier: "ZonesCacheKeyFieldsValueHost" });
+    case 8:
+      return S.Union([S.String, __S(36, __c1, 4)]);
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(S.NullOr(__S(33, __c1, 1))),
-          include: S.optional(S.NullOr(__S(33, __c1, 1))),
+          exclude: S.optional(S.NullOr(__S(40, __c1, 8))),
+          include: S.optional(S.NullOr(__S(40, __c1, 8))),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueQueryString" });
-    case 13:
+      ).annotate({ identifier: "ZonesCacheKeyFieldsValueQueryString" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           deviceType: S.optional(S.NullOr(S.Boolean).pipe(T.Body("device_type"))),
           geo: S.optional(S.NullOr(S.Boolean)),
           lang: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueUser" });
-    case 14:
+      ).annotate({ identifier: "ZonesCacheKeyFieldsValueUser" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          cookie: S.optional(S.NullOr(__S(41, __c1, 9))),
-          header: S.optional(S.NullOr(__S(42, __c1, 10))),
-          host: S.optional(S.NullOr(__S(43, __c1, 11))),
-          queryString: S.optional(S.NullOr(__S(44, __c1, 12)).pipe(T.Body("query_string"))),
-          user: S.optional(S.NullOr(__S(45, __c1, 13))),
+          cookie: S.optional(S.NullOr(__S(37, __c1, 5))),
+          header: S.optional(S.NullOr(__S(38, __c1, 6))),
+          host: S.optional(S.NullOr(__S(39, __c1, 7))),
+          queryString: S.optional(S.NullOr(__S(41, __c1, 9)).pipe(T.Body("query_string"))),
+          user: S.optional(S.NullOr(__S(42, __c1, 10))),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValue" });
+      ).annotate({ identifier: "ZonesCacheKeyFieldsValue" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(__S(43, __c1, 11))),
+        }),
+      ).annotate({ identifier: "ZonesCacheKeyFields" });
+    case 13:
+      return S.Union([S.String, S.Number]);
+    case 14:
+      return S.Record(S.String, __S(45, __c1, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(__S(46, __c1, 14))),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFields" });
+      ).annotate({ identifier: "ZonesCacheTtlByStatus" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(35, __c1, 3))),
-        }),
-      ).annotate({ identifier: "CreateResponseActionsItemCacheTTLByStatus" });
-    case 17:
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemForwardingURLValue" });
-    case 18:
+      ).annotate({ identifier: "ZonesForwardingUrlValue" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(49, __c1, 17))),
+          value: S.optional(S.NullOr(__S(48, __c1, 16))),
         }),
-      ).annotate({ identifier: "CreateResponseActionsItemForwardingURL" });
-    case 19:
+      ).annotate({ identifier: "ZonesForwardingUrl" });
+    case 18:
       return S.Union([
-        __S(37, __c1, 5),
-        __S(38, __c1, 6),
-        __S(39, __c1, 7),
-        __S(38, __c1, 6),
-        __S(40, __c1, 8),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
+        __S(32, __c1, 0),
+        __S(33, __c1, 1),
+        __S(34, __c1, 2),
+        __S(33, __c1, 1),
+        __S(35, __c1, 3),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(44, __c1, 12),
+        __S(33, __c1, 1),
+        __S(35, __c1, 3),
         __S(47, __c1, 15),
-        __S(38, __c1, 6),
-        __S(40, __c1, 8),
-        __S(48, __c1, 16),
-        __S(37, __c1, 5),
-        __S(37, __c1, 5),
-        __S(37, __c1, 5),
-        __S(37, __c1, 5),
-        __S(39, __c1, 7),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(50, __c1, 18),
-        __S(40, __c1, 8),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(40, __c1, 8),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
-        __S(38, __c1, 6),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(34, __c1, 2),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(49, __c1, 17),
+        __S(35, __c1, 3),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(35, __c1, 3),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
       ]);
+    case 19:
+      return S.Array(__S(50, __c1, 18));
     case 20:
-      return S.Array(__S(51, __c1, 19));
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "ZonesUrlTargetConstraint" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          constraint: S.optional(S.NullOr(__S(36, __c1, 4))),
+          constraint: S.optional(S.NullOr(__S(52, __c1, 20))),
           target: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseTargetsItem" });
+      ).annotate({ identifier: "ZonesUrlTarget" });
     case 22:
       return S.Array(__S(53, __c1, 21));
   }
@@ -3648,9 +961,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          actions: __S(52, __c1, 20),
+          actions: __S(51, __c1, 19),
           createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           priority: S.Number,
           status: S.String,
@@ -3660,159 +973,6 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemAlwaysUseHTTPS" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemAutomaticHTTPSRewrites" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemBrowserCacheTTL" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemBypassCacheOnCookie" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          checkPresence: S.optional(__S(32, __c1, 0).pipe(T.Body("check_presence"))),
-          include: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueCookie" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          checkPresence: S.optional(__S(32, __c1, 0).pipe(T.Body("check_presence"))),
-          exclude: S.optional(__S(32, __c1, 0)),
-          include: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueHeader" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          resolved: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueHost" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(__S(33, __c1, 1)),
-          include: S.optional(__S(33, __c1, 1)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueQueryString" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          deviceType: S.optional(S.Boolean.pipe(T.Body("device_type"))),
-          geo: S.optional(S.Boolean),
-          lang: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueUser" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          cookie: S.optional(__S(100, __c3, 4)),
-          header: S.optional(__S(101, __c3, 5)),
-          host: S.optional(__S(102, __c3, 6)),
-          queryString: S.optional(__S(103, __c3, 7).pipe(T.Body("query_string"))),
-          user: S.optional(__S(104, __c3, 8)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValue" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          value: S.optional(__S(105, __c3, 9)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFields" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          value: S.optional(__S(35, __c1, 3)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemCacheTTLByStatus" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemForwardingURLValue" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          value: S.optional(__S(108, __c3, 12)),
-        }),
-      ).annotate({ identifier: "CreateRequestActionsItemForwardingURL" });
-    case 14:
-      return S.Union([
-        __S(96, __c3, 0),
-        __S(97, __c3, 1),
-        __S(98, __c3, 2),
-        __S(97, __c3, 1),
-        __S(99, __c3, 3),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(106, __c3, 10),
-        __S(97, __c3, 1),
-        __S(99, __c3, 3),
-        __S(107, __c3, 11),
-        __S(96, __c3, 0),
-        __S(96, __c3, 0),
-        __S(96, __c3, 0),
-        __S(96, __c3, 0),
-        __S(98, __c3, 2),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(109, __c3, 13),
-        __S(99, __c3, 3),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(99, __c3, 3),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-        __S(97, __c3, 1),
-      ]);
-    case 15:
-      return S.Array(__S(110, __c3, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          constraint: S.optional(__S(36, __c1, 4)),
-          target: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestTargetsItem" });
-    case 17:
-      return S.Array(__S(112, __c3, 16));
-  }
-}
-function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3837,7 +997,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeletePageRuleResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3852,15 +1012,15 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetPageRuleRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/pagerules", code: 200 }))
@@ -3869,21 +1029,40 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          actions: __S(52, __c1, 20),
+          actions: __S(51, __c1, 19),
           createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           priority: S.Number,
           status: S.String,
           targets: __S(54, __c1, 22),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "ZonesPageRule" });
     case 2:
-      return S.Array(__S(193, __c6, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
-        __S(194, __c6, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(162, __c5, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPageRulesResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          pageruleId: S.String.pipe(T.Label("pagerule_id")),
+          actions: S.optional(__S(51, __c1, 19)),
+          priority: S.optional(S.Number),
+          status: S.optional(S.String),
+          targets: S.optional(__S(54, __c1, 22)),
+        })
+          .pipe(
+            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchPageRuleRequest" });
   }
 }
 function __c7(j: number): any {
@@ -3893,29 +1072,10 @@ function __c7(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           pageruleId: S.String.pipe(T.Label("pagerule_id")),
-          actions: S.optional(__S(111, __c3, 15)),
+          actions: __S(51, __c1, 19),
           priority: S.optional(S.Number),
           status: S.optional(S.String),
-          targets: S.optional(__S(113, __c3, 17)),
-        })
-          .pipe(
-            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPageRuleRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          pageruleId: S.String.pipe(T.Label("pagerule_id")),
-          actions: __S(111, __c3, 15),
-          targets: __S(113, __c3, 17),
-          priority: S.optional(S.Number),
-          status: S.optional(S.String),
+          targets: __S(54, __c1, 22),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),

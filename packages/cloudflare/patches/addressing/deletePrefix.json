@@ -2,16 +2,6 @@
   "description": "Align addressing#PrefixesDelete with distilled cloudflare/addressing deletePrefix",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesDelete",
-      "path": "/shapes/com.cloudflare.addressing#DeletePrefix"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesDeleteRequest",
-      "path": "/shapes/com.cloudflare.addressing#DeletePrefixRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.addressing#DeletePrefix/input/target",
       "value": "com.cloudflare.addressing#DeletePrefixRequest"

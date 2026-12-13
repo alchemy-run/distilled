@@ -112,809 +112,341 @@ export class TokenValidationRuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type RulesBulkCreateRequestBodyItemAction = "log" | "block";
-export type RulesBulkCreateRequestBodyItemSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesBulkCreateRequestBodyItemSelectorExcludeItem {
+/** Action to take on requests that match operations included in `selector` and fail `expression`. */
+export type ApiShieldAction = "log" | "block";
+/** Excluded operation IDs. */
+export type ApiShieldSelectorExcludeOperationIdsList = Array<string>;
+export interface ApiShieldSelectorExclude {
   /** Excluded operation IDs. */
-  operationIds?: RulesBulkCreateRequestBodyItemSelectorExcludeItemOperationIdsList | undefined;
+  operationIds?: ApiShieldSelectorExcludeOperationIdsList | null | undefined;
 }
-export type RulesBulkCreateRequestBodyItemSelectorExcludeList =
-  Array<RulesBulkCreateRequestBodyItemSelectorExcludeItem>;
-export type RulesBulkCreateRequestBodyItemSelectorIncludeItemHostList = Array<string>;
-export interface RulesBulkCreateRequestBodyItemSelectorIncludeItem {
+/** Ignore operations that were otherwise included by `include`. */
+export type ApiShieldSelectorExcludeList = Array<ApiShieldSelectorExclude>;
+/** Included hostnames. */
+export type ApiShieldSelectorIncludeHostList = Array<string>;
+export interface ApiShieldSelectorInclude {
   /** Included hostnames. */
-  host?: RulesBulkCreateRequestBodyItemSelectorIncludeItemHostList | undefined;
+  host?: ApiShieldSelectorIncludeHostList | null | undefined;
 }
-export type RulesBulkCreateRequestBodyItemSelectorIncludeList =
-  Array<RulesBulkCreateRequestBodyItemSelectorIncludeItem>;
-export interface RulesBulkCreateRequestBodyItemSelector {
+/** Select all matching operations. */
+export type ApiShieldSelectorIncludeList = Array<ApiShieldSelectorInclude>;
+/** Select operations covered by this rule. For details on selectors, see the [Cloudflare Docs](https://developers.cloudflare.com/api-shield/security/jwt-validation/). */
+export interface ApiShieldSelector {
   /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesBulkCreateRequestBodyItemSelectorExcludeList | undefined;
+  exclude?: ApiShieldSelectorExcludeList | null | undefined;
   /** Select all matching operations. */
-  include?: RulesBulkCreateRequestBodyItemSelectorIncludeList | undefined;
+  include?: ApiShieldSelectorIncludeList | null | undefined;
 }
-export interface RulesBulkCreateRequestBodyItem {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesBulkCreateRequestBodyItemAction | (string & {});
-  /** A human-readable description that gives more details than `title`. */
+export interface ApiShieldCreateSingleRuleRequest {
+  action: ApiShieldAction | (string & {});
   description: string;
-  /** Toggle rule on or off. */
   enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
   expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesBulkCreateRequestBodyItemSelector;
-  /** A human-readable name for the rule. */
+  selector: ApiShieldSelector;
   title: string;
 }
-export type RulesBulkCreateRequestBodyList = Array<RulesBulkCreateRequestBodyItem>;
+export type BulkCreateRulesRequestBodyList = Array<ApiShieldCreateSingleRuleRequest>;
 export interface BulkCreateRulesRequest {
   /** Identifier. */
   zoneId: string;
-  body: RulesBulkCreateRequestBodyList;
+  body: BulkCreateRulesRequestBodyList;
 }
-export type RulesBulkCreateResultItemAction = "log" | "block";
-export type RulesBulkCreateResultItemSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesBulkCreateResultItemSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesBulkCreateResultItemSelectorExcludeItemOperationIdsList | null | undefined;
-}
-export type RulesBulkCreateResultItemSelectorExcludeList =
-  Array<RulesBulkCreateResultItemSelectorExcludeItem>;
-export type RulesBulkCreateResultItemSelectorIncludeItemHostList = Array<string>;
-export interface RulesBulkCreateResultItemSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesBulkCreateResultItemSelectorIncludeItemHostList | null | undefined;
-}
-export type RulesBulkCreateResultItemSelectorIncludeList =
-  Array<RulesBulkCreateResultItemSelectorIncludeItem>;
-export interface RulesBulkCreateResultItemSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesBulkCreateResultItemSelectorExcludeList | null | undefined;
-  /** Select all matching operations. */
-  include?: RulesBulkCreateResultItemSelectorIncludeList | null | undefined;
-}
-export interface RulesBulkCreateResultItem {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesBulkCreateResultItemAction;
-  /** A human-readable description that gives more details than `title`. */
-  description: string;
-  /** Toggle rule on or off. */
-  enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
-  expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesBulkCreateResultItemSelector;
-  /** A human-readable name for the rule. */
-  title: string;
-  /** UUID. */
-  id?: string | null | undefined;
+/** A Token Validation rule that can enforce security policies using JWT Tokens. */
+export interface ApiShieldRule {
+  action: ApiShieldAction;
   createdAt?: string | null | undefined;
+  description: string;
+  enabled: boolean;
+  expression: string;
+  id?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  selector: ApiShieldSelector;
+  title: string;
 }
-export type RulesBulkCreateResultList = Array<RulesBulkCreateResultItem>;
+export type BulkCreateRulesResponseBodyList = Array<ApiShieldRule>;
 export interface BulkCreateRulesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: RulesBulkCreateResultList;
+  result: BulkCreateRulesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type RulesBulkEditRequestBodyItemAction = "log" | "block";
-export interface RulesBulkEditRequestBodyItemPositionAPIShieldIndex {
+export interface ApiShieldIndex {
   /** Move rule to this position */
   index: number;
 }
-export interface RulesBulkEditRequestBodyItemPositionAPIShieldBefore {
+/** Move rule to after rule with ID. */
+export interface ApiShieldBefore {
   /** Move rule to before rule with this ID. */
   before?: string | undefined;
 }
-export interface RulesBulkEditRequestBodyItemPositionAPIShieldAfter {
+/** Move rule to before rule with ID. */
+export interface ApiShieldAfter {
   /** Move rule to after rule with this ID. */
   after?: string | undefined;
 }
-export type RulesBulkEditRequestBodyItemPosition =
-  | RulesBulkEditRequestBodyItemPositionAPIShieldIndex
-  | RulesBulkEditRequestBodyItemPositionAPIShieldBefore
-  | RulesBulkEditRequestBodyItemPositionAPIShieldAfter;
-export type RulesBulkEditRequestBodyItemSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesBulkEditRequestBodyItemSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesBulkEditRequestBodyItemSelectorExcludeItemOperationIdsList | undefined;
-}
-export type RulesBulkEditRequestBodyItemSelectorExcludeList =
-  Array<RulesBulkEditRequestBodyItemSelectorExcludeItem>;
-export type RulesBulkEditRequestBodyItemSelectorIncludeItemHostList = Array<string>;
-export interface RulesBulkEditRequestBodyItemSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesBulkEditRequestBodyItemSelectorIncludeItemHostList | undefined;
-}
-export type RulesBulkEditRequestBodyItemSelectorIncludeList =
-  Array<RulesBulkEditRequestBodyItemSelectorIncludeItem>;
-export interface RulesBulkEditRequestBodyItemSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesBulkEditRequestBodyItemSelectorExcludeList | undefined;
-  /** Select all matching operations. */
-  include?: RulesBulkEditRequestBodyItemSelectorIncludeList | undefined;
-}
-export interface RulesBulkEditRequestBodyItem {
+/** Update rule order among zone rules. */
+export type ApiShieldPosition = ApiShieldIndex | ApiShieldBefore | ApiShieldAfter;
+export interface BulkPatchRulesRequestBodyItem {
   /** Rule ID this patch applies to */
   id: string;
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action?: RulesBulkEditRequestBodyItemAction | (string & {}) | undefined;
-  /** A human-readable description that gives more details than `title`. */
+  action?: ApiShieldAction | (string & {}) | undefined;
   description?: string | undefined;
-  /** Toggle rule on or off. */
   enabled?: boolean | undefined;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
   expression?: string | undefined;
-  /** Update rule order among zone rules. */
-  position?: RulesBulkEditRequestBodyItemPosition | undefined;
-  /** Select operations covered by this rule. */
-  selector?: RulesBulkEditRequestBodyItemSelector | undefined;
-  /** A human-readable name for the rule. */
+  selector?: ApiShieldSelector | undefined;
   title?: string | undefined;
+  position?: ApiShieldPosition | undefined;
 }
-export type RulesBulkEditRequestBodyList = Array<RulesBulkEditRequestBodyItem>;
+export type BulkPatchRulesRequestBodyList = Array<BulkPatchRulesRequestBodyItem>;
 export interface BulkPatchRulesRequest {
   /** Identifier. */
   zoneId: string;
-  body: RulesBulkEditRequestBodyList;
+  body: BulkPatchRulesRequestBodyList;
 }
-export type RulesBulkEditResultItemAction = "log" | "block";
-export type RulesBulkEditResultItemSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesBulkEditResultItemSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesBulkEditResultItemSelectorExcludeItemOperationIdsList | null | undefined;
-}
-export type RulesBulkEditResultItemSelectorExcludeList =
-  Array<RulesBulkEditResultItemSelectorExcludeItem>;
-export type RulesBulkEditResultItemSelectorIncludeItemHostList = Array<string>;
-export interface RulesBulkEditResultItemSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesBulkEditResultItemSelectorIncludeItemHostList | null | undefined;
-}
-export type RulesBulkEditResultItemSelectorIncludeList =
-  Array<RulesBulkEditResultItemSelectorIncludeItem>;
-export interface RulesBulkEditResultItemSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesBulkEditResultItemSelectorExcludeList | null | undefined;
-  /** Select all matching operations. */
-  include?: RulesBulkEditResultItemSelectorIncludeList | null | undefined;
-}
-export interface RulesBulkEditResultItem {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesBulkEditResultItemAction;
-  /** A human-readable description that gives more details than `title`. */
-  description: string;
-  /** Toggle rule on or off. */
-  enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
-  expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesBulkEditResultItemSelector;
-  /** A human-readable name for the rule. */
-  title: string;
-  /** UUID. */
-  id?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  lastUpdated?: string | null | undefined;
-}
-export type RulesBulkEditResultList = Array<RulesBulkEditResultItem>;
+export type BulkPatchRulesResponseBodyList = Array<ApiShieldRule>;
 export interface BulkPatchRulesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: RulesBulkEditResultList;
+  result: BulkPatchRulesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
+/** Algorithm */
+export type ApiShieldCredentialsJWTKeyRSAAlg =
   | "RS256"
   | "RS384"
   | "RS512"
   | "PS256"
   | "PS384"
   | "PS512";
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg:
-    | ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg
-    | (string & {});
-  /** RSA exponent */
-  e: string;
+/** Key Type */
+export type ApiShieldCredentialsJWTKeyRSAKty = "RSA";
+/** JSON representation of an RSA key. */
+export interface ApiShieldCredentialsJWTKeyRSA {
   /** Key ID */
   kid: string;
+  /** Algorithm */
+  alg: ApiShieldCredentialsJWTKeyRSAAlg | (string & {});
+  /** RSA exponent */
+  e: string;
   /** Key Type */
-  kty: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty;
+  kty: ApiShieldCredentialsJWTKeyRSAKty;
   /** RSA modulus */
   n: string;
 }
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty =
-  "EC";
-export interface ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
-  /** Algorithm */
-  alg: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
+/** Key Type */
+export type ApiShieldCredentialsJWTKeyECES256Kty = "EC";
+/** Algorithm */
+export type ApiShieldCredentialsJWTKeyECES256Alg = "ES256";
+/** Curve */
+export type ApiShieldCredentialsJWTKeyECES256Crv = "P-256";
+/** JSON representation of an ES256 key */
+export interface ApiShieldCredentialsJWTKeyECES256 {
   /** Key ID */
   kid: string;
   /** Key Type */
-  kty: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
+  kty: ApiShieldCredentialsJWTKeyECES256Kty;
   /** X EC coordinate */
   x: string;
   /** Y EC coordinate */
   y: string;
-}
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty =
-  "EC";
-export interface ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
   /** Algorithm */
-  alg: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
+  alg: ApiShieldCredentialsJWTKeyECES256Alg;
   /** Curve */
-  crv: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
+  crv: ApiShieldCredentialsJWTKeyECES256Crv;
+}
+/** Key Type */
+export type ApiShieldCredentialsJWTKeyECES384Kty = "EC";
+/** Algorithm */
+export type ApiShieldCredentialsJWTKeyECES384Alg = "ES384";
+/** Curve */
+export type ApiShieldCredentialsJWTKeyECES384Crv = "P-384";
+/** JSON representation of an ES384 key */
+export interface ApiShieldCredentialsJWTKeyECES384 {
   /** Key ID */
   kid: string;
   /** Key Type */
-  kty: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
+  kty: ApiShieldCredentialsJWTKeyECES384Kty;
   /** X EC coordinate */
   x: string;
   /** Y EC coordinate */
   y: string;
-}
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequestAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequestKty =
-  "oct";
-export interface ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequest {
   /** Algorithm */
-  alg:
-    | ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequestAlg
-    | (string & {});
+  alg: ApiShieldCredentialsJWTKeyECES384Alg;
+  /** Curve */
+  crv: ApiShieldCredentialsJWTKeyECES384Crv;
+}
+/** Algorithm */
+export type ApiShieldCredentialsJWTKeyOctRequestAlg = "HS256" | "HS384" | "HS512";
+/** Key Type */
+export type ApiShieldCredentialsJWTKeyOctRequestKty = "oct";
+/** JSON representation of a symmetric key for create/PUT requests. */
+export interface ApiShieldCredentialsJWTKeyOctRequest {
+  /** Key ID */
+  kid: string;
+  /** Algorithm */
+  alg: ApiShieldCredentialsJWTKeyOctRequestAlg | (string & {});
   /** Symmetric key material. Required for create and PUT update requests. */
   k: string;
-  /** Key ID */
-  kid: string;
   /** Key Type */
-  kty: ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequestKty;
+  kty: ApiShieldCredentialsJWTKeyOctRequestKty;
 }
-export type ConfigurationCreateRequestCredentialsKeysItem =
-  | ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA
-  | ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequest;
-export type ConfigurationCreateRequestCredentialsKeysList =
-  Array<ConfigurationCreateRequestCredentialsKeysItem>;
-export interface ConfigurationCreateRequestCredentials {
-  keys: ConfigurationCreateRequestCredentialsKeysList;
+/** JSON representation of a JWKS key for create and PUT requests. */
+export type ApiShieldCredentialsJWTKeyRequest =
+  | ApiShieldCredentialsJWTKeyRSA
+  | ApiShieldCredentialsJWTKeyECES256
+  | ApiShieldCredentialsJWTKeyECES384
+  | ApiShieldCredentialsJWTKeyOctRequest;
+export type ApiShieldCredentialsRequestKeysList = Array<ApiShieldCredentialsJWTKeyRequest>;
+/** Request payload for create and PUT credentials operations. Provided keys define the complete stored key set. Key identities (`{alg,kid}`) must be unique. */
+export interface ApiShieldCredentialsRequest {
+  keys: ApiShieldCredentialsRequestKeysList;
 }
-export type ConfigurationCreateRequestTokenSourcesList = Array<string>;
-export type ConfigurationCreateRequestTokenType = "JWT";
+export type ApiShieldTokenSources = Array<string>;
+export type ApiShieldTokenType = "JWT";
 export interface CreateConfigurationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Request payload for create and PUT credentials operations. Provided keys define the complete stored key set. Key identities (`{alg,kid}`) must be unique. */
-  credentials: ConfigurationCreateRequestCredentials;
+  credentials: ApiShieldCredentialsRequest;
   description: string;
   title: string;
-  tokenSources: ConfigurationCreateRequestTokenSourcesList;
-  tokenType: ConfigurationCreateRequestTokenType | (string & {});
+  tokenSources: ApiShieldTokenSources;
+  tokenType: ApiShieldTokenType | (string & {});
 }
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg;
-  /** RSA exponent */
-  e: string;
+/** Algorithm */
+export type ApiShieldCredentialsJWTKeyOctResponseAlg = "HS256" | "HS384" | "HS512";
+/** Key Type */
+export type ApiShieldCredentialsJWTKeyOctResponseKty = "oct";
+/** JSON representation of a symmetric verification key in API responses (secret material is redacted). */
+export interface ApiShieldCredentialsJWTKeyOctResponse {
   /** Key ID */
   kid: string;
-  /** Key Type */
-  kty: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
-}
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty =
-  "EC";
-export interface ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
   /** Algorithm */
-  alg: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
+  alg: ApiShieldCredentialsJWTKeyOctResponseAlg;
   /** Key Type */
-  kty: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
+  kty: ApiShieldCredentialsJWTKeyOctResponseKty;
 }
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty =
-  "EC";
-export interface ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
+/** JSON representation of a JWKS key. */
+export type ApiShieldCredentialsJWTKeyResponse =
+  | ApiShieldCredentialsJWTKeyRSA
+  | ApiShieldCredentialsJWTKeyECES256
+  | ApiShieldCredentialsJWTKeyECES384
+  | ApiShieldCredentialsJWTKeyOctResponse;
+export type ApiShieldCredentialsKeysList = Array<ApiShieldCredentialsJWTKeyResponse>;
+export interface ApiShieldCredentials {
+  keys: ApiShieldCredentialsKeysList;
 }
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseKty =
-  "oct";
-export interface ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse {
-  /** Algorithm */
-  alg: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseKty;
-}
-export type ConfigurationCreateResponseCredentialsKeysItem =
-  | ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA
-  | ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse;
-export type ConfigurationCreateResponseCredentialsKeysList =
-  Array<ConfigurationCreateResponseCredentialsKeysItem>;
-export interface ConfigurationCreateResponseCredentials {
-  keys: ConfigurationCreateResponseCredentialsKeysList;
-}
-export type ConfigurationCreateResponseTokenSourcesList = Array<string>;
-export type ConfigurationCreateResponseTokenType = "JWT";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateConfigurationResponse {
-  /** UUID. */
-  id: string;
   createdAt: string;
-  credentials: ConfigurationCreateResponseCredentials;
+  credentials: ApiShieldCredentials;
   description: string;
+  id: string;
   lastUpdated: string;
   title: string;
-  tokenSources: ConfigurationCreateResponseTokenSourcesList;
-  tokenType: ConfigurationCreateResponseTokenType;
-}
-export type RulesCreateRequestAction = "log" | "block";
-export type RulesCreateRequestSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesCreateRequestSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesCreateRequestSelectorExcludeItemOperationIdsList | undefined;
-}
-export type RulesCreateRequestSelectorExcludeList = Array<RulesCreateRequestSelectorExcludeItem>;
-export type RulesCreateRequestSelectorIncludeItemHostList = Array<string>;
-export interface RulesCreateRequestSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesCreateRequestSelectorIncludeItemHostList | undefined;
-}
-export type RulesCreateRequestSelectorIncludeList = Array<RulesCreateRequestSelectorIncludeItem>;
-export interface RulesCreateRequestSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesCreateRequestSelectorExcludeList | undefined;
-  /** Select all matching operations. */
-  include?: RulesCreateRequestSelectorIncludeList | undefined;
+  tokenSources: ApiShieldTokenSources;
+  tokenType: ApiShieldTokenType;
 }
 export interface CreateRuleRequest {
   /** Identifier. */
   zoneId: string;
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesCreateRequestAction | (string & {});
-  /** A human-readable description that gives more details than `title`. */
+  action: ApiShieldAction | (string & {});
   description: string;
-  /** Toggle rule on or off. */
   enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
   expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesCreateRequestSelector;
-  /** A human-readable name for the rule. */
+  selector: ApiShieldSelector;
   title: string;
 }
-export type RulesCreateResponseAction = "log" | "block";
-export type RulesCreateResponseSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesCreateResponseSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesCreateResponseSelectorExcludeItemOperationIdsList | null | undefined;
-}
-export type RulesCreateResponseSelectorExcludeList = Array<RulesCreateResponseSelectorExcludeItem>;
-export type RulesCreateResponseSelectorIncludeItemHostList = Array<string>;
-export interface RulesCreateResponseSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesCreateResponseSelectorIncludeItemHostList | null | undefined;
-}
-export type RulesCreateResponseSelectorIncludeList = Array<RulesCreateResponseSelectorIncludeItem>;
-export interface RulesCreateResponseSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesCreateResponseSelectorExcludeList | null | undefined;
-  /** Select all matching operations. */
-  include?: RulesCreateResponseSelectorIncludeList | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateRuleResponse {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesCreateResponseAction;
-  /** A human-readable description that gives more details than `title`. */
-  description: string;
-  /** Toggle rule on or off. */
-  enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
-  expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesCreateResponseSelector;
-  /** A human-readable name for the rule. */
-  title: string;
-  /** UUID. */
-  id?: string | null | undefined;
+  action: ApiShieldAction;
   createdAt?: string | null | undefined;
+  description: string;
+  enabled: boolean;
+  expression: string;
+  id?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  selector: ApiShieldSelector;
+  title: string;
 }
 export interface DeleteConfigurationRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Configuration ID */
   configId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteConfigurationResponse {
-  /** UUID. */
   id?: string | null | undefined;
 }
 export interface DeleteRuleRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Validation Rule ID */
   ruleId: string;
 }
 export type DeleteRuleResponse = unknown;
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyRSAAlg | (string & {});
-  /** RSA exponent */
-  e: string;
+/** Algorithm */
+export type ApiShieldCredentialsJWTKeyOctPatchRequestAlg = "HS256" | "HS384" | "HS512";
+/** Key Type */
+export type ApiShieldCredentialsJWTKeyOctPatchRequestKty = "oct";
+/** JSON representation of a symmetric key for PATCH requests. */
+export interface ApiShieldCredentialsJWTKeyOctPatchRequest {
   /** Key ID */
   kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
-}
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty = "EC";
-export interface EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
   /** Algorithm */
-  alg: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty = "EC";
-export interface EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequestAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequestKty =
-  "oct";
-export interface EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequest {
-  /** Algorithm */
-  alg:
-    | EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequestAlg
-    | (string & {});
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequestKty;
+  alg: ApiShieldCredentialsJWTKeyOctPatchRequestAlg | (string & {});
   /** Symmetric key material. Optional for PATCH: omit to preserve existing secret for matching `{alg,kid}`; send a string to rotate. `k: null` is invalid. */
   k?: string | undefined;
+  /** Key Type */
+  kty: ApiShieldCredentialsJWTKeyOctPatchRequestKty;
 }
-export type EditConfigurationCredentialsRequestKeysItem =
-  | EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyRSA
-  | EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequest;
+/** JSON representation of a JWKS key for PATCH credentials requests. */
+export type ApiShieldCredentialsJWTKeyPatchRequest =
+  | ApiShieldCredentialsJWTKeyRSA
+  | ApiShieldCredentialsJWTKeyECES256
+  | ApiShieldCredentialsJWTKeyECES384
+  | ApiShieldCredentialsJWTKeyOctPatchRequest;
 export type EditConfigurationCredentialsRequestKeysList =
-  Array<EditConfigurationCredentialsRequestKeysItem>;
+  Array<ApiShieldCredentialsJWTKeyPatchRequest>;
 export interface EditConfigurationCredentialsRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Configuration ID */
   configId: string;
   keys: EditConfigurationCredentialsRequestKeysList;
 }
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyRSAAlg;
-  /** RSA exponent */
-  e: string;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
-}
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty = "EC";
-export interface EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
-  /** Algorithm */
-  alg: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty = "EC";
-export interface EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseKty =
-  "oct";
-export interface EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyOctResponse {
-  /** Algorithm */
-  alg: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseKty;
-}
-export type EditConfigurationCredentialsResponseKeysItem =
-  | EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyRSA
-  | EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | EditConfigurationCredentialsResponseKeysItemAPIShieldCredentialsJWTKeyOctResponse;
 export type EditConfigurationCredentialsResponseKeysList =
-  Array<EditConfigurationCredentialsResponseKeysItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+  Array<ApiShieldCredentialsJWTKeyResponse>;
 export interface EditConfigurationCredentialsResponse {
   keys: EditConfigurationCredentialsResponseKeysList;
 }
 export interface GetConfigurationRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Configuration ID */
   configId: string;
 }
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg;
-  /** RSA exponent */
-  e: string;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
-}
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty = "EC";
-export interface ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
-  /** Algorithm */
-  alg: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty = "EC";
-export interface ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseKty =
-  "oct";
-export interface ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse {
-  /** Algorithm */
-  alg: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseKty;
-}
-export type ConfigurationGetResponseCredentialsKeysItem =
-  | ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA
-  | ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | ConfigurationGetResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse;
-export type ConfigurationGetResponseCredentialsKeysList =
-  Array<ConfigurationGetResponseCredentialsKeysItem>;
-export interface ConfigurationGetResponseCredentials {
-  keys: ConfigurationGetResponseCredentialsKeysList;
-}
-export type ConfigurationGetResponseTokenSourcesList = Array<string>;
-export type ConfigurationGetResponseTokenType = "JWT";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigurationResponse {
-  /** UUID. */
-  id: string;
   createdAt: string;
-  credentials: ConfigurationGetResponseCredentials;
+  credentials: ApiShieldCredentials;
   description: string;
+  id: string;
   lastUpdated: string;
   title: string;
-  tokenSources: ConfigurationGetResponseTokenSourcesList;
-  tokenType: ConfigurationGetResponseTokenType;
+  tokenSources: ApiShieldTokenSources;
+  tokenType: ApiShieldTokenType;
 }
 export interface GetRuleRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Validation Rule ID */
   ruleId: string;
 }
-export type RulesGetResponseAction = "log" | "block";
-export type RulesGetResponseSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesGetResponseSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesGetResponseSelectorExcludeItemOperationIdsList | null | undefined;
-}
-export type RulesGetResponseSelectorExcludeList = Array<RulesGetResponseSelectorExcludeItem>;
-export type RulesGetResponseSelectorIncludeItemHostList = Array<string>;
-export interface RulesGetResponseSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesGetResponseSelectorIncludeItemHostList | null | undefined;
-}
-export type RulesGetResponseSelectorIncludeList = Array<RulesGetResponseSelectorIncludeItem>;
-export interface RulesGetResponseSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesGetResponseSelectorExcludeList | null | undefined;
-  /** Select all matching operations. */
-  include?: RulesGetResponseSelectorIncludeList | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRuleResponse {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesGetResponseAction;
-  /** A human-readable description that gives more details than `title`. */
-  description: string;
-  /** Toggle rule on or off. */
-  enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
-  expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesGetResponseSelector;
-  /** A human-readable name for the rule. */
-  title: string;
-  /** UUID. */
-  id?: string | null | undefined;
+  action: ApiShieldAction;
   createdAt?: string | null | undefined;
+  description: string;
+  enabled: boolean;
+  expression: string;
+  id?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  selector: ApiShieldSelector;
+  title: string;
 }
 export interface ListConfigurationsRequest {
   /** Identifier. */
@@ -924,475 +456,188 @@ export interface ListConfigurationsRequest {
   /** Maximum number of results per page. */
   perPage?: number | undefined;
 }
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAAlg;
-  /** RSA exponent */
-  e: string;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
-}
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty =
-  "EC";
-export interface ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
-  /** Algorithm */
-  alg: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty =
-  "EC";
-export interface ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseKty =
-  "oct";
-export interface ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse {
-  /** Algorithm */
-  alg: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponseKty;
-}
-export type ConfigurationListResultItemCredentialsKeysItem =
-  | ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA
-  | ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | ConfigurationListResultItemCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse;
-export type ConfigurationListResultItemCredentialsKeysList =
-  Array<ConfigurationListResultItemCredentialsKeysItem>;
-export interface ConfigurationListResultItemCredentials {
-  keys: ConfigurationListResultItemCredentialsKeysList;
-}
-export type ConfigurationListResultItemTokenSourcesList = Array<string>;
-export type ConfigurationListResultItemTokenType = "JWT";
-export interface ConfigurationListResultItem {
-  /** UUID. */
-  id: string;
+export interface ApiShieldTokenConfiguration {
   createdAt: string;
-  credentials: ConfigurationListResultItemCredentials;
+  credentials: ApiShieldCredentials;
   description: string;
+  id: string;
   lastUpdated: string;
   title: string;
-  tokenSources: ConfigurationListResultItemTokenSourcesList;
-  tokenType: ConfigurationListResultItemTokenType;
+  tokenSources: ApiShieldTokenSources;
+  tokenType: ApiShieldTokenType;
 }
-export type ConfigurationListResultList = Array<ConfigurationListResultItem>;
+export type ListConfigurationsResponseBodyList = Array<ApiShieldTokenConfiguration>;
 export interface ListConfigurationsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ConfigurationListResultList;
+  result: ListConfigurationsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type RulesListRequestAction = "log" | "block";
-export type RulesListRequestTokenConfigurationList = Array<string>;
+export type ListRulesRequestTokenConfigurationList = Array<string>;
 export interface ListRulesRequest {
   /** Identifier. */
   zoneId: string;
-  /** Select rules with these IDs. */
-  id?: string | undefined;
+  /** Maximum number of results per page. */
+  perPage?: number | undefined;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Select rules using any of these token configurations. */
+  tokenConfiguration?: ListRulesRequestTokenConfigurationList | undefined;
   /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action?: RulesListRequestAction | (string & {}) | undefined;
+  action?: ApiShieldAction | (string & {}) | undefined;
   /** Toggle rule on or off. */
   enabled?: boolean | undefined;
+  /** Select rules with these IDs. */
+  id?: string | undefined;
+  /** Select rules with these IDs. */
+  ruleId?: string | undefined;
   /** Select rules with this host in `include`. */
   host?: string | undefined;
   /** Select rules with this host in `include`. */
   hostname?: string | undefined;
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Maximum number of results per page. */
-  perPage?: number | undefined;
-  /** Select rules with these IDs. */
-  ruleId?: string | undefined;
-  /** Select rules using any of these token configurations. */
-  tokenConfiguration?: RulesListRequestTokenConfigurationList | undefined;
 }
-export type RulesListResultItemAction = "log" | "block";
-export type RulesListResultItemSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesListResultItemSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesListResultItemSelectorExcludeItemOperationIdsList | null | undefined;
-}
-export type RulesListResultItemSelectorExcludeList = Array<RulesListResultItemSelectorExcludeItem>;
-export type RulesListResultItemSelectorIncludeItemHostList = Array<string>;
-export interface RulesListResultItemSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesListResultItemSelectorIncludeItemHostList | null | undefined;
-}
-export type RulesListResultItemSelectorIncludeList = Array<RulesListResultItemSelectorIncludeItem>;
-export interface RulesListResultItemSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesListResultItemSelectorExcludeList | null | undefined;
-  /** Select all matching operations. */
-  include?: RulesListResultItemSelectorIncludeList | null | undefined;
-}
-export interface RulesListResultItem {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesListResultItemAction;
-  /** A human-readable description that gives more details than `title`. */
-  description: string;
-  /** Toggle rule on or off. */
-  enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
-  expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesListResultItemSelector;
-  /** A human-readable name for the rule. */
-  title: string;
-  /** UUID. */
-  id?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  lastUpdated?: string | null | undefined;
-}
-export type RulesListResultList = Array<RulesListResultItem>;
+export type ListRulesResponseBodyList = Array<ApiShieldRule>;
 export interface ListRulesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: RulesListResultList;
+  result: ListRulesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ConfigurationEditRequestTokenSourcesList = Array<string>;
 export interface PatchConfigurationRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Configuration ID */
   configId: string;
   description?: string | undefined;
   title?: string | undefined;
-  tokenSources?: ConfigurationEditRequestTokenSourcesList | undefined;
+  tokenSources?: ApiShieldTokenSources | undefined;
 }
-export type ConfigurationEditResponseTokenSourcesList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchConfigurationResponse {
-  /** UUID. */
-  id?: string | null | undefined;
   description?: string | null | undefined;
+  id?: string | null | undefined;
   title?: string | null | undefined;
-  tokenSources?: ConfigurationEditResponseTokenSourcesList | null | undefined;
-}
-export type RulesEditRequestAction = "log" | "block";
-export type RulesEditRequestPositionAPIShieldIndex =
-  RulesBulkEditRequestBodyItemPositionAPIShieldIndex;
-export type RulesEditRequestPositionAPIShieldBefore =
-  RulesBulkEditRequestBodyItemPositionAPIShieldBefore;
-export type RulesEditRequestPositionAPIShieldAfter =
-  RulesBulkEditRequestBodyItemPositionAPIShieldAfter;
-export type RulesEditRequestPosition =
-  | RulesBulkEditRequestBodyItemPositionAPIShieldIndex
-  | RulesBulkEditRequestBodyItemPositionAPIShieldBefore
-  | RulesBulkEditRequestBodyItemPositionAPIShieldAfter;
-export type RulesEditRequestSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesEditRequestSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesEditRequestSelectorExcludeItemOperationIdsList | undefined;
-}
-export type RulesEditRequestSelectorExcludeList = Array<RulesEditRequestSelectorExcludeItem>;
-export type RulesEditRequestSelectorIncludeItemHostList = Array<string>;
-export interface RulesEditRequestSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesEditRequestSelectorIncludeItemHostList | undefined;
-}
-export type RulesEditRequestSelectorIncludeList = Array<RulesEditRequestSelectorIncludeItem>;
-export interface RulesEditRequestSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesEditRequestSelectorExcludeList | undefined;
-  /** Select all matching operations. */
-  include?: RulesEditRequestSelectorIncludeList | undefined;
+  tokenSources?: ApiShieldTokenSources | null | undefined;
 }
 export interface PatchRuleRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Validation Rule ID */
   ruleId: string;
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action?: RulesEditRequestAction | (string & {}) | undefined;
-  /** A human-readable description that gives more details than `title`. */
+  action?: ApiShieldAction | (string & {}) | undefined;
   description?: string | undefined;
-  /** Toggle rule on or off. */
   enabled?: boolean | undefined;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
   expression?: string | undefined;
-  /** Update rule order among zone rules. */
-  position?: RulesEditRequestPosition | undefined;
-  /** Select operations covered by this rule. */
-  selector?: RulesEditRequestSelector | undefined;
-  /** A human-readable name for the rule. */
+  selector?: ApiShieldSelector | undefined;
   title?: string | undefined;
+  position?: ApiShieldPosition | undefined;
 }
-export type RulesEditResponseAction = "log" | "block";
-export type RulesEditResponseSelectorExcludeItemOperationIdsList = Array<string>;
-export interface RulesEditResponseSelectorExcludeItem {
-  /** Excluded operation IDs. */
-  operationIds?: RulesEditResponseSelectorExcludeItemOperationIdsList | null | undefined;
-}
-export type RulesEditResponseSelectorExcludeList = Array<RulesEditResponseSelectorExcludeItem>;
-export type RulesEditResponseSelectorIncludeItemHostList = Array<string>;
-export interface RulesEditResponseSelectorIncludeItem {
-  /** Included hostnames. */
-  host?: RulesEditResponseSelectorIncludeItemHostList | null | undefined;
-}
-export type RulesEditResponseSelectorIncludeList = Array<RulesEditResponseSelectorIncludeItem>;
-export interface RulesEditResponseSelector {
-  /** Ignore operations that were otherwise included by `include`. */
-  exclude?: RulesEditResponseSelectorExcludeList | null | undefined;
-  /** Select all matching operations. */
-  include?: RulesEditResponseSelectorIncludeList | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchRuleResponse {
-  /** Action to take on requests that match operations included in `selector` and fail `expression`. */
-  action: RulesEditResponseAction;
-  /** A human-readable description that gives more details than `title`. */
-  description: string;
-  /** Toggle rule on or off. */
-  enabled: boolean;
-  /** Rule expression. Requests that fail to match this expression will be subject to `action`. */
-  expression: string;
-  /** Select operations covered by this rule. */
-  selector: RulesEditResponseSelector;
-  /** A human-readable name for the rule. */
-  title: string;
-  /** UUID. */
-  id?: string | null | undefined;
+  action: ApiShieldAction;
   createdAt?: string | null | undefined;
+  description: string;
+  enabled: boolean;
+  expression: string;
+  id?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  selector: ApiShieldSelector;
+  title: string;
 }
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg:
-    | ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyRSAAlg
-    | (string & {});
-  /** RSA exponent */
-  e: string;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
+/** Details how `selector` interacted with an operation: - `included` operations are included by `selector` and will be covered by the Token Validation Rule - `excluded` operations are excluded by `selector` and will not be covered by the Token Validation Rule - `ignored` operations are not included by `selector` and will not be covered by the Token Validation Rule */
+export type ApiShieldSelectorOperationState = "included" | "excluded" | "ignored";
+export type PreviewTokenValidationRuleRequestStateList = Array<
+  ApiShieldSelectorOperationState | (string & {})
+>;
+export type PreviewTokenValidationRuleRequestHostList = Array<string>;
+export type PreviewTokenValidationRuleRequestHostnameList = Array<string>;
+/** The HTTP method used to access the endpoint. */
+export type ApiShieldMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type PreviewTokenValidationRuleRequestMethodList = Array<ApiShieldMethod | (string & {})>;
+export type PreviewTokenValidationRuleRequestEndpointList = Array<string>;
+/** Ignore operations that were otherwise included by `include`. */
+export type PreviewTokenValidationRuleRequestExcludeList = Array<ApiShieldSelectorExclude>;
+/** Select all matching operations. */
+export type PreviewTokenValidationRuleRequestIncludeList = Array<ApiShieldSelectorInclude>;
+export interface PreviewTokenValidationRuleRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Maximum number of results per page. */
+  perPage?: number | undefined;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  state?: PreviewTokenValidationRuleRequestStateList | undefined;
+  /** Filter operations by host. */
+  host?: PreviewTokenValidationRuleRequestHostList | undefined;
+  /** Filter operations by host. */
+  hostname?: PreviewTokenValidationRuleRequestHostnameList | undefined;
+  /** Filter operations by method. */
+  method?: PreviewTokenValidationRuleRequestMethodList | undefined;
+  /** Filter operations by endpoint. Allows substring matching. */
+  endpoint?: PreviewTokenValidationRuleRequestEndpointList | undefined;
+  /** Ignore operations that were otherwise included by `include`. */
+  exclude?: PreviewTokenValidationRuleRequestExcludeList | null | undefined;
+  /** Select all matching operations. */
+  include?: PreviewTokenValidationRuleRequestIncludeList | null | undefined;
 }
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty =
-  "EC";
-export interface ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
-  /** Algorithm */
-  alg: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
+/** All hostnames on zone used by operations */
+export type PreviewTokenValidationRuleResponseAvailableHostsList = Array<string>;
+export interface PreviewTokenValidationRuleResponseOperationsItem {
+  endpoint?: string | null | undefined;
+  host?: string | null | undefined;
+  lastUpdated?: string | null | undefined;
+  method?: ApiShieldMethod | null | undefined;
+  operationId?: string | null | undefined;
+  state?: ApiShieldSelectorOperationState | null | undefined;
 }
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty =
-  "EC";
-export interface ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
+export type PreviewTokenValidationRuleResponseOperationsList =
+  Array<PreviewTokenValidationRuleResponseOperationsItem>;
+/** Hostnames of `included` operations */
+export type PreviewTokenValidationRuleResponseSelectedHostsList = Array<string>;
+export interface PreviewTokenValidationRuleResponse {
+  /** All hostnames on zone used by operations */
+  availableHosts?: PreviewTokenValidationRuleResponseAvailableHostsList | null | undefined;
+  /** Number of operations with `excluded` `state` */
+  excluded?: number | null | undefined;
+  /** Number of operations with `ignored` `state` */
+  ignored?: number | null | undefined;
+  /** Number of operations with `included` `state` */
+  included?: number | null | undefined;
+  operations?: PreviewTokenValidationRuleResponseOperationsList | null | undefined;
+  /** Hostnames of `included` operations */
+  selectedHosts?: PreviewTokenValidationRuleResponseSelectedHostsList | null | undefined;
+  /** Number of operations on zone */
+  total?: number | null | undefined;
 }
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyOctRequestAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyOctRequestKty =
-  "oct";
-export interface ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyOctRequest {
-  /** Algorithm */
-  alg:
-    | ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyOctRequestAlg
-    | (string & {});
-  /** Symmetric key material. Required for create and PUT update requests. */
-  k: string;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyOctRequestKty;
-}
-export type ConfigurationCredentialsUpdateRequestKeysItem =
-  | ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyRSA
-  | ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | ConfigurationCredentialsUpdateRequestKeysItemAPIShieldCredentialsJWTKeyOctRequest;
-export type ConfigurationCredentialsUpdateRequestKeysList =
-  Array<ConfigurationCredentialsUpdateRequestKeysItem>;
+export type PutConfigurationCredentialRequestKeysList = Array<ApiShieldCredentialsJWTKeyRequest>;
 export interface PutConfigurationCredentialRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Token Configuration ID */
   configId: string;
-  keys: ConfigurationCredentialsUpdateRequestKeysList;
+  keys: PutConfigurationCredentialRequestKeysList;
 }
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyRSAAlg =
-  | "RS256"
-  | "RS384"
-  | "RS512"
-  | "PS256"
-  | "PS384"
-  | "PS512";
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyRSAKty = "RSA";
-export interface ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyRSA {
-  /** Algorithm */
-  alg: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyRSAAlg;
-  /** RSA exponent */
-  e: string;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyRSAKty;
-  /** RSA modulus */
-  n: string;
-}
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg =
-  "ES256";
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv =
-  "P-256";
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty =
-  "EC";
-export interface ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256 {
-  /** Algorithm */
-  alg: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Alg;
-  /** Curve */
-  crv: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg =
-  "ES384";
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv =
-  "P-384";
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty =
-  "EC";
-export interface ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384 {
-  /** Algorithm */
-  alg: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Alg;
-  /** Curve */
-  crv: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Crv;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384Kty;
-  /** X EC coordinate */
-  x: string;
-  /** Y EC coordinate */
-  y: string;
-}
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg =
-  | "HS256"
-  | "HS384"
-  | "HS512";
-export type ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseKty =
-  "oct";
-export interface ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyOctResponse {
-  /** Algorithm */
-  alg: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseAlg;
-  /** Key ID */
-  kid: string;
-  /** Key Type */
-  kty: ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyOctResponseKty;
-}
-export type ConfigurationCredentialsUpdateResponseKeysItem =
-  | ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyRSA
-  | ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs256
-  | ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyEcEs384
-  | ConfigurationCredentialsUpdateResponseKeysItemAPIShieldCredentialsJWTKeyOctResponse;
-export type ConfigurationCredentialsUpdateResponseKeysList =
-  Array<ConfigurationCredentialsUpdateResponseKeysItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type PutConfigurationCredentialResponseKeysList = Array<ApiShieldCredentialsJWTKeyResponse>;
 export interface PutConfigurationCredentialResponse {
-  keys: ConfigurationCredentialsUpdateResponseKeysList;
+  keys: PutConfigurationCredentialResponseKeysList;
 }
 export type BulkCreateRulesError = CloudflareOpError;
-/** Creates multiple token validation rules for the zone in one request. */
+/** Create token validation rules Creates multiple token validation rules for the zone in one request. */
 export const bulkCreateRules: API.PaginatedOperationMethod<
   BulkCreateRulesRequest,
   BulkCreateRulesResponse,
   BulkCreateRulesError,
   CloudflareOpContext,
-  RulesBulkCreateResultItem
+  ApiShieldRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(74, __c9, 2) as any as S.Schema<BulkCreateRulesRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<BulkCreateRulesResponse>,
+    input: __S(82, __c10, 2) as any as S.Schema<BulkCreateRulesRequest>,
+    output: __S(90, __c11, 2) as any as S.Schema<BulkCreateRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1405,17 +650,17 @@ export const bulkCreateRules: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkPatchRulesError = CloudflareOpError;
-/** Updates and reorders multiple token validation rules in one request, then returns the updated rules. */
+/** Edit token validation rules Updates and reorders multiple token validation rules in one request, then returns the updated rules. */
 export const bulkPatchRules: API.PaginatedOperationMethod<
   BulkPatchRulesRequest,
   BulkPatchRulesResponse,
   BulkPatchRulesError,
   CloudflareOpContext,
-  RulesBulkEditResultItem
+  ApiShieldRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(114, __c14, 2) as any as S.Schema<BulkPatchRulesRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<BulkPatchRulesResponse>,
+    input: __S(122, __c15, 2) as any as S.Schema<BulkPatchRulesRequest>,
+    output: __S(90, __c11, 2) as any as S.Schema<BulkPatchRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1428,15 +673,15 @@ export const bulkPatchRules: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateConfigurationError = TokenValidationNotEntitled | Forbidden | CloudflareOpError;
-/** Creates a JWT validation configuration for the zone. */
+/** Create a token validation configuration Creates a JWT validation configuration for the zone. */
 export const createConfiguration: API.OperationMethod<
   CreateConfigurationRequest,
   CreateConfigurationResponse,
   CreateConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(129, __c16, 1) as any as S.Schema<CreateConfigurationRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<CreateConfigurationResponse>,
+  input: __S(137, __c17, 1) as any as S.Schema<CreateConfigurationRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<CreateConfigurationResponse>,
   errors: [TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1446,15 +691,15 @@ export const createConfiguration: API.OperationMethod<
 }));
 
 export type CreateRuleError = TokenValidationNotEntitled | Forbidden | CloudflareOpError;
-/** Creates a token validation rule for the zone. */
+/** Create a token validation rule Creates a token validation rule for the zone. */
 export const createRule: API.OperationMethod<
   CreateRuleRequest,
   CreateRuleResponse,
   CreateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CreateRuleRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<CreateRuleResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateRuleRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<CreateRuleResponse>,
   errors: [TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1468,15 +713,15 @@ export type DeleteConfigurationError =
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Deletes a JWT validation configuration from the zone. */
+/** Delete a token validation configuration Deletes a JWT validation configuration from the zone. */
 export const deleteConfiguration: API.OperationMethod<
   DeleteConfigurationRequest,
   DeleteConfigurationResponse,
   DeleteConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteConfigurationRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<DeleteConfigurationResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteConfigurationRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<DeleteConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1490,15 +735,15 @@ export type DeleteRuleError =
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Deletes a token validation rule from the zone. */
+/** Delete a token validation rule Deletes a token validation rule from the zone. */
 export const deleteRule: API.OperationMethod<
   DeleteRuleRequest,
   DeleteRuleResponse,
   DeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<DeleteRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1508,7 +753,7 @@ export const deleteRule: API.OperationMethod<
 }));
 
 export type EditConfigurationCredentialsError = CloudflareOpError;
-/** Updates the configuration's complete key set while allowing omitted fields on existing keys to retain stored values. Omitted key identities are removed. */
+/** Edit token validation credentials Updates the configuration's complete key set while allowing omitted fields on existing keys to retain stored values. Omitted key identities are removed. */
 export const editConfigurationCredentials: API.OperationMethod<
   EditConfigurationCredentialsRequest,
   EditConfigurationCredentialsResponse,
@@ -1530,7 +775,7 @@ export type GetConfigurationError =
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Returns a JWT validation configuration by ID. */
+/** Get a token validation configuration Returns a JWT validation configuration by ID. */
 export const getConfiguration: API.OperationMethod<
   GetConfigurationRequest,
   GetConfigurationResponse,
@@ -1538,7 +783,7 @@ export const getConfiguration: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<GetConfigurationRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<GetConfigurationResponse>,
+  output: __S(152, __c19, 0) as any as S.Schema<GetConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1552,7 +797,7 @@ export type GetRuleError =
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Returns a token validation rule by ID. */
+/** Get a token validation rule Returns a token validation rule by ID. */
 export const getRule: API.OperationMethod<
   GetRuleRequest,
   GetRuleResponse,
@@ -1560,7 +805,7 @@ export const getRule: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<GetRuleResponse>,
+  output: __S(184, __c23, 0) as any as S.Schema<GetRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1570,13 +815,13 @@ export const getRule: API.OperationMethod<
 }));
 
 export type ListConfigurationsError = TokenValidationNotEntitled | Forbidden | CloudflareOpError;
-/** Lists the JWT validation configurations defined for the zone. */
+/** List token validation configurations Lists the JWT validation configurations defined for the zone. */
 export const listConfigurations: API.PaginatedOperationMethod<
   ListConfigurationsRequest,
   ListConfigurationsResponse,
   ListConfigurationsError,
   CloudflareOpContext,
-  ConfigurationListResultItem
+  ApiShieldTokenConfiguration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(32, __c4, 0) as any as S.Schema<ListConfigurationsRequest>,
@@ -1599,17 +844,17 @@ export const listConfigurations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListRulesError = TokenValidationNotEntitled | Forbidden | CloudflareOpError;
-/** Lists token validation rules for the zone, with filters for configuration, action, state, ID, and host. */
+/** List token validation rules Lists token validation rules for the zone, with filters for configuration, action, state, ID, and host. */
 export const listRules: API.PaginatedOperationMethod<
   ListRulesRequest,
   ListRulesResponse,
   ListRulesError,
   CloudflareOpContext,
-  RulesListResultItem
+  ApiShieldRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(40, __c5, 0) as any as S.Schema<ListRulesRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<ListRulesResponse>,
+    output: __S(90, __c11, 2) as any as S.Schema<ListRulesResponse>,
     errors: [TokenValidationNotEntitled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1632,7 +877,7 @@ export type PatchConfigurationError =
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates only the supplied fields on a JWT validation configuration. */
+/** Edit a token validation configuration Updates only the supplied fields on a JWT validation configuration. */
 export const patchConfiguration: API.OperationMethod<
   PatchConfigurationRequest,
   PatchConfigurationResponse,
@@ -1654,7 +899,7 @@ export type PatchRuleError =
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates only the supplied fields on a token validation rule. */
+/** Edit a token validation rule Updates only the supplied fields on a token validation rule. */
 export const patchRule: API.OperationMethod<
   PatchRuleRequest,
   PatchRuleResponse,
@@ -1662,7 +907,7 @@ export const patchRule: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<PatchRuleRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<PatchRuleResponse>,
+  output: __S(184, __c23, 0) as any as S.Schema<PatchRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1671,19 +916,37 @@ export const patchRule: API.OperationMethod<
   span: "PatchRule",
 }));
 
+export type PreviewTokenValidationRuleError = CloudflareOpError;
+/** Preview a token validation rule Returns zone operations annotated as included or excluded to preview the rule's coverage before creation. */
+export const previewTokenValidationRule: API.OperationMethod<
+  PreviewTokenValidationRuleRequest,
+  PreviewTokenValidationRuleResponse,
+  PreviewTokenValidationRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(65, __c8, 1) as any as S.Schema<PreviewTokenValidationRuleRequest>,
+  output: __S(68, __c8, 4) as any as S.Schema<PreviewTokenValidationRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PreviewTokenValidationRule",
+}));
+
 export type PutConfigurationCredentialError =
   | TokenConfigurationNotFound
   | TokenValidationNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Replaces the configuration's complete key set. Symmetric keys must include their key material. */
+/** Replace token validation credentials Replaces the configuration's complete key set. Symmetric keys must include their key material. */
 export const putConfigurationCredential: API.OperationMethod<
   PutConfigurationCredentialRequest,
   PutConfigurationCredentialResponse,
   PutConfigurationCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<PutConfigurationCredentialRequest>,
+  input: __S(72, __c9, 0) as any as S.Schema<PutConfigurationCredentialRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PutConfigurationCredentialResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -1699,17 +962,14 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alg: S.String,
           kid: S.String,
-          kty: S.String,
+          alg: S.String,
           k: S.optional(S.String),
+          kty: S.String,
         }),
-      ).annotate({
-        identifier:
-          "EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequest",
-      });
+      ).annotate({ identifier: "ApiShieldCredentialsJWTKeyOctPatchRequest" });
     case 1:
-      return S.Union([__S(136, __c17, 0), __S(137, __c17, 1), __S(137, __c17, 1), __S(0, __c0, 0)]);
+      return S.Union([__S(144, __c18, 0), __S(145, __c18, 1), __S(145, __c18, 1), __S(0, __c0, 0)]);
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -1735,7 +995,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(140, __c17, 4),
+          keys: __S(148, __c18, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditConfigurationCredentialsResponse" });
   }
@@ -1795,16 +1055,16 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          credentials: __S(152, __c19, 0),
+          credentials: __S(160, __c20, 0),
           description: S.String,
+          id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           title: S.String,
-          tokenSources: __S(88, __c11, 0).pipe(T.Body("token_sources")),
+          tokenSources: __S(96, __c12, 0).pipe(T.Body("token_sources")),
           tokenType: S.String.pipe(T.Body("token_type")),
         }),
-      ).annotate({ identifier: "ConfigurationListResultItem" });
+      ).annotate({ identifier: "ApiShieldTokenConfiguration" });
     case 2:
       return S.Array(__S(33, __c4, 1));
     case 3:
@@ -1822,15 +1082,15 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          id: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          tokenConfiguration: S.optional(__S(96, __c12, 0).pipe(T.Query("token_configuration"))),
           action: S.optional(S.String.pipe(T.Query())),
           enabled: S.optional(S.Boolean.pipe(T.Query())),
+          id: S.optional(S.String.pipe(T.Query())),
+          ruleId: S.optional(S.String.pipe(T.Query("rule_id"))),
           host: S.optional(S.String.pipe(T.Query())),
           hostname: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          ruleId: S.optional(S.String.pipe(T.Query("rule_id"))),
-          tokenConfiguration: S.optional(__S(88, __c11, 0).pipe(T.Query("token_configuration"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/zones/{zone_id}/token_validation/rules", code: 200 }),
@@ -1848,7 +1108,7 @@ function __c6(j: number): any {
           configId: S.String.pipe(T.Label("config_id")),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          tokenSources: S.optional(__S(88, __c11, 0).pipe(T.Body("token_sources"))),
+          tokenSources: S.optional(__S(96, __c12, 0).pipe(T.Body("token_sources"))),
         })
           .pipe(
             T.Http({
@@ -1862,10 +1122,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
-          tokenSources: S.optional(S.NullOr(__S(88, __c11, 0)).pipe(T.Body("token_sources"))),
+          tokenSources: S.optional(S.NullOr(__S(96, __c12, 0)).pipe(T.Body("token_sources"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchConfigurationResponse" });
   }
@@ -1881,9 +1141,9 @@ function __c7(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           expression: S.optional(S.String),
-          position: S.optional(__S(123, __c15, 3)),
-          selector: S.optional(__S(108, __c13, 4)),
+          selector: S.optional(__S(104, __c13, 0)),
           title: S.optional(S.String),
+          position: S.optional(__S(131, __c16, 3)),
         })
           .pipe(
             T.Http({
@@ -1899,11 +1159,65 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          state: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          host: S.optional(__S(96, __c12, 0).pipe(T.Query())),
+          hostname: S.optional(__S(96, __c12, 0).pipe(T.Query())),
+          method: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          endpoint: S.optional(__S(96, __c12, 0).pipe(T.Query())),
+          exclude: S.optional(S.NullOr(__S(113, __c14, 1))),
+          include: S.optional(S.NullOr(__S(115, __c14, 3))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/token_validation/rules/preview",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewTokenValidationRuleRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          method: S.optional(S.NullOr(S.String)),
+          operationId: S.optional(S.NullOr(S.String).pipe(T.Body("operation_id"))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PreviewTokenValidationRuleResponseOperationsItem" });
+    case 3:
+      return S.Array(__S(66, __c8, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          availableHosts: S.optional(S.NullOr(__S(96, __c12, 0)).pipe(T.Body("available_hosts"))),
+          excluded: S.optional(S.NullOr(S.Number)),
+          ignored: S.optional(S.NullOr(S.Number)),
+          included: S.optional(S.NullOr(S.Number)),
+          operations: S.optional(S.NullOr(__S(67, __c8, 3))),
+          selectedHosts: S.optional(S.NullOr(__S(96, __c12, 0)).pipe(T.Body("selected_hosts"))),
+          total: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewTokenValidationRuleResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           configId: S.String.pipe(T.Label("config_id")),
-          keys: __S(162, __c20, 2),
+          keys: __S(170, __c21, 2),
         })
           .pipe(
             T.Http({
@@ -1916,7 +1230,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PutConfigurationCredentialRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1925,17 +1239,17 @@ function __c9(j: number): any {
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(108, __c13, 4),
+          selector: __S(104, __c13, 0),
           title: S.String,
         }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItem" });
+      ).annotate({ identifier: "ApiShieldCreateSingleRuleRequest" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(73, __c9, 1).pipe(T.HttpBody()),
+          body: __S(81, __c10, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1948,64 +1262,37 @@ function __c9(j: number): any {
       ).annotate({ identifier: "BulkCreateRulesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(100, __c12, 4),
-          title: S.String,
           id: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          selector: __S(104, __c13, 0),
+          title: S.String,
         }),
-      ).annotate({ identifier: "RulesBulkCreateResultItem" });
+      ).annotate({ identifier: "ApiShieldRule" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(81, __c10, 1).pipe(T.EnvelopePayload()),
+          result: __S(89, __c11, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateRulesResponse" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operationIds: S.optional(S.NullOr(__S(88, __c11, 0)).pipe(T.Body("operation_ids"))),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateResultItemSelectorExcludeItem" });
-    case 1:
-      return S.Array(__S(96, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.NullOr(__S(88, __c11, 0))),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateResultItemSelectorIncludeItem" });
-    case 3:
-      return S.Array(__S(98, __c12, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(S.NullOr(__S(97, __c12, 1))),
-          include: S.optional(S.NullOr(__S(99, __c12, 3))),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateResultItemSelector" });
+      return S.Array(S.String);
   }
 }
 function __c13(j: number): any {
@@ -2013,29 +1300,33 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: S.optional(__S(88, __c11, 0).pipe(T.Body("operation_ids"))),
+          exclude: S.optional(S.NullOr(__S(113, __c14, 1))),
+          include: S.optional(S.NullOr(__S(115, __c14, 3))),
         }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelectorExcludeItem" });
-    case 1:
-      return S.Array(__S(104, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(__S(88, __c11, 0)),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelectorIncludeItem" });
-    case 3:
-      return S.Array(__S(106, __c13, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(__S(105, __c13, 1)),
-          include: S.optional(__S(107, __c13, 3)),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelector" });
+      ).annotate({ identifier: "ApiShieldSelector" });
   }
 }
 function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          operationIds: S.optional(S.NullOr(__S(96, __c12, 0)).pipe(T.Body("operation_ids"))),
+        }),
+      ).annotate({ identifier: "ApiShieldSelectorExclude" });
+    case 1:
+      return S.Array(__S(112, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.NullOr(__S(96, __c12, 0))),
+        }),
+      ).annotate({ identifier: "ApiShieldSelectorInclude" });
+    case 3:
+      return S.Array(__S(114, __c14, 2));
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2045,18 +1336,18 @@ function __c14(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           expression: S.optional(S.String),
-          position: S.optional(__S(123, __c15, 3)),
-          selector: S.optional(__S(108, __c13, 4)),
+          selector: S.optional(__S(104, __c13, 0)),
           title: S.optional(S.String),
+          position: S.optional(__S(131, __c16, 3)),
         }),
-      ).annotate({ identifier: "RulesBulkEditRequestBodyItem" });
+      ).annotate({ identifier: "BulkPatchRulesRequestBodyItem" });
     case 1:
-      return S.Array(__S(112, __c14, 0));
+      return S.Array(__S(120, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(113, __c14, 1).pipe(T.HttpBody()),
+          body: __S(121, __c15, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2069,46 +1360,46 @@ function __c14(j: number): any {
       ).annotate({ identifier: "BulkPatchRulesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.Number,
         }),
-      ).annotate({ identifier: "RulesBulkEditRequestBodyItemPositionAPIShieldIndex" });
+      ).annotate({ identifier: "ApiShieldIndex" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           before: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesBulkEditRequestBodyItemPositionAPIShieldBefore" });
+      ).annotate({ identifier: "ApiShieldBefore" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           after: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesBulkEditRequestBodyItemPositionAPIShieldAfter" });
+      ).annotate({ identifier: "ApiShieldAfter" });
     case 3:
-      return S.Union([__S(120, __c15, 0), __S(121, __c15, 1), __S(122, __c15, 2)]);
+      return S.Union([__S(128, __c16, 0), __S(129, __c16, 1), __S(130, __c16, 2)]);
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(162, __c20, 2),
+          keys: __S(170, __c21, 2),
         }),
-      ).annotate({ identifier: "ConfigurationCreateRequestCredentials" });
+      ).annotate({ identifier: "ApiShieldCredentialsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          credentials: __S(128, __c16, 0),
+          credentials: __S(136, __c17, 0),
           description: S.String,
           title: S.String,
-          tokenSources: __S(88, __c11, 0).pipe(T.Body("token_sources")),
+          tokenSources: __S(96, __c12, 0).pipe(T.Body("token_sources")),
           tokenType: S.String.pipe(T.Body("token_type")),
         })
           .pipe(
@@ -2118,71 +1409,46 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateConfigurationRequest" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          alg: S.String,
-          e: S.String,
-          kid: S.String,
-          kty: S.String,
-          n: S.String,
-        }),
-      ).annotate({
-        identifier: "ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alg: S.String,
-          crv: S.String,
-          kid: S.String,
-          kty: S.String,
-          x: S.String,
-          y: S.String,
-        }),
-      ).annotate({
-        identifier:
-          "ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          alg: S.String,
-          kid: S.String,
-          kty: S.String,
-        }),
-      ).annotate({
-        identifier:
-          "ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse",
-      });
-    case 3:
-      return S.Union([
-        __S(136, __c17, 0),
-        __S(137, __c17, 1),
-        __S(137, __c17, 1),
-        __S(138, __c17, 2),
-      ]);
-    case 4:
-      return S.Array(__S(139, __c17, 3));
-  }
-}
 function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          credentials: __S(152, __c19, 0),
-          description: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          title: S.String,
-          tokenSources: __S(88, __c11, 0).pipe(T.Body("token_sources")),
-          tokenType: S.String.pipe(T.Body("token_type")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConfigurationResponse" });
+          kid: S.String,
+          alg: S.String,
+          e: S.String,
+          kty: S.String,
+          n: S.String,
+        }),
+      ).annotate({ identifier: "ApiShieldCredentialsJWTKeyRSA" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kid: S.String,
+          kty: S.String,
+          x: S.String,
+          y: S.String,
+          alg: S.String,
+          crv: S.String,
+        }),
+      ).annotate({ identifier: "ApiShieldCredentialsJWTKeyECES256" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kid: S.String,
+          alg: S.String,
+          kty: S.String,
+        }),
+      ).annotate({ identifier: "ApiShieldCredentialsJWTKeyOctResponse" });
+    case 3:
+      return S.Union([
+        __S(144, __c18, 0),
+        __S(145, __c18, 1),
+        __S(145, __c18, 1),
+        __S(146, __c18, 2),
+      ]);
+    case 4:
+      return S.Array(__S(147, __c18, 3));
   }
 }
 function __c19(j: number): any {
@@ -2190,9 +1456,16 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(140, __c17, 4),
-        }),
-      ).annotate({ identifier: "ConfigurationCreateResponseCredentials" });
+          createdAt: S.String.pipe(T.Body("created_at")),
+          credentials: __S(160, __c20, 0),
+          description: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          title: S.String,
+          tokenSources: __S(96, __c12, 0).pipe(T.Body("token_sources")),
+          tokenType: S.String.pipe(T.Body("token_type")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateConfigurationResponse" });
   }
 }
 function __c20(j: number): any {
@@ -2200,27 +1473,34 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alg: S.String,
-          k: S.String,
-          kid: S.String,
-          kty: S.String,
+          keys: __S(148, __c18, 4),
         }),
-      ).annotate({
-        identifier:
-          "ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequest",
-      });
-    case 1:
-      return S.Union([
-        __S(136, __c17, 0),
-        __S(137, __c17, 1),
-        __S(137, __c17, 1),
-        __S(160, __c20, 0),
-      ]);
-    case 2:
-      return S.Array(__S(161, __c20, 1));
+      ).annotate({ identifier: "ApiShieldCredentials" });
   }
 }
 function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kid: S.String,
+          alg: S.String,
+          k: S.String,
+          kty: S.String,
+        }),
+      ).annotate({ identifier: "ApiShieldCredentialsJWTKeyOctRequest" });
+    case 1:
+      return S.Union([
+        __S(144, __c18, 0),
+        __S(145, __c18, 1),
+        __S(145, __c18, 1),
+        __S(168, __c21, 0),
+      ]);
+    case 2:
+      return S.Array(__S(169, __c21, 1));
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2230,7 +1510,7 @@ function __c21(j: number): any {
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(108, __c13, 4),
+          selector: __S(104, __c13, 0),
           title: S.String,
         })
           .pipe(
@@ -2240,25 +1520,25 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateRuleRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(100, __c12, 4),
-          title: S.String,
           id: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          selector: __S(104, __c13, 0),
+          title: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2283,7 +1563,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

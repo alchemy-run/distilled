@@ -2,24 +2,9 @@
   "description": "Align workers#ScriptsContentUpdate with distilled cloudflare/workers putScriptContent",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workers#ScriptsContentUpdate",
-      "path": "/shapes/com.cloudflare.workers#PutScriptContent"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workers#ScriptsContentUpdateRequest",
-      "path": "/shapes/com.cloudflare.workers#PutScriptContentRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.workers#PutScriptContent/input/target",
       "value": "com.cloudflare.workers#PutScriptContentRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workers#ScriptsContentUpdateResponse",
-      "path": "/shapes/com.cloudflare.workers#PutScriptContentResponse"
     },
     {
       "op": "replace",
@@ -46,12 +31,12 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.workers#PutScriptContentRequest/members/CF_WORKER_BODY_PART",
+      "from": "/shapes/com.cloudflare.workers#PutScriptContentRequest/members/cFWORKERBODYPART",
       "path": "/shapes/com.cloudflare.workers#PutScriptContentRequest/members/cfworkerbodypart"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.workers#PutScriptContentRequest/members/CF_WORKER_MAIN_MODULE_PART",
+      "from": "/shapes/com.cloudflare.workers#PutScriptContentRequest/members/cFWORKERMAINMODULEPART",
       "path": "/shapes/com.cloudflare.workers#PutScriptContentRequest/members/cfworkermainmodulepart"
     }
   ]

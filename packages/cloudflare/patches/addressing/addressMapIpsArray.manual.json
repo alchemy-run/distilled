@@ -7,7 +7,7 @@
       "value": {
         "type": "list",
         "member": {
-          "target": "com.cloudflare.addressing#AddressMapsGetResponseIps"
+          "target": "com.cloudflare.addressing#AddressingIps"
         }
       }
     },
@@ -22,7 +22,7 @@
       "value": {
         "type": "list",
         "member": {
-          "target": "com.cloudflare.addressing#AddressMapsCreateResponseIps"
+          "target": "com.cloudflare.addressing#AddressingIps"
         }
       }
     },

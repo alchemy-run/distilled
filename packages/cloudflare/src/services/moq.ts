@@ -47,213 +47,159 @@ export interface CreateRelayRequest {
   /** Human-readable name for the relay. */
   name: string;
 }
-export interface RelaysCreateResponseConfigUpstreamsUpstreamsItem {
+/** A single upstream MOQT server publisher. */
+export interface MoqUpstream {
   /** Upstream MOQT server publisher URL. Must be an absolute URL with a host and a scheme the relay can dial: moqt:// (raw QUIC) or https:// (WebTransport). Validated on update (PUT); rejected with 21013. */
   url: string;
 }
-export type RelaysCreateResponseConfigUpstreamsUpstreamsList =
-  Array<RelaysCreateResponseConfigUpstreamsUpstreamsItem>;
-export interface RelaysCreateResponseConfigUpstreams {
+/** Ordered list of upstream MOQT server publishers. Each entry is an object (not a bare string) so per-upstream configuration can be added in the future without another breaking change. */
+export type MoqUpstreamsUpstreamsList = Array<MoqUpstream>;
+/** Upstreams are external MOQT server publishers that a relay falls back to when it has no local publisher for a requested namespace/track. */
+export interface MoqUpstreams {
   enabled?: boolean | null | undefined;
   /** Ordered list of upstream MOQT server publishers. Each entry is an object (not a bare string) so per-upstream configuration can be added in the future without another breaking change. */
-  upstreams?: RelaysCreateResponseConfigUpstreamsUpstreamsList | null | undefined;
+  upstreams?: MoqUpstreamsUpstreamsList | null | undefined;
 }
-export interface RelaysCreateResponseConfig {
-  /** Upstreams are external MOQT server publishers that a relay falls back to when it has no local publisher for a requested namespace/track. */
-  upstreams?: RelaysCreateResponseConfigUpstreams | null | undefined;
+/** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. */
+export interface MoqRelayConfig {
+  upstreams?: MoqUpstreams | null | undefined;
 }
-export type RelaysCreateResponseIssuersItemCloudflareTokensItemOperationsItem =
-  | "publish"
-  | "subscribe";
-export type RelaysCreateResponseIssuersItemCloudflareTokensItemOperationsList =
-  Array<RelaysCreateResponseIssuersItemCloudflareTokensItemOperationsItem>;
-export interface RelaysCreateResponseIssuersItemCloudflareTokensItem {
+export type MoqCloudflareJwtTokenOperationsItem = "publish" | "subscribe";
+/** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change. */
+export type MoqCloudflareJwtTokenOperationsList = Array<MoqCloudflareJwtTokenOperationsItem>;
+export interface MoqCloudflareJwtToken {
   created: string;
   /** Mandatory; no more than 1 year after `created`. */
   expires: string;
   /** Token identity and registry key (32 hex chars). */
   jti: string;
-  /** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change. */
-  operations: RelaysCreateResponseIssuersItemCloudflareTokensItemOperationsList;
   /** Optional, customer-set. */
   label?: string | null | undefined;
+  /** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change. */
+  operations: MoqCloudflareJwtTokenOperationsList;
   /** The signed JWT. Present ONLY in create / auto-create responses (shown once); never returned by list, never stored. */
   secret?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type RelaysCreateResponseIssuersItemCloudflareTokensList =
-  Array<RelaysCreateResponseIssuersItemCloudflareTokensItem>;
-export type RelaysCreateResponseIssuersItemIssuer = "cloudflare";
-export type RelaysCreateResponseIssuersItemType = "cloudflare_jwt";
-export interface RelaysCreateResponseIssuersItem {
+/** Always present ([] when empty). */
+export type MoqCloudflareJwtIssuerCloudflareTokensList = Array<MoqCloudflareJwtToken>;
+export type MoqCloudflareJwtIssuerIssuer = "cloudflare";
+export type MoqCloudflareJwtIssuerType = "cloudflare_jwt";
+/** Cloudflare-managed, Ed25519-signed JWT tokens (the only V1 type). */
+export interface MoqCloudflareJwtIssuer {
   /** Always present ([] when empty). */
-  cloudflareTokens: RelaysCreateResponseIssuersItemCloudflareTokensList;
-  issuer: RelaysCreateResponseIssuersItemIssuer;
-  type: RelaysCreateResponseIssuersItemType;
+  cloudflareTokens: MoqCloudflareJwtIssuerCloudflareTokensList;
+  issuer: MoqCloudflareJwtIssuerIssuer;
+  type: MoqCloudflareJwtIssuerType;
 }
-export type RelaysCreateResponseIssuersList = Array<RelaysCreateResponseIssuersItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Token collection (discriminated union on `type`). On create this holds the auto-created default pair, each including its one-time secret. */
+export type CreateRelayResponseIssuersList = Array<MoqCloudflareJwtIssuer>;
 export interface CreateRelayResponse {
-  /** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. */
-  config: RelaysCreateResponseConfig;
+  config: MoqRelayConfig;
   created: string;
   /** Token collection (discriminated union on `type`). On create this holds the auto-created default pair, each including its one-time secret. */
-  issuers: RelaysCreateResponseIssuersList;
+  issuers: CreateRelayResponseIssuersList;
   modified: string;
   name: string;
   /** Server-generated unique identifier (32 hex chars). */
   uid: string;
 }
 export type CreateRelaysTokenRequestOperationsItem = "publish" | "subscribe";
+/** Non-empty subset of the V1 roles the token is allowed to perform. Signed into the token. */
 export type CreateRelaysTokenRequestOperationsList = Array<
   CreateRelaysTokenRequestOperationsItem | (string & {})
 >;
 export interface CreateRelaysTokenRequest {
   /** Cloudflare account identifier. */
   accountId: string;
+  /** Relay unique identifier (32 hex characters). */
   relayId: string;
-  /** Non-empty subset of the V1 roles the token is allowed to perform. Signed into the token. */
-  operations: CreateRelaysTokenRequestOperationsList;
   /** Optional expiry (RFC 3339). Defaults to 1 year from creation; rejected if more than 1 year in the future. */
   expires?: string | undefined;
   /** Optional, customer-set label. */
   label?: string | undefined;
+  /** Non-empty subset of the V1 roles the token is allowed to perform. Signed into the token. */
+  operations: CreateRelaysTokenRequestOperationsList;
 }
-export type CreateRelaysTokenResponseIssuersItemCloudflareTokensItemOperationsItem =
-  | "publish"
-  | "subscribe";
-export type CreateRelaysTokenResponseIssuersItemCloudflareTokensItemOperationsList =
-  Array<CreateRelaysTokenResponseIssuersItemCloudflareTokensItemOperationsItem>;
-export interface CreateRelaysTokenResponseIssuersItemCloudflareTokensItem {
-  created: string;
-  /** Mandatory; no more than 1 year after `created`. */
-  expires: string;
-  /** Token identity and registry key (32 hex chars). */
-  jti: string;
-  /** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change. */
-  operations: CreateRelaysTokenResponseIssuersItemCloudflareTokensItemOperationsList;
-  /** Optional, customer-set. */
-  label?: string | null | undefined;
-  /** The signed JWT. Present ONLY in create / auto-create responses (shown once); never returned by list, never stored. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
-}
-export type CreateRelaysTokenResponseIssuersItemCloudflareTokensList =
-  Array<CreateRelaysTokenResponseIssuersItemCloudflareTokensItem>;
-export type CreateRelaysTokenResponseIssuersItemIssuer = "cloudflare";
-export type CreateRelaysTokenResponseIssuersItemType = "cloudflare_jwt";
-export interface CreateRelaysTokenResponseIssuersItem {
-  /** Always present ([] when empty). */
-  cloudflareTokens: CreateRelaysTokenResponseIssuersItemCloudflareTokensList;
-  issuer: CreateRelaysTokenResponseIssuersItemIssuer;
-  type: CreateRelaysTokenResponseIssuersItemType;
-}
-export type CreateRelaysTokenResponseIssuersList = Array<CreateRelaysTokenResponseIssuersItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateRelaysTokenResponseIssuersList = Array<MoqCloudflareJwtIssuer>;
 export interface CreateRelaysTokenResponse {
   issuers: CreateRelaysTokenResponseIssuersList;
 }
 export interface DeleteRelayRequest {
   /** Cloudflare account identifier. */
   accountId: string;
+  /** Relay unique identifier (32 hex characters). */
   relayId: string;
 }
-export type DeleteRelayResponse = unknown;
+export type DeleteRelayResponse = unknown | null;
 export interface DeleteRelaysTokenRequest {
   /** Cloudflare account identifier. */
   accountId: string;
+  /** Relay unique identifier (32 hex characters). */
   relayId: string;
+  /** Token identifier (jti -- 32 hex characters). */
   jti: string;
 }
-export interface DeleteRelaysTokenResponse {}
+export interface MoqApiResponseCommonErrorsItem {
+  code?: number | null | undefined;
+  message?: string | null | undefined;
+}
+export type MoqApiResponseCommonErrorsList = Array<MoqApiResponseCommonErrorsItem>;
+export type MoqApiResponseCommonMessagesItem = MoqApiResponseCommonErrorsItem;
+export type MoqApiResponseCommonMessagesList = Array<MoqApiResponseCommonErrorsItem>;
+export interface MoqApiResponseCommon {
+  errors: MoqApiResponseCommonErrorsList;
+  messages: MoqApiResponseCommonMessagesList;
+  success: boolean;
+}
 export interface GetRelayRequest {
   /** Cloudflare account identifier. */
   accountId: string;
+  /** Relay unique identifier (32 hex characters). */
   relayId: string;
 }
-export type RelaysGetResponseConfigUpstreamsUpstreamsItem =
-  RelaysCreateResponseConfigUpstreamsUpstreamsItem;
-export type RelaysGetResponseConfigUpstreamsUpstreamsList =
-  Array<RelaysCreateResponseConfigUpstreamsUpstreamsItem>;
-export interface RelaysGetResponseConfigUpstreams {
-  enabled?: boolean | null | undefined;
-  /** Ordered list of upstream MOQT server publishers. Each entry is an object (not a bare string) so per-upstream configuration can be added in the future without another breaking change. */
-  upstreams?: RelaysGetResponseConfigUpstreamsUpstreamsList | null | undefined;
-}
-export interface RelaysGetResponseConfig {
-  /** Upstreams are external MOQT server publishers that a relay falls back to when it has no local publisher for a requested namespace/track. */
-  upstreams?: RelaysGetResponseConfigUpstreams | null | undefined;
-}
-export type RelaysGetResponseStatus = "connected";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** "connected" when active, omitted otherwise. */
+export type GetRelayResponseStatus = "connected";
 export interface GetRelayResponse {
-  /** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. */
-  config: RelaysGetResponseConfig;
+  config: MoqRelayConfig;
   created: string;
   modified: string;
   name: string;
-  uid: string;
   /** "connected" when active, omitted otherwise. */
-  status?: RelaysGetResponseStatus | null | undefined;
+  status?: GetRelayResponseStatus | null | undefined;
+  uid: string;
 }
 export interface ListRelaysRequest {
   /** Cloudflare account identifier. */
   accountId: string;
-  /** Sort order by `created`. When true, results are returned oldest-first (ascending); otherwise newest-first (descending, the default). */
-  asc?: boolean | undefined;
-  /** Cursor for pagination. Returns relays created strictly after this RFC 3339 timestamp (typically the `created` value of the last item on the current page, to fetch the next page). */
-  createdAfter?: string | undefined;
   /** Cursor for pagination. Returns relays created strictly before this RFC 3339 timestamp (typically the `created` value of the first item on the current page, to fetch the previous page). */
   createdBefore?: string | undefined;
+  /** Cursor for pagination. Returns relays created strictly after this RFC 3339 timestamp (typically the `created` value of the last item on the current page, to fetch the next page). */
+  createdAfter?: string | undefined;
   /** Maximum number of relays to return per page. Values above the maximum are clamped to it rather than rejected. */
   perPage?: number | undefined;
+  /** Sort order by `created`. When true, results are returned oldest-first (ascending); otherwise newest-first (descending, the default). */
+  asc?: boolean | undefined;
 }
-export interface RelaysListResultItem {
+/** Abbreviated relay for list responses. */
+export interface MoqRelayListItem {
   created: string;
   modified: string;
   name: string;
   uid: string;
 }
-export type RelaysListResultList = Array<RelaysListResultItem>;
+export type ListRelaysResponseBodyList = Array<MoqRelayListItem>;
 export interface ListRelaysResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: RelaysListResultList;
+  result: ListRelaysResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListRelaysTokensRequest {
   /** Cloudflare account identifier. */
   accountId: string;
+  /** Relay unique identifier (32 hex characters). */
   relayId: string;
 }
-export type ListRelaysTokensResponseIssuersItemCloudflareTokensItemOperationsItem =
-  | "publish"
-  | "subscribe";
-export type ListRelaysTokensResponseIssuersItemCloudflareTokensItemOperationsList =
-  Array<ListRelaysTokensResponseIssuersItemCloudflareTokensItemOperationsItem>;
-export interface ListRelaysTokensResponseIssuersItemCloudflareTokensItem {
-  created: string;
-  /** Mandatory; no more than 1 year after `created`. */
-  expires: string;
-  /** Token identity and registry key (32 hex chars). */
-  jti: string;
-  /** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change. */
-  operations: ListRelaysTokensResponseIssuersItemCloudflareTokensItemOperationsList;
-  /** Optional, customer-set. */
-  label?: string | null | undefined;
-  /** The signed JWT. Present ONLY in create / auto-create responses (shown once); never returned by list, never stored. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
-}
-export type ListRelaysTokensResponseIssuersItemCloudflareTokensList =
-  Array<ListRelaysTokensResponseIssuersItemCloudflareTokensItem>;
-export type ListRelaysTokensResponseIssuersItemIssuer = "cloudflare";
-export type ListRelaysTokensResponseIssuersItemType = "cloudflare_jwt";
-export interface ListRelaysTokensResponseIssuersItem {
-  /** Always present ([] when empty). */
-  cloudflareTokens: ListRelaysTokensResponseIssuersItemCloudflareTokensList;
-  issuer: ListRelaysTokensResponseIssuersItemIssuer;
-  type: ListRelaysTokensResponseIssuersItemType;
-}
-export type ListRelaysTokensResponseIssuersList = Array<ListRelaysTokensResponseIssuersItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListRelaysTokensResponseIssuersList = Array<MoqCloudflareJwtIssuer>;
 export interface ListRelaysTokensResponse {
   issuers: ListRelaysTokensResponseIssuersList;
 }
@@ -272,54 +218,27 @@ export interface RotateRelayTokenResponse {
   token: string | Redacted.Redacted<string>;
   type: RelaysTokensRotateResponseType;
 }
-export type RelaysUpdateRequestConfigUpstreamsUpstreamsItem =
-  RelaysCreateResponseConfigUpstreamsUpstreamsItem;
-export type RelaysUpdateRequestConfigUpstreamsUpstreamsList =
-  Array<RelaysCreateResponseConfigUpstreamsUpstreamsItem>;
-export interface RelaysUpdateRequestConfigUpstreams {
-  enabled?: boolean | undefined;
-  /** Ordered list of upstream MOQT server publishers. Each entry is an object (not a bare string) so per-upstream configuration can be added in the future without another breaking change. */
-  upstreams?: RelaysUpdateRequestConfigUpstreamsUpstreamsList | undefined;
-}
-export interface RelaysUpdateRequestConfig {
-  /** Upstreams are external MOQT server publishers that a relay falls back to when it has no local publisher for a requested namespace/track. */
-  upstreams?: RelaysUpdateRequestConfigUpstreams | undefined;
-}
 export interface UpdateRelayRequest {
   /** Cloudflare account identifier. */
   accountId: string;
+  /** Relay unique identifier (32 hex characters). */
   relayId: string;
-  /** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. */
-  config?: RelaysUpdateRequestConfig | undefined;
+  config?: MoqRelayConfig | undefined;
   name?: string | undefined;
 }
-export type RelaysUpdateResponseConfigUpstreamsUpstreamsItem =
-  RelaysCreateResponseConfigUpstreamsUpstreamsItem;
-export type RelaysUpdateResponseConfigUpstreamsUpstreamsList =
-  Array<RelaysCreateResponseConfigUpstreamsUpstreamsItem>;
-export interface RelaysUpdateResponseConfigUpstreams {
-  enabled?: boolean | null | undefined;
-  /** Ordered list of upstream MOQT server publishers. Each entry is an object (not a bare string) so per-upstream configuration can be added in the future without another breaking change. */
-  upstreams?: RelaysUpdateResponseConfigUpstreamsUpstreamsList | null | undefined;
-}
-export interface RelaysUpdateResponseConfig {
-  /** Upstreams are external MOQT server publishers that a relay falls back to when it has no local publisher for a requested namespace/track. */
-  upstreams?: RelaysUpdateResponseConfigUpstreams | null | undefined;
-}
-export type RelaysUpdateResponseStatus = "connected";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** "connected" when active, omitted otherwise. */
+export type UpdateRelayResponseStatus = "connected";
 export interface UpdateRelayResponse {
-  /** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. */
-  config: RelaysUpdateResponseConfig;
+  config: MoqRelayConfig;
   created: string;
   modified: string;
   name: string;
-  uid: string;
   /** "connected" when active, omitted otherwise. */
-  status?: RelaysUpdateResponseStatus | null | undefined;
+  status?: UpdateRelayResponseStatus | null | undefined;
+  uid: string;
 }
 export type CreateRelayError = CloudflareOpError;
-/** Provisions a new MoQ relay instance. Auto-creates a publish+subscribe token and a subscribe-only token. Token values are included in the response (shown once). Config is always set to defaults (upstreams off) and cannot be supplied here -- sending a non-empty `config` is rejected (21014); `null` or `{}` is accepted as absent. Use PUT to configure the relay after it exists. */
+/** Create a relay Provisions a new MoQ relay instance. Auto-creates a publish+subscribe token and a subscribe-only token. Token values are included in the response (shown once). Config is always set to defaults (upstreams off) and cannot be supplied here -- sending a non-empty `config` is rejected (21014); `null` or `{}` is accepted as absent. Use PUT to configure the relay after it exists. */
 export const createRelay: API.OperationMethod<
   CreateRelayRequest,
   CreateRelayResponse,
@@ -337,7 +256,7 @@ export const createRelay: API.OperationMethod<
 }));
 
 export type CreateRelaysTokenError = CloudflareOpError;
-/** Mints a new relay-scoped token and adds it to the relay's accepted-auth registry. The token value (secret) is shown once in the response. A relay may hold up to 10 tokens; creating an 11th is rejected. */
+/** Create a token Mints a new relay-scoped token and adds it to the relay's accepted-auth registry. The token value (secret) is shown once in the response. A relay may hold up to 10 tokens; creating an 11th is rejected. */
 export const createRelaysToken: API.OperationMethod<
   CreateRelaysTokenRequest,
   CreateRelaysTokenResponse,
@@ -355,7 +274,7 @@ export const createRelaysToken: API.OperationMethod<
 }));
 
 export type DeleteRelayError = CloudflareOpError;
-/** Soft-deletes a MoQ relay. The relay ID goes in the URL path -- `DELETE /accounts/{account_id}/moq/relays/{relay_id}` -- not the request body; there is no collection-level delete endpoint. */
+/** Delete a relay Soft-deletes a MoQ relay. The relay ID goes in the URL path -- `DELETE /accounts/{account_id}/moq/relays/{relay_id}` -- not the request body; there is no collection-level delete endpoint. */
 export const deleteRelay: API.OperationMethod<
   DeleteRelayRequest,
   DeleteRelayResponse,
@@ -373,15 +292,15 @@ export const deleteRelay: API.OperationMethod<
 }));
 
 export type DeleteRelaysTokenError = CloudflareOpError;
-/** Revokes a token by removing it from the set the relay accepts. Relays cache that set, so revocation takes effect within seconds rather than instantly, and connections already established with the token are not closed. Revoking an unknown token succeeds, so the call is idempotent. */
+/** Revoke a token Revokes a token by removing it from the set the relay accepts. Relays cache that set, so revocation takes effect within seconds rather than instantly, and connections already established with the token are not closed. Revoking an unknown token succeeds, so the call is idempotent. */
 export const deleteRelaysToken: API.OperationMethod<
   DeleteRelaysTokenRequest,
-  DeleteRelaysTokenResponse,
+  MoqApiResponseCommon,
   DeleteRelaysTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<DeleteRelaysTokenRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<DeleteRelaysTokenResponse>,
+  output: __S(51, __c6, 3) as any as S.Schema<MoqApiResponseCommon>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -391,7 +310,7 @@ export const deleteRelaysToken: API.OperationMethod<
 }));
 
 export type GetRelayError = CloudflareOpError;
-/** Retrieves a single MoQ relay including config and status. Tokens are NOT included. */
+/** Get a relay Retrieves a single MoQ relay including config and status. Tokens are NOT included. */
 export const getRelay: API.OperationMethod<
   GetRelayRequest,
   GetRelayResponse,
@@ -409,13 +328,13 @@ export const getRelay: API.OperationMethod<
 }));
 
 export type ListRelaysError = CloudflareOpError;
-/** Lists all MoQ relays for the account. Returns only metadata. Config, status, and tokens are omitted. Results are cursor-paginated (keyset on the `created` timestamp). Use `created_before` / `created_after` with the `created` value of the first/last item in a page to fetch the adjacent page. `result_info` reports the page `count` and the `total` matching the cursor filters. */
+/** List relays Lists all MoQ relays for the account. Returns only metadata. Config, status, and tokens are omitted. Results are cursor-paginated (keyset on the `created` timestamp). Use `created_before` / `created_after` with the `created` value of the first/last item in a page to fetch the adjacent page. `result_info` reports the page `count` and the `total` matching the cursor filters. */
 export const listRelays: API.PaginatedOperationMethod<
   ListRelaysRequest,
   ListRelaysResponse,
   ListRelaysError,
   CloudflareOpContext,
-  RelaysListResultItem
+  MoqRelayListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(72, __c9, 0) as any as S.Schema<ListRelaysRequest>,
@@ -432,7 +351,7 @@ export const listRelays: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListRelaysTokensError = CloudflareOpError;
-/** Returns metadata for every token the relay accepts. Secrets are never returned, so a token that has been lost cannot be recovered here. There is no expiry filter: compare each token's `expires` to the current time to tell which ones have lapsed. */
+/** List tokens Returns metadata for every token the relay accepts. Secrets are never returned, so a token that has been lost cannot be recovered here. There is no expiry filter: compare each token's `expires` to the current time to tell which ones have lapsed. */
 export const listRelaysTokens: API.OperationMethod<
   ListRelaysTokensRequest,
   ListRelaysTokensResponse,
@@ -468,14 +387,14 @@ export const rotateRelayToken: API.OperationMethod<
 }));
 
 export type UpdateRelayError = CloudflareOpError;
-/** Updates a relay's name and/or configuration. The relay ID goes in the URL path -- `PUT /accounts/{account_id}/moq/relays/{relay_id}` -- not the request body; there is no collection-level update endpoint. This is also the only way to set a relay's config (config cannot be set at create time). Partial updates: omitted fields are preserved; config sub-objects replace as whole objects when present. */
+/** Update a relay Updates a relay's name and/or configuration. The relay ID goes in the URL path -- `PUT /accounts/{account_id}/moq/relays/{relay_id}` -- not the request body; there is no collection-level update endpoint. This is also the only way to set a relay's config (config cannot be set at create time). Partial updates: omitted fields are preserved; config sub-objects replace as whole objects when present. */
 export const updateRelay: API.OperationMethod<
   UpdateRelayRequest,
   UpdateRelayResponse,
   UpdateRelayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c12, 2) as any as S.Schema<UpdateRelayRequest>,
+  input: __S(96, __c12, 0) as any as S.Schema<UpdateRelayRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<UpdateRelayResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -520,11 +439,11 @@ function __c1(j: number): any {
           created: S.String,
           expires: S.String,
           jti: S.String,
-          operations: __S(8, __c1, 0),
           label: S.optional(S.NullOr(S.String)),
+          operations: __S(8, __c1, 0),
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "RelaysCreateResponseIssuersItemCloudflareTokensItem" });
+      ).annotate({ identifier: "MoqCloudflareJwtToken" });
     case 2:
       return S.Array(__S(9, __c1, 1));
     case 3:
@@ -534,7 +453,7 @@ function __c1(j: number): any {
           issuer: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "RelaysCreateResponseIssuersItem" });
+      ).annotate({ identifier: "MoqCloudflareJwtIssuer" });
     case 4:
       return S.Array(__S(11, __c1, 3));
   }
@@ -546,7 +465,7 @@ function __c2(j: number): any {
         S.Struct({
           url: S.String,
         }),
-      ).annotate({ identifier: "RelaysCreateResponseConfigUpstreamsUpstreamsItem" });
+      ).annotate({ identifier: "MoqUpstream" });
     case 1:
       return S.Array(__S(16, __c2, 0));
     case 2:
@@ -555,13 +474,13 @@ function __c2(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
           upstreams: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
-      ).annotate({ identifier: "RelaysCreateResponseConfigUpstreams" });
+      ).annotate({ identifier: "MoqUpstreams" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           upstreams: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
-      ).annotate({ identifier: "RelaysCreateResponseConfig" });
+      ).annotate({ identifier: "MoqRelayConfig" });
   }
 }
 function __c3(j: number): any {
@@ -571,9 +490,9 @@ function __c3(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           relayId: S.String.pipe(T.Label("relay_id")),
-          operations: __S(8, __c1, 0),
           expires: S.optional(S.String),
           label: S.optional(S.String),
+          operations: __S(8, __c1, 0),
         })
           .pipe(
             T.Http({
@@ -615,7 +534,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteRelayRequest" });
     case 1:
       return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRelayResponse" });
   }
 }
@@ -638,9 +557,22 @@ function __c6(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRelaysTokenRequest" });
     case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeleteRelaysTokenResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          message: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MoqApiResponseCommonErrorsItem" });
+    case 2:
+      return S.Array(__S(49, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(50, __c6, 2),
+          messages: __S(50, __c6, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MoqApiResponseCommon" });
   }
 }
 function __c7(j: number): any {
@@ -671,8 +603,8 @@ function __c8(j: number): any {
           created: S.String,
           modified: S.String,
           name: S.String,
-          uid: S.String,
           status: S.optional(S.NullOr(S.String)),
+          uid: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRelayResponse" });
   }
@@ -683,10 +615,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          asc: S.optional(S.Boolean.pipe(T.Query())),
-          createdAfter: S.optional(S.String.pipe(T.Query("created_after"))),
           createdBefore: S.optional(S.String.pipe(T.Query("created_before"))),
+          createdAfter: S.optional(S.String.pipe(T.Query("created_after"))),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          asc: S.optional(S.Boolean.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/moq/relays", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -699,7 +631,7 @@ function __c9(j: number): any {
           name: S.String,
           uid: S.String,
         }),
-      ).annotate({ identifier: "RelaysListResultItem" });
+      ).annotate({ identifier: "MoqRelayListItem" });
     case 2:
       return S.Array(__S(73, __c9, 1));
     case 3:
@@ -762,22 +694,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          upstreams: S.optional(__S(17, __c2, 1)),
-        }),
-      ).annotate({ identifier: "RelaysUpdateRequestConfigUpstreams" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          upstreams: S.optional(__S(96, __c12, 0)),
-        }),
-      ).annotate({ identifier: "RelaysUpdateRequestConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           relayId: S.String.pipe(T.Label("relay_id")),
-          config: S.optional(__S(97, __c12, 1)),
+          config: S.optional(__S(19, __c2, 3)),
           name: S.optional(S.String),
         })
           .pipe(

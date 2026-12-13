@@ -110,32 +110,30 @@ export class Forbidden
 export interface CreateCustomNameserverRequest {
   /** Account identifier tag. */
   accountId: string;
-  /** The FQDN of the name server. */
   nsName: string;
-  /** The number of the set that this name server belongs to. */
   nsSet?: number | undefined;
 }
-export type CreateResponseDnsRecordsItemType = "A" | "AAAA";
-export interface CreateResponseDnsRecordsItem {
+/** DNS record type. */
+export type CreateCustomNameserverResponseDnsRecordsItemType = "A" | "AAAA";
+export interface CreateCustomNameserverResponseDnsRecordsItem {
   /** DNS record type. */
-  type?: CreateResponseDnsRecordsItemType | null | undefined;
+  type?: CreateCustomNameserverResponseDnsRecordsItemType | null | undefined;
   /** DNS record contents (an IPv4 or IPv6 address). */
   value?: string | null | undefined;
 }
-export type CreateResponseDnsRecordsList = Array<CreateResponseDnsRecordsItem>;
-export type CreateResponseStatus = "moved" | "pending" | "verified";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** A and AAAA records associated with the nameserver. */
+export type CreateCustomNameserverResponseDnsRecordsList =
+  Array<CreateCustomNameserverResponseDnsRecordsItem>;
+/** Verification status of the nameserver. */
+export type CreateCustomNameserverResponseStatus = "moved" | "pending" | "verified";
 export interface CreateCustomNameserverResponse {
   /** A and AAAA records associated with the nameserver. */
-  dnsRecords: CreateResponseDnsRecordsList;
-  /** The FQDN of the name server. */
+  dnsRecords: CreateCustomNameserverResponseDnsRecordsList;
   nsName: string;
-  /** Verification status of the nameserver. */
-  status: CreateResponseStatus;
-  /** Identifier. */
-  zoneTag: string;
-  /** The number of the set that this name server belongs to. */
   nsSet?: number | null | undefined;
+  /** Verification status of the nameserver. */
+  status: CreateCustomNameserverResponseStatus;
+  zoneTag: string;
 }
 export interface DeleteCustomNameserverRequest {
   /** Account identifier tag. */
@@ -143,10 +141,9 @@ export interface DeleteCustomNameserverRequest {
   /** The FQDN of the name server. */
   customNsId: string;
 }
-export type DeleteResultList = Array<string>;
+export type DeleteCustomNameserverResponseBodyList = Array<string>;
 export interface DeleteCustomNameserverResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DeleteResultList;
+  result: DeleteCustomNameserverResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -154,31 +151,32 @@ export interface GetCustomNameserverRequest {
   /** Account identifier tag. */
   accountId: string;
 }
-export type GetResultItemDnsRecordsItemType = "A" | "AAAA";
-export interface GetResultItemDnsRecordsItem {
+/** DNS record type. */
+export type DnsCustomNameserversCustomNSDnsRecordsItemType = "A" | "AAAA";
+export interface DnsCustomNameserversCustomNSDnsRecordsItem {
   /** DNS record type. */
-  type?: GetResultItemDnsRecordsItemType | null | undefined;
+  type?: DnsCustomNameserversCustomNSDnsRecordsItemType | null | undefined;
   /** DNS record contents (an IPv4 or IPv6 address). */
   value?: string | null | undefined;
 }
-export type GetResultItemDnsRecordsList = Array<GetResultItemDnsRecordsItem>;
-export type GetResultItemStatus = "moved" | "pending" | "verified";
-export interface GetResultItem {
+/** A and AAAA records associated with the nameserver. */
+export type DnsCustomNameserversCustomNSDnsRecordsList =
+  Array<DnsCustomNameserversCustomNSDnsRecordsItem>;
+/** Verification status of the nameserver. */
+export type DnsCustomNameserversCustomNSStatus = "moved" | "pending" | "verified";
+/** A single account custom nameserver. */
+export interface DnsCustomNameserversCustomNS {
   /** A and AAAA records associated with the nameserver. */
-  dnsRecords: GetResultItemDnsRecordsList;
-  /** The FQDN of the name server. */
+  dnsRecords: DnsCustomNameserversCustomNSDnsRecordsList;
   nsName: string;
-  /** Verification status of the nameserver. */
-  status: GetResultItemStatus;
-  /** Identifier. */
-  zoneTag: string;
-  /** The number of the set that this name server belongs to. */
   nsSet?: number | null | undefined;
+  /** Verification status of the nameserver. */
+  status: DnsCustomNameserversCustomNSStatus;
+  zoneTag: string;
 }
-export type GetResultList = Array<GetResultItem>;
+export type GetCustomNameserverResponseBodyList = Array<DnsCustomNameserversCustomNS>;
 export interface GetCustomNameserverResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: GetResultList;
+  result: GetCustomNameserverResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -187,7 +185,7 @@ export type CreateCustomNameserverError =
   | CustomNameserverAlreadyExists
   | Forbidden
   | CloudflareOpError;
-/** Adds a custom nameserver to the account for use as a vanity nameserver on zones. */
+/** Add Account Custom Nameserver Adds a custom nameserver to the account for use as a vanity nameserver on zones. */
 export const createCustomNameserver: API.OperationMethod<
   CreateCustomNameserverRequest,
   CreateCustomNameserverResponse,
@@ -209,7 +207,7 @@ export type DeleteCustomNameserverError =
   | CustomNameserverNotFound
   | Forbidden
   | CloudflareOpError;
-/** Removes a custom nameserver from the account. */
+/** Delete Account Custom Nameserver Removes a custom nameserver from the account. */
 export const deleteCustomNameserver: API.PaginatedOperationMethod<
   DeleteCustomNameserverRequest,
   DeleteCustomNameserverResponse,
@@ -232,13 +230,13 @@ export const deleteCustomNameserver: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetCustomNameserverError = CustomNameserversNotEnabled | Forbidden | CloudflareOpError;
-/** List an account's custom nameservers. */
+/** List Account Custom Nameservers List an account's custom nameservers. */
 export const getCustomNameserver: API.PaginatedOperationMethod<
   GetCustomNameserverRequest,
   GetCustomNameserverResponse,
   GetCustomNameserverError,
   CloudflareOpContext,
-  GetResultItem
+  DnsCustomNameserversCustomNS
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(12, __c3, 0) as any as S.Schema<GetCustomNameserverRequest>,
@@ -272,9 +270,9 @@ function __c0(j: number): any {
         S.Struct({
           dnsRecords: __S(5, __c1, 1).pipe(T.Body("dns_records")),
           nsName: S.String.pipe(T.Body("ns_name")),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           status: S.String,
           zoneTag: S.String.pipe(T.Body("zone_tag")),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCustomNameserverResponse" });
   }
@@ -287,7 +285,7 @@ function __c1(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseDnsRecordsItem" });
+      ).annotate({ identifier: "CreateCustomNameserverResponseDnsRecordsItem" });
     case 1:
       return S.Array(__S(4, __c1, 0));
   }
@@ -335,11 +333,11 @@ function __c3(j: number): any {
         S.Struct({
           dnsRecords: __S(5, __c1, 1).pipe(T.Body("dns_records")),
           nsName: S.String.pipe(T.Body("ns_name")),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           status: S.String,
           zoneTag: S.String.pipe(T.Body("zone_tag")),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }),
-      ).annotate({ identifier: "GetResultItem" });
+      ).annotate({ identifier: "DnsCustomNameserversCustomNS" });
     case 2:
       return S.Array(__S(13, __c3, 1));
     case 3:

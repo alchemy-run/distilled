@@ -176,118 +176,23 @@ export class PrivateHostNotAllowed
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface ConfigsCreateRequestCachingHyperdriveHyperdriveCachingCreateDisabled {
+export interface HyperdriveHyperdriveCachingCreateDisabled {
   disabled: boolean;
-  maxAge?: number | undefined;
-  staleWhileRevalidate?: number | undefined;
-}
-export interface ConfigsCreateRequestCachingHyperdriveHyperdriveCachingCreateEnabled {
-  disabled?: boolean | undefined;
-  /** Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified. */
-  maxAge?: number | undefined;
-  /** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified. */
-  staleWhileRevalidate?: number | undefined;
-}
-export type ConfigsCreateRequestCaching =
-  | ConfigsCreateRequestCachingHyperdriveHyperdriveCachingCreateDisabled
-  | ConfigsCreateRequestCachingHyperdriveHyperdriveCachingCreateEnabled;
-export interface ConfigsCreateRequestMtls {
-  /** Define CA certificate ID obtained after uploading CA cert. */
-  caCertificateId?: string | undefined;
-  /** Define mTLS certificate ID obtained after uploading client cert. */
-  mtlsCertificateId?: string | undefined;
-  /** PostgreSQL accepts `require`, `verify-ca`, and `verify-full`. MySQL accepts `REQUIRED`, `VERIFY_CA`, and `VERIFY_IDENTITY`. The verify modes require a CA certificate; the require modes cannot be used with a CA certificate. */
-  sslmode?: string | undefined;
-}
-export interface CreateConfigRequest {
-  /** Define configurations using a unique string identifier. */
-  accountId: string;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin?: unknown | undefined;
-  caching?: ConfigsCreateRequestCaching | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: unknown | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateRequestMtls | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
-  originConnectionLimit?: number | undefined;
-}
-export interface ConfigsCreateResponseCaching {
-  /** Defines whether caching is disabled. */
-  disabled: boolean;
-  /** Defines the maximum duration (in seconds) items persist in the cache. */
   maxAge?: number | null | undefined;
-  /** Defines the number of seconds the cache may serve a stale response. */
   staleWhileRevalidate?: number | null | undefined;
 }
-export type ConfigsCreateResponseOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsCreateResponseOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsCreateResponseOriginPublicDatabaseScheme;
-  /** Set the user of your origin database. */
-  user: string;
+export interface HyperdriveHyperdriveCachingCreateEnabled {
+  disabled?: boolean | undefined;
+  /** Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified. */
+  maxAge?: number | null | undefined;
+  /** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified. */
+  staleWhileRevalidate?: number | null | undefined;
 }
-export type ConfigsCreateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsCreateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsCreateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsCreateResponseOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsCreateResponseOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsCreateResponseOriginDatabaseReachableThroughAWorkersVPCScheme;
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsCreateResponseOrigin =
-  | ConfigsCreateResponseOriginPublicDatabase
-  | ConfigsCreateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | ConfigsCreateResponseOriginDatabaseReachableThroughAWorkersVPC;
-export type ConfigsCreateResponseIntegrationProvider = "planetscale";
-export type ConfigsCreateResponseIntegrationScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsCreateResponseIntegration {
-  /** The name of the PlanetScale database branch. */
-  databaseBranchName: string;
-  /** The name of the PlanetScale database. */
-  databaseName: string;
-  /** The name of the PlanetScale organization. */
-  organizationName: string;
-  /** The database integration provider used by this operation. */
-  provider: ConfigsCreateResponseIntegrationProvider;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsCreateResponseIntegrationScheme;
-  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
-  customDatabaseName?: string | null | undefined;
-}
-export interface ConfigsCreateResponseMtls {
+export type HyperdriveHyperdriveCachingCreate =
+  | HyperdriveHyperdriveCachingCreateDisabled
+  | HyperdriveHyperdriveCachingCreateEnabled;
+/** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
+export interface HyperdriveHyperdriveMtls {
   /** Define CA certificate ID obtained after uploading CA cert. */
   caCertificateId?: string | null | undefined;
   /** Define mTLS certificate ID obtained after uploading client cert. */
@@ -295,24 +200,132 @@ export interface ConfigsCreateResponseMtls {
   /** PostgreSQL accepts `require`, `verify-ca`, and `verify-full`. MySQL accepts `REQUIRED`, `VERIFY_CA`, and `VERIFY_IDENTITY`. The verify modes require a CA certificate; the require modes cannot be used with a CA certificate. */
   sslmode?: string | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Specifies the URL scheme used to connect to your origin database. */
+export type HyperdriveHyperdriveScheme = "postgres" | "postgresql" | "mysql";
+export interface HyperdriveHyperdriveOriginFullPublicDatabase {
+  /** Set the name of your origin database. */
+  database: string;
+  /** Set the password needed to access your origin database. The API never returns this write-only value. */
+  password: string | Redacted.Redacted<string>;
+  scheme: HyperdriveHyperdriveScheme | (string & {});
+  /** Set the user of your origin database. */
+  user: string;
+  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
+  host: string;
+  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
+  port: number;
+}
+export interface HyperdriveHyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunnel {
+  /** Set the name of your origin database. */
+  database: string;
+  /** Set the password needed to access your origin database. The API never returns this write-only value. */
+  password: string | Redacted.Redacted<string>;
+  scheme: HyperdriveHyperdriveScheme | (string & {});
+  /** Set the user of your origin database. */
+  user: string;
+  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
+  accessClientId: string;
+  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
+  accessClientSecret: string | Redacted.Redacted<string>;
+  /** Defines the host (hostname or IP) of your origin database. */
+  host: string;
+}
+export interface HyperdriveHyperdriveOriginFullDatabaseReachableThroughAWorkersVPC {
+  /** Set the name of your origin database. */
+  database: string;
+  /** Set the password needed to access your origin database. The API never returns this write-only value. */
+  password: string | Redacted.Redacted<string>;
+  scheme: HyperdriveHyperdriveScheme | (string & {});
+  /** Set the user of your origin database. */
+  user: string;
+  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
+  serviceId: string;
+}
+/** Combines database connection fields with exactly one supported network location. */
+export type HyperdriveHyperdriveOriginFull =
+  | HyperdriveHyperdriveOriginFullPublicDatabase
+  | HyperdriveHyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunnel
+  | HyperdriveHyperdriveOriginFullDatabaseReachableThroughAWorkersVPC;
+export interface CreateConfigRequest {
+  /** The Cloudflare account ID. */
+  accountId: string;
+  caching?: HyperdriveHyperdriveCachingCreate | undefined;
+  mtls?: HyperdriveHyperdriveMtls | undefined;
+  name?: string | undefined;
+  originConnectionLimit?: number | undefined;
+  integration?: unknown | null | undefined;
+  origin?: HyperdriveHyperdriveOriginFull | undefined;
+}
+export interface HyperdriveHyperdriveCachingResponse {
+  /** Defines whether caching is disabled. */
+  disabled: boolean;
+  /** Defines the maximum duration (in seconds) items persist in the cache. */
+  maxAge?: number | null | undefined;
+  /** Defines the number of seconds the cache may serve a stale response. */
+  staleWhileRevalidate?: number | null | undefined;
+}
+/** The database integration provider used by this operation. */
+export type HyperdriveHyperdriveIntegrationProvider = "planetscale";
+/** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
+export interface HyperdriveHyperdrivePlanetScaleIntegration {
+  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
+  customDatabaseName?: string | null | undefined;
+  /** The name of the PlanetScale database branch. */
+  databaseBranchName: string;
+  /** The name of the PlanetScale database. */
+  databaseName: string;
+  /** The name of the PlanetScale organization. */
+  organizationName: string;
+  provider: HyperdriveHyperdriveIntegrationProvider;
+  scheme: HyperdriveHyperdriveScheme;
+}
+export interface HyperdriveHyperdriveOriginFullPublicDatabaseOutput {
+  /** Set the name of your origin database. */
+  database: string;
+  scheme: HyperdriveHyperdriveScheme;
+  /** Set the user of your origin database. */
+  user: string;
+  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
+  host: string;
+  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
+  port: number;
+}
+export interface HyperdriveHyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunnelOutput {
+  /** Set the name of your origin database. */
+  database: string;
+  scheme: HyperdriveHyperdriveScheme;
+  /** Set the user of your origin database. */
+  user: string;
+  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
+  accessClientId: string;
+  /** Defines the host (hostname or IP) of your origin database. */
+  host: string;
+}
+export interface HyperdriveHyperdriveOriginFullDatabaseReachableThroughAWorkersVPCOutput {
+  /** Set the name of your origin database. */
+  database: string;
+  scheme: HyperdriveHyperdriveScheme;
+  /** Set the user of your origin database. */
+  user: string;
+  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
+  serviceId: string;
+}
+/** Combines database connection fields with exactly one supported network location. */
+export type HyperdriveHyperdriveOriginFullOutput =
+  | HyperdriveHyperdriveOriginFullPublicDatabaseOutput
+  | HyperdriveHyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunnelOutput
+  | HyperdriveHyperdriveOriginFullDatabaseReachableThroughAWorkersVPCOutput;
 export interface CreateConfigResponse {
-  /** Define configurations using a unique string identifier. */
-  id: string;
-  caching: ConfigsCreateResponseCaching;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: ConfigsCreateResponseOrigin;
+  caching: HyperdriveHyperdriveCachingResponse;
   /** Defines the creation time of the Hyperdrive configuration. */
   createdOn?: string | null | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: ConfigsCreateResponseIntegration | null | undefined;
+  id: string;
+  integration?: HyperdriveHyperdrivePlanetScaleIntegration | null | undefined;
   /** Defines the last modified time of the Hyperdrive configuration. */
   modifiedOn?: string | null | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateResponseMtls | null | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  mtls?: HyperdriveHyperdriveMtls | null | undefined;
+  name: string;
+  origin: HyperdriveHyperdriveOriginFullOutput;
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
@@ -321,248 +334,99 @@ export interface CreateDatabaseSignatureRequest {
   /** The Cloudflare account ID. */
   accountId: string;
 }
-export interface CreateDatabaseSignatureResult {
-  /** The Cloudflare account the signature authorizes. */
+export interface CreateDatabaseSignatureResponse {
+  /** The Cloudflare account the signature authorizes. This is the identifier the signature is computed over, and is passed to the integration partner's CLI. */
   accountId: string;
-  /** Unix timestamp, in seconds, at which the signature was issued. The integration partner rejects stale authorizations. */
-  timestamp: string;
   /** Hex-encoded signature authorizing the database creation. */
   signature: string | Redacted.Redacted<string>;
+  /** Unix timestamp, in seconds, at which the signature was issued. The integration partner uses it to verify the signature and reject stale authorizations. */
+  timestamp: string;
 }
-export type CreateDatabaseSignatureResponse = CreateDatabaseSignatureResult;
 export interface DeleteConfigRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
-  /** Define configurations using a unique string identifier. */
+  /** The unique identifier of the Hyperdrive configuration. */
   hyperdriveId: string;
 }
-export type DeleteConfigResponse = unknown;
+export type DeleteConfigResponse = unknown | null;
 export interface GetConfigRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
-  /** Define configurations using a unique string identifier. */
+  /** The unique identifier of the Hyperdrive configuration. */
   hyperdriveId: string;
 }
-export type ConfigsGetResponseCaching = ConfigsCreateResponseCaching;
-export type ConfigsGetResponseOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsGetResponseOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsGetResponseOriginPublicDatabaseScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsGetResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsGetResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsGetResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsGetResponseOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsGetResponseOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsGetResponseOriginDatabaseReachableThroughAWorkersVPCScheme;
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsGetResponseOrigin =
-  | ConfigsGetResponseOriginPublicDatabase
-  | ConfigsGetResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | ConfigsGetResponseOriginDatabaseReachableThroughAWorkersVPC;
-export type ConfigsGetResponseIntegrationProvider = "planetscale";
-export type ConfigsGetResponseIntegrationScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsGetResponseIntegration {
-  /** The name of the PlanetScale database branch. */
-  databaseBranchName: string;
-  /** The name of the PlanetScale database. */
-  databaseName: string;
-  /** The name of the PlanetScale organization. */
-  organizationName: string;
-  /** The database integration provider used by this operation. */
-  provider: ConfigsGetResponseIntegrationProvider;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsGetResponseIntegrationScheme;
-  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
-  customDatabaseName?: string | null | undefined;
-}
-export type ConfigsGetResponseMtls = ConfigsCreateResponseMtls;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigResponse {
-  /** Define configurations using a unique string identifier. */
-  id: string;
-  caching: ConfigsCreateResponseCaching;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: ConfigsGetResponseOrigin;
+  caching: HyperdriveHyperdriveCachingResponse;
   /** Defines the creation time of the Hyperdrive configuration. */
   createdOn?: string | null | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: ConfigsGetResponseIntegration | null | undefined;
+  id: string;
+  integration?: HyperdriveHyperdrivePlanetScaleIntegration | null | undefined;
   /** Defines the last modified time of the Hyperdrive configuration. */
   modifiedOn?: string | null | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateResponseMtls | null | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  mtls?: HyperdriveHyperdriveMtls | null | undefined;
+  name: string;
+  origin: HyperdriveHyperdriveOriginFullOutput;
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
 }
 export interface ListConfigsRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
 }
-export type ConfigsListResultItemCaching = ConfigsCreateResponseCaching;
-export type ConfigsListResultItemOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsListResultItemOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsListResultItemOriginPublicDatabaseScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsListResultItemOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsListResultItemOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsListResultItemOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsListResultItemOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsListResultItemOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsListResultItemOriginDatabaseReachableThroughAWorkersVPCScheme;
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsListResultItemOrigin =
-  | ConfigsListResultItemOriginPublicDatabase
-  | ConfigsListResultItemOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | ConfigsListResultItemOriginDatabaseReachableThroughAWorkersVPC;
-export type ConfigsListResultItemIntegrationProvider = "planetscale";
-export type ConfigsListResultItemIntegrationScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsListResultItemIntegration {
-  /** The name of the PlanetScale database branch. */
-  databaseBranchName: string;
-  /** The name of the PlanetScale database. */
-  databaseName: string;
-  /** The name of the PlanetScale organization. */
-  organizationName: string;
-  /** The database integration provider used by this operation. */
-  provider: ConfigsListResultItemIntegrationProvider;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsListResultItemIntegrationScheme;
-  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
-  customDatabaseName?: string | null | undefined;
-}
-export type ConfigsListResultItemMtls = ConfigsCreateResponseMtls;
-export interface ConfigsListResultItem {
-  /** Define configurations using a unique string identifier. */
-  id: string;
-  caching: ConfigsCreateResponseCaching;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: ConfigsListResultItemOrigin;
+export interface HyperdriveHyperdriveConfigResponseOutput {
+  caching: HyperdriveHyperdriveCachingResponse;
   /** Defines the creation time of the Hyperdrive configuration. */
   createdOn?: string | null | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: ConfigsListResultItemIntegration | null | undefined;
+  id: string;
+  integration?: HyperdriveHyperdrivePlanetScaleIntegration | null | undefined;
   /** Defines the last modified time of the Hyperdrive configuration. */
   modifiedOn?: string | null | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateResponseMtls | null | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  mtls?: HyperdriveHyperdriveMtls | null | undefined;
+  name: string;
+  origin: HyperdriveHyperdriveOriginFullOutput;
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
 }
-export type ConfigsListResultList = Array<ConfigsListResultItem>;
+export type ListConfigsResponseBodyList = Array<HyperdriveHyperdriveConfigResponseOutput>;
 export interface ListConfigsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ConfigsListResultList;
+  result: ListConfigsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface MtlsBindRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
   /** Set to true to enable the certificate for Hyperdrive, or false to disable it. */
   enabled: boolean;
   /** Specifies the ID of the uploaded mTLS client or CA certificate. */
   mtlsCertificateId: string;
 }
+/** Defines the deployment status of the certificate for Hyperdrive. */
 export type MtlsBindResponseBindingStatus =
   | "active"
   | "inactive"
   | "pending_deployment"
   | "pending_deletion"
   | "deleted";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface MtlsBindResponse {
-  /** Defines the ID of the certificate. */
-  id: string;
   /** Defines the deployment status of the certificate for Hyperdrive. */
   bindingStatus: MtlsBindResponseBindingStatus;
   /** Defines the ID of the certificate. */
+  id: string;
+  /** Defines the ID of the certificate. */
   mtlsCertificateId: string;
 }
-export interface ConfigsEditRequestCachingHyperdriveHyperdriveCachingCommon {
+export interface HyperdriveHyperdriveCachingCommon {
   /** Set to true to disable caching of SQL responses. Default is false. */
   disabled?: boolean | undefined;
 }
-export interface ConfigsEditRequestCachingHyperdriveHyperdriveCachingEnabled {
+export interface HyperdriveHyperdriveCachingEnabled {
   /** Set to true to disable caching of SQL responses. Default is false. */
   disabled?: boolean | undefined;
   /** Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified. */
@@ -570,31 +434,25 @@ export interface ConfigsEditRequestCachingHyperdriveHyperdriveCachingEnabled {
   /** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified. */
   staleWhileRevalidate?: number | undefined;
 }
-export type ConfigsEditRequestCaching =
-  | ConfigsEditRequestCachingHyperdriveHyperdriveCachingCommon
-  | ConfigsEditRequestCachingHyperdriveHyperdriveCachingEnabled;
-export type ConfigsEditRequestMtls = ConfigsCreateRequestMtls;
-export type ConfigsEditRequestOriginHyperdriveHyperdriveDatabaseScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsEditRequestOriginHyperdriveHyperdriveDatabase {
+export type HyperdriveHyperdriveCaching =
+  | HyperdriveHyperdriveCachingCommon
+  | HyperdriveHyperdriveCachingEnabled;
+export interface HyperdriveHyperdriveDatabase {
   /** Set the name of your origin database. */
   database?: string | undefined;
   /** Set the password needed to access your origin database. The API never returns this write-only value. */
   password?: string | Redacted.Redacted<string> | undefined;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme?: ConfigsEditRequestOriginHyperdriveHyperdriveDatabaseScheme | (string & {}) | undefined;
+  scheme?: HyperdriveHyperdriveScheme | (string & {}) | undefined;
   /** Set the user of your origin database. */
   user?: string | undefined;
 }
-export interface ConfigsEditRequestOriginHyperdriveInternetOrigin {
+export interface HyperdriveInternetOrigin {
   /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
   host: string;
   /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
   port: number;
 }
-export interface ConfigsEditRequestOriginHyperdriveOverAccessOrigin {
+export interface HyperdriveOverAccessOrigin {
   /** Defines the Client ID of the Access token to use when connecting to the origin database. */
   accessClientId: string;
   /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
@@ -602,385 +460,86 @@ export interface ConfigsEditRequestOriginHyperdriveOverAccessOrigin {
   /** Defines the host (hostname or IP) of your origin database. */
   host: string;
 }
-export interface ConfigsEditRequestOriginHyperdriveVPCServiceOrigin {
+/** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. */
+export interface HyperdriveVpcServiceOrigin {
   /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
   serviceId: string;
 }
-export type ConfigsEditRequestOrigin =
-  | ConfigsEditRequestOriginHyperdriveHyperdriveDatabase
-  | ConfigsEditRequestOriginHyperdriveInternetOrigin
-  | ConfigsEditRequestOriginHyperdriveOverAccessOrigin
-  | ConfigsEditRequestOriginHyperdriveVPCServiceOrigin;
+export type PatchConfigRequestOriginCase1 =
+  | HyperdriveInternetOrigin
+  | HyperdriveOverAccessOrigin
+  | HyperdriveVpcServiceOrigin;
+export type PatchConfigRequestOrigin = HyperdriveHyperdriveDatabase | PatchConfigRequestOriginCase1;
 export interface PatchConfigRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
-  /** Define configurations using a unique string identifier. */
+  /** The unique identifier of the Hyperdrive configuration. */
   hyperdriveId: string;
-  caching?: ConfigsEditRequestCaching | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateRequestMtls | undefined;
+  caching?: HyperdriveHyperdriveCaching | undefined;
+  mtls?: HyperdriveHyperdriveMtls | undefined;
   /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. An empty value leaves the name unchanged. */
   name?: string | undefined;
-  /** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. */
-  origin?: ConfigsEditRequestOrigin | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  origin?: PatchConfigRequestOrigin | undefined;
   originConnectionLimit?: number | undefined;
 }
-export type ConfigsEditResponseCaching = ConfigsCreateResponseCaching;
-export type ConfigsEditResponseOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsEditResponseOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsEditResponseOriginPublicDatabaseScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsEditResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsEditResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsEditResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsEditResponseOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsEditResponseOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsEditResponseOriginDatabaseReachableThroughAWorkersVPCScheme;
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsEditResponseOrigin =
-  | ConfigsEditResponseOriginPublicDatabase
-  | ConfigsEditResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | ConfigsEditResponseOriginDatabaseReachableThroughAWorkersVPC;
-export type ConfigsEditResponseIntegrationProvider = "planetscale";
-export type ConfigsEditResponseIntegrationScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsEditResponseIntegration {
-  /** The name of the PlanetScale database branch. */
-  databaseBranchName: string;
-  /** The name of the PlanetScale database. */
-  databaseName: string;
-  /** The name of the PlanetScale organization. */
-  organizationName: string;
-  /** The database integration provider used by this operation. */
-  provider: ConfigsEditResponseIntegrationProvider;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsEditResponseIntegrationScheme;
-  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
-  customDatabaseName?: string | null | undefined;
-}
-export type ConfigsEditResponseMtls = ConfigsCreateResponseMtls;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchConfigResponse {
-  /** Define configurations using a unique string identifier. */
-  id: string;
-  caching: ConfigsCreateResponseCaching;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: ConfigsEditResponseOrigin;
+  caching: HyperdriveHyperdriveCachingResponse;
   /** Defines the creation time of the Hyperdrive configuration. */
   createdOn?: string | null | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: ConfigsEditResponseIntegration | null | undefined;
+  id: string;
+  integration?: HyperdriveHyperdrivePlanetScaleIntegration | null | undefined;
   /** Defines the last modified time of the Hyperdrive configuration. */
   modifiedOn?: string | null | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateResponseMtls | null | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  mtls?: HyperdriveHyperdriveMtls | null | undefined;
+  name: string;
+  origin: HyperdriveHyperdriveOriginFullOutput;
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
 }
 export interface RestartConfigRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
-  /** Define configurations using a unique string identifier. */
+  /** The unique identifier of the Hyperdrive configuration. */
   hyperdriveId: string;
 }
-export type RestartConfigResponseCaching = ConfigsCreateResponseCaching;
-export type RestartConfigResponseOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface RestartConfigResponseOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: RestartConfigResponseOriginPublicDatabaseScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type RestartConfigResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface RestartConfigResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: RestartConfigResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type RestartConfigResponseOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface RestartConfigResponseOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: RestartConfigResponseOriginDatabaseReachableThroughAWorkersVPCScheme;
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type RestartConfigResponseOrigin =
-  | RestartConfigResponseOriginPublicDatabase
-  | RestartConfigResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | RestartConfigResponseOriginDatabaseReachableThroughAWorkersVPC;
-export type RestartConfigResponseIntegrationProvider = "planetscale";
-export type RestartConfigResponseIntegrationScheme = "postgres" | "postgresql" | "mysql";
-export interface RestartConfigResponseIntegration {
-  /** The name of the PlanetScale database branch. */
-  databaseBranchName: string;
-  /** The name of the PlanetScale database. */
-  databaseName: string;
-  /** The name of the PlanetScale organization. */
-  organizationName: string;
-  /** The database integration provider used by this operation. */
-  provider: RestartConfigResponseIntegrationProvider;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: RestartConfigResponseIntegrationScheme;
-  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
-  customDatabaseName?: string | null | undefined;
-}
-export type RestartConfigResponseMtls = ConfigsCreateResponseMtls;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface RestartConfigResponse {
-  /** Define configurations using a unique string identifier. */
-  id: string;
-  caching: ConfigsCreateResponseCaching;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: RestartConfigResponseOrigin;
+  caching: HyperdriveHyperdriveCachingResponse;
   /** Defines the creation time of the Hyperdrive configuration. */
   createdOn?: string | null | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: RestartConfigResponseIntegration | null | undefined;
+  id: string;
+  integration?: HyperdriveHyperdrivePlanetScaleIntegration | null | undefined;
   /** Defines the last modified time of the Hyperdrive configuration. */
   modifiedOn?: string | null | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateResponseMtls | null | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  mtls?: HyperdriveHyperdriveMtls | null | undefined;
+  name: string;
+  origin: HyperdriveHyperdriveOriginFullOutput;
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
 }
-export type ConfigsUpdateRequestOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsUpdateRequestOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsUpdateRequestOriginPublicDatabaseScheme | (string & {});
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsUpdateRequestOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsUpdateRequestOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme:
-    | ConfigsUpdateRequestOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme
-    | (string & {});
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsUpdateRequestOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsUpdateRequestOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsUpdateRequestOriginDatabaseReachableThroughAWorkersVPCScheme | (string & {});
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsUpdateRequestOrigin =
-  | ConfigsUpdateRequestOriginPublicDatabase
-  | ConfigsUpdateRequestOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | ConfigsUpdateRequestOriginDatabaseReachableThroughAWorkersVPC;
-export type ConfigsUpdateRequestCachingHyperdriveHyperdriveCachingCommon =
-  ConfigsEditRequestCachingHyperdriveHyperdriveCachingCommon;
-export type ConfigsUpdateRequestCachingHyperdriveHyperdriveCachingEnabled =
-  ConfigsEditRequestCachingHyperdriveHyperdriveCachingEnabled;
-export type ConfigsUpdateRequestCaching =
-  | ConfigsEditRequestCachingHyperdriveHyperdriveCachingCommon
-  | ConfigsEditRequestCachingHyperdriveHyperdriveCachingEnabled;
-export type ConfigsUpdateRequestMtls = ConfigsCreateRequestMtls;
 export interface UpdateConfigRequest {
-  /** Define configurations using a unique string identifier. */
+  /** The Cloudflare account ID. */
   accountId: string;
-  /** Define configurations using a unique string identifier. */
+  /** The unique identifier of the Hyperdrive configuration. */
   hyperdriveId: string;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
+  caching?: HyperdriveHyperdriveCaching | undefined;
+  mtls?: HyperdriveHyperdriveMtls | undefined;
   name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: ConfigsUpdateRequestOrigin;
-  caching?: ConfigsUpdateRequestCaching | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateRequestMtls | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  origin: HyperdriveHyperdriveOriginFull;
   originConnectionLimit?: number | undefined;
 }
-export type ConfigsUpdateResponseCaching = ConfigsCreateResponseCaching;
-export type ConfigsUpdateResponseOriginPublicDatabaseScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsUpdateResponseOriginPublicDatabase {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed. */
-  host: string;
-  /** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified. */
-  port: number;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsUpdateResponseOriginPublicDatabaseScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsUpdateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsUpdateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel {
-  /** Defines the Client ID of the Access token to use when connecting to the origin database. */
-  accessClientId: string;
-  /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
-  /** Set the name of your origin database. */
-  database: string;
-  /** Defines the host (hostname or IP) of your origin database. */
-  host: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsUpdateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnelScheme;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsUpdateResponseOriginDatabaseReachableThroughAWorkersVPCScheme =
-  | "postgres"
-  | "postgresql"
-  | "mysql";
-export interface ConfigsUpdateResponseOriginDatabaseReachableThroughAWorkersVPC {
-  /** Set the name of your origin database. */
-  database: string;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsUpdateResponseOriginDatabaseReachableThroughAWorkersVPCScheme;
-  /** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database. */
-  serviceId: string;
-  /** Set the user of your origin database. */
-  user: string;
-}
-export type ConfigsUpdateResponseOrigin =
-  | ConfigsUpdateResponseOriginPublicDatabase
-  | ConfigsUpdateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel
-  | ConfigsUpdateResponseOriginDatabaseReachableThroughAWorkersVPC;
-export type ConfigsUpdateResponseIntegrationProvider = "planetscale";
-export type ConfigsUpdateResponseIntegrationScheme = "postgres" | "postgresql" | "mysql";
-export interface ConfigsUpdateResponseIntegration {
-  /** The name of the PlanetScale database branch. */
-  databaseBranchName: string;
-  /** The name of the PlanetScale database. */
-  databaseName: string;
-  /** The name of the PlanetScale organization. */
-  organizationName: string;
-  /** The database integration provider used by this operation. */
-  provider: ConfigsUpdateResponseIntegrationProvider;
-  /** Specifies the URL scheme used to connect to your origin database. */
-  scheme: ConfigsUpdateResponseIntegrationScheme;
-  /** The database name to use when connecting. Defaults to `postgres` for PostgreSQL and `mysql` for MySQL. */
-  customDatabaseName?: string | null | undefined;
-}
-export type ConfigsUpdateResponseMtls = ConfigsCreateResponseMtls;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateConfigResponse {
-  /** Define configurations using a unique string identifier. */
-  id: string;
-  caching: ConfigsCreateResponseCaching;
-  /** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API. */
-  name: string;
-  /** Combines database connection fields with exactly one supported network location. */
-  origin: ConfigsUpdateResponseOrigin;
+  caching: HyperdriveHyperdriveCachingResponse;
   /** Defines the creation time of the Hyperdrive configuration. */
   createdOn?: string | null | undefined;
-  /** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
-  integration?: ConfigsUpdateResponseIntegration | null | undefined;
+  id: string;
+  integration?: HyperdriveHyperdrivePlanetScaleIntegration | null | undefined;
   /** Defines the last modified time of the Hyperdrive configuration. */
   modifiedOn?: string | null | undefined;
-  /** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. */
-  mtls?: ConfigsCreateResponseMtls | null | undefined;
-  /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. */
+  mtls?: HyperdriveHyperdriveMtls | null | undefined;
+  name: string;
+  origin: HyperdriveHyperdriveOriginFullOutput;
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
@@ -992,15 +551,15 @@ export type CreateConfigError =
   | HyperdriveConfigAlreadyExists
   | HyperdriveOriginUnavailable
   | CloudflareOpError;
-/** Creates and returns a new Hyperdrive configuration. For a PlanetScale integration, the Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. */
+/** Create Hyperdrive Creates and returns a new Hyperdrive configuration. For a PlanetScale integration, the Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. */
 export const createConfig: API.OperationMethod<
   CreateConfigRequest,
   CreateConfigResponse,
   CreateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c8, 2) as any as S.Schema<CreateConfigRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CreateConfigResponse>,
+  input: __S(58, __c7, 2) as any as S.Schema<CreateConfigRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<CreateConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     InvalidHyperdriveConfig,
@@ -1016,15 +575,15 @@ export const createConfig: API.OperationMethod<
 }));
 
 export type CreateDatabaseSignatureError = CloudflareOpError;
-/** Returns a short-lived signed authorization for creating a PlanetScale database billed through Cloudflare. Pass it to PlanetScale's create-database call, which verifies it. Requires the account to be entitled to Cloudflare-billed databases, and a token with Hyperdrive PlanetScale Setup and Billing Write. */
+/** Create Database Signature Returns a short-lived signed authorization for creating a database that is billed through Cloudflare. The caller passes these values to the integration partner's own CLI, which verifies the signature before creating the database. Requires the account to be entitled to Cloudflare-billed databases for the integration. */
 export const createDatabaseSignature: API.OperationMethod<
   CreateDatabaseSignatureRequest,
   CreateDatabaseSignatureResponse,
   CreateDatabaseSignatureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateDatabaseSignatureRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<CreateDatabaseSignatureResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateDatabaseSignatureRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<CreateDatabaseSignatureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1039,15 +598,15 @@ export type DeleteConfigError =
   | InvalidObjectIdentifier
   | MethodNotAllowed
   | CloudflareOpError;
-/** Deletes the specified Hyperdrive. */
+/** Delete Hyperdrive Deletes the specified Hyperdrive. */
 export const deleteConfig: API.OperationMethod<
   DeleteConfigRequest,
   DeleteConfigResponse,
   DeleteConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteConfigRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<DeleteConfigResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DeleteConfigRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<DeleteConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     HyperdriveConfigNotFound,
@@ -1066,7 +625,7 @@ export type GetConfigError =
   | HyperdriveConfigNotFound
   | InvalidObjectIdentifier
   | CloudflareOpError;
-/** Returns the specified Hyperdrive configuration. */
+/** Get Hyperdrive Returns the specified Hyperdrive configuration. */
 export const getConfig: API.OperationMethod<
   GetConfigRequest,
   GetConfigResponse,
@@ -1074,7 +633,7 @@ export const getConfig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<GetConfigResponse>,
+  output: __S(72, __c9, 0) as any as S.Schema<GetConfigResponse>,
   errors: [PrivateHostNotAllowed, HyperdriveConfigNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1084,13 +643,13 @@ export const getConfig: API.OperationMethod<
 }));
 
 export type ListConfigsError = PrivateHostNotAllowed | InvalidObjectIdentifier | CloudflareOpError;
-/** Returns a list of Hyperdrives. */
+/** List Hyperdrives Returns a list of Hyperdrives. */
 export const listConfigs: API.PaginatedOperationMethod<
   ListConfigsRequest,
   ListConfigsResponse,
   ListConfigsError,
   CloudflareOpContext,
-  ConfigsListResultItem
+  HyperdriveHyperdriveConfigResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c1, 0) as any as S.Schema<ListConfigsRequest>,
@@ -1113,7 +672,7 @@ export const listConfigs: API.PaginatedOperationMethod<
 ) as any;
 
 export type MtlsBindError = CloudflareOpError;
-/** Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write. */
+/** Bind mTLS Certificate Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write. */
 export const mtlsBind: API.OperationMethod<
   MtlsBindRequest,
   MtlsBindResponse,
@@ -1137,15 +696,15 @@ export type PatchConfigError =
   | MethodNotAllowed
   | HyperdriveOriginUnavailable
   | CloudflareOpError;
-/** Updates and returns the specified fields of the Hyperdrive configuration. Custom caching settings are not kept if caching is disabled. For an integration-backed configuration, the integration association is preserved but cannot be changed; omit the integration field. */
+/** Update Hyperdrive Updates and returns the specified fields of the Hyperdrive configuration. Custom caching settings are not kept if caching is disabled. For an integration-backed configuration, the integration association is preserved but cannot be changed; omit the integration field. */
 export const patchConfig: API.OperationMethod<
   PatchConfigRequest,
   PatchConfigResponse,
   PatchConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29, __c3, 5) as any as S.Schema<PatchConfigRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<PatchConfigResponse>,
+  input: __S(30, __c3, 6) as any as S.Schema<PatchConfigRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<PatchConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     HyperdriveConfigNotFound,
@@ -1161,7 +720,7 @@ export const patchConfig: API.OperationMethod<
 }));
 
 export type RestartConfigError = CloudflareOpError;
-/** Restarts the connection pool for the specified Hyperdrive configuration without changing its configuration. Existing connections are drained and a new pool is established at the edge. */
+/** Restart Hyperdrive Restarts the connection pool for the specified Hyperdrive configuration without changing its configuration. Existing connections are drained and a new pool is established at the edge. */
 export const restartConfig: API.OperationMethod<
   RestartConfigRequest,
   RestartConfigResponse,
@@ -1169,7 +728,7 @@ export const restartConfig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<RestartConfigRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<RestartConfigResponse>,
+  output: __S(72, __c9, 0) as any as S.Schema<RestartConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1185,15 +744,15 @@ export type UpdateConfigError =
   | MethodNotAllowed
   | HyperdriveOriginUnavailable
   | CloudflareOpError;
-/** Replaces and returns the specified Hyperdrive configuration. The request must include the name and complete origin connection details. Omitted caching settings are reset to their defaults, while omitted mTLS settings and origin connection limits are preserved. The integration association is set only during creation and cannot be changed; omit the integration field even when replacing an integration-backed configuration. Use the update operation to modify only selected fields. */
+/** Replace Hyperdrive Replaces and returns the specified Hyperdrive configuration. The request must include the name and complete origin connection details. Omitted caching settings are reset to their defaults, while omitted mTLS settings and origin connection limits are preserved. The integration association is set only during creation and cannot be changed; omit the integration field even when replacing an integration-backed configuration. Use the update operation to modify only selected fields. */
 export const updateConfig: API.OperationMethod<
   UpdateConfigRequest,
   UpdateConfigResponse,
   UpdateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<UpdateConfigRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<UpdateConfigResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateConfigRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<UpdateConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     HyperdriveConfigNotFound,
@@ -1245,20 +804,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          caching: __S(72, __c9, 0),
-          name: S.String,
-          origin: __S(83, __c10, 3),
+          caching: __S(64, __c8, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(73, __c9, 1))),
+          id: S.String,
+          integration: S.optional(S.NullOr(__S(66, __c8, 2))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(74, __c9, 2))),
+          mtls: S.optional(S.NullOr(__S(65, __c8, 1))),
+          name: S.String,
+          origin: __S(70, __c8, 6),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
           restartedOn: S.optional(S.NullOr(S.String).pipe(T.Body("restarted_on"))),
         }),
-      ).annotate({ identifier: "ConfigsListResultItem" });
+      ).annotate({ identifier: "HyperdriveHyperdriveConfigResponseOutput" });
     case 2:
       return S.Array(__S(9, __c1, 1));
     case 3:
@@ -1291,8 +850,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           bindingStatus: S.String.pipe(T.Body("binding_status")),
+          id: S.String,
           mtlsCertificateId: S.String.pipe(T.Body("mtls_certificate_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "MtlsBindResponse" });
@@ -1308,14 +867,14 @@ function __c3(j: number): any {
           scheme: S.optional(S.String),
           user: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigsEditRequestOriginHyperdriveHyperdriveDatabase" });
+      ).annotate({ identifier: "HyperdriveHyperdriveDatabase" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
           port: S.Number,
         }),
-      ).annotate({ identifier: "ConfigsEditRequestOriginHyperdriveInternetOrigin" });
+      ).annotate({ identifier: "HyperdriveInternetOrigin" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1323,24 +882,26 @@ function __c3(j: number): any {
           accessClientSecret: S.String.pipe(T.Body("access_client_secret"), T.SensitiveValue({})),
           host: S.String,
         }),
-      ).annotate({ identifier: "ConfigsEditRequestOriginHyperdriveOverAccessOrigin" });
+      ).annotate({ identifier: "HyperdriveOverAccessOrigin" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Body("service_id")),
         }),
-      ).annotate({ identifier: "ConfigsEditRequestOriginHyperdriveVPCServiceOrigin" });
+      ).annotate({ identifier: "HyperdriveVpcServiceOrigin" });
     case 4:
-      return S.Union([__S(24, __c3, 0), __S(25, __c3, 1), __S(26, __c3, 2), __S(27, __c3, 3)]);
+      return S.Union([__S(25, __c3, 1), __S(26, __c3, 2), __S(27, __c3, 3)]);
     case 5:
+      return S.Union([__S(24, __c3, 0), __S(28, __c3, 4)]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           hyperdriveId: S.String.pipe(T.Label("hyperdrive_id")),
-          caching: S.optional(__S(33, __c4, 1)),
-          mtls: S.optional(__S(97, __c12, 1)),
+          caching: S.optional(__S(34, __c4, 2)),
+          mtls: S.optional(__S(65, __c8, 1)),
           name: S.optional(S.String),
-          origin: S.optional(__S(28, __c3, 4)),
+          origin: S.optional(__S(29, __c3, 5)),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
         })
           .pipe(
@@ -1361,9 +922,17 @@ function __c4(j: number): any {
         S.Struct({
           disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ConfigsEditRequestCachingHyperdriveHyperdriveCachingCommon" });
+      ).annotate({ identifier: "HyperdriveHyperdriveCachingCommon" });
     case 1:
-      return S.Union([__S(32, __c4, 0), __S(96, __c12, 0)]);
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(S.Boolean),
+          maxAge: S.optional(S.Number.pipe(T.Body("max_age"))),
+          staleWhileRevalidate: S.optional(S.Number.pipe(T.Body("stale_while_revalidate"))),
+        }),
+      ).annotate({ identifier: "HyperdriveHyperdriveCachingEnabled" });
+    case 2:
+      return S.Union([__S(32, __c4, 0), __S(33, __c4, 1)]);
   }
 }
 function __c5(j: number): any {
@@ -1383,23 +952,6 @@ function __c5(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "RestartConfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          caching: __S(72, __c9, 0),
-          name: S.String,
-          origin: __S(51, __c6, 3),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(73, __c9, 1))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(74, __c9, 2))),
-          originConnectionLimit: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
-          ),
-          restartedOn: S.optional(S.NullOr(S.String).pipe(T.Body("restarted_on"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RestartConfigResponse" });
   }
 }
 function __c6(j: number): any {
@@ -1407,53 +959,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          host: S.String,
-          password: S.String.pipe(T.SensitiveValue({})),
-          port: S.Number,
-          scheme: S.String,
-          user: S.String,
-        }),
-      ).annotate({ identifier: "RestartConfigResponseOriginPublicDatabase" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessClientId: S.String.pipe(T.Body("access_client_id")),
-          accessClientSecret: S.String.pipe(T.Body("access_client_secret"), T.SensitiveValue({})),
-          database: S.String,
-          host: S.String,
-          password: S.String.pipe(T.SensitiveValue({})),
-          scheme: S.String,
-          user: S.String,
-        }),
-      ).annotate({
-        identifier: "RestartConfigResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          database: S.String,
-          password: S.String.pipe(T.SensitiveValue({})),
-          scheme: S.String,
-          serviceId: S.String.pipe(T.Body("service_id")),
-          user: S.String,
-        }),
-      ).annotate({ identifier: "RestartConfigResponseOriginDatabaseReachableThroughAWorkersVPC" });
-    case 3:
-      return S.Union([__S(48, __c6, 0), __S(49, __c6, 1), __S(50, __c6, 2)]);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           hyperdriveId: S.String.pipe(T.Label("hyperdrive_id")),
+          caching: S.optional(__S(34, __c4, 2)),
+          mtls: S.optional(__S(65, __c8, 1)),
           name: S.String,
-          origin: __S(51, __c6, 3),
-          caching: S.optional(__S(33, __c4, 1)),
-          mtls: S.optional(__S(97, __c12, 1)),
+          origin: __S(83, __c10, 3),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
         })
           .pipe(
@@ -1467,30 +978,30 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateConfigRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.Boolean,
-          maxAge: S.optional(S.Number.pipe(T.Body("max_age"))),
-          staleWhileRevalidate: S.optional(S.Number.pipe(T.Body("stale_while_revalidate"))),
+          disabled: S.optional(S.Boolean),
+          maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
+          staleWhileRevalidate: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("stale_while_revalidate")),
+          ),
         }),
-      ).annotate({
-        identifier: "ConfigsCreateRequestCachingHyperdriveHyperdriveCachingCreateDisabled",
-      });
+      ).annotate({ identifier: "HyperdriveHyperdriveCachingCreateEnabled" });
     case 1:
-      return S.Union([__S(64, __c8, 0), __S(96, __c12, 0)]);
+      return S.Union([__S(64, __c8, 0), __S(56, __c7, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
-          origin: S.optional(S.Unknown),
-          caching: S.optional(__S(65, __c8, 1)),
-          integration: S.optional(S.Unknown),
-          mtls: S.optional(__S(97, __c12, 1)),
+          caching: S.optional(__S(57, __c7, 1)),
+          mtls: S.optional(__S(65, __c8, 1)),
+          name: S.optional(S.String),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
+          integration: S.optional(S.NullOr(S.Unknown)),
+          origin: S.optional(__S(83, __c10, 3)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/hyperdrive/configs", code: 200 }),
@@ -1499,7 +1010,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateConfigRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1510,79 +1021,77 @@ function __c9(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("stale_while_revalidate")),
           ),
         }),
-      ).annotate({ identifier: "ConfigsCreateResponseCaching" });
+      ).annotate({ identifier: "HyperdriveHyperdriveCachingCreateDisabled" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          databaseBranchName: S.String.pipe(T.Body("database_branch_name")),
-          databaseName: S.String.pipe(T.Body("database_name")),
-          organizationName: S.String.pipe(T.Body("organization_name")),
-          provider: S.String,
-          scheme: S.String,
-          customDatabaseName: S.optional(S.NullOr(S.String).pipe(T.Body("custom_database_name"))),
-        }),
-      ).annotate({ identifier: "ConfigsCreateResponseIntegration" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           caCertificateId: S.optional(S.NullOr(S.String).pipe(T.Body("ca_certificate_id"))),
           mtlsCertificateId: S.optional(S.NullOr(S.String).pipe(T.Body("mtls_certificate_id"))),
           sslmode: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ConfigsCreateResponseMtls" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          database: S.String,
-          host: S.String,
-          port: S.Number,
-          scheme: S.String,
-          user: S.String,
-        }),
-      ).annotate({ identifier: "ConfigsCreateResponseOriginPublicDatabase" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessClientId: S.String.pipe(T.Body("access_client_id")),
-          accessClientSecret: S.String.pipe(T.Body("access_client_secret"), T.SensitiveValue({})),
-          database: S.String,
-          host: S.String,
-          scheme: S.String,
-          user: S.String,
-        }),
-      ).annotate({
-        identifier: "ConfigsCreateResponseOriginAccessProtectedDatabaseBehindCloudflareTunnel",
-      });
+      ).annotate({ identifier: "HyperdriveHyperdriveMtls" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          customDatabaseName: S.optional(S.NullOr(S.String).pipe(T.Body("custom_database_name"))),
+          databaseBranchName: S.String.pipe(T.Body("database_branch_name")),
+          databaseName: S.String.pipe(T.Body("database_name")),
+          organizationName: S.String.pipe(T.Body("organization_name")),
+          provider: S.String,
+          scheme: S.String,
+        }),
+      ).annotate({ identifier: "HyperdriveHyperdrivePlanetScaleIntegration" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           database: S.String,
           scheme: S.String,
-          serviceId: S.String.pipe(T.Body("service_id")),
           user: S.String,
+          host: S.String,
+          port: S.Number,
         }),
-      ).annotate({ identifier: "ConfigsCreateResponseOriginDatabaseReachableThroughAWorkersVPC" });
-    case 3:
-      return S.Union([__S(80, __c10, 0), __S(81, __c10, 1), __S(82, __c10, 2)]);
+      ).annotate({ identifier: "HyperdriveHyperdriveOriginFullPublicDatabaseOutput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String,
+          scheme: S.String,
+          user: S.String,
+          accessClientId: S.String.pipe(T.Body("access_client_id")),
+          host: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "HyperdriveHyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunnelOutput",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String,
+          scheme: S.String,
+          user: S.String,
+          serviceId: S.String.pipe(T.Body("service_id")),
+        }),
+      ).annotate({
+        identifier: "HyperdriveHyperdriveOriginFullDatabaseReachableThroughAWorkersVPCOutput",
+      });
+    case 6:
+      return S.Union([__S(67, __c8, 3), __S(68, __c8, 4), __S(69, __c8, 5)]);
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          caching: __S(72, __c9, 0),
-          name: S.String,
-          origin: __S(83, __c10, 3),
+          caching: __S(64, __c8, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(73, __c9, 1))),
+          id: S.String,
+          integration: S.optional(S.NullOr(__S(66, __c8, 2))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(74, __c9, 2))),
+          mtls: S.optional(S.NullOr(__S(65, __c8, 1))),
+          name: S.String,
+          origin: __S(70, __c8, 6),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1591,29 +1100,50 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateConfigResponse" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
-          maxAge: S.optional(S.Number.pipe(T.Body("max_age"))),
-          staleWhileRevalidate: S.optional(S.Number.pipe(T.Body("stale_while_revalidate"))),
+          database: S.String,
+          password: S.String.pipe(T.SensitiveValue({})),
+          scheme: S.String,
+          user: S.String,
+          host: S.String,
+          port: S.Number,
         }),
-      ).annotate({
-        identifier: "ConfigsCreateRequestCachingHyperdriveHyperdriveCachingCreateEnabled",
-      });
+      ).annotate({ identifier: "HyperdriveHyperdriveOriginFullPublicDatabase" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          caCertificateId: S.optional(S.String.pipe(T.Body("ca_certificate_id"))),
-          mtlsCertificateId: S.optional(S.String.pipe(T.Body("mtls_certificate_id"))),
-          sslmode: S.optional(S.String),
+          database: S.String,
+          password: S.String.pipe(T.SensitiveValue({})),
+          scheme: S.String,
+          user: S.String,
+          accessClientId: S.String.pipe(T.Body("access_client_id")),
+          accessClientSecret: S.String.pipe(T.Body("access_client_secret"), T.SensitiveValue({})),
+          host: S.String,
         }),
-      ).annotate({ identifier: "ConfigsCreateRequestMtls" });
+      ).annotate({
+        identifier: "HyperdriveHyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunnel",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String,
+          password: S.String.pipe(T.SensitiveValue({})),
+          scheme: S.String,
+          user: S.String,
+          serviceId: S.String.pipe(T.Body("service_id")),
+        }),
+      ).annotate({
+        identifier: "HyperdriveHyperdriveOriginFullDatabaseReachableThroughAWorkersVPC",
+      });
+    case 3:
+      return S.Union([__S(80, __c10, 0), __S(81, __c10, 1), __S(82, __c10, 2)]);
   }
 }
-function __c13(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1633,17 +1163,13 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Body("account_id")),
-          timestamp: S.String,
           signature: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "CreateDatabaseSignatureResult" });
-    case 2:
-      return S.suspend(() =>
-        __S(105, __c13, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+          timestamp: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDatabaseSignatureResponse" });
   }
 }
-function __c14(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1662,7 +1188,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteConfigRequest" });
     case 1:
       return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteConfigResponse" });
   }
 }

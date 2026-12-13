@@ -2,24 +2,9 @@
   "description": "Align custom_nameservers#Delete with distilled cloudflare/custom-nameservers deleteCustomNameserver",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#Delete",
-      "path": "/shapes/com.cloudflare.custom_nameservers#DeleteCustomNameserver"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#DeleteRequest",
-      "path": "/shapes/com.cloudflare.custom_nameservers#DeleteCustomNameserverRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.custom_nameservers#DeleteCustomNameserver/input/target",
       "value": "com.cloudflare.custom_nameservers#DeleteCustomNameserverRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#DeleteResponse",
-      "path": "/shapes/com.cloudflare.custom_nameservers#DeleteCustomNameserverResponse"
     },
     {
       "op": "replace",

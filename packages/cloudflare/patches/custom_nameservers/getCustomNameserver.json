@@ -2,24 +2,9 @@
   "description": "Align custom_nameservers#Get with distilled cloudflare/custom-nameservers getCustomNameserver",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#Get",
-      "path": "/shapes/com.cloudflare.custom_nameservers#GetCustomNameserver"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#GetRequest",
-      "path": "/shapes/com.cloudflare.custom_nameservers#GetCustomNameserverRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.custom_nameservers#GetCustomNameserver/input/target",
       "value": "com.cloudflare.custom_nameservers#GetCustomNameserverRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_nameservers#GetResponse",
-      "path": "/shapes/com.cloudflare.custom_nameservers#GetCustomNameserverResponse"
     },
     {
       "op": "replace",

@@ -2,16 +2,6 @@
   "description": "Align queues#ConsumersDelete with distilled cloudflare/queues deleteConsumer",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#ConsumersDelete",
-      "path": "/shapes/com.cloudflare.queues#DeleteConsumer"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#ConsumersDeleteRequest",
-      "path": "/shapes/com.cloudflare.queues#DeleteConsumerRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.queues#DeleteConsumer/input/target",
       "value": "com.cloudflare.queues#DeleteConsumerRequest"

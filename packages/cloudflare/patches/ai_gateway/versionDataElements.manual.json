@@ -3,33 +3,33 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DynamicRoutingCreateResponseVersion/members/data/target",
-      "value": "com.cloudflare.ai_gateway#DynamicRoutingCreateRequestElementsList"
+      "path": "/shapes/com.cloudflare.ai_gateway#CreateDynamicRoutingResponseVersion/members/data/target",
+      "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DynamicRoutingGetResponseVersion/members/data/target",
-      "value": "com.cloudflare.ai_gateway#DynamicRoutingCreateRequestElementsList"
+      "path": "/shapes/com.cloudflare.ai_gateway#GetDynamicRoutingResponseVersion/members/data/target",
+      "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai_gateway#GetVersionDynamicRoutingResponse/members/data/target",
-      "value": "com.cloudflare.ai_gateway#DynamicRoutingCreateRequestElementsList"
+      "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DynamicRoutingListResponseDataRoutesItemVersion/members/data/target",
-      "value": "com.cloudflare.ai_gateway#DynamicRoutingCreateRequestElementsList"
+      "path": "/shapes/com.cloudflare.ai_gateway#ListDynamicRoutingsResponseDataRoutesItemVersion/members/data/target",
+      "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DynamicRoutingListVersionsResponseDataVersionsItem/members/data/target",
-      "value": "com.cloudflare.ai_gateway#DynamicRoutingCreateRequestElementsList"
+      "path": "/shapes/com.cloudflare.ai_gateway#ListVersionsDynamicRoutingResponseDataVersionsItem/members/data/target",
+      "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DynamicRoutingUpdateResponseRouteVersion/members/data/target",
-      "value": "com.cloudflare.ai_gateway#DynamicRoutingCreateRequestElementsList"
+      "path": "/shapes/com.cloudflare.ai_gateway#PatchDynamicRoutingResponseRouteVersion/members/data/target",
+      "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     }
   ]
 }

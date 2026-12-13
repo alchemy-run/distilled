@@ -2,24 +2,9 @@
   "description": "Align firewall#UaRulesList with distilled cloudflare/firewall listUaRules",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.firewall#UaRulesList",
-      "path": "/shapes/com.cloudflare.firewall#ListUaRules"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.firewall#UaRulesListRequest",
-      "path": "/shapes/com.cloudflare.firewall#ListUaRulesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.firewall#ListUaRules/input/target",
       "value": "com.cloudflare.firewall#ListUaRulesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.firewall#UaRulesListResponse",
-      "path": "/shapes/com.cloudflare.firewall#ListUaRulesResponse"
     },
     {
       "op": "replace",

@@ -2,24 +2,9 @@
   "description": "Align stream#KeysGet with distilled cloudflare/stream getKey",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.stream#KeysGet",
-      "path": "/shapes/com.cloudflare.stream#GetKey"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.stream#KeysGetRequest",
-      "path": "/shapes/com.cloudflare.stream#GetKeyRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.stream#GetKey/input/target",
       "value": "com.cloudflare.stream#GetKeyRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.stream#KeysGetResponse",
-      "path": "/shapes/com.cloudflare.stream#GetKeyResponse"
     },
     {
       "op": "replace",

@@ -2,33 +2,18 @@
   "description": "Align origin_tls_client_auth#Create with distilled cloudflare/origin-tls-client-auth createOriginTlsClientAuth",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.origin_tls_client_auth#Create",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuth"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.origin_tls_client_auth#CreateRequest",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuthRequest"
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateZoneCertificate/input/target",
+      "value": "com.cloudflare.origin_tls_client_auth#CreateZoneCertificateRequest"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuth/input/target",
-      "value": "com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuthRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.origin_tls_client_auth#CreateResponse",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuthResponse"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuth/output/target",
-      "value": "com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuthResponse"
+      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateZoneCertificate/output/target",
+      "value": "com.cloudflare.origin_tls_client_auth#CreateZoneCertificateResponse"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateOriginTlsClientAuth/errors",
+      "path": "/shapes/com.cloudflare.origin_tls_client_auth#CreateZoneCertificate/errors",
       "value": [
         {
           "target": "com.cloudflare.origin_tls_client_auth#CertificateAlreadyExists"

@@ -7,19 +7,29 @@
       "value": {
         "type": "structure",
         "members": {
-          "code": { "target": "smithy.api#Integer" },
-          "message": { "target": "smithy.api#String" }
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
         },
         "traits": {
           "smithy.api#error": "client",
-          "com.cloudflare.protocols#errorMatchers": [{ "code": 100117 }]
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 100117
+            }
+          ]
         }
       }
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#PutDomain/errors/-",
-      "value": { "target": "com.cloudflare.workers#HostnameHasExternalDnsRecords" }
+      "value": {
+        "target": "com.cloudflare.workers#HostnameHasExternalDnsRecords"
+      }
     }
   ]
 }

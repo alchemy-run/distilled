@@ -2,24 +2,9 @@
   "description": "Align schema_validation#SettingsOperationsUpdate with distilled cloudflare/schema-validation putSettingOperation",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.schema_validation#SettingsOperationsUpdate",
-      "path": "/shapes/com.cloudflare.schema_validation#PutSettingOperation"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.schema_validation#SettingsOperationsUpdateRequest",
-      "path": "/shapes/com.cloudflare.schema_validation#PutSettingOperationRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.schema_validation#PutSettingOperation/input/target",
       "value": "com.cloudflare.schema_validation#PutSettingOperationRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.schema_validation#SettingsOperationsUpdateResponse",
-      "path": "/shapes/com.cloudflare.schema_validation#PutSettingOperationResponse"
     },
     {
       "op": "replace",

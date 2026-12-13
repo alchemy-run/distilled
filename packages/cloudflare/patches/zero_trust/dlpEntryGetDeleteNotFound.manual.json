@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetDlpEntry/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#GetDlpCustomEntry/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#DlpEntryNotFound"
@@ -12,7 +12,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteDlpEntry/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteDlpCustomEntry/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#DlpEntryNotFound"

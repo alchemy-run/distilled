@@ -89,44 +89,32 @@ export interface GetOriginPostQuantumEncryptionRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type GetResponseId = "origin_pqe";
-export type GetResponseValue = "preferred" | "supported" | "off";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Value of the Origin Post Quantum Encryption Setting. */
+export type CacheSettingsOriginPostQuantumEncryptionValue = "preferred" | "supported" | "off";
 export interface GetOriginPostQuantumEncryptionResponse {
-  /** The identifier of the caching setting. */
-  id: GetResponseId;
-  /** Whether the setting is editable. */
-  editable: boolean;
-  /** Value of the Origin Post Quantum Encryption Setting. */
-  value: GetResponseValue;
+  /** Identifier of the zone setting. */
+  id: string;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
+  value: CacheSettingsOriginPostQuantumEncryptionValue;
 }
-export type UpdateRequestValue = "preferred" | "supported" | "off";
 export interface PutOriginPostQuantumEncryptionRequest {
   /** Identifier. */
   zoneId: string;
-  /** Value of the Origin Post Quantum Encryption Setting. */
-  value: UpdateRequestValue | (string & {});
+  value: CacheSettingsOriginPostQuantumEncryptionValue | (string & {});
 }
-export type UpdateResponseId = "origin_pqe";
-export type UpdateResponseValue = "preferred" | "supported" | "off";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutOriginPostQuantumEncryptionResponse {
-  /** The identifier of the caching setting. */
-  id: UpdateResponseId;
-  /** Whether the setting is editable. */
-  editable: boolean;
-  /** Value of the Origin Post Quantum Encryption Setting. */
-  value: UpdateResponseValue;
+  /** Identifier of the zone setting. */
+  id: string;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
+  value: CacheSettingsOriginPostQuantumEncryptionValue;
 }
 export type GetOriginPostQuantumEncryptionError =
   | InvalidZoneIdentifier
   | Forbidden
   | CloudflareOpError;
-/** Instructs Cloudflare to use Post-Quantum (PQ) key agreement algorithms when connecting to your origin. Preferred instructs Cloudflare to opportunistically send a Post-Quantum keyshare in the first message to the origin (for fastest connections when the origin supports and prefers PQ), supported means that PQ algorithms are advertised but only used when requested by the origin, and off means that PQ algorithms are not advertised. */
+/** Get Origin Post-Quantum Encryption setting Instructs Cloudflare to use Post-Quantum (PQ) key agreement algorithms when connecting to your origin. Preferred instructs Cloudflare to opportunistically send a Post-Quantum keyshare in the first message to the origin (for fastest connections when the origin supports and prefers PQ), supported means that PQ algorithms are advertised but only used when requested by the origin, and off means that PQ algorithms are not advertised. */
 export const getOriginPostQuantumEncryption: API.OperationMethod<
   GetOriginPostQuantumEncryptionRequest,
   GetOriginPostQuantumEncryptionResponse,
@@ -148,7 +136,7 @@ export type PutOriginPostQuantumEncryptionError =
   | InvalidSettingValue
   | Forbidden
   | CloudflareOpError;
-/** Instructs Cloudflare to use Post-Quantum (PQ) key agreement algorithms when connecting to your origin. Preferred instructs Cloudflare to opportunistically send a Post-Quantum keyshare in the first message to the origin (for fastest connections when the origin supports and prefers PQ), supported means that PQ algorithms are advertised but only used when requested by the origin, and off means that PQ algorithms are not advertised. */
+/** Change Origin Post-Quantum Encryption setting Instructs Cloudflare to use Post-Quantum (PQ) key agreement algorithms when connecting to your origin. Preferred instructs Cloudflare to opportunistically send a Post-Quantum keyshare in the first message to the origin (for fastest connections when the origin supports and prefers PQ), supported means that PQ algorithms are advertised but only used when requested by the origin, and off means that PQ algorithms are not advertised. */
 export const putOriginPostQuantumEncryption: API.OperationMethod<
   PutOriginPostQuantumEncryptionRequest,
   PutOriginPostQuantumEncryptionResponse,
@@ -190,9 +178,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          editable: S.Boolean,
-          value: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOriginPostQuantumEncryptionResponse" });
   }

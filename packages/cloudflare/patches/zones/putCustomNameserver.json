@@ -2,24 +2,9 @@
   "description": "Align zones#CustomNameserversUpdate with distilled cloudflare/zones putCustomNameserver",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zones#CustomNameserversUpdate",
-      "path": "/shapes/com.cloudflare.zones#PutCustomNameserver"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zones#CustomNameserversUpdateRequest",
-      "path": "/shapes/com.cloudflare.zones#PutCustomNameserverRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zones#PutCustomNameserver/input/target",
       "value": "com.cloudflare.zones#PutCustomNameserverRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zones#CustomNameserversUpdateResponse",
-      "path": "/shapes/com.cloudflare.zones#PutCustomNameserverResponse"
     },
     {
       "op": "replace",

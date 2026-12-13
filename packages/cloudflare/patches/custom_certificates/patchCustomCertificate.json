@@ -2,24 +2,9 @@
   "description": "Align custom_certificates#Edit with distilled cloudflare/custom-certificates patchCustomCertificate",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_certificates#Edit",
-      "path": "/shapes/com.cloudflare.custom_certificates#PatchCustomCertificate"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_certificates#EditRequest",
-      "path": "/shapes/com.cloudflare.custom_certificates#PatchCustomCertificateRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.custom_certificates#PatchCustomCertificate/input/target",
       "value": "com.cloudflare.custom_certificates#PatchCustomCertificateRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_certificates#EditResponse",
-      "path": "/shapes/com.cloudflare.custom_certificates#PatchCustomCertificateResponse"
     },
     {
       "op": "replace",

@@ -3,8 +3,10 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
+import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
+  CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -39,12 +41,16 @@ export interface FilesRequest {
   search?: string | undefined;
   status?: FilesRequestStatus | (string & {}) | undefined;
 }
-export interface FilesResultItem {
+export interface FilesResponseBodyItem {
   error: string;
   key: string;
 }
-export type FilesResultList = Array<FilesResultItem>;
-export type FilesResponse = FilesResultList;
+export type FilesResponseBodyList = Array<FilesResponseBodyItem>;
+export interface FilesResponse {
+  result: FilesResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface GetJobRequest {
   accountId: string;
   /** rag id */
@@ -52,13 +58,12 @@ export interface GetJobRequest {
   jobId: string;
 }
 export type GetJobResponseSource = "user" | "schedule";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetJobResponse {
-  id: string;
-  source: GetJobResponseSource;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: GetJobResponseSource;
   startedAt?: string | null | undefined;
 }
 export interface JobsLogsRequest {
@@ -69,14 +74,18 @@ export interface JobsLogsRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export interface JobsLogsResultItem {
-  id: number;
+export interface JobsLogsResponseBodyItem {
   createdAt: number;
+  id: number;
   message: string;
   messageType: number;
 }
-export type JobsLogsResultList = Array<JobsLogsResultItem>;
-export type JobsLogsResponse = JobsLogsResultList;
+export type JobsLogsResponseBodyList = Array<JobsLogsResponseBodyItem>;
+export interface JobsLogsResponse {
+  result: JobsLogsResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListJobsRequest {
   accountId: string;
   /** rag id */
@@ -84,17 +93,21 @@ export interface ListJobsRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export type ListJobsResultItemSource = "user" | "schedule";
-export interface ListJobsResultItem {
-  id: string;
-  source: ListJobsResultItemSource;
+export type ListJobsResponseBodyItemSource = "user" | "schedule";
+export interface ListJobsResponseBodyItem {
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: ListJobsResponseBodyItemSource;
   startedAt?: string | null | undefined;
 }
-export type ListJobsResultList = Array<ListJobsResultItem>;
-export type ListJobsResponse = ListJobsResultList;
+export type ListJobsResponseBodyList = Array<ListJobsResponseBodyItem>;
+export interface ListJobsResponse {
+  result: ListJobsResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export type SearchRequestFiltersCase0Type = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
 export type SearchRequestFiltersCase0Value = string | number | boolean;
 export interface SearchRequestFiltersCase0 {
@@ -120,18 +133,24 @@ export interface SearchRequestRankingOptions {
   ranker?: string | undefined;
   scoreThreshold?: number | undefined;
 }
-export type SearchRequestRerankingModel = "@cf/baai/bge-reranker-base" | "";
+export type SearchRequestRerankingModelCase0 = "@cf/baai/bge-reranker-base";
+export type SearchRequestRerankingModelCase1 = "";
+export type SearchRequestRerankingModel =
+  | SearchRequestRerankingModelCase0
+  | (string & {})
+  | SearchRequestRerankingModelCase1
+  | (string & {});
 export interface SearchRequestReranking {
   enabled?: boolean | undefined;
-  model?: SearchRequestRerankingModel | (string & {}) | undefined;
+  model?: SearchRequestRerankingModel | undefined;
 }
 export interface SearchRequest {
   accountId: string;
   /** rag id */
   id: string;
-  query: string;
   filters?: SearchRequestFilters | undefined;
   maxNumResults?: number | undefined;
+  query: string;
   rankingOptions?: SearchRequestRankingOptions | undefined;
   reranking?: SearchRequestReranking | undefined;
   rewriteQuery?: boolean | undefined;
@@ -142,20 +161,19 @@ export interface SearchResponseDataItemContentItem {
 }
 export type SearchResponseDataItemContentList = Array<SearchResponseDataItemContentItem>;
 export interface SearchResponseDataItem {
-  score: number;
   attributes?: unknown | null | undefined;
   content?: SearchResponseDataItemContentList | null | undefined;
   fileId?: string | null | undefined;
   filename?: string | null | undefined;
+  score: number;
 }
 export type SearchResponseDataList = Array<SearchResponseDataItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SearchResponse {
-  searchQuery: string;
   data?: SearchResponseDataList | null | undefined;
   hasMore?: boolean | null | undefined;
   nextPage?: string | null | undefined;
   object?: string | null | undefined;
+  searchQuery: string;
 }
 export type SearchAiRequestFiltersCase0Type = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
 export type SearchAiRequestFiltersCase0Value = string | number | boolean;
@@ -178,7 +196,7 @@ export interface SearchAiRequestFiltersCase1 {
   type: SearchAiRequestFiltersCase1Type | (string & {});
 }
 export type SearchAiRequestFilters = SearchAiRequestFiltersCase0 | SearchAiRequestFiltersCase1;
-export type SearchAiRequestModel =
+export type SearchAiRequestModelCase0 =
   | "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   | "@cf/meta/llama-3.1-8b-instruct-fast"
   | "@cf/meta/llama-3.1-8b-instruct-fp8"
@@ -203,22 +221,33 @@ export type SearchAiRequestModel =
   | "groq/llama-3.1-8b-instant"
   | "openai/gpt-5"
   | "openai/gpt-5-mini"
-  | "openai/gpt-5-nano"
-  | "";
+  | "openai/gpt-5-nano";
+export type SearchAiRequestModelCase1 = "";
+export type SearchAiRequestModel =
+  | SearchAiRequestModelCase0
+  | (string & {})
+  | SearchAiRequestModelCase1
+  | (string & {});
 export type SearchAiRequestRankingOptions = SearchRequestRankingOptions;
-export type SearchAiRequestRerankingModel = "@cf/baai/bge-reranker-base" | "";
+export type SearchAiRequestRerankingModelCase0 = "@cf/baai/bge-reranker-base";
+export type SearchAiRequestRerankingModelCase1 = "";
+export type SearchAiRequestRerankingModel =
+  | SearchAiRequestRerankingModelCase0
+  | (string & {})
+  | SearchAiRequestRerankingModelCase1
+  | (string & {});
 export interface SearchAiRequestReranking {
   enabled?: boolean | undefined;
-  model?: SearchAiRequestRerankingModel | (string & {}) | undefined;
+  model?: SearchAiRequestRerankingModel | undefined;
 }
 export interface SearchAiRequest {
   accountId: string;
   /** rag id */
   id: string;
-  query: string;
   filters?: SearchAiRequestFilters | undefined;
   maxNumResults?: number | undefined;
-  model?: SearchAiRequestModel | (string & {}) | undefined;
+  model?: SearchAiRequestModel | undefined;
+  query: string;
   rankingOptions?: SearchRequestRankingOptions | undefined;
   reranking?: SearchAiRequestReranking | undefined;
   rewriteQuery?: boolean | undefined;
@@ -228,51 +257,60 @@ export interface SearchAiRequest {
 export type SearchAiResponseDataItemContentItem = SearchResponseDataItemContentItem;
 export type SearchAiResponseDataItemContentList = Array<SearchResponseDataItemContentItem>;
 export interface SearchAiResponseDataItem {
-  score: number;
   attributes?: unknown | null | undefined;
   content?: SearchAiResponseDataItemContentList | null | undefined;
   fileId?: string | null | undefined;
   filename?: string | null | undefined;
+  score: number;
 }
 export type SearchAiResponseDataList = Array<SearchAiResponseDataItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SearchAiResponse {
-  response: string;
-  searchQuery: string;
   data?: SearchAiResponseDataList | null | undefined;
   hasMore?: boolean | null | undefined;
   nextPage?: string | null | undefined;
   object?: string | null | undefined;
+  response: string;
+  searchQuery: string;
 }
 export interface SyncRequest {
   accountId: string;
   /** rag id */
   id: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SyncResponse {
   jobId: string;
 }
 export type FilesError = CloudflareOpError;
-/** Lists files indexed by an AutoRAG. */
-export const files: API.OperationMethod<
+/** Files Lists files indexed by an AutoRAG. */
+export const files: API.PaginatedOperationMethod<
   FilesRequest,
   FilesResponse,
   FilesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<FilesRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<FilesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Files",
-}));
+  CloudflareOpContext,
+  FilesResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(0, __c0, 0) as any as S.Schema<FilesRequest>,
+    output: __S(3, __c0, 3) as any as S.Schema<FilesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "Files",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type GetJobError = CloudflareOpError;
-/** Returns details for an AutoRAG job. */
+/** Get a Job Details Returns details for an AutoRAG job. */
 export const getJob: API.OperationMethod<
   GetJobRequest,
   GetJobResponse,
@@ -290,43 +328,65 @@ export const getJob: API.OperationMethod<
 }));
 
 export type JobsLogsError = CloudflareOpError;
-/** Lists logs for an AutoRAG job. */
-export const jobsLogs: API.OperationMethod<
+/** List Job Logs Lists logs for an AutoRAG job. */
+export const jobsLogs: API.PaginatedOperationMethod<
   JobsLogsRequest,
   JobsLogsResponse,
   JobsLogsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<JobsLogsRequest>,
-  output: __S(51, __c3, 3) as any as S.Schema<JobsLogsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "JobsLogs",
-}));
+  CloudflareOpContext,
+  JobsLogsResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(48, __c3, 0) as any as S.Schema<JobsLogsRequest>,
+    output: __S(51, __c3, 3) as any as S.Schema<JobsLogsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "JobsLogs",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListJobsError = CloudflareOpError;
-/** Lists jobs for an AutoRAG. */
-export const listJobs: API.OperationMethod<
+/** List Jobs Lists jobs for an AutoRAG. */
+export const listJobs: API.PaginatedOperationMethod<
   ListJobsRequest,
   ListJobsResponse,
   ListJobsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListJobsRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<ListJobsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListJobs",
-}));
+  CloudflareOpContext,
+  ListJobsResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(64, __c4, 0) as any as S.Schema<ListJobsRequest>,
+    output: __S(66, __c4, 2) as any as S.Schema<ListJobsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListJobs",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type SearchError = CloudflareOpError;
-/** Searches an AutoRAG. */
+/** Search Searches an AutoRAG. */
 export const search: API.OperationMethod<
   SearchRequest,
   SearchResponse,
@@ -344,7 +404,7 @@ export const search: API.OperationMethod<
 }));
 
 export type SearchAiError = CloudflareOpError;
-/** Runs an AI Search query against an AutoRAG. */
+/** AI Search Runs an AI Search query against an AutoRAG. */
 export const searchAi: API.OperationMethod<
   SearchAiRequest,
   SearchAiResponse,
@@ -362,7 +422,7 @@ export const searchAi: API.OperationMethod<
 }));
 
 export type SyncError = CloudflareOpError;
-/** Starts synchronization for an AutoRAG. */
+/** Sync Starts synchronization for an AutoRAG. */
 export const sync: API.OperationMethod<SyncRequest, SyncResponse, SyncError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(128, __c8, 0) as any as S.Schema<SyncRequest>,
@@ -401,13 +461,16 @@ function __c0(j: number): any {
           error: S.String,
           key: S.String,
         }),
-      ).annotate({ identifier: "FilesResultItem" });
+      ).annotate({ identifier: "FilesResponseBodyItem" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
-      return S.suspend(() => __S(2, __c0, 2).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "FilesResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(2, __c0, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "FilesResponse" });
   }
 }
 function __c1(j: number): any {
@@ -433,11 +496,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          source: S.String,
           endReason: S.optional(S.NullOr(S.String).pipe(T.Body("end_reason"))),
           endedAt: S.optional(S.NullOr(S.String).pipe(T.Body("ended_at"))),
+          id: S.String,
           lastSeenAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_at"))),
+          source: S.String,
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
         }),
       ).annotate({ identifier: "GetJobResponse" });
@@ -464,18 +527,21 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.Number,
           createdAt: S.Number.pipe(T.Body("created_at")),
+          id: S.Number,
           message: S.String,
           messageType: S.Number.pipe(T.Body("message_type")),
         }),
-      ).annotate({ identifier: "JobsLogsResultItem" });
+      ).annotate({ identifier: "JobsLogsResponseBodyItem" });
     case 2:
       return S.Array(__S(49, __c3, 1));
     case 3:
-      return S.suspend(() => __S(50, __c3, 2).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "JobsLogsResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(50, __c3, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "JobsLogsResponse" });
   }
 }
 function __c4(j: number): any {
@@ -498,9 +564,12 @@ function __c4(j: number): any {
     case 1:
       return S.Array(__S(32, __c2, 0));
     case 2:
-      return S.suspend(() => __S(65, __c4, 1).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "ListJobsResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(65, __c4, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "ListJobsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -510,11 +579,11 @@ function __c5(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          query: S.String,
           filters: S.optional(__S(100, __c6, 4)),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
+          query: S.String,
           rankingOptions: S.optional(__S(101, __c6, 5).pipe(T.Body("ranking_options"))),
-          reranking: S.optional(__S(102, __c6, 6)),
+          reranking: S.optional(__S(103, __c6, 7)),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
         }).pipe(
           T.Http({
@@ -527,11 +596,11 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          searchQuery: S.String.pipe(T.Body("search_query")),
-          data: S.optional(S.NullOr(__S(106, __c6, 10))),
+          data: S.optional(S.NullOr(__S(107, __c6, 11))),
           hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
           nextPage: S.optional(S.NullOr(S.String).pipe(T.Body("next_page"))),
           object: S.optional(S.NullOr(S.String)),
+          searchQuery: S.String.pipe(T.Body("search_query")),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }
@@ -567,33 +636,35 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "SearchRequestRankingOptions" });
     case 6:
+      return S.Union([S.String, S.String]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          model: S.optional(S.String),
+          model: S.optional(__S(102, __c6, 6)),
         }),
       ).annotate({ identifier: "SearchRequestReranking" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SearchResponseDataItemContentItem" });
-    case 8:
-      return S.Array(__S(103, __c6, 7));
     case 9:
+      return S.Array(__S(104, __c6, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          score: S.Number,
           attributes: S.optional(S.NullOr(S.Unknown)),
-          content: S.optional(S.NullOr(__S(104, __c6, 8))),
+          content: S.optional(S.NullOr(__S(105, __c6, 9))),
           fileId: S.optional(S.NullOr(S.String).pipe(T.Body("file_id"))),
           filename: S.optional(S.NullOr(S.String)),
+          score: S.Number,
         }),
       ).annotate({ identifier: "SearchResponseDataItem" });
-    case 10:
-      return S.Array(__S(105, __c6, 9));
+    case 11:
+      return S.Array(__S(106, __c6, 10));
   }
 }
 function __c7(j: number): any {
@@ -603,12 +674,12 @@ function __c7(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          query: S.String,
           filters: S.optional(__S(100, __c6, 4)),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          model: S.optional(S.String),
+          model: S.optional(__S(102, __c6, 6)),
+          query: S.String,
           rankingOptions: S.optional(__S(101, __c6, 5).pipe(T.Body("ranking_options"))),
-          reranking: S.optional(__S(102, __c6, 6)),
+          reranking: S.optional(__S(103, __c6, 7)),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           stream: S.optional(S.Boolean),
           systemPrompt: S.optional(S.String.pipe(T.Body("system_prompt"))),
@@ -623,12 +694,12 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          response: S.String,
-          searchQuery: S.String.pipe(T.Body("search_query")),
-          data: S.optional(S.NullOr(__S(106, __c6, 10))),
+          data: S.optional(S.NullOr(__S(107, __c6, 11))),
           hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
           nextPage: S.optional(S.NullOr(S.String).pipe(T.Body("next_page"))),
           object: S.optional(S.NullOr(S.String)),
+          response: S.String,
+          searchQuery: S.String.pipe(T.Body("search_query")),
         }),
       ).annotate({ identifier: "SearchAiResponse" });
   }

@@ -2,24 +2,9 @@
   "description": "Align r2_data_catalog#Get with distilled cloudflare/r2-data-catalog getR2DataCatalog",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2_data_catalog#Get",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#GetR2DataCatalog"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2_data_catalog#GetRequest",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#GetR2DataCatalogRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.r2_data_catalog#GetR2DataCatalog/input/target",
       "value": "com.cloudflare.r2_data_catalog#GetR2DataCatalogRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2_data_catalog#GetResponse",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#GetR2DataCatalogResponse"
     },
     {
       "op": "replace",

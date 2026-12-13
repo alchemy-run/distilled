@@ -19,6 +19,20 @@ const __s: any[] = [];
 
 export type { CloudflareOpError, CloudflareOpContext };
 
+/** Span facts shared by every operation (com.distilled.telemetry#service). */
+const TELEMETRY = {
+  system: "cloudflare-api",
+  responseHeaders: [
+    { header: "x-request-id", name: "http.response.header.x-request-id", transform: "list" },
+    { header: "request-id", name: "http.response.header.request-id", transform: "list" },
+    { header: "cf-ray", name: "http.response.header.cf-ray", transform: "list" },
+  ],
+  prefix: "Cloudflare",
+  service: "K2",
+  labels: "cloudflare",
+  propagate: "w3c",
+} as const;
+
 /** 10212 (HTTP 503): K2 could not append the batch and it MAY have been stored. K2 does not deduplicate, so retrying can store it twice; never retried automatically. */
 export class K2AppendOutcomeUnknown
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -262,253 +276,282 @@ export class K2Unavailable
 }
 
 export interface AckBatchRequest {
-  streamId: string;
+  /** Specifies the ID of the subscription. */
   subscriptionId: string;
+  /** Specifies the ID of a delivered batch, from the Consume response. */
   batchId: string;
-  /** The consumer holding (or requesting) the lease, 1 to 256 characters. */
   workerId: string;
-}
-export interface AckBatchResponse {}
-export interface ConsumeRequest {
   streamId: string;
+}
+export type AckBatchResponse = unknown;
+export interface ConsumeRequest {
+  /** Specifies the ID of the subscription. */
   subscriptionId: string;
-  /** The consumer holding (or requesting) the lease, 1 to 256 characters. */
-  workerId: string;
-  /** At most this many records, from 1 to 10000. */
+  /** Sets the maximum number of records to return. */
   maxRecords: number;
+  workerId: string;
+  streamId: string;
 }
-export type RecordHeaders = { [key: string]: string | undefined };
-export interface ConsumedRecord {
-  /** When K2 received the record, in Unix milliseconds. */
-  timestampMs: number;
-  /** The record payload as standard base64. */
+/** Lists the metadata the producer attached to the record. Omitted when the record carries none. */
+export type CloudflareK2K2ConsumedRecordHeadersMap = { [key: string]: string | undefined };
+export interface CloudflareK2K2ConsumedRecord {
+  /** The record payload, encoded as standard base64. */
   content: string;
-  /** The record headers; omitted when it was produced without any. */
-  headers?: RecordHeaders | null | undefined;
+  /** Lists the metadata the producer attached to the record. Omitted when the record carries none. */
+  headers?: CloudflareK2K2ConsumedRecordHeadersMap | null | undefined;
+  /** Shows when K2 received the record, in epoch milliseconds. */
+  timestampMs: number;
 }
-export type ConsumedRecordList = Array<ConsumedRecord>;
+export type ConsumeResponseRecordsList = Array<CloudflareK2K2ConsumedRecord>;
 export interface ConsumeResponse {
-  /** The leased batch, or null when there were no records. */
-  batchId?: string | null | undefined;
-  /** When the lease expires, in Unix milliseconds. */
-  leasedUntilMs?: number | null | undefined;
-  records: ConsumedRecordList;
+  /** Identifies the delivered batch for ACK, NACK, and extend. Null when the response contains no records. */
+  batchId: string | null;
+  /** Shows when the lease on the batch expires, in epoch milliseconds. ACK or NACK the batch before then. Null when the response contains no records. */
+  leasedUntilMs: number | null;
+  records: ConsumeResponseRecordsList;
 }
-export type CorsOriginList = Array<string>;
-export interface StreamCors {
-  /** Origins allowed to produce from a browser: `http(s)://host[:port]` without a path, or `*` alone. Up to five. */
-  origins?: CorsOriginList | null | undefined;
+/** Allows browser requests from these HTTP or HTTPS origins. Use a wildcard only as the sole origin. An empty list blocks cross-origin browser requests. Defaults to `['*']` when HTTP is enabled without stored origins. */
+export type CloudflareK2K2StreamCorsOptionsOriginsList = Array<string>;
+export interface CloudflareK2K2StreamCorsOptions {
+  /** Allows browser requests from these HTTP or HTTPS origins. Use a wildcard only as the sole origin. An empty list blocks cross-origin browser requests. Defaults to `['*']` when HTTP is enabled without stored origins. */
+  origins?: CloudflareK2K2StreamCorsOptionsOriginsList | null | undefined;
 }
-export interface StreamHttpInput {
-  /** Whether the `/produce` endpoint accepts records. */
-  enabled: boolean;
-  /** Require an API token with the K2 Produce permission. When false or omitted the endpoint is public. */
+/** Configures the HTTP endpoint. Disabling HTTP keeps `authentication` and `cors`, so enabling it again restores them. */
+export interface CloudflareK2K2StreamHttpInput {
+  /** Indicates whether the HTTP endpoint requires an API token with K2 produce permission. When false, the endpoint accepts unauthenticated records. Defaults to true when HTTP is enabled without a stored value. */
   authentication?: boolean | null | undefined;
-  cors?: StreamCors | null | undefined;
+  cors?: CloudflareK2K2StreamCorsOptions | null | undefined;
+  /** Indicates whether the HTTP endpoint accepts records. */
+  enabled: boolean;
 }
-export interface StreamWorkerBindingInput {
-  /** Whether Workers can produce to the stream through a `k2` binding. */
+/** Configures whether Workers bindings can produce records to the stream. */
+export interface CloudflareK2K2StreamWorkerBindingInput {
+  /** Indicates whether Workers bindings can produce records to the stream. */
   enabled: boolean;
 }
 export interface CreateStreamRequest {
+  /** Specifies the public ID of the account. */
   accountId: string;
-  /** 1 to 128 letters, numbers, or underscores. Unique in the account, not case-sensitive. */
+  http?: CloudflareK2K2StreamHttpInput | undefined;
+  /** Specifies the name of the K2 stream. */
   name: string;
-  /** From 3600 (one hour) to 2592000 (30 days). Defaults to 604800 (seven days). */
+  /** Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
   retentionSeconds?: number | undefined;
-  http: StreamHttpInput;
-  /** Defaults to enabled. */
-  workerBinding?: StreamWorkerBindingInput | undefined;
+  workerBinding?: CloudflareK2K2StreamWorkerBindingInput | undefined;
 }
 export interface CreateStreamResponse {
-  /** The stream ID: 32 lowercase hexadecimal characters. */
-  id: string;
-  /** 1 to 128 letters, numbers, or underscores. Unique in the account, not case-sensitive. */
-  name: string;
-  /** How long records are retained, from 3600 to 2592000 seconds. */
-  retentionSeconds: number;
-  /** The stream's HTTP endpoint, `https://<id>.k2.cloudflarestorage.com`. */
-  endpoint: string;
-  http: StreamHttpInput;
-  workerBinding: StreamWorkerBindingInput;
   createdAt: string;
+  /** Indicates the base HTTP endpoint for producing and consuming records. */
+  endpoint: string;
+  http: CloudflareK2K2StreamHttpInput;
+  id: string;
   modifiedAt: string;
+  /** Indicates the name of the K2 stream. */
+  name: string;
+  /** Shows the configured record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
+  retentionSeconds: number;
+  workerBinding: CloudflareK2K2StreamWorkerBindingInput;
 }
-export type StartAtType = "earliest" | "latest";
-export interface SubscriptionStartAt {
-  /** `earliest` reads from the oldest retained record; `latest` from after the newest one. */
-  type: StartAtType | (string & {});
+/** Starts at the oldest retained record or at the end of the stream. */
+export type CreateSubscriptionRequestStartAtType = "earliest" | "latest";
+export interface CreateSubscriptionRequestStartAt {
+  /** Starts at the oldest retained record or at the end of the stream. */
+  type: CreateSubscriptionRequestStartAtType | (string & {});
 }
 export interface CreateSubscriptionRequest {
-  streamId: string;
-  /** 1 to 128 letters, numbers, underscores, or hyphens. Unique within the stream, not case-sensitive. */
+  /** Specifies the name of the subscription. Creating a subscription with an existing name returns the existing subscription. */
   name: string;
-  startAt: SubscriptionStartAt;
+  startAt: CreateSubscriptionRequestStartAt;
+  streamId: string;
 }
 export interface CreateSubscriptionResponse {
-  /** The subscription ID. */
   id: string;
 }
 export interface DeleteStreamRequest {
+  /** Specifies the public ID of the account. */
   accountId: string;
+  /** Specifies the public ID of the K2 stream. */
   streamId: string;
 }
-export interface DeleteStreamResponse {}
+export type DeleteStreamResponse = unknown;
 export interface DeleteSubscriptionRequest {
-  streamId: string;
+  /** Specifies the ID of the subscription. */
   subscriptionId: string;
+  streamId: string;
 }
 export interface DeleteSubscriptionResponse {
-  /** The deleted subscription's ID. */
   id: string;
 }
 export interface ExtendLeaseRequest {
-  streamId: string;
+  /** Specifies the ID of the subscription. */
   subscriptionId: string;
+  /** Specifies the ID of a delivered batch, from the Consume response. */
   batchId: string;
-  /** The consumer holding (or requesting) the lease, 1 to 256 characters. */
   workerId: string;
+  streamId: string;
 }
 export interface ExtendLeaseResponse {
-  /** The new lease expiry, in Unix milliseconds. */
+  /** Shows the new lease expiry, in epoch milliseconds. */
   leasedUntilMs: number;
 }
 export interface GetStreamRequest {
+  /** Specifies the public ID of the account. */
   accountId: string;
+  /** Specifies the public ID of the K2 stream. */
   streamId: string;
 }
 export interface GetStreamResponse {
-  /** The stream ID: 32 lowercase hexadecimal characters. */
-  id: string;
-  /** 1 to 128 letters, numbers, or underscores. Unique in the account, not case-sensitive. */
-  name: string;
-  /** How long records are retained, from 3600 to 2592000 seconds. */
-  retentionSeconds: number;
-  /** The stream's HTTP endpoint, `https://<id>.k2.cloudflarestorage.com`. */
-  endpoint: string;
-  http: StreamHttpInput;
-  workerBinding: StreamWorkerBindingInput;
   createdAt: string;
+  /** Indicates the base HTTP endpoint for producing and consuming records. */
+  endpoint: string;
+  http: CloudflareK2K2StreamHttpInput;
+  id: string;
   modifiedAt: string;
+  /** Indicates the name of the K2 stream. */
+  name: string;
+  /** Shows the configured record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
+  retentionSeconds: number;
+  workerBinding: CloudflareK2K2StreamWorkerBindingInput;
 }
 export interface GetSubscriptionRequest {
-  streamId: string;
+  /** Specifies the ID of the subscription. */
   subscriptionId: string;
+  streamId: string;
+}
+export type GetSubscriptionResponseStartAtType = "earliest" | "latest";
+export interface GetSubscriptionResponseStartAt {
+  type: GetSubscriptionResponseStartAtType;
 }
 export interface GetSubscriptionResponse {
-  /** The subscription ID. */
-  id: string;
-  /** 1 to 128 letters, numbers, underscores, or hyphens. Unique within the stream, not case-sensitive. */
-  name: string;
-  startAt: SubscriptionStartAt;
   createdAt: string;
+  id: string;
   modifiedAt: string;
+  name: string;
+  startAt: GetSubscriptionResponseStartAt;
 }
 export interface ListMonitoredSubscriptionsRequest {
+  /** Specifies the public ID of the account. */
   accountId: string;
+  /** Specifies the public ID of the K2 stream. */
   streamId: string;
 }
-export type ConsumerLagStatus = "available" | "unsupported" | "unavailable";
-export interface ConsumerLag {
-  status: ConsumerLagStatus;
-  /** Decimal string: records between the subscription's committed position and the stream tail. Null unless `status` is `available`. */
-  records?: string | null | undefined;
+/** Unsupported means the subscription or stream topology cannot be measured; unavailable means a required observation failed or was inconsistent. */
+export type CloudflareK2K2ConsumerLagStatus = "available" | "unsupported" | "unavailable";
+export interface CloudflareK2K2ConsumerLag {
+  /** Decimal-string distance from the subscription's committed position to the observed exclusive stream tail, in records. Includes in-flight records and may include expired records or records acknowledged beyond an earlier gap. Null unless status is available. */
+  records: string | null;
+  /** Unsupported means the subscription or stream topology cannot be measured; unavailable means a required observation failed or was inconsistent. */
+  status: CloudflareK2K2ConsumerLagStatus;
 }
-export interface MonitoredSubscription {
-  /** The subscription ID. */
-  id: string;
-  /** 1 to 128 letters, numbers, underscores, or hyphens. Unique within the stream, not case-sensitive. */
-  name: string;
-  startAt: SubscriptionStartAt;
+export type CloudflareK2K2MonitoredSubscriptionStartAtType = "earliest" | "latest";
+export interface CloudflareK2K2MonitoredSubscriptionStartAt {
+  type: CloudflareK2K2MonitoredSubscriptionStartAtType;
+}
+export interface CloudflareK2K2MonitoredSubscription {
   createdAt: string;
+  id: string;
+  lag: CloudflareK2K2ConsumerLag;
   modifiedAt: string;
-  lag: ConsumerLag;
+  name: string;
+  startAt: CloudflareK2K2MonitoredSubscriptionStartAt;
 }
-export type MonitoredSubscriptionList = Array<MonitoredSubscription>;
-export type ListMonitoredSubscriptionsResponse = MonitoredSubscriptionList;
+export type ListMonitoredSubscriptionsResponseBodyList = Array<CloudflareK2K2MonitoredSubscription>;
+export type ListMonitoredSubscriptionsResponse = ListMonitoredSubscriptionsResponseBodyList;
 export interface ListStreamsRequest {
+  /** Specifies the public ID of the account. */
   accountId: string;
+  /** Filters K2 streams by name using a case-insensitive substring. */
+  name?: string | undefined;
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export interface Stream {
-  /** The stream ID: 32 lowercase hexadecimal characters. */
-  id: string;
-  /** 1 to 128 letters, numbers, or underscores. Unique in the account, not case-sensitive. */
-  name: string;
-  /** How long records are retained, from 3600 to 2592000 seconds. */
-  retentionSeconds: number;
-  /** The stream's HTTP endpoint, `https://<id>.k2.cloudflarestorage.com`. */
-  endpoint: string;
-  http: StreamHttpInput;
-  workerBinding: StreamWorkerBindingInput;
+export interface CloudflareK2K2Stream {
   createdAt: string;
+  /** Indicates the base HTTP endpoint for producing and consuming records. */
+  endpoint: string;
+  http: CloudflareK2K2StreamHttpInput;
+  id: string;
   modifiedAt: string;
+  /** Indicates the name of the K2 stream. */
+  name: string;
+  /** Shows the configured record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
+  retentionSeconds: number;
+  workerBinding: CloudflareK2K2StreamWorkerBindingInput;
 }
-export type StreamList = Array<Stream>;
+export type ListStreamsResponseBodyList = Array<CloudflareK2K2Stream>;
 export interface ListStreamsResponse {
-  result: StreamList;
+  result: ListStreamsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListSubscriptionsRequest {
-  streamId: string;
+  /** Filters by the exact subscription name, so the list has at most one subscription. */
   name?: string | undefined;
+  streamId: string;
 }
-export interface Subscription {
-  /** The subscription ID. */
-  id: string;
-  /** 1 to 128 letters, numbers, underscores, or hyphens. Unique within the stream, not case-sensitive. */
-  name: string;
-  startAt: SubscriptionStartAt;
+export type CloudflareK2K2SubscriptionStartAtType = "earliest" | "latest";
+export interface CloudflareK2K2SubscriptionStartAt {
+  type: CloudflareK2K2SubscriptionStartAtType;
+}
+export interface CloudflareK2K2Subscription {
   createdAt: string;
+  id: string;
   modifiedAt: string;
+  name: string;
+  startAt: CloudflareK2K2SubscriptionStartAt;
 }
-export type SubscriptionList = Array<Subscription>;
-export type ListSubscriptionsResponse = SubscriptionList;
+export type ListSubscriptionsResponseBodyList = Array<CloudflareK2K2Subscription>;
+export type ListSubscriptionsResponse = ListSubscriptionsResponseBodyList;
 export interface NackBatchRequest {
-  streamId: string;
+  /** Specifies the ID of the subscription. */
   subscriptionId: string;
+  /** Specifies the ID of a delivered batch, from the Consume response. */
   batchId: string;
-  /** The consumer holding (or requesting) the lease, 1 to 256 characters. */
   workerId: string;
+  streamId: string;
 }
-export interface NackBatchResponse {}
-export interface ProduceRecord {
-  /** The record payload as standard (padded, not URL-safe) base64. */
+export type NackBatchResponse = unknown;
+/** Metadata about the record, as string keys and values. */
+export type CloudflareK2K2ProduceRecordHeadersMap = { [key: string]: string | undefined };
+export interface CloudflareK2K2ProduceRecord {
+  /** The record payload, encoded as standard base64. Empty content is valid. */
   content: string;
-  /** Up to 32 string headers describing the content. */
-  headers?: RecordHeaders | undefined;
+  /** Metadata about the record, as string keys and values. */
+  headers?: CloudflareK2K2ProduceRecordHeadersMap | undefined;
 }
-export type ProduceRecordList = Array<ProduceRecord>;
+export type ProduceRequestRecordsList = Array<CloudflareK2K2ProduceRecord>;
 export interface ProduceRequest {
+  records: ProduceRequestRecordsList;
   streamId: string;
-  records: ProduceRecordList;
 }
-export interface ProduceResponse {}
+export interface CloudflareK2K2ProduceResponse {
+  success: boolean;
+}
 export interface UpdateStreamRequest {
+  /** Specifies the public ID of the account. */
   accountId: string;
+  /** Specifies the public ID of the K2 stream. */
   streamId: string;
+  http?: CloudflareK2K2StreamHttpInput | undefined;
+  /** Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
   retentionSeconds?: number | undefined;
-  http?: StreamHttpInput | undefined;
-  workerBinding?: StreamWorkerBindingInput | undefined;
+  workerBinding?: CloudflareK2K2StreamWorkerBindingInput | undefined;
 }
 export interface UpdateStreamResponse {
-  /** The stream ID: 32 lowercase hexadecimal characters. */
-  id: string;
-  /** 1 to 128 letters, numbers, or underscores. Unique in the account, not case-sensitive. */
-  name: string;
-  /** How long records are retained, from 3600 to 2592000 seconds. */
-  retentionSeconds: number;
-  /** The stream's HTTP endpoint, `https://<id>.k2.cloudflarestorage.com`. */
-  endpoint: string;
-  http: StreamHttpInput;
-  workerBinding: StreamWorkerBindingInput;
   createdAt: string;
+  /** Indicates the base HTTP endpoint for producing and consuming records. */
+  endpoint: string;
+  http: CloudflareK2K2StreamHttpInput;
+  id: string;
   modifiedAt: string;
+  /** Indicates the name of the K2 stream. */
+  name: string;
+  /** Shows the configured record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
+  retentionSeconds: number;
+  workerBinding: CloudflareK2K2StreamWorkerBindingInput;
 }
 export type AckBatchError = K2StreamNotFound | K2SubscriptionNotFound | CloudflareOpError;
-/** Mark a batch processed and release its lease. Acknowledging an unknown or already acknowledged batch succeeds. */
+/** Acknowledge batch Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Confirm that the worker processed a batch, so K2 does not deliver it again. Acknowledging an unknown, already acknowledged, or reassigned batch also succeeds. Requires an API token with K2 consume permission. */
 export const ackBatch: API.OperationMethod<
   AckBatchRequest,
   AckBatchResponse,
@@ -521,6 +564,8 @@ export const ackBatch: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AckBatch",
 }));
 
 export type ConsumeError =
@@ -532,7 +577,7 @@ export type ConsumeError =
   | K2LeasesExhausted
   | K2BatchPending
   | CloudflareOpError;
-/** Lease the next batch of records to `worker_id` for five minutes. An empty batch has a null `batch_id`. A worker that already holds a lease gets the same batch back, with the lease refreshed. */
+/** Consume records Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Returns the next batch of records and leases it to the worker for 5 minutes. ACK the batch after processing it, NACK it to have it redelivered, or extend the lease if processing takes longer. When no records are available, the response has no records and a null `batch_id`. Returns 429 with code 10216 when every parallel read slot for the subscription is leased, and 409 with code 10217 while this worker has a read in progress; retry both. Requires an API token with K2 consume permission. */
 export const consume: API.OperationMethod<
   ConsumeRequest,
   ConsumeResponse,
@@ -553,10 +598,12 @@ export const consume: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Consume",
 }));
 
 export type CreateStreamError = K2NameAlreadyExists | K2InvalidRequest | CloudflareOpError;
-/** Create a K2 stream. At least one of `http` and `worker_binding` must be enabled. */
+/** Create K2 stream Create a new K2 stream. HTTP is disabled when `http` is omitted. Enabled HTTP requires authentication and allows all origins unless `authentication` or `cors` say otherwise. At least one input must be enabled. */
 export const createStream: API.OperationMethod<
   CreateStreamRequest,
   CreateStreamResponse,
@@ -569,6 +616,8 @@ export const createStream: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateStream",
 }));
 
 export type CreateSubscriptionError =
@@ -577,7 +626,7 @@ export type CreateSubscriptionError =
   | K2InvalidRequest
   | K2SubscriptionLimitExceeded
   | CloudflareOpError;
-/** Create a subscription. Creating one with the same name and settings returns the existing ID. */
+/** Create subscription Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Create a subscription, which reads the stream from its own position. Creating a subscription with an existing name returns the existing subscription. A stream can have up to 100 subscriptions. Requires an API token with K2 consume permission. */
 export const createSubscription: API.OperationMethod<
   CreateSubscriptionRequest,
   CreateSubscriptionResponse,
@@ -590,10 +639,12 @@ export const createSubscription: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSubscription",
 }));
 
 export type DeleteStreamError = CloudflareOpError;
-/** Delete a stream and all of its records. Deleting a stream that does not exist succeeds. */
+/** Delete K2 stream Delete a K2 stream in an account. Deleting a stream that does not exist also succeeds. */
 export const deleteStream: API.OperationMethod<
   DeleteStreamRequest,
   DeleteStreamResponse,
@@ -606,10 +657,12 @@ export const deleteStream: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteStream",
 }));
 
 export type DeleteSubscriptionError = K2StreamNotFound | K2SubscriptionNotFound | CloudflareOpError;
-/** Delete a subscription. Deleting one that does not exist fails with K2SubscriptionNotFound. */
+/** Delete subscription Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Delete a subscription and its position in the stream. Requires an API token with K2 consume permission. */
 export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionRequest,
   DeleteSubscriptionResponse,
@@ -622,6 +675,8 @@ export const deleteSubscription: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSubscription",
 }));
 
 export type ExtendLeaseError =
@@ -629,7 +684,7 @@ export type ExtendLeaseError =
   | K2SubscriptionNotFound
   | K2LeaseLost
   | CloudflareOpError;
-/** Extend a held lease to five minutes from now. Fails with K2LeaseLost when `worker_id` no longer holds it. */
+/** Extend batch lease Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Extend the lease on a batch the worker still holds to 5 minutes from now. Returns 409 with code 10218 when the worker no longer holds the lease; stop processing the batch and call Consume again. Requires an API token with K2 consume permission. */
 export const extendLease: API.OperationMethod<
   ExtendLeaseRequest,
   ExtendLeaseResponse,
@@ -642,10 +697,12 @@ export const extendLease: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExtendLease",
 }));
 
 export type GetStreamError = K2StreamNotFound | CloudflareOpError;
-/** Get a K2 stream. */
+/** Get K2 stream Get K2 stream details. */
 export const getStream: API.OperationMethod<
   GetStreamRequest,
   GetStreamResponse,
@@ -658,10 +715,12 @@ export const getStream: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetStream",
 }));
 
 export type GetSubscriptionError = K2StreamNotFound | K2SubscriptionNotFound | CloudflareOpError;
-/** Get a subscription. */
+/** Get subscription Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Get a subscription. Requires an API token with K2 consume permission. */
 export const getSubscription: API.OperationMethod<
   GetSubscriptionRequest,
   GetSubscriptionResponse,
@@ -674,10 +733,12 @@ export const getSubscription: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSubscription",
 }));
 
 export type ListMonitoredSubscriptionsError = K2StreamNotFound | CloudflareOpError;
-/** List a stream's subscriptions with their consumer lag (control plane; needs K2 Config Read). */
+/** List subscriptions with consumer lag Lists every subscription on one stream, oldest first. Lag uses committed positions, not reserved read positions. A failed tail observation preserves subscription metadata and returns unavailable lag. */
 export const listMonitoredSubscriptions: API.OperationMethod<
   ListMonitoredSubscriptionsRequest,
   ListMonitoredSubscriptionsResponse,
@@ -690,16 +751,18 @@ export const listMonitoredSubscriptions: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMonitoredSubscriptions",
 }));
 
 export type ListStreamsError = CloudflareOpError;
-/** List the account's K2 streams. */
+/** List K2 streams List or filter K2 streams in an account. */
 export const listStreams: API.PaginatedOperationMethod<
   ListStreamsRequest,
   ListStreamsResponse,
   ListStreamsError,
   CloudflareOpContext,
-  Stream
+  CloudflareK2K2Stream
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c16, 0) as any as S.Schema<ListStreamsRequest>,
@@ -708,6 +771,8 @@ export const listStreams: API.PaginatedOperationMethod<
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListStreams",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -720,7 +785,7 @@ export const listStreams: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSubscriptionsError = K2StreamNotFound | CloudflareOpError;
-/** List a stream's subscriptions, oldest first. With `name`, at most one. */
+/** List subscriptions Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. List the subscriptions on the stream, oldest first. Requires an API token with K2 consume permission. To also see each subscription's consumer lag, use List subscriptions with consumer lag. */
 export const listSubscriptions: API.OperationMethod<
   ListSubscriptionsRequest,
   ListSubscriptionsResponse,
@@ -733,10 +798,12 @@ export const listSubscriptions: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSubscriptions",
 }));
 
 export type NackBatchError = K2StreamNotFound | K2SubscriptionNotFound | CloudflareOpError;
-/** Release a batch for redelivery in the next consume, under a new batch ID. */
+/** Release batch Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Returns a batch to the subscription for redelivery. The next Consume request from any worker receives them under a new `batch_id`. Releasing an unknown or already settled batch also succeeds. Requires an API token with K2 consume permission. */
 export const nackBatch: API.OperationMethod<
   NackBatchRequest,
   NackBatchResponse,
@@ -749,6 +816,8 @@ export const nackBatch: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "NackBatch",
 }));
 
 export type ProduceError =
@@ -759,15 +828,15 @@ export type ProduceError =
   | K2Unavailable
   | K2AppendOutcomeUnknown
   | CloudflareOpError;
-/** Append a batch of records atomically. Needs the stream's HTTP input enabled. */
+/** Produce records Send to the stream's `endpoint`, `https://<stream_id>.k2.cloudflarestorage.com`. Appends a batch of records to the stream. The batch is written atomically, so either every record is stored or none are. Requests are limited to 5 MB, compressed and decompressed, and each record to 1 MB. Gzip bodies are accepted when `Content-Encoding` is `gzip`. Requires an API token with K2 produce permission unless the stream's HTTP input sets `authentication` to false. Errors use a `success` and `error` body instead of the `errors` array. */
 export const produce: API.OperationMethod<
   ProduceRequest,
-  ProduceResponse,
+  CloudflareK2K2ProduceResponse,
   ProduceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(154, __c19, 2) as any as S.Schema<ProduceRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ProduceResponse>,
+  output: __S(155, __c19, 3) as any as S.Schema<CloudflareK2K2ProduceResponse>,
   errors: [
     K2StreamNotFound,
     K2InvalidRequest,
@@ -779,10 +848,12 @@ export const produce: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Produce",
 }));
 
 export type UpdateStreamError = K2StreamNotFound | K2InvalidRequest | CloudflareOpError;
-/** Update a stream's retention or inputs. A provided input object replaces the existing one; the name cannot change. */
+/** Update K2 stream Update a K2 stream. Omitted `http` settings, such as `authentication` and `cors`, keep their current values. Disabling HTTP keeps them, so enabling HTTP again restores them. At least one input must remain enabled. */
 export const updateStream: API.OperationMethod<
   UpdateStreamRequest,
   UpdateStreamResponse,
@@ -795,6 +866,8 @@ export const updateStream: API.OperationMethod<
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateStream",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -803,10 +876,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
           batchId: S.String.pipe(T.Label("batch_id")),
           workerId: S.String.pipe(T.Body("worker_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(
             T.Http({
@@ -822,7 +895,9 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AckBatchResponse" });
+      return S.suspend(() => S.Unknown.pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "AckBatchResponse",
+      });
   }
 }
 function __c2(j: number): any {
@@ -830,10 +905,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
-          workerId: S.String.pipe(T.Body("worker_id")),
           maxRecords: S.Number.pipe(T.Body("max_records")),
+          workerId: S.String.pipe(T.Body("worker_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/subscriptions/{subscription_id}/consume", code: 200 }),
@@ -843,18 +918,18 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timestampMs: S.Number.pipe(T.Body("timestamp_ms")),
           content: S.String,
           headers: S.optional(S.NullOr(__S(24, __c3, 0))),
+          timestampMs: S.Number.pipe(T.Body("timestamp_ms")),
         }),
-      ).annotate({ identifier: "ConsumedRecord" });
+      ).annotate({ identifier: "CloudflareK2K2ConsumedRecord" });
     case 2:
       return S.Array(__S(17, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          batchId: S.optional(S.NullOr(S.String).pipe(T.Body("batch_id"))),
-          leasedUntilMs: S.optional(S.NullOr(S.Number).pipe(T.Body("leased_until_ms"))),
+          batchId: S.NullOr(S.String).pipe(T.Body("batch_id")),
+          leasedUntilMs: S.NullOr(S.Number).pipe(T.Body("leased_until_ms")),
           records: __S(18, __c2, 2),
         }),
       ).annotate({ identifier: "ConsumeResponse" });
@@ -872,9 +947,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          http: S.optional(__S(42, __c5, 2)),
           name: S.String,
           retentionSeconds: S.optional(S.Number.pipe(T.Body("retention_seconds"))),
-          http: __S(42, __c5, 2),
           workerBinding: S.optional(__S(43, __c5, 3).pipe(T.Body("worker_binding"))),
         }).pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/k2/streams", code: 200 })),
       ).annotate({ identifier: "CreateStreamRequest" });
@@ -889,32 +964,32 @@ function __c5(j: number): any {
         S.Struct({
           origins: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
-      ).annotate({ identifier: "StreamCors" });
+      ).annotate({ identifier: "CloudflareK2K2StreamCorsOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
           authentication: S.optional(S.NullOr(S.Boolean)),
           cors: S.optional(S.NullOr(__S(41, __c5, 1))),
+          enabled: S.Boolean,
         }),
-      ).annotate({ identifier: "StreamHttpInput" });
+      ).annotate({ identifier: "CloudflareK2K2StreamHttpInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
-      ).annotate({ identifier: "StreamWorkerBindingInput" });
+      ).annotate({ identifier: "CloudflareK2K2StreamWorkerBindingInput" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          retentionSeconds: S.Number.pipe(T.Body("retention_seconds")),
+          createdAt: S.String.pipe(T.Body("created_at")),
           endpoint: S.String,
           http: __S(42, __c5, 2),
-          workerBinding: __S(43, __c5, 3).pipe(T.Body("worker_binding")),
-          createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          retentionSeconds: S.Number.pipe(T.Body("retention_seconds")),
+          workerBinding: __S(43, __c5, 3).pipe(T.Body("worker_binding")),
         }),
       ).annotate({ identifier: "CreateStreamResponse" });
   }
@@ -924,9 +999,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           name: S.String,
           startAt: __S(64, __c8, 0).pipe(T.Body("start_at")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(T.Http({ method: "POST", uri: "/subscriptions", code: 200 }))
           .pipe(T.Host("https://{stream_id}.k2.cloudflarestorage.com")),
@@ -950,7 +1025,7 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "SubscriptionStartAt" });
+      ).annotate({ identifier: "CreateSubscriptionRequestStartAt" });
   }
 }
 function __c9(j: number): any {
@@ -975,8 +1050,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(T.Http({ method: "DELETE", uri: "/subscriptions/{subscription_id}", code: 200 }))
           .pipe(T.Host("https://{stream_id}.k2.cloudflarestorage.com")),
@@ -988,10 +1063,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
           batchId: S.String.pipe(T.Label("batch_id")),
           workerId: S.String.pipe(T.Body("worker_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(
             T.Http({
@@ -1032,8 +1107,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(T.Http({ method: "GET", uri: "/subscriptions/{subscription_id}", code: 200 }))
           .pipe(T.Host("https://{stream_id}.k2.cloudflarestorage.com")),
@@ -1045,11 +1120,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           startAt: __S(64, __c8, 0).pipe(T.Body("start_at")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
         }),
       ).annotate({ identifier: "GetSubscriptionResponse" });
   }
@@ -1072,21 +1147,21 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          records: S.NullOr(S.String),
           status: S.String,
-          records: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ConsumerLag" });
+      ).annotate({ identifier: "CloudflareK2K2ConsumerLag" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
+          lag: __S(121, __c15, 1),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           startAt: __S(64, __c8, 0).pipe(T.Body("start_at")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          lag: __S(121, __c15, 1),
         }),
-      ).annotate({ identifier: "MonitoredSubscription" });
+      ).annotate({ identifier: "CloudflareK2K2MonitoredSubscription" });
     case 3:
       return S.Array(__S(122, __c15, 2));
     case 4:
@@ -1101,6 +1176,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          name: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         }).pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/k2/streams", code: 200 })),
@@ -1121,8 +1197,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           name: S.optional(S.String.pipe(T.Query())),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(T.Http({ method: "GET", uri: "/subscriptions", code: 200 }))
           .pipe(T.Host("https://{stream_id}.k2.cloudflarestorage.com")),
@@ -1140,10 +1216,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
           batchId: S.String.pipe(T.Label("batch_id")),
           workerId: S.String.pipe(T.Body("worker_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(
             T.Http({
@@ -1164,18 +1240,24 @@ function __c19(j: number): any {
           content: S.String,
           headers: S.optional(__S(24, __c3, 0)),
         }),
-      ).annotate({ identifier: "ProduceRecord" });
+      ).annotate({ identifier: "CloudflareK2K2ProduceRecord" });
     case 1:
       return S.Array(__S(152, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.String.pipe(T.Label("stream_id")),
           records: __S(153, __c19, 1),
+          streamId: S.String.pipe(T.Label("stream_id")),
         })
           .pipe(T.Http({ method: "POST", uri: "/produce", code: 200 }))
           .pipe(T.Host("https://{stream_id}.k2.cloudflarestorage.com")),
       ).annotate({ identifier: "ProduceRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "CloudflareK2K2ProduceResponse" });
   }
 }
 function __c20(j: number): any {
@@ -1185,8 +1267,8 @@ function __c20(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           streamId: S.String.pipe(T.Label("stream_id")),
-          retentionSeconds: S.optional(S.Number.pipe(T.Body("retention_seconds"))),
           http: S.optional(__S(42, __c5, 2)),
+          retentionSeconds: S.optional(S.Number.pipe(T.Body("retention_seconds"))),
           workerBinding: S.optional(__S(43, __c5, 3).pipe(T.Body("worker_binding"))),
         }).pipe(
           T.Http({

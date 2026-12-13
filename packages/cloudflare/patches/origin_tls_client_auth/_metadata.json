@@ -16,28 +16,6 @@
         "updatedAt": "updated_at",
         "uploadedOn": "uploaded_on"
       }
-    },
-    {
-      "op": "add",
-      "path": "/metadata/opAliases",
-      "value": [
-        {
-          "alias": "createZoneCertificate",
-          "target": "createOriginTlsClientAuth"
-        },
-        {
-          "alias": "deleteZoneCertificate",
-          "target": "deleteOriginTlsClientAuth"
-        },
-        {
-          "alias": "getZoneCertificate",
-          "target": "getOriginTlsClientAuth"
-        },
-        {
-          "alias": "listZoneCertificates",
-          "target": "listOriginTlsClientAuths"
-        }
-      ]
     }
   ]
 }

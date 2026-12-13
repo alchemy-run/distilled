@@ -2,24 +2,9 @@
   "description": "Align alerting#DestinationsPagerdutyCreate with distilled cloudflare/alerting createDestinationPagerduty",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#DestinationsPagerdutyCreate",
-      "path": "/shapes/com.cloudflare.alerting#CreateDestinationPagerduty"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#DestinationsPagerdutyCreateRequest",
-      "path": "/shapes/com.cloudflare.alerting#CreateDestinationPagerdutyRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.alerting#CreateDestinationPagerduty/input/target",
       "value": "com.cloudflare.alerting#CreateDestinationPagerdutyRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#DestinationsPagerdutyCreateResponse",
-      "path": "/shapes/com.cloudflare.alerting#CreateDestinationPagerdutyResponse"
     },
     {
       "op": "replace",

@@ -2,24 +2,9 @@
   "description": "Align ai_search#TokensList with distilled cloudflare/aisearch listTokens",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#TokensList",
-      "path": "/shapes/com.cloudflare.ai_search#ListTokens"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#TokensListRequest",
-      "path": "/shapes/com.cloudflare.ai_search#ListTokensRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai_search#ListTokens/input/target",
       "value": "com.cloudflare.ai_search#ListTokensRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#TokensListResponse",
-      "path": "/shapes/com.cloudflare.ai_search#ListTokensResponse"
     },
     {
       "op": "replace",

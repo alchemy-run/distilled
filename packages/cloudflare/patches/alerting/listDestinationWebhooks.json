@@ -2,24 +2,9 @@
   "description": "Align alerting#DestinationsWebhooksList with distilled cloudflare/alerting listDestinationWebhooks",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#DestinationsWebhooksList",
-      "path": "/shapes/com.cloudflare.alerting#ListDestinationWebhooks"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#DestinationsWebhooksListRequest",
-      "path": "/shapes/com.cloudflare.alerting#ListDestinationWebhooksRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.alerting#ListDestinationWebhooks/input/target",
       "value": "com.cloudflare.alerting#ListDestinationWebhooksRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#DestinationsWebhooksListResponse",
-      "path": "/shapes/com.cloudflare.alerting#ListDestinationWebhooksResponse"
     },
     {
       "op": "replace",

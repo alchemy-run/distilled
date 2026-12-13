@@ -147,37 +147,43 @@ export class ZonePurged
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type SettingsOperationsBulkEditRequestBodyValueMitigationAction = "none" | "log" | "block";
-export interface SettingsOperationsBulkEditRequestBodyValue {
-  /** Mitigation actions are as follows: */
+/** Mitigation actions are as follows: * `log` - log request when request does not conform to schema * `block` - deny access to the site when request does not conform to schema * `none` - skip running schema validation * null - clears any existing per-operation setting */
+export type BulkPatchSettingOperationsRequestBodyValueMitigationAction = "none" | "log" | "block";
+/** Operation ID to mitigation action mappings */
+export interface BulkPatchSettingOperationsRequestBodyValue {
+  /** Mitigation actions are as follows: * `log` - log request when request does not conform to schema * `block` - deny access to the site when request does not conform to schema * `none` - skip running schema validation * null - clears any existing per-operation setting */
   mitigationAction?:
-    | SettingsOperationsBulkEditRequestBodyValueMitigationAction
+    | BulkPatchSettingOperationsRequestBodyValueMitigationAction
     | (string & {})
+    | null
     | undefined;
 }
-export type SettingsOperationsBulkEditRequestBodyMap = {
-  [key: string]: SettingsOperationsBulkEditRequestBodyValue | undefined;
+export type BulkPatchSettingOperationsRequestBodyMap = {
+  [key: string]: BulkPatchSettingOperationsRequestBodyValue | undefined;
 };
 export interface BulkPatchSettingOperationsRequest {
   /** Identifier. */
   zoneId: string;
-  body: SettingsOperationsBulkEditRequestBodyMap;
+  body: BulkPatchSettingOperationsRequestBodyMap;
 }
-export type SettingsOperationsBulkEditResultValueMitigationAction = "log" | "block" | "none";
-export interface SettingsOperationsBulkEditResultValue {
-  /** When set, this applies a mitigation action to this operation */
-  mitigationAction?: SettingsOperationsBulkEditResultValueMitigationAction | null | undefined;
+/** When set, this applies a mitigation action to this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation - `null` - clears any mitigation action */
+export type ApiShieldPerOperationSettingChangeBaseMitigationAction = "log" | "block" | "none";
+export interface ApiShieldPerOperationSettingChangeBase {
+  /** When set, this applies a mitigation action to this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation - `null` - clears any mitigation action */
+  mitigationAction?: ApiShieldPerOperationSettingChangeBaseMitigationAction | null | undefined;
 }
-export type SettingsOperationsBulkEditResultMap = {
-  [key: string]: SettingsOperationsBulkEditResultValue | undefined;
+/** Operation ID to updated mitigation action mapping */
+export type BulkPatchSettingOperationsResponseBodyMap = {
+  [key: string]: ApiShieldPerOperationSettingChangeBase | undefined;
 };
-export type BulkPatchSettingOperationsResponse = SettingsOperationsBulkEditResultMap;
-export type SchemasCreateRequestKind = "openapi_v3";
+export type BulkPatchSettingOperationsResponse = BulkPatchSettingOperationsResponseBodyMap;
+/** The kind of the schema */
+export type CreateSchemaRequestKind = "openapi_v3";
 export interface CreateSchemaRequest {
   /** Identifier. */
   zoneId: string;
   /** The kind of the schema */
-  kind: SchemasCreateRequestKind | (string & {});
+  kind: CreateSchemaRequestKind | (string & {});
   /** A human-readable name for the schema */
   name: string;
   /** The raw schema, e.g., the OpenAPI schema, either as JSON or YAML */
@@ -185,12 +191,12 @@ export interface CreateSchemaRequest {
   /** An indicator if this schema is enabled */
   validationEnabled: boolean;
 }
-export type SchemasCreateResponseKind = "openapi_v3";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The kind of the schema */
+export type CreateSchemaResponseKind = "openapi_v3";
 export interface CreateSchemaResponse {
   createdAt: string;
   /** The kind of the schema */
-  kind: SchemasCreateResponseKind;
+  kind: CreateSchemaResponseKind;
   /** A human-readable name for the schema */
   name: string;
   /** A unique identifier of this schema */
@@ -203,35 +209,33 @@ export interface CreateSchemaResponse {
 export interface DeleteSchemaRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** The unique identifier of the schema */
   schemaId: string;
 }
-export type DeleteSchemaResponse = unknown;
+export type DeleteSchemaResponse = unknown | null;
 export interface DeleteSettingOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Identifier for the operation */
   operationId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingOperationResponse {
-  /** UUID. */
   operationId?: string | null | undefined;
 }
 export interface GetSchemaRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** The unique identifier of the schema */
   schemaId: string;
   /** Omit the source-files of schemas and only retrieve their meta-data. */
   omitSource?: boolean | undefined;
 }
-export type SchemasGetResponseKind = "openapi_v3";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The kind of the schema */
+export type GetSchemaResponseKind = "openapi_v3";
 export interface GetSchemaResponse {
   createdAt: string;
   /** The kind of the schema */
-  kind: SchemasGetResponseKind;
+  kind: GetSchemaResponseKind;
   /** A human-readable name for the schema */
   name: string;
   /** A unique identifier of this schema */
@@ -245,49 +249,51 @@ export interface GetSettingRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type SettingsGetResponseValidationDefaultMitigationAction = "none" | "log" | "block";
-export type SettingsGetResponseValidationOverrideMitigationAction = "none";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The default mitigation action used Mitigation actions are as follows: - `log` - log request when request does not conform to schema - `block` - deny access to the site when request does not conform to schema - `none` - skip running schema validation */
+export type GetSettingResponseValidationDefaultMitigationAction = "none" | "log" | "block";
+/** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. - `"none"` will skip running schema validation entirely for the request */
+export type GetSettingResponseValidationOverrideMitigationAction = "none";
 export interface GetSettingResponse {
-  /** The default mitigation action used */
-  validationDefaultMitigationAction: SettingsGetResponseValidationDefaultMitigationAction;
-  /** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. */
+  /** The default mitigation action used Mitigation actions are as follows: - `log` - log request when request does not conform to schema - `block` - deny access to the site when request does not conform to schema - `none` - skip running schema validation */
+  validationDefaultMitigationAction: GetSettingResponseValidationDefaultMitigationAction;
+  /** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. - `"none"` will skip running schema validation entirely for the request */
   validationOverrideMitigationAction?:
-    | SettingsGetResponseValidationOverrideMitigationAction
+    | GetSettingResponseValidationOverrideMitigationAction
     | null
     | undefined;
 }
 export interface GetSettingOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Identifier for the operation */
   operationId: string;
 }
-export type SettingsOperationsGetResponseMitigationAction = "log" | "block" | "none";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation */
+export type GetSettingOperationResponseMitigationAction = "log" | "block" | "none";
 export interface GetSettingOperationResponse {
-  /** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation */
-  mitigationAction: SettingsOperationsGetResponseMitigationAction;
-  /** UUID. */
+  /** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation */
+  mitigationAction: GetSettingOperationResponseMitigationAction;
   operationId: string;
 }
 export interface ListSchemasRequest {
   /** Identifier. */
   zoneId: string;
-  /** Omit the source-files of schemas and only retrieve their meta-data. */
-  omitSource?: boolean | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
+  /** Omit the source-files of schemas and only retrieve their meta-data. */
+  omitSource?: boolean | undefined;
   /** Filter for enabled schemas */
   validationEnabled?: boolean | undefined;
 }
-export type SchemasListResultItemKind = "openapi_v3";
-export interface SchemasListResultItem {
+/** The kind of the schema */
+export type ApiShieldPublicSchemaKind = "openapi_v3";
+/** A schema used in schema validation */
+export interface ApiShieldPublicSchema {
   createdAt: string;
   /** The kind of the schema */
-  kind: SchemasListResultItemKind;
+  kind: ApiShieldPublicSchemaKind;
   /** A human-readable name for the schema */
   name: string;
   /** A unique identifier of this schema */
@@ -297,10 +303,207 @@ export interface SchemasListResultItem {
   /** An indicator if this schema is enabled */
   validationEnabled?: boolean | null | undefined;
 }
-export type SchemasListResultList = Array<SchemasListResultItem>;
+export type ListSchemasResponseBodyList = Array<ApiShieldPublicSchema>;
 export interface ListSchemasResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SchemasListResultList;
+  result: ListSchemasResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListSchemaValidationSchemasHostsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Maximum number of results per page. */
+  perPage?: number | undefined;
+}
+/** Hosts serving the schema, e.g zone.host.com */
+export type ApiShieldSchemaHostsHostsList = Array<string>;
+export interface ApiShieldSchemaHosts {
+  createdAt: string;
+  /** Hosts serving the schema, e.g zone.host.com */
+  hosts: ApiShieldSchemaHostsHostsList;
+  /** Name of the schema */
+  name: string;
+  /** A unique identifier of this schema */
+  schemaId: string;
+}
+export type ListSchemaValidationSchemasHostsResponseBodyList = Array<ApiShieldSchemaHosts>;
+export interface ListSchemaValidationSchemasHostsResponse {
+  result: ListSchemaValidationSchemasHostsResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListSchemaValidationSchemasOperationsRequestFeatureItem =
+  | "thresholds"
+  | "parameter_schemas"
+  | "schema_info"
+  | "confidence_intervals";
+export type ListSchemaValidationSchemasOperationsRequestFeatureList = Array<
+  ListSchemaValidationSchemasOperationsRequestFeatureItem | (string & {})
+>;
+/** Filter results to only include the specified hosts. */
+export type ListSchemaValidationSchemasOperationsRequestHostList = Array<string>;
+/** Filter results to only include the specified HTTP methods. */
+export type ListSchemaValidationSchemasOperationsRequestMethodList = Array<string>;
+export type ListSchemaValidationSchemasOperationsRequestOperationStatus = "new" | "existing";
+export interface ListSchemaValidationSchemasOperationsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The unique identifier of the schema */
+  schemaId: string;
+  /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
+  feature?: ListSchemaValidationSchemasOperationsRequestFeatureList | undefined;
+  /** Filter results to only include the specified hosts. */
+  host?: ListSchemaValidationSchemasOperationsRequestHostList | undefined;
+  /** Filter results to only include the specified HTTP methods. */
+  method?: ListSchemaValidationSchemasOperationsRequestMethodList | undefined;
+  /** Filter results to only include endpoints containing this pattern. */
+  endpoint?: string | undefined;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Maximum number of results per page. */
+  perPage?: number | undefined;
+  /** Filter results by whether operations exist in Web Asset Management or not. `new` will just return operations from the schema that do not exist otherwise. `existing` will just return operations from the schema that already exist. */
+  operationStatus?:
+    | ListSchemaValidationSchemasOperationsRequestOperationStatus
+    | (string & {})
+    | undefined;
+}
+/** The HTTP method used to access the endpoint. */
+export type ApiShieldMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export interface ApiShieldOperationFeatureThresholdsThresholds {
+  authIdTokens?: number | null | undefined;
+  dataPoints?: number | null | undefined;
+  lastUpdated?: string | null | undefined;
+  p50?: number | null | undefined;
+  p90?: number | null | undefined;
+  p99?: number | null | undefined;
+  periodSeconds?: number | null | undefined;
+  requests?: number | null | undefined;
+  suggestedThreshold?: number | null | undefined;
+}
+export interface ApiShieldOperationFeatureThresholds {
+  thresholds?: ApiShieldOperationFeatureThresholdsThresholds | null | undefined;
+}
+/** An array containing the learned parameter schemas. */
+export type ApiShieldParameterSchemasDefinitionParametersList = Array<unknown>;
+/** An operation schema object containing a response. */
+export interface ApiShieldParameterSchemasDefinition {
+  /** An array containing the learned parameter schemas. */
+  parameters?: ApiShieldParameterSchemasDefinitionParametersList | null | undefined;
+  /** An empty response object. This field is required to yield a valid operation schema. */
+  responses?: unknown | null | undefined;
+}
+export interface ApiShieldOperationFeatureParameterSchemasParameterSchemas {
+  lastUpdated?: string | null | undefined;
+  parameterSchemas?: ApiShieldParameterSchemasDefinition | null | undefined;
+}
+export interface ApiShieldOperationFeatureParameterSchemas {
+  parameterSchemas: ApiShieldOperationFeatureParameterSchemasParameterSchemas;
+}
+/** API Routing settings on endpoint. */
+export interface ApiShieldOperationFeatureApiRoutingApiRouting {
+  lastUpdated?: string | null | undefined;
+  /** Target route. */
+  route?: string | null | undefined;
+}
+export interface ApiShieldOperationFeatureApiRouting {
+  /** API Routing settings on endpoint. */
+  apiRouting?: ApiShieldOperationFeatureApiRoutingApiRouting | null | undefined;
+}
+/** Upper and lower bound for percentile estimate */
+export interface ApiShieldConfidenceIntervalsBounds {
+  /** Lower bound for percentile estimate */
+  lower?: number | null | undefined;
+  /** Upper bound for percentile estimate */
+  upper?: number | null | undefined;
+}
+export interface ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals {
+  p90?: ApiShieldConfidenceIntervalsBounds | null | undefined;
+  p95?: ApiShieldConfidenceIntervalsBounds | null | undefined;
+  p99?: ApiShieldConfidenceIntervalsBounds | null | undefined;
+}
+export interface ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold {
+  confidenceIntervals?:
+    | ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals
+    | null
+    | undefined;
+  /** Suggested threshold. */
+  mean?: number | null | undefined;
+}
+export interface ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervals {
+  lastUpdated?: string | null | undefined;
+  suggestedThreshold?:
+    | ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold
+    | null
+    | undefined;
+}
+export interface ApiShieldOperationFeatureConfidenceIntervals {
+  confidenceIntervals?:
+    | ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervals
+    | null
+    | undefined;
+}
+/** Schema active on endpoint. */
+export interface ApiShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema {
+  createdAt?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Schema file name. */
+  name?: string | null | undefined;
+}
+/** Action taken on requests failing validation. */
+export type ApiShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export interface ApiShieldOperationFeatureSchemaInfoSchemaInfo {
+  /** Schema active on endpoint. */
+  activeSchema?: ApiShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema | null | undefined;
+  /** Action taken on requests failing validation. */
+  mitigationAction?:
+    | ApiShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
+    | null
+    | undefined;
+}
+export interface ApiShieldOperationFeatureSchemaInfo {
+  schemaInfo?: ApiShieldOperationFeatureSchemaInfoSchemaInfo | null | undefined;
+}
+export type ApiShieldOperationFeatures =
+  | ApiShieldOperationFeatureThresholds
+  | ApiShieldOperationFeatureParameterSchemas
+  | ApiShieldOperationFeatureApiRouting
+  | ApiShieldOperationFeatureConfidenceIntervals
+  | ApiShieldOperationFeatureSchemaInfo;
+export interface ApiShieldOperation {
+  endpoint: string;
+  host: string;
+  method: ApiShieldMethod;
+  lastUpdated: string;
+  operationId: string;
+  features?: ApiShieldOperationFeatures | null | undefined;
+}
+export interface ApiShieldBasicOperation {
+  endpoint: string;
+  host: string;
+  method: ApiShieldMethod;
+}
+export type ListSchemaValidationSchemasOperationsResponseBodyItem =
+  | ApiShieldOperation
+  | ApiShieldBasicOperation;
+export type ListSchemaValidationSchemasOperationsResponseBodyList =
+  Array<ListSchemaValidationSchemasOperationsResponseBodyItem>;
+export interface ListSchemaValidationSchemasOperationsResponse {
+  result: ListSchemaValidationSchemasOperationsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -312,34 +515,33 @@ export interface ListSettingOperationsRequest {
   /** Maximum number of results per page. */
   perPage?: number | undefined;
 }
-export type SettingsOperationsListResultItemMitigationAction = "log" | "block" | "none";
-export interface SettingsOperationsListResultItem {
-  /** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation */
-  mitigationAction: SettingsOperationsListResultItemMitigationAction;
-  /** UUID. */
+/** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation */
+export type ApiShieldPerOperationSettingMitigationAction = "log" | "block" | "none";
+export interface ApiShieldPerOperationSetting {
+  /** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation */
+  mitigationAction: ApiShieldPerOperationSettingMitigationAction;
   operationId: string;
 }
-export type SettingsOperationsListResultList = Array<SettingsOperationsListResultItem>;
+export type ListSettingOperationsResponseBodyList = Array<ApiShieldPerOperationSetting>;
 export interface ListSettingOperationsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsOperationsListResultList;
+  result: ListSettingOperationsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface PatchSchemaRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** The unique identifier of the schema */
   schemaId: string;
   /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | undefined;
 }
-export type SchemasEditResponseKind = "openapi_v3";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The kind of the schema */
+export type PatchSchemaResponseKind = "openapi_v3";
 export interface PatchSchemaResponse {
   createdAt: string;
   /** The kind of the schema */
-  kind: SchemasEditResponseKind;
+  kind: PatchSchemaResponseKind;
   /** A human-readable name for the schema */
   name: string;
   /** A unique identifier of this schema */
@@ -349,90 +551,96 @@ export interface PatchSchemaResponse {
   /** An indicator if this schema is enabled */
   validationEnabled?: boolean | null | undefined;
 }
-export type SettingsEditRequestValidationDefaultMitigationAction = "none" | "log" | "block";
-export type SettingsEditRequestValidationOverrideMitigationAction = "none";
+/** The default mitigation action used Mitigation actions are as follows: - `"log"` - log request when request does not conform to schema - `"block"` - deny access to the site when request does not conform to schema - `"none"` - skip running schema validation */
+export type PatchSettingRequestValidationDefaultMitigationAction = "none" | "log" | "block";
+/** When set, this overrides both zone level and operation level mitigation actions. - `"none"` - skip running schema validation entirely for the request - `null` - clears any existing override */
+export type PatchSettingRequestValidationOverrideMitigationAction = "none";
 export interface PatchSettingRequest {
   /** Identifier. */
   zoneId: string;
-  /** The default mitigation action used Mitigation actions are as follows: */
+  /** The default mitigation action used Mitigation actions are as follows: - `"log"` - log request when request does not conform to schema - `"block"` - deny access to the site when request does not conform to schema - `"none"` - skip running schema validation */
   validationDefaultMitigationAction?:
-    | SettingsEditRequestValidationDefaultMitigationAction
+    | PatchSettingRequestValidationDefaultMitigationAction
     | (string & {})
     | undefined;
-  /** When set, this overrides both zone level and operation level mitigation actions. */
+  /** When set, this overrides both zone level and operation level mitigation actions. - `"none"` - skip running schema validation entirely for the request - `null` - clears any existing override */
   validationOverrideMitigationAction?:
-    | SettingsEditRequestValidationOverrideMitigationAction
+    | PatchSettingRequestValidationOverrideMitigationAction
     | (string & {})
     | null
     | undefined;
 }
-export type SettingsEditResponseValidationDefaultMitigationAction = "none" | "log" | "block";
-export type SettingsEditResponseValidationOverrideMitigationAction = "none";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The default mitigation action used Mitigation actions are as follows: - `log` - log request when request does not conform to schema - `block` - deny access to the site when request does not conform to schema - `none` - skip running schema validation */
+export type PatchSettingResponseValidationDefaultMitigationAction = "none" | "log" | "block";
+/** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. - `"none"` will skip running schema validation entirely for the request */
+export type PatchSettingResponseValidationOverrideMitigationAction = "none";
 export interface PatchSettingResponse {
-  /** The default mitigation action used */
-  validationDefaultMitigationAction: SettingsEditResponseValidationDefaultMitigationAction;
-  /** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. */
+  /** The default mitigation action used Mitigation actions are as follows: - `log` - log request when request does not conform to schema - `block` - deny access to the site when request does not conform to schema - `none` - skip running schema validation */
+  validationDefaultMitigationAction: PatchSettingResponseValidationDefaultMitigationAction;
+  /** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. - `"none"` will skip running schema validation entirely for the request */
   validationOverrideMitigationAction?:
-    | SettingsEditResponseValidationOverrideMitigationAction
+    | PatchSettingResponseValidationOverrideMitigationAction
     | null
     | undefined;
 }
-export type SettingsUpdateRequestValidationDefaultMitigationAction = "none" | "log" | "block";
-export type SettingsUpdateRequestValidationOverrideMitigationAction = "none";
+/** The default mitigation action used Mitigation actions are as follows: - `"log"` - log request when request does not conform to schema - `"block"` - deny access to the site when request does not conform to schema - `"none"` - skip running schema validation */
+export type PutSettingRequestValidationDefaultMitigationAction = "none" | "log" | "block";
+/** When set, this overrides both zone level and operation level mitigation actions. - `"none"` - skip running schema validation entirely for the request - `null` - clears any existing override */
+export type PutSettingRequestValidationOverrideMitigationAction = "none";
 export interface PutSettingRequest {
   /** Identifier. */
   zoneId: string;
-  /** The default mitigation action used Mitigation actions are as follows: */
+  /** The default mitigation action used Mitigation actions are as follows: - `"log"` - log request when request does not conform to schema - `"block"` - deny access to the site when request does not conform to schema - `"none"` - skip running schema validation */
   validationDefaultMitigationAction:
-    | SettingsUpdateRequestValidationDefaultMitigationAction
+    | PutSettingRequestValidationDefaultMitigationAction
     | (string & {});
-  /** When set, this overrides both zone level and operation level mitigation actions. */
+  /** When set, this overrides both zone level and operation level mitigation actions. - `"none"` - skip running schema validation entirely for the request - `null` - clears any existing override */
   validationOverrideMitigationAction?:
-    | SettingsUpdateRequestValidationOverrideMitigationAction
+    | PutSettingRequestValidationOverrideMitigationAction
     | (string & {})
     | null
     | undefined;
 }
-export type SettingsUpdateResponseValidationDefaultMitigationAction = "none" | "log" | "block";
-export type SettingsUpdateResponseValidationOverrideMitigationAction = "none";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The default mitigation action used Mitigation actions are as follows: - `log` - log request when request does not conform to schema - `block` - deny access to the site when request does not conform to schema - `none` - skip running schema validation */
+export type PutSettingResponseValidationDefaultMitigationAction = "none" | "log" | "block";
+/** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. - `"none"` will skip running schema validation entirely for the request */
+export type PutSettingResponseValidationOverrideMitigationAction = "none";
 export interface PutSettingResponse {
-  /** The default mitigation action used */
-  validationDefaultMitigationAction: SettingsUpdateResponseValidationDefaultMitigationAction;
-  /** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. */
+  /** The default mitigation action used Mitigation actions are as follows: - `log` - log request when request does not conform to schema - `block` - deny access to the site when request does not conform to schema - `none` - skip running schema validation */
+  validationDefaultMitigationAction: PutSettingResponseValidationDefaultMitigationAction;
+  /** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone. - `"none"` will skip running schema validation entirely for the request */
   validationOverrideMitigationAction?:
-    | SettingsUpdateResponseValidationOverrideMitigationAction
+    | PutSettingResponseValidationOverrideMitigationAction
     | null
     | undefined;
 }
-export type SettingsOperationsUpdateRequestMitigationAction = "log" | "block" | "none";
+/** When set, this applies a mitigation action to this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation - `null` - clears any mitigation action */
+export type PutSettingOperationRequestMitigationAction = "log" | "block" | "none";
 export interface PutSettingOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** UUID. */
+  /** Identifier for the operation */
   operationId: string;
-  /** When set, this applies a mitigation action to this operation */
-  mitigationAction: SettingsOperationsUpdateRequestMitigationAction | (string & {});
+  /** When set, this applies a mitigation action to this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation - `null` - clears any mitigation action */
+  mitigationAction: PutSettingOperationRequestMitigationAction | (string & {}) | null;
 }
-export type SettingsOperationsUpdateResponseMitigationAction = "log" | "block" | "none";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation */
+export type PutSettingOperationResponseMitigationAction = "log" | "block" | "none";
 export interface PutSettingOperationResponse {
-  /** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation */
-  mitigationAction: SettingsOperationsUpdateResponseMitigationAction;
-  /** UUID. */
+  /** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation - `"log"` - log request when request does not conform to schema for this operation - `"block"` - deny access to the site when request does not conform to schema for this operation - `"none"` - will skip mitigation for this operation */
+  mitigationAction: PutSettingOperationResponseMitigationAction;
   operationId: string;
 }
 export type BulkPatchSettingOperationsError = CloudflareOpError;
-/** Updates schema validation settings for multiple API operations in a single request. Efficient for applying consistent validation rules across endpoints. */
+/** Bulk edit per-operation schema validation settings Updates schema validation settings for multiple API operations in a single request. Efficient for applying consistent validation rules across endpoints. */
 export const bulkPatchSettingOperations: API.OperationMethod<
   BulkPatchSettingOperationsRequest,
   BulkPatchSettingOperationsResponse,
   BulkPatchSettingOperationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(90, __c11, 2) as any as S.Schema<BulkPatchSettingOperationsRequest>,
-  output: __S(93, __c11, 5) as any as S.Schema<BulkPatchSettingOperationsResponse>,
+  input: __S(450, __c14, 2) as any as S.Schema<BulkPatchSettingOperationsRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<BulkPatchSettingOperationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -442,15 +650,15 @@ export const bulkPatchSettingOperations: API.OperationMethod<
 }));
 
 export type CreateSchemaError = InvalidSchema | Forbidden | CloudflareOpError;
-/** Uploads an OpenAPI schema that defines expected request formats for API operations. */
+/** Upload a schema Uploads an OpenAPI schema that defines expected request formats for API operations. */
 export const createSchema: API.OperationMethod<
   CreateSchemaRequest,
   CreateSchemaResponse,
   CreateSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateSchemaRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<CreateSchemaResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateSchemaRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CreateSchemaResponse>,
   errors: [InvalidSchema, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -460,15 +668,15 @@ export const createSchema: API.OperationMethod<
 }));
 
 export type DeleteSchemaError = SchemaNotFound | CloudflareOpError;
-/** Permanently removes an uploaded OpenAPI schema from API Security. Operations using this schema will lose their validation rules. */
+/** Delete a schema Permanently removes an uploaded OpenAPI schema from API Security. Operations using this schema will lose their validation rules. */
 export const deleteSchema: API.OperationMethod<
   DeleteSchemaRequest,
   DeleteSchemaResponse,
   DeleteSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteSchemaRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<DeleteSchemaResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteSchemaRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<DeleteSchemaResponse>,
   errors: [SchemaNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -478,15 +686,15 @@ export const deleteSchema: API.OperationMethod<
 }));
 
 export type DeleteSettingOperationError = OperationNotFound | CloudflareOpError;
-/** Removes custom schema validation settings for a specific API operation, reverting to zone-level defaults. */
+/** Delete per-operation schema validation setting Removes custom schema validation settings for a specific API operation, reverting to zone-level defaults. */
 export const deleteSettingOperation: API.OperationMethod<
   DeleteSettingOperationRequest,
   DeleteSettingOperationResponse,
   DeleteSettingOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteSettingOperationRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<DeleteSettingOperationResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteSettingOperationRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<DeleteSettingOperationResponse>,
   errors: [OperationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -496,7 +704,7 @@ export const deleteSettingOperation: API.OperationMethod<
 }));
 
 export type GetSchemaError = SchemaNotFound | Forbidden | CloudflareOpError;
-/** Gets the contents and metadata of a specific OpenAPI schema uploaded to API Security. */
+/** Get details of a schema Gets the contents and metadata of a specific OpenAPI schema uploaded to API Security. */
 export const getSchema: API.OperationMethod<
   GetSchemaRequest,
   GetSchemaResponse,
@@ -504,7 +712,7 @@ export const getSchema: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetSchemaRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetSchemaResponse>,
+  output: __S(512, __c16, 0) as any as S.Schema<GetSchemaResponse>,
   errors: [SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -514,15 +722,15 @@ export const getSchema: API.OperationMethod<
 }));
 
 export type GetSettingError = Forbidden | CloudflareOpError;
-/** Retrieves the current global schema validation settings for a zone. */
+/** Get global schema validation settings Retrieves the current global schema validation settings for a zone. */
 export const getSetting: API.OperationMethod<
   GetSettingRequest,
   GetSettingResponse,
   GetSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetSettingResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetSettingRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<GetSettingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -532,15 +740,15 @@ export const getSetting: API.OperationMethod<
 }));
 
 export type GetSettingOperationError = OperationNotFound | Forbidden | CloudflareOpError;
-/** Retrieves the schema validation settings configured for a specific API operation. */
+/** Get per-operation schema validation setting Retrieves the schema validation settings configured for a specific API operation. */
 export const getSettingOperation: API.OperationMethod<
   GetSettingOperationRequest,
   GetSettingOperationResponse,
   GetSettingOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetSettingOperationRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<GetSettingOperationResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetSettingOperationRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<GetSettingOperationResponse>,
   errors: [OperationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -550,17 +758,17 @@ export const getSettingOperation: API.OperationMethod<
 }));
 
 export type ListSchemasError = ZonePurged | Forbidden | CloudflareOpError;
-/** Lists all OpenAPI schemas uploaded to API Security. */
+/** List all uploaded schemas Lists all OpenAPI schemas uploaded to API Security. */
 export const listSchemas: API.PaginatedOperationMethod<
   ListSchemasRequest,
   ListSchemasResponse,
   ListSchemasError,
   CloudflareOpContext,
-  SchemasListResultItem
+  ApiShieldPublicSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListSchemasRequest>,
-    output: __S(43, __c5, 3) as any as S.Schema<ListSchemasResponse>,
+    input: __S(160, __c5, 0) as any as S.Schema<ListSchemasRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<ListSchemasResponse>,
     errors: [ZonePurged, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -578,18 +786,76 @@ export const listSchemas: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListSchemaValidationSchemasHostsError = CloudflareOpError;
+/** List hosts covered by uploaded schemas Lists all unique hosts found in uploaded OpenAPI schemas for the zone. */
+export const listSchemaValidationSchemasHosts: API.PaginatedOperationMethod<
+  ListSchemaValidationSchemasHostsRequest,
+  ListSchemaValidationSchemasHostsResponse,
+  ListSchemaValidationSchemasHostsError,
+  CloudflareOpContext,
+  ApiShieldSchemaHosts
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(192, __c6, 0) as any as S.Schema<ListSchemaValidationSchemasHostsRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<ListSchemaValidationSchemasHostsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSchemaValidationSchemasHosts",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListSchemaValidationSchemasOperationsError = CloudflareOpError;
+/** Retrieve all operations from the schema Retrieves all operations from the schema. Operations that already exist in API Shield Endpoint Management will be returned as full operations. */
+export const listSchemaValidationSchemasOperations: API.PaginatedOperationMethod<
+  ListSchemaValidationSchemasOperationsRequest,
+  ListSchemaValidationSchemasOperationsResponse,
+  ListSchemaValidationSchemasOperationsError,
+  CloudflareOpContext,
+  ListSchemaValidationSchemasOperationsResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(257, __c8, 1) as any as S.Schema<ListSchemaValidationSchemasOperationsRequest>,
+    output: __S(279, __c8, 23) as any as S.Schema<ListSchemaValidationSchemasOperationsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSchemaValidationSchemasOperations",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListSettingOperationsError = CloudflareOpError;
-/** Lists per-operation schema validation settings configured for the zone. */
+/** List per-operation schema validation settings Lists per-operation schema validation settings configured for the zone. */
 export const listSettingOperations: API.PaginatedOperationMethod<
   ListSettingOperationsRequest,
   ListSettingOperationsResponse,
   ListSettingOperationsError,
   CloudflareOpContext,
-  SettingsOperationsListResultItem
+  ApiShieldPerOperationSetting
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListSettingOperationsRequest>,
-    output: __S(51, __c6, 3) as any as S.Schema<ListSettingOperationsResponse>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListSettingOperationsRequest>,
+    output: __S(291, __c9, 3) as any as S.Schema<ListSettingOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -608,15 +874,15 @@ export const listSettingOperations: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchSchemaError = SchemaNotFound | CloudflareOpError;
-/** Enables or disables validation for an uploaded OpenAPI schema without changing the schema document. */
+/** Set schema validation state Enables or disables validation for an uploaded OpenAPI schema without changing the schema document. */
 export const patchSchema: API.OperationMethod<
   PatchSchemaRequest,
   PatchSchemaResponse,
   PatchSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PatchSchemaRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<PatchSchemaResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<PatchSchemaRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<PatchSchemaResponse>,
   errors: [SchemaNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -626,15 +892,15 @@ export const patchSchema: API.OperationMethod<
 }));
 
 export type PatchSettingError = CloudflareOpError;
-/** Partially updates global schema validation settings for a zone using PATCH semantics. */
+/** Edit global schema validation settings Partially updates global schema validation settings for a zone using PATCH semantics. */
 export const patchSetting: API.OperationMethod<
   PatchSettingRequest,
   PatchSettingResponse,
   PatchSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<PatchSettingRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<PatchSettingResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<PatchSettingRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<PatchSettingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -644,15 +910,15 @@ export const patchSetting: API.OperationMethod<
 }));
 
 export type PutSettingError = UnentitledMitigationAction | Forbidden | CloudflareOpError;
-/** Fully updates global schema validation settings for a zone, replacing existing configuration. */
+/** Update global schema validation settings Fully updates global schema validation settings for a zone, replacing existing configuration. */
 export const putSetting: API.OperationMethod<
   PutSettingRequest,
   PutSettingResponse,
   PutSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<PutSettingRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<PutSettingResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<PutSettingRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<PutSettingResponse>,
   errors: [UnentitledMitigationAction, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -665,15 +931,15 @@ export type PutSettingOperationError =
   | OperationNotFound
   | UnentitledMitigationAction
   | CloudflareOpError;
-/** Fully updates schema validation settings for a specific API operation. */
+/** Update per-operation schema validation setting Fully updates schema validation settings for a specific API operation. */
 export const putSettingOperation: API.OperationMethod<
   PutSettingOperationRequest,
   PutSettingOperationResponse,
   PutSettingOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<PutSettingOperationRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<PutSettingOperationResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<PutSettingOperationRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<PutSettingOperationResponse>,
   errors: [OperationNotFound, UnentitledMitigationAction],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -772,9 +1038,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          omitSource: S.optional(S.Boolean.pipe(T.Query("omit_source"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          omitSource: S.optional(S.Boolean.pipe(T.Query("omit_source"))),
           validationEnabled: S.optional(S.Boolean.pipe(T.Query("validation_enabled"))),
         })
           .pipe(
@@ -792,19 +1058,254 @@ function __c5(j: number): any {
           source: S.String,
           validationEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("validation_enabled"))),
         }),
-      ).annotate({ identifier: "SchemasListResultItem" });
+      ).annotate({ identifier: "ApiShieldPublicSchema" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(42, __c5, 2).pipe(T.EnvelopePayload()),
+          result: __S(162, __c5, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemasResponse" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/schema_validation/schemas/hosts",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSchemaValidationSchemasHostsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          hosts: __S(224, __c7, 0),
+          name: S.String,
+          schemaId: S.String.pipe(T.Body("schema_id")),
+        }),
+      ).annotate({ identifier: "ApiShieldSchemaHosts" });
+    case 2:
+      return S.Array(__S(193, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(194, __c6, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSchemaValidationSchemasHostsResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          schemaId: S.String.pipe(T.Label("schema_id")),
+          feature: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          host: S.optional(__S(224, __c7, 0).pipe(T.Query())),
+          method: S.optional(__S(224, __c7, 0).pipe(T.Query())),
+          endpoint: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          operationStatus: S.optional(S.String.pipe(T.Query("operation_status"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/schema_validation/schemas/{schema_id}/operations",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSchemaValidationSchemasOperationsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          authIdTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("auth_id_tokens"))),
+          dataPoints: S.optional(S.NullOr(S.Number).pipe(T.Body("data_points"))),
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          p50: S.optional(S.NullOr(S.Number)),
+          p90: S.optional(S.NullOr(S.Number)),
+          p99: S.optional(S.NullOr(S.Number)),
+          periodSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("period_seconds"))),
+          requests: S.optional(S.NullOr(S.Number)),
+          suggestedThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("suggested_threshold"))),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureThresholdsThresholds" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          thresholds: S.optional(S.NullOr(__S(258, __c8, 2))),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureThresholds" });
+    case 4:
+      return S.Array(S.Unknown);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(S.NullOr(__S(260, __c8, 4))),
+          responses: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "ApiShieldParameterSchemasDefinition" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          parameterSchemas: S.optional(
+            S.NullOr(__S(261, __c8, 5)).pipe(T.Body("parameter_schemas")),
+          ),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureParameterSchemasParameterSchemas" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          parameterSchemas: __S(262, __c8, 6).pipe(T.Body("parameter_schemas")),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureParameterSchemas" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          route: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureApiRoutingApiRouting" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          apiRouting: S.optional(S.NullOr(__S(264, __c8, 8)).pipe(T.Body("api_routing"))),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureApiRouting" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          lower: S.optional(S.NullOr(S.Number)),
+          upper: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ApiShieldConfidenceIntervalsBounds" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          p90: S.optional(S.NullOr(__S(266, __c8, 10))),
+          p95: S.optional(S.NullOr(__S(266, __c8, 10))),
+          p99: S.optional(S.NullOr(__S(266, __c8, 10))),
+        }),
+      ).annotate({
+        identifier:
+          "ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          confidenceIntervals: S.optional(
+            S.NullOr(__S(267, __c8, 11)).pipe(T.Body("confidence_intervals")),
+          ),
+          mean: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier:
+          "ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          suggestedThreshold: S.optional(
+            S.NullOr(__S(268, __c8, 12)).pipe(T.Body("suggested_threshold")),
+          ),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervals" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          confidenceIntervals: S.optional(
+            S.NullOr(__S(269, __c8, 13)).pipe(T.Body("confidence_intervals")),
+          ),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureConfidenceIntervals" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          activeSchema: S.optional(S.NullOr(__S(271, __c8, 15)).pipe(T.Body("active_schema"))),
+          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureSchemaInfoSchemaInfo" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          schemaInfo: S.optional(S.NullOr(__S(272, __c8, 16)).pipe(T.Body("schema_info"))),
+        }),
+      ).annotate({ identifier: "ApiShieldOperationFeatureSchemaInfo" });
+    case 18:
+      return S.Union([
+        __S(259, __c8, 3),
+        __S(263, __c8, 7),
+        __S(265, __c8, 9),
+        __S(270, __c8, 14),
+        __S(273, __c8, 17),
+      ]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          host: S.String,
+          method: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          operationId: S.String.pipe(T.Body("operation_id")),
+          features: S.optional(S.NullOr(__S(274, __c8, 18))),
+        }),
+      ).annotate({ identifier: "ApiShieldOperation" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          host: S.String,
+          method: S.String,
+        }),
+      ).annotate({ identifier: "ApiShieldBasicOperation" });
+    case 21:
+      return S.Union([__S(275, __c8, 19), __S(276, __c8, 20)]);
+    case 22:
+      return S.Array(__S(277, __c8, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(278, __c8, 22).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSchemaValidationSchemasOperationsResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -828,19 +1329,19 @@ function __c6(j: number): any {
           mitigationAction: S.String.pipe(T.Body("mitigation_action")),
           operationId: S.String.pipe(T.Body("operation_id")),
         }),
-      ).annotate({ identifier: "SettingsOperationsListResultItem" });
+      ).annotate({ identifier: "ApiShieldPerOperationSetting" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(50, __c6, 2).pipe(T.EnvelopePayload()),
+          result: __S(290, __c9, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingOperationsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -860,7 +1361,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PatchSchemaRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -884,7 +1385,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PatchSettingRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -908,14 +1409,14 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PutSettingRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          mitigationAction: S.String.pipe(T.Body("mitigation_action")),
+          mitigationAction: S.NullOr(S.String).pipe(T.Body("mitigation_action")),
         })
           .pipe(
             T.Http({
@@ -928,21 +1429,21 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PutSettingOperationRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mitigationAction: S.optional(S.String.pipe(T.Body("mitigation_action"))),
+          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
         }),
-      ).annotate({ identifier: "SettingsOperationsBulkEditRequestBodyValue" });
+      ).annotate({ identifier: "BulkPatchSettingOperationsRequestBodyValue" });
     case 1:
-      return S.Record(S.String, __S(88, __c11, 0));
+      return S.Record(S.String, __S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(89, __c11, 1).pipe(T.HttpBody()),
+          body: __S(449, __c14, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -955,19 +1456,11 @@ function __c11(j: number): any {
       ).annotate({ identifier: "BulkPatchSettingOperationsRequest" });
     case 3:
       return S.suspend(() =>
-        S.Struct({
-          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
-        }),
-      ).annotate({ identifier: "SettingsOperationsBulkEditResultValue" });
-    case 4:
-      return S.Record(S.String, __S(91, __c11, 3));
-    case 5:
-      return S.suspend(() =>
-        __S(92, __c11, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(449, __c14, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPatchSettingOperationsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -989,7 +1482,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateSchemaRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1004,7 +1497,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateSchemaResponse" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1023,11 +1516,11 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteSchemaRequest" });
     case 1:
       return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSchemaResponse" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

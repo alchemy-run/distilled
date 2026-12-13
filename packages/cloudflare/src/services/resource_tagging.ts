@@ -63,7 +63,9 @@ export class TagPreconditionFailed
     /*@__PURE__*/ S.TaggedError<TagPreconditionFailed>()("TagPreconditionFailed", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
@@ -71,7 +73,7 @@ export class TagPreconditionFailed
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: ResourceTaggingApiResponseCommonFailure | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -101,6 +103,7 @@ export interface DeleteAccountTagRequest {
   resourceType?: string | undefined;
   /** Identifier of the Worker to remove tags from. */
   workerId?: string | undefined;
+  /** ETag value for optimistic concurrency control. When provided, the server will verify the current resource ETag matches before applying the write. Returns 412 Precondition Failed if the resource has been modified since the ETag was obtained. Omit this header for unconditional writes. */
   ifMatch?: string | undefined;
 }
 export interface DeleteAccountTagResponse {}
@@ -113,10 +116,12 @@ export interface DeleteZoneTagRequest {
   resourceType?: string | undefined;
   /** Identifier of the Access application to remove tags from. */
   accessApplicationId?: string | undefined;
+  /** ETag value for optimistic concurrency control. When provided, the server will verify the current resource ETag matches before applying the write. Returns 412 Precondition Failed if the resource has been modified since the ETag was obtained. Omit this header for unconditional writes. */
   ifMatch?: string | undefined;
 }
 export interface DeleteZoneTagResponse {}
-export type AccountTagsGetRequestResourceType =
+/** Identifies the type of account-level resource. */
+export type ResourceTaggingAccountResourceType =
   | "access_application"
   | "access_group"
   | "access_service_token"
@@ -159,821 +164,578 @@ export interface GetAccountTagRequest {
   /** The ID of the resource to retrieve tags for. */
   resourceId: string;
   /** The type of the resource. */
-  resourceType: AccountTagsGetRequestResourceType | (string & {});
+  resourceType: ResourceTaggingAccountResourceType | (string & {});
   /** Worker identifier. Required for worker_version resources. */
   workerId?: string | undefined;
 }
-export type AccountTagsGetResultAccessApplicationTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAccessApplicationType = "access_application";
-export interface AccountTagsGetResultAccessApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAccessApplicationType = "access_application";
+/** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+export type ResourceTaggingTags = { [key: string]: string | undefined };
+/** Response for access_application resources */
+export interface ResourceTaggingTaggedResourceObjectAccessApplication {
+  type: ResourceTaggingTaggedResourceObjectAccessApplicationType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAccessApplicationTagsMap;
-  type: AccountTagsGetResultAccessApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAccessApplicationPolicyTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsGetResultAccessApplicationPolicyType = "access_application_policy";
-export interface AccountTagsGetResultAccessApplicationPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** Access application ID is required only for access_application_policy resources */
+export type ResourceTaggingTaggedResourceObjectAccessApplicationPolicyType =
+  "access_application_policy";
+/** Response for access_application_policy resources */
+export interface ResourceTaggingTaggedResourceObjectAccessApplicationPolicy {
+  type: ResourceTaggingTaggedResourceObjectAccessApplicationPolicyType;
   accessApplicationId: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAccessApplicationPolicyTagsMap;
-  type: AccountTagsGetResultAccessApplicationPolicyType;
-  /** Zone ID is required only for zone-level resources */
+  tags: ResourceTaggingTags;
+  tagsUpdatedAt?: string | null | undefined;
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+}
+export type ResourceTaggingTaggedResourceObjectAccessGroupType = "access_group";
+/** Response for access_group resources */
+export interface ResourceTaggingTaggedResourceObjectAccessGroup {
+  type: ResourceTaggingTaggedResourceObjectAccessGroupType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAccessGroupTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAccessGroupType = "access_group";
-export interface AccountTagsGetResultAccessGroup {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAccessServiceTokenType = "access_service_token";
+/** Response for access_service_token resources */
+export interface ResourceTaggingTaggedResourceObjectAccessServiceToken {
+  type: ResourceTaggingTaggedResourceObjectAccessServiceTokenType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAccessGroupTagsMap;
-  type: AccountTagsGetResultAccessGroupType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAccessServiceTokenTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAccessServiceTokenType = "access_service_token";
-export interface AccountTagsGetResultAccessServiceToken {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAccountType = "account";
+/** Response for account resources */
+export interface ResourceTaggingTaggedResourceObjectAccount {
+  type: ResourceTaggingTaggedResourceObjectAccountType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAccessServiceTokenTagsMap;
-  type: AccountTagsGetResultAccessServiceTokenType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAccountTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAccountType = "account";
-export interface AccountTagsGetResultAccount {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAccountRulesetType = "account_ruleset";
+/** Response for account_ruleset resources */
+export interface ResourceTaggingTaggedResourceObjectAccountRuleset {
+  type: ResourceTaggingTaggedResourceObjectAccountRulesetType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAccountTagsMap;
-  type: AccountTagsGetResultAccountType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAccountRulesetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAccountRulesetType = "account_ruleset";
-export interface AccountTagsGetResultAccountRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAiGatewayType = "ai_gateway";
+/** Response for ai_gateway resources */
+export interface ResourceTaggingTaggedResourceObjectAiGateway {
+  type: ResourceTaggingTaggedResourceObjectAiGatewayType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAccountRulesetTagsMap;
-  type: AccountTagsGetResultAccountRulesetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAIGatewayTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAIGatewayType = "ai_gateway";
-export interface AccountTagsGetResultAIGateway {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAiSearchInstanceType = "ai_search_instance";
+/** Response for ai_search_instance resources */
+export interface ResourceTaggingTaggedResourceObjectAiSearchInstance {
+  type: ResourceTaggingTaggedResourceObjectAiSearchInstanceType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAIGatewayTagsMap;
-  type: AccountTagsGetResultAIGatewayType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAISearchInstanceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAISearchInstanceType = "ai_search_instance";
-export interface AccountTagsGetResultAISearchInstance {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAiSearchNamespaceType = "ai_search_namespace";
+/** Response for ai_search_namespace resources */
+export interface ResourceTaggingTaggedResourceObjectAiSearchNamespace {
+  type: ResourceTaggingTaggedResourceObjectAiSearchNamespaceType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAISearchInstanceTagsMap;
-  type: AccountTagsGetResultAISearchInstanceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAISearchNamespaceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAISearchNamespaceType = "ai_search_namespace";
-export interface AccountTagsGetResultAISearchNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAlertingPolicyType = "alerting_policy";
+/** Response for alerting_policy resources */
+export interface ResourceTaggingTaggedResourceObjectAlertingPolicy {
+  type: ResourceTaggingTaggedResourceObjectAlertingPolicyType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAISearchNamespaceTagsMap;
-  type: AccountTagsGetResultAISearchNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAlertingPolicyTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAlertingPolicyType = "alerting_policy";
-export interface AccountTagsGetResultAlertingPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectAlertingWebhookType = "alerting_webhook";
+/** Response for alerting_webhook resources */
+export interface ResourceTaggingTaggedResourceObjectAlertingWebhook {
+  type: ResourceTaggingTaggedResourceObjectAlertingWebhookType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAlertingPolicyTagsMap;
-  type: AccountTagsGetResultAlertingPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAlertingWebhookTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAlertingWebhookType = "alerting_webhook";
-export interface AccountTagsGetResultAlertingWebhook {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectApiGatewayOperationType = "api_gateway_operation";
+/** Response for api_gateway_operation resources */
+export interface ResourceTaggingTaggedResourceObjectApiGatewayOperation {
+  type: ResourceTaggingTaggedResourceObjectApiGatewayOperationType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAlertingWebhookTagsMap;
-  type: AccountTagsGetResultAlertingWebhookType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultAPIGatewayOperationTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultAPIGatewayOperationType = "api_gateway_operation";
-export interface AccountTagsGetResultAPIGatewayOperation {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAPIGatewayOperationTagsMap;
-  type: AccountTagsGetResultAPIGatewayOperationType;
-  /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+}
+export type ResourceTaggingTaggedResourceObjectAppLibraryApplicationType =
+  "app_library_application";
+/** Response for app_library_application resources */
+export interface ResourceTaggingTaggedResourceObjectAppLibraryApplication {
+  type: ResourceTaggingTaggedResourceObjectAppLibraryApplicationType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultAppLibraryApplicationTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsGetResultAppLibraryApplicationType = "app_library_application";
-export interface AccountTagsGetResultAppLibraryApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectCloudflaredTunnelType = "cloudflared_tunnel";
+/** Response for cloudflared_tunnel resources */
+export interface ResourceTaggingTaggedResourceObjectCloudflaredTunnel {
+  type: ResourceTaggingTaggedResourceObjectCloudflaredTunnelType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultAppLibraryApplicationTagsMap;
-  type: AccountTagsGetResultAppLibraryApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultCloudflaredTunnelTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCloudflaredTunnelType = "cloudflared_tunnel";
-export interface AccountTagsGetResultCloudflaredTunnel {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectCustomCertificateType = "custom_certificate";
+/** Response for custom_certificate resources */
+export interface ResourceTaggingTaggedResourceObjectCustomCertificate {
+  type: ResourceTaggingTaggedResourceObjectCustomCertificateType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCloudflaredTunnelTagsMap;
-  type: AccountTagsGetResultCloudflaredTunnelType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultCustomCertificateTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCustomCertificateType = "custom_certificate";
-export interface AccountTagsGetResultCustomCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCustomCertificateTagsMap;
-  type: AccountTagsGetResultCustomCertificateType;
-  /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultCustomHostnameTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCustomHostnameType = "custom_hostname";
-export interface AccountTagsGetResultCustomHostname {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectCustomHostnameType = "custom_hostname";
+/** Response for custom_hostname resources */
+export interface ResourceTaggingTaggedResourceObjectCustomHostname {
+  type: ResourceTaggingTaggedResourceObjectCustomHostnameType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCustomHostnameTagsMap;
-  type: AccountTagsGetResultCustomHostnameType;
-  /** Zone ID is required only for zone-level resources */
+  tags: ResourceTaggingTags;
+  tagsUpdatedAt?: string | null | undefined;
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+}
+export type ResourceTaggingTaggedResourceObjectCwsDeploymentType = "cws_deployment";
+/** Response for cws_deployment resources */
+export interface ResourceTaggingTaggedResourceObjectCwsDeployment {
+  type: ResourceTaggingTaggedResourceObjectCwsDeploymentType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultCWSDeploymentTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCWSDeploymentType = "cws_deployment";
-export interface AccountTagsGetResultCWSDeployment {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectCwsPolicyType = "cws_policy";
+/** Response for cws_policy resources */
+export interface ResourceTaggingTaggedResourceObjectCwsPolicy {
+  type: ResourceTaggingTaggedResourceObjectCwsPolicyType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCWSDeploymentTagsMap;
-  type: AccountTagsGetResultCWSDeploymentType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultCWSPolicyTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCWSPolicyType = "cws_policy";
-export interface AccountTagsGetResultCWSPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectCwsPolicySetType = "cws_policy_set";
+/** Response for cws_policy_set resources */
+export interface ResourceTaggingTaggedResourceObjectCwsPolicySet {
+  type: ResourceTaggingTaggedResourceObjectCwsPolicySetType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCWSPolicyTagsMap;
-  type: AccountTagsGetResultCWSPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultCWSPolicySetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCWSPolicySetType = "cws_policy_set";
-export interface AccountTagsGetResultCWSPolicySet {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectCwsWorkloadType = "cws_workload";
+/** Response for cws_workload resources */
+export interface ResourceTaggingTaggedResourceObjectCwsWorkload {
+  type: ResourceTaggingTaggedResourceObjectCwsWorkloadType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCWSPolicySetTagsMap;
-  type: AccountTagsGetResultCWSPolicySetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultCWSWorkloadTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultCWSWorkloadType = "cws_workload";
-export interface AccountTagsGetResultCWSWorkload {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectD1DatabaseType = "d1_database";
+/** Response for d1_database resources */
+export interface ResourceTaggingTaggedResourceObjectD1Database {
+  type: ResourceTaggingTaggedResourceObjectD1DatabaseType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultCWSWorkloadTagsMap;
-  type: AccountTagsGetResultCWSWorkloadType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultD1DatabaseTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultD1DatabaseType = "d1_database";
-export interface AccountTagsGetResultD1Database {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectDeviceType = "device";
+/** Response for device resources */
+export interface ResourceTaggingTaggedResourceObjectDevice {
+  type: ResourceTaggingTaggedResourceObjectDeviceType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultD1DatabaseTagsMap;
-  type: AccountTagsGetResultD1DatabaseType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultDeviceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultDeviceType = "device";
-export interface AccountTagsGetResultDevice {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectDnsRecordType = "dns_record";
+/** Response for dns_record resources */
+export interface ResourceTaggingTaggedResourceObjectDnsRecord {
+  type: ResourceTaggingTaggedResourceObjectDnsRecordType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultDeviceTagsMap;
-  type: AccountTagsGetResultDeviceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultDNSRecordTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultDNSRecordType = "dns_record";
-export interface AccountTagsGetResultDNSRecord {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultDNSRecordTagsMap;
-  type: AccountTagsGetResultDNSRecordType;
-  /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+}
+export type ResourceTaggingTaggedResourceObjectDurableObjectNamespaceType =
+  "durable_object_namespace";
+/** Response for durable_object_namespace resources */
+export interface ResourceTaggingTaggedResourceObjectDurableObjectNamespace {
+  type: ResourceTaggingTaggedResourceObjectDurableObjectNamespaceType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultDurableObjectNamespaceTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsGetResultDurableObjectNamespaceType = "durable_object_namespace";
-export interface AccountTagsGetResultDurableObjectNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectGatewayListType = "gateway_list";
+/** Response for gateway_list resources */
+export interface ResourceTaggingTaggedResourceObjectGatewayList {
+  type: ResourceTaggingTaggedResourceObjectGatewayListType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultDurableObjectNamespaceTagsMap;
-  type: AccountTagsGetResultDurableObjectNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultGatewayListTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultGatewayListType = "gateway_list";
-export interface AccountTagsGetResultGatewayList {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectGatewayRuleType = "gateway_rule";
+/** Response for gateway_rule resources */
+export interface ResourceTaggingTaggedResourceObjectGatewayRule {
+  type: ResourceTaggingTaggedResourceObjectGatewayRuleType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultGatewayListTagsMap;
-  type: AccountTagsGetResultGatewayListType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultGatewayRuleTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultGatewayRuleType = "gateway_rule";
-export interface AccountTagsGetResultGatewayRule {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectHealthcheckType = "healthcheck";
+/** Response for healthcheck resources */
+export interface ResourceTaggingTaggedResourceObjectHealthcheck {
+  type: ResourceTaggingTaggedResourceObjectHealthcheckType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultGatewayRuleTagsMap;
-  type: AccountTagsGetResultGatewayRuleType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultHealthcheckTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultHealthcheckType = "healthcheck";
-export interface AccountTagsGetResultHealthcheck {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultHealthcheckTagsMap;
-  type: AccountTagsGetResultHealthcheckType;
-  /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+}
+export type ResourceTaggingTaggedResourceObjectImageType = "image";
+/** Response for image resources */
+export interface ResourceTaggingTaggedResourceObjectImage {
+  type: ResourceTaggingTaggedResourceObjectImageType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultImageTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultImageType = "image";
-export interface AccountTagsGetResultImage {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectInfrastructureTargetType = "infrastructure_target";
+/** Response for infrastructure_target resources */
+export interface ResourceTaggingTaggedResourceObjectInfrastructureTarget {
+  type: ResourceTaggingTaggedResourceObjectInfrastructureTargetType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultImageTagsMap;
-  type: AccountTagsGetResultImageType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultInfrastructureTargetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultInfrastructureTargetType = "infrastructure_target";
-export interface AccountTagsGetResultInfrastructureTarget {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectKvNamespaceType = "kv_namespace";
+/** Response for kv_namespace resources */
+export interface ResourceTaggingTaggedResourceObjectKvNamespace {
+  type: ResourceTaggingTaggedResourceObjectKvNamespaceType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultInfrastructureTargetTagsMap;
-  type: AccountTagsGetResultInfrastructureTargetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultKVNamespaceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultKVNamespaceType = "kv_namespace";
-export interface AccountTagsGetResultKVNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectLoadBalancerType = "load_balancer";
+/** Response for load_balancer resources */
+export interface ResourceTaggingTaggedResourceObjectLoadBalancer {
+  type: ResourceTaggingTaggedResourceObjectLoadBalancerType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultKVNamespaceTagsMap;
-  type: AccountTagsGetResultKVNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultLoadBalancerTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultLoadBalancerType = "load_balancer";
-export interface AccountTagsGetResultLoadBalancer {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultLoadBalancerTagsMap;
-  type: AccountTagsGetResultLoadBalancerType;
-  /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+}
+export type ResourceTaggingTaggedResourceObjectLoadBalancerMonitorType = "load_balancer_monitor";
+/** Response for load_balancer_monitor resources */
+export interface ResourceTaggingTaggedResourceObjectLoadBalancerMonitor {
+  type: ResourceTaggingTaggedResourceObjectLoadBalancerMonitorType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultLoadBalancerMonitorTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultLoadBalancerMonitorType = "load_balancer_monitor";
-export interface AccountTagsGetResultLoadBalancerMonitor {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectLoadBalancerPoolType = "load_balancer_pool";
+/** Response for load_balancer_pool resources */
+export interface ResourceTaggingTaggedResourceObjectLoadBalancerPool {
+  type: ResourceTaggingTaggedResourceObjectLoadBalancerPoolType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultLoadBalancerMonitorTagsMap;
-  type: AccountTagsGetResultLoadBalancerMonitorType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultLoadBalancerPoolTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultLoadBalancerPoolType = "load_balancer_pool";
-export interface AccountTagsGetResultLoadBalancerPool {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectManagedClientCertificateType =
+  "managed_client_certificate";
+/** Response for managed_client_certificate resources */
+export interface ResourceTaggingTaggedResourceObjectManagedClientCertificate {
+  type: ResourceTaggingTaggedResourceObjectManagedClientCertificateType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultLoadBalancerPoolTagsMap;
-  type: AccountTagsGetResultLoadBalancerPoolType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultManagedClientCertificateTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsGetResultManagedClientCertificateType = "managed_client_certificate";
-export interface AccountTagsGetResultManagedClientCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultManagedClientCertificateTagsMap;
-  type: AccountTagsGetResultManagedClientCertificateType;
-  /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultNamespaceWorkerTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultNamespaceWorkerType = "namespace_worker";
-export interface AccountTagsGetResultNamespaceWorkerNavigation {
+/** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. */
+export interface ResourceTaggingNamespaceWorkerNavigation {
   namespaceId: string;
   namespaceName: string;
   scriptName: string;
 }
-export interface AccountTagsGetResultNamespaceWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectNamespaceWorkerType = "namespace_worker";
+/** Response for namespace_worker resources */
+export interface ResourceTaggingTaggedResourceObjectNamespaceWorker {
+  navigation?: ResourceTaggingNamespaceWorkerNavigation | null | undefined;
+  type: ResourceTaggingTaggedResourceObjectNamespaceWorkerType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultNamespaceWorkerTagsMap;
-  type: AccountTagsGetResultNamespaceWorkerType;
-  /** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. */
-  navigation?: AccountTagsGetResultNamespaceWorkerNavigation | null | undefined;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultPagesProjectTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultPagesProjectType = "pages_project";
-export interface AccountTagsGetResultPagesProject {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectPagesProjectType = "pages_project";
+/** Response for pages_project resources */
+export interface ResourceTaggingTaggedResourceObjectPagesProject {
+  type: ResourceTaggingTaggedResourceObjectPagesProjectType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultPagesProjectTagsMap;
-  type: AccountTagsGetResultPagesProjectType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultQueueTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultQueueType = "queue";
-export interface AccountTagsGetResultQueue {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectQueueType = "queue";
+/** Response for queue resources */
+export interface ResourceTaggingTaggedResourceObjectQueue {
+  type: ResourceTaggingTaggedResourceObjectQueueType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultQueueTagsMap;
-  type: AccountTagsGetResultQueueType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultR2BucketTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultR2BucketType = "r2_bucket";
-export interface AccountTagsGetResultR2Bucket {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectR2BucketType = "r2_bucket";
+/** Response for r2_bucket resources */
+export interface ResourceTaggingTaggedResourceObjectR2Bucket {
+  type: ResourceTaggingTaggedResourceObjectR2BucketType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultR2BucketTagsMap;
-  type: AccountTagsGetResultR2BucketType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultResourceShareTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultResourceShareType = "resource_share";
-export interface AccountTagsGetResultResourceShare {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectResourceShareType = "resource_share";
+/** Response for resource_share resources */
+export interface ResourceTaggingTaggedResourceObjectResourceShare {
+  type: ResourceTaggingTaggedResourceObjectResourceShareType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultResourceShareTagsMap;
-  type: AccountTagsGetResultResourceShareType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultStreamLiveInputTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultStreamLiveInputType = "stream_live_input";
-export interface AccountTagsGetResultStreamLiveInput {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectStreamLiveInputType = "stream_live_input";
+/** Response for stream_live_input resources */
+export interface ResourceTaggingTaggedResourceObjectStreamLiveInput {
+  type: ResourceTaggingTaggedResourceObjectStreamLiveInputType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultStreamLiveInputTagsMap;
-  type: AccountTagsGetResultStreamLiveInputType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultStreamVideoTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultStreamVideoType = "stream_video";
-export interface AccountTagsGetResultStreamVideo {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectStreamVideoType = "stream_video";
+/** Response for stream_video resources */
+export interface ResourceTaggingTaggedResourceObjectStreamVideo {
+  type: ResourceTaggingTaggedResourceObjectStreamVideoType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultStreamVideoTagsMap;
-  type: AccountTagsGetResultStreamVideoType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultVectorizeIndexTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultVectorizeIndexType = "vectorize_index";
-export interface AccountTagsGetResultVectorizeIndex {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectVectorizeIndexType = "vectorize_index";
+/** Response for vectorize_index resources */
+export interface ResourceTaggingTaggedResourceObjectVectorizeIndex {
+  type: ResourceTaggingTaggedResourceObjectVectorizeIndexType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultVectorizeIndexTagsMap;
-  type: AccountTagsGetResultVectorizeIndexType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultWorkerTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultWorkerType = "worker";
-export interface AccountTagsGetResultWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectWorkerType = "worker";
+/** Response for worker resources */
+export interface ResourceTaggingTaggedResourceObjectWorker {
+  type: ResourceTaggingTaggedResourceObjectWorkerType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultWorkerTagsMap;
-  type: AccountTagsGetResultWorkerType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultWorkerRouteTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultWorkerRouteType = "worker_route";
-export interface AccountTagsGetResultWorkerRoute {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectWorkerRouteType = "worker_route";
+/** Response for worker_route resources */
+export interface ResourceTaggingTaggedResourceObjectWorkerRoute {
+  type: ResourceTaggingTaggedResourceObjectWorkerRouteType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultWorkerRouteTagsMap;
-  type: AccountTagsGetResultWorkerRouteType;
-  /** Zone ID is required only for zone-level resources */
+  tags: ResourceTaggingTags;
+  tagsUpdatedAt?: string | null | undefined;
   zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultWorkerVersionTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultWorkerVersionType = "worker_version";
-export interface AccountTagsGetResultWorkerVersion {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectWorkerVersionType = "worker_version";
+/** Response for worker_version resources */
+export interface ResourceTaggingTaggedResourceObjectWorkerVersion {
+  type: ResourceTaggingTaggedResourceObjectWorkerVersionType;
   etag: string;
-  /** Human-readable name of the resource. */
+  id: string;
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultWorkerVersionTagsMap;
-  type: AccountTagsGetResultWorkerVersionType;
-  /** Worker ID is required only for worker_version resources */
+  tags: ResourceTaggingTags;
+  tagsUpdatedAt?: string | null | undefined;
   workerId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
 }
-export type AccountTagsGetResultZoneTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultZoneType = "zone";
-export interface AccountTagsGetResultZone {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
+export type ResourceTaggingTaggedResourceObjectZoneType = "zone";
+/** Response for zone resources */
+export interface ResourceTaggingTaggedResourceObjectZone {
+  type: ResourceTaggingTaggedResourceObjectZoneType;
   etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultZoneTagsMap;
-  type: AccountTagsGetResultZoneType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsGetResultZoneRulesetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsGetResultZoneRulesetType = "zone_ruleset";
-export interface AccountTagsGetResultZoneRuleset {
-  /** Identifies the unique resource. */
   id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsGetResultZoneRulesetTagsMap;
-  type: AccountTagsGetResultZoneRulesetType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
+  tags: ResourceTaggingTags;
   tagsUpdatedAt?: string | null | undefined;
+  zoneId: string;
 }
-export type AccountTagsGetResult =
-  | AccountTagsGetResultAccessApplication
-  | AccountTagsGetResultAccessApplicationPolicy
-  | AccountTagsGetResultAccessGroup
-  | AccountTagsGetResultAccessServiceToken
-  | AccountTagsGetResultAccount
-  | AccountTagsGetResultAccountRuleset
-  | AccountTagsGetResultAIGateway
-  | AccountTagsGetResultAISearchInstance
-  | AccountTagsGetResultAISearchNamespace
-  | AccountTagsGetResultAlertingPolicy
-  | AccountTagsGetResultAlertingWebhook
-  | AccountTagsGetResultAPIGatewayOperation
-  | AccountTagsGetResultAppLibraryApplication
-  | AccountTagsGetResultCloudflaredTunnel
-  | AccountTagsGetResultCustomCertificate
-  | AccountTagsGetResultCustomHostname
-  | AccountTagsGetResultCWSDeployment
-  | AccountTagsGetResultCWSPolicy
-  | AccountTagsGetResultCWSPolicySet
-  | AccountTagsGetResultCWSWorkload
-  | AccountTagsGetResultD1Database
-  | AccountTagsGetResultDevice
-  | AccountTagsGetResultDNSRecord
-  | AccountTagsGetResultDurableObjectNamespace
-  | AccountTagsGetResultGatewayList
-  | AccountTagsGetResultGatewayRule
-  | AccountTagsGetResultHealthcheck
-  | AccountTagsGetResultImage
-  | AccountTagsGetResultInfrastructureTarget
-  | AccountTagsGetResultKVNamespace
-  | AccountTagsGetResultLoadBalancer
-  | AccountTagsGetResultLoadBalancerMonitor
-  | AccountTagsGetResultLoadBalancerPool
-  | AccountTagsGetResultManagedClientCertificate
-  | AccountTagsGetResultNamespaceWorker
-  | AccountTagsGetResultPagesProject
-  | AccountTagsGetResultQueue
-  | AccountTagsGetResultR2Bucket
-  | AccountTagsGetResultResourceShare
-  | AccountTagsGetResultStreamLiveInput
-  | AccountTagsGetResultStreamVideo
-  | AccountTagsGetResultVectorizeIndex
-  | AccountTagsGetResultWorker
-  | AccountTagsGetResultWorkerRoute
-  | AccountTagsGetResultWorkerVersion
-  | AccountTagsGetResultZone
-  | AccountTagsGetResultZoneRuleset;
-export type GetAccountTagResponse = AccountTagsGetResult;
+export type ResourceTaggingTaggedResourceObjectZoneRulesetType = "zone_ruleset";
+/** Response for zone_ruleset resources */
+export interface ResourceTaggingTaggedResourceObjectZoneRuleset {
+  type: ResourceTaggingTaggedResourceObjectZoneRulesetType;
+  etag: string;
+  id: string;
+  name: string;
+  tags: ResourceTaggingTags;
+  tagsUpdatedAt?: string | null | undefined;
+  zoneId: string;
+}
+export type ResourceTaggingTaggedResourceObject =
+  | ResourceTaggingTaggedResourceObjectAccessApplication
+  | ResourceTaggingTaggedResourceObjectAccessApplicationPolicy
+  | ResourceTaggingTaggedResourceObjectAccessGroup
+  | ResourceTaggingTaggedResourceObjectAccessServiceToken
+  | ResourceTaggingTaggedResourceObjectAccount
+  | ResourceTaggingTaggedResourceObjectAccountRuleset
+  | ResourceTaggingTaggedResourceObjectAiGateway
+  | ResourceTaggingTaggedResourceObjectAiSearchInstance
+  | ResourceTaggingTaggedResourceObjectAiSearchNamespace
+  | ResourceTaggingTaggedResourceObjectAlertingPolicy
+  | ResourceTaggingTaggedResourceObjectAlertingWebhook
+  | ResourceTaggingTaggedResourceObjectApiGatewayOperation
+  | ResourceTaggingTaggedResourceObjectAppLibraryApplication
+  | ResourceTaggingTaggedResourceObjectCloudflaredTunnel
+  | ResourceTaggingTaggedResourceObjectCustomCertificate
+  | ResourceTaggingTaggedResourceObjectCustomHostname
+  | ResourceTaggingTaggedResourceObjectCwsDeployment
+  | ResourceTaggingTaggedResourceObjectCwsPolicy
+  | ResourceTaggingTaggedResourceObjectCwsPolicySet
+  | ResourceTaggingTaggedResourceObjectCwsWorkload
+  | ResourceTaggingTaggedResourceObjectD1Database
+  | ResourceTaggingTaggedResourceObjectDevice
+  | ResourceTaggingTaggedResourceObjectDnsRecord
+  | ResourceTaggingTaggedResourceObjectDurableObjectNamespace
+  | ResourceTaggingTaggedResourceObjectGatewayList
+  | ResourceTaggingTaggedResourceObjectGatewayRule
+  | ResourceTaggingTaggedResourceObjectHealthcheck
+  | ResourceTaggingTaggedResourceObjectImage
+  | ResourceTaggingTaggedResourceObjectInfrastructureTarget
+  | ResourceTaggingTaggedResourceObjectKvNamespace
+  | ResourceTaggingTaggedResourceObjectLoadBalancer
+  | ResourceTaggingTaggedResourceObjectLoadBalancerMonitor
+  | ResourceTaggingTaggedResourceObjectLoadBalancerPool
+  | ResourceTaggingTaggedResourceObjectManagedClientCertificate
+  | ResourceTaggingTaggedResourceObjectNamespaceWorker
+  | ResourceTaggingTaggedResourceObjectPagesProject
+  | ResourceTaggingTaggedResourceObjectQueue
+  | ResourceTaggingTaggedResourceObjectR2Bucket
+  | ResourceTaggingTaggedResourceObjectResourceShare
+  | ResourceTaggingTaggedResourceObjectStreamLiveInput
+  | ResourceTaggingTaggedResourceObjectStreamVideo
+  | ResourceTaggingTaggedResourceObjectVectorizeIndex
+  | ResourceTaggingTaggedResourceObjectWorker
+  | ResourceTaggingTaggedResourceObjectWorkerRoute
+  | ResourceTaggingTaggedResourceObjectWorkerVersion
+  | ResourceTaggingTaggedResourceObjectZone
+  | ResourceTaggingTaggedResourceObjectZoneRuleset;
+export type GetAccountTagResponse = ResourceTaggingTaggedResourceObject;
 export interface GetSummaryRequest {
   /** Identifier. */
   accountId: string;
   /** Cursor for pagination. */
   cursor?: string | undefined;
 }
-export type GetSummaryResultItemValuesList = Array<string>;
-export interface GetSummaryResultItem {
+/** All distinct values for this tag key. */
+export type ResourceTaggingTagKeySummaryValuesList = Array<string>;
+export interface ResourceTaggingTagKeySummary {
   /** A tag key. */
   key: string;
   /** All distinct values for this tag key. */
-  values: GetSummaryResultItemValuesList;
+  values: ResourceTaggingTagKeySummaryValuesList;
 }
-export type GetSummaryResultList = Array<GetSummaryResultItem>;
-export type GetSummaryResponse = GetSummaryResultList;
-export type ZoneTagsGetRequestResourceType =
+/** Contains an array of tag keys with their distinct values. */
+export type GetSummaryResponseBodyList = Array<ResourceTaggingTagKeySummary>;
+export interface GetSummaryResponse {
+  result: GetSummaryResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** Identifies the type of zone-level resource. */
+export type ResourceTaggingZoneResourceType =
   | "access_application_policy"
   | "api_gateway_operation"
   | "custom_certificate"
@@ -991,812 +753,26 @@ export interface GetZoneTagRequest {
   /** The ID of the resource to retrieve tags for. */
   resourceId: string;
   /** The type of the resource. */
-  resourceType: ZoneTagsGetRequestResourceType | (string & {});
+  resourceType: ResourceTaggingZoneResourceType | (string & {});
   /** Access application ID identifier. Required for access_application_policy resources. */
   accessApplicationId?: string | undefined;
 }
-export type ZoneTagsGetResultAccessApplicationTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAccessApplicationType = "access_application";
-export interface ZoneTagsGetResultAccessApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAccessApplicationTagsMap;
-  type: ZoneTagsGetResultAccessApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAccessApplicationPolicyTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAccessApplicationPolicyType = "access_application_policy";
-export interface ZoneTagsGetResultAccessApplicationPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** Access application ID is required only for access_application_policy resources */
-  accessApplicationId: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAccessApplicationPolicyTagsMap;
-  type: ZoneTagsGetResultAccessApplicationPolicyType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAccessGroupTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAccessGroupType = "access_group";
-export interface ZoneTagsGetResultAccessGroup {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAccessGroupTagsMap;
-  type: ZoneTagsGetResultAccessGroupType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAccessServiceTokenTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAccessServiceTokenType = "access_service_token";
-export interface ZoneTagsGetResultAccessServiceToken {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAccessServiceTokenTagsMap;
-  type: ZoneTagsGetResultAccessServiceTokenType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAccountTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAccountType = "account";
-export interface ZoneTagsGetResultAccount {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAccountTagsMap;
-  type: ZoneTagsGetResultAccountType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAccountRulesetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAccountRulesetType = "account_ruleset";
-export interface ZoneTagsGetResultAccountRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAccountRulesetTagsMap;
-  type: ZoneTagsGetResultAccountRulesetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAIGatewayTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAIGatewayType = "ai_gateway";
-export interface ZoneTagsGetResultAIGateway {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAIGatewayTagsMap;
-  type: ZoneTagsGetResultAIGatewayType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAISearchInstanceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAISearchInstanceType = "ai_search_instance";
-export interface ZoneTagsGetResultAISearchInstance {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAISearchInstanceTagsMap;
-  type: ZoneTagsGetResultAISearchInstanceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAISearchNamespaceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAISearchNamespaceType = "ai_search_namespace";
-export interface ZoneTagsGetResultAISearchNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAISearchNamespaceTagsMap;
-  type: ZoneTagsGetResultAISearchNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAlertingPolicyTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAlertingPolicyType = "alerting_policy";
-export interface ZoneTagsGetResultAlertingPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAlertingPolicyTagsMap;
-  type: ZoneTagsGetResultAlertingPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAlertingWebhookTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAlertingWebhookType = "alerting_webhook";
-export interface ZoneTagsGetResultAlertingWebhook {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAlertingWebhookTagsMap;
-  type: ZoneTagsGetResultAlertingWebhookType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAPIGatewayOperationTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAPIGatewayOperationType = "api_gateway_operation";
-export interface ZoneTagsGetResultAPIGatewayOperation {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAPIGatewayOperationTagsMap;
-  type: ZoneTagsGetResultAPIGatewayOperationType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultAppLibraryApplicationTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultAppLibraryApplicationType = "app_library_application";
-export interface ZoneTagsGetResultAppLibraryApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultAppLibraryApplicationTagsMap;
-  type: ZoneTagsGetResultAppLibraryApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCloudflaredTunnelTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCloudflaredTunnelType = "cloudflared_tunnel";
-export interface ZoneTagsGetResultCloudflaredTunnel {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCloudflaredTunnelTagsMap;
-  type: ZoneTagsGetResultCloudflaredTunnelType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCustomCertificateTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCustomCertificateType = "custom_certificate";
-export interface ZoneTagsGetResultCustomCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCustomCertificateTagsMap;
-  type: ZoneTagsGetResultCustomCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCustomHostnameTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCustomHostnameType = "custom_hostname";
-export interface ZoneTagsGetResultCustomHostname {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCustomHostnameTagsMap;
-  type: ZoneTagsGetResultCustomHostnameType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCWSDeploymentTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCWSDeploymentType = "cws_deployment";
-export interface ZoneTagsGetResultCWSDeployment {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCWSDeploymentTagsMap;
-  type: ZoneTagsGetResultCWSDeploymentType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCWSPolicyTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCWSPolicyType = "cws_policy";
-export interface ZoneTagsGetResultCWSPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCWSPolicyTagsMap;
-  type: ZoneTagsGetResultCWSPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCWSPolicySetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCWSPolicySetType = "cws_policy_set";
-export interface ZoneTagsGetResultCWSPolicySet {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCWSPolicySetTagsMap;
-  type: ZoneTagsGetResultCWSPolicySetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultCWSWorkloadTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultCWSWorkloadType = "cws_workload";
-export interface ZoneTagsGetResultCWSWorkload {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultCWSWorkloadTagsMap;
-  type: ZoneTagsGetResultCWSWorkloadType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultD1DatabaseTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultD1DatabaseType = "d1_database";
-export interface ZoneTagsGetResultD1Database {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultD1DatabaseTagsMap;
-  type: ZoneTagsGetResultD1DatabaseType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultDeviceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultDeviceType = "device";
-export interface ZoneTagsGetResultDevice {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultDeviceTagsMap;
-  type: ZoneTagsGetResultDeviceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultDNSRecordTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultDNSRecordType = "dns_record";
-export interface ZoneTagsGetResultDNSRecord {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultDNSRecordTagsMap;
-  type: ZoneTagsGetResultDNSRecordType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultDurableObjectNamespaceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultDurableObjectNamespaceType = "durable_object_namespace";
-export interface ZoneTagsGetResultDurableObjectNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultDurableObjectNamespaceTagsMap;
-  type: ZoneTagsGetResultDurableObjectNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultGatewayListTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultGatewayListType = "gateway_list";
-export interface ZoneTagsGetResultGatewayList {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultGatewayListTagsMap;
-  type: ZoneTagsGetResultGatewayListType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultGatewayRuleTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultGatewayRuleType = "gateway_rule";
-export interface ZoneTagsGetResultGatewayRule {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultGatewayRuleTagsMap;
-  type: ZoneTagsGetResultGatewayRuleType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultHealthcheckTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultHealthcheckType = "healthcheck";
-export interface ZoneTagsGetResultHealthcheck {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultHealthcheckTagsMap;
-  type: ZoneTagsGetResultHealthcheckType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultImageTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultImageType = "image";
-export interface ZoneTagsGetResultImage {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultImageTagsMap;
-  type: ZoneTagsGetResultImageType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultInfrastructureTargetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultInfrastructureTargetType = "infrastructure_target";
-export interface ZoneTagsGetResultInfrastructureTarget {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultInfrastructureTargetTagsMap;
-  type: ZoneTagsGetResultInfrastructureTargetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultKVNamespaceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultKVNamespaceType = "kv_namespace";
-export interface ZoneTagsGetResultKVNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultKVNamespaceTagsMap;
-  type: ZoneTagsGetResultKVNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultLoadBalancerTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultLoadBalancerType = "load_balancer";
-export interface ZoneTagsGetResultLoadBalancer {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultLoadBalancerTagsMap;
-  type: ZoneTagsGetResultLoadBalancerType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultLoadBalancerMonitorTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultLoadBalancerMonitorType = "load_balancer_monitor";
-export interface ZoneTagsGetResultLoadBalancerMonitor {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultLoadBalancerMonitorTagsMap;
-  type: ZoneTagsGetResultLoadBalancerMonitorType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultLoadBalancerPoolTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultLoadBalancerPoolType = "load_balancer_pool";
-export interface ZoneTagsGetResultLoadBalancerPool {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultLoadBalancerPoolTagsMap;
-  type: ZoneTagsGetResultLoadBalancerPoolType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultManagedClientCertificateTagsMap = {
-  [key: string]: string | undefined;
-};
-export type ZoneTagsGetResultManagedClientCertificateType = "managed_client_certificate";
-export interface ZoneTagsGetResultManagedClientCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultManagedClientCertificateTagsMap;
-  type: ZoneTagsGetResultManagedClientCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultNamespaceWorkerTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultNamespaceWorkerType = "namespace_worker";
-export type ZoneTagsGetResultNamespaceWorkerNavigation =
-  AccountTagsGetResultNamespaceWorkerNavigation;
-export interface ZoneTagsGetResultNamespaceWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultNamespaceWorkerTagsMap;
-  type: ZoneTagsGetResultNamespaceWorkerType;
-  /** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. */
-  navigation?: AccountTagsGetResultNamespaceWorkerNavigation | null | undefined;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultPagesProjectTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultPagesProjectType = "pages_project";
-export interface ZoneTagsGetResultPagesProject {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultPagesProjectTagsMap;
-  type: ZoneTagsGetResultPagesProjectType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultQueueTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultQueueType = "queue";
-export interface ZoneTagsGetResultQueue {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultQueueTagsMap;
-  type: ZoneTagsGetResultQueueType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultR2BucketTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultR2BucketType = "r2_bucket";
-export interface ZoneTagsGetResultR2Bucket {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultR2BucketTagsMap;
-  type: ZoneTagsGetResultR2BucketType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultResourceShareTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultResourceShareType = "resource_share";
-export interface ZoneTagsGetResultResourceShare {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultResourceShareTagsMap;
-  type: ZoneTagsGetResultResourceShareType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultStreamLiveInputTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultStreamLiveInputType = "stream_live_input";
-export interface ZoneTagsGetResultStreamLiveInput {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultStreamLiveInputTagsMap;
-  type: ZoneTagsGetResultStreamLiveInputType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultStreamVideoTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultStreamVideoType = "stream_video";
-export interface ZoneTagsGetResultStreamVideo {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultStreamVideoTagsMap;
-  type: ZoneTagsGetResultStreamVideoType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultVectorizeIndexTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultVectorizeIndexType = "vectorize_index";
-export interface ZoneTagsGetResultVectorizeIndex {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultVectorizeIndexTagsMap;
-  type: ZoneTagsGetResultVectorizeIndexType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultWorkerTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultWorkerType = "worker";
-export interface ZoneTagsGetResultWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultWorkerTagsMap;
-  type: ZoneTagsGetResultWorkerType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultWorkerRouteTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultWorkerRouteType = "worker_route";
-export interface ZoneTagsGetResultWorkerRoute {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultWorkerRouteTagsMap;
-  type: ZoneTagsGetResultWorkerRouteType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultWorkerVersionTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultWorkerVersionType = "worker_version";
-export interface ZoneTagsGetResultWorkerVersion {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultWorkerVersionTagsMap;
-  type: ZoneTagsGetResultWorkerVersionType;
-  /** Worker ID is required only for worker_version resources */
-  workerId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultZoneTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultZoneType = "zone";
-export interface ZoneTagsGetResultZone {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultZoneTagsMap;
-  type: ZoneTagsGetResultZoneType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResultZoneRulesetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsGetResultZoneRulesetType = "zone_ruleset";
-export interface ZoneTagsGetResultZoneRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsGetResultZoneRulesetTagsMap;
-  type: ZoneTagsGetResultZoneRulesetType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsGetResult =
-  | ZoneTagsGetResultAccessApplication
-  | ZoneTagsGetResultAccessApplicationPolicy
-  | ZoneTagsGetResultAccessGroup
-  | ZoneTagsGetResultAccessServiceToken
-  | ZoneTagsGetResultAccount
-  | ZoneTagsGetResultAccountRuleset
-  | ZoneTagsGetResultAIGateway
-  | ZoneTagsGetResultAISearchInstance
-  | ZoneTagsGetResultAISearchNamespace
-  | ZoneTagsGetResultAlertingPolicy
-  | ZoneTagsGetResultAlertingWebhook
-  | ZoneTagsGetResultAPIGatewayOperation
-  | ZoneTagsGetResultAppLibraryApplication
-  | ZoneTagsGetResultCloudflaredTunnel
-  | ZoneTagsGetResultCustomCertificate
-  | ZoneTagsGetResultCustomHostname
-  | ZoneTagsGetResultCWSDeployment
-  | ZoneTagsGetResultCWSPolicy
-  | ZoneTagsGetResultCWSPolicySet
-  | ZoneTagsGetResultCWSWorkload
-  | ZoneTagsGetResultD1Database
-  | ZoneTagsGetResultDevice
-  | ZoneTagsGetResultDNSRecord
-  | ZoneTagsGetResultDurableObjectNamespace
-  | ZoneTagsGetResultGatewayList
-  | ZoneTagsGetResultGatewayRule
-  | ZoneTagsGetResultHealthcheck
-  | ZoneTagsGetResultImage
-  | ZoneTagsGetResultInfrastructureTarget
-  | ZoneTagsGetResultKVNamespace
-  | ZoneTagsGetResultLoadBalancer
-  | ZoneTagsGetResultLoadBalancerMonitor
-  | ZoneTagsGetResultLoadBalancerPool
-  | ZoneTagsGetResultManagedClientCertificate
-  | ZoneTagsGetResultNamespaceWorker
-  | ZoneTagsGetResultPagesProject
-  | ZoneTagsGetResultQueue
-  | ZoneTagsGetResultR2Bucket
-  | ZoneTagsGetResultResourceShare
-  | ZoneTagsGetResultStreamLiveInput
-  | ZoneTagsGetResultStreamVideo
-  | ZoneTagsGetResultVectorizeIndex
-  | ZoneTagsGetResultWorker
-  | ZoneTagsGetResultWorkerRoute
-  | ZoneTagsGetResultWorkerVersion
-  | ZoneTagsGetResultZone
-  | ZoneTagsGetResultZoneRuleset;
-export type GetZoneTagResponse = ZoneTagsGetResult;
+export type GetZoneTagResponse = ResourceTaggingTaggedResourceObject;
 export interface ListKeysRequest {
   /** Identifier. */
   accountId: string;
   /** Cursor for pagination. */
   cursor?: string | undefined;
 }
-export type KeysListResultList = Array<string>;
+/** Contains an array of distinct tag keys. */
+export type ListKeysResponseBodyList = Array<string>;
 export interface ListKeysResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: KeysListResultList;
+  result: ListKeysResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ListRequestIdList = Array<string>;
-export type ListRequestTagList = Array<string>;
-export type ListRequestType =
+/** Identifies the type of resource. */
+export type ResourceTaggingResourceType =
   | "access_application"
   | "access_application_policy"
   | "access_group"
@@ -1844,879 +820,53 @@ export type ListRequestType =
   | "worker_version"
   | "zone"
   | "zone_ruleset";
-export type ListRequestTypeList = Array<ListRequestType | (string & {})>;
+export type ListResourceTaggingsRequestTypeList = Array<
+  ResourceTaggingResourceType | (string & {})
+>;
+export type ListResourceTaggingsRequestIdList = Array<string>;
+export type ListResourceTaggingsRequestTagList = Array<string>;
 export interface ListResourceTaggingsRequest {
   /** Identifier. */
   accountId: string;
-  /** Filter by resource ID. Can be repeated up to 50 times to filter by multiple IDs. Example: ?id=abc&id=def */
-  id?: ListRequestIdList | undefined;
-  /** Match `tag` keys and values case-insensitively. Stored casing is unchanged. Example: ?tag=environment=production&case_insensitive=true */
-  caseInsensitive?: boolean | undefined;
-  /** Cursor for pagination. */
-  cursor?: string | undefined;
   /** Resolve current namespace Worker navigation by immutable child tag. Optional read-only navigation is omitted for deleted or unresolved children. Lookups are limited to this page, at most five concurrently, with a shared two-second budget. Tag identity, ETag, filters and pagination are unchanged; name filtering still uses the stored resource name. Defaults to false. */
   includeNavigation?: boolean | undefined;
+  /** Filter by resource type. Can be repeated to filter by multiple types (OR logic). Example: ?type=zone&type=worker */
+  type?: ListResourceTaggingsRequestTypeList | undefined;
   /** Filter by resource name. Performs a case-insensitive substring match. Example: ?name=my-zone */
   name?: string | undefined;
-  /** Filter resources by tag criteria. This parameter can be repeated multiple times, with AND logic between parameters. */
-  tag?: ListRequestTagList | undefined;
-  /** Filter by resource type. Can be repeated to filter by multiple types (OR logic). Example: ?type=zone&amp;type=worker */
-  type?: ListRequestTypeList | undefined;
+  /** Filter by resource ID. Can be repeated up to 50 times to filter by multiple IDs. Example: ?id=abc&id=def */
+  id?: ListResourceTaggingsRequestIdList | undefined;
+  /** Match `tag` keys and values case-insensitively. Stored casing is unchanged. Example: ?tag=environment=production&case_insensitive=true */
+  caseInsensitive?: boolean | undefined;
+  /** Filter resources by tag criteria. This parameter can be repeated multiple times, with AND logic between parameters. Supported syntax: - **Key-only**: `tag=<key>` - Resource must have the tag key (e.g., `tag=production`) - **Key-value**: `tag=<key>=<value>` - Resource must have the tag with specific value (e.g., `tag=env=prod`) - **Multiple values (OR)**: `tag=<key>=<v1>,<v2>` - Resource must have tag with any of the values (e.g., `tag=env=prod,staging`) - **Negate key-only**: `tag=!<key>` - Resource must not have the tag key (e.g., `tag=!archived`) - **Negate key-value**: `tag=<key>!=<value>` - Resource must not have the tag with specific value (e.g., `tag=region!=us-west-1`) Multiple tag parameters are combined with AND logic. */
+  tag?: ListResourceTaggingsRequestTagList | undefined;
+  /** Cursor for pagination. */
+  cursor?: string | undefined;
 }
-export type ListResultItemAccessApplicationTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAccessApplicationType = "access_application";
-export interface ListResultItemAccessApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAccessApplicationTagsMap;
-  type: ListResultItemAccessApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAccessApplicationPolicyTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAccessApplicationPolicyType = "access_application_policy";
-export interface ListResultItemAccessApplicationPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** Access application ID is required only for access_application_policy resources */
-  accessApplicationId: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAccessApplicationPolicyTagsMap;
-  type: ListResultItemAccessApplicationPolicyType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAccessGroupTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAccessGroupType = "access_group";
-export interface ListResultItemAccessGroup {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAccessGroupTagsMap;
-  type: ListResultItemAccessGroupType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAccessServiceTokenTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAccessServiceTokenType = "access_service_token";
-export interface ListResultItemAccessServiceToken {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAccessServiceTokenTagsMap;
-  type: ListResultItemAccessServiceTokenType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAccountTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAccountType = "account";
-export interface ListResultItemAccount {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAccountTagsMap;
-  type: ListResultItemAccountType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAccountRulesetTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAccountRulesetType = "account_ruleset";
-export interface ListResultItemAccountRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAccountRulesetTagsMap;
-  type: ListResultItemAccountRulesetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAIGatewayTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAIGatewayType = "ai_gateway";
-export interface ListResultItemAIGateway {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAIGatewayTagsMap;
-  type: ListResultItemAIGatewayType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAISearchInstanceTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAISearchInstanceType = "ai_search_instance";
-export interface ListResultItemAISearchInstance {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAISearchInstanceTagsMap;
-  type: ListResultItemAISearchInstanceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAISearchNamespaceTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAISearchNamespaceType = "ai_search_namespace";
-export interface ListResultItemAISearchNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAISearchNamespaceTagsMap;
-  type: ListResultItemAISearchNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAlertingPolicyTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAlertingPolicyType = "alerting_policy";
-export interface ListResultItemAlertingPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAlertingPolicyTagsMap;
-  type: ListResultItemAlertingPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAlertingWebhookTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAlertingWebhookType = "alerting_webhook";
-export interface ListResultItemAlertingWebhook {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAlertingWebhookTagsMap;
-  type: ListResultItemAlertingWebhookType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAPIGatewayOperationTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAPIGatewayOperationType = "api_gateway_operation";
-export interface ListResultItemAPIGatewayOperation {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAPIGatewayOperationTagsMap;
-  type: ListResultItemAPIGatewayOperationType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemAppLibraryApplicationTagsMap = { [key: string]: string | undefined };
-export type ListResultItemAppLibraryApplicationType = "app_library_application";
-export interface ListResultItemAppLibraryApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemAppLibraryApplicationTagsMap;
-  type: ListResultItemAppLibraryApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCloudflaredTunnelTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCloudflaredTunnelType = "cloudflared_tunnel";
-export interface ListResultItemCloudflaredTunnel {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCloudflaredTunnelTagsMap;
-  type: ListResultItemCloudflaredTunnelType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCustomCertificateTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCustomCertificateType = "custom_certificate";
-export interface ListResultItemCustomCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCustomCertificateTagsMap;
-  type: ListResultItemCustomCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCustomHostnameTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCustomHostnameType = "custom_hostname";
-export interface ListResultItemCustomHostname {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCustomHostnameTagsMap;
-  type: ListResultItemCustomHostnameType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCWSDeploymentTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCWSDeploymentType = "cws_deployment";
-export interface ListResultItemCWSDeployment {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCWSDeploymentTagsMap;
-  type: ListResultItemCWSDeploymentType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCWSPolicyTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCWSPolicyType = "cws_policy";
-export interface ListResultItemCWSPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCWSPolicyTagsMap;
-  type: ListResultItemCWSPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCWSPolicySetTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCWSPolicySetType = "cws_policy_set";
-export interface ListResultItemCWSPolicySet {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCWSPolicySetTagsMap;
-  type: ListResultItemCWSPolicySetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemCWSWorkloadTagsMap = { [key: string]: string | undefined };
-export type ListResultItemCWSWorkloadType = "cws_workload";
-export interface ListResultItemCWSWorkload {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemCWSWorkloadTagsMap;
-  type: ListResultItemCWSWorkloadType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemD1DatabaseTagsMap = { [key: string]: string | undefined };
-export type ListResultItemD1DatabaseType = "d1_database";
-export interface ListResultItemD1Database {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemD1DatabaseTagsMap;
-  type: ListResultItemD1DatabaseType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemDeviceTagsMap = { [key: string]: string | undefined };
-export type ListResultItemDeviceType = "device";
-export interface ListResultItemDevice {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemDeviceTagsMap;
-  type: ListResultItemDeviceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemDNSRecordTagsMap = { [key: string]: string | undefined };
-export type ListResultItemDNSRecordType = "dns_record";
-export interface ListResultItemDNSRecord {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemDNSRecordTagsMap;
-  type: ListResultItemDNSRecordType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemDurableObjectNamespaceTagsMap = { [key: string]: string | undefined };
-export type ListResultItemDurableObjectNamespaceType = "durable_object_namespace";
-export interface ListResultItemDurableObjectNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemDurableObjectNamespaceTagsMap;
-  type: ListResultItemDurableObjectNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemGatewayListTagsMap = { [key: string]: string | undefined };
-export type ListResultItemGatewayListType = "gateway_list";
-export interface ListResultItemGatewayList {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemGatewayListTagsMap;
-  type: ListResultItemGatewayListType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemGatewayRuleTagsMap = { [key: string]: string | undefined };
-export type ListResultItemGatewayRuleType = "gateway_rule";
-export interface ListResultItemGatewayRule {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemGatewayRuleTagsMap;
-  type: ListResultItemGatewayRuleType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemHealthcheckTagsMap = { [key: string]: string | undefined };
-export type ListResultItemHealthcheckType = "healthcheck";
-export interface ListResultItemHealthcheck {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemHealthcheckTagsMap;
-  type: ListResultItemHealthcheckType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemImageTagsMap = { [key: string]: string | undefined };
-export type ListResultItemImageType = "image";
-export interface ListResultItemImage {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemImageTagsMap;
-  type: ListResultItemImageType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemInfrastructureTargetTagsMap = { [key: string]: string | undefined };
-export type ListResultItemInfrastructureTargetType = "infrastructure_target";
-export interface ListResultItemInfrastructureTarget {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemInfrastructureTargetTagsMap;
-  type: ListResultItemInfrastructureTargetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemKVNamespaceTagsMap = { [key: string]: string | undefined };
-export type ListResultItemKVNamespaceType = "kv_namespace";
-export interface ListResultItemKVNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemKVNamespaceTagsMap;
-  type: ListResultItemKVNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemLoadBalancerTagsMap = { [key: string]: string | undefined };
-export type ListResultItemLoadBalancerType = "load_balancer";
-export interface ListResultItemLoadBalancer {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemLoadBalancerTagsMap;
-  type: ListResultItemLoadBalancerType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemLoadBalancerMonitorTagsMap = { [key: string]: string | undefined };
-export type ListResultItemLoadBalancerMonitorType = "load_balancer_monitor";
-export interface ListResultItemLoadBalancerMonitor {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemLoadBalancerMonitorTagsMap;
-  type: ListResultItemLoadBalancerMonitorType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemLoadBalancerPoolTagsMap = { [key: string]: string | undefined };
-export type ListResultItemLoadBalancerPoolType = "load_balancer_pool";
-export interface ListResultItemLoadBalancerPool {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemLoadBalancerPoolTagsMap;
-  type: ListResultItemLoadBalancerPoolType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemManagedClientCertificateTagsMap = { [key: string]: string | undefined };
-export type ListResultItemManagedClientCertificateType = "managed_client_certificate";
-export interface ListResultItemManagedClientCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemManagedClientCertificateTagsMap;
-  type: ListResultItemManagedClientCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemNamespaceWorkerTagsMap = { [key: string]: string | undefined };
-export type ListResultItemNamespaceWorkerType = "namespace_worker";
-export type ListResultItemNamespaceWorkerNavigation = AccountTagsGetResultNamespaceWorkerNavigation;
-export interface ListResultItemNamespaceWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemNamespaceWorkerTagsMap;
-  type: ListResultItemNamespaceWorkerType;
-  /** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. */
-  navigation?: AccountTagsGetResultNamespaceWorkerNavigation | null | undefined;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemPagesProjectTagsMap = { [key: string]: string | undefined };
-export type ListResultItemPagesProjectType = "pages_project";
-export interface ListResultItemPagesProject {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemPagesProjectTagsMap;
-  type: ListResultItemPagesProjectType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemQueueTagsMap = { [key: string]: string | undefined };
-export type ListResultItemQueueType = "queue";
-export interface ListResultItemQueue {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemQueueTagsMap;
-  type: ListResultItemQueueType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemR2BucketTagsMap = { [key: string]: string | undefined };
-export type ListResultItemR2BucketType = "r2_bucket";
-export interface ListResultItemR2Bucket {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemR2BucketTagsMap;
-  type: ListResultItemR2BucketType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemResourceShareTagsMap = { [key: string]: string | undefined };
-export type ListResultItemResourceShareType = "resource_share";
-export interface ListResultItemResourceShare {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemResourceShareTagsMap;
-  type: ListResultItemResourceShareType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemStreamLiveInputTagsMap = { [key: string]: string | undefined };
-export type ListResultItemStreamLiveInputType = "stream_live_input";
-export interface ListResultItemStreamLiveInput {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemStreamLiveInputTagsMap;
-  type: ListResultItemStreamLiveInputType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemStreamVideoTagsMap = { [key: string]: string | undefined };
-export type ListResultItemStreamVideoType = "stream_video";
-export interface ListResultItemStreamVideo {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemStreamVideoTagsMap;
-  type: ListResultItemStreamVideoType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemVectorizeIndexTagsMap = { [key: string]: string | undefined };
-export type ListResultItemVectorizeIndexType = "vectorize_index";
-export interface ListResultItemVectorizeIndex {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemVectorizeIndexTagsMap;
-  type: ListResultItemVectorizeIndexType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemWorkerTagsMap = { [key: string]: string | undefined };
-export type ListResultItemWorkerType = "worker";
-export interface ListResultItemWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemWorkerTagsMap;
-  type: ListResultItemWorkerType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemWorkerRouteTagsMap = { [key: string]: string | undefined };
-export type ListResultItemWorkerRouteType = "worker_route";
-export interface ListResultItemWorkerRoute {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemWorkerRouteTagsMap;
-  type: ListResultItemWorkerRouteType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemWorkerVersionTagsMap = { [key: string]: string | undefined };
-export type ListResultItemWorkerVersionType = "worker_version";
-export interface ListResultItemWorkerVersion {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemWorkerVersionTagsMap;
-  type: ListResultItemWorkerVersionType;
-  /** Worker ID is required only for worker_version resources */
-  workerId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemZoneTagsMap = { [key: string]: string | undefined };
-export type ListResultItemZoneType = "zone";
-export interface ListResultItemZone {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemZoneTagsMap;
-  type: ListResultItemZoneType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItemZoneRulesetTagsMap = { [key: string]: string | undefined };
-export type ListResultItemZoneRulesetType = "zone_ruleset";
-export interface ListResultItemZoneRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ListResultItemZoneRulesetTagsMap;
-  type: ListResultItemZoneRulesetType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ListResultItem =
-  | ListResultItemAccessApplication
-  | ListResultItemAccessApplicationPolicy
-  | ListResultItemAccessGroup
-  | ListResultItemAccessServiceToken
-  | ListResultItemAccount
-  | ListResultItemAccountRuleset
-  | ListResultItemAIGateway
-  | ListResultItemAISearchInstance
-  | ListResultItemAISearchNamespace
-  | ListResultItemAlertingPolicy
-  | ListResultItemAlertingWebhook
-  | ListResultItemAPIGatewayOperation
-  | ListResultItemAppLibraryApplication
-  | ListResultItemCloudflaredTunnel
-  | ListResultItemCustomCertificate
-  | ListResultItemCustomHostname
-  | ListResultItemCWSDeployment
-  | ListResultItemCWSPolicy
-  | ListResultItemCWSPolicySet
-  | ListResultItemCWSWorkload
-  | ListResultItemD1Database
-  | ListResultItemDevice
-  | ListResultItemDNSRecord
-  | ListResultItemDurableObjectNamespace
-  | ListResultItemGatewayList
-  | ListResultItemGatewayRule
-  | ListResultItemHealthcheck
-  | ListResultItemImage
-  | ListResultItemInfrastructureTarget
-  | ListResultItemKVNamespace
-  | ListResultItemLoadBalancer
-  | ListResultItemLoadBalancerMonitor
-  | ListResultItemLoadBalancerPool
-  | ListResultItemManagedClientCertificate
-  | ListResultItemNamespaceWorker
-  | ListResultItemPagesProject
-  | ListResultItemQueue
-  | ListResultItemR2Bucket
-  | ListResultItemResourceShare
-  | ListResultItemStreamLiveInput
-  | ListResultItemStreamVideo
-  | ListResultItemVectorizeIndex
-  | ListResultItemWorker
-  | ListResultItemWorkerRoute
-  | ListResultItemWorkerVersion
-  | ListResultItemZone
-  | ListResultItemZoneRuleset;
-export type ListResultList = Array<ListResultItem>;
+export type ListResourceTaggingsResponseBodyList = Array<ResourceTaggingTaggedResourceObject>;
 export interface ListResourceTaggingsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListResourceTaggingsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ValuesListRequestType =
-  | "access_application"
-  | "access_application_policy"
-  | "access_group"
-  | "access_service_token"
-  | "account"
-  | "account_ruleset"
-  | "ai_gateway"
-  | "ai_search_instance"
-  | "ai_search_namespace"
-  | "alerting_policy"
-  | "alerting_webhook"
-  | "api_gateway_operation"
-  | "app_library_application"
-  | "cloudflared_tunnel"
-  | "custom_certificate"
-  | "custom_hostname"
-  | "cws_deployment"
-  | "cws_policy"
-  | "cws_policy_set"
-  | "cws_workload"
-  | "d1_database"
-  | "device"
-  | "dns_record"
-  | "durable_object_namespace"
-  | "gateway_list"
-  | "gateway_rule"
-  | "healthcheck"
-  | "image"
-  | "infrastructure_target"
-  | "kv_namespace"
-  | "load_balancer"
-  | "load_balancer_monitor"
-  | "load_balancer_pool"
-  | "managed_client_certificate"
-  | "namespace_worker"
-  | "pages_project"
-  | "queue"
-  | "r2_bucket"
-  | "resource_share"
-  | "stream_live_input"
-  | "stream_video"
-  | "vectorize_index"
-  | "worker"
-  | "worker_route"
-  | "worker_version"
-  | "zone"
-  | "zone_ruleset";
 export interface ListValuesRequest {
   /** Identifier. */
   accountId: string;
+  /** The tag key to retrieve values for. */
   tagKey: string;
+  /** Filter by resource type. */
+  type?: ResourceTaggingResourceType | (string & {}) | undefined;
   /** Cursor for pagination. */
   cursor?: string | undefined;
-  /** Filter by resource type. */
-  type?: ValuesListRequestType | (string & {}) | undefined;
 }
-export type ValuesListResultList = Array<string>;
+export type ListValuesResponseBodyList = Array<string>;
 export interface ListValuesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ValuesListResultList;
+  result: ListValuesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type AccountTagsUpdateRequestResourceType =
+/** Enum for worker_version resource type. */
+export type PutAccountTagRequestResourceType =
   | "worker_version"
   | "access_application"
   | "access_group"
@@ -2753,822 +903,20 @@ export type AccountTagsUpdateRequestResourceType =
   | "stream_video"
   | "vectorize_index"
   | "worker";
-export type AccountTagsUpdateRequestTagsMap = { [key: string]: string | undefined };
 export interface PutAccountTagRequest {
   /** Identifier. */
   accountId: string;
-  /** Identifies the unique resource. */
-  resourceId: string;
+  resourceId?: string | undefined;
   /** Enum for worker_version resource type. */
-  resourceType: AccountTagsUpdateRequestResourceType | (string & {});
-  /** Worker ID is required only for worker_version resources */
+  resourceType?: PutAccountTagRequestResourceType | (string & {}) | undefined;
   workerId?: string | undefined;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags?: AccountTagsUpdateRequestTagsMap | undefined;
+  tags?: ResourceTaggingTags | undefined;
+  /** ETag value for optimistic concurrency control. When provided, the server will verify the current resource ETag matches before applying the write. Returns 412 Precondition Failed if the resource has been modified since the ETag was obtained. Omit this header for unconditional writes. */
   ifMatch?: string | undefined;
 }
-export type AccountTagsUpdateResultAccessApplicationTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAccessApplicationType = "access_application";
-export interface AccountTagsUpdateResultAccessApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAccessApplicationTagsMap;
-  type: AccountTagsUpdateResultAccessApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAccessApplicationPolicyTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultAccessApplicationPolicyType = "access_application_policy";
-export interface AccountTagsUpdateResultAccessApplicationPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** Access application ID is required only for access_application_policy resources */
-  accessApplicationId: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAccessApplicationPolicyTagsMap;
-  type: AccountTagsUpdateResultAccessApplicationPolicyType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAccessGroupTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAccessGroupType = "access_group";
-export interface AccountTagsUpdateResultAccessGroup {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAccessGroupTagsMap;
-  type: AccountTagsUpdateResultAccessGroupType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAccessServiceTokenTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultAccessServiceTokenType = "access_service_token";
-export interface AccountTagsUpdateResultAccessServiceToken {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAccessServiceTokenTagsMap;
-  type: AccountTagsUpdateResultAccessServiceTokenType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAccountTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAccountType = "account";
-export interface AccountTagsUpdateResultAccount {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAccountTagsMap;
-  type: AccountTagsUpdateResultAccountType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAccountRulesetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAccountRulesetType = "account_ruleset";
-export interface AccountTagsUpdateResultAccountRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAccountRulesetTagsMap;
-  type: AccountTagsUpdateResultAccountRulesetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAIGatewayTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAIGatewayType = "ai_gateway";
-export interface AccountTagsUpdateResultAIGateway {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAIGatewayTagsMap;
-  type: AccountTagsUpdateResultAIGatewayType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAISearchInstanceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAISearchInstanceType = "ai_search_instance";
-export interface AccountTagsUpdateResultAISearchInstance {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAISearchInstanceTagsMap;
-  type: AccountTagsUpdateResultAISearchInstanceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAISearchNamespaceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAISearchNamespaceType = "ai_search_namespace";
-export interface AccountTagsUpdateResultAISearchNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAISearchNamespaceTagsMap;
-  type: AccountTagsUpdateResultAISearchNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAlertingPolicyTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAlertingPolicyType = "alerting_policy";
-export interface AccountTagsUpdateResultAlertingPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAlertingPolicyTagsMap;
-  type: AccountTagsUpdateResultAlertingPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAlertingWebhookTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultAlertingWebhookType = "alerting_webhook";
-export interface AccountTagsUpdateResultAlertingWebhook {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAlertingWebhookTagsMap;
-  type: AccountTagsUpdateResultAlertingWebhookType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAPIGatewayOperationTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultAPIGatewayOperationType = "api_gateway_operation";
-export interface AccountTagsUpdateResultAPIGatewayOperation {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAPIGatewayOperationTagsMap;
-  type: AccountTagsUpdateResultAPIGatewayOperationType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultAppLibraryApplicationTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultAppLibraryApplicationType = "app_library_application";
-export interface AccountTagsUpdateResultAppLibraryApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultAppLibraryApplicationTagsMap;
-  type: AccountTagsUpdateResultAppLibraryApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCloudflaredTunnelTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCloudflaredTunnelType = "cloudflared_tunnel";
-export interface AccountTagsUpdateResultCloudflaredTunnel {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCloudflaredTunnelTagsMap;
-  type: AccountTagsUpdateResultCloudflaredTunnelType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCustomCertificateTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCustomCertificateType = "custom_certificate";
-export interface AccountTagsUpdateResultCustomCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCustomCertificateTagsMap;
-  type: AccountTagsUpdateResultCustomCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCustomHostnameTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCustomHostnameType = "custom_hostname";
-export interface AccountTagsUpdateResultCustomHostname {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCustomHostnameTagsMap;
-  type: AccountTagsUpdateResultCustomHostnameType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCWSDeploymentTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCWSDeploymentType = "cws_deployment";
-export interface AccountTagsUpdateResultCWSDeployment {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCWSDeploymentTagsMap;
-  type: AccountTagsUpdateResultCWSDeploymentType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCWSPolicyTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCWSPolicyType = "cws_policy";
-export interface AccountTagsUpdateResultCWSPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCWSPolicyTagsMap;
-  type: AccountTagsUpdateResultCWSPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCWSPolicySetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCWSPolicySetType = "cws_policy_set";
-export interface AccountTagsUpdateResultCWSPolicySet {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCWSPolicySetTagsMap;
-  type: AccountTagsUpdateResultCWSPolicySetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultCWSWorkloadTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultCWSWorkloadType = "cws_workload";
-export interface AccountTagsUpdateResultCWSWorkload {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultCWSWorkloadTagsMap;
-  type: AccountTagsUpdateResultCWSWorkloadType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultD1DatabaseTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultD1DatabaseType = "d1_database";
-export interface AccountTagsUpdateResultD1Database {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultD1DatabaseTagsMap;
-  type: AccountTagsUpdateResultD1DatabaseType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultDeviceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultDeviceType = "device";
-export interface AccountTagsUpdateResultDevice {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultDeviceTagsMap;
-  type: AccountTagsUpdateResultDeviceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultDNSRecordTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultDNSRecordType = "dns_record";
-export interface AccountTagsUpdateResultDNSRecord {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultDNSRecordTagsMap;
-  type: AccountTagsUpdateResultDNSRecordType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultDurableObjectNamespaceTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultDurableObjectNamespaceType = "durable_object_namespace";
-export interface AccountTagsUpdateResultDurableObjectNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultDurableObjectNamespaceTagsMap;
-  type: AccountTagsUpdateResultDurableObjectNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultGatewayListTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultGatewayListType = "gateway_list";
-export interface AccountTagsUpdateResultGatewayList {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultGatewayListTagsMap;
-  type: AccountTagsUpdateResultGatewayListType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultGatewayRuleTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultGatewayRuleType = "gateway_rule";
-export interface AccountTagsUpdateResultGatewayRule {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultGatewayRuleTagsMap;
-  type: AccountTagsUpdateResultGatewayRuleType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultHealthcheckTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultHealthcheckType = "healthcheck";
-export interface AccountTagsUpdateResultHealthcheck {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultHealthcheckTagsMap;
-  type: AccountTagsUpdateResultHealthcheckType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultImageTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultImageType = "image";
-export interface AccountTagsUpdateResultImage {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultImageTagsMap;
-  type: AccountTagsUpdateResultImageType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultInfrastructureTargetTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultInfrastructureTargetType = "infrastructure_target";
-export interface AccountTagsUpdateResultInfrastructureTarget {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultInfrastructureTargetTagsMap;
-  type: AccountTagsUpdateResultInfrastructureTargetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultKVNamespaceTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultKVNamespaceType = "kv_namespace";
-export interface AccountTagsUpdateResultKVNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultKVNamespaceTagsMap;
-  type: AccountTagsUpdateResultKVNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultLoadBalancerTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultLoadBalancerType = "load_balancer";
-export interface AccountTagsUpdateResultLoadBalancer {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultLoadBalancerTagsMap;
-  type: AccountTagsUpdateResultLoadBalancerType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultLoadBalancerMonitorTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultLoadBalancerMonitorType = "load_balancer_monitor";
-export interface AccountTagsUpdateResultLoadBalancerMonitor {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultLoadBalancerMonitorTagsMap;
-  type: AccountTagsUpdateResultLoadBalancerMonitorType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultLoadBalancerPoolTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultLoadBalancerPoolType = "load_balancer_pool";
-export interface AccountTagsUpdateResultLoadBalancerPool {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultLoadBalancerPoolTagsMap;
-  type: AccountTagsUpdateResultLoadBalancerPoolType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultManagedClientCertificateTagsMap = {
-  [key: string]: string | undefined;
-};
-export type AccountTagsUpdateResultManagedClientCertificateType = "managed_client_certificate";
-export interface AccountTagsUpdateResultManagedClientCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultManagedClientCertificateTagsMap;
-  type: AccountTagsUpdateResultManagedClientCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultNamespaceWorkerTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultNamespaceWorkerType = "namespace_worker";
-export type AccountTagsUpdateResultNamespaceWorkerNavigation =
-  AccountTagsGetResultNamespaceWorkerNavigation;
-export interface AccountTagsUpdateResultNamespaceWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultNamespaceWorkerTagsMap;
-  type: AccountTagsUpdateResultNamespaceWorkerType;
-  /** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. */
-  navigation?: AccountTagsGetResultNamespaceWorkerNavigation | null | undefined;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultPagesProjectTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultPagesProjectType = "pages_project";
-export interface AccountTagsUpdateResultPagesProject {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultPagesProjectTagsMap;
-  type: AccountTagsUpdateResultPagesProjectType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultQueueTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultQueueType = "queue";
-export interface AccountTagsUpdateResultQueue {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultQueueTagsMap;
-  type: AccountTagsUpdateResultQueueType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultR2BucketTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultR2BucketType = "r2_bucket";
-export interface AccountTagsUpdateResultR2Bucket {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultR2BucketTagsMap;
-  type: AccountTagsUpdateResultR2BucketType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultResourceShareTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultResourceShareType = "resource_share";
-export interface AccountTagsUpdateResultResourceShare {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultResourceShareTagsMap;
-  type: AccountTagsUpdateResultResourceShareType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultStreamLiveInputTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultStreamLiveInputType = "stream_live_input";
-export interface AccountTagsUpdateResultStreamLiveInput {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultStreamLiveInputTagsMap;
-  type: AccountTagsUpdateResultStreamLiveInputType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultStreamVideoTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultStreamVideoType = "stream_video";
-export interface AccountTagsUpdateResultStreamVideo {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultStreamVideoTagsMap;
-  type: AccountTagsUpdateResultStreamVideoType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultVectorizeIndexTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultVectorizeIndexType = "vectorize_index";
-export interface AccountTagsUpdateResultVectorizeIndex {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultVectorizeIndexTagsMap;
-  type: AccountTagsUpdateResultVectorizeIndexType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultWorkerTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultWorkerType = "worker";
-export interface AccountTagsUpdateResultWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultWorkerTagsMap;
-  type: AccountTagsUpdateResultWorkerType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultWorkerRouteTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultWorkerRouteType = "worker_route";
-export interface AccountTagsUpdateResultWorkerRoute {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultWorkerRouteTagsMap;
-  type: AccountTagsUpdateResultWorkerRouteType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultWorkerVersionTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultWorkerVersionType = "worker_version";
-export interface AccountTagsUpdateResultWorkerVersion {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultWorkerVersionTagsMap;
-  type: AccountTagsUpdateResultWorkerVersionType;
-  /** Worker ID is required only for worker_version resources */
-  workerId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultZoneTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultZoneType = "zone";
-export interface AccountTagsUpdateResultZone {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultZoneTagsMap;
-  type: AccountTagsUpdateResultZoneType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResultZoneRulesetTagsMap = { [key: string]: string | undefined };
-export type AccountTagsUpdateResultZoneRulesetType = "zone_ruleset";
-export interface AccountTagsUpdateResultZoneRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: AccountTagsUpdateResultZoneRulesetTagsMap;
-  type: AccountTagsUpdateResultZoneRulesetType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type AccountTagsUpdateResult =
-  | AccountTagsUpdateResultAccessApplication
-  | AccountTagsUpdateResultAccessApplicationPolicy
-  | AccountTagsUpdateResultAccessGroup
-  | AccountTagsUpdateResultAccessServiceToken
-  | AccountTagsUpdateResultAccount
-  | AccountTagsUpdateResultAccountRuleset
-  | AccountTagsUpdateResultAIGateway
-  | AccountTagsUpdateResultAISearchInstance
-  | AccountTagsUpdateResultAISearchNamespace
-  | AccountTagsUpdateResultAlertingPolicy
-  | AccountTagsUpdateResultAlertingWebhook
-  | AccountTagsUpdateResultAPIGatewayOperation
-  | AccountTagsUpdateResultAppLibraryApplication
-  | AccountTagsUpdateResultCloudflaredTunnel
-  | AccountTagsUpdateResultCustomCertificate
-  | AccountTagsUpdateResultCustomHostname
-  | AccountTagsUpdateResultCWSDeployment
-  | AccountTagsUpdateResultCWSPolicy
-  | AccountTagsUpdateResultCWSPolicySet
-  | AccountTagsUpdateResultCWSWorkload
-  | AccountTagsUpdateResultD1Database
-  | AccountTagsUpdateResultDevice
-  | AccountTagsUpdateResultDNSRecord
-  | AccountTagsUpdateResultDurableObjectNamespace
-  | AccountTagsUpdateResultGatewayList
-  | AccountTagsUpdateResultGatewayRule
-  | AccountTagsUpdateResultHealthcheck
-  | AccountTagsUpdateResultImage
-  | AccountTagsUpdateResultInfrastructureTarget
-  | AccountTagsUpdateResultKVNamespace
-  | AccountTagsUpdateResultLoadBalancer
-  | AccountTagsUpdateResultLoadBalancerMonitor
-  | AccountTagsUpdateResultLoadBalancerPool
-  | AccountTagsUpdateResultManagedClientCertificate
-  | AccountTagsUpdateResultNamespaceWorker
-  | AccountTagsUpdateResultPagesProject
-  | AccountTagsUpdateResultQueue
-  | AccountTagsUpdateResultR2Bucket
-  | AccountTagsUpdateResultResourceShare
-  | AccountTagsUpdateResultStreamLiveInput
-  | AccountTagsUpdateResultStreamVideo
-  | AccountTagsUpdateResultVectorizeIndex
-  | AccountTagsUpdateResultWorker
-  | AccountTagsUpdateResultWorkerRoute
-  | AccountTagsUpdateResultWorkerVersion
-  | AccountTagsUpdateResultZone
-  | AccountTagsUpdateResultZoneRuleset;
-export type PutAccountTagResponse = AccountTagsUpdateResult;
-export type ZoneTagsUpdateRequestResourceType =
-  | "access_application_policy"
+export type PutAccountTagResponse = ResourceTaggingTaggedResourceObject;
+/** Enum for base zone-level resource types (those with no extra required fields). */
+export type PutZoneTagRequestResourceType =
   | "api_gateway_operation"
   | "custom_certificate"
   | "custom_hostname"
@@ -3578,823 +926,47 @@ export type ZoneTagsUpdateRequestResourceType =
   | "managed_client_certificate"
   | "worker_route"
   | "zone"
-  | "zone_ruleset";
-export type ZoneTagsUpdateRequestTagsMap = { [key: string]: string | undefined };
+  | "zone_ruleset"
+  | "access_application_policy";
 export interface PutZoneTagRequest {
   /** Zone ID is required only for zone-level resources */
   zoneId: string;
-  /** Identifies the unique resource. */
-  resourceId: string;
+  resourceId?: string | undefined;
   /** Enum for base zone-level resource types (those with no extra required fields). */
-  resourceType: ZoneTagsUpdateRequestResourceType | (string & {});
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags?: ZoneTagsUpdateRequestTagsMap | undefined;
-  /** Access application ID is required only for access_application_policy resources */
+  resourceType?: PutZoneTagRequestResourceType | (string & {}) | undefined;
+  tags?: ResourceTaggingTags | undefined;
   accessApplicationId?: string | undefined;
+  /** ETag value for optimistic concurrency control. When provided, the server will verify the current resource ETag matches before applying the write. Returns 412 Precondition Failed if the resource has been modified since the ETag was obtained. Omit this header for unconditional writes. */
   ifMatch?: string | undefined;
 }
-export type ZoneTagsUpdateResultAccessApplicationTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAccessApplicationType = "access_application";
-export interface ZoneTagsUpdateResultAccessApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAccessApplicationTagsMap;
-  type: ZoneTagsUpdateResultAccessApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
+export type PutZoneTagResponse = ResourceTaggingTaggedResourceObject;
+export interface ResourceTaggingMessagesItemSource {
+  pointer?: string | undefined;
 }
-export type ZoneTagsUpdateResultAccessApplicationPolicyTagsMap = {
-  [key: string]: string | undefined;
-};
-export type ZoneTagsUpdateResultAccessApplicationPolicyType = "access_application_policy";
-export interface ZoneTagsUpdateResultAccessApplicationPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** Access application ID is required only for access_application_policy resources */
-  accessApplicationId: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAccessApplicationPolicyTagsMap;
-  type: ZoneTagsUpdateResultAccessApplicationPolicyType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
+export interface ResourceTaggingMessagesItem {
+  code: number;
+  documentationUrl?: string | undefined;
+  message: string;
+  source?: ResourceTaggingMessagesItemSource | undefined;
 }
-export type ZoneTagsUpdateResultAccessGroupTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAccessGroupType = "access_group";
-export interface ZoneTagsUpdateResultAccessGroup {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAccessGroupTagsMap;
-  type: ZoneTagsUpdateResultAccessGroupType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
+export type ResourceTaggingMessages = Array<ResourceTaggingMessagesItem>;
+export interface ResourceTaggingApiResponseCommonFailure {
+  errors: ResourceTaggingMessages;
+  messages: ResourceTaggingMessages;
+  result: unknown | null;
+  /** Whether the API call was successful. */
+  success: boolean;
 }
-export type ZoneTagsUpdateResultAccessServiceTokenTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAccessServiceTokenType = "access_service_token";
-export interface ZoneTagsUpdateResultAccessServiceToken {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAccessServiceTokenTagsMap;
-  type: ZoneTagsUpdateResultAccessServiceTokenType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAccountTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAccountType = "account";
-export interface ZoneTagsUpdateResultAccount {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAccountTagsMap;
-  type: ZoneTagsUpdateResultAccountType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAccountRulesetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAccountRulesetType = "account_ruleset";
-export interface ZoneTagsUpdateResultAccountRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAccountRulesetTagsMap;
-  type: ZoneTagsUpdateResultAccountRulesetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAIGatewayTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAIGatewayType = "ai_gateway";
-export interface ZoneTagsUpdateResultAIGateway {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAIGatewayTagsMap;
-  type: ZoneTagsUpdateResultAIGatewayType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAISearchInstanceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAISearchInstanceType = "ai_search_instance";
-export interface ZoneTagsUpdateResultAISearchInstance {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAISearchInstanceTagsMap;
-  type: ZoneTagsUpdateResultAISearchInstanceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAISearchNamespaceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAISearchNamespaceType = "ai_search_namespace";
-export interface ZoneTagsUpdateResultAISearchNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAISearchNamespaceTagsMap;
-  type: ZoneTagsUpdateResultAISearchNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAlertingPolicyTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAlertingPolicyType = "alerting_policy";
-export interface ZoneTagsUpdateResultAlertingPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAlertingPolicyTagsMap;
-  type: ZoneTagsUpdateResultAlertingPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAlertingWebhookTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAlertingWebhookType = "alerting_webhook";
-export interface ZoneTagsUpdateResultAlertingWebhook {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAlertingWebhookTagsMap;
-  type: ZoneTagsUpdateResultAlertingWebhookType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAPIGatewayOperationTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultAPIGatewayOperationType = "api_gateway_operation";
-export interface ZoneTagsUpdateResultAPIGatewayOperation {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAPIGatewayOperationTagsMap;
-  type: ZoneTagsUpdateResultAPIGatewayOperationType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultAppLibraryApplicationTagsMap = {
-  [key: string]: string | undefined;
-};
-export type ZoneTagsUpdateResultAppLibraryApplicationType = "app_library_application";
-export interface ZoneTagsUpdateResultAppLibraryApplication {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultAppLibraryApplicationTagsMap;
-  type: ZoneTagsUpdateResultAppLibraryApplicationType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCloudflaredTunnelTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCloudflaredTunnelType = "cloudflared_tunnel";
-export interface ZoneTagsUpdateResultCloudflaredTunnel {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCloudflaredTunnelTagsMap;
-  type: ZoneTagsUpdateResultCloudflaredTunnelType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCustomCertificateTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCustomCertificateType = "custom_certificate";
-export interface ZoneTagsUpdateResultCustomCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCustomCertificateTagsMap;
-  type: ZoneTagsUpdateResultCustomCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCustomHostnameTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCustomHostnameType = "custom_hostname";
-export interface ZoneTagsUpdateResultCustomHostname {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCustomHostnameTagsMap;
-  type: ZoneTagsUpdateResultCustomHostnameType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCWSDeploymentTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCWSDeploymentType = "cws_deployment";
-export interface ZoneTagsUpdateResultCWSDeployment {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCWSDeploymentTagsMap;
-  type: ZoneTagsUpdateResultCWSDeploymentType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCWSPolicyTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCWSPolicyType = "cws_policy";
-export interface ZoneTagsUpdateResultCWSPolicy {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCWSPolicyTagsMap;
-  type: ZoneTagsUpdateResultCWSPolicyType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCWSPolicySetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCWSPolicySetType = "cws_policy_set";
-export interface ZoneTagsUpdateResultCWSPolicySet {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCWSPolicySetTagsMap;
-  type: ZoneTagsUpdateResultCWSPolicySetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultCWSWorkloadTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultCWSWorkloadType = "cws_workload";
-export interface ZoneTagsUpdateResultCWSWorkload {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultCWSWorkloadTagsMap;
-  type: ZoneTagsUpdateResultCWSWorkloadType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultD1DatabaseTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultD1DatabaseType = "d1_database";
-export interface ZoneTagsUpdateResultD1Database {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultD1DatabaseTagsMap;
-  type: ZoneTagsUpdateResultD1DatabaseType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultDeviceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultDeviceType = "device";
-export interface ZoneTagsUpdateResultDevice {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultDeviceTagsMap;
-  type: ZoneTagsUpdateResultDeviceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultDNSRecordTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultDNSRecordType = "dns_record";
-export interface ZoneTagsUpdateResultDNSRecord {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultDNSRecordTagsMap;
-  type: ZoneTagsUpdateResultDNSRecordType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultDurableObjectNamespaceTagsMap = {
-  [key: string]: string | undefined;
-};
-export type ZoneTagsUpdateResultDurableObjectNamespaceType = "durable_object_namespace";
-export interface ZoneTagsUpdateResultDurableObjectNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultDurableObjectNamespaceTagsMap;
-  type: ZoneTagsUpdateResultDurableObjectNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultGatewayListTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultGatewayListType = "gateway_list";
-export interface ZoneTagsUpdateResultGatewayList {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultGatewayListTagsMap;
-  type: ZoneTagsUpdateResultGatewayListType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultGatewayRuleTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultGatewayRuleType = "gateway_rule";
-export interface ZoneTagsUpdateResultGatewayRule {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultGatewayRuleTagsMap;
-  type: ZoneTagsUpdateResultGatewayRuleType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultHealthcheckTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultHealthcheckType = "healthcheck";
-export interface ZoneTagsUpdateResultHealthcheck {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultHealthcheckTagsMap;
-  type: ZoneTagsUpdateResultHealthcheckType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultImageTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultImageType = "image";
-export interface ZoneTagsUpdateResultImage {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultImageTagsMap;
-  type: ZoneTagsUpdateResultImageType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultInfrastructureTargetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultInfrastructureTargetType = "infrastructure_target";
-export interface ZoneTagsUpdateResultInfrastructureTarget {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultInfrastructureTargetTagsMap;
-  type: ZoneTagsUpdateResultInfrastructureTargetType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultKVNamespaceTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultKVNamespaceType = "kv_namespace";
-export interface ZoneTagsUpdateResultKVNamespace {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultKVNamespaceTagsMap;
-  type: ZoneTagsUpdateResultKVNamespaceType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultLoadBalancerTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultLoadBalancerType = "load_balancer";
-export interface ZoneTagsUpdateResultLoadBalancer {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultLoadBalancerTagsMap;
-  type: ZoneTagsUpdateResultLoadBalancerType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultLoadBalancerMonitorTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultLoadBalancerMonitorType = "load_balancer_monitor";
-export interface ZoneTagsUpdateResultLoadBalancerMonitor {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultLoadBalancerMonitorTagsMap;
-  type: ZoneTagsUpdateResultLoadBalancerMonitorType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultLoadBalancerPoolTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultLoadBalancerPoolType = "load_balancer_pool";
-export interface ZoneTagsUpdateResultLoadBalancerPool {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultLoadBalancerPoolTagsMap;
-  type: ZoneTagsUpdateResultLoadBalancerPoolType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultManagedClientCertificateTagsMap = {
-  [key: string]: string | undefined;
-};
-export type ZoneTagsUpdateResultManagedClientCertificateType = "managed_client_certificate";
-export interface ZoneTagsUpdateResultManagedClientCertificate {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultManagedClientCertificateTagsMap;
-  type: ZoneTagsUpdateResultManagedClientCertificateType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultNamespaceWorkerTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultNamespaceWorkerType = "namespace_worker";
-export type ZoneTagsUpdateResultNamespaceWorkerNavigation =
-  AccountTagsGetResultNamespaceWorkerNavigation;
-export interface ZoneTagsUpdateResultNamespaceWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultNamespaceWorkerTagsMap;
-  type: ZoneTagsUpdateResultNamespaceWorkerType;
-  /** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. */
-  navigation?: AccountTagsGetResultNamespaceWorkerNavigation | null | undefined;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultPagesProjectTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultPagesProjectType = "pages_project";
-export interface ZoneTagsUpdateResultPagesProject {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultPagesProjectTagsMap;
-  type: ZoneTagsUpdateResultPagesProjectType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultQueueTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultQueueType = "queue";
-export interface ZoneTagsUpdateResultQueue {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultQueueTagsMap;
-  type: ZoneTagsUpdateResultQueueType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultR2BucketTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultR2BucketType = "r2_bucket";
-export interface ZoneTagsUpdateResultR2Bucket {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultR2BucketTagsMap;
-  type: ZoneTagsUpdateResultR2BucketType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultResourceShareTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultResourceShareType = "resource_share";
-export interface ZoneTagsUpdateResultResourceShare {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultResourceShareTagsMap;
-  type: ZoneTagsUpdateResultResourceShareType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultStreamLiveInputTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultStreamLiveInputType = "stream_live_input";
-export interface ZoneTagsUpdateResultStreamLiveInput {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultStreamLiveInputTagsMap;
-  type: ZoneTagsUpdateResultStreamLiveInputType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultStreamVideoTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultStreamVideoType = "stream_video";
-export interface ZoneTagsUpdateResultStreamVideo {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultStreamVideoTagsMap;
-  type: ZoneTagsUpdateResultStreamVideoType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultVectorizeIndexTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultVectorizeIndexType = "vectorize_index";
-export interface ZoneTagsUpdateResultVectorizeIndex {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultVectorizeIndexTagsMap;
-  type: ZoneTagsUpdateResultVectorizeIndexType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultWorkerTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultWorkerType = "worker";
-export interface ZoneTagsUpdateResultWorker {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultWorkerTagsMap;
-  type: ZoneTagsUpdateResultWorkerType;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultWorkerRouteTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultWorkerRouteType = "worker_route";
-export interface ZoneTagsUpdateResultWorkerRoute {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultWorkerRouteTagsMap;
-  type: ZoneTagsUpdateResultWorkerRouteType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultWorkerVersionTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultWorkerVersionType = "worker_version";
-export interface ZoneTagsUpdateResultWorkerVersion {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultWorkerVersionTagsMap;
-  type: ZoneTagsUpdateResultWorkerVersionType;
-  /** Worker ID is required only for worker_version resources */
-  workerId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultZoneTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultZoneType = "zone";
-export interface ZoneTagsUpdateResultZone {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultZoneTagsMap;
-  type: ZoneTagsUpdateResultZoneType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResultZoneRulesetTagsMap = { [key: string]: string | undefined };
-export type ZoneTagsUpdateResultZoneRulesetType = "zone_ruleset";
-export interface ZoneTagsUpdateResultZoneRuleset {
-  /** Identifies the unique resource. */
-  id: string;
-  /** ETag identifier for optimistic concurrency control. Formatted as "v1:" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations. */
-  etag: string;
-  /** Human-readable name of the resource. */
-  name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
-  tags: ZoneTagsUpdateResultZoneRulesetTagsMap;
-  type: ZoneTagsUpdateResultZoneRulesetType;
-  /** Zone ID is required only for zone-level resources */
-  zoneId: string;
-  /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
-  tagsUpdatedAt?: string | null | undefined;
-}
-export type ZoneTagsUpdateResult =
-  | ZoneTagsUpdateResultAccessApplication
-  | ZoneTagsUpdateResultAccessApplicationPolicy
-  | ZoneTagsUpdateResultAccessGroup
-  | ZoneTagsUpdateResultAccessServiceToken
-  | ZoneTagsUpdateResultAccount
-  | ZoneTagsUpdateResultAccountRuleset
-  | ZoneTagsUpdateResultAIGateway
-  | ZoneTagsUpdateResultAISearchInstance
-  | ZoneTagsUpdateResultAISearchNamespace
-  | ZoneTagsUpdateResultAlertingPolicy
-  | ZoneTagsUpdateResultAlertingWebhook
-  | ZoneTagsUpdateResultAPIGatewayOperation
-  | ZoneTagsUpdateResultAppLibraryApplication
-  | ZoneTagsUpdateResultCloudflaredTunnel
-  | ZoneTagsUpdateResultCustomCertificate
-  | ZoneTagsUpdateResultCustomHostname
-  | ZoneTagsUpdateResultCWSDeployment
-  | ZoneTagsUpdateResultCWSPolicy
-  | ZoneTagsUpdateResultCWSPolicySet
-  | ZoneTagsUpdateResultCWSWorkload
-  | ZoneTagsUpdateResultD1Database
-  | ZoneTagsUpdateResultDevice
-  | ZoneTagsUpdateResultDNSRecord
-  | ZoneTagsUpdateResultDurableObjectNamespace
-  | ZoneTagsUpdateResultGatewayList
-  | ZoneTagsUpdateResultGatewayRule
-  | ZoneTagsUpdateResultHealthcheck
-  | ZoneTagsUpdateResultImage
-  | ZoneTagsUpdateResultInfrastructureTarget
-  | ZoneTagsUpdateResultKVNamespace
-  | ZoneTagsUpdateResultLoadBalancer
-  | ZoneTagsUpdateResultLoadBalancerMonitor
-  | ZoneTagsUpdateResultLoadBalancerPool
-  | ZoneTagsUpdateResultManagedClientCertificate
-  | ZoneTagsUpdateResultNamespaceWorker
-  | ZoneTagsUpdateResultPagesProject
-  | ZoneTagsUpdateResultQueue
-  | ZoneTagsUpdateResultR2Bucket
-  | ZoneTagsUpdateResultResourceShare
-  | ZoneTagsUpdateResultStreamLiveInput
-  | ZoneTagsUpdateResultStreamVideo
-  | ZoneTagsUpdateResultVectorizeIndex
-  | ZoneTagsUpdateResultWorker
-  | ZoneTagsUpdateResultWorkerRoute
-  | ZoneTagsUpdateResultWorkerVersion
-  | ZoneTagsUpdateResultZone
-  | ZoneTagsUpdateResultZoneRuleset;
-export type PutZoneTagResponse = ZoneTagsUpdateResult;
 export type DeleteAccountTagError = Forbidden | CloudflareOpError;
-/** Removes all tags from a specific account-level resource. */
+/** Delete tags from an account-level resource Removes all tags from a specific account-level resource. */
 export const deleteAccountTag: API.OperationMethod<
   DeleteAccountTagRequest,
   DeleteAccountTagResponse,
   DeleteAccountTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteAccountTagRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteAccountTagResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteAccountTagRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteAccountTagResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4404,15 +976,15 @@ export const deleteAccountTag: API.OperationMethod<
 }));
 
 export type DeleteZoneTagError = Forbidden | CloudflareOpError;
-/** Removes all tags from a specific zone-level resource. */
+/** Delete tags from a zone-level resource Removes all tags from a specific zone-level resource. */
 export const deleteZoneTag: API.OperationMethod<
   DeleteZoneTagRequest,
   DeleteZoneTagResponse,
   DeleteZoneTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteZoneTagRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteZoneTagResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteZoneTagRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteZoneTagResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4422,15 +994,15 @@ export const deleteZoneTag: API.OperationMethod<
 }));
 
 export type GetAccountTagError = Forbidden | CloudflareOpError;
-/** Retrieves tags for a specific account-level resource. */
+/** Get tags for an account-level resource Retrieves tags for a specific account-level resource. */
 export const getAccountTag: API.OperationMethod<
   GetAccountTagRequest,
   GetAccountTagResponse,
   GetAccountTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetAccountTagRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<GetAccountTagResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetAccountTagRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<GetAccountTagResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4440,33 +1012,43 @@ export const getAccountTag: API.OperationMethod<
 }));
 
 export type GetSummaryError = CloudflareOpError;
-/** Lists all distinct tag keys and their distinct values across resources in an account. */
-export const getSummary: API.OperationMethod<
+/** List tag key summary Lists all distinct tag keys and their distinct values across resources in an account. */
+export const getSummary: API.PaginatedOperationMethod<
   GetSummaryRequest,
   GetSummaryResponse,
   GetSummaryError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetSummaryRequest>,
-  output: __S(75, __c9, 3) as any as S.Schema<GetSummaryResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSummary",
-}));
+  CloudflareOpContext,
+  ResourceTaggingTagKeySummary
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(80, __c10, 0) as any as S.Schema<GetSummaryRequest>,
+    output: __S(83, __c10, 3) as any as S.Schema<GetSummaryResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetSummary",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type GetZoneTagError = ZoneTagResourceNotFound | Forbidden | CloudflareOpError;
-/** Retrieves tags for a specific zone-level resource. */
+/** Get tags for a zone-level resource Retrieves tags for a specific zone-level resource. */
 export const getZoneTag: API.OperationMethod<
   GetZoneTagRequest,
   GetZoneTagResponse,
   GetZoneTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetZoneTagRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<GetZoneTagResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetZoneTagRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<GetZoneTagResponse>,
   errors: [ZoneTagResourceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4476,7 +1058,7 @@ export const getZoneTag: API.OperationMethod<
 }));
 
 export type ListKeysError = CloudflareOpError;
-/** Lists all distinct tag keys used across resources in an account. */
+/** List tag keys Lists all distinct tag keys used across resources in an account. */
 export const listKeys: API.PaginatedOperationMethod<
   ListKeysRequest,
   ListKeysResponse,
@@ -4485,8 +1067,8 @@ export const listKeys: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListKeysRequest>,
-    output: __S(104, __c13, 0) as any as S.Schema<ListKeysResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListKeysRequest>,
+    output: __S(112, __c14, 0) as any as S.Schema<ListKeysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4504,17 +1086,17 @@ export const listKeys: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListResourceTaggingsError = CloudflareOpError;
-/** Lists all tagged resources for an account. */
+/** List tagged resources Lists all tagged resources for an account. */
 export const listResourceTaggings: API.PaginatedOperationMethod<
   ListResourceTaggingsRequest,
   ListResourceTaggingsResponse,
   ListResourceTaggingsError,
   CloudflareOpContext,
-  ListResultItem
+  ResourceTaggingTaggedResourceObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(113, __c14, 1) as any as S.Schema<ListResourceTaggingsRequest>,
-    output: __S(115, __c14, 3) as any as S.Schema<ListResourceTaggingsResponse>,
+    input: __S(121, __c15, 1) as any as S.Schema<ListResourceTaggingsRequest>,
+    output: __S(123, __c15, 3) as any as S.Schema<ListResourceTaggingsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4532,7 +1114,7 @@ export const listResourceTaggings: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListValuesError = CloudflareOpError;
-/** Lists all distinct values for a given tag key, optionally filtered by resource type. */
+/** List tag values Lists all distinct values for a given tag key, optionally filtered by resource type. */
 export const listValues: API.PaginatedOperationMethod<
   ListValuesRequest,
   ListValuesResponse,
@@ -4541,8 +1123,8 @@ export const listValues: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<ListValuesRequest>,
-    output: __S(104, __c13, 0) as any as S.Schema<ListValuesResponse>,
+    input: __S(8, __c1, 0) as any as S.Schema<ListValuesRequest>,
+    output: __S(112, __c14, 0) as any as S.Schema<ListValuesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4560,15 +1142,15 @@ export const listValues: API.PaginatedOperationMethod<
 ) as any;
 
 export type PutAccountTagError = Forbidden | TagPreconditionFailed | CloudflareOpError;
-/** Creates or updates tags for a specific account-level resource. Replaces all existing tags for the resource. */
+/** Set tags for an account-level resource Creates or updates tags for a specific account-level resource. Replaces all existing tags for the resource. */
 export const putAccountTag: API.OperationMethod<
   PutAccountTagRequest,
   PutAccountTagResponse,
   PutAccountTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<PutAccountTagRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<PutAccountTagResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<PutAccountTagRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<PutAccountTagResponse>,
   errors: [Forbidden, TagPreconditionFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4582,15 +1164,15 @@ export type PutZoneTagError =
   | Forbidden
   | TagPreconditionFailed
   | CloudflareOpError;
-/** Creates or updates tags for a specific zone-level resource. Replaces all existing tags for the resource. */
+/** Set tags for a zone-level resource Creates or updates tags for a specific zone-level resource. Replaces all existing tags for the resource. */
 export const putZoneTag: API.OperationMethod<
   PutZoneTagRequest,
   PutZoneTagResponse,
   PutZoneTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<PutZoneTagRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<PutZoneTagResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<PutZoneTagRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<PutZoneTagResponse>,
   errors: [ZoneTagResourceNotFound, Forbidden, TagPreconditionFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4605,10 +1187,40 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pointer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceTaggingMessagesItemSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.String.pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "ResourceTaggingMessagesItem" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(2, __c0, 2),
+          messages: __S(2, __c0, 2),
+          result: S.NullOr(S.Unknown),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "ResourceTaggingApiResponseCommonFailure" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           tagKey: S.String.pipe(T.Label("tag_key")),
-          cursor: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -4621,16 +1233,16 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ListValuesRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          resourceId: S.String.pipe(T.Body("resource_id")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
+          resourceId: S.optional(S.String.pipe(T.Body("resource_id"))),
+          resourceType: S.optional(S.String.pipe(T.Body("resource_type"))),
           workerId: S.optional(S.String.pipe(T.Body("worker_id"))),
-          tags: S.optional(__S(64, __c8, 0)),
+          tags: S.optional(__S(72, __c9, 0)),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/tags", code: 200 }))
@@ -4638,15 +1250,15 @@ function __c1(j: number): any {
       ).annotate({ identifier: "PutAccountTagRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          resourceId: S.String.pipe(T.Body("resource_id")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          tags: S.optional(__S(64, __c8, 0)),
+          resourceId: S.optional(S.String.pipe(T.Body("resource_id"))),
+          resourceType: S.optional(S.String.pipe(T.Body("resource_type"))),
+          tags: S.optional(__S(72, __c9, 0)),
           accessApplicationId: S.optional(S.String.pipe(T.Body("access_application_id"))),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         })
@@ -4655,7 +1267,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PutZoneTagRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4671,7 +1283,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteAccountTagRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -4679,7 +1291,7 @@ function __c4(j: number): any {
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4695,7 +1307,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteZoneTagRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4710,54 +1322,54 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetAccountTagRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(71, __c8, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(79, __c9, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAccountTagResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          etag: S.String,
-          name: S.String,
-          tags: __S(64, __c8, 0),
           type: S.String,
+          etag: S.String,
+          id: S.String,
+          name: S.String,
+          tags: __S(72, __c9, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
         }),
-      ).annotate({ identifier: "AccountTagsGetResultAccessApplication" });
+      ).annotate({ identifier: "ResourceTaggingTaggedResourceObjectAccessApplication" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          type: S.String,
           accessApplicationId: S.String.pipe(T.Body("access_application_id")),
           etag: S.String,
+          id: S.String,
           name: S.String,
-          tags: __S(64, __c8, 0),
-          type: S.String,
-          zoneId: S.String.pipe(T.Body("zone_id")),
+          tags: __S(72, __c9, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+          zoneId: S.String.pipe(T.Body("zone_id")),
         }),
-      ).annotate({ identifier: "AccountTagsGetResultAccessApplicationPolicy" });
+      ).annotate({ identifier: "ResourceTaggingTaggedResourceObjectAccessApplicationPolicy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          etag: S.String,
-          name: S.String,
-          tags: __S(64, __c8, 0),
           type: S.String,
-          zoneId: S.String.pipe(T.Body("zone_id")),
+          etag: S.String,
+          id: S.String,
+          name: S.String,
+          tags: __S(72, __c9, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+          zoneId: S.String.pipe(T.Body("zone_id")),
         }),
-      ).annotate({ identifier: "AccountTagsGetResultAPIGatewayOperation" });
+      ).annotate({ identifier: "ResourceTaggingTaggedResourceObjectApiGatewayOperation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4765,84 +1377,84 @@ function __c8(j: number): any {
           namespaceName: S.String.pipe(T.Body("namespace_name")),
           scriptName: S.String.pipe(T.Body("script_name")),
         }),
-      ).annotate({ identifier: "AccountTagsGetResultNamespaceWorkerNavigation" });
+      ).annotate({ identifier: "ResourceTaggingNamespaceWorkerNavigation" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          etag: S.String,
-          name: S.String,
-          tags: __S(64, __c8, 0),
+          navigation: S.optional(S.NullOr(__S(76, __c9, 4))),
           type: S.String,
-          navigation: S.optional(S.NullOr(__S(68, __c8, 4))),
+          etag: S.String,
+          id: S.String,
+          name: S.String,
+          tags: __S(72, __c9, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
         }),
-      ).annotate({ identifier: "AccountTagsGetResultNamespaceWorker" });
+      ).annotate({ identifier: "ResourceTaggingTaggedResourceObjectNamespaceWorker" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          etag: S.String,
-          name: S.String,
-          tags: __S(64, __c8, 0),
           type: S.String,
-          workerId: S.String.pipe(T.Body("worker_id")),
+          etag: S.String,
+          id: S.String,
+          name: S.String,
+          tags: __S(72, __c9, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+          workerId: S.String.pipe(T.Body("worker_id")),
         }),
-      ).annotate({ identifier: "AccountTagsGetResultWorkerVersion" });
+      ).annotate({ identifier: "ResourceTaggingTaggedResourceObjectWorkerVersion" });
     case 7:
       return S.Union([
-        __S(65, __c8, 1),
-        __S(66, __c8, 2),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(67, __c8, 3),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(69, __c8, 5),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(65, __c8, 1),
-        __S(67, __c8, 3),
-        __S(70, __c8, 6),
-        __S(67, __c8, 3),
-        __S(67, __c8, 3),
+        __S(73, __c9, 1),
+        __S(74, __c9, 2),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(75, __c9, 3),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(77, __c9, 5),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(73, __c9, 1),
+        __S(75, __c9, 3),
+        __S(78, __c9, 6),
+        __S(75, __c9, 3),
+        __S(75, __c9, 3),
       ]);
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4857,24 +1469,27 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          values: __S(80, __c10, 0),
+          values: __S(88, __c11, 0),
         }),
-      ).annotate({ identifier: "GetSummaryResultItem" });
+      ).annotate({ identifier: "ResourceTaggingTagKeySummary" });
     case 2:
-      return S.Array(__S(73, __c9, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
-        __S(74, __c9, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(82, __c10, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSummaryResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4889,7 +1504,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetZoneTagRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4902,18 +1517,18 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ListKeysRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(80, __c10, 0).pipe(T.EnvelopePayload()),
+          result: __S(88, __c11, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListKeysResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -4921,23 +1536,23 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(__S(80, __c10, 0).pipe(T.Query())),
-          caseInsensitive: S.optional(S.Boolean.pipe(T.Query("case_insensitive"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
           includeNavigation: S.optional(S.Boolean.pipe(T.Query("include_navigation"))),
+          type: S.optional(__S(120, __c15, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(80, __c10, 0).pipe(T.Query())),
-          type: S.optional(__S(112, __c14, 0).pipe(T.Query())),
+          id: S.optional(__S(88, __c11, 0).pipe(T.Query())),
+          caseInsensitive: S.optional(S.Boolean.pipe(T.Query("case_insensitive"))),
+          tag: S.optional(__S(88, __c11, 0).pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/tags/resources", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourceTaggingsRequest" });
     case 2:
-      return S.Array(__S(71, __c8, 7));
+      return S.Array(__S(79, __c9, 7));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(114, __c14, 2).pipe(T.EnvelopePayload()),
+          result: __S(122, __c15, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourceTaggingsResponse" });

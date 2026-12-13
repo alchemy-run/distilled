@@ -2,24 +2,9 @@
   "description": "Align addressing#PrefixesAdvertisementStatusEdit with distilled cloudflare/addressing patchPrefixAdvertisementStatus",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesAdvertisementStatusEdit",
-      "path": "/shapes/com.cloudflare.addressing#PatchPrefixAdvertisementStatus"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesAdvertisementStatusEditRequest",
-      "path": "/shapes/com.cloudflare.addressing#PatchPrefixAdvertisementStatusRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.addressing#PatchPrefixAdvertisementStatus/input/target",
       "value": "com.cloudflare.addressing#PatchPrefixAdvertisementStatusRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesAdvertisementStatusEditResponse",
-      "path": "/shapes/com.cloudflare.addressing#PatchPrefixAdvertisementStatusResponse"
     },
     {
       "op": "replace",

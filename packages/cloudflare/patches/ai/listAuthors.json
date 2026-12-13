@@ -2,24 +2,9 @@
   "description": "Align ai#AuthorsList with distilled cloudflare/ai listAuthors",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai#AuthorsList",
-      "path": "/shapes/com.cloudflare.ai#ListAuthors"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai#AuthorsListRequest",
-      "path": "/shapes/com.cloudflare.ai#ListAuthorsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai#ListAuthors/input/target",
       "value": "com.cloudflare.ai#ListAuthorsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai#AuthorsListResponse",
-      "path": "/shapes/com.cloudflare.ai#ListAuthorsResponse"
     },
     {
       "op": "replace",

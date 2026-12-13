@@ -2,24 +2,9 @@
   "description": "Align accounts#TokensValueUpdate with distilled cloudflare/accounts putTokenValue",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.accounts#TokensValueUpdate",
-      "path": "/shapes/com.cloudflare.accounts#PutTokenValue"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.accounts#TokensValueUpdateRequest",
-      "path": "/shapes/com.cloudflare.accounts#PutTokenValueRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.accounts#PutTokenValue/input/target",
       "value": "com.cloudflare.accounts#PutTokenValueRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.accounts#TokensValueUpdateResponse",
-      "path": "/shapes/com.cloudflare.accounts#PutTokenValueResponse"
     },
     {
       "op": "replace",

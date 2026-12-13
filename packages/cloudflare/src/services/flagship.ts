@@ -48,7 +48,9 @@ export class FlagshipAppNotFound
     /*@__PURE__*/ S.TaggedError<FlagshipAppNotFound>()("FlagshipAppNotFound", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "App not found" } }],
@@ -56,7 +58,7 @@ export class FlagshipAppNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: FlagshipError | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -82,7 +84,9 @@ export class FlagshipFlagNotFound
     /*@__PURE__*/ S.TaggedError<FlagshipFlagNotFound>()("FlagshipFlagNotFound", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "Flag not found" } }],
@@ -90,7 +94,7 @@ export class FlagshipFlagNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: FlagshipError | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -100,48 +104,20 @@ export interface CreateAppRequest {
   /** Name of the Flagship app (1-64 letters, numbers, hyphens, or underscores). */
   name: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAppResponse {
-  id: string;
   createdAt: string;
+  id: string;
   name: string;
   updatedAt: string;
   /** Email of the actor who last modified the app, or `unknown` when unavailable. */
   updatedBy: string;
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase3Map = {
-  [key: string]: unknown | undefined;
+export type CreateAppFlagRequestMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+export type CreateAppFlagRequestMetadataMap = {
+  [key: string]: CreateAppFlagRequestMetadataValue | undefined;
 };
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
+export type FlagshipBaseConditionOperator =
   | "equals"
   | "not_equals"
   | "greater_than"
@@ -155,241 +131,76 @@ export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditio
   | "not_in"
   | "has"
   | "not_has";
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
+export type FlagshipJsonValueCase3Map = { [key: string]: FlagshipJsonValue | undefined };
+export type FlagshipJsonValueCase4List = Array<FlagshipJsonValue>;
+export type FlagshipJsonValue =
   | string
   | number
   | boolean
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
+  | FlagshipJsonValueCase3Map
+  | FlagshipJsonValueCase4List;
+export interface FlagshipBaseCondition {
   attribute: string;
-  operator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
+  operator: FlagshipBaseConditionOperator | (string & {});
+  value: FlagshipJsonValue;
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
+export type FlagshipLogicalCondition4ClausesList = Array<FlagshipBaseCondition>;
+export type FlagshipLogicalCondition4LogicalOperator = "AND" | "OR";
+export interface FlagshipLogicalCondition4 {
+  clauses: FlagshipLogicalCondition4ClausesList;
+  logicalOperator: FlagshipLogicalCondition4LogicalOperator | (string & {});
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
+export type FlagshipCondition4 = FlagshipBaseCondition | FlagshipLogicalCondition4;
+export type FlagshipLogicalCondition3ClausesList = Array<FlagshipCondition4>;
+export type FlagshipLogicalCondition3LogicalOperator = "AND" | "OR";
+export interface FlagshipLogicalCondition3 {
+  clauses: FlagshipLogicalCondition3ClausesList;
+  logicalOperator: FlagshipLogicalCondition3LogicalOperator | (string & {});
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
+export type FlagshipCondition3 = FlagshipBaseCondition | FlagshipLogicalCondition3;
+export type FlagshipLogicalCondition2ClausesList = Array<FlagshipCondition3>;
+export type FlagshipLogicalCondition2LogicalOperator = "AND" | "OR";
+export interface FlagshipLogicalCondition2 {
+  clauses: FlagshipLogicalCondition2ClausesList;
+  logicalOperator: FlagshipLogicalCondition2LogicalOperator | (string & {});
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator
-    | (string & {});
-  value: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
+export type FlagshipCondition2 = FlagshipBaseCondition | FlagshipLogicalCondition2;
+export type FlagshipLogicalCondition1ClausesList = Array<FlagshipCondition2>;
+export type FlagshipLogicalCondition1LogicalOperator = "AND" | "OR";
+export interface FlagshipLogicalCondition1 {
+  clauses: FlagshipLogicalCondition1ClausesList;
+  logicalOperator: FlagshipLogicalCondition1LogicalOperator | (string & {});
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator
-    | (string & {});
+export type FlagshipCondition1 = FlagshipBaseCondition | FlagshipLogicalCondition1;
+export type FlagshipLogicalConditionClausesList = Array<FlagshipCondition1>;
+export type FlagshipLogicalConditionLogicalOperator = "AND" | "OR";
+export interface FlagshipLogicalCondition {
+  clauses: FlagshipLogicalConditionClausesList;
+  logicalOperator: FlagshipLogicalConditionLogicalOperator | (string & {});
 }
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator:
-    | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator
-    | (string & {});
-}
-export type AppsFlagsCreateRequestRulesItemConditionsItem =
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsCreateRequestRulesItemConditionsList =
-  Array<AppsFlagsCreateRequestRulesItemConditionsItem>;
-export interface AppsFlagsCreateRequestRulesItemRollout {
+export type FlagshipCondition = FlagshipBaseCondition | FlagshipLogicalCondition;
+/** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
+export type FlagshipRuleConditionsList = Array<FlagshipCondition>;
+export interface FlagshipRuleRollout {
+  /** Context attribute used for sticky bucketing. Defaults to `targetingKey`. If absent at evaluation time, bucketing is random per request. */
+  attribute?: string | null | undefined;
   /** Percentage of matching traffic (0-100, up to 2 decimal places) served this variation. For multi-way splits, use cumulative upper bounds across rules (e.g. 30, 70, 100). */
   percentage: number;
-  /** Context attribute used for sticky bucketing. Defaults to `targetingKey`. If absent at evaluation time, bucketing is random per request. */
-  attribute?: string | undefined;
 }
-export interface AppsFlagsCreateRequestRulesItem {
+export interface FlagshipRule {
   /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsCreateRequestRulesItemConditionsList;
+  conditions: FlagshipRuleConditionsList;
   /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
   priority: number;
+  rollout?: FlagshipRuleRollout | null | undefined;
   /** Variation the API serves when this rule matches. Must be a key in `variations`. */
   serveVariation: string;
-  rollout?: AppsFlagsCreateRequestRulesItemRollout | undefined;
 }
-export type AppsFlagsCreateRequestRulesList = Array<AppsFlagsCreateRequestRulesItem>;
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type CreateAppFlagRequestRulesList = Array<FlagshipRule>;
+/** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+export type CreateAppFlagRequestType = "boolean" | "string" | "number" | "json";
 export type UntypedVariationsMap = { [key: string]: unknown | undefined };
-export type AppsFlagsCreateRequestMetadataValue = string | number | boolean;
-export type AppsFlagsCreateRequestMetadataMap = {
-  [key: string]: AppsFlagsCreateRequestMetadataValue | undefined;
-};
-export type AppsFlagsCreateRequestType = "boolean" | "string" | "number" | "json";
 export interface CreateAppFlagRequest {
   /** Cloudflare account ID that owns the Flagship app. */
   accountId: string;
@@ -397,299 +208,49 @@ export interface CreateAppFlagRequest {
   appId: string;
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled: boolean;
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
+  /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+  metadata?: CreateAppFlagRequestMetadataMap | null | undefined;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsCreateRequestRulesList;
+  rules: CreateAppFlagRequestRulesList;
+  /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+  type?: CreateAppFlagRequestType | (string & {}) | undefined;
   /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
   variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | undefined;
-  /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
-  metadata?: AppsFlagsCreateRequestMetadataMap | undefined;
-  /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
-  type?: AppsFlagsCreateRequestType | (string & {}) | undefined;
 }
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase3Map = {
-  [key: string]: unknown | undefined;
+export type CreateAppFlagResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type CreateAppFlagResponseMetadataMap = {
+  [key: string]: CreateAppFlagResponseMetadataValue | undefined;
 };
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsCreateResponseRulesItemConditionsItem =
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsCreateResponseRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsCreateResponseRulesItemConditionsList =
-  Array<AppsFlagsCreateResponseRulesItemConditionsItem>;
-export interface AppsFlagsCreateResponseRulesItemRollout {
-  /** Percentage of matching traffic (0-100, up to 2 decimal places) served this variation. For multi-way splits, use cumulative upper bounds across rules (e.g. 30, 70, 100). */
-  percentage: number;
-  /** Context attribute used for sticky bucketing. Defaults to `targetingKey`. If absent at evaluation time, bucketing is random per request. */
-  attribute?: string | null | undefined;
-}
-export interface AppsFlagsCreateResponseRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsCreateResponseRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsCreateResponseRulesList = Array<AppsFlagsCreateResponseRulesItem>;
-export type AppsFlagsCreateResponseType = "boolean" | "string" | "number" | "json";
-export type AppsFlagsCreateResponseMetadataValue = string | number | boolean;
-export type AppsFlagsCreateResponseMetadataMap = {
-  [key: string]: AppsFlagsCreateResponseMetadataValue | undefined;
-};
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type CreateAppFlagResponseRulesList = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type CreateAppFlagResponseType = "boolean" | "string" | "number" | "json";
 export interface CreateAppFlagResponse {
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled: boolean;
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsCreateResponseRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsCreateResponseType;
-  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsCreateResponseMetadataMap | null | undefined;
+  metadata?: CreateAppFlagResponseMetadataMap | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: CreateAppFlagResponseRulesList;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: CreateAppFlagResponseType;
   updatedAt?: string | null | undefined;
   updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
 }
 export interface DeleteAppRequest {
   /** Cloudflare account ID that owns the Flagship app. */
@@ -697,7 +258,6 @@ export interface DeleteAppRequest {
   /** Flagship app ID returned when the app was created. */
   appId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteAppResponse {
   id: string;
 }
@@ -709,7 +269,6 @@ export interface DeleteAppFlagRequest {
   /** Case-sensitive key identifying the flag within the app. */
   flagKey: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteAppFlagResponse {
   key: string;
 }
@@ -719,10 +278,9 @@ export interface GetAppRequest {
   /** Flagship app ID returned when the app was created. */
   appId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAppResponse {
-  id: string;
   createdAt: string;
+  id: string;
   name: string;
   updatedAt: string;
   /** Email of the actor who last modified the app, or `unknown` when unavailable. */
@@ -738,35 +296,28 @@ export interface GetAppEvaluateRequest {
   /** Context targeting key (per OpenFeature spec); used for percentage rollout bucketing. */
   targetingKey?: string | undefined;
 }
-export type AppsEvaluateGetResponseReason =
+export type FlagshipEvaluationResultMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type FlagshipEvaluationResultMetadataMap = {
+  [key: string]: FlagshipEvaluationResultMetadataValue | undefined;
+};
+/** Reason the evaluator selected this variation. */
+export type FlagshipEvaluationResultReason =
   | "STATIC"
   | "TARGETING_MATCH"
   | "DEFAULT"
   | "DISABLED"
   | "SPLIT";
-export type AppsEvaluateGetResponseMetadataValue = string | number | boolean;
-export type AppsEvaluateGetResponseMetadataMap = {
-  [key: string]: AppsEvaluateGetResponseMetadataValue | undefined;
-};
-export type AppsEvaluateGetResponseValueCase3Map = { [key: string]: unknown | undefined };
-export type AppsEvaluateGetResponseValueCase4List = Array<unknown>;
-export type AppsEvaluateGetResponseValue =
-  | string
-  | number
-  | boolean
-  | AppsEvaluateGetResponseValueCase3Map
-  | AppsEvaluateGetResponseValueCase4List;
-/** Raw response payload (operation does not use the standard v4 result envelope). */
-export interface GetAppEvaluateResponse {
+export interface FlagshipEvaluationResult {
   /** Key of the evaluated flag. */
   flagKey: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: FlagshipEvaluationResultMetadataMap | null | undefined;
   /** Reason the evaluator selected this variation. */
-  reason: AppsEvaluateGetResponseReason;
+  reason: FlagshipEvaluationResultReason;
+  value?: FlagshipJsonValue | null | undefined;
   /** Name of the variation that supplied the resolved value. */
   variant: string;
-  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsEvaluateGetResponseMetadataMap | null | undefined;
-  value?: AppsEvaluateGetResponseValue | null | undefined;
 }
 export interface GetAppFlagRequest {
   /** Cloudflare account ID that owns the Flagship app. */
@@ -776,279 +327,34 @@ export interface GetAppFlagRequest {
   /** Case-sensitive key identifying the flag within the app. */
   flagKey: string;
 }
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionValueCase3Map = {
-  [key: string]: unknown | undefined;
+export type GetAppFlagResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type GetAppFlagResponseMetadataMap = {
+  [key: string]: GetAppFlagResponseMetadataValue | undefined;
 };
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsGetResponseRulesItemConditionsItem =
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsGetResponseRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsGetResponseRulesItemConditionsList =
-  Array<AppsFlagsGetResponseRulesItemConditionsItem>;
-export type AppsFlagsGetResponseRulesItemRollout = AppsFlagsCreateResponseRulesItemRollout;
-export interface AppsFlagsGetResponseRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsGetResponseRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsGetResponseRulesList = Array<AppsFlagsGetResponseRulesItem>;
-export type AppsFlagsGetResponseType = "boolean" | "string" | "number" | "json";
-export type AppsFlagsGetResponseMetadataValue = string | number | boolean;
-export type AppsFlagsGetResponseMetadataMap = {
-  [key: string]: AppsFlagsGetResponseMetadataValue | undefined;
-};
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type GetAppFlagResponseRulesList = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type GetAppFlagResponseType = "boolean" | "string" | "number" | "json";
 export interface GetAppFlagResponse {
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled: boolean;
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsGetResponseRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsGetResponseType;
-  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsGetResponseMetadataMap | null | undefined;
+  metadata?: GetAppFlagResponseMetadataMap | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: GetAppFlagResponseRulesList;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: GetAppFlagResponseType;
   updatedAt?: string | null | undefined;
   updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
 }
 export interface ListAppFlagChangelogsRequest {
   /** Cloudflare account ID that owns the Flagship app. */
@@ -1057,899 +363,71 @@ export interface ListAppFlagChangelogsRequest {
   appId: string;
   /** Case-sensitive key identifying the flag within the app. */
   flagKey: string;
-  /** Pagination cursor from a previous response. */
-  cursor?: string | undefined;
   /** Max items to return (1-200). */
   limit?: number | undefined;
+  /** Pagination cursor from a previous response. */
+  cursor?: string | undefined;
 }
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItem =
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterRulesItemRollout =
-  AppsFlagsCreateResponseRulesItemRollout;
-export interface AppsFlagsChangelogListResultItemCase0AfterRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsChangelogListResultItemCase0AfterRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsChangelogListResultItemCase0AfterRulesList =
-  Array<AppsFlagsChangelogListResultItemCase0AfterRulesItem>;
-export type AppsFlagsChangelogListResultItemCase0AfterType =
-  | "boolean"
-  | "string"
-  | "number"
-  | "json";
-export type AppsFlagsChangelogListResultItemCase0AfterMetadataValue = string | number | boolean;
-export type AppsFlagsChangelogListResultItemCase0AfterMetadataMap = {
-  [key: string]: AppsFlagsChangelogListResultItemCase0AfterMetadataValue | undefined;
-};
-export interface AppsFlagsChangelogListResultItemCase0After {
+export type FlagshipFlagMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type FlagshipFlagMetadataMap = { [key: string]: FlagshipFlagMetadataValue | undefined };
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type FlagshipFlagRulesList = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type FlagshipFlagType = "boolean" | "string" | "number" | "json";
+export interface FlagshipFlag {
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled: boolean;
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsChangelogListResultItemCase0AfterRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsChangelogListResultItemCase0AfterType;
-  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsChangelogListResultItemCase0AfterMetadataMap | null | undefined;
+  metadata?: FlagshipFlagMetadataMap | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: FlagshipFlagRulesList;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: FlagshipFlagType;
   updatedAt?: string | null | undefined;
   updatedBy?: string | null | undefined;
-}
-export type AppsFlagsChangelogListResultItemCase0Event = "create";
-export interface AppsFlagsChangelogListResultItemCase0 {
-  after: AppsFlagsChangelogListResultItemCase0After;
-  event: AppsFlagsChangelogListResultItemCase0Event;
-  flagKey: string;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItem =
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterRulesItemRollout =
-  AppsFlagsCreateResponseRulesItemRollout;
-export interface AppsFlagsChangelogListResultItemCase1AfterRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsChangelogListResultItemCase1AfterRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsChangelogListResultItemCase1AfterRulesList =
-  Array<AppsFlagsChangelogListResultItemCase1AfterRulesItem>;
-export type AppsFlagsChangelogListResultItemCase1AfterType =
-  | "boolean"
-  | "string"
-  | "number"
-  | "json";
-export type AppsFlagsChangelogListResultItemCase1AfterMetadataValue = string | number | boolean;
-export type AppsFlagsChangelogListResultItemCase1AfterMetadataMap = {
-  [key: string]: AppsFlagsChangelogListResultItemCase1AfterMetadataValue | undefined;
-};
-export interface AppsFlagsChangelogListResultItemCase1After {
-  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
-  defaultVariation: string;
-  /** When false, the flag bypasses all rules and always serves `default_variation`. */
-  enabled: boolean;
-  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
-  key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsChangelogListResultItemCase1AfterRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsChangelogListResultItemCase1AfterType;
   /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
   variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
-  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsChangelogListResultItemCase1AfterMetadataMap | null | undefined;
-  updatedAt?: string | null | undefined;
-  updatedBy?: string | null | undefined;
 }
-export type AppsFlagsChangelogListResultItemCase1Event = "delete";
-export interface AppsFlagsChangelogListResultItemCase1 {
-  after: AppsFlagsChangelogListResultItemCase1After;
-  event: AppsFlagsChangelogListResultItemCase1Event;
+export type FlagshipChangelogEntryCase0Event = "create";
+export interface FlagshipChangelogEntryCase0 {
+  after: FlagshipFlag;
+  event: FlagshipChangelogEntryCase0Event;
   flagKey: string;
 }
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItem =
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterRulesItemRollout =
-  AppsFlagsCreateResponseRulesItemRollout;
-export interface AppsFlagsChangelogListResultItemCase2AfterRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsChangelogListResultItemCase2AfterRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsChangelogListResultItemCase2AfterRulesList =
-  Array<AppsFlagsChangelogListResultItemCase2AfterRulesItem>;
-export type AppsFlagsChangelogListResultItemCase2AfterType =
-  | "boolean"
-  | "string"
-  | "number"
-  | "json";
-export type AppsFlagsChangelogListResultItemCase2AfterMetadataValue = string | number | boolean;
-export type AppsFlagsChangelogListResultItemCase2AfterMetadataMap = {
-  [key: string]: AppsFlagsChangelogListResultItemCase2AfterMetadataValue | undefined;
-};
-export interface AppsFlagsChangelogListResultItemCase2After {
-  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
-  defaultVariation: string;
-  /** When false, the flag bypasses all rules and always serves `default_variation`. */
-  enabled: boolean;
-  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
-  key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsChangelogListResultItemCase2AfterRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsChangelogListResultItemCase2AfterType;
-  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
-  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsChangelogListResultItemCase2AfterMetadataMap | null | undefined;
-  updatedAt?: string | null | undefined;
-  updatedBy?: string | null | undefined;
-}
-export type AppsFlagsChangelogListResultItemCase2DiffValueFromCase3Map = {
-  [key: string]: unknown | undefined;
-};
-export type AppsFlagsChangelogListResultItemCase2DiffValueFromCase4List = Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2DiffValueFrom =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2DiffValueFromCase3Map
-  | AppsFlagsChangelogListResultItemCase2DiffValueFromCase4List;
-export type AppsFlagsChangelogListResultItemCase2DiffValueToCase3Map = {
-  [key: string]: unknown | undefined;
-};
-export type AppsFlagsChangelogListResultItemCase2DiffValueToCase4List = Array<unknown>;
-export type AppsFlagsChangelogListResultItemCase2DiffValueTo =
-  | string
-  | number
-  | boolean
-  | AppsFlagsChangelogListResultItemCase2DiffValueToCase3Map
-  | AppsFlagsChangelogListResultItemCase2DiffValueToCase4List;
-export interface AppsFlagsChangelogListResultItemCase2DiffValue {
-  from?: AppsFlagsChangelogListResultItemCase2DiffValueFrom | null | undefined;
-  to?: AppsFlagsChangelogListResultItemCase2DiffValueTo | null | undefined;
-}
-export type AppsFlagsChangelogListResultItemCase2DiffMap = {
-  [key: string]: AppsFlagsChangelogListResultItemCase2DiffValue | undefined;
-};
-export type AppsFlagsChangelogListResultItemCase2Event = "update";
-export interface AppsFlagsChangelogListResultItemCase2 {
-  after: AppsFlagsChangelogListResultItemCase2After;
-  diff: AppsFlagsChangelogListResultItemCase2DiffMap;
-  event: AppsFlagsChangelogListResultItemCase2Event;
+export type FlagshipChangelogEntryCase1Event = "delete";
+export interface FlagshipChangelogEntryCase1 {
+  after: FlagshipFlag;
+  event: FlagshipChangelogEntryCase1Event;
   flagKey: string;
 }
-export type AppsFlagsChangelogListResultItem =
-  | AppsFlagsChangelogListResultItemCase0
-  | AppsFlagsChangelogListResultItemCase1
-  | AppsFlagsChangelogListResultItemCase2;
-export type AppsFlagsChangelogListResultList = Array<AppsFlagsChangelogListResultItem>;
+export interface FlagshipChangelogEntryCase2DiffValue {
+  from?: FlagshipJsonValue | null | undefined;
+  to?: FlagshipJsonValue | null | undefined;
+}
+export type FlagshipChangelogEntryCase2DiffMap = {
+  [key: string]: FlagshipChangelogEntryCase2DiffValue | undefined;
+};
+export type FlagshipChangelogEntryCase2Event = "update";
+export interface FlagshipChangelogEntryCase2 {
+  after: FlagshipFlag;
+  diff: FlagshipChangelogEntryCase2DiffMap;
+  event: FlagshipChangelogEntryCase2Event;
+  flagKey: string;
+}
+export type FlagshipChangelogEntry =
+  | FlagshipChangelogEntryCase0
+  | FlagshipChangelogEntryCase1
+  | FlagshipChangelogEntryCase2;
+export type FlagshipChangelogPage = Array<FlagshipChangelogEntry>;
 export interface ListAppFlagChangelogsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AppsFlagsChangelogListResultList;
+  result: FlagshipChangelogPage;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1958,288 +436,14 @@ export interface ListAppFlagsRequest {
   accountId: string;
   /** Flagship app ID returned when the app was created. */
   appId: string;
-  /** Pagination cursor from a previous response. */
-  cursor?: string | undefined;
   /** Max items to return (1-200). */
   limit?: number | undefined;
+  /** Pagination cursor from a previous response. */
+  cursor?: string | undefined;
 }
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionValueCase3Map = {
-  [key: string]: unknown | undefined;
-};
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsListResultItemRulesItemConditionsItem =
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsListResultItemRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsListResultItemRulesItemConditionsList =
-  Array<AppsFlagsListResultItemRulesItemConditionsItem>;
-export type AppsFlagsListResultItemRulesItemRollout = AppsFlagsCreateResponseRulesItemRollout;
-export interface AppsFlagsListResultItemRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsListResultItemRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsListResultItemRulesList = Array<AppsFlagsListResultItemRulesItem>;
-export type AppsFlagsListResultItemType = "boolean" | "string" | "number" | "json";
-export type AppsFlagsListResultItemMetadataValue = string | number | boolean;
-export type AppsFlagsListResultItemMetadataMap = {
-  [key: string]: AppsFlagsListResultItemMetadataValue | undefined;
-};
-export interface AppsFlagsListResultItem {
-  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
-  defaultVariation: string;
-  /** When false, the flag bypasses all rules and always serves `default_variation`. */
-  enabled: boolean;
-  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
-  key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsListResultItemRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsListResultItemType;
-  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
-  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsListResultItemMetadataMap | null | undefined;
-  updatedAt?: string | null | undefined;
-  updatedBy?: string | null | undefined;
-}
-export type AppsFlagsListResultList = Array<AppsFlagsListResultItem>;
+export type FlagshipFlagsPage = Array<FlagshipFlag>;
 export interface ListAppFlagsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AppsFlagsListResultList;
+  result: FlagshipFlagsPage;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -2247,18 +451,17 @@ export interface ListAppsRequest {
   /** Cloudflare account ID that owns the Flagship app. */
   accountId: string;
 }
-export interface AppsListResultItem {
-  id: string;
+export interface FlagshipApp {
   createdAt: string;
+  id: string;
   name: string;
   updatedAt: string;
   /** Email of the actor who last modified the app, or `unknown` when unavailable. */
   updatedBy: string;
 }
-export type AppsListResultList = Array<AppsListResultItem>;
+export type ListAppsResponseBodyList = Array<FlagshipApp>;
 export interface ListAppsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AppsListResultList;
+  result: ListAppsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -2270,290 +473,23 @@ export interface UpdateAppRequest {
   /** Name of the Flagship app (1-64 letters, numbers, hyphens, or underscores). */
   name?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateAppResponse {
-  id: string;
   createdAt: string;
+  id: string;
   name: string;
   updatedAt: string;
   /** Email of the actor who last modified the app, or `unknown` when unavailable. */
   updatedBy: string;
 }
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase3Map = {
-  [key: string]: unknown | undefined;
+export type UpdateAppFlagRequestMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+export type UpdateAppFlagRequestMetadataMap = {
+  [key: string]: UpdateAppFlagRequestMetadataValue | undefined;
 };
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator
-    | (string & {});
-  value: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator
-    | (string & {});
-  value: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator
-    | (string & {});
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator:
-    | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator
-    | (string & {});
-}
-export type AppsFlagsUpdateRequestRulesItemConditionsItem =
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsUpdateRequestRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsUpdateRequestRulesItemConditionsList =
-  Array<AppsFlagsUpdateRequestRulesItemConditionsItem>;
-export type AppsFlagsUpdateRequestRulesItemRollout = AppsFlagsCreateRequestRulesItemRollout;
-export interface AppsFlagsUpdateRequestRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsUpdateRequestRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateRequestRulesItemRollout | undefined;
-}
-export type AppsFlagsUpdateRequestRulesList = Array<AppsFlagsUpdateRequestRulesItem>;
-export type AppsFlagsUpdateRequestMetadataValue = string | number | boolean;
-export type AppsFlagsUpdateRequestMetadataMap = {
-  [key: string]: AppsFlagsUpdateRequestMetadataValue | undefined;
-};
-export type AppsFlagsUpdateRequestType = "boolean" | "string" | "number" | "json";
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type UpdateAppFlagRequestRulesList = Array<FlagshipRule>;
+/** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+export type UpdateAppFlagRequestType = "boolean" | "string" | "number" | "json";
 export interface UpdateAppFlagRequest {
   /** Cloudflare account ID that owns the Flagship app. */
   accountId: string;
@@ -2563,305 +499,71 @@ export interface UpdateAppFlagRequest {
   flagKey: string;
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled: boolean;
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
+  /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+  metadata?: UpdateAppFlagRequestMetadataMap | null | undefined;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsUpdateRequestRulesList;
+  rules: UpdateAppFlagRequestRulesList;
+  /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+  type?: UpdateAppFlagRequestType | (string & {}) | undefined;
   /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
   variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | undefined;
-  /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
-  metadata?: AppsFlagsUpdateRequestMetadataMap | undefined;
-  /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
-  type?: AppsFlagsUpdateRequestType | (string & {}) | undefined;
 }
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase3Map = {
-  [key: string]: unknown | undefined;
+export type UpdateAppFlagResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type UpdateAppFlagResponseMetadataMap = {
+  [key: string]: UpdateAppFlagResponseMetadataValue | undefined;
 };
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionOperator;
-  value: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase3Map
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValueCase4List;
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition {
-  attribute: string;
-  operator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionOperator;
-  value: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseConditionValue;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator =
-  | "equals"
-  | "not_equals"
-  | "greater_than"
-  | "less_than"
-  | "greater_than_or_equals"
-  | "less_than_or_equals"
-  | "contains"
-  | "starts_with"
-  | "ends_with"
-  | "in"
-  | "not_in"
-  | "has"
-  | "not_has";
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List =
-  Array<unknown>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue =
-  | string
-  | number
-  | boolean
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase3Map
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValueCase4List;
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem {
-  attribute: string;
-  operator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemOperator;
-  value: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItemValue;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList =
-  Array<AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesItem>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4 {
-  clauses: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4ClausesList;
-  logicalOperator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4LogicalOperator;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem =
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList =
-  Array<AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItem>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3 {
-  clauses: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesList;
-  logicalOperator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3LogicalOperator;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem =
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList =
-  Array<AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItem>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2 {
-  clauses: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesList;
-  logicalOperator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2LogicalOperator;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem =
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList =
-  Array<AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItem>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1 {
-  clauses: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesList;
-  logicalOperator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1LogicalOperator;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItem =
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipBaseCondition
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesList =
-  Array<AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesItem>;
-export type AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator =
-  | "AND"
-  | "OR";
-export interface AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalCondition {
-  clauses: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionClausesList;
-  logicalOperator: AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalConditionLogicalOperator;
-}
-export type AppsFlagsUpdateResponseRulesItemConditionsItem =
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipBaseCondition
-  | AppsFlagsUpdateResponseRulesItemConditionsItemFlagshipLogicalCondition;
-export type AppsFlagsUpdateResponseRulesItemConditionsList =
-  Array<AppsFlagsUpdateResponseRulesItemConditionsItem>;
-export type AppsFlagsUpdateResponseRulesItemRollout = AppsFlagsCreateResponseRulesItemRollout;
-export interface AppsFlagsUpdateResponseRulesItem {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: AppsFlagsUpdateResponseRulesItemConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-  rollout?: AppsFlagsCreateResponseRulesItemRollout | null | undefined;
-}
-export type AppsFlagsUpdateResponseRulesList = Array<AppsFlagsUpdateResponseRulesItem>;
-export type AppsFlagsUpdateResponseType = "boolean" | "string" | "number" | "json";
-export type AppsFlagsUpdateResponseMetadataValue = string | number | boolean;
-export type AppsFlagsUpdateResponseMetadataMap = {
-  [key: string]: AppsFlagsUpdateResponseMetadataValue | undefined;
-};
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type UpdateAppFlagResponseRulesList = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type UpdateAppFlagResponseType = "boolean" | "string" | "number" | "json";
 export interface UpdateAppFlagResponse {
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled: boolean;
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
-  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: AppsFlagsUpdateResponseRulesList;
-  /** Server-inferred value type shared by all of the flag's variations. */
-  type: AppsFlagsUpdateResponseType;
-  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: UntypedVariationsMap;
-  /** Optional operator-facing description. It does not affect flag evaluation. */
-  description?: string | null | undefined;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: AppsFlagsUpdateResponseMetadataMap | null | undefined;
+  metadata?: UpdateAppFlagResponseMetadataMap | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: UpdateAppFlagResponseRulesList;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: UpdateAppFlagResponseType;
   updatedAt?: string | null | undefined;
   updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export interface FlagshipApiMessage {
+  message: string;
+}
+export type FlagshipErrorErrorsList = Array<FlagshipApiMessage>;
+export type FlagshipErrorMessagesList = Array<FlagshipApiMessage>;
+export interface FlagshipError {
+  errors: FlagshipErrorErrorsList;
+  messages: FlagshipErrorMessagesList;
+  result: unknown | null;
+  success: boolean;
 }
 export type CreateAppError = CloudflareOpError;
-/** Creates an app. The returned `id` is used in all subsequent flag, changelog, and evaluation requests. */
+/** Create app Creates an app. The returned `id` is used in all subsequent flag, changelog, and evaluation requests. */
 export const createApp: API.OperationMethod<
   CreateAppRequest,
   CreateAppResponse,
   CreateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<CreateAppResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<CreateAppResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2874,14 +576,14 @@ export type CreateAppFlagError =
   | FlagshipFlagAlreadyExists
   | FlagshipAppNotFound
   | CloudflareOpError;
-/** Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation. */
+/** Create flag Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation. */
 export const createAppFlag: API.OperationMethod<
   CreateAppFlagRequest,
   CreateAppFlagResponse,
   CreateAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateAppFlagRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateAppFlagRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<CreateAppFlagResponse>,
   errors: [FlagshipFlagAlreadyExists, FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -2892,7 +594,7 @@ export const createAppFlag: API.OperationMethod<
 }));
 
 export type DeleteAppError = FlagshipAppNotFound | CloudflareOpError;
-/** Deletes an app and all its flags and changelog history. Returns 409 if any Worker still references this app via a Flagship binding. */
+/** Delete app Deletes an app and all its flags and changelog history. Returns 409 if any Worker still references this app via a Flagship binding. */
 export const deleteApp: API.OperationMethod<
   DeleteAppRequest,
   DeleteAppResponse,
@@ -2910,7 +612,7 @@ export const deleteApp: API.OperationMethod<
 }));
 
 export type DeleteAppFlagError = FlagshipFlagNotFound | FlagshipAppNotFound | CloudflareOpError;
-/** Deletes a flag permanently. After deletion propagates, direct evaluations return not found; typed binding accessors may return the caller-supplied default. Cannot be undone. */
+/** Delete flag Deletes a flag permanently. After deletion propagates, direct evaluations return not found; typed binding accessors may return the caller-supplied default. Cannot be undone. */
 export const deleteAppFlag: API.OperationMethod<
   DeleteAppFlagRequest,
   DeleteAppFlagResponse,
@@ -2928,7 +630,7 @@ export const deleteAppFlag: API.OperationMethod<
 }));
 
 export type GetAppError = FlagshipAppNotFound | CloudflareOpError;
-/** Returns an app's name and audit fields. Flag definitions are not included. */
+/** Get app Returns an app's name and audit fields. Flag definitions are not included. */
 export const getApp: API.OperationMethod<
   GetAppRequest,
   GetAppResponse,
@@ -2936,7 +638,7 @@ export const getApp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<GetAppResponse>,
+  output: __S(256, __c8, 0) as any as S.Schema<GetAppResponse>,
   errors: [FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2946,15 +648,15 @@ export const getApp: API.OperationMethod<
 }));
 
 export type GetAppEvaluateError = CloudflareOpError;
-/** Evaluates a flag against the provided context. Pass context attributes as query parameters; values are coerced to numbers or booleans where unambiguous. For low-latency in-Worker evaluation, prefer the Flagship binding over this endpoint. */
+/** Evaluate flag from query context Evaluates a flag against the provided context. Pass context attributes as query parameters; values are coerced to numbers or booleans where unambiguous. For low-latency in-Worker evaluation, prefer the Flagship binding over this endpoint. */
 export const getAppEvaluate: API.OperationMethod<
   GetAppEvaluateRequest,
-  GetAppEvaluateResponse,
+  FlagshipEvaluationResult,
   GetAppEvaluateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetAppEvaluateRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<GetAppEvaluateResponse>,
+  output: __S(513, __c16, 1) as any as S.Schema<FlagshipEvaluationResult>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2964,7 +666,7 @@ export const getAppEvaluate: API.OperationMethod<
 }));
 
 export type GetAppFlagError = FlagshipFlagNotFound | FlagshipAppNotFound | CloudflareOpError;
-/** Returns the full flag definition including rules, variations, metadata, and audit fields. */
+/** Get flag Returns the full flag definition including rules, variations, metadata, and audit fields. */
 export const getAppFlag: API.OperationMethod<
   GetAppFlagRequest,
   GetAppFlagResponse,
@@ -2982,17 +684,17 @@ export const getAppFlag: API.OperationMethod<
 }));
 
 export type ListAppFlagChangelogsError = CloudflareOpError;
-/** Returns the audit history for a flag, newest first. Each entry includes the event type and full flag state after the change; `update` entries include a field-level diff. Capped at 200 entries per flag. */
+/** List flag changelog entries Returns the audit history for a flag, newest first. Each entry includes the event type and full flag state after the change; `update` entries include a field-level diff. Capped at 200 entries per flag. */
 export const listAppFlagChangelogs: API.PaginatedOperationMethod<
   ListAppFlagChangelogsRequest,
   ListAppFlagChangelogsResponse,
   ListAppFlagChangelogsError,
   CloudflareOpContext,
-  AppsFlagsChangelogListResultItem
+  FlagshipChangelogEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<ListAppFlagChangelogsRequest>,
-    output: __S(7, __c0, 7) as any as S.Schema<ListAppFlagChangelogsResponse>,
+    input: __S(32, __c1, 0) as any as S.Schema<ListAppFlagChangelogsRequest>,
+    output: __S(39, __c1, 7) as any as S.Schema<ListAppFlagChangelogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3010,17 +712,17 @@ export const listAppFlagChangelogs: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListAppFlagsError = FlagshipAppNotFound | CloudflareOpError;
-/** Lists an app's flags ordered by key. Pass `cursor` from `result_info` to page forward; a null cursor indicates the last page. */
+/** List flags Lists an app's flags ordered by key. Pass `cursor` from `result_info` to page forward; a null cursor indicates the last page. */
 export const listAppFlags: API.PaginatedOperationMethod<
   ListAppFlagsRequest,
   ListAppFlagsResponse,
   ListAppFlagsError,
   CloudflareOpContext,
-  AppsFlagsListResultItem
+  FlagshipFlag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c2, 0) as any as S.Schema<ListAppFlagsRequest>,
-    output: __S(66, __c2, 2) as any as S.Schema<ListAppFlagsResponse>,
+    input: __S(96, __c3, 0) as any as S.Schema<ListAppFlagsRequest>,
+    output: __S(98, __c3, 2) as any as S.Schema<ListAppFlagsResponse>,
     errors: [FlagshipAppNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3038,17 +740,17 @@ export const listAppFlags: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListAppsError = CloudflareOpError;
-/** Lists all Flagship apps in the account. Returns identity and audit fields only; flag definitions are not included. */
+/** List apps Lists all Flagship apps in the account. Returns identity and audit fields only; flag definitions are not included. */
 export const listApps: API.PaginatedOperationMethod<
   ListAppsRequest,
   ListAppsResponse,
   ListAppsError,
   CloudflareOpContext,
-  AppsListResultItem
+  FlagshipApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c3, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(99, __c3, 3) as any as S.Schema<ListAppsResponse>,
+    input: __S(128, __c4, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(131, __c4, 3) as any as S.Schema<ListAppsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3061,15 +763,15 @@ export const listApps: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateAppError = FlagshipAppNotFound | CloudflareOpError;
-/** Updates an app. Only `name` is mutable. */
+/** Update app Updates an app. Only `name` is mutable. */
 export const updateApp: API.OperationMethod<
   UpdateAppRequest,
   UpdateAppResponse,
   UpdateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<UpdateAppRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<UpdateAppResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3079,14 +781,14 @@ export const updateApp: API.OperationMethod<
 }));
 
 export type UpdateAppFlagError = FlagshipFlagNotFound | FlagshipAppNotFound | CloudflareOpError;
-/** Replaces the entire flag definition. Omitted fields are cleared, not preserved -- read before writing. The path key identifies the flag and cannot be renamed by changing the body `key`. A changelog entry is appended when the flag content actually changes; identical updates are no-ops. */
+/** Update flag Replaces the entire flag definition. Omitted fields are cleared, not preserved -- read before writing. The path key identifies the flag and cannot be renamed by changing the body `key`. A changelog entry is appended when the flag content actually changes; identical updates are no-ops. */
 export const updateAppFlag: API.OperationMethod<
   UpdateAppFlagRequest,
   UpdateAppFlagResponse,
   UpdateAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<UpdateAppFlagRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateAppFlagRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<UpdateAppFlagResponse>,
   errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -3102,11 +804,32 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          message: S.String,
+        }),
+      ).annotate({ identifier: "FlagshipApiMessage" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(1, __c0, 1),
+          messages: __S(1, __c0, 1),
+          result: S.NullOr(S.Unknown),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "FlagshipError" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           flagKey: S.String.pipe(T.Label("flag_key")),
-          cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -3120,59 +843,40 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          after: __S(32, __c1, 0),
+          after: __S(64, __c2, 0),
           event: S.String,
           flagKey: S.String.pipe(T.Body("flag_key")),
         }),
-      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase0" });
+      ).annotate({ identifier: "FlagshipChangelogEntryCase0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(S.NullOr(__S(322, __c10, 2))),
-          to: S.optional(S.NullOr(__S(322, __c10, 2))),
+          from: S.optional(S.NullOr(__S(324, __c10, 4))),
+          to: S.optional(S.NullOr(__S(324, __c10, 4))),
         }),
-      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase2DiffValue" });
+      ).annotate({ identifier: "FlagshipChangelogEntryCase2DiffValue" });
     case 3:
-      return S.Record(S.String, __S(2, __c0, 2));
+      return S.Record(S.String, __S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          after: __S(32, __c1, 0),
-          diff: __S(3, __c0, 3),
+          after: __S(64, __c2, 0),
+          diff: __S(35, __c1, 3),
           event: S.String,
           flagKey: S.String.pipe(T.Body("flag_key")),
         }),
-      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase2" });
+      ).annotate({ identifier: "FlagshipChangelogEntryCase2" });
     case 5:
-      return S.Union([__S(1, __c0, 1), __S(1, __c0, 1), __S(4, __c0, 4)]);
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1), __S(36, __c1, 4)]);
     case 6:
-      return S.Array(__S(5, __c0, 5));
+      return S.Array(__S(37, __c1, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          result: __S(6, __c0, 6).pipe(T.EnvelopePayload()),
+          result: __S(38, __c1, 6).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagChangelogsResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          defaultVariation: S.String.pipe(T.Body("default_variation")),
-          enabled: S.Boolean,
-          key: S.String,
-          rules: __S(371, __c11, 19),
-          type: S.String,
-          variations: __S(320, __c10, 0),
-          description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(324, __c10, 4))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
-        }),
-      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase0After" });
   }
 }
 function __c2(j: number): any {
@@ -3180,10 +884,29 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(321, __c10, 1))),
+          rules: __S(371, __c11, 19),
+          type: S.String,
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
+          variations: __S(372, __c11, 20),
+        }),
+      ).annotate({ identifier: "FlagshipFlag" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -3195,17 +918,17 @@ function __c2(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagsRequest" });
     case 1:
-      return S.Array(__S(32, __c1, 0));
+      return S.Array(__S(64, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(65, __c2, 1).pipe(T.EnvelopePayload()),
+          result: __S(97, __c3, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3218,25 +941,25 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
           name: S.String,
           updatedAt: S.String.pipe(T.Body("updated_at")),
           updatedBy: S.String.pipe(T.Body("updated_by")),
         }),
-      ).annotate({ identifier: "AppsListResultItem" });
+      ).annotate({ identifier: "FlagshipApp" });
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.Array(__S(129, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(98, __c3, 2).pipe(T.EnvelopePayload()),
+          result: __S(130, __c4, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3256,7 +979,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3265,13 +988,13 @@ function __c5(j: number): any {
           appId: S.String.pipe(T.Label("app_id")),
           flagKey: S.String.pipe(T.Label("flag_key")),
           defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           key: S.String,
-          rules: __S(290, __c9, 2),
-          variations: __S(320, __c10, 0),
-          description: S.optional(S.String),
-          metadata: S.optional(__S(324, __c10, 4)),
+          metadata: S.optional(S.NullOr(__S(321, __c10, 1))),
+          rules: __S(371, __c11, 19),
           type: S.optional(S.String),
+          variations: __S(372, __c11, 20),
         })
           .pipe(
             T.Http({
@@ -3284,7 +1007,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateAppFlagRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3297,13 +1020,13 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
           name: S.String,
           updatedAt: S.String.pipe(T.Body("updated_at")),
           updatedBy: S.String.pipe(T.Body("updated_by")),
@@ -3311,7 +1034,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateAppResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3319,13 +1042,13 @@ function __c8(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           key: S.String,
-          rules: __S(290, __c9, 2),
-          variations: __S(320, __c10, 0),
-          description: S.optional(S.String),
-          metadata: S.optional(__S(324, __c10, 4)),
+          metadata: S.optional(S.NullOr(__S(321, __c10, 1))),
+          rules: __S(371, __c11, 19),
           type: S.optional(S.String),
+          variations: __S(372, __c11, 20),
         })
           .pipe(
             T.Http({
@@ -3338,40 +1061,21 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateAppFlagRequest" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          percentage: S.Number,
-          attribute: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppsFlagsCreateRequestRulesItemRollout" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(368, __c11, 16),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "AppsFlagsCreateRequestRulesItem" });
-    case 2:
-      return S.Array(__S(289, __c9, 1));
-  }
-}
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Union([S.Boolean, S.String, S.Number]);
     case 1:
-      return S.Array(S.Unknown);
+      return S.Record(S.String, __S(320, __c10, 0));
     case 2:
-      return S.Union([S.String, S.Number, S.Boolean, __S(320, __c10, 0), __S(321, __c10, 1)]);
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(324, __c10, 4)),
+      );
     case 3:
-      return S.Union([S.String, S.Number, S.Boolean]);
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(324, __c10, 4)));
     case 4:
-      return S.Record(S.String, __S(323, __c10, 3));
+      return S.Union([S.String, S.Number, S.Boolean, __S(322, __c10, 2), __S(323, __c10, 3)]);
   }
 }
 function __c11(j: number): any {
@@ -3381,11 +1085,9 @@ function __c11(j: number): any {
         S.Struct({
           attribute: S.String,
           operator: S.String,
-          value: __S(322, __c10, 2),
+          value: __S(324, __c10, 4),
         }),
-      ).annotate({
-        identifier: "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseCondition",
-      });
+      ).annotate({ identifier: "FlagshipBaseCondition" });
     case 1:
       return S.Array(__S(352, __c11, 0));
     case 2:
@@ -3394,10 +1096,7 @@ function __c11(j: number): any {
           clauses: __S(353, __c11, 1),
           logicalOperator: S.String.pipe(T.Body("logical_operator")),
         }),
-      ).annotate({
-        identifier:
-          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4",
-      });
+      ).annotate({ identifier: "FlagshipLogicalCondition4" });
     case 3:
       return S.Union([__S(352, __c11, 0), __S(354, __c11, 2)]);
     case 4:
@@ -3408,10 +1107,7 @@ function __c11(j: number): any {
           clauses: __S(356, __c11, 4),
           logicalOperator: S.String.pipe(T.Body("logical_operator")),
         }),
-      ).annotate({
-        identifier:
-          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3",
-      });
+      ).annotate({ identifier: "FlagshipLogicalCondition3" });
     case 6:
       return S.Union([__S(352, __c11, 0), __S(357, __c11, 5)]);
     case 7:
@@ -3422,10 +1118,7 @@ function __c11(j: number): any {
           clauses: __S(359, __c11, 7),
           logicalOperator: S.String.pipe(T.Body("logical_operator")),
         }),
-      ).annotate({
-        identifier:
-          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2",
-      });
+      ).annotate({ identifier: "FlagshipLogicalCondition2" });
     case 9:
       return S.Union([__S(352, __c11, 0), __S(360, __c11, 8)]);
     case 10:
@@ -3436,10 +1129,7 @@ function __c11(j: number): any {
           clauses: __S(362, __c11, 10),
           logicalOperator: S.String.pipe(T.Body("logical_operator")),
         }),
-      ).annotate({
-        identifier:
-          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1",
-      });
+      ).annotate({ identifier: "FlagshipLogicalCondition1" });
     case 12:
       return S.Union([__S(352, __c11, 0), __S(363, __c11, 11)]);
     case 13:
@@ -3450,9 +1140,7 @@ function __c11(j: number): any {
           clauses: __S(365, __c11, 13),
           logicalOperator: S.String.pipe(T.Body("logical_operator")),
         }),
-      ).annotate({
-        identifier: "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalCondition",
-      });
+      ).annotate({ identifier: "FlagshipLogicalCondition" });
     case 15:
       return S.Union([__S(352, __c11, 0), __S(366, __c11, 14)]);
     case 16:
@@ -3460,21 +1148,23 @@ function __c11(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          percentage: S.Number,
           attribute: S.optional(S.NullOr(S.String)),
+          percentage: S.Number,
         }),
-      ).annotate({ identifier: "AppsFlagsCreateResponseRulesItemRollout" });
+      ).annotate({ identifier: "FlagshipRuleRollout" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           conditions: __S(368, __c11, 16),
           priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
           rollout: S.optional(S.NullOr(__S(369, __c11, 17))),
+          serveVariation: S.String.pipe(T.Body("serve_variation")),
         }),
-      ).annotate({ identifier: "AppsFlagsCreateResponseRulesItem" });
+      ).annotate({ identifier: "FlagshipRule" });
     case 19:
       return S.Array(__S(370, __c11, 18));
+    case 20:
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c12(j: number): any {
@@ -3483,15 +1173,15 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           key: S.String,
+          metadata: S.optional(S.NullOr(__S(321, __c10, 1))),
           rules: __S(371, __c11, 19),
           type: S.String,
-          variations: __S(320, __c10, 0),
-          description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(324, __c10, 4))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
+          variations: __S(372, __c11, 20),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppFlagResponse" });
   }
@@ -3589,12 +1279,12 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flagKey: S.String,
+          metadata: S.optional(S.NullOr(__S(321, __c10, 1))),
           reason: S.String,
+          value: S.optional(S.NullOr(__S(324, __c10, 4))),
           variant: S.String,
-          metadata: S.optional(S.NullOr(__S(324, __c10, 4))),
-          value: S.optional(S.NullOr(__S(322, __c10, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAppEvaluateResponse" });
+      ).annotate({ identifier: "FlagshipEvaluationResult" });
   }
 }
 function __c17(j: number): any {

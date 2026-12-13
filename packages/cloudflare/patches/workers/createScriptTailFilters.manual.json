@@ -6,7 +6,9 @@
       "path": "/shapes/com.cloudflare.workers#CreateScriptTailFiltersList",
       "value": {
         "type": "list",
-        "member": { "target": "smithy.api#Document" }
+        "member": {
+          "target": "smithy.api#Document"
+        }
       }
     },
     {

@@ -103,72 +103,44 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type CreateRequestUpstreamIpsList = Array<string>;
-export interface CreateRequestAttackMitigation {
-  /** When enabled, automatically mitigate random-prefix attacks to protect upstream DNS servers */
-  enabled?: boolean | undefined;
-  /** Only mitigate attacks when upstream servers seem unhealthy */
-  onlyWhenUpstreamUnhealthy?: boolean | undefined;
-}
-export interface CreateDnsFirewallRequest {
-  /** Identifier. */
-  accountId: string;
-  /** DNS Firewall cluster name */
-  name: string;
-  upstreamIps: CreateRequestUpstreamIpsList;
-  /** Attack mitigation settings */
-  attackMitigation?: CreateRequestAttackMitigation | undefined;
-  /** Whether to refuse to answer queries for the ANY type */
-  deprecateAnyRequests?: boolean | undefined;
-  /** Number of IPv4 addresses to assign to the DNS Firewall cluster. Only used during cluster creation and cannot be changed later. */
-  dnsFirewallIpCount?: number | undefined;
-  /** Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent */
-  ecsFallback?: boolean | undefined;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets an upper bound on this duration. For caching purposes, higher TTLs will be decreased to the maximum value defined by this setting. */
-  maximumCacheTtl?: number | undefined;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting. */
-  minimumCacheTtl?: number | undefined;
-  /** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers. */
-  negativeCacheTtl?: number | null | undefined;
-  /** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting. */
-  ratelimit?: number | null | undefined;
-  /** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt) */
-  retries?: number | undefined;
-}
-export type CreateResponseDnsFirewallIpsList = Array<string>;
-export type CreateResponseUpstreamIpsList = Array<string>;
-export interface CreateResponseAttackMitigation {
+/** Attack mitigation settings */
+export interface DnsFirewallAttackMitigation {
   /** When enabled, automatically mitigate random-prefix attacks to protect upstream DNS servers */
   enabled?: boolean | null | undefined;
   /** Only mitigate attacks when upstream servers seem unhealthy */
   onlyWhenUpstreamUnhealthy?: boolean | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateDnsFirewallResponse {
+export type DnsFirewallUpstreamIps = Array<string>;
+export interface CreateDnsFirewallRequest {
   /** Identifier. */
-  id: string;
-  /** Whether to refuse to answer queries for the ANY type */
-  deprecateAnyRequests: boolean;
-  dnsFirewallIps: CreateResponseDnsFirewallIpsList;
-  /** Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent */
-  ecsFallback: boolean;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets an upper bound on this duration. For caching purposes, higher TTLs will be decreased to the maximum value defined by this setting. */
-  maximumCacheTtl: number;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting. */
-  minimumCacheTtl: number;
-  /** Last modification of DNS Firewall cluster */
-  modifiedOn: string;
-  /** DNS Firewall cluster name */
+  accountId: string;
+  attackMitigation?: DnsFirewallAttackMitigation | null | undefined;
+  deprecateAnyRequests?: boolean | undefined;
+  ecsFallback?: boolean | undefined;
+  maximumCacheTtl?: number | undefined;
+  minimumCacheTtl?: number | undefined;
   name: string;
-  /** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers. */
-  negativeCacheTtl: number;
-  /** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting. */
-  ratelimit: number;
-  /** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt) */
+  negativeCacheTtl?: number | null | undefined;
+  ratelimit?: number | null | undefined;
+  retries?: number | undefined;
+  upstreamIps: DnsFirewallUpstreamIps;
+  dnsFirewallIpCount?: number | undefined;
+}
+export type DnsFirewallDnsFirewallIps = Array<string>;
+export interface CreateDnsFirewallResponse {
+  attackMitigation?: DnsFirewallAttackMitigation | null | undefined;
+  deprecateAnyRequests: boolean;
+  ecsFallback: boolean;
+  maximumCacheTtl: number;
+  minimumCacheTtl: number;
+  name: string;
+  negativeCacheTtl: number | null;
+  ratelimit: number | null;
   retries: number;
-  upstreamIps: CreateResponseUpstreamIpsList;
-  /** Attack mitigation settings */
-  attackMitigation?: CreateResponseAttackMitigation | null | undefined;
+  upstreamIps: DnsFirewallUpstreamIps;
+  dnsFirewallIps: DnsFirewallDnsFirewallIps;
+  id: string;
+  modifiedOn: string;
 }
 export interface DeleteDnsFirewallRequest {
   /** Identifier. */
@@ -176,9 +148,7 @@ export interface DeleteDnsFirewallRequest {
   /** Identifier. */
   dnsFirewallId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteDnsFirewallResponse {
-  /** Identifier. */
   id?: string | null | undefined;
 }
 export interface GetAnalyticReportRequest {
@@ -186,66 +156,68 @@ export interface GetAnalyticReportRequest {
   accountId: string;
   /** Identifier. */
   dnsFirewallId: string;
-  /** A comma-separated list of dimensions to group results by. */
-  dimensions?: string | undefined;
-  /** Segmentation filter in 'attribute operator value' format. */
-  filters?: string | undefined;
-  /** Limit number of returned metrics. */
-  limit?: number | undefined;
   /** A comma-separated list of metrics to query. */
   metrics?: string | undefined;
+  /** A comma-separated list of dimensions to group results by. */
+  dimensions?: string | undefined;
   /** Start date and time of requesting data period in ISO 8601 format. */
   since?: string | undefined;
-  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: string | undefined;
   /** End date and time of requesting data period in ISO 8601 format. */
   until?: string | undefined;
-}
-export type AnalyticsReportsGetResponseDataItemDimensionsList = Array<string>;
-export type AnalyticsReportsGetResponseDataItemMetricsList = Array<number>;
-export interface AnalyticsReportsGetResponseDataItem {
-  /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-  dimensions: AnalyticsReportsGetResponseDataItemDimensionsList;
-  /** Array with one item per requested metric. Each item is a single value. */
-  metrics: AnalyticsReportsGetResponseDataItemMetricsList;
-}
-export type AnalyticsReportsGetResponseDataList = Array<AnalyticsReportsGetResponseDataItem>;
-export type AnalyticsReportsGetResponseQueryDimensionsList = Array<string>;
-export type AnalyticsReportsGetResponseQueryMetricsList = Array<string>;
-export type AnalyticsReportsGetResponseQuerySortList = Array<string>;
-export interface AnalyticsReportsGetResponseQuery {
-  /** Array of dimension names. */
-  dimensions: AnalyticsReportsGetResponseQueryDimensionsList;
   /** Limit number of returned metrics. */
+  limit?: number | undefined;
+  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+  sort?: string | undefined;
+  /** Segmentation filter in 'attribute operator value' format. */
+  filters?: string | undefined;
+}
+/** Array of dimension values, representing the combination of dimension values corresponding to this row. */
+export type GetAnalyticReportResponseDataItemDimensionsList = Array<string>;
+/** Array with one item per requested metric. Each item is a single value. */
+export type GetAnalyticReportResponseDataItemMetricsList = Array<number>;
+export interface GetAnalyticReportResponseDataItem {
+  /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
+  dimensions: GetAnalyticReportResponseDataItemDimensionsList;
+  /** Array with one item per requested metric. Each item is a single value. */
+  metrics: GetAnalyticReportResponseDataItemMetricsList;
+}
+/** Array with one row per combination of dimension values. */
+export type GetAnalyticReportResponseDataList = Array<GetAnalyticReportResponseDataItem>;
+/** Array of dimension names. */
+export type DnsAnalyticsQueryDimensionsList = Array<string>;
+/** Array of metric names. */
+export type DnsAnalyticsQueryMetricsList = Array<string>;
+/** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+export type DnsAnalyticsQuerySortList = Array<string>;
+export interface DnsAnalyticsQuery {
+  /** Array of dimension names. */
+  dimensions: DnsAnalyticsQueryDimensionsList;
+  filters?: string | null | undefined;
   limit: number;
   /** Array of metric names. */
-  metrics: AnalyticsReportsGetResponseQueryMetricsList;
-  /** Start date and time of requesting data period in ISO 8601 format. */
+  metrics: DnsAnalyticsQueryMetricsList;
   since: string;
-  /** End date and time of requesting data period in ISO 8601 format. */
-  until: string;
-  /** Segmentation filter in 'attribute operator value' format. */
-  filters?: string | null | undefined;
   /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: AnalyticsReportsGetResponseQuerySortList | null | undefined;
+  sort?: DnsAnalyticsQuerySortList | null | undefined;
+  until: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAnalyticReportResponse {
   /** Array with one row per combination of dimension values. */
-  data: AnalyticsReportsGetResponseDataList;
+  data: GetAnalyticReportResponseDataList;
   /** Number of seconds between current time and last processed event, in another words how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum results for each metric (object mapping metric names to values). Currently always an empty object. */
   max: unknown;
   /** Minimum results for each metric (object mapping metric names to values). Currently always an empty object. */
   min: unknown;
-  query: AnalyticsReportsGetResponseQuery;
+  query: DnsAnalyticsQuery;
   /** Total number of rows in the result. */
   rows: number;
   /** Total results for metrics across all data (object mapping metric names to values). */
   totals: unknown;
 }
-export type AnalyticsReportsBytimesGetRequestTimeDelta =
+/** Unit of time to group data by. */
+export type DnsAnalyticsTimeDelta =
   | "all"
   | "auto"
   | "year"
@@ -261,87 +233,79 @@ export interface GetAnalyticReportBytimeRequest {
   accountId: string;
   /** Identifier. */
   dnsFirewallId: string;
-  /** A comma-separated list of dimensions to group results by. */
-  dimensions?: string | undefined;
-  /** Segmentation filter in 'attribute operator value' format. */
-  filters?: string | undefined;
-  /** Limit number of returned metrics. */
-  limit?: number | undefined;
   /** A comma-separated list of metrics to query. */
   metrics?: string | undefined;
+  /** A comma-separated list of dimensions to group results by. */
+  dimensions?: string | undefined;
   /** Start date and time of requesting data period in ISO 8601 format. */
   since?: string | undefined;
-  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: string | undefined;
-  /** Unit of time to group data by. */
-  timeDelta?: AnalyticsReportsBytimesGetRequestTimeDelta | (string & {}) | undefined;
   /** End date and time of requesting data period in ISO 8601 format. */
   until?: string | undefined;
-}
-export type AnalyticsReportsBytimesGetResponseDataItemDimensionsList = Array<string>;
-export type AnalyticsReportsBytimesGetResponseDataItemMetricsItemList = Array<number>;
-export type AnalyticsReportsBytimesGetResponseDataItemMetricsList =
-  Array<AnalyticsReportsBytimesGetResponseDataItemMetricsItemList>;
-export interface AnalyticsReportsBytimesGetResponseDataItem {
-  /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-  dimensions: AnalyticsReportsBytimesGetResponseDataItemDimensionsList;
-  /** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
-  metrics: AnalyticsReportsBytimesGetResponseDataItemMetricsList;
-}
-export type AnalyticsReportsBytimesGetResponseDataList =
-  Array<AnalyticsReportsBytimesGetResponseDataItem>;
-export type AnalyticsReportsBytimesGetResponseQueryDimensionsList = Array<string>;
-export type AnalyticsReportsBytimesGetResponseQueryMetricsList = Array<string>;
-export type AnalyticsReportsBytimesGetResponseQueryTimeDelta =
-  | "all"
-  | "auto"
-  | "year"
-  | "quarter"
-  | "month"
-  | "week"
-  | "day"
-  | "hour"
-  | "dekaminute"
-  | "minute";
-export type AnalyticsReportsBytimesGetResponseQuerySortList = Array<string>;
-export interface AnalyticsReportsBytimesGetResponseQuery {
-  /** Array of dimension names. */
-  dimensions: AnalyticsReportsBytimesGetResponseQueryDimensionsList;
   /** Limit number of returned metrics. */
+  limit?: number | undefined;
+  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+  sort?: string | undefined;
+  /** Segmentation filter in 'attribute operator value' format. */
+  filters?: string | undefined;
+  /** Unit of time to group data by. */
+  timeDelta?: DnsAnalyticsTimeDelta | (string & {}) | undefined;
+}
+/** Array of dimension values, representing the combination of dimension values corresponding to this row. */
+export type GetAnalyticReportBytimeResponseDataItemDimensionsList = Array<string>;
+/** Nominal metric values, broken down by time interval. */
+export type GetAnalyticReportBytimeResponseDataItemMetricsItemList = Array<number>;
+/** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
+export type GetAnalyticReportBytimeResponseDataItemMetricsList =
+  Array<GetAnalyticReportBytimeResponseDataItemMetricsItemList>;
+export interface GetAnalyticReportBytimeResponseDataItem {
+  /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
+  dimensions: GetAnalyticReportBytimeResponseDataItemDimensionsList;
+  /** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
+  metrics: GetAnalyticReportBytimeResponseDataItemMetricsList;
+}
+/** Array with one row per combination of dimension values. */
+export type GetAnalyticReportBytimeResponseDataList =
+  Array<GetAnalyticReportBytimeResponseDataItem>;
+/** Array of dimension names. */
+export type GetAnalyticReportBytimeResponseQueryDimensionsList = Array<string>;
+/** Array of metric names. */
+export type GetAnalyticReportBytimeResponseQueryMetricsList = Array<string>;
+/** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+export type GetAnalyticReportBytimeResponseQuerySortList = Array<string>;
+export interface GetAnalyticReportBytimeResponseQuery {
+  /** Array of dimension names. */
+  dimensions: GetAnalyticReportBytimeResponseQueryDimensionsList;
+  filters?: string | null | undefined;
   limit: number;
   /** Array of metric names. */
-  metrics: AnalyticsReportsBytimesGetResponseQueryMetricsList;
-  /** Start date and time of requesting data period in ISO 8601 format. */
+  metrics: GetAnalyticReportBytimeResponseQueryMetricsList;
   since: string;
-  /** Unit of time to group data by. */
-  timeDelta: AnalyticsReportsBytimesGetResponseQueryTimeDelta;
-  /** End date and time of requesting data period in ISO 8601 format. */
-  until: string;
-  /** Segmentation filter in 'attribute operator value' format. */
-  filters?: string | null | undefined;
   /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: AnalyticsReportsBytimesGetResponseQuerySortList | null | undefined;
+  sort?: GetAnalyticReportBytimeResponseQuerySortList | null | undefined;
+  until: string;
+  timeDelta: DnsAnalyticsTimeDelta;
 }
-export type AnalyticsReportsBytimesGetResponseTimeIntervalsItemList = Array<string>;
-export type AnalyticsReportsBytimesGetResponseTimeIntervalsList =
-  Array<AnalyticsReportsBytimesGetResponseTimeIntervalsItemList>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array with exactly two items, representing the start and end time (respectively) of this time interval. */
+export type GetAnalyticReportBytimeResponseTimeIntervalsItemList = Array<string>;
+/** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
+export type GetAnalyticReportBytimeResponseTimeIntervalsList =
+  Array<GetAnalyticReportBytimeResponseTimeIntervalsItemList>;
 export interface GetAnalyticReportBytimeResponse {
   /** Array with one row per combination of dimension values. */
-  data: AnalyticsReportsBytimesGetResponseDataList;
+  data: GetAnalyticReportBytimeResponseDataList;
   /** Number of seconds between current time and last processed event, in another words how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum results for each metric (object mapping metric names to values). Currently always an empty object. */
   max: unknown;
   /** Minimum results for each metric (object mapping metric names to values). Currently always an empty object. */
   min: unknown;
-  query: AnalyticsReportsBytimesGetResponseQuery;
+  query: GetAnalyticReportBytimeResponseQuery;
   /** Total number of rows in the result. */
   rows: number;
-  /** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
-  timeIntervals: AnalyticsReportsBytimesGetResponseTimeIntervalsList;
   /** Total results for metrics across all data (object mapping metric names to values). */
   totals: unknown;
+  /** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
+  timeIntervals: GetAnalyticReportBytimeResponseTimeIntervalsList;
 }
 export interface GetDnsFirewallRequest {
   /** Identifier. */
@@ -349,35 +313,20 @@ export interface GetDnsFirewallRequest {
   /** Identifier. */
   dnsFirewallId: string;
 }
-export type GetResponseDnsFirewallIpsList = Array<string>;
-export type GetResponseUpstreamIpsList = Array<string>;
-export type GetResponseAttackMitigation = CreateResponseAttackMitigation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDnsFirewallResponse {
-  /** Identifier. */
-  id: string;
-  /** Whether to refuse to answer queries for the ANY type */
+  attackMitigation?: DnsFirewallAttackMitigation | null | undefined;
   deprecateAnyRequests: boolean;
-  dnsFirewallIps: GetResponseDnsFirewallIpsList;
-  /** Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent */
   ecsFallback: boolean;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets an upper bound on this duration. For caching purposes, higher TTLs will be decreased to the maximum value defined by this setting. */
   maximumCacheTtl: number;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting. */
   minimumCacheTtl: number;
-  /** Last modification of DNS Firewall cluster */
-  modifiedOn: string;
-  /** DNS Firewall cluster name */
   name: string;
-  /** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers. */
-  negativeCacheTtl: number;
-  /** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting. */
-  ratelimit: number;
-  /** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt) */
+  negativeCacheTtl: number | null;
+  ratelimit: number | null;
   retries: number;
-  upstreamIps: GetResponseUpstreamIpsList;
-  /** Attack mitigation settings */
-  attackMitigation?: CreateResponseAttackMitigation | null | undefined;
+  upstreamIps: DnsFirewallUpstreamIps;
+  dnsFirewallIps: DnsFirewallDnsFirewallIps;
+  id: string;
+  modifiedOn: string;
 }
 export interface GetReverseDnRequest {
   /** Identifier. */
@@ -385,11 +334,11 @@ export interface GetReverseDnRequest {
   /** Identifier. */
   dnsFirewallId: string;
 }
-export type ReverseDnsGetResponsePtrMap = { [key: string]: string | undefined };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Map of cluster IP addresses to PTR record contents */
+export type GetReverseDnResponsePtrMap = { [key: string]: string | undefined };
 export interface GetReverseDnResponse {
   /** Map of cluster IP addresses to PTR record contents */
-  ptr: ReverseDnsGetResponsePtrMap;
+  ptr: GetReverseDnResponsePtrMap;
 }
 export interface ListDnsFirewallsRequest {
   /** Identifier. */
@@ -399,116 +348,76 @@ export interface ListDnsFirewallsRequest {
   /** Number of clusters per page */
   perPage?: number | undefined;
 }
-export type ListResultItemDnsFirewallIpsList = Array<string>;
-export type ListResultItemUpstreamIpsList = Array<string>;
-export type ListResultItemAttackMitigation = CreateResponseAttackMitigation;
-export interface ListResultItem {
-  /** Identifier. */
-  id: string;
-  /** Whether to refuse to answer queries for the ANY type */
+export interface DnsFirewallDnsFirewallClusterResponse {
+  attackMitigation?: DnsFirewallAttackMitigation | null | undefined;
   deprecateAnyRequests: boolean;
-  dnsFirewallIps: ListResultItemDnsFirewallIpsList;
-  /** Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent */
   ecsFallback: boolean;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets an upper bound on this duration. For caching purposes, higher TTLs will be decreased to the maximum value defined by this setting. */
   maximumCacheTtl: number;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting. */
   minimumCacheTtl: number;
-  /** Last modification of DNS Firewall cluster */
-  modifiedOn: string;
-  /** DNS Firewall cluster name */
   name: string;
-  /** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers. */
-  negativeCacheTtl: number;
-  /** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting. */
-  ratelimit: number;
-  /** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt) */
+  negativeCacheTtl: number | null;
+  ratelimit: number | null;
   retries: number;
-  upstreamIps: ListResultItemUpstreamIpsList;
-  /** Attack mitigation settings */
-  attackMitigation?: CreateResponseAttackMitigation | null | undefined;
+  upstreamIps: DnsFirewallUpstreamIps;
+  dnsFirewallIps: DnsFirewallDnsFirewallIps;
+  id: string;
+  modifiedOn: string;
 }
-export type ListResultList = Array<ListResultItem>;
+export type ListDnsFirewallsResponseBodyList = Array<DnsFirewallDnsFirewallClusterResponse>;
 export interface ListDnsFirewallsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListDnsFirewallsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type EditRequestAttackMitigation = CreateRequestAttackMitigation;
-export type EditRequestUpstreamIpsList = Array<string>;
 export interface PatchDnsFirewallRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier. */
   dnsFirewallId: string;
-  /** Attack mitigation settings */
-  attackMitigation?: CreateRequestAttackMitigation | undefined;
-  /** Whether to refuse to answer queries for the ANY type */
+  attackMitigation?: DnsFirewallAttackMitigation | null | undefined;
   deprecateAnyRequests?: boolean | undefined;
-  /** Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent */
   ecsFallback?: boolean | undefined;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets an upper bound on this duration. For caching purposes, higher TTLs will be decreased to the maximum value defined by this setting. */
   maximumCacheTtl?: number | undefined;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting. */
   minimumCacheTtl?: number | undefined;
-  /** DNS Firewall cluster name */
   name?: string | undefined;
-  /** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers. */
   negativeCacheTtl?: number | null | undefined;
-  /** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting. */
   ratelimit?: number | null | undefined;
-  /** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt) */
   retries?: number | undefined;
-  upstreamIps?: EditRequestUpstreamIpsList | undefined;
+  upstreamIps?: DnsFirewallUpstreamIps | undefined;
 }
-export type EditResponseDnsFirewallIpsList = Array<string>;
-export type EditResponseUpstreamIpsList = Array<string>;
-export type EditResponseAttackMitigation = CreateResponseAttackMitigation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchDnsFirewallResponse {
-  /** Identifier. */
-  id: string;
-  /** Whether to refuse to answer queries for the ANY type */
+  attackMitigation?: DnsFirewallAttackMitigation | null | undefined;
   deprecateAnyRequests: boolean;
-  dnsFirewallIps: EditResponseDnsFirewallIpsList;
-  /** Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent */
   ecsFallback: boolean;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets an upper bound on this duration. For caching purposes, higher TTLs will be decreased to the maximum value defined by this setting. */
   maximumCacheTtl: number;
-  /** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting. */
   minimumCacheTtl: number;
-  /** Last modification of DNS Firewall cluster */
-  modifiedOn: string;
-  /** DNS Firewall cluster name */
   name: string;
-  /** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers. */
-  negativeCacheTtl: number;
-  /** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting. */
-  ratelimit: number;
-  /** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt) */
+  negativeCacheTtl: number | null;
+  ratelimit: number | null;
   retries: number;
-  upstreamIps: EditResponseUpstreamIpsList;
-  /** Attack mitigation settings */
-  attackMitigation?: CreateResponseAttackMitigation | null | undefined;
+  upstreamIps: DnsFirewallUpstreamIps;
+  dnsFirewallIps: DnsFirewallDnsFirewallIps;
+  id: string;
+  modifiedOn: string;
 }
-export type ReverseDnsEditRequestPtrMap = { [key: string]: string | undefined };
+/** Map of cluster IP addresses to PTR record contents */
+export type PatchReverseDnRequestPtrMap = { [key: string]: string | undefined };
 export interface PatchReverseDnRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier. */
   dnsFirewallId: string;
   /** Map of cluster IP addresses to PTR record contents */
-  ptr?: ReverseDnsEditRequestPtrMap | undefined;
+  ptr?: PatchReverseDnRequestPtrMap | undefined;
 }
-export type ReverseDnsEditResponsePtrMap = { [key: string]: string | undefined };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Map of cluster IP addresses to PTR record contents */
+export type PatchReverseDnResponsePtrMap = { [key: string]: string | undefined };
 export interface PatchReverseDnResponse {
   /** Map of cluster IP addresses to PTR record contents */
-  ptr: ReverseDnsEditResponsePtrMap;
+  ptr: PatchReverseDnResponsePtrMap;
 }
 export type CreateDnsFirewallError = DnsFirewallNotEntitled | Forbidden | CloudflareOpError;
-/** Create a DNS Firewall cluster */
+/** Create DNS Firewall Cluster Create a DNS Firewall cluster */
 export const createDnsFirewall: API.OperationMethod<
   CreateDnsFirewallRequest,
   CreateDnsFirewallResponse,
@@ -516,7 +425,7 @@ export const createDnsFirewall: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<CreateDnsFirewallRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<CreateDnsFirewallResponse>,
+  output: __S(32, __c4, 0) as any as S.Schema<CreateDnsFirewallResponse>,
   errors: [DnsFirewallNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -526,15 +435,15 @@ export const createDnsFirewall: API.OperationMethod<
 }));
 
 export type DeleteDnsFirewallError = DnsFirewallNotFound | Forbidden | CloudflareOpError;
-/** Delete a DNS Firewall cluster */
+/** Delete DNS Firewall Cluster Delete a DNS Firewall cluster */
 export const deleteDnsFirewall: API.OperationMethod<
   DeleteDnsFirewallRequest,
   DeleteDnsFirewallResponse,
   DeleteDnsFirewallError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeleteDnsFirewallRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<DeleteDnsFirewallResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteDnsFirewallRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<DeleteDnsFirewallResponse>,
   errors: [DnsFirewallNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -544,15 +453,15 @@ export const deleteDnsFirewall: API.OperationMethod<
 }));
 
 export type GetAnalyticReportError = CloudflareOpError;
-/** Retrieves a list of summarised aggregate metrics over a given time period. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
+/** Table Retrieves a list of summarised aggregate metrics over a given time period. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
 export const getAnalyticReport: API.OperationMethod<
   GetAnalyticReportRequest,
   GetAnalyticReportResponse,
   GetAnalyticReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetAnalyticReportRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<GetAnalyticReportResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetAnalyticReportRequest>,
+  output: __S(60, __c7, 4) as any as S.Schema<GetAnalyticReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -562,15 +471,15 @@ export const getAnalyticReport: API.OperationMethod<
 }));
 
 export type GetAnalyticReportBytimeError = CloudflareOpError;
-/** Retrieves a list of aggregate metrics grouped by time interval. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
+/** By Time Retrieves a list of aggregate metrics grouped by time interval. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
 export const getAnalyticReportBytime: API.OperationMethod<
   GetAnalyticReportBytimeRequest,
   GetAnalyticReportBytimeResponse,
   GetAnalyticReportBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
-  output: __S(86, __c10, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
+  output: __S(78, __c9, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -580,15 +489,15 @@ export const getAnalyticReportBytime: API.OperationMethod<
 }));
 
 export type GetDnsFirewallError = DnsFirewallNotFound | Forbidden | CloudflareOpError;
-/** Show a single DNS Firewall cluster for an account */
+/** DNS Firewall Cluster Details Show a single DNS Firewall cluster for an account */
 export const getDnsFirewall: API.OperationMethod<
   GetDnsFirewallRequest,
   GetDnsFirewallResponse,
   GetDnsFirewallError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetDnsFirewallRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<GetDnsFirewallResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetDnsFirewallRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetDnsFirewallResponse>,
   errors: [DnsFirewallNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -598,15 +507,15 @@ export const getDnsFirewall: API.OperationMethod<
 }));
 
 export type GetReverseDnError = DnsFirewallNotFound | Forbidden | CloudflareOpError;
-/** Show reverse DNS configuration (PTR records) for a DNS Firewall cluster */
+/** Show DNS Firewall Cluster Reverse DNS Show reverse DNS configuration (PTR records) for a DNS Firewall cluster */
 export const getReverseDn: API.OperationMethod<
   GetReverseDnRequest,
   GetReverseDnResponse,
   GetReverseDnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetReverseDnRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<GetReverseDnResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetReverseDnRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<GetReverseDnResponse>,
   errors: [DnsFirewallNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -616,17 +525,17 @@ export const getReverseDn: API.OperationMethod<
 }));
 
 export type ListDnsFirewallsError = Forbidden | CloudflareOpError;
-/** List DNS Firewall clusters for an account */
+/** List DNS Firewall Clusters List DNS Firewall clusters for an account */
 export const listDnsFirewalls: API.PaginatedOperationMethod<
   ListDnsFirewallsRequest,
   ListDnsFirewallsResponse,
   ListDnsFirewallsError,
   CloudflareOpContext,
-  ListResultItem
+  DnsFirewallDnsFirewallClusterResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<ListDnsFirewallsRequest>,
-    output: __S(115, __c14, 3) as any as S.Schema<ListDnsFirewallsResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListDnsFirewallsRequest>,
+    output: __S(107, __c13, 3) as any as S.Schema<ListDnsFirewallsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -645,7 +554,7 @@ export const listDnsFirewalls: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchDnsFirewallError = DnsFirewallNotFound | Forbidden | CloudflareOpError;
-/** Modify the configuration of a DNS Firewall cluster */
+/** Update DNS Firewall Cluster Modify the configuration of a DNS Firewall cluster */
 export const patchDnsFirewall: API.OperationMethod<
   PatchDnsFirewallRequest,
   PatchDnsFirewallResponse,
@@ -653,7 +562,7 @@ export const patchDnsFirewall: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<PatchDnsFirewallRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<PatchDnsFirewallResponse>,
+  output: __S(32, __c4, 0) as any as S.Schema<PatchDnsFirewallResponse>,
   errors: [DnsFirewallNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -663,7 +572,7 @@ export const patchDnsFirewall: API.OperationMethod<
 }));
 
 export type PatchReverseDnError = DnsFirewallNotFound | Forbidden | CloudflareOpError;
-/** Update reverse DNS configuration (PTR records) for a DNS Firewall cluster */
+/** Update DNS Firewall Cluster Reverse DNS Update reverse DNS configuration (PTR records) for a DNS Firewall cluster */
 export const patchReverseDn: API.OperationMethod<
   PatchReverseDnRequest,
   PatchReverseDnResponse,
@@ -671,7 +580,7 @@ export const patchReverseDn: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<PatchReverseDnRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<PatchReverseDnResponse>,
+  output: __S(97, __c12, 1) as any as S.Schema<PatchReverseDnResponse>,
   errors: [DnsFirewallNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -688,7 +597,9 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dnsFirewallId: S.String.pipe(T.Label("dns_firewall_id")),
-          attackMitigation: S.optional(__S(24, __c3, 0).pipe(T.Body("attack_mitigation"))),
+          attackMitigation: S.optional(
+            S.NullOr(__S(40, __c5, 0)).pipe(T.Body("attack_mitigation")),
+          ),
           deprecateAnyRequests: S.optional(S.Boolean.pipe(T.Body("deprecate_any_requests"))),
           ecsFallback: S.optional(S.Boolean.pipe(T.Body("ecs_fallback"))),
           maximumCacheTtl: S.optional(S.Number.pipe(T.Body("maximum_cache_ttl"))),
@@ -697,7 +608,7 @@ function __c0(j: number): any {
           negativeCacheTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("negative_cache_ttl"))),
           ratelimit: S.optional(S.NullOr(S.Number)),
           retries: S.optional(S.Number),
-          upstreamIps: S.optional(__S(32, __c4, 0).pipe(T.Body("upstream_ips"))),
+          upstreamIps: S.optional(__S(24, __c3, 0).pipe(T.Body("upstream_ips"))),
         })
           .pipe(
             T.Http({
@@ -717,7 +628,7 @@ function __c1(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dnsFirewallId: S.String.pipe(T.Label("dns_firewall_id")),
-          ptr: S.optional(__S(104, __c13, 0)),
+          ptr: S.optional(__S(96, __c12, 0)),
         })
           .pipe(
             T.Http({
@@ -736,17 +647,19 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
-          upstreamIps: __S(32, __c4, 0).pipe(T.Body("upstream_ips")),
-          attackMitigation: S.optional(__S(24, __c3, 0).pipe(T.Body("attack_mitigation"))),
+          attackMitigation: S.optional(
+            S.NullOr(__S(40, __c5, 0)).pipe(T.Body("attack_mitigation")),
+          ),
           deprecateAnyRequests: S.optional(S.Boolean.pipe(T.Body("deprecate_any_requests"))),
-          dnsFirewallIpCount: S.optional(S.Number.pipe(T.Body("dns_firewall_ip_count"))),
           ecsFallback: S.optional(S.Boolean.pipe(T.Body("ecs_fallback"))),
           maximumCacheTtl: S.optional(S.Number.pipe(T.Body("maximum_cache_ttl"))),
           minimumCacheTtl: S.optional(S.Number.pipe(T.Body("minimum_cache_ttl"))),
+          name: S.String,
           negativeCacheTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("negative_cache_ttl"))),
           ratelimit: S.optional(S.NullOr(S.Number)),
           retries: S.optional(S.Number),
+          upstreamIps: __S(24, __c3, 0).pipe(T.Body("upstream_ips")),
+          dnsFirewallIpCount: S.optional(S.Number.pipe(T.Body("dns_firewall_ip_count"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/dns_firewall", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -756,47 +669,34 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          onlyWhenUpstreamUnhealthy: S.optional(
-            S.Boolean.pipe(T.Body("only_when_upstream_unhealthy")),
-          ),
-        }),
-      ).annotate({ identifier: "CreateRequestAttackMitigation" });
+      return S.Array(S.String);
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          attackMitigation: S.optional(
+            S.NullOr(__S(40, __c5, 0)).pipe(T.Body("attack_mitigation")),
+          ),
           deprecateAnyRequests: S.Boolean.pipe(T.Body("deprecate_any_requests")),
-          dnsFirewallIps: __S(32, __c4, 0).pipe(T.Body("dns_firewall_ips")),
           ecsFallback: S.Boolean.pipe(T.Body("ecs_fallback")),
           maximumCacheTtl: S.Number.pipe(T.Body("maximum_cache_ttl")),
           minimumCacheTtl: S.Number.pipe(T.Body("minimum_cache_ttl")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          negativeCacheTtl: S.Number.pipe(T.Body("negative_cache_ttl")),
-          ratelimit: S.Number,
+          negativeCacheTtl: S.NullOr(S.Number).pipe(T.Body("negative_cache_ttl")),
+          ratelimit: S.NullOr(S.Number),
           retries: S.Number,
-          upstreamIps: __S(32, __c4, 0).pipe(T.Body("upstream_ips")),
-          attackMitigation: S.optional(
-            S.NullOr(__S(48, __c6, 0)).pipe(T.Body("attack_mitigation")),
-          ),
+          upstreamIps: __S(24, __c3, 0).pipe(T.Body("upstream_ips")),
+          dnsFirewallIps: __S(24, __c3, 0).pipe(T.Body("dns_firewall_ips")),
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDnsFirewallResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -806,10 +706,10 @@ function __c6(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("only_when_upstream_unhealthy")),
           ),
         }),
-      ).annotate({ identifier: "CreateResponseAttackMitigation" });
+      ).annotate({ identifier: "DnsFirewallAttackMitigation" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -834,20 +734,20 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteDnsFirewallResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dnsFirewallId: S.String.pipe(T.Label("dns_firewall_id")),
-          dimensions: S.optional(S.String.pipe(T.Query())),
-          filters: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
           metrics: S.optional(S.String.pipe(T.Query())),
+          dimensions: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          filters: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -861,59 +761,59 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(32, __c4, 0),
-          metrics: __S(72, __c9, 0),
+          dimensions: __S(24, __c3, 0),
+          metrics: __S(64, __c8, 0),
         }),
-      ).annotate({ identifier: "AnalyticsReportsGetResponseDataItem" });
+      ).annotate({ identifier: "GetAnalyticReportResponseDataItem" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(32, __c4, 0),
-          limit: S.Number,
-          metrics: __S(32, __c4, 0),
-          since: S.String,
-          until: S.String,
+          dimensions: __S(24, __c3, 0),
           filters: S.optional(S.NullOr(S.String)),
-          sort: S.optional(S.NullOr(__S(32, __c4, 0))),
+          limit: S.Number,
+          metrics: __S(24, __c3, 0),
+          since: S.String,
+          sort: S.optional(S.NullOr(__S(24, __c3, 0))),
+          until: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsReportsGetResponseQuery" });
+      ).annotate({ identifier: "DnsAnalyticsQuery" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(66, __c8, 2),
+          data: __S(58, __c7, 2),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(67, __c8, 3),
+          query: __S(59, __c7, 3),
           rows: S.Number,
           totals: S.Unknown,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dnsFirewallId: S.String.pipe(T.Label("dns_firewall_id")),
-          dimensions: S.optional(S.String.pipe(T.Query())),
-          filters: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
           metrics: S.optional(S.String.pipe(T.Query())),
+          dimensions: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          timeDelta: S.optional(S.String.pipe(T.Query("time_delta"))),
           until: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          filters: S.optional(S.String.pipe(T.Query())),
+          timeDelta: S.optional(S.String.pipe(T.Query("time_delta"))),
         })
           .pipe(
             T.Http({
@@ -925,47 +825,47 @@ function __c10(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeRequest" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(64, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(32, __c4, 0),
-          metrics: __S(81, __c10, 1),
+          dimensions: __S(24, __c3, 0),
+          metrics: __S(73, __c9, 1),
         }),
-      ).annotate({ identifier: "AnalyticsReportsBytimesGetResponseDataItem" });
+      ).annotate({ identifier: "GetAnalyticReportBytimeResponseDataItem" });
     case 3:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(74, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(32, __c4, 0),
-          limit: S.Number,
-          metrics: __S(32, __c4, 0),
-          since: S.String,
-          timeDelta: S.String.pipe(T.Body("time_delta")),
-          until: S.String,
+          dimensions: __S(24, __c3, 0),
           filters: S.optional(S.NullOr(S.String)),
-          sort: S.optional(S.NullOr(__S(32, __c4, 0))),
+          limit: S.Number,
+          metrics: __S(24, __c3, 0),
+          since: S.String,
+          sort: S.optional(S.NullOr(__S(24, __c3, 0))),
+          until: S.String,
+          timeDelta: S.String.pipe(T.Body("time_delta")),
         }),
-      ).annotate({ identifier: "AnalyticsReportsBytimesGetResponseQuery" });
+      ).annotate({ identifier: "GetAnalyticReportBytimeResponseQuery" });
     case 5:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(24, __c3, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(83, __c10, 3),
+          data: __S(75, __c9, 3),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(84, __c10, 4),
+          query: __S(76, __c9, 4),
           rows: S.Number,
-          timeIntervals: __S(85, __c10, 5).pipe(T.Body("time_intervals")),
           totals: S.Unknown,
+          timeIntervals: __S(77, __c9, 5).pipe(T.Body("time_intervals")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -984,7 +884,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetDnsFirewallRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1003,19 +903,19 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetReverseDnRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ptr: __S(104, __c13, 0),
+          ptr: __S(96, __c12, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetReverseDnResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1030,29 +930,29 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          attackMitigation: S.optional(
+            S.NullOr(__S(40, __c5, 0)).pipe(T.Body("attack_mitigation")),
+          ),
           deprecateAnyRequests: S.Boolean.pipe(T.Body("deprecate_any_requests")),
-          dnsFirewallIps: __S(32, __c4, 0).pipe(T.Body("dns_firewall_ips")),
           ecsFallback: S.Boolean.pipe(T.Body("ecs_fallback")),
           maximumCacheTtl: S.Number.pipe(T.Body("maximum_cache_ttl")),
           minimumCacheTtl: S.Number.pipe(T.Body("minimum_cache_ttl")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          negativeCacheTtl: S.Number.pipe(T.Body("negative_cache_ttl")),
-          ratelimit: S.Number,
+          negativeCacheTtl: S.NullOr(S.Number).pipe(T.Body("negative_cache_ttl")),
+          ratelimit: S.NullOr(S.Number),
           retries: S.Number,
-          upstreamIps: __S(32, __c4, 0).pipe(T.Body("upstream_ips")),
-          attackMitigation: S.optional(
-            S.NullOr(__S(48, __c6, 0)).pipe(T.Body("attack_mitigation")),
-          ),
+          upstreamIps: __S(24, __c3, 0).pipe(T.Body("upstream_ips")),
+          dnsFirewallIps: __S(24, __c3, 0).pipe(T.Body("dns_firewall_ips")),
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "DnsFirewallDnsFirewallClusterResponse" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(114, __c14, 2).pipe(T.EnvelopePayload()),
+          result: __S(106, __c13, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnsFirewallsResponse" });

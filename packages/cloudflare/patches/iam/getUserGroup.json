@@ -2,24 +2,9 @@
   "description": "Align iam#UserGroupsGet with distilled cloudflare/iam getUserGroup",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.iam#UserGroupsGet",
-      "path": "/shapes/com.cloudflare.iam#GetUserGroup"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.iam#UserGroupsGetRequest",
-      "path": "/shapes/com.cloudflare.iam#GetUserGroupRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.iam#GetUserGroup/input/target",
       "value": "com.cloudflare.iam#GetUserGroupRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.iam#UserGroupsGetResponse",
-      "path": "/shapes/com.cloudflare.iam#GetUserGroupResponse"
     },
     {
       "op": "replace",

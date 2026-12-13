@@ -2,24 +2,9 @@
   "description": "Align cloud_connector#RulesList with distilled cloudflare/cloud-connector listRules",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.cloud_connector#RulesList",
-      "path": "/shapes/com.cloudflare.cloud_connector#ListRules"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.cloud_connector#RulesListRequest",
-      "path": "/shapes/com.cloudflare.cloud_connector#ListRulesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.cloud_connector#ListRules/input/target",
       "value": "com.cloudflare.cloud_connector#ListRulesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.cloud_connector#RulesListResponse",
-      "path": "/shapes/com.cloudflare.cloud_connector#ListRulesResponse"
     },
     {
       "op": "replace",

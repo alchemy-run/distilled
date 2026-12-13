@@ -2,24 +2,9 @@
   "description": "Align ssl#CertificatePacksEdit with distilled cloudflare/ssl patchCertificatePack",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ssl#CertificatePacksEdit",
-      "path": "/shapes/com.cloudflare.ssl#PatchCertificatePack"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ssl#CertificatePacksEditRequest",
-      "path": "/shapes/com.cloudflare.ssl#PatchCertificatePackRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ssl#PatchCertificatePack/input/target",
       "value": "com.cloudflare.ssl#PatchCertificatePackRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ssl#CertificatePacksEditResponse",
-      "path": "/shapes/com.cloudflare.ssl#PatchCertificatePackResponse"
     },
     {
       "op": "replace",

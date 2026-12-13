@@ -2,24 +2,9 @@
   "description": "Align zero_trust#NetworksHostnameRoutesDelete with distilled cloudflare/zero-trust deleteNetworkHostnameRoute",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#NetworksHostnameRoutesDelete",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteNetworkHostnameRoute"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#NetworksHostnameRoutesDeleteRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteNetworkHostnameRouteRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteNetworkHostnameRoute/input/target",
       "value": "com.cloudflare.zero_trust#DeleteNetworkHostnameRouteRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#NetworksHostnameRoutesDeleteResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteNetworkHostnameRouteResponse"
     },
     {
       "op": "replace",

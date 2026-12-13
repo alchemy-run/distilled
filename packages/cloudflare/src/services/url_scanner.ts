@@ -40,37 +40,61 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type ScansBulkCreateRequestBodyItemCustomHeadersMap = { [key: string]: string | undefined };
-export type ScansBulkCreateRequestBodyItemScreenshotsResolutionsItem =
+/** Set custom headers. */
+export type BulkCreateScansRequestBodyItemCustomHeadersMap = { [key: string]: string | undefined };
+/** Device resolutions. */
+export type BulkCreateScansRequestBodyItemScreenshotsResolutionsItem =
   | "desktop"
   | "mobile"
   | "tablet";
-export type ScansBulkCreateRequestBodyItemScreenshotsResolutionsList = Array<
-  ScansBulkCreateRequestBodyItemScreenshotsResolutionsItem | (string & {})
+/** Take multiple screenshots targeting different device types. */
+export type BulkCreateScansRequestBodyItemScreenshotsResolutionsList = Array<
+  BulkCreateScansRequestBodyItemScreenshotsResolutionsItem | (string & {})
 >;
-export type ScansBulkCreateRequestBodyItemVisibility = "Public" | "Unlisted";
-export interface ScansBulkCreateRequestBodyItem {
-  url: string;
+/** The option `Public` means it will be included in listings like recent scans and search results. `Unlisted` means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. */
+export type BulkCreateScansRequestBodyItemVisibility = "Public" | "Unlisted";
+export interface BulkCreateScansRequestBodyItem {
   /** Enable agent readiness checks. */
   agentReadiness?: boolean | undefined;
-  customagent?: string | undefined;
   /** Set custom headers. */
-  customHeaders?: ScansBulkCreateRequestBodyItemCustomHeadersMap | undefined;
+  customHeaders?: BulkCreateScansRequestBodyItemCustomHeadersMap | undefined;
+  customagent?: string | undefined;
   referer?: string | undefined;
   /** Take multiple screenshots targeting different device types. */
-  screenshotsResolutions?: ScansBulkCreateRequestBodyItemScreenshotsResolutionsList | undefined;
+  screenshotsResolutions?: BulkCreateScansRequestBodyItemScreenshotsResolutionsList | undefined;
+  url: string;
   /** The option `Public` means it will be included in listings like recent scans and search results. `Unlisted` means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. */
-  visibility?: ScansBulkCreateRequestBodyItemVisibility | (string & {}) | undefined;
+  visibility?: BulkCreateScansRequestBodyItemVisibility | (string & {}) | undefined;
 }
-export type ScansBulkCreateRequestBodyList = Array<ScansBulkCreateRequestBodyItem>;
+/** List of urls to scan (up to a 100). */
+export type BulkCreateScansRequestBodyList = Array<BulkCreateScansRequestBodyItem>;
 export interface BulkCreateScansRequest {
   /** Account ID. */
   accountId: string;
-  /** List of urls to scan (up to a 100). */
-  body?: ScansBulkCreateRequestBodyList | undefined;
+  body?: BulkCreateScansRequestBodyList | undefined;
 }
-export type BulkCreateScansResponse = string;
-export type ScansCreateRequestCountry =
+export interface BulkCreateScansResponseBodyItemOptions {
+  useragent?: string | null | undefined;
+}
+/** Submitted visibility status. */
+export type BulkCreateScansResponseBodyItemVisibility = "public" | "unlisted";
+export interface BulkCreateScansResponseBodyItem {
+  /** URL to api report. */
+  api: string;
+  options?: BulkCreateScansResponseBodyItemOptions | null | undefined;
+  /** URL to report. */
+  result: string;
+  /** Submitted URL */
+  url: string;
+  /** Scan ID. */
+  uuid: string;
+  /** Submitted visibility status. */
+  visibility: BulkCreateScansResponseBodyItemVisibility;
+}
+export type BulkCreateScansResponseBodyList = Array<BulkCreateScansResponseBodyItem>;
+export type BulkCreateScansResponse = BulkCreateScansResponseBodyList;
+/** Country to geo egress from */
+export type CreateScanRequestCountry =
   | "AE"
   | "AL"
   | "AM"
@@ -200,28 +224,32 @@ export type ScansCreateRequestCountry =
   | "ZA"
   | "ZM"
   | "ZW";
-export type ScansCreateRequestCustomHeadersMap = { [key: string]: string | undefined };
-export type ScansCreateRequestScreenshotsResolutionsItem = "desktop" | "mobile" | "tablet";
-export type ScansCreateRequestScreenshotsResolutionsList = Array<
-  ScansCreateRequestScreenshotsResolutionsItem | (string & {})
+/** Set custom headers. */
+export type CreateScanRequestCustomHeadersMap = { [key: string]: string | undefined };
+/** Device resolutions. */
+export type CreateScanRequestScreenshotsResolutionsItem = "desktop" | "mobile" | "tablet";
+/** Take multiple screenshots targeting different device types. */
+export type CreateScanRequestScreenshotsResolutionsList = Array<
+  CreateScanRequestScreenshotsResolutionsItem | (string & {})
 >;
-export type ScansCreateRequestVisibility = "Public" | "Unlisted";
+/** The option `Public` means it will be included in listings like recent scans and search results. `Unlisted` means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. */
+export type CreateScanRequestVisibility = "Public" | "Unlisted";
 export interface CreateScanRequest {
   /** Account ID. */
   accountId: string;
-  url: string;
   /** Enable agent readiness checks. */
   agentReadiness?: boolean | undefined;
   /** Country to geo egress from */
-  country?: ScansCreateRequestCountry | (string & {}) | undefined;
-  customagent?: string | undefined;
+  country?: CreateScanRequestCountry | (string & {}) | undefined;
   /** Set custom headers. */
-  customHeaders?: ScansCreateRequestCustomHeadersMap | undefined;
+  customHeaders?: CreateScanRequestCustomHeadersMap | undefined;
+  customagent?: string | undefined;
   referer?: string | undefined;
   /** Take multiple screenshots targeting different device types. */
-  screenshotsResolutions?: ScansCreateRequestScreenshotsResolutionsList | undefined;
+  screenshotsResolutions?: CreateScanRequestScreenshotsResolutionsList | undefined;
+  url: string;
   /** The option `Public` means it will be included in listings like recent scans and search results. `Unlisted` means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. */
-  visibility?: ScansCreateRequestVisibility | (string & {}) | undefined;
+  visibility?: CreateScanRequestVisibility | (string & {}) | undefined;
 }
 export type CreateScanResponse = string;
 export interface DomScanRequest {
@@ -244,17 +272,17 @@ export interface GetScanRequest {
   /** Scan UUID. */
   scanId: string;
 }
-export interface ScansGetResponseDataConsoleItemMessage {
+export interface GetScanResponseDataConsoleItemMessage {
   level: string;
   source: string;
   text: string;
   url: string;
 }
-export interface ScansGetResponseDataConsoleItem {
-  message: ScansGetResponseDataConsoleItemMessage;
+export interface GetScanResponseDataConsoleItem {
+  message: GetScanResponseDataConsoleItemMessage;
 }
-export type ScansGetResponseDataConsoleList = Array<ScansGetResponseDataConsoleItem>;
-export interface ScansGetResponseDataCookiesItem {
+export type GetScanResponseDataConsoleList = Array<GetScanResponseDataConsoleItem>;
+export interface GetScanResponseDataCookiesItem {
   domain: string;
   expires: number;
   httpOnly: boolean;
@@ -269,72 +297,101 @@ export interface ScansGetResponseDataCookiesItem {
   sourceScheme: string;
   value: string;
 }
-export type ScansGetResponseDataCookiesList = Array<ScansGetResponseDataCookiesItem>;
-export interface ScansGetResponseDataGlobalsItem {
+export type GetScanResponseDataCookiesList = Array<GetScanResponseDataCookiesItem>;
+export interface GetScanResponseDataGlobalsItem {
   prop: string;
   type: string;
 }
-export type ScansGetResponseDataGlobalsList = Array<ScansGetResponseDataGlobalsItem>;
-export interface ScansGetResponseDataLinksItem {
+export type GetScanResponseDataGlobalsList = Array<GetScanResponseDataGlobalsItem>;
+export interface GetScanResponseDataLinksItem {
   href: string;
   text: string;
 }
-export type ScansGetResponseDataLinksList = Array<ScansGetResponseDataLinksItem>;
-export interface ScansGetResponseDataPerformanceItem {
+export type GetScanResponseDataLinksList = Array<GetScanResponseDataLinksItem>;
+export interface GetScanResponseDataPerformanceItem {
   duration: number;
   entryType: string;
   name: string;
   startTime: number;
 }
-export type ScansGetResponseDataPerformanceList = Array<ScansGetResponseDataPerformanceItem>;
-export interface ScansGetResponseDataRequestsItemRequestInitiator {
+export type GetScanResponseDataPerformanceList = Array<GetScanResponseDataPerformanceItem>;
+export interface GetScanResponseDataRequestsItemRequestInitiator {
   host: string;
   type: string;
   url: string;
 }
-export interface ScansGetResponseDataRequestsItemRequestRequest {
+export interface GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem {
+  name: string;
+  value: string;
+}
+export type GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersList =
+  Array<GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
+export interface GetScanResponseDataRequestsItemRequestRedirectResponse {
+  charset: string;
+  headers?: unknown | null | undefined;
+  mimeType: string;
+  protocol: string;
+  remoteIPAddress: string;
+  remotePort: number;
+  securityHeaders: GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersList;
+  securityState: string;
+  status: number;
+  statusText: string;
+  url: string;
+}
+export interface GetScanResponseDataRequestsItemRequestRequest {
+  headers?: unknown | null | undefined;
   initialPriority: string;
   isSameSite: boolean;
   method: string;
   mixedContentType: string;
   referrerPolicy: string;
   url: string;
-  headers?: unknown | null | undefined;
 }
-export interface ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem {
-  name: string;
-  value: string;
-}
-export type ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersList =
-  Array<ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
-export interface ScansGetResponseDataRequestsItemRequestRedirectResponse {
-  charset: string;
-  mimeType: string;
-  protocol: string;
-  remoteIPAddress: string;
-  remotePort: number;
-  securityHeaders: ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersList;
-  securityState: string;
-  status: number;
-  statusText: string;
-  url: string;
-  headers?: unknown | null | undefined;
-}
-export interface ScansGetResponseDataRequestsItemRequest {
+export interface GetScanResponseDataRequestsItemRequest {
   documentURL: string;
+  frameId?: string | null | undefined;
   hasUserGesture: boolean;
-  initiator: ScansGetResponseDataRequestsItemRequestInitiator;
+  initiator: GetScanResponseDataRequestsItemRequestInitiator;
+  loaderId?: string | null | undefined;
+  primaryRequest?: boolean | null | undefined;
   redirectHasExtraInfo: boolean;
-  request: ScansGetResponseDataRequestsItemRequestRequest;
+  redirectResponse?: GetScanResponseDataRequestsItemRequestRedirectResponse | null | undefined;
+  request: GetScanResponseDataRequestsItemRequestRequest;
   requestId: string;
   type: string;
   wallTime: number;
-  frameId?: string | null | undefined;
-  loaderId?: string | null | undefined;
-  primaryRequest?: boolean | null | undefined;
-  redirectResponse?: ScansGetResponseDataRequestsItemRequestRedirectResponse | null | undefined;
 }
-export interface ScansGetResponseDataRequestsItemResponseAsn {
+export interface GetScanResponseDataRequestsItemRequestsItemInitiator {
+  type: string;
+}
+export interface GetScanResponseDataRequestsItemRequestsItemRequestHeaders {
+  name: string;
+}
+export interface GetScanResponseDataRequestsItemRequestsItemRequest {
+  headers: GetScanResponseDataRequestsItemRequestsItemRequestHeaders;
+  initialPriority: string;
+  isSameSite: boolean;
+  method: string;
+  mixedContentType: string;
+  referrerPolicy: string;
+  url: string;
+}
+export interface GetScanResponseDataRequestsItemRequestsItem {
+  documentURL: string;
+  frameId: string;
+  hasUserGesture: boolean;
+  initiator: GetScanResponseDataRequestsItemRequestsItemInitiator;
+  loaderId: string;
+  redirectHasExtraInfo: boolean;
+  request: GetScanResponseDataRequestsItemRequestsItemRequest;
+  requestId: string;
+  type: string;
+  wallTime: number;
+}
+export type GetScanResponseDataRequestsItemRequestsList =
+  Array<GetScanResponseDataRequestsItemRequestsItem>;
+export interface GetScanResponseDataRequestsItemResponseAsn {
   asn: string;
   country: string;
   description: string;
@@ -342,18 +399,18 @@ export interface ScansGetResponseDataRequestsItemResponseAsn {
   name: string;
   org: string;
 }
-export type ScansGetResponseDataRequestsItemResponseGeoipLlList = Array<number>;
-export interface ScansGetResponseDataRequestsItemResponseGeoip {
+export type GetScanResponseDataRequestsItemResponseGeoipLlList = Array<number>;
+export interface GetScanResponseDataRequestsItemResponseGeoip {
   city: string;
   country: string;
   countryName: string;
   geonameId: string;
-  ll: ScansGetResponseDataRequestsItemResponseGeoipLlList;
+  ll: GetScanResponseDataRequestsItemResponseGeoipLlList;
   region: string;
 }
-export type ScansGetResponseDataRequestsItemResponseResponseSecurityDetailsSanListList =
+export type GetScanResponseDataRequestsItemResponseResponseSecurityDetailsSanListList =
   Array<string>;
-export interface ScansGetResponseDataRequestsItemResponseResponseSecurityDetails {
+export interface GetScanResponseDataRequestsItemResponseResponseSecurityDetails {
   certificateId: number;
   certificateTransparencyCompliance: string;
   cipher: string;
@@ -362,1021 +419,992 @@ export interface ScansGetResponseDataRequestsItemResponseResponseSecurityDetails
   keyExchange: string;
   keyExchangeGroup: string;
   protocol: string;
-  sanList: ScansGetResponseDataRequestsItemResponseResponseSecurityDetailsSanListList;
+  sanList: GetScanResponseDataRequestsItemResponseResponseSecurityDetailsSanListList;
   serverSignatureAlgorithm: number;
   subjectName: string;
   validFrom: number;
   validTo: number;
 }
-export type ScansGetResponseDataRequestsItemResponseResponseSecurityHeadersItem =
-  ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem;
-export type ScansGetResponseDataRequestsItemResponseResponseSecurityHeadersList =
-  Array<ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
-export interface ScansGetResponseDataRequestsItemResponseResponse {
+export type GetScanResponseDataRequestsItemResponseResponseSecurityHeadersItem =
+  GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem;
+export type GetScanResponseDataRequestsItemResponseResponseSecurityHeadersList =
+  Array<GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
+export interface GetScanResponseDataRequestsItemResponseResponse {
   charset: string;
+  headers?: unknown | null | undefined;
   mimeType: string;
   protocol: string;
   remoteIPAddress: string;
   remotePort: number;
-  securityDetails: ScansGetResponseDataRequestsItemResponseResponseSecurityDetails;
-  securityHeaders: ScansGetResponseDataRequestsItemResponseResponseSecurityHeadersList;
+  securityDetails: GetScanResponseDataRequestsItemResponseResponseSecurityDetails;
+  securityHeaders: GetScanResponseDataRequestsItemResponseResponseSecurityHeadersList;
   securityState: string;
   status: number;
   statusText: string;
   url: string;
-  headers?: unknown | null | undefined;
 }
-export interface ScansGetResponseDataRequestsItemResponse {
-  asn: ScansGetResponseDataRequestsItemResponseAsn;
+export interface GetScanResponseDataRequestsItemResponse {
+  asn: GetScanResponseDataRequestsItemResponseAsn;
+  contentAvailable?: boolean | null | undefined;
   dataLength: number;
   encodedDataLength: number;
-  geoip: ScansGetResponseDataRequestsItemResponseGeoip;
+  geoip: GetScanResponseDataRequestsItemResponseGeoip;
   hasExtraInfo: boolean;
+  hash?: string | null | undefined;
   requestId: string;
-  response: ScansGetResponseDataRequestsItemResponseResponse;
+  response: GetScanResponseDataRequestsItemResponseResponse;
   size: number;
   type: string;
-  contentAvailable?: boolean | null | undefined;
-  hash?: string | null | undefined;
 }
-export interface ScansGetResponseDataRequestsItemRequestsItemInitiator {
-  type: string;
+export interface GetScanResponseDataRequestsItem {
+  request: GetScanResponseDataRequestsItemRequest;
+  requests?: GetScanResponseDataRequestsItemRequestsList | null | undefined;
+  response: GetScanResponseDataRequestsItemResponse;
 }
-export interface ScansGetResponseDataRequestsItemRequestsItemRequestHeaders {
-  name: string;
+export type GetScanResponseDataRequestsList = Array<GetScanResponseDataRequestsItem>;
+export interface GetScanResponseData {
+  console: GetScanResponseDataConsoleList;
+  cookies: GetScanResponseDataCookiesList;
+  globals: GetScanResponseDataGlobalsList;
+  links: GetScanResponseDataLinksList;
+  performance: GetScanResponseDataPerformanceList;
+  requests: GetScanResponseDataRequestsList;
 }
-export interface ScansGetResponseDataRequestsItemRequestsItemRequest {
-  headers: ScansGetResponseDataRequestsItemRequestsItemRequestHeaders;
-  initialPriority: string;
-  isSameSite: boolean;
-  method: string;
-  mixedContentType: string;
-  referrerPolicy: string;
-  url: string;
-}
-export interface ScansGetResponseDataRequestsItemRequestsItem {
-  documentURL: string;
-  frameId: string;
-  hasUserGesture: boolean;
-  initiator: ScansGetResponseDataRequestsItemRequestsItemInitiator;
-  loaderId: string;
-  redirectHasExtraInfo: boolean;
-  request: ScansGetResponseDataRequestsItemRequestsItemRequest;
-  requestId: string;
-  type: string;
-  wallTime: number;
-}
-export type ScansGetResponseDataRequestsItemRequestsList =
-  Array<ScansGetResponseDataRequestsItemRequestsItem>;
-export interface ScansGetResponseDataRequestsItem {
-  request: ScansGetResponseDataRequestsItemRequest;
-  response: ScansGetResponseDataRequestsItemResponse;
-  requests?: ScansGetResponseDataRequestsItemRequestsList | null | undefined;
-}
-export type ScansGetResponseDataRequestsList = Array<ScansGetResponseDataRequestsItem>;
-export interface ScansGetResponseData {
-  console: ScansGetResponseDataConsoleList;
-  cookies: ScansGetResponseDataCookiesList;
-  globals: ScansGetResponseDataGlobalsList;
-  links: ScansGetResponseDataLinksList;
-  performance: ScansGetResponseDataPerformanceList;
-  requests: ScansGetResponseDataRequestsList;
-}
-export type ScansGetResponseListsAsnsList = Array<string>;
-export interface ScansGetResponseListsCertificatesItem {
+export type GetScanResponseListsAsnsList = Array<string>;
+export interface GetScanResponseListsCertificatesItem {
   issuer: string;
   subjectName: string;
   validFrom: number;
   validTo: number;
 }
-export type ScansGetResponseListsCertificatesList = Array<ScansGetResponseListsCertificatesItem>;
-export type ScansGetResponseListsContinentsList = Array<string>;
-export type ScansGetResponseListsCountriesList = Array<string>;
-export type ScansGetResponseListsDomainsList = Array<string>;
-export type ScansGetResponseListsHashesList = Array<string>;
-export type ScansGetResponseListsIpsList = Array<string>;
-export type ScansGetResponseListsLinkDomainsList = Array<string>;
-export type ScansGetResponseListsServersList = Array<string>;
-export type ScansGetResponseListsUrlsList = Array<string>;
-export interface ScansGetResponseLists {
-  asns: ScansGetResponseListsAsnsList;
-  certificates: ScansGetResponseListsCertificatesList;
-  continents: ScansGetResponseListsContinentsList;
-  countries: ScansGetResponseListsCountriesList;
-  domains: ScansGetResponseListsDomainsList;
-  hashes: ScansGetResponseListsHashesList;
-  ips: ScansGetResponseListsIpsList;
-  linkDomains: ScansGetResponseListsLinkDomainsList;
-  servers: ScansGetResponseListsServersList;
-  urls: ScansGetResponseListsUrlsList;
+export type GetScanResponseListsCertificatesList = Array<GetScanResponseListsCertificatesItem>;
+export type GetScanResponseListsContinentsList = Array<string>;
+export type GetScanResponseListsCountriesList = Array<string>;
+export type GetScanResponseListsDomainsList = Array<string>;
+export type GetScanResponseListsHashesList = Array<string>;
+export type GetScanResponseListsIpsList = Array<string>;
+export type GetScanResponseListsLinkDomainsList = Array<string>;
+export type GetScanResponseListsServersList = Array<string>;
+export type GetScanResponseListsUrlsList = Array<string>;
+export interface GetScanResponseLists {
+  asns: GetScanResponseListsAsnsList;
+  certificates: GetScanResponseListsCertificatesList;
+  continents: GetScanResponseListsContinentsList;
+  countries: GetScanResponseListsCountriesList;
+  domains: GetScanResponseListsDomainsList;
+  hashes: GetScanResponseListsHashesList;
+  ips: GetScanResponseListsIpsList;
+  linkDomains: GetScanResponseListsLinkDomainsList;
+  servers: GetScanResponseListsServersList;
+  urls: GetScanResponseListsUrlsList;
 }
-export interface ScansGetResponseMetaProcessorsAsnDataItem {
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding {
+  outcome: string;
+  summary: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest {
+  headers?: unknown | null | undefined;
+  method: string;
+  url: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse {
+  bodyPreview?: string | null | undefined;
+  bodySize?: number | null | undefined;
+  headers?: unknown | null | undefined;
+  redirectedTo?: string | null | undefined;
+  status: number;
+  statusText: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem {
+  action: string;
+  finding?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding
+    | null
+    | undefined;
+  label: string;
+  request?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest
+    | null
+    | undefined;
+  response?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse
+    | null
+    | undefined;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef {
+  /** Stable, translatable message code. */
+  code: string;
+  params?: unknown | null | undefined;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignals {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRules {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuth {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControl {
+  contentSignals: GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignals;
+  robotsTxtAiRules: GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRules;
+  webBotAuth: GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuth;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcp {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2MessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2 {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMpp {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcp {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402MessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402 {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksCommerce {
+  acp: GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAcp;
+  ap2: GetScanResponseMetaProcessorsAgentReadinessChecksCommerceAp2;
+  mpp: GetScanResponseMetaProcessorsAgentReadinessChecksCommerceMpp;
+  ucp: GetScanResponseMetaProcessorsAgentReadinessChecksCommerceUcp;
+  x402: GetScanResponseMetaProcessorsAgentReadinessChecksCommerceX402;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibility {
+  markdownNegotiation: GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation;
+  searchForAgents?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents
+    | null
+    | undefined;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAid {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeaders {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxt {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemap {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverability {
+  dnsAid: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAid;
+  linkHeaders: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeaders;
+  robotsTxt: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxt;
+  sitemap: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemap;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCard {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkills {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalog {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArd {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMd {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCard {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscovery {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResource {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocol {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItemFinding =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItemRequest =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItemResponse =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItem =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpMessageRef =
+  GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcp {
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+  status: string;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecksDiscovery {
+  a2aAgentCard: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCard;
+  agentSkills: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkills;
+  apiCatalog: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalog;
+  ard: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryArd;
+  authMd: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMd;
+  mcpServerCard: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCard;
+  oauthDiscovery: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscovery;
+  oauthProtectedResource: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResource;
+  personalAgentProtocol: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocol;
+  webMcp: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcp;
+}
+export interface GetScanResponseMetaProcessorsAgentReadinessChecks {
+  botAccessControl: GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControl;
+  commerce: GetScanResponseMetaProcessorsAgentReadinessChecksCommerce;
+  contentAccessibility: GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibility;
+  discoverability: GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverability;
+  discovery: GetScanResponseMetaProcessorsAgentReadinessChecksDiscovery;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessCommerceSignalsList = Array<string>;
+export type GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsItemSpecUrlsList =
+  Array<string>;
+export interface GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsItem {
+  check: string;
+  description: string;
+  prompt: string;
+  skillUrl: string;
+  specUrls: GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsItemSpecUrlsList;
+}
+export type GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsList =
+  Array<GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsItem>;
+export interface GetScanResponseMetaProcessorsAgentReadinessNextLevel {
+  name: string;
+  requirements: GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsList;
+  target: number;
+}
+export interface GetScanResponseMetaProcessorsAgentReadiness {
+  checks: GetScanResponseMetaProcessorsAgentReadinessChecks;
+  commerceSignals?:
+    | GetScanResponseMetaProcessorsAgentReadinessCommerceSignalsList
+    | null
+    | undefined;
+  isCommerce?: boolean | null | undefined;
+  level: number;
+  levelName: string;
+  nextLevel?: GetScanResponseMetaProcessorsAgentReadinessNextLevel | null | undefined;
+}
+export interface GetScanResponseMetaProcessorsAsnDataItem {
   asn: string;
   country: string;
   description: string;
   ip: string;
   name: string;
 }
-export type ScansGetResponseMetaProcessorsAsnDataList =
-  Array<ScansGetResponseMetaProcessorsAsnDataItem>;
-export interface ScansGetResponseMetaProcessorsAsn {
-  data: ScansGetResponseMetaProcessorsAsnDataList;
+export type GetScanResponseMetaProcessorsAsnDataList =
+  Array<GetScanResponseMetaProcessorsAsnDataItem>;
+export interface GetScanResponseMetaProcessorsAsn {
+  data: GetScanResponseMetaProcessorsAsnDataList;
 }
-export interface ScansGetResponseMetaProcessorsDnsDataItem {
+export interface GetScanResponseMetaProcessorsDnsDataItem {
   address: string;
   dnssecValid: boolean;
   name: string;
   type: string;
 }
-export type ScansGetResponseMetaProcessorsDnsDataList =
-  Array<ScansGetResponseMetaProcessorsDnsDataItem>;
-export interface ScansGetResponseMetaProcessorsDns {
-  data: ScansGetResponseMetaProcessorsDnsDataList;
+export type GetScanResponseMetaProcessorsDnsDataList =
+  Array<GetScanResponseMetaProcessorsDnsDataItem>;
+export interface GetScanResponseMetaProcessorsDns {
+  data: GetScanResponseMetaProcessorsDnsDataList;
 }
-export interface ScansGetResponseMetaProcessorsDomainCategoriesDataItem {
+export interface GetScanResponseMetaProcessorsDomainCategoriesDataItem {
   inherited: unknown;
   isPrimary: boolean;
   name: string;
 }
-export type ScansGetResponseMetaProcessorsDomainCategoriesDataList =
-  Array<ScansGetResponseMetaProcessorsDomainCategoriesDataItem>;
-export interface ScansGetResponseMetaProcessorsDomainCategories {
-  data: ScansGetResponseMetaProcessorsDomainCategoriesDataList;
+export type GetScanResponseMetaProcessorsDomainCategoriesDataList =
+  Array<GetScanResponseMetaProcessorsDomainCategoriesDataItem>;
+export interface GetScanResponseMetaProcessorsDomainCategories {
+  data: GetScanResponseMetaProcessorsDomainCategoriesDataList;
 }
-export type ScansGetResponseMetaProcessorsGeoipDataItemGeoipLlList = Array<number>;
-export interface ScansGetResponseMetaProcessorsGeoipDataItemGeoip {
+export type GetScanResponseMetaProcessorsGeoipDataItemGeoipLlList = Array<number>;
+export interface GetScanResponseMetaProcessorsGeoipDataItemGeoip {
   city: string;
   country: string;
   countryName: string;
-  ll: ScansGetResponseMetaProcessorsGeoipDataItemGeoipLlList;
+  ll: GetScanResponseMetaProcessorsGeoipDataItemGeoipLlList;
   region: string;
 }
-export interface ScansGetResponseMetaProcessorsGeoipDataItem {
-  geoip: ScansGetResponseMetaProcessorsGeoipDataItemGeoip;
+export interface GetScanResponseMetaProcessorsGeoipDataItem {
+  geoip: GetScanResponseMetaProcessorsGeoipDataItemGeoip;
   ip: string;
 }
-export type ScansGetResponseMetaProcessorsGeoipDataList =
-  Array<ScansGetResponseMetaProcessorsGeoipDataItem>;
-export interface ScansGetResponseMetaProcessorsGeoip {
-  data: ScansGetResponseMetaProcessorsGeoipDataList;
+export type GetScanResponseMetaProcessorsGeoipDataList =
+  Array<GetScanResponseMetaProcessorsGeoipDataItem>;
+export interface GetScanResponseMetaProcessorsGeoip {
+  data: GetScanResponseMetaProcessorsGeoipDataList;
 }
-export type ScansGetResponseMetaProcessorsPhishingDataList = Array<string>;
-export interface ScansGetResponseMetaProcessorsPhishing {
-  data: ScansGetResponseMetaProcessorsPhishingDataList;
+export type GetScanResponseMetaProcessorsPhishingDataList = Array<string>;
+export interface GetScanResponseMetaProcessorsPhishing {
+  data: GetScanResponseMetaProcessorsPhishingDataList;
 }
-export interface ScansGetResponseMetaProcessorsRadarRankDataItem {
+export type GetScanResponseMetaProcessorsPhishingV2DataList = Array<string>;
+export interface GetScanResponseMetaProcessorsPhishingV2 {
+  data: GetScanResponseMetaProcessorsPhishingV2DataList;
+}
+export interface GetScanResponseMetaProcessorsRadarRankDataItem {
   bucket: string;
   hostname: string;
   rank?: number | null | undefined;
 }
-export type ScansGetResponseMetaProcessorsRadarRankDataList =
-  Array<ScansGetResponseMetaProcessorsRadarRankDataItem>;
-export interface ScansGetResponseMetaProcessorsRadarRank {
-  data: ScansGetResponseMetaProcessorsRadarRankDataList;
+export type GetScanResponseMetaProcessorsRadarRankDataList =
+  Array<GetScanResponseMetaProcessorsRadarRankDataItem>;
+export interface GetScanResponseMetaProcessorsRadarRank {
+  data: GetScanResponseMetaProcessorsRadarRankDataList;
 }
-export interface ScansGetResponseMetaProcessorsWappaDataItemCategoriesItem {
+export type GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueAllowList = Array<string>;
+export interface GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueContentSignal {
+  aiInput?: string | null | undefined;
+  aiTrain?: string | null | undefined;
+  search?: string | null | undefined;
+}
+export type GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueDisallowList = Array<string>;
+export interface GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValue {
+  allow: GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueAllowList;
+  contentSignal?:
+    | GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueContentSignal
+    | null
+    | undefined;
+  crawlDelay?: number | null | undefined;
+  disallow: GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueDisallowList;
+}
+export type GetScanResponseMetaProcessorsRobotsTxtDataItemRulesMap = {
+  [key: string]: GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValue | undefined;
+};
+export type GetScanResponseMetaProcessorsRobotsTxtDataItemSitemapsList = Array<string>;
+export interface GetScanResponseMetaProcessorsRobotsTxtDataItem {
+  hash?: string | null | undefined;
+  rules: GetScanResponseMetaProcessorsRobotsTxtDataItemRulesMap;
+  sitemaps: GetScanResponseMetaProcessorsRobotsTxtDataItemSitemapsList;
+}
+export type GetScanResponseMetaProcessorsRobotsTxtDataList =
+  Array<GetScanResponseMetaProcessorsRobotsTxtDataItem>;
+export interface GetScanResponseMetaProcessorsRobotsTxt {
+  data: GetScanResponseMetaProcessorsRobotsTxtDataList;
+}
+export interface GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem {
+  id: number;
+  name: string;
+  superCategoryId: number;
+}
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemContentList =
+  Array<GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemInheritedContentItem =
+  GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem;
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemInheritedContentList =
+  Array<GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemInheritedRisksItem =
+  GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem;
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemInheritedRisksList =
+  Array<GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
+export interface GetScanResponseMetaProcessorsUrlCategoriesDataItemInherited {
+  content: GetScanResponseMetaProcessorsUrlCategoriesDataItemInheritedContentList;
+  from: string;
+  risks: GetScanResponseMetaProcessorsUrlCategoriesDataItemInheritedRisksList;
+}
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemRisksItem =
+  GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem;
+export type GetScanResponseMetaProcessorsUrlCategoriesDataItemRisksList =
+  Array<GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
+export interface GetScanResponseMetaProcessorsUrlCategoriesDataItem {
+  content: GetScanResponseMetaProcessorsUrlCategoriesDataItemContentList;
+  inherited: GetScanResponseMetaProcessorsUrlCategoriesDataItemInherited;
+  name: string;
+  risks: GetScanResponseMetaProcessorsUrlCategoriesDataItemRisksList;
+}
+export type GetScanResponseMetaProcessorsUrlCategoriesDataList =
+  Array<GetScanResponseMetaProcessorsUrlCategoriesDataItem>;
+export interface GetScanResponseMetaProcessorsUrlCategories {
+  data: GetScanResponseMetaProcessorsUrlCategoriesDataList;
+}
+export interface GetScanResponseMetaProcessorsWappaDataItemCategoriesItem {
   name: string;
   priority: number;
 }
-export type ScansGetResponseMetaProcessorsWappaDataItemCategoriesList =
-  Array<ScansGetResponseMetaProcessorsWappaDataItemCategoriesItem>;
-export interface ScansGetResponseMetaProcessorsWappaDataItemConfidenceItem {
+export type GetScanResponseMetaProcessorsWappaDataItemCategoriesList =
+  Array<GetScanResponseMetaProcessorsWappaDataItemCategoriesItem>;
+export interface GetScanResponseMetaProcessorsWappaDataItemConfidenceItem {
   confidence: number;
   name: string;
   pattern: string;
   patternType: string;
 }
-export type ScansGetResponseMetaProcessorsWappaDataItemConfidenceList =
-  Array<ScansGetResponseMetaProcessorsWappaDataItemConfidenceItem>;
-export interface ScansGetResponseMetaProcessorsWappaDataItem {
+export type GetScanResponseMetaProcessorsWappaDataItemConfidenceList =
+  Array<GetScanResponseMetaProcessorsWappaDataItemConfidenceItem>;
+export interface GetScanResponseMetaProcessorsWappaDataItem {
   app: string;
-  categories: ScansGetResponseMetaProcessorsWappaDataItemCategoriesList;
-  confidence: ScansGetResponseMetaProcessorsWappaDataItemConfidenceList;
+  categories: GetScanResponseMetaProcessorsWappaDataItemCategoriesList;
+  confidence: GetScanResponseMetaProcessorsWappaDataItemConfidenceList;
   confidenceTotal: number;
   icon: string;
   website: string;
 }
-export type ScansGetResponseMetaProcessorsWappaDataList =
-  Array<ScansGetResponseMetaProcessorsWappaDataItem>;
-export interface ScansGetResponseMetaProcessorsWappa {
-  data: ScansGetResponseMetaProcessorsWappaDataList;
+export type GetScanResponseMetaProcessorsWappaDataList =
+  Array<GetScanResponseMetaProcessorsWappaDataItem>;
+export interface GetScanResponseMetaProcessorsWappa {
+  data: GetScanResponseMetaProcessorsWappaDataList;
 }
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding {
-  outcome: string;
-  summary: string;
+export interface GetScanResponseMetaProcessors {
+  agentReadiness?: GetScanResponseMetaProcessorsAgentReadiness | null | undefined;
+  asn: GetScanResponseMetaProcessorsAsn;
+  dns: GetScanResponseMetaProcessorsDns;
+  domainCategories: GetScanResponseMetaProcessorsDomainCategories;
+  geoip: GetScanResponseMetaProcessorsGeoip;
+  phishing: GetScanResponseMetaProcessorsPhishing;
+  phishingV2?: GetScanResponseMetaProcessorsPhishingV2 | null | undefined;
+  radarRank: GetScanResponseMetaProcessorsRadarRank;
+  robotsTxt?: GetScanResponseMetaProcessorsRobotsTxt | null | undefined;
+  urlCategories?: GetScanResponseMetaProcessorsUrlCategories | null | undefined;
+  wappa: GetScanResponseMetaProcessorsWappa;
 }
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest {
-  method: string;
-  url: string;
-  headers?: unknown | null | undefined;
+export interface GetScanResponseMeta {
+  processors: GetScanResponseMetaProcessors;
 }
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse {
-  status: number;
-  statusText: string;
-  bodyPreview?: string | null | undefined;
-  bodySize?: number | null | undefined;
-  headers?: unknown | null | undefined;
-  redirectedTo?: string | null | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem {
-  action: string;
-  label: string;
-  finding?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding
-    | null
-    | undefined;
-  request?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest
-    | null
-    | undefined;
-  response?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef {
-  /** Stable, translatable message code. */
-  code: string;
-  params?: unknown | null | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignals {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRules {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRulesEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuth {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuthEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControl {
-  contentSignals: ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignals;
-  robotsTxtAiRules: ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlRobotsTxtAiRules;
-  webBotAuth: ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlWebBotAuth;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcp {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcpEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2MessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2 {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2EvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMpp {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMppEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcp {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcpEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402MessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402 {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402EvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksCommerce {
-  acp: ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAcp;
-  ap2: ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceAp2;
-  mpp: ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceMpp;
-  ucp: ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceUcp;
-  x402: ScansGetResponseMetaProcessorsAgentReadinessChecksCommerceX402;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiationEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibility {
-  markdownNegotiation: ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation;
-  searchForAgents?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAid {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeaders {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeadersEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxt {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxtEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemap {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemapEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverability {
-  dnsAid: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAid;
-  linkHeaders: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityLinkHeaders;
-  robotsTxt: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityRobotsTxt;
-  sitemap: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilitySitemap;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCard {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCardEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkills {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkillsEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalog {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalogEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArd {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArdEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMd {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMdEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCard {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCardEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscovery {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscoveryEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResource {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResourceEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocol {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocolEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItemFinding =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItemRequest =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItemResponse =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceItem =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
-export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpMessageRef =
-  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcp {
-  status: string;
-  details?: unknown | null | undefined;
-  durationMs?: number | null | undefined;
-  evidence?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcpEvidenceList
-    | null
-    | undefined;
-  message?: string | null | undefined;
-  messageRef?:
-    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
-    | null
-    | undefined;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecksDiscovery {
-  a2aAgentCard: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryA2aAgentCard;
-  agentSkills: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAgentSkills;
-  apiCatalog: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryApiCatalog;
-  ard: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryArd;
-  authMd: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryAuthMd;
-  mcpServerCard: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryMcpServerCard;
-  oauthDiscovery: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthDiscovery;
-  oauthProtectedResource: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryOauthProtectedResource;
-  personalAgentProtocol: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryPersonalAgentProtocol;
-  webMcp: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoveryWebMcp;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadinessChecks {
-  botAccessControl: ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControl;
-  commerce: ScansGetResponseMetaProcessorsAgentReadinessChecksCommerce;
-  contentAccessibility: ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibility;
-  discoverability: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverability;
-  discovery: ScansGetResponseMetaProcessorsAgentReadinessChecksDiscovery;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessCommerceSignalsList = Array<string>;
-export type ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsItemSpecUrlsList =
-  Array<string>;
-export interface ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsItem {
-  check: string;
-  description: string;
-  prompt: string;
-  skillUrl: string;
-  specUrls: ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsItemSpecUrlsList;
-}
-export type ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsList =
-  Array<ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsItem>;
-export interface ScansGetResponseMetaProcessorsAgentReadinessNextLevel {
-  name: string;
-  requirements: ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsList;
-  target: number;
-}
-export interface ScansGetResponseMetaProcessorsAgentReadiness {
-  checks: ScansGetResponseMetaProcessorsAgentReadinessChecks;
-  level: number;
-  levelName: string;
-  commerceSignals?:
-    | ScansGetResponseMetaProcessorsAgentReadinessCommerceSignalsList
-    | null
-    | undefined;
-  isCommerce?: boolean | null | undefined;
-  nextLevel?: ScansGetResponseMetaProcessorsAgentReadinessNextLevel | null | undefined;
-}
-export type ScansGetResponseMetaProcessorsPhishingV2DataList = Array<string>;
-export interface ScansGetResponseMetaProcessorsPhishingV2 {
-  data: ScansGetResponseMetaProcessorsPhishingV2DataList;
-}
-export type ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueAllowList = Array<string>;
-export type ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueDisallowList = Array<string>;
-export interface ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueContentSignal {
-  aiInput?: string | null | undefined;
-  aiTrain?: string | null | undefined;
-  search?: string | null | undefined;
-}
-export interface ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValue {
-  allow: ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueAllowList;
-  disallow: ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueDisallowList;
-  contentSignal?:
-    | ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueContentSignal
-    | null
-    | undefined;
-  crawlDelay?: number | null | undefined;
-}
-export type ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesMap = {
-  [key: string]: ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValue | undefined;
-};
-export type ScansGetResponseMetaProcessorsRobotsTxtDataItemSitemapsList = Array<string>;
-export interface ScansGetResponseMetaProcessorsRobotsTxtDataItem {
-  rules: ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesMap;
-  sitemaps: ScansGetResponseMetaProcessorsRobotsTxtDataItemSitemapsList;
-  hash?: string | null | undefined;
-}
-export type ScansGetResponseMetaProcessorsRobotsTxtDataList =
-  Array<ScansGetResponseMetaProcessorsRobotsTxtDataItem>;
-export interface ScansGetResponseMetaProcessorsRobotsTxt {
-  data: ScansGetResponseMetaProcessorsRobotsTxtDataList;
-}
-export interface ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem {
-  id: number;
-  name: string;
-  superCategoryId: number;
-}
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentList =
-  Array<ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemInheritedContentItem =
-  ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem;
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemInheritedContentList =
-  Array<ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemInheritedRisksItem =
-  ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem;
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemInheritedRisksList =
-  Array<ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
-export interface ScansGetResponseMetaProcessorsUrlCategoriesDataItemInherited {
-  content: ScansGetResponseMetaProcessorsUrlCategoriesDataItemInheritedContentList;
-  from: string;
-  risks: ScansGetResponseMetaProcessorsUrlCategoriesDataItemInheritedRisksList;
-}
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemRisksItem =
-  ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem;
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataItemRisksList =
-  Array<ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem>;
-export interface ScansGetResponseMetaProcessorsUrlCategoriesDataItem {
-  content: ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentList;
-  inherited: ScansGetResponseMetaProcessorsUrlCategoriesDataItemInherited;
-  name: string;
-  risks: ScansGetResponseMetaProcessorsUrlCategoriesDataItemRisksList;
-}
-export type ScansGetResponseMetaProcessorsUrlCategoriesDataList =
-  Array<ScansGetResponseMetaProcessorsUrlCategoriesDataItem>;
-export interface ScansGetResponseMetaProcessorsUrlCategories {
-  data: ScansGetResponseMetaProcessorsUrlCategoriesDataList;
-}
-export interface ScansGetResponseMetaProcessors {
-  asn: ScansGetResponseMetaProcessorsAsn;
-  dns: ScansGetResponseMetaProcessorsDns;
-  domainCategories: ScansGetResponseMetaProcessorsDomainCategories;
-  geoip: ScansGetResponseMetaProcessorsGeoip;
-  phishing: ScansGetResponseMetaProcessorsPhishing;
-  radarRank: ScansGetResponseMetaProcessorsRadarRank;
-  wappa: ScansGetResponseMetaProcessorsWappa;
-  agentReadiness?: ScansGetResponseMetaProcessorsAgentReadiness | null | undefined;
-  phishingV2?: ScansGetResponseMetaProcessorsPhishingV2 | null | undefined;
-  robotsTxt?: ScansGetResponseMetaProcessorsRobotsTxt | null | undefined;
-  urlCategories?: ScansGetResponseMetaProcessorsUrlCategories | null | undefined;
-}
-export interface ScansGetResponseMeta {
-  processors: ScansGetResponseMetaProcessors;
-}
-export interface ScansGetResponsePageScreenshot {
+export interface GetScanResponsePageScreenshot {
   dhash: string;
   mm3Hash: number;
   name: string;
   phash: string;
 }
-export interface ScansGetResponsePage {
+export interface GetScanResponsePage {
   apexDomain: string;
   asn: string;
   asnname: string;
@@ -1385,6 +1413,7 @@ export interface ScansGetResponsePage {
   domain: string;
   ip: string;
   mimeType: string;
+  screenshot?: GetScanResponsePageScreenshot | null | undefined;
   server: string;
   status: string;
   title: string;
@@ -1393,130 +1422,129 @@ export interface ScansGetResponsePage {
   tlsValidDays: number;
   tlsValidFrom: string;
   url: string;
-  screenshot?: ScansGetResponsePageScreenshot | null | undefined;
 }
-export interface ScansGetResponseScanner {
+export interface GetScanResponseScanner {
   colo: string;
   country: string;
 }
-export type ScansGetResponseStatsDomainStatsItemCountriesList = Array<string>;
-export type ScansGetResponseStatsDomainStatsItemInitiatorsList = Array<string>;
-export type ScansGetResponseStatsDomainStatsItemIpsList = Array<string>;
-export interface ScansGetResponseStatsDomainStatsItem {
+export type GetScanResponseStatsDomainStatsItemCountriesList = Array<string>;
+export type GetScanResponseStatsDomainStatsItemInitiatorsList = Array<string>;
+export type GetScanResponseStatsDomainStatsItemIpsList = Array<string>;
+export interface GetScanResponseStatsDomainStatsItem {
   count: number;
-  countries: ScansGetResponseStatsDomainStatsItemCountriesList;
+  countries: GetScanResponseStatsDomainStatsItemCountriesList;
   domain: string;
   encodedSize: number;
   index: number;
-  initiators: ScansGetResponseStatsDomainStatsItemInitiatorsList;
-  ips: ScansGetResponseStatsDomainStatsItemIpsList;
+  initiators: GetScanResponseStatsDomainStatsItemInitiatorsList;
+  ips: GetScanResponseStatsDomainStatsItemIpsList;
   redirects: number;
   size: number;
 }
-export type ScansGetResponseStatsDomainStatsList = Array<ScansGetResponseStatsDomainStatsItem>;
-export type ScansGetResponseStatsIpStatsItemAsn = ScansGetResponseDataRequestsItemResponseAsn;
-export type ScansGetResponseStatsIpStatsItemCountriesList = Array<string>;
-export type ScansGetResponseStatsIpStatsItemDomainsList = Array<string>;
-export type ScansGetResponseStatsIpStatsItemGeoipLlList = Array<number>;
-export interface ScansGetResponseStatsIpStatsItemGeoip {
+export type GetScanResponseStatsDomainStatsList = Array<GetScanResponseStatsDomainStatsItem>;
+export type GetScanResponseStatsIpStatsItemAsn = GetScanResponseDataRequestsItemResponseAsn;
+export type GetScanResponseStatsIpStatsItemCountriesList = Array<string>;
+export type GetScanResponseStatsIpStatsItemDomainsList = Array<string>;
+export type GetScanResponseStatsIpStatsItemGeoipLlList = Array<number>;
+export interface GetScanResponseStatsIpStatsItemGeoip {
   city: string;
   country: string;
   countryName: string;
-  ll: ScansGetResponseStatsIpStatsItemGeoipLlList;
+  ll: GetScanResponseStatsIpStatsItemGeoipLlList;
   region: string;
 }
-export interface ScansGetResponseStatsIpStatsItem {
-  asn: ScansGetResponseDataRequestsItemResponseAsn;
-  countries: ScansGetResponseStatsIpStatsItemCountriesList;
-  domains: ScansGetResponseStatsIpStatsItemDomainsList;
+export interface GetScanResponseStatsIpStatsItem {
+  asn: GetScanResponseDataRequestsItemResponseAsn;
+  count?: number | null | undefined;
+  countries: GetScanResponseStatsIpStatsItemCountriesList;
+  domains: GetScanResponseStatsIpStatsItemDomainsList;
   encodedSize: number;
-  geoip: ScansGetResponseStatsIpStatsItemGeoip;
+  geoip: GetScanResponseStatsIpStatsItemGeoip;
   index: number;
   ip: string;
   ipv6: boolean;
   redirects: number;
   requests: number;
   size: number;
-  count?: number | null | undefined;
 }
-export type ScansGetResponseStatsIpStatsList = Array<ScansGetResponseStatsIpStatsItem>;
-export type ScansGetResponseStatsProtocolStatsItemCountriesList = Array<string>;
-export type ScansGetResponseStatsProtocolStatsItemIpsList = Array<string>;
-export interface ScansGetResponseStatsProtocolStatsItem {
+export type GetScanResponseStatsIpStatsList = Array<GetScanResponseStatsIpStatsItem>;
+export type GetScanResponseStatsProtocolStatsItemCountriesList = Array<string>;
+export type GetScanResponseStatsProtocolStatsItemIpsList = Array<string>;
+export interface GetScanResponseStatsProtocolStatsItem {
   count: number;
-  countries: ScansGetResponseStatsProtocolStatsItemCountriesList;
+  countries: GetScanResponseStatsProtocolStatsItemCountriesList;
   encodedSize: number;
-  ips: ScansGetResponseStatsProtocolStatsItemIpsList;
+  ips: GetScanResponseStatsProtocolStatsItemIpsList;
   protocol: string;
   size: number;
 }
-export type ScansGetResponseStatsProtocolStatsList = Array<ScansGetResponseStatsProtocolStatsItem>;
-export type ScansGetResponseStatsResourceStatsItemCountriesList = Array<string>;
-export type ScansGetResponseStatsResourceStatsItemIpsList = Array<string>;
-export interface ScansGetResponseStatsResourceStatsItem {
+export type GetScanResponseStatsProtocolStatsList = Array<GetScanResponseStatsProtocolStatsItem>;
+export type GetScanResponseStatsResourceStatsItemCountriesList = Array<string>;
+export type GetScanResponseStatsResourceStatsItemIpsList = Array<string>;
+export interface GetScanResponseStatsResourceStatsItem {
   compression: number;
   count: number;
-  countries: ScansGetResponseStatsResourceStatsItemCountriesList;
+  countries: GetScanResponseStatsResourceStatsItemCountriesList;
   encodedSize: number;
-  ips: ScansGetResponseStatsResourceStatsItemIpsList;
+  ips: GetScanResponseStatsResourceStatsItemIpsList;
   percentage: number;
   size: number;
   type: string;
 }
-export type ScansGetResponseStatsResourceStatsList = Array<ScansGetResponseStatsResourceStatsItem>;
-export type ScansGetResponseStatsServerStatsItemCountriesList = Array<string>;
-export type ScansGetResponseStatsServerStatsItemIpsList = Array<string>;
-export interface ScansGetResponseStatsServerStatsItem {
+export type GetScanResponseStatsResourceStatsList = Array<GetScanResponseStatsResourceStatsItem>;
+export type GetScanResponseStatsServerStatsItemCountriesList = Array<string>;
+export type GetScanResponseStatsServerStatsItemIpsList = Array<string>;
+export interface GetScanResponseStatsServerStatsItem {
   count: number;
-  countries: ScansGetResponseStatsServerStatsItemCountriesList;
+  countries: GetScanResponseStatsServerStatsItemCountriesList;
   encodedSize: number;
-  ips: ScansGetResponseStatsServerStatsItemIpsList;
+  ips: GetScanResponseStatsServerStatsItemIpsList;
   server: string;
   size: number;
 }
-export type ScansGetResponseStatsServerStatsList = Array<ScansGetResponseStatsServerStatsItem>;
-export type ScansGetResponseStatsTlsStatsItemCountriesList = Array<string>;
-export type ScansGetResponseStatsTlsStatsItemIpsList = Array<string>;
-export interface ScansGetResponseStatsTlsStatsItemProtocols {
+export type GetScanResponseStatsServerStatsList = Array<GetScanResponseStatsServerStatsItem>;
+export type GetScanResponseStatsTlsStatsItemCountriesList = Array<string>;
+export type GetScanResponseStatsTlsStatsItemIpsList = Array<string>;
+export interface GetScanResponseStatsTlsStatsItemProtocols {
   TLS_1_3___AES_128_GCM: number;
 }
-export interface ScansGetResponseStatsTlsStatsItem {
+export interface GetScanResponseStatsTlsStatsItem {
   count: number;
-  countries: ScansGetResponseStatsTlsStatsItemCountriesList;
+  countries: GetScanResponseStatsTlsStatsItemCountriesList;
   encodedSize: number;
-  ips: ScansGetResponseStatsTlsStatsItemIpsList;
-  protocols: ScansGetResponseStatsTlsStatsItemProtocols;
+  ips: GetScanResponseStatsTlsStatsItemIpsList;
+  protocols: GetScanResponseStatsTlsStatsItemProtocols;
   securityState: string;
   size: number;
 }
-export type ScansGetResponseStatsTlsStatsList = Array<ScansGetResponseStatsTlsStatsItem>;
-export interface ScansGetResponseStats {
-  domainStats: ScansGetResponseStatsDomainStatsList;
-  ipStats: ScansGetResponseStatsIpStatsList;
+export type GetScanResponseStatsTlsStatsList = Array<GetScanResponseStatsTlsStatsItem>;
+export interface GetScanResponseStats {
   iPv6Percentage: number;
+  domainStats: GetScanResponseStatsDomainStatsList;
+  ipStats: GetScanResponseStatsIpStatsList;
   malicious: number;
-  protocolStats: ScansGetResponseStatsProtocolStatsList;
-  resourceStats: ScansGetResponseStatsResourceStatsList;
+  protocolStats: GetScanResponseStatsProtocolStatsList;
+  resourceStats: GetScanResponseStatsResourceStatsList;
   securePercentage: number;
   secureRequests: number;
-  serverStats: ScansGetResponseStatsServerStatsList;
-  tlsStats: ScansGetResponseStatsTlsStatsList;
+  serverStats: GetScanResponseStatsServerStatsList;
+  tlsStats: GetScanResponseStatsTlsStatsList;
   totalLinks: number;
   uniqASNs: number;
   uniqCountries: number;
 }
-export type ScansGetResponseTaskOptionsScreenshotsResolutionsList = Array<string>;
-export interface ScansGetResponseTaskOptions {
+export type GetScanResponseTaskOptionsScreenshotsResolutionsList = Array<string>;
+export interface GetScanResponseTaskOptions {
   /** Custom headers set. */
   customHeaders?: unknown | null | undefined;
-  screenshotsResolutions?: ScansGetResponseTaskOptionsScreenshotsResolutionsList | null | undefined;
+  screenshotsResolutions?: GetScanResponseTaskOptionsScreenshotsResolutionsList | null | undefined;
 }
-export interface ScansGetResponseTask {
+export interface GetScanResponseTask {
   apexDomain: string;
-  domain: string;
   domURL: string;
+  domain: string;
   method: string;
-  options: ScansGetResponseTaskOptions;
+  options: GetScanResponseTaskOptions;
   reportURL: string;
   screenshotURL: string;
   source: string;
@@ -1526,27 +1554,26 @@ export interface ScansGetResponseTask {
   uuid: string;
   visibility: string;
 }
-export type ScansGetResponseVerdictsOverallCategoriesList = Array<string>;
-export type ScansGetResponseVerdictsOverallTagsList = Array<string>;
-export interface ScansGetResponseVerdictsOverall {
-  categories: ScansGetResponseVerdictsOverallCategoriesList;
+export type GetScanResponseVerdictsOverallCategoriesList = Array<string>;
+export type GetScanResponseVerdictsOverallTagsList = Array<string>;
+export interface GetScanResponseVerdictsOverall {
+  categories: GetScanResponseVerdictsOverallCategoriesList;
   hasVerdicts: boolean;
   malicious: boolean;
-  tags: ScansGetResponseVerdictsOverallTagsList;
+  tags: GetScanResponseVerdictsOverallTagsList;
 }
-export interface ScansGetResponseVerdicts {
-  overall: ScansGetResponseVerdictsOverall;
+export interface GetScanResponseVerdicts {
+  overall: GetScanResponseVerdictsOverall;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface GetScanResponse {
-  data: ScansGetResponseData;
-  lists: ScansGetResponseLists;
-  meta: ScansGetResponseMeta;
-  page: ScansGetResponsePage;
-  scanner: ScansGetResponseScanner;
-  stats: ScansGetResponseStats;
-  task: ScansGetResponseTask;
-  verdicts: ScansGetResponseVerdicts;
+  data: GetScanResponseData;
+  lists: GetScanResponseLists;
+  meta: GetScanResponseMeta;
+  page: GetScanResponsePage;
+  scanner: GetScanResponseScanner;
+  stats: GetScanResponseStats;
+  task: GetScanResponseTask;
+  verdicts: GetScanResponseVerdicts;
 }
 export interface HarScanRequest {
   /** Account ID. */
@@ -1554,44 +1581,44 @@ export interface HarScanRequest {
   /** Scan UUID. */
   scanId: string;
 }
-export interface ScansHarResponseLogCreator {
+export interface HarScanResponseLogCreator {
   comment: string;
   name: string;
   version: string;
 }
-export type ScansHarResponseLogEntriesItemRequestHeadersItem =
-  ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem;
-export type ScansHarResponseLogEntriesItemRequestHeadersList =
-  Array<ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
-export interface ScansHarResponseLogEntriesItemRequest {
+export type HarScanResponseLogEntriesItemRequestHeadersItem =
+  GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem;
+export type HarScanResponseLogEntriesItemRequestHeadersList =
+  Array<GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
+export interface HarScanResponseLogEntriesItemRequest {
   bodySize: number;
-  headers: ScansHarResponseLogEntriesItemRequestHeadersList;
+  headers: HarScanResponseLogEntriesItemRequestHeadersList;
   headersSize: number;
   httpVersion: string;
   method: string;
   url: string;
 }
-export interface ScansHarResponseLogEntriesItemResponseContent {
+export interface HarScanResponseLogEntriesItemResponseContent {
+  compression?: number | null | undefined;
   mimeType: string;
   size: number;
-  compression?: number | null | undefined;
 }
-export type ScansHarResponseLogEntriesItemResponseHeadersItem =
-  ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem;
-export type ScansHarResponseLogEntriesItemResponseHeadersList =
-  Array<ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
-export interface ScansHarResponseLogEntriesItemResponse {
+export type HarScanResponseLogEntriesItemResponseHeadersItem =
+  GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem;
+export type HarScanResponseLogEntriesItemResponseHeadersList =
+  Array<GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem>;
+export interface HarScanResponseLogEntriesItemResponse {
   transferSize: number;
   bodySize: number;
-  content: ScansHarResponseLogEntriesItemResponseContent;
-  headers: ScansHarResponseLogEntriesItemResponseHeadersList;
+  content: HarScanResponseLogEntriesItemResponseContent;
+  headers: HarScanResponseLogEntriesItemResponseHeadersList;
   headersSize: number;
   httpVersion: string;
   redirectURL: string;
   status: number;
   statusText: string;
 }
-export interface ScansHarResponseLogEntriesItem {
+export interface HarScanResponseLogEntriesItem {
   initialPriority: string;
   initiatorType: string;
   priority: string;
@@ -1601,88 +1628,87 @@ export interface ScansHarResponseLogEntriesItem {
   cache: unknown;
   connection: string;
   pageref: string;
-  request: ScansHarResponseLogEntriesItemRequest;
-  response: ScansHarResponseLogEntriesItemResponse;
+  request: HarScanResponseLogEntriesItemRequest;
+  response: HarScanResponseLogEntriesItemResponse;
   serverIPAddress: string;
   startedDateTime: string;
   time: number;
 }
-export type ScansHarResponseLogEntriesList = Array<ScansHarResponseLogEntriesItem>;
-export interface ScansHarResponseLogPagesItemPageTimings {
+export type HarScanResponseLogEntriesList = Array<HarScanResponseLogEntriesItem>;
+export interface HarScanResponseLogPagesItemPageTimings {
   onContentLoad: number;
   onLoad: number;
 }
-export interface ScansHarResponseLogPagesItem {
+export interface HarScanResponseLogPagesItem {
   id: string;
-  pageTimings: ScansHarResponseLogPagesItemPageTimings;
+  pageTimings: HarScanResponseLogPagesItemPageTimings;
   startedDateTime: string;
   title: string;
 }
-export type ScansHarResponseLogPagesList = Array<ScansHarResponseLogPagesItem>;
-export interface ScansHarResponseLog {
-  creator: ScansHarResponseLogCreator;
-  entries: ScansHarResponseLogEntriesList;
-  pages: ScansHarResponseLogPagesList;
+export type HarScanResponseLogPagesList = Array<HarScanResponseLogPagesItem>;
+export interface HarScanResponseLog {
+  creator: HarScanResponseLogCreator;
+  entries: HarScanResponseLogEntriesList;
+  pages: HarScanResponseLogPagesList;
   version: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface HarScanResponse {
-  log: ScansHarResponseLog;
+  log: HarScanResponseLog;
 }
 export interface ListScansRequest {
   /** Account ID. */
   accountId: string;
-  /** Filter scans */
-  q?: string | undefined;
   /** Limit the number of objects in the response. */
   size?: number | undefined;
+  /** Filter scans */
+  q?: string | undefined;
 }
-export interface ScansListResponseResultsItemPage {
+export interface ListScansResponseResultsItemPage {
   asn: string;
   country: string;
   ip: string;
   url: string;
 }
-export interface ScansListResponseResultsItemStats {
+export interface ListScansResponseResultsItemStats {
   dataLength: number;
   requests: number;
   uniqCountries: number;
   uniqIPs: number;
 }
-export interface ScansListResponseResultsItemTask {
+export interface ListScansResponseResultsItemTask {
   time: string;
   url: string;
   uuid: string;
   visibility: string;
 }
-export interface ScansListResponseResultsItemVerdicts {
+export interface ListScansResponseResultsItemVerdicts {
   malicious: boolean;
 }
-export interface ScansListResponseResultsItem {
+export interface ListScansResponseResultsItem {
   id: string;
-  page: ScansListResponseResultsItemPage;
+  page: ListScansResponseResultsItemPage;
   result: string;
-  stats: ScansListResponseResultsItemStats;
-  task: ScansListResponseResultsItemTask;
-  verdicts: ScansListResponseResultsItemVerdicts;
+  stats: ListScansResponseResultsItemStats;
+  task: ListScansResponseResultsItemTask;
+  verdicts: ListScansResponseResultsItemVerdicts;
 }
-export type ScansListResponseResultsList = Array<ScansListResponseResultsItem>;
-/** Raw response payload (operation does not use the standard v4 result envelope). */
+export type ListScansResponseResultsList = Array<ListScansResponseResultsItem>;
 export interface ListScansResponse {
-  results: ScansListResponseResultsList;
+  results: ListScansResponseResultsList;
 }
-export type ScansScreenshotRequestResolution = "desktop" | "mobile" | "tablet";
+/** Target device type. */
+export type ScreenshotScanRequestResolution = "desktop" | "mobile" | "tablet";
 export interface ScreenshotScanRequest {
   /** Account ID. */
   accountId: string;
   /** Scan UUID. */
   scanId: string;
   /** Target device type. */
-  resolution?: ScansScreenshotRequestResolution | (string & {}) | undefined;
+  resolution?: ScreenshotScanRequestResolution | (string & {}) | undefined;
 }
 export interface ScreenshotScanResponse {}
 export type BulkCreateScansError = CloudflareOpError;
-/** Submit URLs to scan. Check limits at https://developers.cloudflare.com/security-center/investigate/scan-limits/ and take into account scans submitted in bulk have lower priority and may take longer to finish. */
+/** Bulk create URL Scans Submit URLs to scan. Check limits at https://developers.cloudflare.com/security-center/investigate/scan-limits/ and take into account scans submitted in bulk have lower priority and may take longer to finish. */
 export const bulkCreateScans: API.OperationMethod<
   BulkCreateScansRequest,
   BulkCreateScansResponse,
@@ -1690,7 +1716,7 @@ export const bulkCreateScans: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c0, 2) as any as S.Schema<BulkCreateScansRequest>,
-  output: __S(34, __c1, 2) as any as S.Schema<BulkCreateScansResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<BulkCreateScansResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1700,7 +1726,7 @@ export const bulkCreateScans: API.OperationMethod<
 }));
 
 export type CreateScanError = CloudflareOpError;
-/** Submit a URL to scan. Check limits at https://developers.cloudflare.com/security-center/investigate/scan-limits/. */
+/** Create URL Scan Submit a URL to scan. Check limits at https://developers.cloudflare.com/security-center/investigate/scan-limits/. */
 export const createScan: API.OperationMethod<
   CreateScanRequest,
   CreateScanResponse,
@@ -1708,7 +1734,7 @@ export const createScan: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CreateScanRequest>,
-  output: __S(34, __c1, 2) as any as S.Schema<CreateScanResponse>,
+  output: __S(65, __c2, 1) as any as S.Schema<CreateScanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1718,7 +1744,7 @@ export const createScan: API.OperationMethod<
 }));
 
 export type DomScanError = CloudflareOpError;
-/** Returns a plain text response, with the scan's DOM content as rendered by Chrome. */
+/** Get URL scan's DOM Returns a plain text response, with the scan's DOM content as rendered by Chrome. */
 export const domScan: API.OperationMethod<
   DomScanRequest,
   DomScanResponse,
@@ -1736,7 +1762,7 @@ export const domScan: API.OperationMethod<
 }));
 
 export type GetResponsError = CloudflareOpError;
-/** Returns the raw response of the network request. Find the `response_id` in the `data.requests.response.hash`. */
+/** Get raw response Returns the raw response of the network request. Find the `response_id` in the `data.requests.response.hash`. */
 export const getRespons: API.OperationMethod<
   GetResponsRequest,
   GetResponsResponse,
@@ -1754,7 +1780,7 @@ export const getRespons: API.OperationMethod<
 }));
 
 export type GetScanError = CloudflareOpError;
-/** Get URL scan by uuid */
+/** Get URL scan Get URL scan by uuid */
 export const getScan: API.OperationMethod<
   GetScanRequest,
   GetScanResponse,
@@ -1772,7 +1798,7 @@ export const getScan: API.OperationMethod<
 }));
 
 export type HarScanError = CloudflareOpError;
-/** Get a URL scan's HAR file. See HAR spec at http://www.softwareishard.com/blog/har-12-spec/. */
+/** Get URL scan's HAR Get a URL scan's HAR file. See HAR spec at http://www.softwareishard.com/blog/har-12-spec/. */
 export const harScan: API.OperationMethod<
   HarScanRequest,
   HarScanResponse,
@@ -1790,7 +1816,7 @@ export const harScan: API.OperationMethod<
 }));
 
 export type ListScansError = CloudflareOpError;
-/** Use a subset of ElasticSearch Query syntax to filter scans. Some example queries: - 'path:"/bundles/jquery.js"': Searches for scans who requested resources with the given path. - 'page.asn:AS24940 AND hash:xxx': Websites hosted in AS24940 where a resource with the given hash was downloaded. - 'page.domain:microsoft* AND verdicts.malicious:true AND NOT page.domain:microsoft.com': malicious scans whose hostname starts with "microsoft". - 'apikey:me AND date:[2025-01 TO 2025-02]': my scans from 2025 January to 2025 February. */
+/** Search URL scans Use a subset of ElasticSearch Query syntax to filter scans. Some example queries:<br/> <br/>- 'path:"/bundles/jquery.js"': Searches for scans who requested resources with the given path.<br/>- 'page.asn:AS24940 AND hash:xxx': Websites hosted in AS24940 where a resource with the given hash was downloaded.<br/>- 'page.domain:microsoft* AND verdicts.malicious:true AND NOT page.domain:microsoft.com': malicious scans whose hostname starts with "microsoft".<br/>- 'apikey:me AND date:[2025-01 TO 2025-02]': my scans from 2025 January to 2025 February. */
 export const listScans: API.OperationMethod<
   ListScansRequest,
   ListScansResponse,
@@ -1808,7 +1834,7 @@ export const listScans: API.OperationMethod<
 }));
 
 export type ScreenshotScanError = CloudflareOpError;
-/** Get scan's screenshot by resolution (desktop/mobile/tablet). */
+/** Get screenshot Get scan's screenshot by resolution (desktop/mobile/tablet). */
 export const screenshotScan: API.OperationMethod<
   ScreenshotScanRequest,
   ScreenshotScanResponse,
@@ -1831,15 +1857,15 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
           agentReadiness: S.optional(S.Boolean),
-          customagent: S.optional(S.String),
           customHeaders: S.optional(__S(32, __c1, 0)),
+          customagent: S.optional(S.String),
           referer: S.optional(S.String),
           screenshotsResolutions: S.optional(__S(33, __c1, 1)),
+          url: S.String,
           visibility: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ScansBulkCreateRequestBodyItem" });
+      ).annotate({ identifier: "BulkCreateScansRequestBodyItem" });
     case 1:
       return S.Array(__S(0, __c0, 0));
     case 2:
@@ -1853,6 +1879,29 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateScansRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          useragent: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BulkCreateScansResponseBodyItemOptions" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          api: S.String,
+          options: S.optional(S.NullOr(__S(3, __c0, 3))),
+          result: S.String,
+          url: S.String,
+          uuid: S.String,
+          visibility: S.String,
+        }),
+      ).annotate({ identifier: "BulkCreateScansResponseBodyItem" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
+      return S.suspend(() =>
+        __S(5, __c0, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateScansResponse" });
   }
 }
 function __c1(j: number): any {
@@ -1861,10 +1910,6 @@ function __c1(j: number): any {
       return S.Record(S.String, S.String);
     case 1:
       return S.Array(S.String);
-    case 2:
-      return S.suspend(() =>
-        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkCreateScansResponse" });
   }
 }
 function __c2(j: number): any {
@@ -1873,13 +1918,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          url: S.String,
           agentReadiness: S.optional(S.Boolean),
           country: S.optional(S.String),
-          customagent: S.optional(S.String),
           customHeaders: S.optional(__S(32, __c1, 0)),
+          customagent: S.optional(S.String),
           referer: S.optional(S.String),
           screenshotsResolutions: S.optional(__S(33, __c1, 1)),
+          url: S.String,
           visibility: S.optional(S.String),
         })
           .pipe(
@@ -1887,6 +1932,10 @@ function __c2(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScanRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateScanResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1960,13 +2009,13 @@ function __c6(j: number): any {
           text: S.String,
           url: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataConsoleItemMessage" });
+      ).annotate({ identifier: "GetScanResponseDataConsoleItemMessage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           message: __S(193, __c6, 1),
         }),
-      ).annotate({ identifier: "ScansGetResponseDataConsoleItem" });
+      ).annotate({ identifier: "GetScanResponseDataConsoleItem" });
     case 3:
       return S.Array(__S(194, __c6, 2));
     case 4:
@@ -1986,7 +2035,7 @@ function __c6(j: number): any {
           sourceScheme: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataCookiesItem" });
+      ).annotate({ identifier: "GetScanResponseDataCookiesItem" });
     case 5:
       return S.Array(__S(196, __c6, 4));
     case 6:
@@ -1995,7 +2044,7 @@ function __c6(j: number): any {
           prop: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataGlobalsItem" });
+      ).annotate({ identifier: "GetScanResponseDataGlobalsItem" });
     case 7:
       return S.Array(__S(198, __c6, 6));
     case 8:
@@ -2004,7 +2053,7 @@ function __c6(j: number): any {
           href: S.String,
           text: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataLinksItem" });
+      ).annotate({ identifier: "GetScanResponseDataLinksItem" });
     case 9:
       return S.Array(__S(200, __c6, 8));
     case 10:
@@ -2015,7 +2064,7 @@ function __c6(j: number): any {
           name: S.String,
           startTime: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataPerformanceItem" });
+      ).annotate({ identifier: "GetScanResponseDataPerformanceItem" });
     case 11:
       return S.Array(__S(202, __c6, 10));
     case 12:
@@ -2025,23 +2074,12 @@ function __c6(j: number): any {
           type: S.String,
           url: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestInitiator" });
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestInitiator" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          initialPriority: S.String,
-          isSameSite: S.Boolean,
-          method: S.String,
-          mixedContentType: S.String,
-          referrerPolicy: S.String,
-          url: S.String,
-          headers: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestRequest" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
           charset: S.String,
+          headers: S.optional(S.NullOr(S.Unknown)),
           mimeType: S.String,
           protocol: S.String,
           remoteIPAddress: S.String,
@@ -2051,27 +2089,79 @@ function __c6(j: number): any {
           status: S.Number,
           statusText: S.String,
           url: S.String,
-          headers: S.optional(S.NullOr(S.Unknown)),
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestRedirectResponse" });
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestRedirectResponse" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(S.NullOr(S.Unknown)),
+          initialPriority: S.String,
+          isSameSite: S.Boolean,
+          method: S.String,
+          mixedContentType: S.String,
+          referrerPolicy: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestRequest" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           documentURL: S.String,
+          frameId: S.optional(S.NullOr(S.String)),
           hasUserGesture: S.Boolean,
           initiator: __S(204, __c6, 12),
+          loaderId: S.optional(S.NullOr(S.String)),
+          primaryRequest: S.optional(S.NullOr(S.Boolean)),
           redirectHasExtraInfo: S.Boolean,
-          request: __S(205, __c6, 13),
+          redirectResponse: S.optional(S.NullOr(__S(205, __c6, 13))),
+          request: __S(206, __c6, 14),
           requestId: S.String,
           type: S.String,
           wallTime: S.Number,
-          frameId: S.optional(S.NullOr(S.String)),
-          loaderId: S.optional(S.NullOr(S.String)),
-          primaryRequest: S.optional(S.NullOr(S.Boolean)),
-          redirectResponse: S.optional(S.NullOr(__S(206, __c6, 14))),
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequest" });
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequest" });
     case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestsItemInitiator" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestsItemRequestHeaders" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          headers: __S(209, __c6, 17),
+          initialPriority: S.String,
+          isSameSite: S.Boolean,
+          method: S.String,
+          mixedContentType: S.String,
+          referrerPolicy: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestsItemRequest" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          documentURL: S.String,
+          frameId: S.String,
+          hasUserGesture: S.Boolean,
+          initiator: __S(208, __c6, 16),
+          loaderId: S.String,
+          redirectHasExtraInfo: S.Boolean,
+          request: __S(210, __c6, 18),
+          requestId: S.String,
+          type: S.String,
+          wallTime: S.Number,
+        }),
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemRequestsItem" });
+    case 20:
+      return S.Array(__S(211, __c6, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           asn: S.String,
@@ -2081,23 +2171,23 @@ function __c6(j: number): any {
           name: S.String,
           org: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemResponseAsn" });
-    case 17:
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemResponseAsn" });
+    case 22:
       return S.Array(S.Number);
-    case 18:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           city: S.String,
           country: S.String,
           countryName: S.String.pipe(T.Body("country_name")),
           geonameId: S.String,
-          ll: __S(209, __c6, 17),
+          ll: __S(214, __c6, 22),
           region: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemResponseGeoip" });
-    case 19:
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemResponseGeoip" });
+    case 24:
       return S.Array(S.String);
-    case 20:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           certificateId: S.Number,
@@ -2108,95 +2198,54 @@ function __c6(j: number): any {
           keyExchange: S.String,
           keyExchangeGroup: S.String,
           protocol: S.String,
-          sanList: __S(211, __c6, 19),
+          sanList: __S(216, __c6, 24),
           serverSignatureAlgorithm: S.Number,
           subjectName: S.String,
           validFrom: S.Number,
           validTo: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemResponseResponseSecurityDetails" });
-    case 21:
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemResponseResponseSecurityDetails" });
+    case 26:
       return S.suspend(() =>
         S.Struct({
           charset: S.String,
+          headers: S.optional(S.NullOr(S.Unknown)),
           mimeType: S.String,
           protocol: S.String,
           remoteIPAddress: S.String,
           remotePort: S.Number,
-          securityDetails: __S(212, __c6, 20),
+          securityDetails: __S(217, __c6, 25),
           securityHeaders: __S(321, __c10, 1),
           securityState: S.String,
           status: S.Number,
           statusText: S.String,
           url: S.String,
-          headers: S.optional(S.NullOr(S.Unknown)),
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemResponseResponse" });
-    case 22:
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemResponseResponse" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          asn: __S(208, __c6, 16),
+          asn: __S(213, __c6, 21),
+          contentAvailable: S.optional(S.NullOr(S.Boolean)),
           dataLength: S.Number,
           encodedDataLength: S.Number,
-          geoip: __S(210, __c6, 18),
+          geoip: __S(215, __c6, 23),
           hasExtraInfo: S.Boolean,
+          hash: S.optional(S.NullOr(S.String)),
           requestId: S.String,
-          response: __S(213, __c6, 21),
+          response: __S(218, __c6, 26),
           size: S.Number,
           type: S.String,
-          contentAvailable: S.optional(S.NullOr(S.Boolean)),
-          hash: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemResponse" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestsItemInitiator" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestsItemRequestHeaders" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          headers: __S(216, __c6, 24),
-          initialPriority: S.String,
-          isSameSite: S.Boolean,
-          method: S.String,
-          mixedContentType: S.String,
-          referrerPolicy: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestsItemRequest" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          documentURL: S.String,
-          frameId: S.String,
-          hasUserGesture: S.Boolean,
-          initiator: __S(215, __c6, 23),
-          loaderId: S.String,
-          redirectHasExtraInfo: S.Boolean,
-          request: __S(217, __c6, 25),
-          requestId: S.String,
-          type: S.String,
-          wallTime: S.Number,
-        }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItemRequestsItem" });
-    case 27:
-      return S.Array(__S(218, __c6, 26));
+      ).annotate({ identifier: "GetScanResponseDataRequestsItemResponse" });
     case 28:
       return S.suspend(() =>
         S.Struct({
           request: __S(207, __c6, 15),
-          response: __S(214, __c6, 22),
-          requests: S.optional(S.NullOr(__S(219, __c6, 27))),
+          requests: S.optional(S.NullOr(__S(212, __c6, 20))),
+          response: __S(219, __c6, 27),
         }),
-      ).annotate({ identifier: "ScansGetResponseDataRequestsItem" });
+      ).annotate({ identifier: "GetScanResponseDataRequestsItem" });
     case 29:
       return S.Array(__S(220, __c6, 28));
     case 30:
@@ -2209,7 +2258,7 @@ function __c6(j: number): any {
           performance: __S(203, __c6, 11),
           requests: __S(221, __c6, 29),
         }),
-      ).annotate({ identifier: "ScansGetResponseData" });
+      ).annotate({ identifier: "GetScanResponseData" });
     case 31:
       return S.suspend(() =>
         S.Struct({
@@ -2218,7 +2267,7 @@ function __c6(j: number): any {
           validFrom: S.Number,
           validTo: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseListsCertificatesItem" });
+      ).annotate({ identifier: "GetScanResponseListsCertificatesItem" });
   }
 }
 function __c7(j: number): any {
@@ -2228,19 +2277,191 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          asns: __S(211, __c6, 19),
+          asns: __S(216, __c6, 24),
           certificates: __S(224, __c7, 0),
-          continents: __S(211, __c6, 19),
-          countries: __S(211, __c6, 19),
-          domains: __S(211, __c6, 19),
-          hashes: __S(211, __c6, 19),
-          ips: __S(211, __c6, 19),
-          linkDomains: __S(211, __c6, 19),
-          servers: __S(211, __c6, 19),
-          urls: __S(211, __c6, 19),
+          continents: __S(216, __c6, 24),
+          countries: __S(216, __c6, 24),
+          domains: __S(216, __c6, 24),
+          hashes: __S(216, __c6, 24),
+          ips: __S(216, __c6, 24),
+          linkDomains: __S(216, __c6, 24),
+          servers: __S(216, __c6, 24),
+          urls: __S(216, __c6, 24),
         }),
-      ).annotate({ identifier: "ScansGetResponseLists" });
+      ).annotate({ identifier: "GetScanResponseLists" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          outcome: S.String,
+          summary: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(S.NullOr(S.Unknown)),
+          method: S.String,
+          url: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          bodyPreview: S.optional(S.NullOr(S.String)),
+          bodySize: S.optional(S.NullOr(S.Number)),
+          headers: S.optional(S.NullOr(S.Unknown)),
+          redirectedTo: S.optional(S.NullOr(S.String)),
+          status: S.Number,
+          statusText: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          finding: S.optional(S.NullOr(__S(226, __c7, 2))),
+          label: S.String,
+          request: S.optional(S.NullOr(__S(227, __c7, 3))),
+          response: S.optional(S.NullOr(__S(228, __c7, 4))),
+        }),
+      ).annotate({
+        identifier:
+          "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem",
+      });
+    case 6:
+      return S.Array(__S(229, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          params: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({
+        identifier:
+          "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          details: S.optional(S.NullOr(S.Unknown)),
+          durationMs: S.optional(S.NullOr(S.Number)),
+          evidence: S.optional(S.NullOr(__S(230, __c7, 6))),
+          message: S.optional(S.NullOr(S.String)),
+          messageRef: S.optional(S.NullOr(__S(231, __c7, 7))),
+          status: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignals",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          contentSignals: __S(232, __c7, 8),
+          robotsTxtAiRules: __S(232, __c7, 8),
+          webBotAuth: __S(232, __c7, 8),
+        }),
+      ).annotate({
+        identifier: "GetScanResponseMetaProcessorsAgentReadinessChecksBotAccessControl",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          acp: __S(232, __c7, 8),
+          ap2: __S(232, __c7, 8),
+          mpp: __S(232, __c7, 8),
+          ucp: __S(232, __c7, 8),
+          x402: __S(232, __c7, 8),
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAgentReadinessChecksCommerce" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          markdownNegotiation: __S(232, __c7, 8),
+          searchForAgents: S.optional(S.NullOr(__S(232, __c7, 8))),
+        }),
+      ).annotate({
+        identifier: "GetScanResponseMetaProcessorsAgentReadinessChecksContentAccessibility",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          dnsAid: __S(232, __c7, 8),
+          linkHeaders: __S(232, __c7, 8),
+          robotsTxt: __S(232, __c7, 8),
+          sitemap: __S(232, __c7, 8),
+        }),
+      ).annotate({
+        identifier: "GetScanResponseMetaProcessorsAgentReadinessChecksDiscoverability",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          a2aAgentCard: __S(232, __c7, 8),
+          agentSkills: __S(232, __c7, 8),
+          apiCatalog: __S(232, __c7, 8),
+          ard: __S(232, __c7, 8),
+          authMd: __S(232, __c7, 8),
+          mcpServerCard: __S(232, __c7, 8),
+          oauthDiscovery: __S(232, __c7, 8),
+          oauthProtectedResource: __S(232, __c7, 8),
+          personalAgentProtocol: __S(232, __c7, 8),
+          webMcp: __S(232, __c7, 8),
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAgentReadinessChecksDiscovery" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          botAccessControl: __S(233, __c7, 9),
+          commerce: __S(234, __c7, 10),
+          contentAccessibility: __S(235, __c7, 11),
+          discoverability: __S(236, __c7, 12),
+          discovery: __S(237, __c7, 13),
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAgentReadinessChecks" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          check: S.String,
+          description: S.String,
+          prompt: S.String,
+          skillUrl: S.String,
+          specUrls: __S(216, __c6, 24),
+        }),
+      ).annotate({
+        identifier: "GetScanResponseMetaProcessorsAgentReadinessNextLevelRequirementsItem",
+      });
+    case 16:
+      return S.Array(__S(239, __c7, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          requirements: __S(240, __c7, 16),
+          target: S.Number,
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAgentReadinessNextLevel" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          checks: __S(238, __c7, 14),
+          commerceSignals: S.optional(S.NullOr(__S(216, __c6, 24))),
+          isCommerce: S.optional(S.NullOr(S.Boolean)),
+          level: S.Number,
+          levelName: S.String,
+          nextLevel: S.optional(S.NullOr(__S(241, __c7, 17))),
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAgentReadiness" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           asn: S.String,
@@ -2249,16 +2470,16 @@ function __c7(j: number): any {
           ip: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAsnDataItem" });
-    case 3:
-      return S.Array(__S(226, __c7, 2));
-    case 4:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAsnDataItem" });
+    case 20:
+      return S.Array(__S(243, __c7, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          data: __S(227, __c7, 3),
+          data: __S(244, __c7, 20),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAsn" });
-    case 5:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsAsn" });
+    case 22:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
@@ -2266,177 +2487,56 @@ function __c7(j: number): any {
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsDnsDataItem" });
-    case 6:
-      return S.Array(__S(229, __c7, 5));
-    case 7:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsDnsDataItem" });
+    case 23:
+      return S.Array(__S(246, __c7, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          data: __S(230, __c7, 6),
+          data: __S(247, __c7, 23),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsDns" });
-    case 8:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsDns" });
+    case 25:
       return S.suspend(() =>
         S.Struct({
           inherited: S.Unknown,
           isPrimary: S.Boolean,
           name: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsDomainCategoriesDataItem" });
-    case 9:
-      return S.Array(__S(232, __c7, 8));
-    case 10:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsDomainCategoriesDataItem" });
+    case 26:
+      return S.Array(__S(249, __c7, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          data: __S(233, __c7, 9),
+          data: __S(250, __c7, 26),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsDomainCategories" });
-    case 11:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsDomainCategories" });
+    case 28:
       return S.suspend(() =>
         S.Struct({
           city: S.String,
           country: S.String,
           countryName: S.String.pipe(T.Body("country_name")),
-          ll: __S(209, __c6, 17),
+          ll: __S(214, __c6, 22),
           region: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsGeoipDataItemGeoip" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          geoip: __S(235, __c7, 11),
-          ip: S.String,
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsGeoipDataItem" });
-    case 13:
-      return S.Array(__S(236, __c7, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(237, __c7, 13),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsGeoip" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(211, __c6, 19),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsPhishing" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          hostname: S.String,
-          rank: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsRadarRankDataItem" });
-    case 17:
-      return S.Array(__S(240, __c7, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(241, __c7, 17),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsRadarRank" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          priority: S.Number,
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsWappaDataItemCategoriesItem" });
-    case 20:
-      return S.Array(__S(243, __c7, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          confidence: S.Number,
-          name: S.String,
-          pattern: S.String,
-          patternType: S.String,
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsWappaDataItemConfidenceItem" });
-    case 22:
-      return S.Array(__S(245, __c7, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          app: S.String,
-          categories: __S(244, __c7, 20),
-          confidence: __S(246, __c7, 22),
-          confidenceTotal: S.Number,
-          icon: S.String,
-          website: S.String,
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsWappaDataItem" });
-    case 24:
-      return S.Array(__S(247, __c7, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(248, __c7, 24),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsWappa" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          outcome: S.String,
-          summary: S.String,
-        }),
-      ).annotate({
-        identifier:
-          "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding",
-      });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.String,
-          url: S.String,
-          headers: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({
-        identifier:
-          "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest",
-      });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.Number,
-          statusText: S.String,
-          bodyPreview: S.optional(S.NullOr(S.String)),
-          bodySize: S.optional(S.NullOr(S.Number)),
-          headers: S.optional(S.NullOr(S.Unknown)),
-          redirectedTo: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({
-        identifier:
-          "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse",
-      });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsGeoipDataItemGeoip" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          label: S.String,
-          finding: S.optional(S.NullOr(__S(250, __c7, 26))),
-          request: S.optional(S.NullOr(__S(251, __c7, 27))),
-          response: S.optional(S.NullOr(__S(252, __c7, 28))),
+          geoip: __S(252, __c7, 28),
+          ip: S.String,
         }),
-      ).annotate({
-        identifier:
-          "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem",
-      });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsGeoipDataItem" });
     case 30:
       return S.Array(__S(253, __c7, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          code: S.String,
-          params: S.optional(S.NullOr(S.Unknown)),
+          data: __S(254, __c7, 30),
         }),
-      ).annotate({
-        identifier:
-          "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef",
-      });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsGeoip" });
   }
 }
 function __c8(j: number): any {
@@ -2444,116 +2544,26 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.String,
-          details: S.optional(S.NullOr(S.Unknown)),
-          durationMs: S.optional(S.NullOr(S.Number)),
-          evidence: S.optional(S.NullOr(__S(254, __c7, 30))),
-          message: S.optional(S.NullOr(S.String)),
-          messageRef: S.optional(S.NullOr(__S(255, __c7, 31))),
+          data: __S(216, __c6, 24),
         }),
-      ).annotate({
-        identifier:
-          "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignals",
-      });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsPhishing" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contentSignals: __S(256, __c8, 0),
-          robotsTxtAiRules: __S(256, __c8, 0),
-          webBotAuth: __S(256, __c8, 0),
+          bucket: S.String,
+          hostname: S.String,
+          rank: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControl",
-      });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsRadarRankDataItem" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          acp: __S(256, __c8, 0),
-          ap2: __S(256, __c8, 0),
-          mpp: __S(256, __c8, 0),
-          ucp: __S(256, __c8, 0),
-          x402: __S(256, __c8, 0),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecksCommerce" });
+      return S.Array(__S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          markdownNegotiation: __S(256, __c8, 0),
-          searchForAgents: S.optional(S.NullOr(__S(256, __c8, 0))),
+          data: __S(258, __c8, 2),
         }),
-      ).annotate({
-        identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibility",
-      });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsRadarRank" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dnsAid: __S(256, __c8, 0),
-          linkHeaders: __S(256, __c8, 0),
-          robotsTxt: __S(256, __c8, 0),
-          sitemap: __S(256, __c8, 0),
-        }),
-      ).annotate({
-        identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverability",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          a2aAgentCard: __S(256, __c8, 0),
-          agentSkills: __S(256, __c8, 0),
-          apiCatalog: __S(256, __c8, 0),
-          ard: __S(256, __c8, 0),
-          authMd: __S(256, __c8, 0),
-          mcpServerCard: __S(256, __c8, 0),
-          oauthDiscovery: __S(256, __c8, 0),
-          oauthProtectedResource: __S(256, __c8, 0),
-          personalAgentProtocol: __S(256, __c8, 0),
-          webMcp: __S(256, __c8, 0),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecksDiscovery" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          botAccessControl: __S(257, __c8, 1),
-          commerce: __S(258, __c8, 2),
-          contentAccessibility: __S(259, __c8, 3),
-          discoverability: __S(260, __c8, 4),
-          discovery: __S(261, __c8, 5),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecks" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          check: S.String,
-          description: S.String,
-          prompt: S.String,
-          skillUrl: S.String,
-          specUrls: __S(211, __c6, 19),
-        }),
-      ).annotate({
-        identifier: "ScansGetResponseMetaProcessorsAgentReadinessNextLevelRequirementsItem",
-      });
-    case 8:
-      return S.Array(__S(263, __c8, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          requirements: __S(264, __c8, 8),
-          target: S.Number,
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAgentReadinessNextLevel" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          checks: __S(262, __c8, 6),
-          level: S.Number,
-          levelName: S.String,
-          commerceSignals: S.optional(S.NullOr(__S(211, __c6, 19))),
-          isCommerce: S.optional(S.NullOr(S.Boolean)),
-          nextLevel: S.optional(S.NullOr(__S(265, __c8, 9))),
-        }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsAgentReadiness" });
-    case 11:
       return S.suspend(() =>
         S.Struct({
           aiInput: S.optional(S.NullOr(S.String).pipe(T.Body("ai-input"))),
@@ -2561,62 +2571,101 @@ function __c8(j: number): any {
           search: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
-        identifier: "ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValueContentSignal",
+        identifier: "GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValueContentSignal",
       });
-    case 12:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          allow: __S(211, __c6, 19),
-          disallow: __S(211, __c6, 19),
-          contentSignal: S.optional(S.NullOr(__S(267, __c8, 11))),
+          allow: __S(216, __c6, 24),
+          contentSignal: S.optional(S.NullOr(__S(260, __c8, 4))),
           crawlDelay: S.optional(S.NullOr(S.Number)),
+          disallow: __S(216, __c6, 24),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsRobotsTxtDataItemRulesValue" });
-    case 13:
-      return S.Record(S.String, __S(268, __c8, 12));
-    case 14:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsRobotsTxtDataItemRulesValue" });
+    case 6:
+      return S.Record(S.String, __S(261, __c8, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(269, __c8, 13),
-          sitemaps: __S(211, __c6, 19),
           hash: S.optional(S.NullOr(S.String)),
+          rules: __S(262, __c8, 6),
+          sitemaps: __S(216, __c6, 24),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsRobotsTxtDataItem" });
-    case 15:
-      return S.Array(__S(270, __c8, 14));
-    case 16:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsRobotsTxtDataItem" });
+    case 8:
+      return S.Array(__S(263, __c8, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(271, __c8, 15),
+          data: __S(264, __c8, 8),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsRobotsTxt" });
-    case 17:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsRobotsTxt" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
           name: S.String,
           superCategoryId: S.Number.pipe(T.Body("super_category_id")),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsUrlCategoriesDataItemContentItem" });
-    case 18:
-      return S.Array(__S(273, __c8, 17));
-    case 19:
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsUrlCategoriesDataItemContentItem" });
+    case 11:
+      return S.Array(__S(266, __c8, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          content: __S(274, __c8, 18),
+          content: __S(267, __c8, 11),
           from: S.String,
-          risks: __S(274, __c8, 18),
+          risks: __S(267, __c8, 11),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsUrlCategoriesDataItemInherited" });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsUrlCategoriesDataItemInherited" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(267, __c8, 11),
+          inherited: __S(268, __c8, 12),
+          name: S.String,
+          risks: __S(267, __c8, 11),
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsUrlCategoriesDataItem" });
+    case 14:
+      return S.Array(__S(269, __c8, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(270, __c8, 14),
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsUrlCategories" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          priority: S.Number,
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsWappaDataItemCategoriesItem" });
+    case 17:
+      return S.Array(__S(272, __c8, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          confidence: S.Number,
+          name: S.String,
+          pattern: S.String,
+          patternType: S.String,
+        }),
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsWappaDataItemConfidenceItem" });
+    case 19:
+      return S.Array(__S(274, __c8, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          content: __S(274, __c8, 18),
-          inherited: __S(275, __c8, 19),
-          name: S.String,
-          risks: __S(274, __c8, 18),
+          app: S.String,
+          categories: __S(273, __c8, 17),
+          confidence: __S(275, __c8, 19),
+          confidenceTotal: S.Number,
+          icon: S.String,
+          website: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsUrlCategoriesDataItem" });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsWappaDataItem" });
     case 21:
       return S.Array(__S(276, __c8, 20));
     case 22:
@@ -2624,29 +2673,29 @@ function __c8(j: number): any {
         S.Struct({
           data: __S(277, __c8, 21),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessorsUrlCategories" });
+      ).annotate({ identifier: "GetScanResponseMetaProcessorsWappa" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          asn: __S(228, __c7, 4),
-          dns: __S(231, __c7, 7),
-          domainCategories: __S(234, __c7, 10),
-          geoip: __S(238, __c7, 14),
-          phishing: __S(239, __c7, 15),
-          radarRank: __S(242, __c7, 18),
-          wappa: __S(249, __c7, 25),
-          agentReadiness: S.optional(S.NullOr(__S(266, __c8, 10))),
-          phishingV2: S.optional(S.NullOr(__S(239, __c7, 15)).pipe(T.Body("phishing_v2"))),
-          robotsTxt: S.optional(S.NullOr(__S(272, __c8, 16))),
-          urlCategories: S.optional(S.NullOr(__S(278, __c8, 22))),
+          agentReadiness: S.optional(S.NullOr(__S(242, __c7, 18))),
+          asn: __S(245, __c7, 21),
+          dns: __S(248, __c7, 24),
+          domainCategories: __S(251, __c7, 27),
+          geoip: __S(255, __c7, 31),
+          phishing: __S(256, __c8, 0),
+          phishingV2: S.optional(S.NullOr(__S(256, __c8, 0)).pipe(T.Body("phishing_v2"))),
+          radarRank: __S(259, __c8, 3),
+          robotsTxt: S.optional(S.NullOr(__S(265, __c8, 9))),
+          urlCategories: S.optional(S.NullOr(__S(271, __c8, 15))),
+          wappa: __S(278, __c8, 22),
         }),
-      ).annotate({ identifier: "ScansGetResponseMetaProcessors" });
+      ).annotate({ identifier: "GetScanResponseMetaProcessors" });
     case 24:
       return S.suspend(() =>
         S.Struct({
           processors: __S(279, __c8, 23),
         }),
-      ).annotate({ identifier: "ScansGetResponseMeta" });
+      ).annotate({ identifier: "GetScanResponseMeta" });
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -2655,7 +2704,7 @@ function __c8(j: number): any {
           name: S.String,
           phash: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponsePageScreenshot" });
+      ).annotate({ identifier: "GetScanResponsePageScreenshot" });
     case 26:
       return S.suspend(() =>
         S.Struct({
@@ -2667,6 +2716,7 @@ function __c8(j: number): any {
           domain: S.String,
           ip: S.String,
           mimeType: S.String,
+          screenshot: S.optional(S.NullOr(__S(281, __c8, 25))),
           server: S.String,
           status: S.String,
           title: S.String,
@@ -2675,49 +2725,48 @@ function __c8(j: number): any {
           tlsValidDays: S.Number,
           tlsValidFrom: S.String,
           url: S.String,
-          screenshot: S.optional(S.NullOr(__S(281, __c8, 25))),
         }),
-      ).annotate({ identifier: "ScansGetResponsePage" });
+      ).annotate({ identifier: "GetScanResponsePage" });
     case 27:
       return S.suspend(() =>
         S.Struct({
           colo: S.String,
           country: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseScanner" });
+      ).annotate({ identifier: "GetScanResponseScanner" });
     case 28:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          countries: __S(211, __c6, 19),
+          countries: __S(216, __c6, 24),
           domain: S.String,
           encodedSize: S.Number,
           index: S.Number,
-          initiators: __S(211, __c6, 19),
-          ips: __S(211, __c6, 19),
+          initiators: __S(216, __c6, 24),
+          ips: __S(216, __c6, 24),
           redirects: S.Number,
           size: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsDomainStatsItem" });
+      ).annotate({ identifier: "GetScanResponseStatsDomainStatsItem" });
     case 29:
       return S.Array(__S(284, __c8, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          asn: __S(208, __c6, 16),
-          countries: __S(211, __c6, 19),
-          domains: __S(211, __c6, 19),
+          asn: __S(213, __c6, 21),
+          count: S.optional(S.NullOr(S.Number)),
+          countries: __S(216, __c6, 24),
+          domains: __S(216, __c6, 24),
           encodedSize: S.Number,
-          geoip: __S(235, __c7, 11),
+          geoip: __S(252, __c7, 28),
           index: S.Number,
           ip: S.String,
           ipv6: S.Boolean,
           redirects: S.Number,
           requests: S.Number,
           size: S.Number,
-          count: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsIpStatsItem" });
+      ).annotate({ identifier: "GetScanResponseStatsIpStatsItem" });
     case 31:
       return S.Array(__S(286, __c8, 30));
   }
@@ -2728,13 +2777,13 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          countries: __S(211, __c6, 19),
+          countries: __S(216, __c6, 24),
           encodedSize: S.Number,
-          ips: __S(211, __c6, 19),
+          ips: __S(216, __c6, 24),
           protocol: S.String,
           size: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsProtocolStatsItem" });
+      ).annotate({ identifier: "GetScanResponseStatsProtocolStatsItem" });
     case 1:
       return S.Array(__S(288, __c9, 0));
     case 2:
@@ -2742,27 +2791,27 @@ function __c9(j: number): any {
         S.Struct({
           compression: S.Number,
           count: S.Number,
-          countries: __S(211, __c6, 19),
+          countries: __S(216, __c6, 24),
           encodedSize: S.Number,
-          ips: __S(211, __c6, 19),
+          ips: __S(216, __c6, 24),
           percentage: S.Number,
           size: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsResourceStatsItem" });
+      ).annotate({ identifier: "GetScanResponseStatsResourceStatsItem" });
     case 3:
       return S.Array(__S(290, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          countries: __S(211, __c6, 19),
+          countries: __S(216, __c6, 24),
           encodedSize: S.Number,
-          ips: __S(211, __c6, 19),
+          ips: __S(216, __c6, 24),
           server: S.String,
           size: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsServerStatsItem" });
+      ).annotate({ identifier: "GetScanResponseStatsServerStatsItem" });
     case 5:
       return S.Array(__S(292, __c9, 4));
     case 6:
@@ -2770,27 +2819,27 @@ function __c9(j: number): any {
         S.Struct({
           TLS_1_3___AES_128_GCM: S.Number.pipe(T.Body("TLS 1.3 / AES_128_GCM")),
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsTlsStatsItemProtocols" });
+      ).annotate({ identifier: "GetScanResponseStatsTlsStatsItemProtocols" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          countries: __S(211, __c6, 19),
+          countries: __S(216, __c6, 24),
           encodedSize: S.Number,
-          ips: __S(211, __c6, 19),
+          ips: __S(216, __c6, 24),
           protocols: __S(294, __c9, 6),
           securityState: S.String,
           size: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseStatsTlsStatsItem" });
+      ).annotate({ identifier: "GetScanResponseStatsTlsStatsItem" });
     case 8:
       return S.Array(__S(295, __c9, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
+          iPv6Percentage: S.Number.pipe(T.Body("IPv6Percentage")),
           domainStats: __S(285, __c8, 29),
           ipStats: __S(287, __c8, 31),
-          iPv6Percentage: S.Number.pipe(T.Body("IPv6Percentage")),
           malicious: S.Number,
           protocolStats: __S(289, __c9, 1),
           resourceStats: __S(291, __c9, 3),
@@ -2802,20 +2851,20 @@ function __c9(j: number): any {
           uniqASNs: S.Number,
           uniqCountries: S.Number,
         }),
-      ).annotate({ identifier: "ScansGetResponseStats" });
+      ).annotate({ identifier: "GetScanResponseStats" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           customHeaders: S.optional(S.NullOr(S.Unknown)),
-          screenshotsResolutions: S.optional(S.NullOr(__S(211, __c6, 19))),
+          screenshotsResolutions: S.optional(S.NullOr(__S(216, __c6, 24))),
         }),
-      ).annotate({ identifier: "ScansGetResponseTaskOptions" });
+      ).annotate({ identifier: "GetScanResponseTaskOptions" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           apexDomain: S.String,
-          domain: S.String,
           domURL: S.String,
+          domain: S.String,
           method: S.String,
           options: __S(298, __c9, 10),
           reportURL: S.String,
@@ -2827,22 +2876,22 @@ function __c9(j: number): any {
           uuid: S.String,
           visibility: S.String,
         }),
-      ).annotate({ identifier: "ScansGetResponseTask" });
+      ).annotate({ identifier: "GetScanResponseTask" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(211, __c6, 19),
+          categories: __S(216, __c6, 24),
           hasVerdicts: S.Boolean,
           malicious: S.Boolean,
-          tags: __S(211, __c6, 19),
+          tags: __S(216, __c6, 24),
         }),
-      ).annotate({ identifier: "ScansGetResponseVerdictsOverall" });
+      ).annotate({ identifier: "GetScanResponseVerdictsOverall" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           overall: __S(300, __c9, 12),
         }),
-      ).annotate({ identifier: "ScansGetResponseVerdicts" });
+      ).annotate({ identifier: "GetScanResponseVerdicts" });
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -2867,7 +2916,7 @@ function __c10(j: number): any {
           value: S.String,
         }),
       ).annotate({
-        identifier: "ScansGetResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem",
+        identifier: "GetScanResponseDataRequestsItemRequestRedirectResponseSecurityHeadersItem",
       });
     case 1:
       return S.Array(__S(320, __c10, 0));
@@ -2897,7 +2946,7 @@ function __c11(j: number): any {
           name: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "ScansHarResponseLogCreator" });
+      ).annotate({ identifier: "HarScanResponseLogCreator" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2908,15 +2957,15 @@ function __c11(j: number): any {
           method: S.String,
           url: S.String,
         }),
-      ).annotate({ identifier: "ScansHarResponseLogEntriesItemRequest" });
+      ).annotate({ identifier: "HarScanResponseLogEntriesItemRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          compression: S.optional(S.NullOr(S.Number)),
           mimeType: S.String,
           size: S.Number,
-          compression: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ScansHarResponseLogEntriesItemResponseContent" });
+      ).annotate({ identifier: "HarScanResponseLogEntriesItemResponseContent" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2930,7 +2979,7 @@ function __c11(j: number): any {
           status: S.Number,
           statusText: S.String,
         }),
-      ).annotate({ identifier: "ScansHarResponseLogEntriesItemResponse" });
+      ).annotate({ identifier: "HarScanResponseLogEntriesItemResponse" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2949,7 +2998,7 @@ function __c11(j: number): any {
           startedDateTime: S.String,
           time: S.Number,
         }),
-      ).annotate({ identifier: "ScansHarResponseLogEntriesItem" });
+      ).annotate({ identifier: "HarScanResponseLogEntriesItem" });
     case 6:
       return S.Array(__S(357, __c11, 5));
     case 7:
@@ -2958,7 +3007,7 @@ function __c11(j: number): any {
           onContentLoad: S.Number,
           onLoad: S.Number,
         }),
-      ).annotate({ identifier: "ScansHarResponseLogPagesItemPageTimings" });
+      ).annotate({ identifier: "HarScanResponseLogPagesItemPageTimings" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2967,7 +3016,7 @@ function __c11(j: number): any {
           startedDateTime: S.String,
           title: S.String,
         }),
-      ).annotate({ identifier: "ScansHarResponseLogPagesItem" });
+      ).annotate({ identifier: "HarScanResponseLogPagesItem" });
     case 9:
       return S.Array(__S(360, __c11, 8));
     case 10:
@@ -2978,7 +3027,7 @@ function __c11(j: number): any {
           pages: __S(361, __c11, 9),
           version: S.String,
         }),
-      ).annotate({ identifier: "ScansHarResponseLog" });
+      ).annotate({ identifier: "HarScanResponseLog" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -2993,8 +3042,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          q: S.optional(S.String.pipe(T.Query())),
           size: S.optional(S.Number.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -3013,7 +3062,7 @@ function __c12(j: number): any {
           ip: S.String,
           url: S.String,
         }),
-      ).annotate({ identifier: "ScansListResponseResultsItemPage" });
+      ).annotate({ identifier: "ListScansResponseResultsItemPage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3022,7 +3071,7 @@ function __c12(j: number): any {
           uniqCountries: S.Number,
           uniqIPs: S.Number,
         }),
-      ).annotate({ identifier: "ScansListResponseResultsItemStats" });
+      ).annotate({ identifier: "ListScansResponseResultsItemStats" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3031,13 +3080,13 @@ function __c12(j: number): any {
           uuid: S.String,
           visibility: S.String,
         }),
-      ).annotate({ identifier: "ScansListResponseResultsItemTask" });
+      ).annotate({ identifier: "ListScansResponseResultsItemTask" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           malicious: S.Boolean,
         }),
-      ).annotate({ identifier: "ScansListResponseResultsItemVerdicts" });
+      ).annotate({ identifier: "ListScansResponseResultsItemVerdicts" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3048,7 +3097,7 @@ function __c12(j: number): any {
           task: __S(387, __c12, 3),
           verdicts: __S(388, __c12, 4),
         }),
-      ).annotate({ identifier: "ScansListResponseResultsItem" });
+      ).annotate({ identifier: "ListScansResponseResultsItem" });
     case 6:
       return S.Array(__S(389, __c12, 5));
     case 7:

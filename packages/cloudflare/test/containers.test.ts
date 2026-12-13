@@ -6,7 +6,6 @@ import { credentials } from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
 import {
   createContainerApplication,
-  createDurableObjectContainerApplication,
   getContainerApplication,
   listContainerApplications,
   updateContainerApplication,
@@ -128,7 +127,7 @@ describe("Container applications, one response type per scheduling policy", () =
   test("sends a durable_object create without scheduler fields", async () => {
     let sent: unknown;
     const { strict } = await runValidationModes(
-      createDurableObjectContainerApplication({
+      createContainerApplication({
         accountId: "account",
         name: "native-example",
         schedulingPolicy: "durable_object",

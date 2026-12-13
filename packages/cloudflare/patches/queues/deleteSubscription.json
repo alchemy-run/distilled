@@ -2,24 +2,9 @@
   "description": "Align queues#SubscriptionsDelete with distilled cloudflare/queues deleteSubscription",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#SubscriptionsDelete",
-      "path": "/shapes/com.cloudflare.queues#DeleteSubscription"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#SubscriptionsDeleteRequest",
-      "path": "/shapes/com.cloudflare.queues#DeleteSubscriptionRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.queues#DeleteSubscription/input/target",
       "value": "com.cloudflare.queues#DeleteSubscriptionRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#SubscriptionsDeleteResponse",
-      "path": "/shapes/com.cloudflare.queues#DeleteSubscriptionResponse"
     },
     {
       "op": "replace",

@@ -141,7 +141,9 @@ export class AiSearchInstanceNotFound
     /*@__PURE__*/ S.TaggedError<AiSearchInstanceNotFound>()("AiSearchInstanceNotFound", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7002 }, { status: 404, message: { includes: "ai_search_not_found" } }],
@@ -149,7 +151,7 @@ export class AiSearchInstanceNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -158,7 +160,9 @@ export class Forbidden
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
@@ -166,7 +170,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -175,7 +179,9 @@ export class InstanceAlreadyExists
     /*@__PURE__*/ S.TaggedError<InstanceAlreadyExists>()("InstanceAlreadyExists", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already_exist" } }],
@@ -183,7 +189,7 @@ export class InstanceAlreadyExists
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -192,7 +198,9 @@ export class InstanceDeletionInProgress
     /*@__PURE__*/ S.TaggedError<InstanceDeletionInProgress>()("InstanceDeletionInProgress", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1219, __c38, 3)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "deletion_in_progress" } }],
@@ -200,7 +208,7 @@ export class InstanceDeletionInProgress
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error409Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -226,7 +234,9 @@ export class InvalidTokenCredentials
     /*@__PURE__*/ S.TaggedError<InvalidTokenCredentials>()("InvalidTokenCredentials", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7012 }, { status: 400, message: { includes: "invalid_token" } }],
@@ -234,7 +244,7 @@ export class InvalidTokenCredentials
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -243,7 +253,9 @@ export class MissingSitemap
     /*@__PURE__*/ S.TaggedError<MissingSitemap>()("MissingSitemap", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "missing_sitemap" } }],
@@ -251,7 +263,7 @@ export class MissingSitemap
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -277,7 +289,9 @@ export class NamespaceNotFound
     /*@__PURE__*/ S.TaggedError<NamespaceNotFound>()("NamespaceNotFound", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7063 }, { status: 404, message: { includes: "namespace_not_found" } }],
@@ -285,7 +299,7 @@ export class NamespaceNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -328,7 +342,9 @@ export class TokenInUseByInstances
     /*@__PURE__*/ S.TaggedError<TokenInUseByInstances>()("TokenInUseByInstances", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "token_in_use_by_instances" } }],
@@ -336,7 +352,7 @@ export class TokenInUseByInstances
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -396,7 +412,9 @@ export class WebCrawlerDomainNotOwned
     /*@__PURE__*/ S.TaggedError<WebCrawlerDomainNotOwned>()("WebCrawlerDomainNotOwned", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "domain_not_owned_by_user" } }],
@@ -404,122 +422,82 @@ export class WebCrawlerDomainNotOwned
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0Type = "text";
-export interface InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0 {
-  text: string;
-  type: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0Type;
-}
-export interface InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl {
-  url: string;
-}
-export type InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1Type = "image_url";
-export interface InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1Type;
-}
-export interface InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File {
-  filename: string;
-  fileData?: string | undefined;
-  fileId?: string | undefined;
-}
-export type InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2Type = "file";
-export interface InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2 {
-  file: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-  type: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2Type;
-}
-export type InstancesChatCompletionsRequestMessagesItemContentCase1Item =
-  | InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0
-  | InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1
-  | InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2;
-export type InstancesChatCompletionsRequestMessagesItemContentCase1List =
-  Array<InstancesChatCompletionsRequestMessagesItemContentCase1Item>;
-export type InstancesChatCompletionsRequestMessagesItemContent =
-  | string
-  | InstancesChatCompletionsRequestMessagesItemContentCase1List;
-export type InstancesChatCompletionsRequestMessagesItemRole =
-  | "system"
-  | "developer"
-  | "user"
-  | "assistant"
-  | "tool";
-export interface InstancesChatCompletionsRequestMessagesItem {
-  content?: InstancesChatCompletionsRequestMessagesItemContent | null | undefined;
-  role: InstancesChatCompletionsRequestMessagesItemRole | (string & {});
-}
-export type InstancesChatCompletionsRequestMessagesList =
-  Array<InstancesChatCompletionsRequestMessagesItem>;
-export type InstancesChatCompletionsRequestAiSearchOptionsCacheCacheThreshold =
+export type ChatCompletionsInstanceRequestAiSearchOptionsCacheCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export interface InstancesChatCompletionsRequestAiSearchOptionsCache {
+export interface ChatCompletionsInstanceRequestAiSearchOptionsCache {
   cacheThreshold?:
-    | InstancesChatCompletionsRequestAiSearchOptionsCacheCacheThreshold
+    | ChatCompletionsInstanceRequestAiSearchOptionsCacheCacheThreshold
     | (string & {})
     | undefined;
   enabled?: boolean | undefined;
 }
-export type InstancesChatCompletionsRequestAiSearchOptionsCustomMetadataValue =
+export type ChatCompletionsInstanceRequestAiSearchOptionsCustomMetadataValue =
   | string
   | number
   | boolean;
-export type InstancesChatCompletionsRequestAiSearchOptionsCustomMetadataMap = {
-  [key: string]: InstancesChatCompletionsRequestAiSearchOptionsCustomMetadataValue | undefined;
+/** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
+export type ChatCompletionsInstanceRequestAiSearchOptionsCustomMetadataMap = {
+  [key: string]: ChatCompletionsInstanceRequestAiSearchOptionsCustomMetadataValue | undefined;
 };
-export interface InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite {
+export interface ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite {
   enabled?: boolean | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   model?: string | undefined;
   rewritePrompt?: string | undefined;
 }
-export interface InstancesChatCompletionsRequestAiSearchOptionsReranking {
+export interface ChatCompletionsInstanceRequestAiSearchOptionsReranking {
   enabled?: boolean | undefined;
   /** Minimum reranker relevance score a chunk must reach to be returned. When omitted, falls back to the instance-level score_threshold, then to 0.4. */
   matchThreshold?: number | undefined;
   model?: string | undefined;
 }
-export type InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItemDirection
+    | ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByList =
-  Array<InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem>;
-export type InstancesChatCompletionsRequestAiSearchOptionsRetrievalFiltersMap = {
+/** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByList =
+  Array<ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByItem>;
+export type ChatCompletionsInstanceRequestAiSearchOptionsRetrievalFiltersMap = {
   [key: string]: unknown | undefined;
 };
-export type InstancesChatCompletionsRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
-export type InstancesChatCompletionsRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
-export type InstancesChatCompletionsRequestAiSearchOptionsRetrievalRetrievalType =
+export type ChatCompletionsInstanceRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
+export type ChatCompletionsInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
+export type ChatCompletionsInstanceRequestAiSearchOptionsRetrievalRetrievalType =
   | "vector"
   | "keyword"
   | "hybrid";
-export interface InstancesChatCompletionsRequestAiSearchOptionsRetrieval {
+export interface ChatCompletionsInstanceRequestAiSearchOptionsRetrieval {
   /** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByList | undefined;
+  boostBy?: ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByList | undefined;
   contextExpansion?: number | undefined;
-  filters?: InstancesChatCompletionsRequestAiSearchOptionsRetrievalFiltersMap | undefined;
+  filters?: ChatCompletionsInstanceRequestAiSearchOptionsRetrievalFiltersMap | undefined;
   fusionMethod?:
-    | InstancesChatCompletionsRequestAiSearchOptionsRetrievalFusionMethod
+    | ChatCompletionsInstanceRequestAiSearchOptionsRetrievalFusionMethod
     | (string & {})
     | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
   keywordMatchMode?:
-    | InstancesChatCompletionsRequestAiSearchOptionsRetrievalKeywordMatchMode
+    | ChatCompletionsInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode
     | (string & {})
     | undefined;
   /** Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score_threshold, then to 0.4. */
@@ -527,89 +505,135 @@ export interface InstancesChatCompletionsRequestAiSearchOptionsRetrieval {
   /** Maximum number of results to return. When omitted, falls back to the instance-level max_num_results, then to 10. */
   maxNumResults?: number | undefined;
   retrievalType?:
-    | InstancesChatCompletionsRequestAiSearchOptionsRetrievalRetrievalType
+    | ChatCompletionsInstanceRequestAiSearchOptionsRetrievalRetrievalType
     | (string & {})
     | undefined;
   returnOnFailure?: boolean | undefined;
 }
-export interface InstancesChatCompletionsRequestAiSearchOptions {
-  cache?: InstancesChatCompletionsRequestAiSearchOptionsCache | undefined;
+export interface ChatCompletionsInstanceRequestAiSearchOptions {
+  cache?: ChatCompletionsInstanceRequestAiSearchOptionsCache | undefined;
   /** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
-  customMetadata?: InstancesChatCompletionsRequestAiSearchOptionsCustomMetadataMap | undefined;
-  queryRewrite?: InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite | undefined;
-  reranking?: InstancesChatCompletionsRequestAiSearchOptionsReranking | undefined;
-  retrieval?: InstancesChatCompletionsRequestAiSearchOptionsRetrieval | undefined;
+  customMetadata?: ChatCompletionsInstanceRequestAiSearchOptionsCustomMetadataMap | undefined;
+  queryRewrite?: ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite | undefined;
+  reranking?: ChatCompletionsInstanceRequestAiSearchOptionsReranking | undefined;
+  retrieval?: ChatCompletionsInstanceRequestAiSearchOptionsRetrieval | undefined;
 }
-export interface ChatCompletionsInstanceRequest {
-  accountId: string;
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  messages: InstancesChatCompletionsRequestMessagesList;
-  aiSearchOptions?: InstancesChatCompletionsRequestAiSearchOptions | undefined;
-  /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  model?: string | undefined;
-  stream?: boolean | undefined;
-}
-export type InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0Type = "text";
-export interface InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0 {
+export type ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase0Type = "text";
+export interface ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase0 {
   text: string;
-  type: InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0Type;
+  type: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase0Type;
 }
-export type InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1Type =
-  "image_url";
-export interface InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1Type;
+export interface ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl {
+  url: string;
 }
-export interface InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File {
+export type ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1Type = "image_url";
+export interface ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1Type;
+}
+export interface ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File {
+  fileData?: string | undefined;
+  fileId?: string | undefined;
   filename: string;
-  fileData?: string | null | undefined;
-  fileId?: string | null | undefined;
 }
-export type InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2Type = "file";
-export interface InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2 {
-  file: InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File;
-  type: InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2Type;
+export type ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2Type = "file";
+export interface ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+  type: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2Type;
 }
-export type InstancesChatCompletionsResponseChoicesItemMessageContentCase1Item =
-  | InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0
-  | InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1
-  | InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2;
-export type InstancesChatCompletionsResponseChoicesItemMessageContentCase1List =
-  Array<InstancesChatCompletionsResponseChoicesItemMessageContentCase1Item>;
-export type InstancesChatCompletionsResponseChoicesItemMessageContent =
+export type ChatCompletionsInstanceRequestMessagesItemContentCase1Item =
+  | ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase0
+  | ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1
+  | ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2;
+export type ChatCompletionsInstanceRequestMessagesItemContentCase1List =
+  Array<ChatCompletionsInstanceRequestMessagesItemContentCase1Item>;
+export type ChatCompletionsInstanceRequestMessagesItemContent =
   | string
-  | InstancesChatCompletionsResponseChoicesItemMessageContentCase1List;
-export type InstancesChatCompletionsResponseChoicesItemMessageRole =
+  | ChatCompletionsInstanceRequestMessagesItemContentCase1List;
+export type ChatCompletionsInstanceRequestMessagesItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface InstancesChatCompletionsResponseChoicesItemMessage {
-  content: InstancesChatCompletionsResponseChoicesItemMessageContent;
-  role: InstancesChatCompletionsResponseChoicesItemMessageRole;
+export interface ChatCompletionsInstanceRequestMessagesItem {
+  content?: ChatCompletionsInstanceRequestMessagesItemContent | null | undefined;
+  role: ChatCompletionsInstanceRequestMessagesItemRole | (string & {});
+  [key: string]: unknown;
 }
-export interface InstancesChatCompletionsResponseChoicesItem {
-  message: InstancesChatCompletionsResponseChoicesItemMessage;
+export type ChatCompletionsInstanceRequestMessagesList =
+  Array<ChatCompletionsInstanceRequestMessagesItem>;
+export interface ChatCompletionsInstanceRequest {
+  accountId: string;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
+  aiSearchOptions?: ChatCompletionsInstanceRequestAiSearchOptions | undefined;
+  messages: ChatCompletionsInstanceRequestMessagesList;
+  /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
+  model?: string | undefined;
+  stream?: boolean | undefined;
+}
+export type ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase0Type = "text";
+export interface ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase0 {
+  text: string;
+  type: ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase0Type;
+}
+export type ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase1Type =
+  "image_url";
+export interface ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase1Type;
+}
+export interface ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File {
+  fileData?: string | null | undefined;
+  fileId?: string | null | undefined;
+  filename: string;
+}
+export type ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2Type = "file";
+export interface ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File;
+  type: ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2Type;
+}
+export type ChatCompletionsInstanceResponseChoicesItemMessageContentCase1Item =
+  | ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase0
+  | ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase1
+  | ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2;
+export type ChatCompletionsInstanceResponseChoicesItemMessageContentCase1List =
+  Array<ChatCompletionsInstanceResponseChoicesItemMessageContentCase1Item>;
+export type ChatCompletionsInstanceResponseChoicesItemMessageContent =
+  | string
+  | ChatCompletionsInstanceResponseChoicesItemMessageContentCase1List;
+export type ChatCompletionsInstanceResponseChoicesItemMessageRole =
+  | "system"
+  | "developer"
+  | "user"
+  | "assistant"
+  | "tool";
+export interface ChatCompletionsInstanceResponseChoicesItemMessage {
+  content: ChatCompletionsInstanceResponseChoicesItemMessageContent | null;
+  role: ChatCompletionsInstanceResponseChoicesItemMessageRole;
+  [key: string]: unknown;
+}
+export interface ChatCompletionsInstanceResponseChoicesItem {
   index?: number | null | undefined;
+  message: ChatCompletionsInstanceResponseChoicesItemMessage;
 }
-export type InstancesChatCompletionsResponseChoicesList =
-  Array<InstancesChatCompletionsResponseChoicesItem>;
-export type InstancesChatCompletionsResponseChunksItemItemMetadataMap = {
+export type ChatCompletionsInstanceResponseChoicesList =
+  Array<ChatCompletionsInstanceResponseChoicesItem>;
+export type ChatCompletionsInstanceResponseChunksItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface InstancesChatCompletionsResponseChunksItemItem {
+export interface ChatCompletionsInstanceResponseChunksItemItem {
   key: string;
-  metadata?: InstancesChatCompletionsResponseChunksItemItemMetadataMap | null | undefined;
+  metadata?: ChatCompletionsInstanceResponseChunksItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type InstancesChatCompletionsResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
-export interface InstancesChatCompletionsResponseChunksItemScoringDetails {
+export type ChatCompletionsInstanceResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
+export interface ChatCompletionsInstanceResponseChunksItemScoringDetails {
   fusionMethod?:
-    | InstancesChatCompletionsResponseChunksItemScoringDetailsFusionMethod
+    | ChatCompletionsInstanceResponseChunksItemScoringDetailsFusionMethod
     | null
     | undefined;
   keywordRank?: number | null | undefined;
@@ -618,92 +642,96 @@ export interface InstancesChatCompletionsResponseChunksItemScoringDetails {
   vectorRank?: number | null | undefined;
   vectorScore?: number | null | undefined;
 }
-export type InstancesChatCompletionsResponseChunksItemSourceMediaType = "audio" | "video";
-export interface InstancesChatCompletionsResponseChunksItem {
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type ChatCompletionsInstanceResponseChunksItemSourceMediaType = "audio" | "video";
+export interface ChatCompletionsInstanceResponseChunksItem {
   id: string;
-  score: number;
-  text: string;
-  type: string;
-  item?: InstancesChatCompletionsResponseChunksItemItem | null | undefined;
+  item?: ChatCompletionsInstanceResponseChunksItemItem | null | undefined;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaStartMs?: number | null | undefined;
-  scoringDetails?: InstancesChatCompletionsResponseChunksItemScoringDetails | null | undefined;
+  score: number;
+  scoringDetails?: ChatCompletionsInstanceResponseChunksItemScoringDetails | null | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
-  sourceMediaType?: InstancesChatCompletionsResponseChunksItemSourceMediaType | null | undefined;
+  sourceMediaType?: ChatCompletionsInstanceResponseChunksItemSourceMediaType | null | undefined;
+  text: string;
+  type: string;
 }
-export type InstancesChatCompletionsResponseChunksList =
-  Array<InstancesChatCompletionsResponseChunksItem>;
-/** Raw response payload (operation does not use the standard v4 result envelope). */
+export type ChatCompletionsInstanceResponseChunksList =
+  Array<ChatCompletionsInstanceResponseChunksItem>;
 export interface ChatCompletionsInstanceResponse {
-  choices: InstancesChatCompletionsResponseChoicesList;
-  chunks: InstancesChatCompletionsResponseChunksList;
+  choices: ChatCompletionsInstanceResponseChoicesList;
+  chunks: ChatCompletionsInstanceResponseChunksList;
   id?: string | null | undefined;
   model?: string | null | undefined;
   object?: string | null | undefined;
 }
-export type NamespacesChatCompletionsRequestAiSearchOptionsInstanceIdsList = Array<string>;
-export type NamespacesChatCompletionsRequestAiSearchOptionsCacheCacheThreshold =
+export type ChatCompletionsNamespaceRequestAiSearchOptionsCacheCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export interface NamespacesChatCompletionsRequestAiSearchOptionsCache {
+export interface ChatCompletionsNamespaceRequestAiSearchOptionsCache {
   cacheThreshold?:
-    | NamespacesChatCompletionsRequestAiSearchOptionsCacheCacheThreshold
+    | ChatCompletionsNamespaceRequestAiSearchOptionsCacheCacheThreshold
     | (string & {})
     | undefined;
   enabled?: boolean | undefined;
 }
-export type NamespacesChatCompletionsRequestAiSearchOptionsCustomMetadataValue =
+export type ChatCompletionsNamespaceRequestAiSearchOptionsCustomMetadataValue =
   | string
   | number
   | boolean;
-export type NamespacesChatCompletionsRequestAiSearchOptionsCustomMetadataMap = {
-  [key: string]: NamespacesChatCompletionsRequestAiSearchOptionsCustomMetadataValue | undefined;
+/** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
+export type ChatCompletionsNamespaceRequestAiSearchOptionsCustomMetadataMap = {
+  [key: string]: ChatCompletionsNamespaceRequestAiSearchOptionsCustomMetadataValue | undefined;
 };
-export type NamespacesChatCompletionsRequestAiSearchOptionsQueryRewrite =
-  InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite;
-export type NamespacesChatCompletionsRequestAiSearchOptionsReranking =
-  InstancesChatCompletionsRequestAiSearchOptionsReranking;
-export type NamespacesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItemDirection =
+export type ChatCompletionsNamespaceRequestAiSearchOptionsInstanceIdsList = Array<string>;
+export type ChatCompletionsNamespaceRequestAiSearchOptionsQueryRewrite =
+  ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite;
+export type ChatCompletionsNamespaceRequestAiSearchOptionsReranking =
+  ChatCompletionsInstanceRequestAiSearchOptionsReranking;
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItemDirection
+    | ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesChatCompletionsRequestAiSearchOptionsRetrievalBoostByList =
-  Array<NamespacesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem>;
-export type NamespacesChatCompletionsRequestAiSearchOptionsRetrievalFiltersMap = {
+/** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalBoostByList =
+  Array<ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalBoostByItem>;
+export type ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalFiltersMap = {
   [key: string]: unknown | undefined;
 };
-export type NamespacesChatCompletionsRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
-export type NamespacesChatCompletionsRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
-export type NamespacesChatCompletionsRequestAiSearchOptionsRetrievalRetrievalType =
+export type ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
+export type ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
+export type ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalRetrievalType =
   | "vector"
   | "keyword"
   | "hybrid";
-export interface NamespacesChatCompletionsRequestAiSearchOptionsRetrieval {
+export interface ChatCompletionsNamespaceRequestAiSearchOptionsRetrieval {
   /** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesChatCompletionsRequestAiSearchOptionsRetrievalBoostByList | undefined;
+  boostBy?: ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalBoostByList | undefined;
   contextExpansion?: number | undefined;
-  filters?: NamespacesChatCompletionsRequestAiSearchOptionsRetrievalFiltersMap | undefined;
+  filters?: ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalFiltersMap | undefined;
   fusionMethod?:
-    | NamespacesChatCompletionsRequestAiSearchOptionsRetrievalFusionMethod
+    | ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalFusionMethod
     | (string & {})
     | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
   keywordMatchMode?:
-    | NamespacesChatCompletionsRequestAiSearchOptionsRetrievalKeywordMatchMode
+    | ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalKeywordMatchMode
     | (string & {})
     | undefined;
   /** Minimum score a chunk must reach to be returned. When omitted, each instance's chunks are filtered by that instance's score_threshold, capped at the lower of the first instance's score_threshold and 0.4. */
@@ -711,126 +739,129 @@ export interface NamespacesChatCompletionsRequestAiSearchOptionsRetrieval {
   /** Maximum number of merged results to return. When omitted, defaults to the first instance's max_num_results, then 10. */
   maxNumResults?: number | undefined;
   retrievalType?:
-    | NamespacesChatCompletionsRequestAiSearchOptionsRetrievalRetrievalType
+    | ChatCompletionsNamespaceRequestAiSearchOptionsRetrievalRetrievalType
     | (string & {})
     | undefined;
   returnOnFailure?: boolean | undefined;
 }
-export interface NamespacesChatCompletionsRequestAiSearchOptions {
-  instanceIds: NamespacesChatCompletionsRequestAiSearchOptionsInstanceIdsList;
-  cache?: NamespacesChatCompletionsRequestAiSearchOptionsCache | undefined;
+export interface ChatCompletionsNamespaceRequestAiSearchOptions {
+  cache?: ChatCompletionsNamespaceRequestAiSearchOptionsCache | undefined;
   /** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
-  customMetadata?: NamespacesChatCompletionsRequestAiSearchOptionsCustomMetadataMap | undefined;
-  queryRewrite?: InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite | undefined;
-  reranking?: InstancesChatCompletionsRequestAiSearchOptionsReranking | undefined;
-  retrieval?: NamespacesChatCompletionsRequestAiSearchOptionsRetrieval | undefined;
+  customMetadata?: ChatCompletionsNamespaceRequestAiSearchOptionsCustomMetadataMap | undefined;
+  instanceIds: ChatCompletionsNamespaceRequestAiSearchOptionsInstanceIdsList;
+  queryRewrite?: ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite | undefined;
+  reranking?: ChatCompletionsInstanceRequestAiSearchOptionsReranking | undefined;
+  retrieval?: ChatCompletionsNamespaceRequestAiSearchOptionsRetrieval | undefined;
 }
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase0Type = "text";
-export interface NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase0 {
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase0Type = "text";
+export interface ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase0 {
   text: string;
-  type: NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase0Type;
+  type: ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase0Type;
 }
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase1Type = "image_url";
-export interface NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase1Type;
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase1Type = "image_url";
+export interface ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase1Type;
 }
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase2File =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase2Type = "file";
-export interface NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase2 {
-  file: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-  type: NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase2Type;
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase2File =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase2Type = "file";
+export interface ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+  type: ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase2Type;
 }
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1Item =
-  | NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase0
-  | NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase1
-  | NamespacesChatCompletionsRequestMessagesItemContentCase1ItemCase2;
-export type NamespacesChatCompletionsRequestMessagesItemContentCase1List =
-  Array<NamespacesChatCompletionsRequestMessagesItemContentCase1Item>;
-export type NamespacesChatCompletionsRequestMessagesItemContent =
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1Item =
+  | ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase0
+  | ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase1
+  | ChatCompletionsNamespaceRequestMessagesItemContentCase1ItemCase2;
+export type ChatCompletionsNamespaceRequestMessagesItemContentCase1List =
+  Array<ChatCompletionsNamespaceRequestMessagesItemContentCase1Item>;
+export type ChatCompletionsNamespaceRequestMessagesItemContent =
   | string
-  | NamespacesChatCompletionsRequestMessagesItemContentCase1List;
-export type NamespacesChatCompletionsRequestMessagesItemRole =
+  | ChatCompletionsNamespaceRequestMessagesItemContentCase1List;
+export type ChatCompletionsNamespaceRequestMessagesItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface NamespacesChatCompletionsRequestMessagesItem {
-  content?: NamespacesChatCompletionsRequestMessagesItemContent | null | undefined;
-  role: NamespacesChatCompletionsRequestMessagesItemRole | (string & {});
+export interface ChatCompletionsNamespaceRequestMessagesItem {
+  content?: ChatCompletionsNamespaceRequestMessagesItemContent | null | undefined;
+  role: ChatCompletionsNamespaceRequestMessagesItemRole | (string & {});
+  [key: string]: unknown;
 }
-export type NamespacesChatCompletionsRequestMessagesList =
-  Array<NamespacesChatCompletionsRequestMessagesItem>;
+export type ChatCompletionsNamespaceRequestMessagesList =
+  Array<ChatCompletionsNamespaceRequestMessagesItem>;
 export interface ChatCompletionsNamespaceRequest {
   accountId: string;
+  /** Namespace name. */
   name: string;
-  aiSearchOptions: NamespacesChatCompletionsRequestAiSearchOptions;
-  messages: NamespacesChatCompletionsRequestMessagesList;
+  aiSearchOptions: ChatCompletionsNamespaceRequestAiSearchOptions;
+  messages: ChatCompletionsNamespaceRequestMessagesList;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   model?: string | undefined;
   stream?: boolean | undefined;
 }
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0Type = "text";
-export interface NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0 {
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase0Type = "text";
+export interface ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase0 {
   text: string;
-  type: NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0Type;
+  type: ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase0Type;
 }
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1Type =
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase1Type =
   "image_url";
-export interface NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1Type;
+export interface ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase1Type;
 }
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File =
-  InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File;
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2Type = "file";
-export interface NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2 {
-  file: InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File;
-  type: NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2Type;
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase2File =
+  ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File;
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase2Type = "file";
+export interface ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File;
+  type: ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase2Type;
 }
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1Item =
-  | NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0
-  | NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1
-  | NamespacesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2;
-export type NamespacesChatCompletionsResponseChoicesItemMessageContentCase1List =
-  Array<NamespacesChatCompletionsResponseChoicesItemMessageContentCase1Item>;
-export type NamespacesChatCompletionsResponseChoicesItemMessageContent =
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1Item =
+  | ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase0
+  | ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase1
+  | ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1ItemCase2;
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1List =
+  Array<ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1Item>;
+export type ChatCompletionsNamespaceResponseChoicesItemMessageContent =
   | string
-  | NamespacesChatCompletionsResponseChoicesItemMessageContentCase1List;
-export type NamespacesChatCompletionsResponseChoicesItemMessageRole =
+  | ChatCompletionsNamespaceResponseChoicesItemMessageContentCase1List;
+export type ChatCompletionsNamespaceResponseChoicesItemMessageRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface NamespacesChatCompletionsResponseChoicesItemMessage {
-  content: NamespacesChatCompletionsResponseChoicesItemMessageContent;
-  role: NamespacesChatCompletionsResponseChoicesItemMessageRole;
+export interface ChatCompletionsNamespaceResponseChoicesItemMessage {
+  content: ChatCompletionsNamespaceResponseChoicesItemMessageContent | null;
+  role: ChatCompletionsNamespaceResponseChoicesItemMessageRole;
+  [key: string]: unknown;
 }
-export interface NamespacesChatCompletionsResponseChoicesItem {
-  message: NamespacesChatCompletionsResponseChoicesItemMessage;
+export interface ChatCompletionsNamespaceResponseChoicesItem {
   index?: number | null | undefined;
+  message: ChatCompletionsNamespaceResponseChoicesItemMessage;
 }
-export type NamespacesChatCompletionsResponseChoicesList =
-  Array<NamespacesChatCompletionsResponseChoicesItem>;
-export type NamespacesChatCompletionsResponseChunksItemItemMetadataMap = {
+export type ChatCompletionsNamespaceResponseChoicesList =
+  Array<ChatCompletionsNamespaceResponseChoicesItem>;
+export type ChatCompletionsNamespaceResponseChunksItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface NamespacesChatCompletionsResponseChunksItemItem {
+export interface ChatCompletionsNamespaceResponseChunksItemItem {
   key: string;
-  metadata?: NamespacesChatCompletionsResponseChunksItemItemMetadataMap | null | undefined;
+  metadata?: ChatCompletionsNamespaceResponseChunksItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type NamespacesChatCompletionsResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
-export interface NamespacesChatCompletionsResponseChunksItemScoringDetails {
+export type ChatCompletionsNamespaceResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
+export interface ChatCompletionsNamespaceResponseChunksItemScoringDetails {
   fusionMethod?:
-    | NamespacesChatCompletionsResponseChunksItemScoringDetailsFusionMethod
+    | ChatCompletionsNamespaceResponseChunksItemScoringDetailsFusionMethod
     | null
     | undefined;
   keywordRank?: number | null | undefined;
@@ -839,141 +870,109 @@ export interface NamespacesChatCompletionsResponseChunksItemScoringDetails {
   vectorRank?: number | null | undefined;
   vectorScore?: number | null | undefined;
 }
-export type NamespacesChatCompletionsResponseChunksItemSourceMediaType = "audio" | "video";
-export interface NamespacesChatCompletionsResponseChunksItem {
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type ChatCompletionsNamespaceResponseChunksItemSourceMediaType = "audio" | "video";
+export interface ChatCompletionsNamespaceResponseChunksItem {
   id: string;
   instanceId: string;
-  score: number;
-  text: string;
-  type: string;
-  item?: NamespacesChatCompletionsResponseChunksItemItem | null | undefined;
+  item?: ChatCompletionsNamespaceResponseChunksItemItem | null | undefined;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaStartMs?: number | null | undefined;
-  scoringDetails?: NamespacesChatCompletionsResponseChunksItemScoringDetails | null | undefined;
+  score: number;
+  scoringDetails?: ChatCompletionsNamespaceResponseChunksItemScoringDetails | null | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
-  sourceMediaType?: NamespacesChatCompletionsResponseChunksItemSourceMediaType | null | undefined;
+  sourceMediaType?: ChatCompletionsNamespaceResponseChunksItemSourceMediaType | null | undefined;
+  text: string;
+  type: string;
 }
-export type NamespacesChatCompletionsResponseChunksList =
-  Array<NamespacesChatCompletionsResponseChunksItem>;
-/** Raw response payload (operation does not use the standard v4 result envelope). */
+export type ChatCompletionsNamespaceResponseChunksList =
+  Array<ChatCompletionsNamespaceResponseChunksItem>;
+export interface ChatCompletionsNamespaceResponseErrorsItem {
+  instanceId: string;
+  message: string;
+}
+export type ChatCompletionsNamespaceResponseErrorsList =
+  Array<ChatCompletionsNamespaceResponseErrorsItem>;
 export interface ChatCompletionsNamespaceResponse {
-  choices: NamespacesChatCompletionsResponseChoicesList;
-  chunks: NamespacesChatCompletionsResponseChunksList;
+  choices: ChatCompletionsNamespaceResponseChoicesList;
+  chunks: ChatCompletionsNamespaceResponseChunksList;
+  errors?: ChatCompletionsNamespaceResponseErrorsList | null | undefined;
   id?: string | null | undefined;
   model?: string | null | undefined;
   object?: string | null | undefined;
 }
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0Type = "text";
-export interface NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0 {
-  text: string;
-  type: NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0Type;
-}
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1Type =
-  "image_url";
-export interface NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1Type;
-}
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2Type = "file";
-export interface NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2 {
-  file: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-  type: NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2Type;
-}
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1Item =
-  | NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0
-  | NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1
-  | NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2;
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1List =
-  Array<NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1Item>;
-export type NamespacesInstancesChatCompletionsRequestMessagesItemContent =
-  | string
-  | NamespacesInstancesChatCompletionsRequestMessagesItemContentCase1List;
-export type NamespacesInstancesChatCompletionsRequestMessagesItemRole =
-  | "system"
-  | "developer"
-  | "user"
-  | "assistant"
-  | "tool";
-export interface NamespacesInstancesChatCompletionsRequestMessagesItem {
-  content?: NamespacesInstancesChatCompletionsRequestMessagesItemContent | null | undefined;
-  role: NamespacesInstancesChatCompletionsRequestMessagesItemRole | (string & {});
-}
-export type NamespacesInstancesChatCompletionsRequestMessagesList =
-  Array<NamespacesInstancesChatCompletionsRequestMessagesItem>;
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsCacheCacheThreshold =
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCacheCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export interface NamespacesInstancesChatCompletionsRequestAiSearchOptionsCache {
+export interface ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCache {
   cacheThreshold?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsCacheCacheThreshold
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCacheCacheThreshold
     | (string & {})
     | undefined;
   enabled?: boolean | undefined;
 }
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsCustomMetadataValue =
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCustomMetadataValue =
   | string
   | number
   | boolean;
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsCustomMetadataMap = {
+/** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCustomMetadataMap = {
   [key: string]:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsCustomMetadataValue
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCustomMetadataValue
     | undefined;
 };
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsQueryRewrite =
-  InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite;
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsReranking =
-  InstancesChatCompletionsRequestAiSearchOptionsReranking;
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItemDirection =
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsQueryRewrite =
+  ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite;
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsReranking =
+  ChatCompletionsInstanceRequestAiSearchOptionsReranking;
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItemDirection
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByList =
-  Array<NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem>;
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalFiltersMap = {
+/** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByList =
+  Array<ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItem>;
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalFiltersMap = {
   [key: string]: unknown | undefined;
 };
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalFusionMethod =
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalFusionMethod =
   | "max"
   | "rrf";
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalKeywordMatchMode =
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode =
   | "and"
   | "or";
-export type NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalRetrievalType =
+export type ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalRetrievalType =
   | "vector"
   | "keyword"
   | "hybrid";
-export interface NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrieval {
+export interface ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrieval {
   /** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByList
-    | undefined;
+  boostBy?: ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByList | undefined;
   contextExpansion?: number | undefined;
-  filters?: NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalFiltersMap | undefined;
+  filters?: ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalFiltersMap | undefined;
   fusionMethod?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalFusionMethod
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalFusionMethod
     | (string & {})
     | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalKeywordMatchMode
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode
     | (string & {})
     | undefined;
   /** Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score_threshold, then to 0.4. */
@@ -981,93 +980,137 @@ export interface NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetriev
   /** Maximum number of results to return. When omitted, falls back to the instance-level max_num_results, then to 10. */
   maxNumResults?: number | undefined;
   retrievalType?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrievalRetrievalType
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrievalRetrievalType
     | (string & {})
     | undefined;
   returnOnFailure?: boolean | undefined;
 }
-export interface NamespacesInstancesChatCompletionsRequestAiSearchOptions {
-  cache?: NamespacesInstancesChatCompletionsRequestAiSearchOptionsCache | undefined;
+export interface ChatCompletionsNamespaceInstanceRequestAiSearchOptions {
+  cache?: ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCache | undefined;
   /** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
   customMetadata?:
-    | NamespacesInstancesChatCompletionsRequestAiSearchOptionsCustomMetadataMap
+    | ChatCompletionsNamespaceInstanceRequestAiSearchOptionsCustomMetadataMap
     | undefined;
-  queryRewrite?: InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite | undefined;
-  reranking?: InstancesChatCompletionsRequestAiSearchOptionsReranking | undefined;
-  retrieval?: NamespacesInstancesChatCompletionsRequestAiSearchOptionsRetrieval | undefined;
+  queryRewrite?: ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite | undefined;
+  reranking?: ChatCompletionsInstanceRequestAiSearchOptionsReranking | undefined;
+  retrieval?: ChatCompletionsNamespaceInstanceRequestAiSearchOptionsRetrieval | undefined;
 }
-export interface ChatCompletionsNamespaceInstanceRequest {
-  accountId: string;
-  namespace: string;
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  messages: NamespacesInstancesChatCompletionsRequestMessagesList;
-  aiSearchOptions?: NamespacesInstancesChatCompletionsRequestAiSearchOptions | undefined;
-  /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  model?: string | undefined;
-  stream?: boolean | undefined;
-}
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0Type =
-  "text";
-export interface NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0 {
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase0Type = "text";
+export interface ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase0 {
   text: string;
-  type: NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0Type;
+  type: ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase0Type;
 }
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1Type =
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase1Type =
   "image_url";
-export interface NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1Type;
+export interface ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase1Type;
 }
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File =
-  InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File;
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2Type =
-  "file";
-export interface NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2 {
-  file: InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File;
-  type: NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2Type;
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase2File =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase2Type = "file";
+export interface ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+  type: ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase2Type;
 }
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1Item =
-  | NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase0
-  | NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase1
-  | NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2;
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1List =
-  Array<NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1Item>;
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageContent =
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1Item =
+  | ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase0
+  | ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase1
+  | ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1ItemCase2;
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1List =
+  Array<ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1Item>;
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemContent =
   | string
-  | NamespacesInstancesChatCompletionsResponseChoicesItemMessageContentCase1List;
-export type NamespacesInstancesChatCompletionsResponseChoicesItemMessageRole =
+  | ChatCompletionsNamespaceInstanceRequestMessagesItemContentCase1List;
+export type ChatCompletionsNamespaceInstanceRequestMessagesItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface NamespacesInstancesChatCompletionsResponseChoicesItemMessage {
-  content: NamespacesInstancesChatCompletionsResponseChoicesItemMessageContent;
-  role: NamespacesInstancesChatCompletionsResponseChoicesItemMessageRole;
+export interface ChatCompletionsNamespaceInstanceRequestMessagesItem {
+  content?: ChatCompletionsNamespaceInstanceRequestMessagesItemContent | null | undefined;
+  role: ChatCompletionsNamespaceInstanceRequestMessagesItemRole | (string & {});
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesChatCompletionsResponseChoicesItem {
-  message: NamespacesInstancesChatCompletionsResponseChoicesItemMessage;
+export type ChatCompletionsNamespaceInstanceRequestMessagesList =
+  Array<ChatCompletionsNamespaceInstanceRequestMessagesItem>;
+export interface ChatCompletionsNamespaceInstanceRequest {
+  accountId: string;
+  /** Namespace name. */
+  namespace: string;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
+  aiSearchOptions?: ChatCompletionsNamespaceInstanceRequestAiSearchOptions | undefined;
+  messages: ChatCompletionsNamespaceInstanceRequestMessagesList;
+  /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
+  model?: string | undefined;
+  stream?: boolean | undefined;
+}
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase0Type =
+  "text";
+export interface ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase0 {
+  text: string;
+  type: ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase0Type;
+}
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase1Type =
+  "image_url";
+export interface ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase1Type;
+}
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase2File =
+  ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File;
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase2Type =
+  "file";
+export interface ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File;
+  type: ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase2Type;
+}
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1Item =
+  | ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase0
+  | ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase1
+  | ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1ItemCase2;
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1List =
+  Array<ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1Item>;
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContent =
+  | string
+  | ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContentCase1List;
+export type ChatCompletionsNamespaceInstanceResponseChoicesItemMessageRole =
+  | "system"
+  | "developer"
+  | "user"
+  | "assistant"
+  | "tool";
+export interface ChatCompletionsNamespaceInstanceResponseChoicesItemMessage {
+  content: ChatCompletionsNamespaceInstanceResponseChoicesItemMessageContent | null;
+  role: ChatCompletionsNamespaceInstanceResponseChoicesItemMessageRole;
+  [key: string]: unknown;
+}
+export interface ChatCompletionsNamespaceInstanceResponseChoicesItem {
   index?: number | null | undefined;
+  message: ChatCompletionsNamespaceInstanceResponseChoicesItemMessage;
 }
-export type NamespacesInstancesChatCompletionsResponseChoicesList =
-  Array<NamespacesInstancesChatCompletionsResponseChoicesItem>;
-export type NamespacesInstancesChatCompletionsResponseChunksItemItemMetadataMap = {
+export type ChatCompletionsNamespaceInstanceResponseChoicesList =
+  Array<ChatCompletionsNamespaceInstanceResponseChoicesItem>;
+export type ChatCompletionsNamespaceInstanceResponseChunksItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface NamespacesInstancesChatCompletionsResponseChunksItemItem {
+export interface ChatCompletionsNamespaceInstanceResponseChunksItemItem {
   key: string;
-  metadata?: NamespacesInstancesChatCompletionsResponseChunksItemItemMetadataMap | null | undefined;
+  metadata?: ChatCompletionsNamespaceInstanceResponseChunksItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type NamespacesInstancesChatCompletionsResponseChunksItemScoringDetailsFusionMethod =
+export type ChatCompletionsNamespaceInstanceResponseChunksItemScoringDetailsFusionMethod =
   | "rrf"
   | "max";
-export interface NamespacesInstancesChatCompletionsResponseChunksItemScoringDetails {
+export interface ChatCompletionsNamespaceInstanceResponseChunksItemScoringDetails {
   fusionMethod?:
-    | NamespacesInstancesChatCompletionsResponseChunksItemScoringDetailsFusionMethod
+    | ChatCompletionsNamespaceInstanceResponseChunksItemScoringDetailsFusionMethod
     | null
     | undefined;
   keywordRank?: number | null | undefined;
@@ -1076,39 +1119,40 @@ export interface NamespacesInstancesChatCompletionsResponseChunksItemScoringDeta
   vectorRank?: number | null | undefined;
   vectorScore?: number | null | undefined;
 }
-export type NamespacesInstancesChatCompletionsResponseChunksItemSourceMediaType = "audio" | "video";
-export interface NamespacesInstancesChatCompletionsResponseChunksItem {
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type ChatCompletionsNamespaceInstanceResponseChunksItemSourceMediaType = "audio" | "video";
+export interface ChatCompletionsNamespaceInstanceResponseChunksItem {
   id: string;
-  score: number;
-  text: string;
-  type: string;
-  item?: NamespacesInstancesChatCompletionsResponseChunksItemItem | null | undefined;
+  item?: ChatCompletionsNamespaceInstanceResponseChunksItemItem | null | undefined;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaStartMs?: number | null | undefined;
+  score: number;
   scoringDetails?:
-    | NamespacesInstancesChatCompletionsResponseChunksItemScoringDetails
+    | ChatCompletionsNamespaceInstanceResponseChunksItemScoringDetails
     | null
     | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
   sourceMediaType?:
-    | NamespacesInstancesChatCompletionsResponseChunksItemSourceMediaType
+    | ChatCompletionsNamespaceInstanceResponseChunksItemSourceMediaType
     | null
     | undefined;
+  text: string;
+  type: string;
 }
-export type NamespacesInstancesChatCompletionsResponseChunksList =
-  Array<NamespacesInstancesChatCompletionsResponseChunksItem>;
-/** Raw response payload (operation does not use the standard v4 result envelope). */
+export type ChatCompletionsNamespaceInstanceResponseChunksList =
+  Array<ChatCompletionsNamespaceInstanceResponseChunksItem>;
 export interface ChatCompletionsNamespaceInstanceResponse {
-  choices: NamespacesInstancesChatCompletionsResponseChoicesList;
-  chunks: NamespacesInstancesChatCompletionsResponseChunksList;
+  choices: ChatCompletionsNamespaceInstanceResponseChoicesList;
+  chunks: ChatCompletionsNamespaceInstanceResponseChunksList;
   id?: string | null | undefined;
   model?: string | null | undefined;
   object?: string | null | undefined;
 }
 export interface ChunksNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
@@ -1116,169 +1160,210 @@ export interface ChunksNamespaceInstanceItemRequest {
   limit?: number | undefined;
   offset?: number | undefined;
 }
-export type NamespacesInstancesItemsChunksResultItemItemMetadataMap = {
+export type ChunksNamespaceInstanceItemResponseBodyItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface NamespacesInstancesItemsChunksResultItemItem {
+export interface ChunksNamespaceInstanceItemResponseBodyItemItem {
   key: string;
-  metadata?: NamespacesInstancesItemsChunksResultItemItemMetadataMap | null | undefined;
+  metadata?: ChunksNamespaceInstanceItemResponseBodyItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type NamespacesInstancesItemsChunksResultItemSourceMediaType = "audio" | "video";
-export interface NamespacesInstancesItemsChunksResultItem {
-  id: string;
-  item: NamespacesInstancesItemsChunksResultItemItem;
-  text: string;
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type ChunksNamespaceInstanceItemResponseBodyItemSourceMediaType = "audio" | "video";
+export interface ChunksNamespaceInstanceItemResponseBodyItem {
   endByte?: number | null | undefined;
+  id: string;
+  item: ChunksNamespaceInstanceItemResponseBodyItemItem;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the chunk covers. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the chunk begins in. */
   mediaStartMs?: number | null | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
-  sourceMediaType?: NamespacesInstancesItemsChunksResultItemSourceMediaType | null | undefined;
+  sourceMediaType?: ChunksNamespaceInstanceItemResponseBodyItemSourceMediaType | null | undefined;
   startByte?: number | null | undefined;
+  text: string;
 }
-export type NamespacesInstancesItemsChunksResultList =
-  Array<NamespacesInstancesItemsChunksResultItem>;
-export type ChunksNamespaceInstanceItemResponse = NamespacesInstancesItemsChunksResultList;
-export type InstancesCreateRequestCacheThreshold =
+export type ChunksNamespaceInstanceItemResponseBodyList =
+  Array<ChunksNamespaceInstanceItemResponseBodyItem>;
+export type ChunksNamespaceInstanceItemResponse = ChunksNamespaceInstanceItemResponseBodyList;
+export type CreateInstanceRequestCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesCreateRequestCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesCreateRequestCustomMetadataItemDataType =
+export type CreateInstanceRequestCacheTtlCase0 = 600;
+export type CreateInstanceRequestCacheTtlCase1 = 1800;
+export type CreateInstanceRequestCacheTtlCase2 = 3600;
+export type CreateInstanceRequestCacheTtlCase3 = 7200;
+export type CreateInstanceRequestCacheTtlCase4 = 21600;
+export type CreateInstanceRequestCacheTtlCase5 = 43200;
+export type CreateInstanceRequestCacheTtlCase6 = 86400;
+export type CreateInstanceRequestCacheTtlCase7 = 172800;
+export type CreateInstanceRequestCacheTtlCase8 = 259200;
+export type CreateInstanceRequestCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type CreateInstanceRequestCacheTtl =
+  | CreateInstanceRequestCacheTtlCase0
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase1
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase2
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase3
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase4
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase5
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase6
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase7
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase8
+  | (number & {})
+  | CreateInstanceRequestCacheTtlCase9
+  | (number & {});
+export type CreateInstanceRequestCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesCreateRequestCustomMetadataItem {
-  dataType: InstancesCreateRequestCustomMetadataItemDataType | (string & {});
+export interface CreateInstanceRequestCustomMetadataItem {
+  dataType: CreateInstanceRequestCustomMetadataItemDataType | (string & {});
   fieldName: string;
 }
-export type InstancesCreateRequestCustomMetadataList =
-  Array<InstancesCreateRequestCustomMetadataItem>;
-export type InstancesCreateRequestFusionMethod = "max" | "rrf";
-export interface InstancesCreateRequestIndexMethod {
+export type CreateInstanceRequestCustomMetadataList =
+  Array<CreateInstanceRequestCustomMetadataItem>;
+export type CreateInstanceRequestFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export interface CreateInstanceRequestIndexMethod {
   /** Enable keyword (BM25) storage backend. */
   keyword: boolean;
   /** Enable vector (embedding) storage backend. */
   vector: boolean;
 }
-export type InstancesCreateRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesCreateRequestIndexingOptions {
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type CreateInstanceRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface CreateInstanceRequestIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | InstancesCreateRequestIndexingOptionsKeywordTokenizer
+    | CreateInstanceRequestIndexingOptionsKeywordTokenizer
     | (string & {})
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | undefined;
 }
-export type InstancesCreateRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesCreateRequestMetadataCreatedFromEmdashPlugin {
-  type: InstancesCreateRequestMetadataCreatedFromEmdashPluginType | (string & {});
+export type CreateInstanceRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface CreateInstanceRequestMetadataCreatedFromEmdashPlugin {
+  type: CreateInstanceRequestMetadataCreatedFromEmdashPluginType | (string & {});
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesCreateRequestMetadata {
+export interface CreateInstanceRequestMetadata {
   createdFromAisearchWizard?: boolean | undefined;
-  createdFromEmdashPlugin?: InstancesCreateRequestMetadataCreatedFromEmdashPlugin | undefined;
+  createdFromEmdashPlugin?: CreateInstanceRequestMetadataCreatedFromEmdashPlugin | undefined;
   workerDomain?: string | undefined;
 }
-export type InstancesCreateRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export interface InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint {
+export type CreateInstanceRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export interface CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint {
   /** Disable chat completions endpoint for this public endpoint. */
   disabled?: boolean | undefined;
 }
-export type InstancesCreateRequestPublicEndpointParamsCustomDomainsList = Array<string>;
-export interface InstancesCreateRequestPublicEndpointParamsMcp {
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type CreateInstanceRequestPublicEndpointParamsCustomDomainsList = Array<string>;
+export interface CreateInstanceRequestPublicEndpointParamsMcp {
   description?: string | undefined;
   /** Disable MCP endpoint for this public endpoint. */
   disabled?: boolean | undefined;
 }
-export type InstancesCreateRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesCreateRequestPublicEndpointParamsRateLimit {
+export type CreateInstanceRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface CreateInstanceRequestPublicEndpointParamsRateLimit {
   periodMs?: number | undefined;
   requests?: number | undefined;
   technique?:
-    | InstancesCreateRequestPublicEndpointParamsRateLimitTechnique
+    | CreateInstanceRequestPublicEndpointParamsRateLimitTechnique
     | (string & {})
     | undefined;
 }
-export interface InstancesCreateRequestPublicEndpointParamsSearchEndpoint {
+export interface CreateInstanceRequestPublicEndpointParamsSearchEndpoint {
   /** Disable search endpoint for this public endpoint. */
   disabled?: boolean | undefined;
 }
-export interface InstancesCreateRequestPublicEndpointParams {
-  authorizedHosts?: InstancesCreateRequestPublicEndpointParamsAuthorizedHostsList | undefined;
+export interface CreateInstanceRequestPublicEndpointParams {
+  authorizedHosts?: CreateInstanceRequestPublicEndpointParamsAuthorizedHostsList | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: InstancesCreateRequestPublicEndpointParamsCustomDomainsList | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: CreateInstanceRequestPublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | undefined;
   enabled?: boolean | undefined;
-  mcp?: InstancesCreateRequestPublicEndpointParamsMcp | undefined;
-  rateLimit?: InstancesCreateRequestPublicEndpointParamsRateLimit | undefined;
-  searchEndpoint?: InstancesCreateRequestPublicEndpointParamsSearchEndpoint | undefined;
+  mcp?: CreateInstanceRequestPublicEndpointParamsMcp | undefined;
+  rateLimit?: CreateInstanceRequestPublicEndpointParamsRateLimit | undefined;
+  searchEndpoint?: CreateInstanceRequestPublicEndpointParamsSearchEndpoint | undefined;
 }
-export type InstancesCreateRequestRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type CreateInstanceRequestRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesCreateRequestRetrievalOptionsBoostByItem {
+export interface CreateInstanceRequestRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: CreateInstanceRequestRetrievalOptionsBoostByItemDirection | (string & {}) | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?:
-    | InstancesCreateRequestRetrievalOptionsBoostByItemDirection
-    | (string & {})
-    | undefined;
 }
-export type InstancesCreateRequestRetrievalOptionsBoostByList =
-  Array<InstancesCreateRequestRetrievalOptionsBoostByItem>;
-export type InstancesCreateRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesCreateRequestRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type CreateInstanceRequestRetrievalOptionsBoostByList =
+  Array<CreateInstanceRequestRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type CreateInstanceRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface CreateInstanceRequestRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesCreateRequestRetrievalOptionsBoostByList | undefined;
+  boostBy?: CreateInstanceRequestRetrievalOptionsBoostByList | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | InstancesCreateRequestRetrievalOptionsKeywordMatchMode
+    | CreateInstanceRequestRetrievalOptionsKeywordMatchMode
     | (string & {})
     | undefined;
 }
-export type InstancesCreateRequestSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export interface CreateInstanceRequestSearchForAgents {
+  /** Canonical DNS hostname served by Search for Agents. */
+  hostname: string;
+  /** Zone ID of the hostname. */
+  zoneId: string;
+  /** Name of the zone that owns the hostname. */
+  zoneName: string;
+}
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type CreateInstanceRequestSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface InstancesCreateRequestSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface CreateInstanceRequestSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: InstancesCreateRequestSourceParamsD1Template | (string & {}) | undefined;
+  template?: CreateInstanceRequestSourceParamsD1Template | (string & {}) | undefined;
 }
-export type InstancesCreateRequestSourceParamsExcludeItemsList = Array<string>;
-export type InstancesCreateRequestSourceParamsIncludeItemsList = Array<string>;
-export type InstancesCreateRequestSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateInstanceRequestSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateInstanceRequestSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type CreateInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesCreateRequestSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface CreateInstanceRequestSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -1291,50 +1376,55 @@ export interface InstancesCreateRequestSourceParamsWebCrawlerDiscoverOptions {
   maxAge?: number | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | InstancesCreateRequestSourceParamsWebCrawlerDiscoverOptionsSource
+    | CreateInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource
     | (string & {})
     | undefined;
 }
-export type InstancesCreateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type CreateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export interface InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem {
+export interface CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem {
   /** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */
   path: string;
-  /** CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, . Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page. */
+  /** CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page. */
   selector: string;
 }
-export type InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesCreateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type CreateInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesCreateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type CreateInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesCreateRequestSourceParamsWebCrawlerParseOptions {
+export interface CreateInstanceRequestSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | InstancesCreateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | CreateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | InstancesCreateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | CreateInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | undefined;
   includeImages?: boolean | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | InstancesCreateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | CreateInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | undefined;
   useBrowserRendering?: boolean | undefined;
 }
-export type InstancesCreateRequestSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type CreateInstanceRequestSourceParamsWebCrawlerParseType = "sitemap" | "discover";
 export type WebCrawlerCrawlOptionsSource = "all" | "sitemaps" | "links";
 export interface WebCrawlerCrawlOptions {
   /** Maximum crawl depth from the seed URL. */
@@ -1345,206 +1435,260 @@ export interface WebCrawlerCrawlOptions {
   /** Where the crawler discovers URLs: sitemaps, page links, or both. Use links for sitemap-less seeds (avoids missing_sitemap rejections). */
   source?: WebCrawlerCrawlOptionsSource | (string & {}) | null | undefined;
 }
-export interface InstancesCreateRequestSourceParamsWebCrawler {
+export interface CreateInstanceRequestSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?: InstancesCreateRequestSourceParamsWebCrawlerDiscoverOptions | undefined;
-  parseOptions?: InstancesCreateRequestSourceParamsWebCrawlerParseOptions | undefined;
+  discoverOptions?: CreateInstanceRequestSourceParamsWebCrawlerDiscoverOptions | undefined;
+  parseOptions?: CreateInstanceRequestSourceParamsWebCrawlerParseOptions | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: InstancesCreateRequestSourceParamsWebCrawlerParseType | (string & {}) | undefined;
+  parseType?: CreateInstanceRequestSourceParamsWebCrawlerParseType | (string & {}) | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | undefined;
 }
-export interface InstancesCreateRequestSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: InstancesCreateRequestSourceParamsD1 | undefined;
+export interface CreateInstanceRequestSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: CreateInstanceRequestSourceParamsD1 | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: InstancesCreateRequestSourceParamsExcludeItemsList | undefined;
+  excludeItems?: CreateInstanceRequestSourceParamsExcludeItemsList | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: InstancesCreateRequestSourceParamsIncludeItemsList | undefined;
+  includeItems?: CreateInstanceRequestSourceParamsIncludeItemsList | undefined;
   prefix?: string | undefined;
   r2Jurisdiction?: string | undefined;
-  webCrawler?: InstancesCreateRequestSourceParamsWebCrawler | undefined;
+  webCrawler?: CreateInstanceRequestSourceParamsWebCrawler | undefined;
 }
-export type InstancesCreateRequestSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type InstancesCreateRequestType = "r2" | "web-crawler" | "d1";
+export type CreateInstanceRequestSyncIntervalCase0 = 900;
+export type CreateInstanceRequestSyncIntervalCase1 = 1800;
+export type CreateInstanceRequestSyncIntervalCase2 = 3600;
+export type CreateInstanceRequestSyncIntervalCase3 = 7200;
+export type CreateInstanceRequestSyncIntervalCase4 = 14400;
+export type CreateInstanceRequestSyncIntervalCase5 = 21600;
+export type CreateInstanceRequestSyncIntervalCase6 = 43200;
+export type CreateInstanceRequestSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type CreateInstanceRequestSyncInterval =
+  | CreateInstanceRequestSyncIntervalCase0
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase1
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase2
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase3
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase4
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase5
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase6
+  | (number & {})
+  | CreateInstanceRequestSyncIntervalCase7
+  | (number & {});
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type CreateInstanceRequestType = "r2" | "web-crawler" | "d1";
 export interface CreateInstanceRequest {
   accountId: string;
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  aiGatewayId?: string | undefined;
+  aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  aiSearchModel?: string | undefined;
+  aiSearchModel?: string | null | undefined;
   cache?: boolean | undefined;
-  cacheThreshold?: InstancesCreateRequestCacheThreshold | (string & {}) | undefined;
+  cacheThreshold?: CreateInstanceRequestCacheThreshold | (string & {}) | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: InstancesCreateRequestCacheTtl | (number & {}) | undefined;
+  cacheTtl?: CreateInstanceRequestCacheTtl | undefined;
   chunk?: boolean | undefined;
   chunkOverlap?: number | undefined;
   chunkSize?: number | undefined;
-  customMetadata?: InstancesCreateRequestCustomMetadataList | undefined;
-  embeddingModel?: string | undefined;
-  fusionMethod?: InstancesCreateRequestFusionMethod | (string & {}) | undefined;
+  customMetadata?: CreateInstanceRequestCustomMetadataList | undefined;
+  embeddingModel?: string | null | undefined;
+  fusionMethod?: CreateInstanceRequestFusionMethod | (string & {}) | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | undefined;
-  indexingOptions?: InstancesCreateRequestIndexingOptions | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | undefined;
+  indexingOptions?: CreateInstanceRequestIndexingOptions | null | undefined;
   maxNumResults?: number | undefined;
-  metadata?: InstancesCreateRequestMetadata | undefined;
-  publicEndpointParams?: InstancesCreateRequestPublicEndpointParams | undefined;
+  metadata?: CreateInstanceRequestMetadata | undefined;
+  publicEndpointParams?: CreateInstanceRequestPublicEndpointParams | undefined;
   reranking?: boolean | undefined;
-  rerankingModel?: string | undefined;
-  retrievalOptions?: InstancesCreateRequestRetrievalOptions | undefined;
+  rerankingModel?: string | null | undefined;
+  retrievalOptions?: CreateInstanceRequestRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  rewriteModel?: string | undefined;
+  rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents?: CreateInstanceRequestSearchForAgents | null | undefined;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
-  source?: string | undefined;
-  sourceParams?: InstancesCreateRequestSourceParams | undefined;
+  source?: string | null | undefined;
+  sourceParams?: CreateInstanceRequestSourceParams | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: InstancesCreateRequestSyncInterval | (number & {}) | undefined;
+  syncInterval?: CreateInstanceRequestSyncInterval | undefined;
   tokenId?: string | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: InstancesCreateRequestType | (string & {}) | undefined;
+  type?: CreateInstanceRequestType | (string & {}) | null | undefined;
 }
-export type InstancesCreateResponseCacheThreshold =
+export type CreateInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesCreateResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesCreateResponseCustomMetadataItemDataType =
+export type CreateInstanceResponseCacheTtlCase0 = 600;
+export type CreateInstanceResponseCacheTtlCase1 = 1800;
+export type CreateInstanceResponseCacheTtlCase2 = 3600;
+export type CreateInstanceResponseCacheTtlCase3 = 7200;
+export type CreateInstanceResponseCacheTtlCase4 = 21600;
+export type CreateInstanceResponseCacheTtlCase5 = 43200;
+export type CreateInstanceResponseCacheTtlCase6 = 86400;
+export type CreateInstanceResponseCacheTtlCase7 = 172800;
+export type CreateInstanceResponseCacheTtlCase8 = 259200;
+export type CreateInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type CreateInstanceResponseCacheTtl =
+  | CreateInstanceResponseCacheTtlCase0
+  | CreateInstanceResponseCacheTtlCase1
+  | CreateInstanceResponseCacheTtlCase2
+  | CreateInstanceResponseCacheTtlCase3
+  | CreateInstanceResponseCacheTtlCase4
+  | CreateInstanceResponseCacheTtlCase5
+  | CreateInstanceResponseCacheTtlCase6
+  | CreateInstanceResponseCacheTtlCase7
+  | CreateInstanceResponseCacheTtlCase8
+  | CreateInstanceResponseCacheTtlCase9;
+export type CreateInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesCreateResponseCustomMetadataItem {
-  dataType: InstancesCreateResponseCustomMetadataItemDataType;
+export interface CreateInstanceResponseCustomMetadataItem {
+  dataType: CreateInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type InstancesCreateResponseCustomMetadataList =
-  Array<InstancesCreateResponseCustomMetadataItem>;
-export type InstancesCreateResponseFusionMethod = "max" | "rrf";
-export type InstancesCreateResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type InstancesCreateResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesCreateResponseIndexingOptions {
+export type CreateInstanceResponseCustomMetadataList =
+  Array<CreateInstanceResponseCustomMetadataItem>;
+export type CreateInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type CreateInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type CreateInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface CreateInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
-  keywordTokenizer?: InstancesCreateResponseIndexingOptionsKeywordTokenizer | null | undefined;
+  keywordTokenizer?: CreateInstanceResponseIndexingOptionsKeywordTokenizer | null | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type InstancesCreateResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesCreateResponseMetadataCreatedFromEmdashPlugin {
-  type: InstancesCreateResponseMetadataCreatedFromEmdashPluginType;
+export type CreateInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface CreateInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: CreateInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesCreateResponseMetadata {
+export interface CreateInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | InstancesCreateResponseMetadataCreatedFromEmdashPlugin
+    | CreateInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type InstancesCreateResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export interface InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint {
+export type CreateInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export interface CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint {
   /** Disable chat completions endpoint for this public endpoint. */
   disabled?: boolean | null | undefined;
 }
-export type InstancesCreateResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export interface InstancesCreateResponsePublicEndpointParamsMcp {
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type CreateInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export interface CreateInstanceResponsePublicEndpointParamsMcp {
   description?: string | null | undefined;
   /** Disable MCP endpoint for this public endpoint. */
   disabled?: boolean | null | undefined;
 }
-export type InstancesCreateResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesCreateResponsePublicEndpointParamsRateLimit {
+export type CreateInstanceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface CreateInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: InstancesCreateResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: CreateInstanceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export interface InstancesCreateResponsePublicEndpointParamsSearchEndpoint {
+export interface CreateInstanceResponsePublicEndpointParamsSearchEndpoint {
   /** Disable search endpoint for this public endpoint. */
   disabled?: boolean | null | undefined;
 }
-export interface InstancesCreateResponsePublicEndpointParams {
+export interface CreateInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | InstancesCreateResponsePublicEndpointParamsAuthorizedHostsList
+    | CreateInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: InstancesCreateResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: CreateInstanceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: InstancesCreateResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: CreateInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type InstancesCreateResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type CreateInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesCreateResponseRetrievalOptionsBoostByItem {
+export interface CreateInstanceResponseRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: CreateInstanceResponseRetrievalOptionsBoostByItemDirection | null | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?: InstancesCreateResponseRetrievalOptionsBoostByItemDirection | null | undefined;
 }
-export type InstancesCreateResponseRetrievalOptionsBoostByList =
-  Array<InstancesCreateResponseRetrievalOptionsBoostByItem>;
-export type InstancesCreateResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesCreateResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type CreateInstanceResponseRetrievalOptionsBoostByList =
+  Array<CreateInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type CreateInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface CreateInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesCreateResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: CreateInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
-  keywordMatchMode?: InstancesCreateResponseRetrievalOptionsKeywordMatchMode | null | undefined;
+  keywordMatchMode?: CreateInstanceResponseRetrievalOptionsKeywordMatchMode | null | undefined;
 }
-export type InstancesCreateResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export interface CreateInstanceResponseSearchForAgents {
+  /** Hostname served by Search for Agents. */
+  hostname: string;
+  /** Zone ID of the hostname. */
+  zoneId: string;
+  /** Name of the zone that owns the hostname. */
+  zoneName: string;
+  [key: string]: unknown;
+}
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type CreateInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface InstancesCreateResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface CreateInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: InstancesCreateResponseSourceParamsD1Template | null | undefined;
+  template?: CreateInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type InstancesCreateResponseSourceParamsExcludeItemsList = Array<string>;
-export type InstancesCreateResponseSourceParamsIncludeItemsList = Array<string>;
-export type InstancesCreateResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type CreateInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesCreateResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface CreateInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -1556,128 +1700,144 @@ export interface InstancesCreateResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum content age in seconds to accept (0-604800). */
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
-  source?: InstancesCreateResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
+  source?: CreateInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
 }
-export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type CreateInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type CreateInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type CreateInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type CreateInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesCreateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type CreateInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesCreateResponseSourceParamsWebCrawlerParseOptions {
+export interface CreateInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | InstancesCreateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | CreateInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | InstancesCreateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | CreateInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | InstancesCreateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | CreateInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | InstancesCreateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | CreateInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type InstancesCreateResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface InstancesCreateResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type CreateInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface CreateInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?: InstancesCreateResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
-  parseOptions?: InstancesCreateResponseSourceParamsWebCrawlerParseOptions | null | undefined;
+  discoverOptions?: CreateInstanceResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
+  parseOptions?: CreateInstanceResponseSourceParamsWebCrawlerParseOptions | null | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: InstancesCreateResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: CreateInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface InstancesCreateResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: InstancesCreateResponseSourceParamsD1 | null | undefined;
+export interface CreateInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: CreateInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: InstancesCreateResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: CreateInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: InstancesCreateResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: CreateInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: InstancesCreateResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: CreateInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type InstancesCreateResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type InstancesCreateResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateInstanceResponseSyncIntervalCase0 = 900;
+export type CreateInstanceResponseSyncIntervalCase1 = 1800;
+export type CreateInstanceResponseSyncIntervalCase2 = 3600;
+export type CreateInstanceResponseSyncIntervalCase3 = 7200;
+export type CreateInstanceResponseSyncIntervalCase4 = 14400;
+export type CreateInstanceResponseSyncIntervalCase5 = 21600;
+export type CreateInstanceResponseSyncIntervalCase6 = 43200;
+export type CreateInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type CreateInstanceResponseSyncInterval =
+  | CreateInstanceResponseSyncIntervalCase0
+  | CreateInstanceResponseSyncIntervalCase1
+  | CreateInstanceResponseSyncIntervalCase2
+  | CreateInstanceResponseSyncIntervalCase3
+  | CreateInstanceResponseSyncIntervalCase4
+  | CreateInstanceResponseSyncIntervalCase5
+  | CreateInstanceResponseSyncIntervalCase6
+  | CreateInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type CreateInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface CreateInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: InstancesCreateResponseCacheThreshold | null | undefined;
+  cacheThreshold?: CreateInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: InstancesCreateResponseCacheTtl | null | undefined;
+  cacheTtl?: CreateInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: InstancesCreateResponseCustomMetadataList | null | undefined;
+  customMetadata?: CreateInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: InstancesCreateResponseFusionMethod | null | undefined;
+  fusionMethod?: CreateInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: InstancesCreateResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: CreateInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: InstancesCreateResponseMetadata | null | undefined;
+  metadata?: CreateInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: InstancesCreateResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: CreateInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: InstancesCreateResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: CreateInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: InstancesCreateResponseSourceParams | null | undefined;
+  sourceParams?: CreateInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: InstancesCreateResponseSyncInterval | null | undefined;
+  syncInterval?: CreateInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: InstancesCreateResponseType | null | undefined;
+  type?: CreateInstanceResponseType | null | undefined;
 }
 export interface CreateInstanceJobRequest {
   accountId: string;
@@ -1685,237 +1845,278 @@ export interface CreateInstanceJobRequest {
   id: string;
   description?: string | undefined;
 }
-export type InstancesJobsCreateResponseSource = "user" | "schedule";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateInstanceJobResponseSource = "user" | "schedule";
 export interface CreateInstanceJobResponse {
-  id: string;
-  source: InstancesJobsCreateResponseSource;
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: CreateInstanceJobResponseSource;
   startedAt?: string | null | undefined;
 }
-export type NamespacesCreateRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesCreateRequestPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesCreateRequestPublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesCreateRequestPublicEndpointParamsInstancesAllowedList = Array<string>;
-export type NamespacesCreateRequestPublicEndpointParamsMcp =
-  InstancesCreateRequestPublicEndpointParamsMcp;
-export type NamespacesCreateRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface NamespacesCreateRequestPublicEndpointParamsRateLimit {
+export type CreateNamespaceRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type CreateNamespaceRequestPublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type CreateNamespaceRequestPublicEndpointParamsCustomDomainsList = Array<string>;
+/** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
+export type CreateNamespaceRequestPublicEndpointParamsInstancesAllowedList = Array<string>;
+export type CreateNamespaceRequestPublicEndpointParamsMcp =
+  CreateInstanceRequestPublicEndpointParamsMcp;
+export type CreateNamespaceRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface CreateNamespaceRequestPublicEndpointParamsRateLimit {
   periodMs?: number | undefined;
   requests?: number | undefined;
   technique?:
-    | NamespacesCreateRequestPublicEndpointParamsRateLimitTechnique
+    | CreateNamespaceRequestPublicEndpointParamsRateLimitTechnique
     | (string & {})
     | undefined;
 }
-export type NamespacesCreateRequestPublicEndpointParamsSearchEndpoint =
-  InstancesCreateRequestPublicEndpointParamsSearchEndpoint;
-export interface NamespacesCreateRequestPublicEndpointParams {
-  authorizedHosts?: NamespacesCreateRequestPublicEndpointParamsAuthorizedHostsList | undefined;
+export type CreateNamespaceRequestPublicEndpointParamsSearchEndpoint =
+  CreateInstanceRequestPublicEndpointParamsSearchEndpoint;
+export interface CreateNamespaceRequestPublicEndpointParams {
+  authorizedHosts?: CreateNamespaceRequestPublicEndpointParamsAuthorizedHostsList | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesCreateRequestPublicEndpointParamsCustomDomainsList | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: CreateNamespaceRequestPublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | undefined;
   enabled?: boolean | undefined;
   /** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
-  instancesAllowed?: NamespacesCreateRequestPublicEndpointParamsInstancesAllowedList | undefined;
-  mcp?: InstancesCreateRequestPublicEndpointParamsMcp | undefined;
-  rateLimit?: NamespacesCreateRequestPublicEndpointParamsRateLimit | undefined;
-  searchEndpoint?: InstancesCreateRequestPublicEndpointParamsSearchEndpoint | undefined;
+  instancesAllowed?: CreateNamespaceRequestPublicEndpointParamsInstancesAllowedList | undefined;
+  mcp?: CreateInstanceRequestPublicEndpointParamsMcp | undefined;
+  rateLimit?: CreateNamespaceRequestPublicEndpointParamsRateLimit | undefined;
+  searchEndpoint?: CreateInstanceRequestPublicEndpointParamsSearchEndpoint | undefined;
 }
 export interface CreateNamespaceRequest {
   accountId: string;
-  name: string;
   /** Optional description for the namespace. Max 256 characters. */
-  description?: string | undefined;
-  publicEndpointParams?: NamespacesCreateRequestPublicEndpointParams | undefined;
+  description?: string | null | undefined;
+  name: string;
+  publicEndpointParams?: CreateNamespaceRequestPublicEndpointParams | undefined;
 }
-export type NamespacesCreateResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesCreateResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesCreateResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesCreateResponsePublicEndpointParamsInstancesAllowedList = Array<string>;
-export type NamespacesCreateResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesCreateResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface NamespacesCreateResponsePublicEndpointParamsRateLimit {
+export type CreateNamespaceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type CreateNamespaceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type CreateNamespaceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+/** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
+export type CreateNamespaceResponsePublicEndpointParamsInstancesAllowedList = Array<string>;
+export type CreateNamespaceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type CreateNamespaceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface CreateNamespaceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: NamespacesCreateResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: CreateNamespaceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export type NamespacesCreateResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesCreateResponsePublicEndpointParams {
+export type CreateNamespaceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface CreateNamespaceResponsePublicEndpointParams {
   authorizedHosts?:
-    | NamespacesCreateResponsePublicEndpointParamsAuthorizedHostsList
+    | CreateNamespaceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesCreateResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: CreateNamespaceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
   /** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
   instancesAllowed?:
-    | NamespacesCreateResponsePublicEndpointParamsInstancesAllowedList
+    | CreateNamespaceResponsePublicEndpointParamsInstancesAllowedList
     | null
     | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesCreateResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: CreateNamespaceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateNamespaceResponse {
-  createdAt: string;
-  name: string;
+  createdAt: string | null;
   /** Optional description for the namespace. Max 256 characters. */
   description?: string | null | undefined;
+  name: string;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesCreateResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: CreateNamespaceResponsePublicEndpointParams | null | undefined;
 }
-export type NamespacesInstancesCreateRequestCacheThreshold =
+export type CreateNamespaceInstanceRequestCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesCreateRequestCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesCreateRequestCustomMetadataItemDataType =
+export type CreateNamespaceInstanceRequestCacheTtlCase0 = 600;
+export type CreateNamespaceInstanceRequestCacheTtlCase1 = 1800;
+export type CreateNamespaceInstanceRequestCacheTtlCase2 = 3600;
+export type CreateNamespaceInstanceRequestCacheTtlCase3 = 7200;
+export type CreateNamespaceInstanceRequestCacheTtlCase4 = 21600;
+export type CreateNamespaceInstanceRequestCacheTtlCase5 = 43200;
+export type CreateNamespaceInstanceRequestCacheTtlCase6 = 86400;
+export type CreateNamespaceInstanceRequestCacheTtlCase7 = 172800;
+export type CreateNamespaceInstanceRequestCacheTtlCase8 = 259200;
+export type CreateNamespaceInstanceRequestCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type CreateNamespaceInstanceRequestCacheTtl =
+  | CreateNamespaceInstanceRequestCacheTtlCase0
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase1
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase2
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase3
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase4
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase5
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase6
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase7
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase8
+  | (number & {})
+  | CreateNamespaceInstanceRequestCacheTtlCase9
+  | (number & {});
+export type CreateNamespaceInstanceRequestCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesCreateRequestCustomMetadataItem {
-  dataType: NamespacesInstancesCreateRequestCustomMetadataItemDataType | (string & {});
+export interface CreateNamespaceInstanceRequestCustomMetadataItem {
+  dataType: CreateNamespaceInstanceRequestCustomMetadataItemDataType | (string & {});
   fieldName: string;
 }
-export type NamespacesInstancesCreateRequestCustomMetadataList =
-  Array<NamespacesInstancesCreateRequestCustomMetadataItem>;
-export type NamespacesInstancesCreateRequestFusionMethod = "max" | "rrf";
-export type NamespacesInstancesCreateRequestIndexMethod = InstancesCreateRequestIndexMethod;
-export type NamespacesInstancesCreateRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesCreateRequestIndexingOptions {
+export type CreateNamespaceInstanceRequestCustomMetadataList =
+  Array<CreateNamespaceInstanceRequestCustomMetadataItem>;
+export type CreateNamespaceInstanceRequestFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type CreateNamespaceInstanceRequestIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type CreateNamespaceInstanceRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface CreateNamespaceInstanceRequestIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | NamespacesInstancesCreateRequestIndexingOptionsKeywordTokenizer
+    | CreateNamespaceInstanceRequestIndexingOptionsKeywordTokenizer
     | (string & {})
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | undefined;
 }
-export type NamespacesInstancesCreateRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface NamespacesInstancesCreateRequestMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesCreateRequestMetadataCreatedFromEmdashPluginType | (string & {});
+export type CreateNamespaceInstanceRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface CreateNamespaceInstanceRequestMetadataCreatedFromEmdashPlugin {
+  type: CreateNamespaceInstanceRequestMetadataCreatedFromEmdashPluginType | (string & {});
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesCreateRequestMetadata {
+export interface CreateNamespaceInstanceRequestMetadata {
   createdFromAisearchWizard?: boolean | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesCreateRequestMetadataCreatedFromEmdashPlugin
+    | CreateNamespaceInstanceRequestMetadataCreatedFromEmdashPlugin
     | undefined;
   workerDomain?: string | undefined;
 }
-export type NamespacesInstancesCreateRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesInstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesCreateRequestPublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesCreateRequestPublicEndpointParamsMcp =
-  InstancesCreateRequestPublicEndpointParamsMcp;
-export type NamespacesInstancesCreateRequestPublicEndpointParamsRateLimitTechnique =
+export type CreateNamespaceInstanceRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type CreateNamespaceInstanceRequestPublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type CreateNamespaceInstanceRequestPublicEndpointParamsCustomDomainsList = Array<string>;
+export type CreateNamespaceInstanceRequestPublicEndpointParamsMcp =
+  CreateInstanceRequestPublicEndpointParamsMcp;
+export type CreateNamespaceInstanceRequestPublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesCreateRequestPublicEndpointParamsRateLimit {
+export interface CreateNamespaceInstanceRequestPublicEndpointParamsRateLimit {
   periodMs?: number | undefined;
   requests?: number | undefined;
   technique?:
-    | NamespacesInstancesCreateRequestPublicEndpointParamsRateLimitTechnique
+    | CreateNamespaceInstanceRequestPublicEndpointParamsRateLimitTechnique
     | (string & {})
     | undefined;
 }
-export type NamespacesInstancesCreateRequestPublicEndpointParamsSearchEndpoint =
-  InstancesCreateRequestPublicEndpointParamsSearchEndpoint;
-export interface NamespacesInstancesCreateRequestPublicEndpointParams {
+export type CreateNamespaceInstanceRequestPublicEndpointParamsSearchEndpoint =
+  CreateInstanceRequestPublicEndpointParamsSearchEndpoint;
+export interface CreateNamespaceInstanceRequestPublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesCreateRequestPublicEndpointParamsAuthorizedHostsList
+    | CreateNamespaceInstanceRequestPublicEndpointParamsAuthorizedHostsList
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesInstancesCreateRequestPublicEndpointParamsCustomDomainsList | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?:
+    | CreateNamespaceInstanceRequestPublicEndpointParamsCustomDomainsList
+    | null
+    | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | undefined;
   enabled?: boolean | undefined;
-  mcp?: InstancesCreateRequestPublicEndpointParamsMcp | undefined;
-  rateLimit?: NamespacesInstancesCreateRequestPublicEndpointParamsRateLimit | undefined;
-  searchEndpoint?: InstancesCreateRequestPublicEndpointParamsSearchEndpoint | undefined;
+  mcp?: CreateInstanceRequestPublicEndpointParamsMcp | undefined;
+  rateLimit?: CreateNamespaceInstanceRequestPublicEndpointParamsRateLimit | undefined;
+  searchEndpoint?: CreateInstanceRequestPublicEndpointParamsSearchEndpoint | undefined;
 }
-export type NamespacesInstancesCreateRequestRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type CreateNamespaceInstanceRequestRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesCreateRequestRetrievalOptionsBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface CreateNamespaceInstanceRequestRetrievalOptionsBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesCreateRequestRetrievalOptionsBoostByItemDirection
+    | CreateNamespaceInstanceRequestRetrievalOptionsBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesCreateRequestRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesCreateRequestRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesCreateRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesCreateRequestRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type CreateNamespaceInstanceRequestRetrievalOptionsBoostByList =
+  Array<CreateNamespaceInstanceRequestRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type CreateNamespaceInstanceRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface CreateNamespaceInstanceRequestRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesCreateRequestRetrievalOptionsBoostByList | undefined;
+  boostBy?: CreateNamespaceInstanceRequestRetrievalOptionsBoostByList | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesCreateRequestRetrievalOptionsKeywordMatchMode
+    | CreateNamespaceInstanceRequestRetrievalOptionsKeywordMatchMode
     | (string & {})
     | undefined;
 }
-export type NamespacesInstancesCreateRequestSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type CreateNamespaceInstanceRequestSearchForAgents = CreateInstanceRequestSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type CreateNamespaceInstanceRequestSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface NamespacesInstancesCreateRequestSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface CreateNamespaceInstanceRequestSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: NamespacesInstancesCreateRequestSourceParamsD1Template | (string & {}) | undefined;
+  template?: CreateNamespaceInstanceRequestSourceParamsD1Template | (string & {}) | undefined;
 }
-export type NamespacesInstancesCreateRequestSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesCreateRequestSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateNamespaceInstanceRequestSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateNamespaceInstanceRequestSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesCreateRequestSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface CreateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -1928,267 +2129,312 @@ export interface NamespacesInstancesCreateRequestSourceParamsWebCrawlerDiscoverO
   maxAge?: number | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerDiscoverOptionsSource
+    | CreateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource
     | (string & {})
     | undefined;
 }
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptions {
+export interface CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | undefined;
   includeImages?: boolean | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | undefined;
   useBrowserRendering?: boolean | undefined;
 }
-export type NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseType =
-  | "sitemap"
-  | "discover";
-export interface NamespacesInstancesCreateRequestSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface CreateNamespaceInstanceRequestSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerDiscoverOptions
-    | undefined;
-  parseOptions?: NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseOptions | undefined;
+  discoverOptions?: CreateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptions | undefined;
+  parseOptions?: CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptions | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
   parseType?:
-    | NamespacesInstancesCreateRequestSourceParamsWebCrawlerParseType
+    | CreateNamespaceInstanceRequestSourceParamsWebCrawlerParseType
     | (string & {})
     | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | undefined;
 }
-export interface NamespacesInstancesCreateRequestSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: NamespacesInstancesCreateRequestSourceParamsD1 | undefined;
+export interface CreateNamespaceInstanceRequestSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: CreateNamespaceInstanceRequestSourceParamsD1 | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: NamespacesInstancesCreateRequestSourceParamsExcludeItemsList | undefined;
+  excludeItems?: CreateNamespaceInstanceRequestSourceParamsExcludeItemsList | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: NamespacesInstancesCreateRequestSourceParamsIncludeItemsList | undefined;
+  includeItems?: CreateNamespaceInstanceRequestSourceParamsIncludeItemsList | undefined;
   prefix?: string | undefined;
   r2Jurisdiction?: string | undefined;
-  webCrawler?: NamespacesInstancesCreateRequestSourceParamsWebCrawler | undefined;
+  webCrawler?: CreateNamespaceInstanceRequestSourceParamsWebCrawler | undefined;
 }
-export type NamespacesInstancesCreateRequestSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type NamespacesInstancesCreateRequestType = "r2" | "web-crawler" | "d1";
+export type CreateNamespaceInstanceRequestSyncIntervalCase0 = 900;
+export type CreateNamespaceInstanceRequestSyncIntervalCase1 = 1800;
+export type CreateNamespaceInstanceRequestSyncIntervalCase2 = 3600;
+export type CreateNamespaceInstanceRequestSyncIntervalCase3 = 7200;
+export type CreateNamespaceInstanceRequestSyncIntervalCase4 = 14400;
+export type CreateNamespaceInstanceRequestSyncIntervalCase5 = 21600;
+export type CreateNamespaceInstanceRequestSyncIntervalCase6 = 43200;
+export type CreateNamespaceInstanceRequestSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type CreateNamespaceInstanceRequestSyncInterval =
+  | CreateNamespaceInstanceRequestSyncIntervalCase0
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase1
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase2
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase3
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase4
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase5
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase6
+  | (number & {})
+  | CreateNamespaceInstanceRequestSyncIntervalCase7
+  | (number & {});
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type CreateNamespaceInstanceRequestType = "r2" | "web-crawler" | "d1";
 export interface CreateNamespaceInstanceRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  aiGatewayId?: string | undefined;
+  aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  aiSearchModel?: string | undefined;
+  aiSearchModel?: string | null | undefined;
   cache?: boolean | undefined;
-  cacheThreshold?: NamespacesInstancesCreateRequestCacheThreshold | (string & {}) | undefined;
+  cacheThreshold?: CreateNamespaceInstanceRequestCacheThreshold | (string & {}) | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: NamespacesInstancesCreateRequestCacheTtl | (number & {}) | undefined;
+  cacheTtl?: CreateNamespaceInstanceRequestCacheTtl | undefined;
   chunk?: boolean | undefined;
   chunkOverlap?: number | undefined;
   chunkSize?: number | undefined;
-  customMetadata?: NamespacesInstancesCreateRequestCustomMetadataList | undefined;
-  embeddingModel?: string | undefined;
-  fusionMethod?: NamespacesInstancesCreateRequestFusionMethod | (string & {}) | undefined;
+  customMetadata?: CreateNamespaceInstanceRequestCustomMetadataList | undefined;
+  embeddingModel?: string | null | undefined;
+  fusionMethod?: CreateNamespaceInstanceRequestFusionMethod | (string & {}) | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | undefined;
-  indexingOptions?: NamespacesInstancesCreateRequestIndexingOptions | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | undefined;
+  indexingOptions?: CreateNamespaceInstanceRequestIndexingOptions | null | undefined;
   maxNumResults?: number | undefined;
-  metadata?: NamespacesInstancesCreateRequestMetadata | undefined;
-  publicEndpointParams?: NamespacesInstancesCreateRequestPublicEndpointParams | undefined;
+  metadata?: CreateNamespaceInstanceRequestMetadata | undefined;
+  publicEndpointParams?: CreateNamespaceInstanceRequestPublicEndpointParams | undefined;
   reranking?: boolean | undefined;
-  rerankingModel?: string | undefined;
-  retrievalOptions?: NamespacesInstancesCreateRequestRetrievalOptions | undefined;
+  rerankingModel?: string | null | undefined;
+  retrievalOptions?: CreateNamespaceInstanceRequestRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  rewriteModel?: string | undefined;
+  rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents?: CreateInstanceRequestSearchForAgents | null | undefined;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
-  source?: string | undefined;
-  sourceParams?: NamespacesInstancesCreateRequestSourceParams | undefined;
+  source?: string | null | undefined;
+  sourceParams?: CreateNamespaceInstanceRequestSourceParams | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: NamespacesInstancesCreateRequestSyncInterval | (number & {}) | undefined;
+  syncInterval?: CreateNamespaceInstanceRequestSyncInterval | undefined;
   tokenId?: string | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: NamespacesInstancesCreateRequestType | (string & {}) | undefined;
+  type?: CreateNamespaceInstanceRequestType | (string & {}) | null | undefined;
 }
-export type NamespacesInstancesCreateResponseCacheThreshold =
+export type CreateNamespaceInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesCreateResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesCreateResponseCustomMetadataItemDataType =
+export type CreateNamespaceInstanceResponseCacheTtlCase0 = 600;
+export type CreateNamespaceInstanceResponseCacheTtlCase1 = 1800;
+export type CreateNamespaceInstanceResponseCacheTtlCase2 = 3600;
+export type CreateNamespaceInstanceResponseCacheTtlCase3 = 7200;
+export type CreateNamespaceInstanceResponseCacheTtlCase4 = 21600;
+export type CreateNamespaceInstanceResponseCacheTtlCase5 = 43200;
+export type CreateNamespaceInstanceResponseCacheTtlCase6 = 86400;
+export type CreateNamespaceInstanceResponseCacheTtlCase7 = 172800;
+export type CreateNamespaceInstanceResponseCacheTtlCase8 = 259200;
+export type CreateNamespaceInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type CreateNamespaceInstanceResponseCacheTtl =
+  | CreateNamespaceInstanceResponseCacheTtlCase0
+  | CreateNamespaceInstanceResponseCacheTtlCase1
+  | CreateNamespaceInstanceResponseCacheTtlCase2
+  | CreateNamespaceInstanceResponseCacheTtlCase3
+  | CreateNamespaceInstanceResponseCacheTtlCase4
+  | CreateNamespaceInstanceResponseCacheTtlCase5
+  | CreateNamespaceInstanceResponseCacheTtlCase6
+  | CreateNamespaceInstanceResponseCacheTtlCase7
+  | CreateNamespaceInstanceResponseCacheTtlCase8
+  | CreateNamespaceInstanceResponseCacheTtlCase9;
+export type CreateNamespaceInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesCreateResponseCustomMetadataItem {
-  dataType: NamespacesInstancesCreateResponseCustomMetadataItemDataType;
+export interface CreateNamespaceInstanceResponseCustomMetadataItem {
+  dataType: CreateNamespaceInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type NamespacesInstancesCreateResponseCustomMetadataList =
-  Array<NamespacesInstancesCreateResponseCustomMetadataItem>;
-export type NamespacesInstancesCreateResponseFusionMethod = "max" | "rrf";
-export type NamespacesInstancesCreateResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type NamespacesInstancesCreateResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesCreateResponseIndexingOptions {
+export type CreateNamespaceInstanceResponseCustomMetadataList =
+  Array<CreateNamespaceInstanceResponseCustomMetadataItem>;
+export type CreateNamespaceInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type CreateNamespaceInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type CreateNamespaceInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface CreateNamespaceInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | NamespacesInstancesCreateResponseIndexingOptionsKeywordTokenizer
+    | CreateNamespaceInstanceResponseIndexingOptionsKeywordTokenizer
     | null
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type NamespacesInstancesCreateResponseMetadataCreatedFromEmdashPluginType =
-  | "native"
-  | "rest";
-export interface NamespacesInstancesCreateResponseMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesCreateResponseMetadataCreatedFromEmdashPluginType;
+export type CreateNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface CreateNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: CreateNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesCreateResponseMetadata {
+export interface CreateNamespaceInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesCreateResponseMetadataCreatedFromEmdashPlugin
+    | CreateNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type NamespacesInstancesCreateResponsePublicEndpointParamsAuthorizedHostsList =
-  Array<string>;
-export type NamespacesInstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesCreateResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesCreateResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesInstancesCreateResponsePublicEndpointParamsRateLimitTechnique =
+export type CreateNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type CreateNamespaceInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type CreateNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type CreateNamespaceInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type CreateNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesCreateResponsePublicEndpointParamsRateLimit {
+export interface CreateNamespaceInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
   technique?:
-    | NamespacesInstancesCreateResponsePublicEndpointParamsRateLimitTechnique
+    | CreateNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique
     | null
     | undefined;
 }
-export type NamespacesInstancesCreateResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesInstancesCreateResponsePublicEndpointParams {
+export type CreateNamespaceInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface CreateNamespaceInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesCreateResponsePublicEndpointParamsAuthorizedHostsList
+    | CreateNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
   customDomains?:
-    | NamespacesInstancesCreateResponsePublicEndpointParamsCustomDomainsList
+    | CreateNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList
     | null
     | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesInstancesCreateResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: CreateNamespaceInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type NamespacesInstancesCreateResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type CreateNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesCreateResponseRetrievalOptionsBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface CreateNamespaceInstanceResponseRetrievalOptionsBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesCreateResponseRetrievalOptionsBoostByItemDirection
+    | CreateNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection
     | null
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesCreateResponseRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesCreateResponseRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesCreateResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesCreateResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type CreateNamespaceInstanceResponseRetrievalOptionsBoostByList =
+  Array<CreateNamespaceInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type CreateNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface CreateNamespaceInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesCreateResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: CreateNamespaceInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesCreateResponseRetrievalOptionsKeywordMatchMode
+    | CreateNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode
     | null
     | undefined;
 }
-export type NamespacesInstancesCreateResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type CreateNamespaceInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type CreateNamespaceInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface NamespacesInstancesCreateResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface CreateNamespaceInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: NamespacesInstancesCreateResponseSourceParamsD1Template | null | undefined;
+  template?: CreateNamespaceInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type NamespacesInstancesCreateResponseSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesCreateResponseSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateNamespaceInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type CreateNamespaceInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesCreateResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface CreateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -2201,343 +2447,383 @@ export interface NamespacesInstancesCreateResponseSourceParamsWebCrawlerDiscover
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerDiscoverOptionsSource
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource
     | null
     | undefined;
 }
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptions {
+export interface CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseType =
-  | "sitemap"
-  | "discover";
-export interface NamespacesInstancesCreateResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface CreateNamespaceInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
   discoverOptions?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerDiscoverOptions
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions
     | null
     | undefined;
   parseOptions?:
-    | NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseOptions
+    | CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions
     | null
     | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: NamespacesInstancesCreateResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: CreateNamespaceInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface NamespacesInstancesCreateResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: NamespacesInstancesCreateResponseSourceParamsD1 | null | undefined;
+export interface CreateNamespaceInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: CreateNamespaceInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: NamespacesInstancesCreateResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: CreateNamespaceInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: NamespacesInstancesCreateResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: CreateNamespaceInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: NamespacesInstancesCreateResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: CreateNamespaceInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type NamespacesInstancesCreateResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type NamespacesInstancesCreateResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateNamespaceInstanceResponseSyncIntervalCase0 = 900;
+export type CreateNamespaceInstanceResponseSyncIntervalCase1 = 1800;
+export type CreateNamespaceInstanceResponseSyncIntervalCase2 = 3600;
+export type CreateNamespaceInstanceResponseSyncIntervalCase3 = 7200;
+export type CreateNamespaceInstanceResponseSyncIntervalCase4 = 14400;
+export type CreateNamespaceInstanceResponseSyncIntervalCase5 = 21600;
+export type CreateNamespaceInstanceResponseSyncIntervalCase6 = 43200;
+export type CreateNamespaceInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type CreateNamespaceInstanceResponseSyncInterval =
+  | CreateNamespaceInstanceResponseSyncIntervalCase0
+  | CreateNamespaceInstanceResponseSyncIntervalCase1
+  | CreateNamespaceInstanceResponseSyncIntervalCase2
+  | CreateNamespaceInstanceResponseSyncIntervalCase3
+  | CreateNamespaceInstanceResponseSyncIntervalCase4
+  | CreateNamespaceInstanceResponseSyncIntervalCase5
+  | CreateNamespaceInstanceResponseSyncIntervalCase6
+  | CreateNamespaceInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type CreateNamespaceInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface CreateNamespaceInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: NamespacesInstancesCreateResponseCacheThreshold | null | undefined;
+  cacheThreshold?: CreateNamespaceInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: NamespacesInstancesCreateResponseCacheTtl | null | undefined;
+  cacheTtl?: CreateNamespaceInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: NamespacesInstancesCreateResponseCustomMetadataList | null | undefined;
+  customMetadata?: CreateNamespaceInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: NamespacesInstancesCreateResponseFusionMethod | null | undefined;
+  fusionMethod?: CreateNamespaceInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: NamespacesInstancesCreateResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: CreateNamespaceInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: NamespacesInstancesCreateResponseMetadata | null | undefined;
+  metadata?: CreateNamespaceInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesInstancesCreateResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: CreateNamespaceInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: NamespacesInstancesCreateResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: CreateNamespaceInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: NamespacesInstancesCreateResponseSourceParams | null | undefined;
+  sourceParams?: CreateNamespaceInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: NamespacesInstancesCreateResponseSyncInterval | null | undefined;
+  syncInterval?: CreateNamespaceInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: NamespacesInstancesCreateResponseType | null | undefined;
+  type?: CreateNamespaceInstanceResponseType | null | undefined;
 }
 export interface CreateNamespaceInstanceJobRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   description?: string | undefined;
 }
-export type NamespacesInstancesJobsCreateResponseSource = "user" | "schedule";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateNamespaceInstanceJobResponseSource = "user" | "schedule";
 export interface CreateNamespaceInstanceJobResponse {
-  id: string;
-  source: NamespacesInstancesJobsCreateResponseSource;
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: CreateNamespaceInstanceJobResponseSource;
   startedAt?: string | null | undefined;
 }
-export type NamespacesInstancesItemsCreateOrUpdateRequestNextAction = "INDEX";
+export type CreateOrUpdateNamespaceInstanceItemRequestNextAction = "INDEX";
 export interface CreateOrUpdateNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   /** Item key / filename. Must not exceed 128 characters. */
   key: string;
-  nextAction: NamespacesInstancesItemsCreateOrUpdateRequestNextAction | (string & {});
+  nextAction: CreateOrUpdateNamespaceInstanceItemRequestNextAction | (string & {});
   /** Wait for indexing before responding. After processing, vector-indexed instances use any time remaining in a 25s wait budget to confirm Vectorize ingestion. Processing itself continues uninterrupted and can exceed that budget. If confirmation times out, the response returns the current item state and background indexing continues. Defaults to false. */
   waitForCompletion?: boolean | undefined;
 }
-export type NamespacesInstancesItemsCreateOrUpdateResponseMetadataValue = string | number | boolean;
-export type NamespacesInstancesItemsCreateOrUpdateResponseMetadataMap = {
-  [key: string]: NamespacesInstancesItemsCreateOrUpdateResponseMetadataValue | undefined;
+export type CreateOrUpdateNamespaceInstanceItemResponseMetadataValue = string | number | boolean;
+/** Built-in, configured filterable, and retained source metadata for the item. */
+export type CreateOrUpdateNamespaceInstanceItemResponseMetadataMap = {
+  [key: string]: CreateOrUpdateNamespaceInstanceItemResponseMetadataValue | undefined;
 };
-export type NamespacesInstancesItemsCreateOrUpdateResponseNextAction = "INDEX" | "DELETE";
-export type NamespacesInstancesItemsCreateOrUpdateResponseStatus =
+export type CreateOrUpdateNamespaceInstanceItemResponseNextAction = "INDEX" | "DELETE";
+export type CreateOrUpdateNamespaceInstanceItemResponseStatus =
   | "queued"
   | "running"
   | "completed"
   | "error"
   | "skipped"
   | "outdated";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateOrUpdateNamespaceInstanceItemResponse {
-  id: string;
   checksum: string;
-  chunksCount: number;
+  chunksCount: number | null;
   createdAt: string;
-  fileSize: number;
+  error?: string | null | undefined;
+  fileSize: number | null;
+  id: string;
   key: string;
   lastSeenAt: string;
   /** Built-in, configured filterable, and retained source metadata for the item. */
-  metadata: NamespacesInstancesItemsCreateOrUpdateResponseMetadataMap;
+  metadata: CreateOrUpdateNamespaceInstanceItemResponseMetadataMap | null;
   namespace: string;
-  nextAction: NamespacesInstancesItemsCreateOrUpdateResponseNextAction;
+  nextAction: CreateOrUpdateNamespaceInstanceItemResponseNextAction | null;
   /** Identifies which data source this item belongs to. "builtin" for uploaded files, "{type}:{source}" for external sources, null for legacy items. */
-  sourceId: string;
-  status: NamespacesInstancesItemsCreateOrUpdateResponseStatus;
-  error?: string | null | undefined;
+  sourceId: string | null;
+  status: CreateOrUpdateNamespaceInstanceItemResponseStatus;
 }
 export interface CreateTokenRequest {
   accountId: string;
   cfApiId: string;
   cfApiKey: string | Redacted.Redacted<string>;
-  name: string;
   legacy?: boolean | undefined;
+  name: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateTokenResponse {
-  id: string;
   cfApiId: string;
   createdAt: string;
-  modifiedAt: string;
-  name: string;
   createdBy?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  id: string;
   legacy?: boolean | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
+  name: string;
 }
 export interface DeleteInstanceRequest {
   accountId: string;
   id: string;
 }
-export type InstancesDeleteResponseCacheThreshold =
+export type DeleteInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesDeleteResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesDeleteResponseCustomMetadataItemDataType =
+export type DeleteInstanceResponseCacheTtlCase0 = 600;
+export type DeleteInstanceResponseCacheTtlCase1 = 1800;
+export type DeleteInstanceResponseCacheTtlCase2 = 3600;
+export type DeleteInstanceResponseCacheTtlCase3 = 7200;
+export type DeleteInstanceResponseCacheTtlCase4 = 21600;
+export type DeleteInstanceResponseCacheTtlCase5 = 43200;
+export type DeleteInstanceResponseCacheTtlCase6 = 86400;
+export type DeleteInstanceResponseCacheTtlCase7 = 172800;
+export type DeleteInstanceResponseCacheTtlCase8 = 259200;
+export type DeleteInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type DeleteInstanceResponseCacheTtl =
+  | DeleteInstanceResponseCacheTtlCase0
+  | DeleteInstanceResponseCacheTtlCase1
+  | DeleteInstanceResponseCacheTtlCase2
+  | DeleteInstanceResponseCacheTtlCase3
+  | DeleteInstanceResponseCacheTtlCase4
+  | DeleteInstanceResponseCacheTtlCase5
+  | DeleteInstanceResponseCacheTtlCase6
+  | DeleteInstanceResponseCacheTtlCase7
+  | DeleteInstanceResponseCacheTtlCase8
+  | DeleteInstanceResponseCacheTtlCase9;
+export type DeleteInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesDeleteResponseCustomMetadataItem {
-  dataType: InstancesDeleteResponseCustomMetadataItemDataType;
+export interface DeleteInstanceResponseCustomMetadataItem {
+  dataType: DeleteInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type InstancesDeleteResponseCustomMetadataList =
-  Array<InstancesDeleteResponseCustomMetadataItem>;
-export type InstancesDeleteResponseFusionMethod = "max" | "rrf";
-export type InstancesDeleteResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type InstancesDeleteResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesDeleteResponseIndexingOptions {
+export type DeleteInstanceResponseCustomMetadataList =
+  Array<DeleteInstanceResponseCustomMetadataItem>;
+export type DeleteInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type DeleteInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type DeleteInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface DeleteInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
-  keywordTokenizer?: InstancesDeleteResponseIndexingOptionsKeywordTokenizer | null | undefined;
+  keywordTokenizer?: DeleteInstanceResponseIndexingOptionsKeywordTokenizer | null | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type InstancesDeleteResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesDeleteResponseMetadataCreatedFromEmdashPlugin {
-  type: InstancesDeleteResponseMetadataCreatedFromEmdashPluginType;
+export type DeleteInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface DeleteInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: DeleteInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesDeleteResponseMetadata {
+export interface DeleteInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | InstancesDeleteResponseMetadataCreatedFromEmdashPlugin
+    | DeleteInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type InstancesDeleteResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type InstancesDeleteResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type InstancesDeleteResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type InstancesDeleteResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type InstancesDeleteResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesDeleteResponsePublicEndpointParamsRateLimit {
+export type DeleteInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type DeleteInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type DeleteInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type DeleteInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type DeleteInstanceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface DeleteInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: InstancesDeleteResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: DeleteInstanceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export type InstancesDeleteResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface InstancesDeleteResponsePublicEndpointParams {
+export type DeleteInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface DeleteInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | InstancesDeleteResponsePublicEndpointParamsAuthorizedHostsList
+    | DeleteInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: InstancesDeleteResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: DeleteInstanceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: InstancesDeleteResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: DeleteInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type InstancesDeleteResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type DeleteInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesDeleteResponseRetrievalOptionsBoostByItem {
+export interface DeleteInstanceResponseRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: DeleteInstanceResponseRetrievalOptionsBoostByItemDirection | null | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?: InstancesDeleteResponseRetrievalOptionsBoostByItemDirection | null | undefined;
 }
-export type InstancesDeleteResponseRetrievalOptionsBoostByList =
-  Array<InstancesDeleteResponseRetrievalOptionsBoostByItem>;
-export type InstancesDeleteResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesDeleteResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type DeleteInstanceResponseRetrievalOptionsBoostByList =
+  Array<DeleteInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type DeleteInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface DeleteInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesDeleteResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: DeleteInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
-  keywordMatchMode?: InstancesDeleteResponseRetrievalOptionsKeywordMatchMode | null | undefined;
+  keywordMatchMode?: DeleteInstanceResponseRetrievalOptionsKeywordMatchMode | null | undefined;
 }
-export type InstancesDeleteResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type DeleteInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type DeleteInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface InstancesDeleteResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface DeleteInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: InstancesDeleteResponseSourceParamsD1Template | null | undefined;
+  template?: DeleteInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type InstancesDeleteResponseSourceParamsExcludeItemsList = Array<string>;
-export type InstancesDeleteResponseSourceParamsIncludeItemsList = Array<string>;
-export type InstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type DeleteInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type DeleteInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type DeleteInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface DeleteInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -2549,128 +2835,144 @@ export interface InstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum content age in seconds to accept (0-604800). */
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
-  source?: InstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
+  source?: DeleteInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
 }
-export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesDeleteResponseSourceParamsWebCrawlerParseOptions {
+export interface DeleteInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | InstancesDeleteResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | DeleteInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type InstancesDeleteResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface InstancesDeleteResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type DeleteInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface DeleteInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?: InstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
-  parseOptions?: InstancesDeleteResponseSourceParamsWebCrawlerParseOptions | null | undefined;
+  discoverOptions?: DeleteInstanceResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
+  parseOptions?: DeleteInstanceResponseSourceParamsWebCrawlerParseOptions | null | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: InstancesDeleteResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: DeleteInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface InstancesDeleteResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: InstancesDeleteResponseSourceParamsD1 | null | undefined;
+export interface DeleteInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: DeleteInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: InstancesDeleteResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: DeleteInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: InstancesDeleteResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: DeleteInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: InstancesDeleteResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: DeleteInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type InstancesDeleteResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type InstancesDeleteResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type DeleteInstanceResponseSyncIntervalCase0 = 900;
+export type DeleteInstanceResponseSyncIntervalCase1 = 1800;
+export type DeleteInstanceResponseSyncIntervalCase2 = 3600;
+export type DeleteInstanceResponseSyncIntervalCase3 = 7200;
+export type DeleteInstanceResponseSyncIntervalCase4 = 14400;
+export type DeleteInstanceResponseSyncIntervalCase5 = 21600;
+export type DeleteInstanceResponseSyncIntervalCase6 = 43200;
+export type DeleteInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type DeleteInstanceResponseSyncInterval =
+  | DeleteInstanceResponseSyncIntervalCase0
+  | DeleteInstanceResponseSyncIntervalCase1
+  | DeleteInstanceResponseSyncIntervalCase2
+  | DeleteInstanceResponseSyncIntervalCase3
+  | DeleteInstanceResponseSyncIntervalCase4
+  | DeleteInstanceResponseSyncIntervalCase5
+  | DeleteInstanceResponseSyncIntervalCase6
+  | DeleteInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type DeleteInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface DeleteInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: InstancesDeleteResponseCacheThreshold | null | undefined;
+  cacheThreshold?: DeleteInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: InstancesDeleteResponseCacheTtl | null | undefined;
+  cacheTtl?: DeleteInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: InstancesDeleteResponseCustomMetadataList | null | undefined;
+  customMetadata?: DeleteInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: InstancesDeleteResponseFusionMethod | null | undefined;
+  fusionMethod?: DeleteInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: InstancesDeleteResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: DeleteInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: InstancesDeleteResponseMetadata | null | undefined;
+  metadata?: DeleteInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: InstancesDeleteResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: DeleteInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: InstancesDeleteResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: DeleteInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: InstancesDeleteResponseSourceParams | null | undefined;
+  sourceParams?: DeleteInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: InstancesDeleteResponseSyncInterval | null | undefined;
+  syncInterval?: DeleteInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: InstancesDeleteResponseType | null | undefined;
+  type?: DeleteInstanceResponseType | null | undefined;
 }
 export interface DeleteNamespaceRequest {
   accountId: string;
@@ -2679,150 +2981,174 @@ export interface DeleteNamespaceRequest {
 export type DeleteNamespaceResponse = unknown;
 export interface DeleteNamespaceInstanceRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   id: string;
 }
-export type NamespacesInstancesDeleteResponseCacheThreshold =
+export type DeleteNamespaceInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesDeleteResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesDeleteResponseCustomMetadataItemDataType =
+export type DeleteNamespaceInstanceResponseCacheTtlCase0 = 600;
+export type DeleteNamespaceInstanceResponseCacheTtlCase1 = 1800;
+export type DeleteNamespaceInstanceResponseCacheTtlCase2 = 3600;
+export type DeleteNamespaceInstanceResponseCacheTtlCase3 = 7200;
+export type DeleteNamespaceInstanceResponseCacheTtlCase4 = 21600;
+export type DeleteNamespaceInstanceResponseCacheTtlCase5 = 43200;
+export type DeleteNamespaceInstanceResponseCacheTtlCase6 = 86400;
+export type DeleteNamespaceInstanceResponseCacheTtlCase7 = 172800;
+export type DeleteNamespaceInstanceResponseCacheTtlCase8 = 259200;
+export type DeleteNamespaceInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type DeleteNamespaceInstanceResponseCacheTtl =
+  | DeleteNamespaceInstanceResponseCacheTtlCase0
+  | DeleteNamespaceInstanceResponseCacheTtlCase1
+  | DeleteNamespaceInstanceResponseCacheTtlCase2
+  | DeleteNamespaceInstanceResponseCacheTtlCase3
+  | DeleteNamespaceInstanceResponseCacheTtlCase4
+  | DeleteNamespaceInstanceResponseCacheTtlCase5
+  | DeleteNamespaceInstanceResponseCacheTtlCase6
+  | DeleteNamespaceInstanceResponseCacheTtlCase7
+  | DeleteNamespaceInstanceResponseCacheTtlCase8
+  | DeleteNamespaceInstanceResponseCacheTtlCase9;
+export type DeleteNamespaceInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesDeleteResponseCustomMetadataItem {
-  dataType: NamespacesInstancesDeleteResponseCustomMetadataItemDataType;
+export interface DeleteNamespaceInstanceResponseCustomMetadataItem {
+  dataType: DeleteNamespaceInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type NamespacesInstancesDeleteResponseCustomMetadataList =
-  Array<NamespacesInstancesDeleteResponseCustomMetadataItem>;
-export type NamespacesInstancesDeleteResponseFusionMethod = "max" | "rrf";
-export type NamespacesInstancesDeleteResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type NamespacesInstancesDeleteResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesDeleteResponseIndexingOptions {
+export type DeleteNamespaceInstanceResponseCustomMetadataList =
+  Array<DeleteNamespaceInstanceResponseCustomMetadataItem>;
+export type DeleteNamespaceInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type DeleteNamespaceInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type DeleteNamespaceInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface DeleteNamespaceInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | NamespacesInstancesDeleteResponseIndexingOptionsKeywordTokenizer
+    | DeleteNamespaceInstanceResponseIndexingOptionsKeywordTokenizer
     | null
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type NamespacesInstancesDeleteResponseMetadataCreatedFromEmdashPluginType =
-  | "native"
-  | "rest";
-export interface NamespacesInstancesDeleteResponseMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesDeleteResponseMetadataCreatedFromEmdashPluginType;
+export type DeleteNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface DeleteNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: DeleteNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesDeleteResponseMetadata {
+export interface DeleteNamespaceInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesDeleteResponseMetadataCreatedFromEmdashPlugin
+    | DeleteNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type NamespacesInstancesDeleteResponsePublicEndpointParamsAuthorizedHostsList =
-  Array<string>;
-export type NamespacesInstancesDeleteResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesDeleteResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesDeleteResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesInstancesDeleteResponsePublicEndpointParamsRateLimitTechnique =
+export type DeleteNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type DeleteNamespaceInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type DeleteNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type DeleteNamespaceInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type DeleteNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesDeleteResponsePublicEndpointParamsRateLimit {
+export interface DeleteNamespaceInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
   technique?:
-    | NamespacesInstancesDeleteResponsePublicEndpointParamsRateLimitTechnique
+    | DeleteNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique
     | null
     | undefined;
 }
-export type NamespacesInstancesDeleteResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesInstancesDeleteResponsePublicEndpointParams {
+export type DeleteNamespaceInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface DeleteNamespaceInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesDeleteResponsePublicEndpointParamsAuthorizedHostsList
+    | DeleteNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
   customDomains?:
-    | NamespacesInstancesDeleteResponsePublicEndpointParamsCustomDomainsList
+    | DeleteNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList
     | null
     | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesInstancesDeleteResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: DeleteNamespaceInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type NamespacesInstancesDeleteResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type DeleteNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesDeleteResponseRetrievalOptionsBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface DeleteNamespaceInstanceResponseRetrievalOptionsBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesDeleteResponseRetrievalOptionsBoostByItemDirection
+    | DeleteNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection
     | null
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesDeleteResponseRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesDeleteResponseRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesDeleteResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesDeleteResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type DeleteNamespaceInstanceResponseRetrievalOptionsBoostByList =
+  Array<DeleteNamespaceInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type DeleteNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface DeleteNamespaceInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesDeleteResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: DeleteNamespaceInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesDeleteResponseRetrievalOptionsKeywordMatchMode
+    | DeleteNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode
     | null
     | undefined;
 }
-export type NamespacesInstancesDeleteResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type DeleteNamespaceInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type DeleteNamespaceInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface NamespacesInstancesDeleteResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface DeleteNamespaceInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: NamespacesInstancesDeleteResponseSourceParamsD1Template | null | undefined;
+  template?: DeleteNamespaceInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type NamespacesInstancesDeleteResponseSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesDeleteResponseSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type DeleteNamespaceInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type DeleteNamespaceInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface DeleteNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -2835,147 +3161,161 @@ export interface NamespacesInstancesDeleteResponseSourceParamsWebCrawlerDiscover
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptionsSource
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource
     | null
     | undefined;
 }
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptions {
+export interface DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseType =
-  | "sitemap"
-  | "discover";
-export interface NamespacesInstancesDeleteResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface DeleteNamespaceInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
   discoverOptions?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerDiscoverOptions
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions
     | null
     | undefined;
   parseOptions?:
-    | NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseOptions
+    | DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions
     | null
     | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: NamespacesInstancesDeleteResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: DeleteNamespaceInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface NamespacesInstancesDeleteResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: NamespacesInstancesDeleteResponseSourceParamsD1 | null | undefined;
+export interface DeleteNamespaceInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: DeleteNamespaceInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: NamespacesInstancesDeleteResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: DeleteNamespaceInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: NamespacesInstancesDeleteResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: DeleteNamespaceInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: NamespacesInstancesDeleteResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: DeleteNamespaceInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type NamespacesInstancesDeleteResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type NamespacesInstancesDeleteResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type DeleteNamespaceInstanceResponseSyncIntervalCase0 = 900;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase1 = 1800;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase2 = 3600;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase3 = 7200;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase4 = 14400;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase5 = 21600;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase6 = 43200;
+export type DeleteNamespaceInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type DeleteNamespaceInstanceResponseSyncInterval =
+  | DeleteNamespaceInstanceResponseSyncIntervalCase0
+  | DeleteNamespaceInstanceResponseSyncIntervalCase1
+  | DeleteNamespaceInstanceResponseSyncIntervalCase2
+  | DeleteNamespaceInstanceResponseSyncIntervalCase3
+  | DeleteNamespaceInstanceResponseSyncIntervalCase4
+  | DeleteNamespaceInstanceResponseSyncIntervalCase5
+  | DeleteNamespaceInstanceResponseSyncIntervalCase6
+  | DeleteNamespaceInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type DeleteNamespaceInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface DeleteNamespaceInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: NamespacesInstancesDeleteResponseCacheThreshold | null | undefined;
+  cacheThreshold?: DeleteNamespaceInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: NamespacesInstancesDeleteResponseCacheTtl | null | undefined;
+  cacheTtl?: DeleteNamespaceInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: NamespacesInstancesDeleteResponseCustomMetadataList | null | undefined;
+  customMetadata?: DeleteNamespaceInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: NamespacesInstancesDeleteResponseFusionMethod | null | undefined;
+  fusionMethod?: DeleteNamespaceInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: NamespacesInstancesDeleteResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: DeleteNamespaceInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: NamespacesInstancesDeleteResponseMetadata | null | undefined;
+  metadata?: DeleteNamespaceInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesInstancesDeleteResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: DeleteNamespaceInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: NamespacesInstancesDeleteResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: DeleteNamespaceInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: NamespacesInstancesDeleteResponseSourceParams | null | undefined;
+  sourceParams?: DeleteNamespaceInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: NamespacesInstancesDeleteResponseSyncInterval | null | undefined;
+  syncInterval?: DeleteNamespaceInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: NamespacesInstancesDeleteResponseType | null | undefined;
+  type?: DeleteNamespaceInstanceResponseType | null | undefined;
 }
 export interface DeleteNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   itemId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteNamespaceInstanceItemResponse {
   key: string;
 }
@@ -2986,82 +3326,85 @@ export interface DeleteTokenRequest {
 export type DeleteTokenResponse = unknown;
 export interface DownloadNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   itemId: string;
 }
-export interface DownloadNamespaceInstanceItemResponse {}
+export interface DownloadNamespaceInstanceItemResponse {
+  result?: string | File | Blob | undefined;
+}
 export interface GetInstanceJobRequest {
   accountId: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   jobId: string;
 }
-export type InstancesJobsGetResponseSource = "user" | "schedule";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetInstanceJobResponseSource = "user" | "schedule";
 export interface GetInstanceJobResponse {
-  id: string;
-  source: InstancesJobsGetResponseSource;
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: GetInstanceJobResponseSource;
   startedAt?: string | null | undefined;
 }
 export interface GetNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   itemId: string;
 }
-export type NamespacesInstancesItemsGetResponseMetadataValue = string | number | boolean;
-export type NamespacesInstancesItemsGetResponseMetadataMap = {
-  [key: string]: NamespacesInstancesItemsGetResponseMetadataValue | undefined;
+export type GetNamespaceInstanceItemResponseMetadataValue = string | number | boolean;
+/** Built-in, configured filterable, and retained source metadata for the item. */
+export type GetNamespaceInstanceItemResponseMetadataMap = {
+  [key: string]: GetNamespaceInstanceItemResponseMetadataValue | undefined;
 };
-export type NamespacesInstancesItemsGetResponseNextAction = "INDEX" | "DELETE";
-export type NamespacesInstancesItemsGetResponseStatus =
+export type GetNamespaceInstanceItemResponseNextAction = "INDEX" | "DELETE";
+export type GetNamespaceInstanceItemResponseStatus =
   | "queued"
   | "running"
   | "completed"
   | "error"
   | "skipped"
   | "outdated";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetNamespaceInstanceItemResponse {
-  id: string;
   checksum: string;
-  chunksCount: number;
+  chunksCount: number | null;
   createdAt: string;
-  fileSize: number;
+  error?: string | null | undefined;
+  fileSize: number | null;
+  id: string;
   key: string;
   lastSeenAt: string;
   /** Built-in, configured filterable, and retained source metadata for the item. */
-  metadata: NamespacesInstancesItemsGetResponseMetadataMap;
+  metadata: GetNamespaceInstanceItemResponseMetadataMap | null;
   namespace: string;
-  nextAction: NamespacesInstancesItemsGetResponseNextAction;
+  nextAction: GetNamespaceInstanceItemResponseNextAction | null;
   /** Identifies which data source this item belongs to. "builtin" for uploaded files, "{type}:{source}" for external sources, null for legacy items. */
-  sourceId: string;
-  status: NamespacesInstancesItemsGetResponseStatus;
-  error?: string | null | undefined;
+  sourceId: string | null;
+  status: GetNamespaceInstanceItemResponseStatus;
 }
 export interface GetNamespaceInstanceJobRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   jobId: string;
 }
-export type NamespacesInstancesJobsGetResponseSource = "user" | "schedule";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetNamespaceInstanceJobResponseSource = "user" | "schedule";
 export interface GetNamespaceInstanceJobResponse {
-  id: string;
-  source: NamespacesInstancesJobsGetResponseSource;
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: GetNamespaceInstanceJobResponseSource;
   startedAt?: string | null | undefined;
 }
 export interface ListInstanceJobsRequest {
@@ -3071,295 +3414,355 @@ export interface ListInstanceJobsRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export type InstancesJobsListResultItemSource = "user" | "schedule";
-export interface InstancesJobsListResultItem {
-  id: string;
-  source: InstancesJobsListResultItemSource;
+export type ListInstanceJobsResponseBodyItemSource = "user" | "schedule";
+export interface ListInstanceJobsResponseBodyItem {
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: ListInstanceJobsResponseBodyItemSource;
   startedAt?: string | null | undefined;
 }
-export type InstancesJobsListResultList = Array<InstancesJobsListResultItem>;
+export type ListInstanceJobsResponseBodyList = Array<ListInstanceJobsResponseBodyItem>;
 export interface ListInstanceJobsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InstancesJobsListResultList;
+  result: ListInstanceJobsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type InstancesListRequestOrderBy = "created_at";
-export type InstancesListRequestOrderByDirection = "asc" | "desc";
+/** Field to order results by. */
+export type ListInstancesRequestOrderBy = "created_at";
+/** Order direction. */
+export type ListInstancesRequestOrderByDirection = "asc" | "desc";
 export interface ListInstancesRequest {
   accountId: string;
-  /** Return only instances with this exact Search for Agents hostname (case-insensitive). */
-  hostname?: string | undefined;
-  /** Return only instances in this namespace. */
-  namespace?: string | undefined;
-  /** Field to order results by. */
-  orderBy?: InstancesListRequestOrderBy | (string & {}) | undefined;
-  /** Order direction. */
-  orderByDirection?: InstancesListRequestOrderByDirection | (string & {}) | undefined;
   /** Page number (1-indexed). */
   page?: number | undefined;
   /** Number of results per page. */
   perPage?: number | undefined;
   /** Filter instances whose id contains this string (case-insensitive). */
   search?: string | undefined;
+  /** Return only instances with this exact Search for Agents hostname (case-insensitive). */
+  hostname?: string | undefined;
+  /** Return only instances in this namespace. */
+  namespace?: string | undefined;
+  /** Field to order results by. */
+  orderBy?: ListInstancesRequestOrderBy | (string & {}) | undefined;
+  /** Order direction. */
+  orderByDirection?: ListInstancesRequestOrderByDirection | (string & {}) | undefined;
 }
-export type InstancesListResultItemCacheThreshold =
+export type ListInstancesResponseBodyItemCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesListResultItemCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesListResultItemCustomMetadataItemDataType =
+export type ListInstancesResponseBodyItemCacheTtlCase0 = 600;
+export type ListInstancesResponseBodyItemCacheTtlCase1 = 1800;
+export type ListInstancesResponseBodyItemCacheTtlCase2 = 3600;
+export type ListInstancesResponseBodyItemCacheTtlCase3 = 7200;
+export type ListInstancesResponseBodyItemCacheTtlCase4 = 21600;
+export type ListInstancesResponseBodyItemCacheTtlCase5 = 43200;
+export type ListInstancesResponseBodyItemCacheTtlCase6 = 86400;
+export type ListInstancesResponseBodyItemCacheTtlCase7 = 172800;
+export type ListInstancesResponseBodyItemCacheTtlCase8 = 259200;
+export type ListInstancesResponseBodyItemCacheTtlCase9 = 518400;
+export type ListInstancesResponseBodyItemCacheTtl =
+  | ListInstancesResponseBodyItemCacheTtlCase0
+  | ListInstancesResponseBodyItemCacheTtlCase1
+  | ListInstancesResponseBodyItemCacheTtlCase2
+  | ListInstancesResponseBodyItemCacheTtlCase3
+  | ListInstancesResponseBodyItemCacheTtlCase4
+  | ListInstancesResponseBodyItemCacheTtlCase5
+  | ListInstancesResponseBodyItemCacheTtlCase6
+  | ListInstancesResponseBodyItemCacheTtlCase7
+  | ListInstancesResponseBodyItemCacheTtlCase8
+  | ListInstancesResponseBodyItemCacheTtlCase9;
+export type ListInstancesResponseBodyItemCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesListResultItemCustomMetadataItem {
-  dataType: InstancesListResultItemCustomMetadataItemDataType;
+export interface ListInstancesResponseBodyItemCustomMetadataItem {
+  dataType: ListInstancesResponseBodyItemCustomMetadataItemDataType;
   fieldName: string;
 }
-export type InstancesListResultItemCustomMetadataList =
-  Array<InstancesListResultItemCustomMetadataItem>;
-export type InstancesListResultItemFusionMethod = "max" | "rrf";
-export interface InstancesListResultItemIndexMethod {
+export type ListInstancesResponseBodyItemCustomMetadataList =
+  Array<ListInstancesResponseBodyItemCustomMetadataItem>;
+export type ListInstancesResponseBodyItemFusionMethod = "max" | "rrf";
+export interface ListInstancesResponseBodyItemIndexMethod {
   keyword: boolean;
   vector: boolean;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesListResultItemIndexingOptions {
+export type ListInstancesResponseBodyItemIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface ListInstancesResponseBodyItemIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
-  keywordTokenizer?: InstancesListResultItemIndexingOptionsKeywordTokenizer | null | undefined;
+  keywordTokenizer?:
+    | ListInstancesResponseBodyItemIndexingOptionsKeywordTokenizer
+    | null
+    | undefined;
   useOcr?: boolean | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesListResultItemMetadataCreatedFromEmdashPlugin {
-  type: InstancesListResultItemMetadataCreatedFromEmdashPluginType;
+export type ListInstancesResponseBodyItemMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface ListInstancesResponseBodyItemMetadataCreatedFromEmdashPlugin {
+  type: ListInstancesResponseBodyItemMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesListResultItemMetadata {
+export interface ListInstancesResponseBodyItemMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | InstancesListResultItemMetadataCreatedFromEmdashPlugin
+    | ListInstancesResponseBodyItemMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export interface InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint {
+export type ListInstancesResponseBodyItemPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export interface ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint {
   disabled?: boolean | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemPublicEndpointParamsCustomDomainsList = Array<string>;
-export interface InstancesListResultItemPublicEndpointParamsMcp {
+export type ListInstancesResponseBodyItemPublicEndpointParamsCustomDomainsList = Array<string>;
+export interface ListInstancesResponseBodyItemPublicEndpointParamsMcp {
   description?: string | null | undefined;
   disabled?: boolean | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesListResultItemPublicEndpointParamsRateLimit {
+export type ListInstancesResponseBodyItemPublicEndpointParamsRateLimitTechnique =
+  | "fixed"
+  | "sliding";
+export interface ListInstancesResponseBodyItemPublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: InstancesListResultItemPublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?:
+    | ListInstancesResponseBodyItemPublicEndpointParamsRateLimitTechnique
+    | null
+    | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemPublicEndpointParamsSearchEndpoint =
-  InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint;
-export interface InstancesListResultItemPublicEndpointParams {
+export type ListInstancesResponseBodyItemPublicEndpointParamsSearchEndpoint =
+  ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint;
+export interface ListInstancesResponseBodyItemPublicEndpointParams {
   authorizedHosts?:
-    | InstancesListResultItemPublicEndpointParamsAuthorizedHostsList
+    | ListInstancesResponseBodyItemPublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint
+    | ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
-  customDomains?: InstancesListResultItemPublicEndpointParamsCustomDomainsList | null | undefined;
+  customDomains?:
+    | ListInstancesResponseBodyItemPublicEndpointParamsCustomDomainsList
+    | null
+    | undefined;
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesListResultItemPublicEndpointParamsMcp | null | undefined;
-  rateLimit?: InstancesListResultItemPublicEndpointParamsRateLimit | null | undefined;
+  mcp?: ListInstancesResponseBodyItemPublicEndpointParamsMcp | null | undefined;
+  rateLimit?: ListInstancesResponseBodyItemPublicEndpointParamsRateLimit | null | undefined;
   searchEndpoint?:
-    | InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint
+    | ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemRetrievalOptionsBoostByItemDataType =
+export type ListInstancesResponseBodyItemRetrievalOptionsBoostByItemDataType =
   | "number"
   | "datetime"
   | "text"
   | "boolean";
-export type InstancesListResultItemRetrievalOptionsBoostByItemDirection =
+export type ListInstancesResponseBodyItemRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesListResultItemRetrievalOptionsBoostByItem {
+export interface ListInstancesResponseBodyItemRetrievalOptionsBoostByItem {
+  dataType?: ListInstancesResponseBodyItemRetrievalOptionsBoostByItemDataType | null | undefined;
+  direction?: ListInstancesResponseBodyItemRetrievalOptionsBoostByItemDirection | null | undefined;
   field: string;
-  dataType?: InstancesListResultItemRetrievalOptionsBoostByItemDataType | null | undefined;
-  direction?: InstancesListResultItemRetrievalOptionsBoostByItemDirection | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemRetrievalOptionsBoostByList =
-  Array<InstancesListResultItemRetrievalOptionsBoostByItem>;
-export type InstancesListResultItemRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesListResultItemRetrievalOptions {
-  boostBy?: InstancesListResultItemRetrievalOptionsBoostByList | null | undefined;
-  keywordMatchMode?: InstancesListResultItemRetrievalOptionsKeywordMatchMode | null | undefined;
+export type ListInstancesResponseBodyItemRetrievalOptionsBoostByList =
+  Array<ListInstancesResponseBodyItemRetrievalOptionsBoostByItem>;
+export type ListInstancesResponseBodyItemRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface ListInstancesResponseBodyItemRetrievalOptions {
+  boostBy?: ListInstancesResponseBodyItemRetrievalOptionsBoostByList | null | undefined;
+  keywordMatchMode?:
+    | ListInstancesResponseBodyItemRetrievalOptionsKeywordMatchMode
+    | null
+    | undefined;
+  [key: string]: unknown;
 }
-export interface InstancesListResultItemSourceParamsD1 {
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. */
+export type ListInstancesResponseBodyItemSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** D1 source configuration of a d1 instance. */
+export interface ListInstancesResponseBodyItemSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query?: string | null | undefined;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
   template?: string | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemSourceParamsExcludeItemsList = Array<string>;
-export type InstancesListResultItemSourceParamsIncludeItemsList = Array<string>;
-export type InstancesListResultItemSourceParamsWebCrawlerDiscoverOptionsSource =
+export type ListInstancesResponseBodyItemSourceParamsExcludeItemsList = Array<string>;
+export type ListInstancesResponseBodyItemSourceParamsIncludeItemsList = Array<string>;
+export type ListInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesListResultItemSourceParamsWebCrawlerDiscoverOptions {
+export interface ListInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptions {
   depth?: number | null | undefined;
   includeExternalLinks?: boolean | null | undefined;
   includeSubdomains?: boolean | null | undefined;
   /** Maximum number of pages to crawl. New values have a maximum of 100000; instances configured before that cap may report a higher stored value, which the crawler clamps at run time. */
   limit?: number | null | undefined;
   maxAge?: number | null | undefined;
-  source?: InstancesListResultItemSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
+  source?:
+    | ListInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptionsSource
+    | null
+    | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+export type ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export interface InstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorItem {
+export interface ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorItem {
   path: string;
   selector: string;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesListResultItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+export type ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesListResultItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+export type ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesListResultItemSourceParamsWebCrawlerParseOptions {
+export interface ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptions {
   browserRenderingWaitUntil?:
-    | InstancesListResultItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   contentSelector?:
-    | InstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   includeHeaders?:
-    | InstancesListResultItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   specificSitemaps?:
-    | InstancesListResultItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface InstancesListResultItemSourceParamsWebCrawler {
-  discoverOptions?: InstancesListResultItemSourceParamsWebCrawlerDiscoverOptions | null | undefined;
-  parseOptions?: InstancesListResultItemSourceParamsWebCrawlerParseOptions | null | undefined;
-  parseType?: InstancesListResultItemSourceParamsWebCrawlerParseType | null | undefined;
+export type ListInstancesResponseBodyItemSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface ListInstancesResponseBodyItemSourceParamsWebCrawler {
+  discoverOptions?:
+    | ListInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptions
+    | null
+    | undefined;
+  parseOptions?: ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptions | null | undefined;
+  parseType?: ListInstancesResponseBodyItemSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
+  [key: string]: unknown;
 }
-export interface InstancesListResultItemSourceParams {
+export interface ListInstancesResponseBodyItemSourceParams {
   /** D1 source configuration of a d1 instance. */
-  d1?: InstancesListResultItemSourceParamsD1 | null | undefined;
-  excludeItems?: InstancesListResultItemSourceParamsExcludeItemsList | null | undefined;
-  includeItems?: InstancesListResultItemSourceParamsIncludeItemsList | null | undefined;
+  d1?: ListInstancesResponseBodyItemSourceParamsD1 | null | undefined;
+  excludeItems?: ListInstancesResponseBodyItemSourceParamsExcludeItemsList | null | undefined;
+  includeItems?: ListInstancesResponseBodyItemSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: InstancesListResultItemSourceParamsWebCrawler | null | undefined;
+  webCrawler?: ListInstancesResponseBodyItemSourceParamsWebCrawler | null | undefined;
+  [key: string]: unknown;
 }
-export type InstancesListResultItemSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type InstancesListResultItemType = "r2" | "web-crawler" | "d1";
-export interface InstancesListResultItem {
-  id: string;
-  aiGatewayId: string;
-  aiSearchModel: string;
+export type ListInstancesResponseBodyItemSyncIntervalCase0 = 900;
+export type ListInstancesResponseBodyItemSyncIntervalCase1 = 1800;
+export type ListInstancesResponseBodyItemSyncIntervalCase2 = 3600;
+export type ListInstancesResponseBodyItemSyncIntervalCase3 = 7200;
+export type ListInstancesResponseBodyItemSyncIntervalCase4 = 14400;
+export type ListInstancesResponseBodyItemSyncIntervalCase5 = 21600;
+export type ListInstancesResponseBodyItemSyncIntervalCase6 = 43200;
+export type ListInstancesResponseBodyItemSyncIntervalCase7 = 86400;
+export type ListInstancesResponseBodyItemSyncInterval =
+  | ListInstancesResponseBodyItemSyncIntervalCase0
+  | ListInstancesResponseBodyItemSyncIntervalCase1
+  | ListInstancesResponseBodyItemSyncIntervalCase2
+  | ListInstancesResponseBodyItemSyncIntervalCase3
+  | ListInstancesResponseBodyItemSyncIntervalCase4
+  | ListInstancesResponseBodyItemSyncIntervalCase5
+  | ListInstancesResponseBodyItemSyncIntervalCase6
+  | ListInstancesResponseBodyItemSyncIntervalCase7;
+export type ListInstancesResponseBodyItemType = "r2" | "web-crawler" | "d1";
+export interface ListInstancesResponseBodyItem {
+  aiGatewayId: string | null;
+  aiSearchModel: string | null;
   cache: boolean;
-  cacheThreshold: InstancesListResultItemCacheThreshold;
-  cacheTtl: InstancesListResultItemCacheTtl;
+  cacheThreshold: ListInstancesResponseBodyItemCacheThreshold | null;
+  cacheTtl: ListInstancesResponseBodyItemCacheTtl;
   chunk: boolean;
-  chunkOverlap: number;
-  chunkSize: number;
+  chunkOverlap: number | null;
+  chunkSize: number | null;
   createdAt: string;
-  createdBy: string;
-  customMetadata: InstancesListResultItemCustomMetadataList;
-  embeddingModel: string;
+  createdBy: string | null;
+  customMetadata: ListInstancesResponseBodyItemCustomMetadataList | null;
+  embeddingModel: string | null;
   enable: boolean;
   engineVersion: number;
-  fusionMethod: InstancesListResultItemFusionMethod;
+  fusionMethod: ListInstancesResponseBodyItemFusionMethod;
   hybridSearchEnabled: boolean;
-  indexMethod: InstancesListResultItemIndexMethod;
-  indexingOptions: InstancesListResultItemIndexingOptions;
-  lastActivity: string;
-  maxNumResults: number;
-  metadata: InstancesListResultItemMetadata;
+  id: string;
+  indexMethod: ListInstancesResponseBodyItemIndexMethod;
+  indexingOptions: ListInstancesResponseBodyItemIndexingOptions | null;
+  lastActivity: string | null;
+  maxNumResults: number | null;
+  metadata: ListInstancesResponseBodyItemMetadata | null;
   modifiedAt: string;
-  modifiedBy: string;
+  modifiedBy: string | null;
   namespace: string;
   paused: boolean;
-  publicEndpointId: string;
-  publicEndpointParams: InstancesListResultItemPublicEndpointParams;
+  publicEndpointId: string | null;
+  publicEndpointParams: ListInstancesResponseBodyItemPublicEndpointParams | null;
   reranking: boolean;
-  rerankingModel: string;
-  retrievalOptions: InstancesListResultItemRetrievalOptions;
-  rewriteModel: string;
+  rerankingModel: string | null;
+  retrievalOptions: ListInstancesResponseBodyItemRetrievalOptions | null;
+  rewriteModel: string | null;
   rewriteQuery: boolean;
-  scoreThreshold: number;
-  source: string;
-  sourceParams: InstancesListResultItemSourceParams;
+  scoreThreshold: number | null;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
+  source: string | null;
+  sourceParams: ListInstancesResponseBodyItemSourceParams | null;
   status: string;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
   summarization: boolean;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
-  summarizationModel: string;
-  syncInterval: InstancesListResultItemSyncInterval;
-  systemPromptAiSearch: string;
+  summarizationModel: string | null;
+  syncInterval: ListInstancesResponseBodyItemSyncInterval;
+  systemPromptAiSearch: string | null;
   /** Deprecated and has no effect. Use indexing_options.file_summary instead. */
-  systemPromptIndexSummarization: string;
-  systemPromptRewriteQuery: string;
-  tokenId: string;
-  type: InstancesListResultItemType;
+  systemPromptIndexSummarization: string | null;
+  systemPromptRewriteQuery: string | null;
+  tokenId: string | null;
+  type: ListInstancesResponseBodyItemType | null;
 }
-export type InstancesListResultList = Array<InstancesListResultItem>;
+export type ListInstancesResponseBodyList = Array<ListInstancesResponseBodyItem>;
 export interface ListInstancesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InstancesListResultList;
+  result: ListInstancesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type NamespacesInstancesItemsListRequestSortBy = "status" | "modified_at";
-export type NamespacesInstancesItemsListRequestStatus =
+/** Sort order for items. "status" (default) sorts items according to status priority, then last_seen_at. "modified_at" sorts items according to file modification time (most recent first), falling back to created_at. */
+export type ListNamespaceInstanceItemsRequestSortBy = "status" | "modified_at";
+export type ListNamespaceInstanceItemsRequestStatus =
   | "queued"
   | "running"
   | "completed"
@@ -3368,238 +3771,273 @@ export type NamespacesInstancesItemsListRequestStatus =
   | "outdated";
 export interface ListNamespaceInstanceItemsRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
-  /** Return only the item with this unique ID. Returns at most one item. */
-  itemId?: string | undefined;
-  /** Return only items with this exact key (object key / filename). Each key is unique within a source, so combine with `source` to disambiguate across data sources. */
-  key?: string | undefined;
-  /** JSON-encoded metadata filter using Vectorize filter syntax. Examples: {"folder":"reports/"}, {"timestamp":{"$gte":1700000000000}}, {"folder":{"$in":["docs/","reports/"]}}. */
-  metadataFilter?: string | undefined;
   page?: number | undefined;
   perPage?: number | undefined;
   search?: string | undefined;
   /** Sort order for items. "status" (default) sorts items according to status priority, then last_seen_at. "modified_at" sorts items according to file modification time (most recent first), falling back to created_at. */
-  sortBy?: NamespacesInstancesItemsListRequestSortBy | (string & {}) | undefined;
-  /** Return only items with this source_id. Use "builtin" for uploaded files, or a source identifier like "web-crawler: https://example.com". */
+  sortBy?: ListNamespaceInstanceItemsRequestSortBy | (string & {}) | undefined;
+  status?: ListNamespaceInstanceItemsRequestStatus | (string & {}) | undefined;
+  /** Return only items with this source_id. Use "builtin" for uploaded files, or a source identifier like "web-crawler:https://example.com". */
   source?: string | undefined;
-  status?: NamespacesInstancesItemsListRequestStatus | (string & {}) | undefined;
+  /** JSON-encoded metadata filter using Vectorize filter syntax. Examples: {"folder":"reports/"}, {"timestamp":{"$gte":1700000000000}}, {"folder":{"$in":["docs/","reports/"]}}. */
+  metadataFilter?: string | undefined;
+  /** Return only the item with this unique ID. Returns at most one item. */
+  itemId?: string | undefined;
+  /** Return only items with this exact key (object key / filename). Each key is unique within a source, so combine with `source` to disambiguate across data sources. */
+  key?: string | undefined;
 }
-export type NamespacesInstancesItemsListResultItemMetadataValue = string | number | boolean;
-export type NamespacesInstancesItemsListResultItemMetadataMap = {
-  [key: string]: NamespacesInstancesItemsListResultItemMetadataValue | undefined;
+export type ListNamespaceInstanceItemsResponseBodyItemMetadataValue = string | number | boolean;
+/** Built-in, configured filterable, and retained source metadata for the item. */
+export type ListNamespaceInstanceItemsResponseBodyItemMetadataMap = {
+  [key: string]: ListNamespaceInstanceItemsResponseBodyItemMetadataValue | undefined;
 };
-export type NamespacesInstancesItemsListResultItemNextAction = "INDEX" | "DELETE";
-export type NamespacesInstancesItemsListResultItemStatus =
+export type ListNamespaceInstanceItemsResponseBodyItemNextAction = "INDEX" | "DELETE";
+export type ListNamespaceInstanceItemsResponseBodyItemStatus =
   | "queued"
   | "running"
   | "completed"
   | "error"
   | "skipped"
   | "outdated";
-export interface NamespacesInstancesItemsListResultItem {
-  id: string;
+export interface ListNamespaceInstanceItemsResponseBodyItem {
   checksum: string;
-  chunksCount: number;
+  chunksCount: number | null;
   createdAt: string;
-  fileSize: number;
+  error?: string | null | undefined;
+  fileSize: number | null;
+  id: string;
   key: string;
   lastSeenAt: string;
   /** Built-in, configured filterable, and retained source metadata for the item. */
-  metadata: NamespacesInstancesItemsListResultItemMetadataMap;
+  metadata: ListNamespaceInstanceItemsResponseBodyItemMetadataMap | null;
   namespace: string;
-  nextAction: NamespacesInstancesItemsListResultItemNextAction;
+  nextAction: ListNamespaceInstanceItemsResponseBodyItemNextAction | null;
   /** Identifies which data source this item belongs to. "builtin" for uploaded files, "{type}:{source}" for external sources, null for legacy items. */
-  sourceId: string;
-  status: NamespacesInstancesItemsListResultItemStatus;
-  error?: string | null | undefined;
+  sourceId: string | null;
+  status: ListNamespaceInstanceItemsResponseBodyItemStatus;
 }
-export type NamespacesInstancesItemsListResultList = Array<NamespacesInstancesItemsListResultItem>;
+export type ListNamespaceInstanceItemsResponseBodyList =
+  Array<ListNamespaceInstanceItemsResponseBodyItem>;
 export interface ListNamespaceInstanceItemsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesInstancesItemsListResultList;
+  result: ListNamespaceInstanceItemsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListNamespaceInstanceJobsRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export type NamespacesInstancesJobsListResultItemSource = "user" | "schedule";
-export interface NamespacesInstancesJobsListResultItem {
-  id: string;
-  source: NamespacesInstancesJobsListResultItemSource;
+export type ListNamespaceInstanceJobsResponseBodyItemSource = "user" | "schedule";
+export interface ListNamespaceInstanceJobsResponseBodyItem {
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: ListNamespaceInstanceJobsResponseBodyItemSource;
   startedAt?: string | null | undefined;
 }
-export type NamespacesInstancesJobsListResultList = Array<NamespacesInstancesJobsListResultItem>;
+export type ListNamespaceInstanceJobsResponseBodyList =
+  Array<ListNamespaceInstanceJobsResponseBodyItem>;
 export interface ListNamespaceInstanceJobsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesInstancesJobsListResultList;
+  result: ListNamespaceInstanceJobsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type NamespacesInstancesListRequestOrderBy = "created_at";
-export type NamespacesInstancesListRequestOrderByDirection = "asc" | "desc";
+/** Field to order results by. */
+export type ListNamespaceInstancesRequestOrderBy = "created_at";
+/** Order direction. */
+export type ListNamespaceInstancesRequestOrderByDirection = "asc" | "desc";
 export interface ListNamespaceInstancesRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
-  /** Return only instances with this exact Search for Agents hostname (case-insensitive). */
-  hostname?: string | undefined;
-  /** Field to order results by. */
-  orderBy?: NamespacesInstancesListRequestOrderBy | (string & {}) | undefined;
-  /** Order direction. */
-  orderByDirection?: NamespacesInstancesListRequestOrderByDirection | (string & {}) | undefined;
   /** Page number (1-indexed). */
   page?: number | undefined;
   /** Number of results per page. */
   perPage?: number | undefined;
   /** Filter instances whose id contains this string (case-insensitive). */
   search?: string | undefined;
+  /** Return only instances with this exact Search for Agents hostname (case-insensitive). */
+  hostname?: string | undefined;
+  /** Field to order results by. */
+  orderBy?: ListNamespaceInstancesRequestOrderBy | (string & {}) | undefined;
+  /** Order direction. */
+  orderByDirection?: ListNamespaceInstancesRequestOrderByDirection | (string & {}) | undefined;
 }
-export type NamespacesInstancesListResultItemCacheThreshold =
+export type ListNamespaceInstancesResponseBodyItemCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesListResultItemCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesListResultItemCustomMetadataItemDataType =
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase0 = 600;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase1 = 1800;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase2 = 3600;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase3 = 7200;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase4 = 21600;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase5 = 43200;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase6 = 86400;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase7 = 172800;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase8 = 259200;
+export type ListNamespaceInstancesResponseBodyItemCacheTtlCase9 = 518400;
+export type ListNamespaceInstancesResponseBodyItemCacheTtl =
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase0
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase1
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase2
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase3
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase4
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase5
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase6
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase7
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase8
+  | ListNamespaceInstancesResponseBodyItemCacheTtlCase9;
+export type ListNamespaceInstancesResponseBodyItemCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesListResultItemCustomMetadataItem {
-  dataType: NamespacesInstancesListResultItemCustomMetadataItemDataType;
+export interface ListNamespaceInstancesResponseBodyItemCustomMetadataItem {
+  dataType: ListNamespaceInstancesResponseBodyItemCustomMetadataItemDataType;
   fieldName: string;
 }
-export type NamespacesInstancesListResultItemCustomMetadataList =
-  Array<NamespacesInstancesListResultItemCustomMetadataItem>;
-export type NamespacesInstancesListResultItemFusionMethod = "max" | "rrf";
-export type NamespacesInstancesListResultItemIndexMethod = InstancesListResultItemIndexMethod;
-export type NamespacesInstancesListResultItemIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesListResultItemIndexingOptions {
+export type ListNamespaceInstancesResponseBodyItemCustomMetadataList =
+  Array<ListNamespaceInstancesResponseBodyItemCustomMetadataItem>;
+export type ListNamespaceInstancesResponseBodyItemFusionMethod = "max" | "rrf";
+export type ListNamespaceInstancesResponseBodyItemIndexMethod =
+  ListInstancesResponseBodyItemIndexMethod;
+export type ListNamespaceInstancesResponseBodyItemIndexingOptionsKeywordTokenizer =
+  | "porter"
+  | "trigram";
+export interface ListNamespaceInstancesResponseBodyItemIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   keywordTokenizer?:
-    | NamespacesInstancesListResultItemIndexingOptionsKeywordTokenizer
+    | ListNamespaceInstancesResponseBodyItemIndexingOptionsKeywordTokenizer
     | null
     | undefined;
   useOcr?: boolean | null | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemMetadataCreatedFromEmdashPluginType =
+export type ListNamespaceInstancesResponseBodyItemMetadataCreatedFromEmdashPluginType =
   | "native"
   | "rest";
-export interface NamespacesInstancesListResultItemMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesListResultItemMetadataCreatedFromEmdashPluginType;
+export interface ListNamespaceInstancesResponseBodyItemMetadataCreatedFromEmdashPlugin {
+  type: ListNamespaceInstancesResponseBodyItemMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesListResultItemMetadata {
+export interface ListNamespaceInstancesResponseBodyItemMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesListResultItemMetadataCreatedFromEmdashPlugin
+    | ListNamespaceInstancesResponseBodyItemMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemPublicEndpointParamsAuthorizedHostsList =
+export type ListNamespaceInstancesResponseBodyItemPublicEndpointParamsAuthorizedHostsList =
   Array<string>;
-export type NamespacesInstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesListResultItemPublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesListResultItemPublicEndpointParamsMcp =
-  InstancesListResultItemPublicEndpointParamsMcp;
-export type NamespacesInstancesListResultItemPublicEndpointParamsRateLimitTechnique =
+export type ListNamespaceInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint =
+  ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint;
+export type ListNamespaceInstancesResponseBodyItemPublicEndpointParamsCustomDomainsList =
+  Array<string>;
+export type ListNamespaceInstancesResponseBodyItemPublicEndpointParamsMcp =
+  ListInstancesResponseBodyItemPublicEndpointParamsMcp;
+export type ListNamespaceInstancesResponseBodyItemPublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesListResultItemPublicEndpointParamsRateLimit {
+export interface ListNamespaceInstancesResponseBodyItemPublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
   technique?:
-    | NamespacesInstancesListResultItemPublicEndpointParamsRateLimitTechnique
+    | ListNamespaceInstancesResponseBodyItemPublicEndpointParamsRateLimitTechnique
     | null
     | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemPublicEndpointParamsSearchEndpoint =
-  InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint;
-export interface NamespacesInstancesListResultItemPublicEndpointParams {
+export type ListNamespaceInstancesResponseBodyItemPublicEndpointParamsSearchEndpoint =
+  ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint;
+export interface ListNamespaceInstancesResponseBodyItemPublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesListResultItemPublicEndpointParamsAuthorizedHostsList
+    | ListNamespaceInstancesResponseBodyItemPublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint
+    | ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   customDomains?:
-    | NamespacesInstancesListResultItemPublicEndpointParamsCustomDomainsList
+    | ListNamespaceInstancesResponseBodyItemPublicEndpointParamsCustomDomainsList
     | null
     | undefined;
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesListResultItemPublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesInstancesListResultItemPublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?:
-    | InstancesListResultItemPublicEndpointParamsChatCompletionsEndpoint
+  mcp?: ListInstancesResponseBodyItemPublicEndpointParamsMcp | null | undefined;
+  rateLimit?:
+    | ListNamespaceInstancesResponseBodyItemPublicEndpointParamsRateLimit
     | null
     | undefined;
+  searchEndpoint?:
+    | ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint
+    | null
+    | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemRetrievalOptionsBoostByItemDataType =
+export type ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByItemDataType =
   | "number"
   | "datetime"
   | "text"
   | "boolean";
-export type NamespacesInstancesListResultItemRetrievalOptionsBoostByItemDirection =
+export type ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesListResultItemRetrievalOptionsBoostByItem {
-  field: string;
+export interface ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByItem {
   dataType?:
-    | NamespacesInstancesListResultItemRetrievalOptionsBoostByItemDataType
+    | ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByItemDataType
     | null
     | undefined;
   direction?:
-    | NamespacesInstancesListResultItemRetrievalOptionsBoostByItemDirection
+    | ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByItemDirection
     | null
     | undefined;
+  field: string;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesListResultItemRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesListResultItemRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesListResultItemRetrievalOptions {
-  boostBy?: NamespacesInstancesListResultItemRetrievalOptionsBoostByList | null | undefined;
+export type ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByList =
+  Array<ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByItem>;
+export type ListNamespaceInstancesResponseBodyItemRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface ListNamespaceInstancesResponseBodyItemRetrievalOptions {
+  boostBy?: ListNamespaceInstancesResponseBodyItemRetrievalOptionsBoostByList | null | undefined;
   keywordMatchMode?:
-    | NamespacesInstancesListResultItemRetrievalOptionsKeywordMatchMode
+    | ListNamespaceInstancesResponseBodyItemRetrievalOptionsKeywordMatchMode
     | null
     | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemSourceParamsD1 = InstancesListResultItemSourceParamsD1;
-export type NamespacesInstancesListResultItemSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesListResultItemSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerDiscoverOptionsSource =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. */
+export type ListNamespaceInstancesResponseBodyItemSearchForAgents =
+  CreateInstanceResponseSearchForAgents;
+/** D1 source configuration of a d1 instance. */
+export type ListNamespaceInstancesResponseBodyItemSourceParamsD1 =
+  ListInstancesResponseBodyItemSourceParamsD1;
+export type ListNamespaceInstancesResponseBodyItemSourceParamsExcludeItemsList = Array<string>;
+export type ListNamespaceInstancesResponseBodyItemSourceParamsIncludeItemsList = Array<string>;
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesListResultItemSourceParamsWebCrawlerDiscoverOptions {
+export interface ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptions {
   depth?: number | null | undefined;
   includeExternalLinks?: boolean | null | undefined;
   includeSubdomains?: boolean | null | undefined;
@@ -3607,133 +4045,154 @@ export interface NamespacesInstancesListResultItemSourceParamsWebCrawlerDiscover
   limit?: number | null | undefined;
   maxAge?: number | null | undefined;
   source?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerDiscoverOptionsSource
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptionsSource
     | null
     | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
-  [key: string]: string | undefined;
-};
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap =
+  { [key: string]: string | undefined };
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptions {
+export interface ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptions {
   browserRenderingWaitUntil?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   contentSelector?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   includeHeaders?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   specificSitemaps?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemSourceParamsWebCrawlerParseType =
+export type ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseType =
   | "sitemap"
   | "discover";
-export interface NamespacesInstancesListResultItemSourceParamsWebCrawler {
+export interface ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawler {
   discoverOptions?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerDiscoverOptions
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptions
     | null
     | undefined;
   parseOptions?:
-    | NamespacesInstancesListResultItemSourceParamsWebCrawlerParseOptions
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseOptions
     | null
     | undefined;
-  parseType?: NamespacesInstancesListResultItemSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?:
+    | ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawlerParseType
+    | null
+    | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesListResultItemSourceParams {
+export interface ListNamespaceInstancesResponseBodyItemSourceParams {
   /** D1 source configuration of a d1 instance. */
-  d1?: InstancesListResultItemSourceParamsD1 | null | undefined;
-  excludeItems?: NamespacesInstancesListResultItemSourceParamsExcludeItemsList | null | undefined;
-  includeItems?: NamespacesInstancesListResultItemSourceParamsIncludeItemsList | null | undefined;
+  d1?: ListInstancesResponseBodyItemSourceParamsD1 | null | undefined;
+  excludeItems?:
+    | ListNamespaceInstancesResponseBodyItemSourceParamsExcludeItemsList
+    | null
+    | undefined;
+  includeItems?:
+    | ListNamespaceInstancesResponseBodyItemSourceParamsIncludeItemsList
+    | null
+    | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: NamespacesInstancesListResultItemSourceParamsWebCrawler | null | undefined;
+  webCrawler?: ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawler | null | undefined;
+  [key: string]: unknown;
 }
-export type NamespacesInstancesListResultItemSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type NamespacesInstancesListResultItemType = "r2" | "web-crawler" | "d1";
-export interface NamespacesInstancesListResultItem {
-  id: string;
-  aiGatewayId: string;
-  aiSearchModel: string;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase0 = 900;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase1 = 1800;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase2 = 3600;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase3 = 7200;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase4 = 14400;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase5 = 21600;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase6 = 43200;
+export type ListNamespaceInstancesResponseBodyItemSyncIntervalCase7 = 86400;
+export type ListNamespaceInstancesResponseBodyItemSyncInterval =
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase0
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase1
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase2
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase3
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase4
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase5
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase6
+  | ListNamespaceInstancesResponseBodyItemSyncIntervalCase7;
+export type ListNamespaceInstancesResponseBodyItemType = "r2" | "web-crawler" | "d1";
+export interface ListNamespaceInstancesResponseBodyItem {
+  aiGatewayId: string | null;
+  aiSearchModel: string | null;
   cache: boolean;
-  cacheThreshold: NamespacesInstancesListResultItemCacheThreshold;
-  cacheTtl: NamespacesInstancesListResultItemCacheTtl;
+  cacheThreshold: ListNamespaceInstancesResponseBodyItemCacheThreshold | null;
+  cacheTtl: ListNamespaceInstancesResponseBodyItemCacheTtl;
   chunk: boolean;
-  chunkOverlap: number;
-  chunkSize: number;
+  chunkOverlap: number | null;
+  chunkSize: number | null;
   createdAt: string;
-  createdBy: string;
-  customMetadata: NamespacesInstancesListResultItemCustomMetadataList;
-  embeddingModel: string;
+  createdBy: string | null;
+  customMetadata: ListNamespaceInstancesResponseBodyItemCustomMetadataList | null;
+  embeddingModel: string | null;
   enable: boolean;
   engineVersion: number;
-  fusionMethod: NamespacesInstancesListResultItemFusionMethod;
+  fusionMethod: ListNamespaceInstancesResponseBodyItemFusionMethod;
   hybridSearchEnabled: boolean;
-  indexMethod: InstancesListResultItemIndexMethod;
-  indexingOptions: NamespacesInstancesListResultItemIndexingOptions;
-  lastActivity: string;
-  maxNumResults: number;
-  metadata: NamespacesInstancesListResultItemMetadata;
+  id: string;
+  indexMethod: ListInstancesResponseBodyItemIndexMethod;
+  indexingOptions: ListNamespaceInstancesResponseBodyItemIndexingOptions | null;
+  lastActivity: string | null;
+  maxNumResults: number | null;
+  metadata: ListNamespaceInstancesResponseBodyItemMetadata | null;
   modifiedAt: string;
-  modifiedBy: string;
+  modifiedBy: string | null;
   namespace: string;
   paused: boolean;
-  publicEndpointId: string;
-  publicEndpointParams: NamespacesInstancesListResultItemPublicEndpointParams;
+  publicEndpointId: string | null;
+  publicEndpointParams: ListNamespaceInstancesResponseBodyItemPublicEndpointParams | null;
   reranking: boolean;
-  rerankingModel: string;
-  retrievalOptions: NamespacesInstancesListResultItemRetrievalOptions;
-  rewriteModel: string;
+  rerankingModel: string | null;
+  retrievalOptions: ListNamespaceInstancesResponseBodyItemRetrievalOptions | null;
+  rewriteModel: string | null;
   rewriteQuery: boolean;
-  scoreThreshold: number;
-  source: string;
-  sourceParams: NamespacesInstancesListResultItemSourceParams;
+  scoreThreshold: number | null;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
+  source: string | null;
+  sourceParams: ListNamespaceInstancesResponseBodyItemSourceParams | null;
   status: string;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
   summarization: boolean;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
-  summarizationModel: string;
-  syncInterval: NamespacesInstancesListResultItemSyncInterval;
-  systemPromptAiSearch: string;
+  summarizationModel: string | null;
+  syncInterval: ListNamespaceInstancesResponseBodyItemSyncInterval;
+  systemPromptAiSearch: string | null;
   /** Deprecated and has no effect. Use indexing_options.file_summary instead. */
-  systemPromptIndexSummarization: string;
-  systemPromptRewriteQuery: string;
-  tokenId: string;
-  type: NamespacesInstancesListResultItemType;
+  systemPromptIndexSummarization: string | null;
+  systemPromptRewriteQuery: string | null;
+  tokenId: string | null;
+  type: ListNamespaceInstancesResponseBodyItemType | null;
 }
-export type NamespacesInstancesListResultList = Array<NamespacesInstancesListResultItem>;
+export type ListNamespaceInstancesResponseBodyList = Array<ListNamespaceInstancesResponseBodyItem>;
 export interface ListNamespaceInstancesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesInstancesListResultList;
+  result: ListNamespaceInstancesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3746,56 +4205,65 @@ export interface ListNamespacesRequest {
   /** Filter namespaces whose name or description contains this string (case-insensitive). */
   search?: string | undefined;
 }
-export type NamespacesListResultItemPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesListResultItemPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesListResultItemPublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesListResultItemPublicEndpointParamsInstancesAllowedList = Array<string>;
-export type NamespacesListResultItemPublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesListResultItemPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface NamespacesListResultItemPublicEndpointParamsRateLimit {
+export type ListNamespacesResponseBodyItemPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type ListNamespacesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type ListNamespacesResponseBodyItemPublicEndpointParamsCustomDomainsList = Array<string>;
+/** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
+export type ListNamespacesResponseBodyItemPublicEndpointParamsInstancesAllowedList = Array<string>;
+export type ListNamespacesResponseBodyItemPublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type ListNamespacesResponseBodyItemPublicEndpointParamsRateLimitTechnique =
+  | "fixed"
+  | "sliding";
+export interface ListNamespacesResponseBodyItemPublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: NamespacesListResultItemPublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?:
+    | ListNamespacesResponseBodyItemPublicEndpointParamsRateLimitTechnique
+    | null
+    | undefined;
 }
-export type NamespacesListResultItemPublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesListResultItemPublicEndpointParams {
+export type ListNamespacesResponseBodyItemPublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface ListNamespacesResponseBodyItemPublicEndpointParams {
   authorizedHosts?:
-    | NamespacesListResultItemPublicEndpointParamsAuthorizedHostsList
+    | ListNamespacesResponseBodyItemPublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesListResultItemPublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?:
+    | ListNamespacesResponseBodyItemPublicEndpointParamsCustomDomainsList
+    | null
+    | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
   /** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
   instancesAllowed?:
-    | NamespacesListResultItemPublicEndpointParamsInstancesAllowedList
+    | ListNamespacesResponseBodyItemPublicEndpointParamsInstancesAllowedList
     | null
     | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesListResultItemPublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: ListNamespacesResponseBodyItemPublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export interface NamespacesListResultItem {
-  createdAt: string;
-  name: string;
+export interface ListNamespacesResponseBodyItem {
+  createdAt: string | null;
   /** Optional description for the namespace. Max 256 characters. */
   description?: string | null | undefined;
+  name: string;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesListResultItemPublicEndpointParams | null | undefined;
+  publicEndpointParams?: ListNamespacesResponseBodyItemPublicEndpointParams | null | undefined;
 }
-export type NamespacesListResultList = Array<NamespacesListResultItem>;
+export type ListNamespacesResponseBodyList = Array<ListNamespacesResponseBodyItem>;
 export interface ListNamespacesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesListResultList;
+  result: ListNamespacesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3808,21 +4276,20 @@ export interface ListTokensRequest {
   /** Filter tokens whose name contains this string (case-insensitive). */
   search?: string | undefined;
 }
-export interface TokensListResultItem {
-  id: string;
+export interface ListTokensResponseBodyItem {
   cfApiId: string;
   createdAt: string;
-  modifiedAt: string;
-  name: string;
   createdBy?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  id: string;
   legacy?: boolean | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
+  name: string;
 }
-export type TokensListResultList = Array<TokensListResultItem>;
+export type ListTokensResponseBodyList = Array<ListTokensResponseBodyItem>;
 export interface ListTokensResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: TokensListResultList;
+  result: ListTokensResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3834,36 +4301,47 @@ export interface LogsInstanceJobRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export interface InstancesJobsLogsResultItem {
-  id: number;
+export interface LogsInstanceJobResponseBodyItem {
   createdAt: number;
+  id: number;
   message: string;
   messageType: number;
 }
-export type InstancesJobsLogsResultList = Array<InstancesJobsLogsResultItem>;
-export type LogsInstanceJobResponse = InstancesJobsLogsResultList;
+export type LogsInstanceJobResponseBodyList = Array<LogsInstanceJobResponseBodyItem>;
+export interface LogsInstanceJobResponse {
+  result: LogsInstanceJobResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface LogsNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   itemId: string;
-  cursor?: string | undefined;
   limit?: number | undefined;
+  cursor?: string | undefined;
 }
-export interface NamespacesInstancesItemsLogsResultItem {
+export interface LogsNamespaceInstanceItemResponseBodyItem {
   action: string;
-  chunkCount: number;
-  errorType: string;
+  chunkCount: number | null;
+  errorType: string | null;
   fileKey: string;
-  message: string;
-  processingTimeMs: number;
+  message: string | null;
+  processingTimeMs: number | null;
   timestamp: string;
 }
-export type NamespacesInstancesItemsLogsResultList = Array<NamespacesInstancesItemsLogsResultItem>;
-export type LogsNamespaceInstanceItemResponse = NamespacesInstancesItemsLogsResultList;
+export type LogsNamespaceInstanceItemResponseBodyList =
+  Array<LogsNamespaceInstanceItemResponseBodyItem>;
+export interface LogsNamespaceInstanceItemResponse {
+  result: LogsNamespaceInstanceItemResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface LogsNamespaceInstanceJobRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
@@ -3871,9 +4349,13 @@ export interface LogsNamespaceInstanceJobRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export type NamespacesInstancesJobsLogsResultItem = InstancesJobsLogsResultItem;
-export type NamespacesInstancesJobsLogsResultList = Array<InstancesJobsLogsResultItem>;
-export type LogsNamespaceInstanceJobResponse = NamespacesInstancesJobsLogsResultList;
+export type LogsNamespaceInstanceJobResponseBodyItem = LogsInstanceJobResponseBodyItem;
+export type LogsNamespaceInstanceJobResponseBodyList = Array<LogsInstanceJobResponseBodyItem>;
+export interface LogsNamespaceInstanceJobResponse {
+  result: LogsNamespaceInstanceJobResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface MoveNamespacesInstanceRequest {
   accountId: string;
   /** Current namespace of the instance. */
@@ -3884,145 +4366,170 @@ export interface MoveNamespacesInstanceRequest {
   newNamespace: string;
 }
 export type MoveNamespacesInstanceResponse = unknown;
-export type NamespacesInstancesJobsUpdateRequestAction = "cancel";
+export type PatchNamespaceInstanceJobRequestAction = "cancel";
 export interface PatchNamespaceInstanceJobRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   jobId: string;
-  action: NamespacesInstancesJobsUpdateRequestAction | (string & {});
+  action: PatchNamespaceInstanceJobRequestAction | (string & {});
 }
-export type NamespacesInstancesJobsUpdateResponseSource = "user" | "schedule";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type PatchNamespaceInstanceJobResponseSource = "user" | "schedule";
 export interface PatchNamespaceInstanceJobResponse {
-  id: string;
-  source: NamespacesInstancesJobsUpdateResponseSource;
   description?: string | null | undefined;
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
+  id: string;
   lastSeenAt?: string | null | undefined;
+  source: PatchNamespaceInstanceJobResponseSource;
   startedAt?: string | null | undefined;
 }
 export interface ReadInstanceRequest {
   accountId: string;
   id: string;
 }
-export type InstancesReadResponseCacheThreshold =
+export type ReadInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesReadResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesReadResponseCustomMetadataItemDataType =
+export type ReadInstanceResponseCacheTtlCase0 = 600;
+export type ReadInstanceResponseCacheTtlCase1 = 1800;
+export type ReadInstanceResponseCacheTtlCase2 = 3600;
+export type ReadInstanceResponseCacheTtlCase3 = 7200;
+export type ReadInstanceResponseCacheTtlCase4 = 21600;
+export type ReadInstanceResponseCacheTtlCase5 = 43200;
+export type ReadInstanceResponseCacheTtlCase6 = 86400;
+export type ReadInstanceResponseCacheTtlCase7 = 172800;
+export type ReadInstanceResponseCacheTtlCase8 = 259200;
+export type ReadInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type ReadInstanceResponseCacheTtl =
+  | ReadInstanceResponseCacheTtlCase0
+  | ReadInstanceResponseCacheTtlCase1
+  | ReadInstanceResponseCacheTtlCase2
+  | ReadInstanceResponseCacheTtlCase3
+  | ReadInstanceResponseCacheTtlCase4
+  | ReadInstanceResponseCacheTtlCase5
+  | ReadInstanceResponseCacheTtlCase6
+  | ReadInstanceResponseCacheTtlCase7
+  | ReadInstanceResponseCacheTtlCase8
+  | ReadInstanceResponseCacheTtlCase9;
+export type ReadInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesReadResponseCustomMetadataItem {
-  dataType: InstancesReadResponseCustomMetadataItemDataType;
+export interface ReadInstanceResponseCustomMetadataItem {
+  dataType: ReadInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type InstancesReadResponseCustomMetadataList =
-  Array<InstancesReadResponseCustomMetadataItem>;
-export type InstancesReadResponseFusionMethod = "max" | "rrf";
-export type InstancesReadResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type InstancesReadResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesReadResponseIndexingOptions {
+export type ReadInstanceResponseCustomMetadataList = Array<ReadInstanceResponseCustomMetadataItem>;
+export type ReadInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type ReadInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type ReadInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface ReadInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
-  keywordTokenizer?: InstancesReadResponseIndexingOptionsKeywordTokenizer | null | undefined;
+  keywordTokenizer?: ReadInstanceResponseIndexingOptionsKeywordTokenizer | null | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type InstancesReadResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesReadResponseMetadataCreatedFromEmdashPlugin {
-  type: InstancesReadResponseMetadataCreatedFromEmdashPluginType;
+export type ReadInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface ReadInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: ReadInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesReadResponseMetadata {
+export interface ReadInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
-  createdFromEmdashPlugin?: InstancesReadResponseMetadataCreatedFromEmdashPlugin | null | undefined;
+  createdFromEmdashPlugin?: ReadInstanceResponseMetadataCreatedFromEmdashPlugin | null | undefined;
   workerDomain?: string | null | undefined;
 }
-export type InstancesReadResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type InstancesReadResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type InstancesReadResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type InstancesReadResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type InstancesReadResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesReadResponsePublicEndpointParamsRateLimit {
+export type ReadInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type ReadInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type ReadInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type ReadInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type ReadInstanceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface ReadInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: InstancesReadResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: ReadInstanceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export type InstancesReadResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface InstancesReadResponsePublicEndpointParams {
-  authorizedHosts?: InstancesReadResponsePublicEndpointParamsAuthorizedHostsList | null | undefined;
+export type ReadInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface ReadInstanceResponsePublicEndpointParams {
+  authorizedHosts?: ReadInstanceResponsePublicEndpointParamsAuthorizedHostsList | null | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: InstancesReadResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: ReadInstanceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: InstancesReadResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: ReadInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type InstancesReadResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type ReadInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesReadResponseRetrievalOptionsBoostByItem {
+export interface ReadInstanceResponseRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: ReadInstanceResponseRetrievalOptionsBoostByItemDirection | null | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?: InstancesReadResponseRetrievalOptionsBoostByItemDirection | null | undefined;
 }
-export type InstancesReadResponseRetrievalOptionsBoostByList =
-  Array<InstancesReadResponseRetrievalOptionsBoostByItem>;
-export type InstancesReadResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesReadResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type ReadInstanceResponseRetrievalOptionsBoostByList =
+  Array<ReadInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type ReadInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface ReadInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesReadResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: ReadInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
-  keywordMatchMode?: InstancesReadResponseRetrievalOptionsKeywordMatchMode | null | undefined;
+  keywordMatchMode?: ReadInstanceResponseRetrievalOptionsKeywordMatchMode | null | undefined;
 }
-export type InstancesReadResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type ReadInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type ReadInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface InstancesReadResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface ReadInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: InstancesReadResponseSourceParamsD1Template | null | undefined;
+  template?: ReadInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type InstancesReadResponseSourceParamsExcludeItemsList = Array<string>;
-export type InstancesReadResponseSourceParamsIncludeItemsList = Array<string>;
-export type InstancesReadResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type ReadInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type ReadInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type ReadInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesReadResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface ReadInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -4034,323 +4541,361 @@ export interface InstancesReadResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum content age in seconds to accept (0-604800). */
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
-  source?: InstancesReadResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
+  source?: ReadInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
 }
-export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type ReadInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type ReadInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type ReadInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type ReadInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesReadResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type ReadInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesReadResponseSourceParamsWebCrawlerParseOptions {
+export interface ReadInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | InstancesReadResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | ReadInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | InstancesReadResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | ReadInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | InstancesReadResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | ReadInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | InstancesReadResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | ReadInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type InstancesReadResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface InstancesReadResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type ReadInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface ReadInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?: InstancesReadResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
-  parseOptions?: InstancesReadResponseSourceParamsWebCrawlerParseOptions | null | undefined;
+  discoverOptions?: ReadInstanceResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
+  parseOptions?: ReadInstanceResponseSourceParamsWebCrawlerParseOptions | null | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: InstancesReadResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: ReadInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface InstancesReadResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: InstancesReadResponseSourceParamsD1 | null | undefined;
+export interface ReadInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: ReadInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: InstancesReadResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: ReadInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: InstancesReadResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: ReadInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: InstancesReadResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: ReadInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type InstancesReadResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type InstancesReadResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ReadInstanceResponseSyncIntervalCase0 = 900;
+export type ReadInstanceResponseSyncIntervalCase1 = 1800;
+export type ReadInstanceResponseSyncIntervalCase2 = 3600;
+export type ReadInstanceResponseSyncIntervalCase3 = 7200;
+export type ReadInstanceResponseSyncIntervalCase4 = 14400;
+export type ReadInstanceResponseSyncIntervalCase5 = 21600;
+export type ReadInstanceResponseSyncIntervalCase6 = 43200;
+export type ReadInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type ReadInstanceResponseSyncInterval =
+  | ReadInstanceResponseSyncIntervalCase0
+  | ReadInstanceResponseSyncIntervalCase1
+  | ReadInstanceResponseSyncIntervalCase2
+  | ReadInstanceResponseSyncIntervalCase3
+  | ReadInstanceResponseSyncIntervalCase4
+  | ReadInstanceResponseSyncIntervalCase5
+  | ReadInstanceResponseSyncIntervalCase6
+  | ReadInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type ReadInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface ReadInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: InstancesReadResponseCacheThreshold | null | undefined;
+  cacheThreshold?: ReadInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: InstancesReadResponseCacheTtl | null | undefined;
+  cacheTtl?: ReadInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: InstancesReadResponseCustomMetadataList | null | undefined;
+  customMetadata?: ReadInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: InstancesReadResponseFusionMethod | null | undefined;
+  fusionMethod?: ReadInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: InstancesReadResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: ReadInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: InstancesReadResponseMetadata | null | undefined;
+  metadata?: ReadInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: InstancesReadResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: ReadInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: InstancesReadResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: ReadInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: InstancesReadResponseSourceParams | null | undefined;
+  sourceParams?: ReadInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: InstancesReadResponseSyncInterval | null | undefined;
+  syncInterval?: ReadInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: InstancesReadResponseType | null | undefined;
+  type?: ReadInstanceResponseType | null | undefined;
 }
 export interface ReadNamespaceRequest {
   accountId: string;
   name: string;
 }
-export type NamespacesReadResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesReadResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesReadResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesReadResponsePublicEndpointParamsInstancesAllowedList = Array<string>;
-export type NamespacesReadResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesReadResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface NamespacesReadResponsePublicEndpointParamsRateLimit {
+export type ReadNamespaceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type ReadNamespaceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type ReadNamespaceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+/** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
+export type ReadNamespaceResponsePublicEndpointParamsInstancesAllowedList = Array<string>;
+export type ReadNamespaceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type ReadNamespaceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface ReadNamespaceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: NamespacesReadResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: ReadNamespaceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export type NamespacesReadResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesReadResponsePublicEndpointParams {
-  authorizedHosts?:
-    | NamespacesReadResponsePublicEndpointParamsAuthorizedHostsList
-    | null
-    | undefined;
+export type ReadNamespaceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface ReadNamespaceResponsePublicEndpointParams {
+  authorizedHosts?: ReadNamespaceResponsePublicEndpointParamsAuthorizedHostsList | null | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesReadResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: ReadNamespaceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
   /** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
   instancesAllowed?:
-    | NamespacesReadResponsePublicEndpointParamsInstancesAllowedList
+    | ReadNamespaceResponsePublicEndpointParamsInstancesAllowedList
     | null
     | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesReadResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: ReadNamespaceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ReadNamespaceResponse {
-  createdAt: string;
-  name: string;
+  createdAt: string | null;
   /** Optional description for the namespace. Max 256 characters. */
   description?: string | null | undefined;
+  name: string;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesReadResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: ReadNamespaceResponsePublicEndpointParams | null | undefined;
 }
 export interface ReadNamespaceInstanceRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   id: string;
 }
-export type NamespacesInstancesReadResponseCacheThreshold =
+export type ReadNamespaceInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesReadResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesReadResponseCustomMetadataItemDataType =
+export type ReadNamespaceInstanceResponseCacheTtlCase0 = 600;
+export type ReadNamespaceInstanceResponseCacheTtlCase1 = 1800;
+export type ReadNamespaceInstanceResponseCacheTtlCase2 = 3600;
+export type ReadNamespaceInstanceResponseCacheTtlCase3 = 7200;
+export type ReadNamespaceInstanceResponseCacheTtlCase4 = 21600;
+export type ReadNamespaceInstanceResponseCacheTtlCase5 = 43200;
+export type ReadNamespaceInstanceResponseCacheTtlCase6 = 86400;
+export type ReadNamespaceInstanceResponseCacheTtlCase7 = 172800;
+export type ReadNamespaceInstanceResponseCacheTtlCase8 = 259200;
+export type ReadNamespaceInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type ReadNamespaceInstanceResponseCacheTtl =
+  | ReadNamespaceInstanceResponseCacheTtlCase0
+  | ReadNamespaceInstanceResponseCacheTtlCase1
+  | ReadNamespaceInstanceResponseCacheTtlCase2
+  | ReadNamespaceInstanceResponseCacheTtlCase3
+  | ReadNamespaceInstanceResponseCacheTtlCase4
+  | ReadNamespaceInstanceResponseCacheTtlCase5
+  | ReadNamespaceInstanceResponseCacheTtlCase6
+  | ReadNamespaceInstanceResponseCacheTtlCase7
+  | ReadNamespaceInstanceResponseCacheTtlCase8
+  | ReadNamespaceInstanceResponseCacheTtlCase9;
+export type ReadNamespaceInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesReadResponseCustomMetadataItem {
-  dataType: NamespacesInstancesReadResponseCustomMetadataItemDataType;
+export interface ReadNamespaceInstanceResponseCustomMetadataItem {
+  dataType: ReadNamespaceInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type NamespacesInstancesReadResponseCustomMetadataList =
-  Array<NamespacesInstancesReadResponseCustomMetadataItem>;
-export type NamespacesInstancesReadResponseFusionMethod = "max" | "rrf";
-export type NamespacesInstancesReadResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type NamespacesInstancesReadResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesReadResponseIndexingOptions {
+export type ReadNamespaceInstanceResponseCustomMetadataList =
+  Array<ReadNamespaceInstanceResponseCustomMetadataItem>;
+export type ReadNamespaceInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type ReadNamespaceInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type ReadNamespaceInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface ReadNamespaceInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | NamespacesInstancesReadResponseIndexingOptionsKeywordTokenizer
+    | ReadNamespaceInstanceResponseIndexingOptionsKeywordTokenizer
     | null
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type NamespacesInstancesReadResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface NamespacesInstancesReadResponseMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesReadResponseMetadataCreatedFromEmdashPluginType;
+export type ReadNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface ReadNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: ReadNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesReadResponseMetadata {
+export interface ReadNamespaceInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesReadResponseMetadataCreatedFromEmdashPlugin
+    | ReadNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type NamespacesInstancesReadResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesInstancesReadResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesReadResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesReadResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesInstancesReadResponsePublicEndpointParamsRateLimitTechnique =
+export type ReadNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type ReadNamespaceInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type ReadNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type ReadNamespaceInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type ReadNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesReadResponsePublicEndpointParamsRateLimit {
+export interface ReadNamespaceInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
   technique?:
-    | NamespacesInstancesReadResponsePublicEndpointParamsRateLimitTechnique
+    | ReadNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique
     | null
     | undefined;
 }
-export type NamespacesInstancesReadResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesInstancesReadResponsePublicEndpointParams {
+export type ReadNamespaceInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface ReadNamespaceInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesReadResponsePublicEndpointParamsAuthorizedHostsList
+    | ReadNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
   customDomains?:
-    | NamespacesInstancesReadResponsePublicEndpointParamsCustomDomainsList
+    | ReadNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList
     | null
     | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesInstancesReadResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: ReadNamespaceInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type NamespacesInstancesReadResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type ReadNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesReadResponseRetrievalOptionsBoostByItem {
+export interface ReadNamespaceInstanceResponseRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: ReadNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection | null | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?:
-    | NamespacesInstancesReadResponseRetrievalOptionsBoostByItemDirection
-    | null
-    | undefined;
 }
-export type NamespacesInstancesReadResponseRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesReadResponseRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesReadResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesReadResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type ReadNamespaceInstanceResponseRetrievalOptionsBoostByList =
+  Array<ReadNamespaceInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type ReadNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface ReadNamespaceInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesReadResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: ReadNamespaceInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesReadResponseRetrievalOptionsKeywordMatchMode
+    | ReadNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode
     | null
     | undefined;
 }
-export type NamespacesInstancesReadResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type ReadNamespaceInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type ReadNamespaceInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface NamespacesInstancesReadResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface ReadNamespaceInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: NamespacesInstancesReadResponseSourceParamsD1Template | null | undefined;
+  template?: ReadNamespaceInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type NamespacesInstancesReadResponseSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesReadResponseSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type ReadNamespaceInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type ReadNamespaceInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesReadResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface ReadNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -4363,210 +4908,226 @@ export interface NamespacesInstancesReadResponseSourceParamsWebCrawlerDiscoverOp
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerDiscoverOptionsSource
+    | ReadNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource
     | null
     | undefined;
 }
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptions {
+export interface ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type NamespacesInstancesReadResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface NamespacesInstancesReadResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface ReadNamespaceInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
   discoverOptions?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerDiscoverOptions
+    | ReadNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions
     | null
     | undefined;
-  parseOptions?:
-    | NamespacesInstancesReadResponseSourceParamsWebCrawlerParseOptions
-    | null
-    | undefined;
+  parseOptions?: ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions | null | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: NamespacesInstancesReadResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: ReadNamespaceInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface NamespacesInstancesReadResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: NamespacesInstancesReadResponseSourceParamsD1 | null | undefined;
+export interface ReadNamespaceInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: ReadNamespaceInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: NamespacesInstancesReadResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: ReadNamespaceInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: NamespacesInstancesReadResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: ReadNamespaceInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: NamespacesInstancesReadResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: ReadNamespaceInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type NamespacesInstancesReadResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type NamespacesInstancesReadResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ReadNamespaceInstanceResponseSyncIntervalCase0 = 900;
+export type ReadNamespaceInstanceResponseSyncIntervalCase1 = 1800;
+export type ReadNamespaceInstanceResponseSyncIntervalCase2 = 3600;
+export type ReadNamespaceInstanceResponseSyncIntervalCase3 = 7200;
+export type ReadNamespaceInstanceResponseSyncIntervalCase4 = 14400;
+export type ReadNamespaceInstanceResponseSyncIntervalCase5 = 21600;
+export type ReadNamespaceInstanceResponseSyncIntervalCase6 = 43200;
+export type ReadNamespaceInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type ReadNamespaceInstanceResponseSyncInterval =
+  | ReadNamespaceInstanceResponseSyncIntervalCase0
+  | ReadNamespaceInstanceResponseSyncIntervalCase1
+  | ReadNamespaceInstanceResponseSyncIntervalCase2
+  | ReadNamespaceInstanceResponseSyncIntervalCase3
+  | ReadNamespaceInstanceResponseSyncIntervalCase4
+  | ReadNamespaceInstanceResponseSyncIntervalCase5
+  | ReadNamespaceInstanceResponseSyncIntervalCase6
+  | ReadNamespaceInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type ReadNamespaceInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface ReadNamespaceInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: NamespacesInstancesReadResponseCacheThreshold | null | undefined;
+  cacheThreshold?: ReadNamespaceInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: NamespacesInstancesReadResponseCacheTtl | null | undefined;
+  cacheTtl?: ReadNamespaceInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: NamespacesInstancesReadResponseCustomMetadataList | null | undefined;
+  customMetadata?: ReadNamespaceInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: NamespacesInstancesReadResponseFusionMethod | null | undefined;
+  fusionMethod?: ReadNamespaceInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: NamespacesInstancesReadResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: ReadNamespaceInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: NamespacesInstancesReadResponseMetadata | null | undefined;
+  metadata?: ReadNamespaceInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesInstancesReadResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: ReadNamespaceInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: NamespacesInstancesReadResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: ReadNamespaceInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: NamespacesInstancesReadResponseSourceParams | null | undefined;
+  sourceParams?: ReadNamespaceInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: NamespacesInstancesReadResponseSyncInterval | null | undefined;
+  syncInterval?: ReadNamespaceInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: NamespacesInstancesReadResponseType | null | undefined;
+  type?: ReadNamespaceInstanceResponseType | null | undefined;
 }
 export interface ReadTokenRequest {
   accountId: string;
   id: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ReadTokenResponse {
-  id: string;
   cfApiId: string;
   createdAt: string;
-  modifiedAt: string;
-  name: string;
   createdBy?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  id: string;
   legacy?: boolean | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
+  name: string;
 }
-export type InstancesSearchRequestAiSearchOptionsCacheCacheThreshold =
+export type SearchInstanceRequestAiSearchOptionsCacheCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export interface InstancesSearchRequestAiSearchOptionsCache {
+export interface SearchInstanceRequestAiSearchOptionsCache {
   cacheThreshold?:
-    | InstancesSearchRequestAiSearchOptionsCacheCacheThreshold
+    | SearchInstanceRequestAiSearchOptionsCacheCacheThreshold
     | (string & {})
     | undefined;
   enabled?: boolean | undefined;
 }
-export type InstancesSearchRequestAiSearchOptionsCustomMetadataValue = string | number | boolean;
-export type InstancesSearchRequestAiSearchOptionsCustomMetadataMap = {
-  [key: string]: InstancesSearchRequestAiSearchOptionsCustomMetadataValue | undefined;
+export type SearchInstanceRequestAiSearchOptionsCustomMetadataValue = string | number | boolean;
+/** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
+export type SearchInstanceRequestAiSearchOptionsCustomMetadataMap = {
+  [key: string]: SearchInstanceRequestAiSearchOptionsCustomMetadataValue | undefined;
 };
-export type InstancesSearchRequestAiSearchOptionsQueryRewrite =
-  InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite;
-export type InstancesSearchRequestAiSearchOptionsReranking =
-  InstancesChatCompletionsRequestAiSearchOptionsReranking;
-export type InstancesSearchRequestAiSearchOptionsRetrievalBoostByItemDirection =
+export type SearchInstanceRequestAiSearchOptionsQueryRewrite =
+  ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite;
+export type SearchInstanceRequestAiSearchOptionsReranking =
+  ChatCompletionsInstanceRequestAiSearchOptionsReranking;
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type SearchInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesSearchRequestAiSearchOptionsRetrievalBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface SearchInstanceRequestAiSearchOptionsRetrievalBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | InstancesSearchRequestAiSearchOptionsRetrievalBoostByItemDirection
+    | SearchInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type InstancesSearchRequestAiSearchOptionsRetrievalBoostByList =
-  Array<InstancesSearchRequestAiSearchOptionsRetrievalBoostByItem>;
-export type InstancesSearchRequestAiSearchOptionsRetrievalFiltersMap = {
+/** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type SearchInstanceRequestAiSearchOptionsRetrievalBoostByList =
+  Array<SearchInstanceRequestAiSearchOptionsRetrievalBoostByItem>;
+export type SearchInstanceRequestAiSearchOptionsRetrievalFiltersMap = {
   [key: string]: unknown | undefined;
 };
-export type InstancesSearchRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
-export type InstancesSearchRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
-export type InstancesSearchRequestAiSearchOptionsRetrievalRetrievalType =
+export type SearchInstanceRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
+export type SearchInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
+export type SearchInstanceRequestAiSearchOptionsRetrievalRetrievalType =
   | "vector"
   | "keyword"
   | "hybrid";
-export interface InstancesSearchRequestAiSearchOptionsRetrieval {
+export interface SearchInstanceRequestAiSearchOptionsRetrieval {
   /** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesSearchRequestAiSearchOptionsRetrievalBoostByList | undefined;
+  boostBy?: SearchInstanceRequestAiSearchOptionsRetrievalBoostByList | undefined;
   contextExpansion?: number | undefined;
-  filters?: InstancesSearchRequestAiSearchOptionsRetrievalFiltersMap | undefined;
+  filters?: SearchInstanceRequestAiSearchOptionsRetrievalFiltersMap | undefined;
   fusionMethod?:
-    | InstancesSearchRequestAiSearchOptionsRetrievalFusionMethod
+    | SearchInstanceRequestAiSearchOptionsRetrievalFusionMethod
     | (string & {})
     | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
   keywordMatchMode?:
-    | InstancesSearchRequestAiSearchOptionsRetrievalKeywordMatchMode
+    | SearchInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode
     | (string & {})
     | undefined;
   /** Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score_threshold, then to 0.4. */
@@ -4574,166 +5135,172 @@ export interface InstancesSearchRequestAiSearchOptionsRetrieval {
   /** Maximum number of results to return. When omitted, falls back to the instance-level max_num_results, then to 10. */
   maxNumResults?: number | undefined;
   retrievalType?:
-    | InstancesSearchRequestAiSearchOptionsRetrievalRetrievalType
+    | SearchInstanceRequestAiSearchOptionsRetrievalRetrievalType
     | (string & {})
     | undefined;
   returnOnFailure?: boolean | undefined;
 }
-export interface InstancesSearchRequestAiSearchOptions {
-  cache?: InstancesSearchRequestAiSearchOptionsCache | undefined;
+export interface SearchInstanceRequestAiSearchOptions {
+  cache?: SearchInstanceRequestAiSearchOptionsCache | undefined;
   /** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
-  customMetadata?: InstancesSearchRequestAiSearchOptionsCustomMetadataMap | undefined;
-  queryRewrite?: InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite | undefined;
-  reranking?: InstancesChatCompletionsRequestAiSearchOptionsReranking | undefined;
-  retrieval?: InstancesSearchRequestAiSearchOptionsRetrieval | undefined;
+  customMetadata?: SearchInstanceRequestAiSearchOptionsCustomMetadataMap | undefined;
+  queryRewrite?: ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite | undefined;
+  reranking?: ChatCompletionsInstanceRequestAiSearchOptionsReranking | undefined;
+  retrieval?: SearchInstanceRequestAiSearchOptionsRetrieval | undefined;
 }
-export type InstancesSearchRequestMessagesItemContentCase1ItemCase0Type = "text";
-export interface InstancesSearchRequestMessagesItemContentCase1ItemCase0 {
+export type SearchInstanceRequestMessagesItemContentCase1ItemCase0Type = "text";
+export interface SearchInstanceRequestMessagesItemContentCase1ItemCase0 {
   text: string;
-  type: InstancesSearchRequestMessagesItemContentCase1ItemCase0Type;
+  type: SearchInstanceRequestMessagesItemContentCase1ItemCase0Type;
 }
-export type InstancesSearchRequestMessagesItemContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type InstancesSearchRequestMessagesItemContentCase1ItemCase1Type = "image_url";
-export interface InstancesSearchRequestMessagesItemContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: InstancesSearchRequestMessagesItemContentCase1ItemCase1Type;
+export type SearchInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type SearchInstanceRequestMessagesItemContentCase1ItemCase1Type = "image_url";
+export interface SearchInstanceRequestMessagesItemContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: SearchInstanceRequestMessagesItemContentCase1ItemCase1Type;
 }
-export type InstancesSearchRequestMessagesItemContentCase1ItemCase2File =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-export type InstancesSearchRequestMessagesItemContentCase1ItemCase2Type = "file";
-export interface InstancesSearchRequestMessagesItemContentCase1ItemCase2 {
-  file: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-  type: InstancesSearchRequestMessagesItemContentCase1ItemCase2Type;
+export type SearchInstanceRequestMessagesItemContentCase1ItemCase2File =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+export type SearchInstanceRequestMessagesItemContentCase1ItemCase2Type = "file";
+export interface SearchInstanceRequestMessagesItemContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+  type: SearchInstanceRequestMessagesItemContentCase1ItemCase2Type;
 }
-export type InstancesSearchRequestMessagesItemContentCase1Item =
-  | InstancesSearchRequestMessagesItemContentCase1ItemCase0
-  | InstancesSearchRequestMessagesItemContentCase1ItemCase1
-  | InstancesSearchRequestMessagesItemContentCase1ItemCase2;
-export type InstancesSearchRequestMessagesItemContentCase1List =
-  Array<InstancesSearchRequestMessagesItemContentCase1Item>;
-export type InstancesSearchRequestMessagesItemContent =
+export type SearchInstanceRequestMessagesItemContentCase1Item =
+  | SearchInstanceRequestMessagesItemContentCase1ItemCase0
+  | SearchInstanceRequestMessagesItemContentCase1ItemCase1
+  | SearchInstanceRequestMessagesItemContentCase1ItemCase2;
+export type SearchInstanceRequestMessagesItemContentCase1List =
+  Array<SearchInstanceRequestMessagesItemContentCase1Item>;
+export type SearchInstanceRequestMessagesItemContent =
   | string
-  | InstancesSearchRequestMessagesItemContentCase1List;
-export type InstancesSearchRequestMessagesItemRole =
+  | SearchInstanceRequestMessagesItemContentCase1List;
+export type SearchInstanceRequestMessagesItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface InstancesSearchRequestMessagesItem {
-  content: InstancesSearchRequestMessagesItemContent;
-  role: InstancesSearchRequestMessagesItemRole | (string & {});
+export interface SearchInstanceRequestMessagesItem {
+  content: SearchInstanceRequestMessagesItemContent | null;
+  role: SearchInstanceRequestMessagesItemRole | (string & {});
+  [key: string]: unknown;
 }
-export type InstancesSearchRequestMessagesList = Array<InstancesSearchRequestMessagesItem>;
+/** OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'...'}, {type:'image_url', image_url:{url:'...'}}]`. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. */
+export type SearchInstanceRequestMessagesList = Array<SearchInstanceRequestMessagesItem>;
 export interface SearchInstanceRequest {
   accountId: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
-  aiSearchOptions?: InstancesSearchRequestAiSearchOptions | undefined;
+  aiSearchOptions?: SearchInstanceRequestAiSearchOptions | undefined;
   /** OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'...'}, {type:'image_url', image_url:{url:'...'}}]`. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. */
-  messages?: InstancesSearchRequestMessagesList | undefined;
+  messages?: SearchInstanceRequestMessagesList | undefined;
   /** A simple text query string. Alternative to 'messages' -- provide either this or 'messages', not both. */
   query?: string | undefined;
 }
-export type InstancesSearchResponseChunksItemItemMetadataMap = {
+export type SearchInstanceResponseChunksItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface InstancesSearchResponseChunksItemItem {
+export interface SearchInstanceResponseChunksItemItem {
   key: string;
-  metadata?: InstancesSearchResponseChunksItemItemMetadataMap | null | undefined;
+  metadata?: SearchInstanceResponseChunksItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type InstancesSearchResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
-export interface InstancesSearchResponseChunksItemScoringDetails {
-  fusionMethod?: InstancesSearchResponseChunksItemScoringDetailsFusionMethod | null | undefined;
+export type SearchInstanceResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
+export interface SearchInstanceResponseChunksItemScoringDetails {
+  fusionMethod?: SearchInstanceResponseChunksItemScoringDetailsFusionMethod | null | undefined;
   keywordRank?: number | null | undefined;
   keywordScore?: number | null | undefined;
   rerankingScore?: number | null | undefined;
   vectorRank?: number | null | undefined;
   vectorScore?: number | null | undefined;
 }
-export type InstancesSearchResponseChunksItemSourceMediaType = "audio" | "video";
-export interface InstancesSearchResponseChunksItem {
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type SearchInstanceResponseChunksItemSourceMediaType = "audio" | "video";
+export interface SearchInstanceResponseChunksItem {
   id: string;
-  score: number;
-  text: string;
-  type: string;
-  item?: InstancesSearchResponseChunksItemItem | null | undefined;
+  item?: SearchInstanceResponseChunksItemItem | null | undefined;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaStartMs?: number | null | undefined;
-  scoringDetails?: InstancesSearchResponseChunksItemScoringDetails | null | undefined;
+  score: number;
+  scoringDetails?: SearchInstanceResponseChunksItemScoringDetails | null | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
-  sourceMediaType?: InstancesSearchResponseChunksItemSourceMediaType | null | undefined;
+  sourceMediaType?: SearchInstanceResponseChunksItemSourceMediaType | null | undefined;
+  text: string;
+  type: string;
 }
-export type InstancesSearchResponseChunksList = Array<InstancesSearchResponseChunksItem>;
-export type InstancesSearchResponseQueryKind = "text" | "image" | "multimodal";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type SearchInstanceResponseChunksList = Array<SearchInstanceResponseChunksItem>;
+export type SearchInstanceResponseQueryKind = "text" | "image" | "multimodal";
 export interface SearchInstanceResponse {
-  chunks: InstancesSearchResponseChunksList;
-  queryKind: InstancesSearchResponseQueryKind;
+  chunks: SearchInstanceResponseChunksList;
+  queryKind: SearchInstanceResponseQueryKind;
   searchQuery?: string | null | undefined;
 }
-export type NamespacesSearchRequestAiSearchOptionsInstanceIdsList = Array<string>;
-export type NamespacesSearchRequestAiSearchOptionsCacheCacheThreshold =
+export type SearchNamespaceRequestAiSearchOptionsCacheCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export interface NamespacesSearchRequestAiSearchOptionsCache {
+export interface SearchNamespaceRequestAiSearchOptionsCache {
   cacheThreshold?:
-    | NamespacesSearchRequestAiSearchOptionsCacheCacheThreshold
+    | SearchNamespaceRequestAiSearchOptionsCacheCacheThreshold
     | (string & {})
     | undefined;
   enabled?: boolean | undefined;
 }
-export type NamespacesSearchRequestAiSearchOptionsCustomMetadataValue = string | number | boolean;
-export type NamespacesSearchRequestAiSearchOptionsCustomMetadataMap = {
-  [key: string]: NamespacesSearchRequestAiSearchOptionsCustomMetadataValue | undefined;
+export type SearchNamespaceRequestAiSearchOptionsCustomMetadataValue = string | number | boolean;
+/** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
+export type SearchNamespaceRequestAiSearchOptionsCustomMetadataMap = {
+  [key: string]: SearchNamespaceRequestAiSearchOptionsCustomMetadataValue | undefined;
 };
-export type NamespacesSearchRequestAiSearchOptionsQueryRewrite =
-  InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite;
-export type NamespacesSearchRequestAiSearchOptionsReranking =
-  InstancesChatCompletionsRequestAiSearchOptionsReranking;
-export type NamespacesSearchRequestAiSearchOptionsRetrievalBoostByItemDirection =
+export type SearchNamespaceRequestAiSearchOptionsInstanceIdsList = Array<string>;
+export type SearchNamespaceRequestAiSearchOptionsQueryRewrite =
+  ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite;
+export type SearchNamespaceRequestAiSearchOptionsReranking =
+  ChatCompletionsInstanceRequestAiSearchOptionsReranking;
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type SearchNamespaceRequestAiSearchOptionsRetrievalBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesSearchRequestAiSearchOptionsRetrievalBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface SearchNamespaceRequestAiSearchOptionsRetrievalBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesSearchRequestAiSearchOptionsRetrievalBoostByItemDirection
+    | SearchNamespaceRequestAiSearchOptionsRetrievalBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesSearchRequestAiSearchOptionsRetrievalBoostByList =
-  Array<NamespacesSearchRequestAiSearchOptionsRetrievalBoostByItem>;
-export type NamespacesSearchRequestAiSearchOptionsRetrievalFiltersMap = {
+/** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type SearchNamespaceRequestAiSearchOptionsRetrievalBoostByList =
+  Array<SearchNamespaceRequestAiSearchOptionsRetrievalBoostByItem>;
+export type SearchNamespaceRequestAiSearchOptionsRetrievalFiltersMap = {
   [key: string]: unknown | undefined;
 };
-export type NamespacesSearchRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
-export type NamespacesSearchRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
-export type NamespacesSearchRequestAiSearchOptionsRetrievalRetrievalType =
+export type SearchNamespaceRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
+export type SearchNamespaceRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
+export type SearchNamespaceRequestAiSearchOptionsRetrievalRetrievalType =
   | "vector"
   | "keyword"
   | "hybrid";
-export interface NamespacesSearchRequestAiSearchOptionsRetrieval {
+export interface SearchNamespaceRequestAiSearchOptionsRetrieval {
   /** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesSearchRequestAiSearchOptionsRetrievalBoostByList | undefined;
+  boostBy?: SearchNamespaceRequestAiSearchOptionsRetrievalBoostByList | undefined;
   contextExpansion?: number | undefined;
-  filters?: NamespacesSearchRequestAiSearchOptionsRetrievalFiltersMap | undefined;
+  filters?: SearchNamespaceRequestAiSearchOptionsRetrievalFiltersMap | undefined;
   fusionMethod?:
-    | NamespacesSearchRequestAiSearchOptionsRetrievalFusionMethod
+    | SearchNamespaceRequestAiSearchOptionsRetrievalFusionMethod
     | (string & {})
     | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
   keywordMatchMode?:
-    | NamespacesSearchRequestAiSearchOptionsRetrievalKeywordMatchMode
+    | SearchNamespaceRequestAiSearchOptionsRetrievalKeywordMatchMode
     | (string & {})
     | undefined;
   /** Minimum score a chunk must reach to be returned. When omitted, each instance's chunks are filtered by that instance's score_threshold, capped at 0.4. */
@@ -4741,175 +5308,179 @@ export interface NamespacesSearchRequestAiSearchOptionsRetrieval {
   /** Maximum number of merged results to return. When omitted, defaults to the sum of the searched instances' max_num_results (each falling back to 10), up to 50. */
   maxNumResults?: number | undefined;
   retrievalType?:
-    | NamespacesSearchRequestAiSearchOptionsRetrievalRetrievalType
+    | SearchNamespaceRequestAiSearchOptionsRetrievalRetrievalType
     | (string & {})
     | undefined;
   returnOnFailure?: boolean | undefined;
 }
-export interface NamespacesSearchRequestAiSearchOptions {
-  instanceIds: NamespacesSearchRequestAiSearchOptionsInstanceIdsList;
-  cache?: NamespacesSearchRequestAiSearchOptionsCache | undefined;
+export interface SearchNamespaceRequestAiSearchOptions {
+  cache?: SearchNamespaceRequestAiSearchOptionsCache | undefined;
   /** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
-  customMetadata?: NamespacesSearchRequestAiSearchOptionsCustomMetadataMap | undefined;
-  queryRewrite?: InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite | undefined;
-  reranking?: InstancesChatCompletionsRequestAiSearchOptionsReranking | undefined;
-  retrieval?: NamespacesSearchRequestAiSearchOptionsRetrieval | undefined;
+  customMetadata?: SearchNamespaceRequestAiSearchOptionsCustomMetadataMap | undefined;
+  instanceIds: SearchNamespaceRequestAiSearchOptionsInstanceIdsList;
+  queryRewrite?: ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite | undefined;
+  reranking?: ChatCompletionsInstanceRequestAiSearchOptionsReranking | undefined;
+  retrieval?: SearchNamespaceRequestAiSearchOptionsRetrieval | undefined;
 }
-export type NamespacesSearchRequestMessagesItemContentCase1ItemCase0Type = "text";
-export interface NamespacesSearchRequestMessagesItemContentCase1ItemCase0 {
+export type SearchNamespaceRequestMessagesItemContentCase1ItemCase0Type = "text";
+export interface SearchNamespaceRequestMessagesItemContentCase1ItemCase0 {
   text: string;
-  type: NamespacesSearchRequestMessagesItemContentCase1ItemCase0Type;
+  type: SearchNamespaceRequestMessagesItemContentCase1ItemCase0Type;
 }
-export type NamespacesSearchRequestMessagesItemContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type NamespacesSearchRequestMessagesItemContentCase1ItemCase1Type = "image_url";
-export interface NamespacesSearchRequestMessagesItemContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: NamespacesSearchRequestMessagesItemContentCase1ItemCase1Type;
+export type SearchNamespaceRequestMessagesItemContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type SearchNamespaceRequestMessagesItemContentCase1ItemCase1Type = "image_url";
+export interface SearchNamespaceRequestMessagesItemContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: SearchNamespaceRequestMessagesItemContentCase1ItemCase1Type;
 }
-export type NamespacesSearchRequestMessagesItemContentCase1ItemCase2File =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-export type NamespacesSearchRequestMessagesItemContentCase1ItemCase2Type = "file";
-export interface NamespacesSearchRequestMessagesItemContentCase1ItemCase2 {
-  file: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-  type: NamespacesSearchRequestMessagesItemContentCase1ItemCase2Type;
+export type SearchNamespaceRequestMessagesItemContentCase1ItemCase2File =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+export type SearchNamespaceRequestMessagesItemContentCase1ItemCase2Type = "file";
+export interface SearchNamespaceRequestMessagesItemContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+  type: SearchNamespaceRequestMessagesItemContentCase1ItemCase2Type;
 }
-export type NamespacesSearchRequestMessagesItemContentCase1Item =
-  | NamespacesSearchRequestMessagesItemContentCase1ItemCase0
-  | NamespacesSearchRequestMessagesItemContentCase1ItemCase1
-  | NamespacesSearchRequestMessagesItemContentCase1ItemCase2;
-export type NamespacesSearchRequestMessagesItemContentCase1List =
-  Array<NamespacesSearchRequestMessagesItemContentCase1Item>;
-export type NamespacesSearchRequestMessagesItemContent =
+export type SearchNamespaceRequestMessagesItemContentCase1Item =
+  | SearchNamespaceRequestMessagesItemContentCase1ItemCase0
+  | SearchNamespaceRequestMessagesItemContentCase1ItemCase1
+  | SearchNamespaceRequestMessagesItemContentCase1ItemCase2;
+export type SearchNamespaceRequestMessagesItemContentCase1List =
+  Array<SearchNamespaceRequestMessagesItemContentCase1Item>;
+export type SearchNamespaceRequestMessagesItemContent =
   | string
-  | NamespacesSearchRequestMessagesItemContentCase1List;
-export type NamespacesSearchRequestMessagesItemRole =
+  | SearchNamespaceRequestMessagesItemContentCase1List;
+export type SearchNamespaceRequestMessagesItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface NamespacesSearchRequestMessagesItem {
-  content: NamespacesSearchRequestMessagesItemContent;
-  role: NamespacesSearchRequestMessagesItemRole | (string & {});
+export interface SearchNamespaceRequestMessagesItem {
+  content: SearchNamespaceRequestMessagesItemContent | null;
+  role: SearchNamespaceRequestMessagesItemRole | (string & {});
+  [key: string]: unknown;
 }
-export type NamespacesSearchRequestMessagesList = Array<NamespacesSearchRequestMessagesItem>;
+/** OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'...'}, {type:'image_url', image_url:{url:'...'}}]`. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. */
+export type SearchNamespaceRequestMessagesList = Array<SearchNamespaceRequestMessagesItem>;
 export interface SearchNamespaceRequest {
   accountId: string;
+  /** Namespace name. */
   name: string;
-  aiSearchOptions: NamespacesSearchRequestAiSearchOptions;
+  aiSearchOptions: SearchNamespaceRequestAiSearchOptions;
   /** OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'...'}, {type:'image_url', image_url:{url:'...'}}]`. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. */
-  messages?: NamespacesSearchRequestMessagesList | undefined;
+  messages?: SearchNamespaceRequestMessagesList | undefined;
   /** A simple text query string. Alternative to 'messages' -- provide either this or 'messages', not both. */
   query?: string | undefined;
 }
-export type NamespacesSearchResponseChunksItemItemMetadataMap = {
+export type SearchNamespaceResponseChunksItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface NamespacesSearchResponseChunksItemItem {
+export interface SearchNamespaceResponseChunksItemItem {
   key: string;
-  metadata?: NamespacesSearchResponseChunksItemItemMetadataMap | null | undefined;
+  metadata?: SearchNamespaceResponseChunksItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type NamespacesSearchResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
-export interface NamespacesSearchResponseChunksItemScoringDetails {
-  fusionMethod?: NamespacesSearchResponseChunksItemScoringDetailsFusionMethod | null | undefined;
+export type SearchNamespaceResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
+export interface SearchNamespaceResponseChunksItemScoringDetails {
+  fusionMethod?: SearchNamespaceResponseChunksItemScoringDetailsFusionMethod | null | undefined;
   keywordRank?: number | null | undefined;
   keywordScore?: number | null | undefined;
   rerankingScore?: number | null | undefined;
   vectorRank?: number | null | undefined;
   vectorScore?: number | null | undefined;
 }
-export type NamespacesSearchResponseChunksItemSourceMediaType = "audio" | "video";
-export interface NamespacesSearchResponseChunksItem {
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type SearchNamespaceResponseChunksItemSourceMediaType = "audio" | "video";
+export interface SearchNamespaceResponseChunksItem {
   id: string;
   instanceId: string;
-  score: number;
-  text: string;
-  type: string;
-  item?: NamespacesSearchResponseChunksItemItem | null | undefined;
+  item?: SearchNamespaceResponseChunksItemItem | null | undefined;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaStartMs?: number | null | undefined;
-  scoringDetails?: NamespacesSearchResponseChunksItemScoringDetails | null | undefined;
+  score: number;
+  scoringDetails?: SearchNamespaceResponseChunksItemScoringDetails | null | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
-  sourceMediaType?: NamespacesSearchResponseChunksItemSourceMediaType | null | undefined;
+  sourceMediaType?: SearchNamespaceResponseChunksItemSourceMediaType | null | undefined;
+  text: string;
+  type: string;
 }
-export type NamespacesSearchResponseChunksList = Array<NamespacesSearchResponseChunksItem>;
-export type NamespacesSearchResponseQueryKind = "text" | "image" | "multimodal";
-export interface NamespacesSearchResponseErrorsItem {
-  instanceId: string;
-  message: string;
-}
-export type NamespacesSearchResponseErrorsList = Array<NamespacesSearchResponseErrorsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type SearchNamespaceResponseChunksList = Array<SearchNamespaceResponseChunksItem>;
+export type SearchNamespaceResponseErrorsItem = ChatCompletionsNamespaceResponseErrorsItem;
+export type SearchNamespaceResponseErrorsList = Array<ChatCompletionsNamespaceResponseErrorsItem>;
+export type SearchNamespaceResponseQueryKind = "text" | "image" | "multimodal";
 export interface SearchNamespaceResponse {
-  chunks: NamespacesSearchResponseChunksList;
-  queryKind: NamespacesSearchResponseQueryKind;
-  errors?: NamespacesSearchResponseErrorsList | null | undefined;
+  chunks: SearchNamespaceResponseChunksList;
+  errors?: SearchNamespaceResponseErrorsList | null | undefined;
+  queryKind: SearchNamespaceResponseQueryKind;
   searchQuery?: string | null | undefined;
 }
-export type NamespacesInstancesSearchRequestAiSearchOptionsCacheCacheThreshold =
+export type SearchNamespaceInstanceRequestAiSearchOptionsCacheCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export interface NamespacesInstancesSearchRequestAiSearchOptionsCache {
+export interface SearchNamespaceInstanceRequestAiSearchOptionsCache {
   cacheThreshold?:
-    | NamespacesInstancesSearchRequestAiSearchOptionsCacheCacheThreshold
+    | SearchNamespaceInstanceRequestAiSearchOptionsCacheCacheThreshold
     | (string & {})
     | undefined;
   enabled?: boolean | undefined;
 }
-export type NamespacesInstancesSearchRequestAiSearchOptionsCustomMetadataValue =
+export type SearchNamespaceInstanceRequestAiSearchOptionsCustomMetadataValue =
   | string
   | number
   | boolean;
-export type NamespacesInstancesSearchRequestAiSearchOptionsCustomMetadataMap = {
-  [key: string]: NamespacesInstancesSearchRequestAiSearchOptionsCustomMetadataValue | undefined;
+/** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
+export type SearchNamespaceInstanceRequestAiSearchOptionsCustomMetadataMap = {
+  [key: string]: SearchNamespaceInstanceRequestAiSearchOptionsCustomMetadataValue | undefined;
 };
-export type NamespacesInstancesSearchRequestAiSearchOptionsQueryRewrite =
-  InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite;
-export type NamespacesInstancesSearchRequestAiSearchOptionsReranking =
-  InstancesChatCompletionsRequestAiSearchOptionsReranking;
-export type NamespacesInstancesSearchRequestAiSearchOptionsRetrievalBoostByItemDirection =
+export type SearchNamespaceInstanceRequestAiSearchOptionsQueryRewrite =
+  ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite;
+export type SearchNamespaceInstanceRequestAiSearchOptionsReranking =
+  ChatCompletionsInstanceRequestAiSearchOptionsReranking;
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type SearchNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesSearchRequestAiSearchOptionsRetrievalBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface SearchNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesSearchRequestAiSearchOptionsRetrievalBoostByItemDirection
+    | SearchNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesSearchRequestAiSearchOptionsRetrievalBoostByList =
-  Array<NamespacesInstancesSearchRequestAiSearchOptionsRetrievalBoostByItem>;
-export type NamespacesInstancesSearchRequestAiSearchOptionsRetrievalFiltersMap = {
+/** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type SearchNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByList =
+  Array<SearchNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByItem>;
+export type SearchNamespaceInstanceRequestAiSearchOptionsRetrievalFiltersMap = {
   [key: string]: unknown | undefined;
 };
-export type NamespacesInstancesSearchRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
-export type NamespacesInstancesSearchRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
-export type NamespacesInstancesSearchRequestAiSearchOptionsRetrievalRetrievalType =
+export type SearchNamespaceInstanceRequestAiSearchOptionsRetrievalFusionMethod = "max" | "rrf";
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
+export type SearchNamespaceInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode = "and" | "or";
+export type SearchNamespaceInstanceRequestAiSearchOptionsRetrievalRetrievalType =
   | "vector"
   | "keyword"
   | "hybrid";
-export interface NamespacesInstancesSearchRequestAiSearchOptionsRetrieval {
+export interface SearchNamespaceInstanceRequestAiSearchOptionsRetrieval {
   /** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesSearchRequestAiSearchOptionsRetrievalBoostByList | undefined;
+  boostBy?: SearchNamespaceInstanceRequestAiSearchOptionsRetrievalBoostByList | undefined;
   contextExpansion?: number | undefined;
-  filters?: NamespacesInstancesSearchRequestAiSearchOptionsRetrievalFiltersMap | undefined;
+  filters?: SearchNamespaceInstanceRequestAiSearchOptionsRetrievalFiltersMap | undefined;
   fusionMethod?:
-    | NamespacesInstancesSearchRequestAiSearchOptionsRetrievalFusionMethod
+    | SearchNamespaceInstanceRequestAiSearchOptionsRetrievalFusionMethod
     | (string & {})
     | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesSearchRequestAiSearchOptionsRetrievalKeywordMatchMode
+    | SearchNamespaceInstanceRequestAiSearchOptionsRetrievalKeywordMatchMode
     | (string & {})
     | undefined;
   /** Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score_threshold, then to 0.4. */
@@ -4917,82 +5488,85 @@ export interface NamespacesInstancesSearchRequestAiSearchOptionsRetrieval {
   /** Maximum number of results to return. When omitted, falls back to the instance-level max_num_results, then to 10. */
   maxNumResults?: number | undefined;
   retrievalType?:
-    | NamespacesInstancesSearchRequestAiSearchOptionsRetrievalRetrievalType
+    | SearchNamespaceInstanceRequestAiSearchOptionsRetrievalRetrievalType
     | (string & {})
     | undefined;
   returnOnFailure?: boolean | undefined;
 }
-export interface NamespacesInstancesSearchRequestAiSearchOptions {
-  cache?: NamespacesInstancesSearchRequestAiSearchOptionsCache | undefined;
+export interface SearchNamespaceInstanceRequestAiSearchOptions {
+  cache?: SearchNamespaceInstanceRequestAiSearchOptionsCache | undefined;
   /** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. */
-  customMetadata?: NamespacesInstancesSearchRequestAiSearchOptionsCustomMetadataMap | undefined;
-  queryRewrite?: InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite | undefined;
-  reranking?: InstancesChatCompletionsRequestAiSearchOptionsReranking | undefined;
-  retrieval?: NamespacesInstancesSearchRequestAiSearchOptionsRetrieval | undefined;
+  customMetadata?: SearchNamespaceInstanceRequestAiSearchOptionsCustomMetadataMap | undefined;
+  queryRewrite?: ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite | undefined;
+  reranking?: ChatCompletionsInstanceRequestAiSearchOptionsReranking | undefined;
+  retrieval?: SearchNamespaceInstanceRequestAiSearchOptionsRetrieval | undefined;
 }
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase0Type = "text";
-export interface NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase0 {
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase0Type = "text";
+export interface SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase0 {
   text: string;
-  type: NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase0Type;
+  type: SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase0Type;
 }
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase1ImageUrl =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase1Type = "image_url";
-export interface NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase1 {
-  imageUrl: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl;
-  type: NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase1Type;
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase1Type = "image_url";
+export interface SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase1 {
+  imageUrl: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl;
+  type: SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase1Type;
 }
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase2File =
-  InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase2Type = "file";
-export interface NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase2 {
-  file: InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File;
-  type: NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase2Type;
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase2File =
+  ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase2Type = "file";
+export interface SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase2 {
+  file: ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File;
+  type: SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase2Type;
 }
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1Item =
-  | NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase0
-  | NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase1
-  | NamespacesInstancesSearchRequestMessagesItemContentCase1ItemCase2;
-export type NamespacesInstancesSearchRequestMessagesItemContentCase1List =
-  Array<NamespacesInstancesSearchRequestMessagesItemContentCase1Item>;
-export type NamespacesInstancesSearchRequestMessagesItemContent =
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1Item =
+  | SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase0
+  | SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase1
+  | SearchNamespaceInstanceRequestMessagesItemContentCase1ItemCase2;
+export type SearchNamespaceInstanceRequestMessagesItemContentCase1List =
+  Array<SearchNamespaceInstanceRequestMessagesItemContentCase1Item>;
+export type SearchNamespaceInstanceRequestMessagesItemContent =
   | string
-  | NamespacesInstancesSearchRequestMessagesItemContentCase1List;
-export type NamespacesInstancesSearchRequestMessagesItemRole =
+  | SearchNamespaceInstanceRequestMessagesItemContentCase1List;
+export type SearchNamespaceInstanceRequestMessagesItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant"
   | "tool";
-export interface NamespacesInstancesSearchRequestMessagesItem {
-  content: NamespacesInstancesSearchRequestMessagesItemContent;
-  role: NamespacesInstancesSearchRequestMessagesItemRole | (string & {});
+export interface SearchNamespaceInstanceRequestMessagesItem {
+  content: SearchNamespaceInstanceRequestMessagesItemContent | null;
+  role: SearchNamespaceInstanceRequestMessagesItemRole | (string & {});
+  [key: string]: unknown;
 }
-export type NamespacesInstancesSearchRequestMessagesList =
-  Array<NamespacesInstancesSearchRequestMessagesItem>;
+/** OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'...'}, {type:'image_url', image_url:{url:'...'}}]`. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. */
+export type SearchNamespaceInstanceRequestMessagesList =
+  Array<SearchNamespaceInstanceRequestMessagesItem>;
 export interface SearchNamespaceInstanceRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
-  aiSearchOptions?: NamespacesInstancesSearchRequestAiSearchOptions | undefined;
+  aiSearchOptions?: SearchNamespaceInstanceRequestAiSearchOptions | undefined;
   /** OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'...'}, {type:'image_url', image_url:{url:'...'}}]`. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. */
-  messages?: NamespacesInstancesSearchRequestMessagesList | undefined;
+  messages?: SearchNamespaceInstanceRequestMessagesList | undefined;
   /** A simple text query string. Alternative to 'messages' -- provide either this or 'messages', not both. */
   query?: string | undefined;
 }
-export type NamespacesInstancesSearchResponseChunksItemItemMetadataMap = {
+export type SearchNamespaceInstanceResponseChunksItemItemMetadataMap = {
   [key: string]: unknown | undefined;
 };
-export interface NamespacesInstancesSearchResponseChunksItemItem {
+export interface SearchNamespaceInstanceResponseChunksItemItem {
   key: string;
-  metadata?: NamespacesInstancesSearchResponseChunksItemItemMetadataMap | null | undefined;
+  metadata?: SearchNamespaceInstanceResponseChunksItemItemMetadataMap | null | undefined;
   timestamp?: number | null | undefined;
 }
-export type NamespacesInstancesSearchResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
-export interface NamespacesInstancesSearchResponseChunksItemScoringDetails {
+export type SearchNamespaceInstanceResponseChunksItemScoringDetailsFusionMethod = "rrf" | "max";
+export interface SearchNamespaceInstanceResponseChunksItemScoringDetails {
   fusionMethod?:
-    | NamespacesInstancesSearchResponseChunksItemScoringDetailsFusionMethod
+    | SearchNamespaceInstanceResponseChunksItemScoringDetailsFusionMethod
     | null
     | undefined;
   keywordRank?: number | null | undefined;
@@ -5001,28 +5575,28 @@ export interface NamespacesInstancesSearchResponseChunksItemScoringDetails {
   vectorRank?: number | null | undefined;
   vectorScore?: number | null | undefined;
 }
-export type NamespacesInstancesSearchResponseChunksItemSourceMediaType = "audio" | "video";
-export interface NamespacesInstancesSearchResponseChunksItem {
+/** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
+export type SearchNamespaceInstanceResponseChunksItemSourceMediaType = "audio" | "video";
+export interface SearchNamespaceInstanceResponseChunksItem {
   id: string;
-  score: number;
-  text: string;
-  type: string;
-  item?: NamespacesInstancesSearchResponseChunksItemItem | null | undefined;
+  item?: SearchNamespaceInstanceResponseChunksItemItem | null | undefined;
   /** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaEndMs?: number | null | undefined;
   /** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded `text`. */
   mediaStartMs?: number | null | undefined;
-  scoringDetails?: NamespacesInstancesSearchResponseChunksItemScoringDetails | null | undefined;
+  score: number;
+  scoringDetails?: SearchNamespaceInstanceResponseChunksItemScoringDetails | null | undefined;
   /** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. */
-  sourceMediaType?: NamespacesInstancesSearchResponseChunksItemSourceMediaType | null | undefined;
+  sourceMediaType?: SearchNamespaceInstanceResponseChunksItemSourceMediaType | null | undefined;
+  text: string;
+  type: string;
 }
-export type NamespacesInstancesSearchResponseChunksList =
-  Array<NamespacesInstancesSearchResponseChunksItem>;
-export type NamespacesInstancesSearchResponseQueryKind = "text" | "image" | "multimodal";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type SearchNamespaceInstanceResponseChunksList =
+  Array<SearchNamespaceInstanceResponseChunksItem>;
+export type SearchNamespaceInstanceResponseQueryKind = "text" | "image" | "multimodal";
 export interface SearchNamespaceInstanceResponse {
-  chunks: NamespacesInstancesSearchResponseChunksList;
-  queryKind: NamespacesInstancesSearchResponseQueryKind;
+  chunks: SearchNamespaceInstanceResponseChunksList;
+  queryKind: SearchNamespaceInstanceResponseQueryKind;
   searchQuery?: string | null | undefined;
 }
 export interface StatsInstanceRequest {
@@ -5030,33 +5604,35 @@ export interface StatsInstanceRequest {
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
 }
-export interface InstancesStatsResponseEngineR2 {
+/** R2 bucket storage usage in bytes. */
+export interface StatsInstanceResponseEngineR2 {
   metadataSizeBytes: number;
   objectCount: number;
   payloadSizeBytes: number;
 }
-export interface InstancesStatsResponseEngineVectorize {
+/** Vectorize index metadata (dimensions, vector count). */
+export interface StatsInstanceResponseEngineVectorize {
   dimensions: number;
   vectorsCount: number;
 }
-export interface InstancesStatsResponseEngine {
+/** Engine-specific metadata. Present only for managed (v3) instances. */
+export interface StatsInstanceResponseEngine {
   /** R2 bucket storage usage in bytes. */
-  r2?: InstancesStatsResponseEngineR2 | null | undefined;
+  r2?: StatsInstanceResponseEngineR2 | null | undefined;
   /** Vectorize index metadata (dimensions, vector count). */
-  vectorize?: InstancesStatsResponseEngineVectorize | null | undefined;
+  vectorize?: StatsInstanceResponseEngineVectorize | null | undefined;
 }
-export type InstancesStatsResponseFileEmbedErrorsMap = { [key: string]: unknown | undefined };
-export type InstancesStatsResponseIndexSourceErrorsMap = { [key: string]: unknown | undefined };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type StatsInstanceResponseFileEmbedErrorsMap = { [key: string]: unknown | undefined };
+export type StatsInstanceResponseIndexSourceErrorsMap = { [key: string]: unknown | undefined };
 export interface StatsInstanceResponse {
   completed?: number | null | undefined;
   /** True when the API cannot compute status counts (e.g. the legacy stats query exceeded the D1 statement-size limit). The response omits counts in this case. */
   degraded?: boolean | null | undefined;
   /** Engine-specific metadata. Present only for managed (v3) instances. */
-  engine?: InstancesStatsResponseEngine | null | undefined;
+  engine?: StatsInstanceResponseEngine | null | undefined;
   error?: number | null | undefined;
-  fileEmbedErrors?: InstancesStatsResponseFileEmbedErrorsMap | null | undefined;
-  indexSourceErrors?: InstancesStatsResponseIndexSourceErrorsMap | null | undefined;
+  fileEmbedErrors?: StatsInstanceResponseFileEmbedErrorsMap | null | undefined;
+  indexSourceErrors?: StatsInstanceResponseIndexSourceErrorsMap | null | undefined;
   lastActivity?: string | null | undefined;
   outdated?: number | null | undefined;
   queued?: number | null | undefined;
@@ -5065,202 +5641,239 @@ export interface StatsInstanceResponse {
 }
 export interface StatsNamespaceInstanceRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
 }
-export type NamespacesInstancesStatsResponseEngineR2 = InstancesStatsResponseEngineR2;
-export type NamespacesInstancesStatsResponseEngineVectorize = InstancesStatsResponseEngineVectorize;
-export type NamespacesInstancesStatsResponseEngine = InstancesStatsResponseEngine;
-export type NamespacesInstancesStatsResponseFileEmbedErrorsMap = {
+/** R2 bucket storage usage in bytes. */
+export type StatsNamespaceInstanceResponseEngineR2 = StatsInstanceResponseEngineR2;
+/** Vectorize index metadata (dimensions, vector count). */
+export type StatsNamespaceInstanceResponseEngineVectorize = StatsInstanceResponseEngineVectorize;
+/** Engine-specific metadata. Present only for managed (v3) instances. */
+export type StatsNamespaceInstanceResponseEngine = StatsInstanceResponseEngine;
+export type StatsNamespaceInstanceResponseFileEmbedErrorsMap = {
   [key: string]: unknown | undefined;
 };
-export type NamespacesInstancesStatsResponseIndexSourceErrorsMap = {
+export type StatsNamespaceInstanceResponseIndexSourceErrorsMap = {
   [key: string]: unknown | undefined;
 };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface StatsNamespaceInstanceResponse {
   completed?: number | null | undefined;
   /** True when the API cannot compute status counts (e.g. the legacy stats query exceeded the D1 statement-size limit). The response omits counts in this case. */
   degraded?: boolean | null | undefined;
   /** Engine-specific metadata. Present only for managed (v3) instances. */
-  engine?: InstancesStatsResponseEngine | null | undefined;
+  engine?: StatsInstanceResponseEngine | null | undefined;
   error?: number | null | undefined;
-  fileEmbedErrors?: NamespacesInstancesStatsResponseFileEmbedErrorsMap | null | undefined;
-  indexSourceErrors?: NamespacesInstancesStatsResponseIndexSourceErrorsMap | null | undefined;
+  fileEmbedErrors?: StatsNamespaceInstanceResponseFileEmbedErrorsMap | null | undefined;
+  indexSourceErrors?: StatsNamespaceInstanceResponseIndexSourceErrorsMap | null | undefined;
   lastActivity?: string | null | undefined;
   outdated?: number | null | undefined;
   queued?: number | null | undefined;
   running?: number | null | undefined;
   skipped?: number | null | undefined;
 }
-export type NamespacesInstancesItemsSyncRequestNextAction = "INDEX";
+export type SyncNamespaceInstanceItemRequestNextAction = "INDEX";
 export interface SyncNamespaceInstanceItemRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
   id: string;
   itemId: string;
-  nextAction: NamespacesInstancesItemsSyncRequestNextAction | (string & {});
+  nextAction: SyncNamespaceInstanceItemRequestNextAction | (string & {});
   /** Wait for indexing before responding. After processing, vector-indexed instances use any time remaining in a 25s wait budget to confirm Vectorize ingestion. Processing itself continues uninterrupted and can exceed that budget. If confirmation times out, the response returns the current item state and background indexing continues. Defaults to false. */
   waitForCompletion?: boolean | undefined;
 }
-export type NamespacesInstancesItemsSyncResponseMetadataValue = string | number | boolean;
-export type NamespacesInstancesItemsSyncResponseMetadataMap = {
-  [key: string]: NamespacesInstancesItemsSyncResponseMetadataValue | undefined;
+export type SyncNamespaceInstanceItemResponseMetadataValue = string | number | boolean;
+/** Built-in, configured filterable, and retained source metadata for the item. */
+export type SyncNamespaceInstanceItemResponseMetadataMap = {
+  [key: string]: SyncNamespaceInstanceItemResponseMetadataValue | undefined;
 };
-export type NamespacesInstancesItemsSyncResponseNextAction = "INDEX" | "DELETE";
-export type NamespacesInstancesItemsSyncResponseStatus =
+export type SyncNamespaceInstanceItemResponseNextAction = "INDEX" | "DELETE";
+export type SyncNamespaceInstanceItemResponseStatus =
   | "queued"
   | "running"
   | "completed"
   | "error"
   | "skipped"
   | "outdated";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SyncNamespaceInstanceItemResponse {
-  id: string;
   checksum: string;
-  chunksCount: number;
+  chunksCount: number | null;
   createdAt: string;
-  fileSize: number;
+  error?: string | null | undefined;
+  fileSize: number | null;
+  id: string;
   key: string;
   lastSeenAt: string;
   /** Built-in, configured filterable, and retained source metadata for the item. */
-  metadata: NamespacesInstancesItemsSyncResponseMetadataMap;
+  metadata: SyncNamespaceInstanceItemResponseMetadataMap | null;
   namespace: string;
-  nextAction: NamespacesInstancesItemsSyncResponseNextAction;
+  nextAction: SyncNamespaceInstanceItemResponseNextAction | null;
   /** Identifies which data source this item belongs to. "builtin" for uploaded files, "{type}:{source}" for external sources, null for legacy items. */
-  sourceId: string;
-  status: NamespacesInstancesItemsSyncResponseStatus;
-  error?: string | null | undefined;
+  sourceId: string | null;
+  status: SyncNamespaceInstanceItemResponseStatus;
 }
-export type InstancesUpdateRequestCacheThreshold =
+export type UpdateInstanceRequestCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesUpdateRequestCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesUpdateRequestCustomMetadataItemDataType =
+export type UpdateInstanceRequestCacheTtlCase0 = 600;
+export type UpdateInstanceRequestCacheTtlCase1 = 1800;
+export type UpdateInstanceRequestCacheTtlCase2 = 3600;
+export type UpdateInstanceRequestCacheTtlCase3 = 7200;
+export type UpdateInstanceRequestCacheTtlCase4 = 21600;
+export type UpdateInstanceRequestCacheTtlCase5 = 43200;
+export type UpdateInstanceRequestCacheTtlCase6 = 86400;
+export type UpdateInstanceRequestCacheTtlCase7 = 172800;
+export type UpdateInstanceRequestCacheTtlCase8 = 259200;
+export type UpdateInstanceRequestCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type UpdateInstanceRequestCacheTtl =
+  | UpdateInstanceRequestCacheTtlCase0
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase1
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase2
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase3
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase4
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase5
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase6
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase7
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase8
+  | (number & {})
+  | UpdateInstanceRequestCacheTtlCase9
+  | (number & {});
+export type UpdateInstanceRequestCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesUpdateRequestCustomMetadataItem {
-  dataType: InstancesUpdateRequestCustomMetadataItemDataType | (string & {});
+export interface UpdateInstanceRequestCustomMetadataItem {
+  dataType: UpdateInstanceRequestCustomMetadataItemDataType | (string & {});
   fieldName: string;
 }
-export type InstancesUpdateRequestCustomMetadataList =
-  Array<InstancesUpdateRequestCustomMetadataItem>;
-export type InstancesUpdateRequestFusionMethod = "max" | "rrf";
-export type InstancesUpdateRequestIndexMethod = InstancesCreateRequestIndexMethod;
-export type InstancesUpdateRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesUpdateRequestIndexingOptions {
+export type UpdateInstanceRequestCustomMetadataList =
+  Array<UpdateInstanceRequestCustomMetadataItem>;
+export type UpdateInstanceRequestFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type UpdateInstanceRequestIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type UpdateInstanceRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface UpdateInstanceRequestIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | InstancesUpdateRequestIndexingOptionsKeywordTokenizer
+    | UpdateInstanceRequestIndexingOptionsKeywordTokenizer
     | (string & {})
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | undefined;
 }
-export type InstancesUpdateRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesUpdateRequestMetadataCreatedFromEmdashPlugin {
-  type: InstancesUpdateRequestMetadataCreatedFromEmdashPluginType | (string & {});
+export type UpdateInstanceRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface UpdateInstanceRequestMetadataCreatedFromEmdashPlugin {
+  type: UpdateInstanceRequestMetadataCreatedFromEmdashPluginType | (string & {});
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesUpdateRequestMetadata {
+export interface UpdateInstanceRequestMetadata {
   createdFromAisearchWizard?: boolean | undefined;
-  createdFromEmdashPlugin?: InstancesUpdateRequestMetadataCreatedFromEmdashPlugin | undefined;
+  createdFromEmdashPlugin?: UpdateInstanceRequestMetadataCreatedFromEmdashPlugin | undefined;
   workerDomain?: string | undefined;
 }
-export type InstancesUpdateRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type InstancesUpdateRequestPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint;
-export type InstancesUpdateRequestPublicEndpointParamsCustomDomainsList = Array<string>;
-export type InstancesUpdateRequestPublicEndpointParamsMcp =
-  InstancesCreateRequestPublicEndpointParamsMcp;
-export type InstancesUpdateRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesUpdateRequestPublicEndpointParamsRateLimit {
+export type UpdateInstanceRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type UpdateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type UpdateInstanceRequestPublicEndpointParamsCustomDomainsList = Array<string>;
+export type UpdateInstanceRequestPublicEndpointParamsMcp =
+  CreateInstanceRequestPublicEndpointParamsMcp;
+export type UpdateInstanceRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface UpdateInstanceRequestPublicEndpointParamsRateLimit {
   periodMs?: number | undefined;
   requests?: number | undefined;
   technique?:
-    | InstancesUpdateRequestPublicEndpointParamsRateLimitTechnique
+    | UpdateInstanceRequestPublicEndpointParamsRateLimitTechnique
     | (string & {})
     | undefined;
 }
-export type InstancesUpdateRequestPublicEndpointParamsSearchEndpoint =
-  InstancesCreateRequestPublicEndpointParamsSearchEndpoint;
-export interface InstancesUpdateRequestPublicEndpointParams {
-  authorizedHosts?: InstancesUpdateRequestPublicEndpointParamsAuthorizedHostsList | undefined;
+export type UpdateInstanceRequestPublicEndpointParamsSearchEndpoint =
+  CreateInstanceRequestPublicEndpointParamsSearchEndpoint;
+export interface UpdateInstanceRequestPublicEndpointParams {
+  authorizedHosts?: UpdateInstanceRequestPublicEndpointParamsAuthorizedHostsList | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: InstancesUpdateRequestPublicEndpointParamsCustomDomainsList | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: UpdateInstanceRequestPublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | undefined;
   enabled?: boolean | undefined;
-  mcp?: InstancesCreateRequestPublicEndpointParamsMcp | undefined;
-  rateLimit?: InstancesUpdateRequestPublicEndpointParamsRateLimit | undefined;
-  searchEndpoint?: InstancesCreateRequestPublicEndpointParamsSearchEndpoint | undefined;
+  mcp?: CreateInstanceRequestPublicEndpointParamsMcp | undefined;
+  rateLimit?: UpdateInstanceRequestPublicEndpointParamsRateLimit | undefined;
+  searchEndpoint?: CreateInstanceRequestPublicEndpointParamsSearchEndpoint | undefined;
 }
-export type InstancesUpdateRequestRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type UpdateInstanceRequestRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesUpdateRequestRetrievalOptionsBoostByItem {
+export interface UpdateInstanceRequestRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: UpdateInstanceRequestRetrievalOptionsBoostByItemDirection | (string & {}) | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?:
-    | InstancesUpdateRequestRetrievalOptionsBoostByItemDirection
-    | (string & {})
-    | undefined;
 }
-export type InstancesUpdateRequestRetrievalOptionsBoostByList =
-  Array<InstancesUpdateRequestRetrievalOptionsBoostByItem>;
-export type InstancesUpdateRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesUpdateRequestRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type UpdateInstanceRequestRetrievalOptionsBoostByList =
+  Array<UpdateInstanceRequestRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type UpdateInstanceRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface UpdateInstanceRequestRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesUpdateRequestRetrievalOptionsBoostByList | undefined;
+  boostBy?: UpdateInstanceRequestRetrievalOptionsBoostByList | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | InstancesUpdateRequestRetrievalOptionsKeywordMatchMode
+    | UpdateInstanceRequestRetrievalOptionsKeywordMatchMode
     | (string & {})
     | undefined;
 }
-export type InstancesUpdateRequestSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type UpdateInstanceRequestSearchForAgents = CreateInstanceRequestSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. Omit to keep the stored template. */
+export type UpdateInstanceRequestSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface InstancesUpdateRequestSourceParamsD1 {
+/** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface UpdateInstanceRequestSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. Omit to keep the stored query. */
   query?: string | undefined;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. Omit to keep the stored template. */
-  template?: InstancesUpdateRequestSourceParamsD1Template | (string & {}) | undefined;
+  template?: UpdateInstanceRequestSourceParamsD1Template | (string & {}) | undefined;
 }
-export type InstancesUpdateRequestSourceParamsExcludeItemsList = Array<string>;
-export type InstancesUpdateRequestSourceParamsIncludeItemsList = Array<string>;
-export type InstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateInstanceRequestSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateInstanceRequestSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type UpdateInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface UpdateInstanceRequestSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -5273,242 +5886,292 @@ export interface InstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptions {
   maxAge?: number | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | InstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptionsSource
+    | UpdateInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource
     | (string & {})
     | undefined;
 }
-export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesUpdateRequestSourceParamsWebCrawlerParseOptions {
+export interface UpdateInstanceRequestSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | undefined;
   includeImages?: boolean | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | InstancesUpdateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | UpdateInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | undefined;
   useBrowserRendering?: boolean | undefined;
 }
-export type InstancesUpdateRequestSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface InstancesUpdateRequestSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type UpdateInstanceRequestSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface UpdateInstanceRequestSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?: InstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptions | undefined;
-  parseOptions?: InstancesUpdateRequestSourceParamsWebCrawlerParseOptions | undefined;
+  discoverOptions?: UpdateInstanceRequestSourceParamsWebCrawlerDiscoverOptions | undefined;
+  parseOptions?: UpdateInstanceRequestSourceParamsWebCrawlerParseOptions | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: InstancesUpdateRequestSourceParamsWebCrawlerParseType | (string & {}) | undefined;
+  parseType?: UpdateInstanceRequestSourceParamsWebCrawlerParseType | (string & {}) | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | undefined;
 }
-export interface InstancesUpdateRequestSourceParams {
-  /** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: InstancesUpdateRequestSourceParamsD1 | undefined;
+export interface UpdateInstanceRequestSourceParams {
+  /** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: UpdateInstanceRequestSourceParamsD1 | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: InstancesUpdateRequestSourceParamsExcludeItemsList | undefined;
+  excludeItems?: UpdateInstanceRequestSourceParamsExcludeItemsList | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: InstancesUpdateRequestSourceParamsIncludeItemsList | undefined;
+  includeItems?: UpdateInstanceRequestSourceParamsIncludeItemsList | undefined;
   prefix?: string | undefined;
   r2Jurisdiction?: string | undefined;
-  webCrawler?: InstancesUpdateRequestSourceParamsWebCrawler | undefined;
+  webCrawler?: UpdateInstanceRequestSourceParamsWebCrawler | undefined;
 }
-export type InstancesUpdateRequestSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
+export type UpdateInstanceRequestSyncIntervalCase0 = 900;
+export type UpdateInstanceRequestSyncIntervalCase1 = 1800;
+export type UpdateInstanceRequestSyncIntervalCase2 = 3600;
+export type UpdateInstanceRequestSyncIntervalCase3 = 7200;
+export type UpdateInstanceRequestSyncIntervalCase4 = 14400;
+export type UpdateInstanceRequestSyncIntervalCase5 = 21600;
+export type UpdateInstanceRequestSyncIntervalCase6 = 43200;
+export type UpdateInstanceRequestSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type UpdateInstanceRequestSyncInterval =
+  | UpdateInstanceRequestSyncIntervalCase0
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase1
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase2
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase3
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase4
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase5
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase6
+  | (number & {})
+  | UpdateInstanceRequestSyncIntervalCase7
+  | (number & {});
 export interface UpdateInstanceRequest {
   accountId: string;
   id: string;
-  aiGatewayId?: string | undefined;
+  aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  aiSearchModel?: string | undefined;
+  aiSearchModel?: string | null | undefined;
   cache?: boolean | undefined;
-  cacheThreshold?: InstancesUpdateRequestCacheThreshold | (string & {}) | undefined;
+  cacheThreshold?: UpdateInstanceRequestCacheThreshold | (string & {}) | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: InstancesUpdateRequestCacheTtl | (number & {}) | undefined;
+  cacheTtl?: UpdateInstanceRequestCacheTtl | undefined;
   chunk?: boolean | undefined;
   chunkOverlap?: number | undefined;
   chunkSize?: number | undefined;
-  customMetadata?: InstancesUpdateRequestCustomMetadataList | undefined;
-  embeddingModel?: string | undefined;
-  fusionMethod?: InstancesUpdateRequestFusionMethod | (string & {}) | undefined;
+  customMetadata?: UpdateInstanceRequestCustomMetadataList | undefined;
+  embeddingModel?: string | null | undefined;
+  fusionMethod?: UpdateInstanceRequestFusionMethod | (string & {}) | undefined;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | undefined;
-  indexingOptions?: InstancesUpdateRequestIndexingOptions | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | undefined;
+  indexingOptions?: UpdateInstanceRequestIndexingOptions | null | undefined;
   maxNumResults?: number | undefined;
-  metadata?: InstancesUpdateRequestMetadata | undefined;
+  metadata?: UpdateInstanceRequestMetadata | undefined;
   paused?: boolean | undefined;
-  publicEndpointParams?: InstancesUpdateRequestPublicEndpointParams | undefined;
+  publicEndpointParams?: UpdateInstanceRequestPublicEndpointParams | undefined;
   reranking?: boolean | undefined;
-  rerankingModel?: string | undefined;
-  retrievalOptions?: InstancesUpdateRequestRetrievalOptions | undefined;
+  rerankingModel?: string | null | undefined;
+  retrievalOptions?: UpdateInstanceRequestRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  rewriteModel?: string | undefined;
+  rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents?: CreateInstanceRequestSearchForAgents | null | undefined;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
-  source?: string | undefined;
-  sourceParams?: InstancesUpdateRequestSourceParams | undefined;
+  source?: string | null | undefined;
+  sourceParams?: UpdateInstanceRequestSourceParams | null | undefined;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
   summarization?: boolean | undefined;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
-  summarizationModel?: string | undefined;
+  summarizationModel?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: InstancesUpdateRequestSyncInterval | (number & {}) | undefined;
-  systemPromptAiSearch?: string | undefined;
+  syncInterval?: UpdateInstanceRequestSyncInterval | undefined;
+  systemPromptAiSearch?: string | null | undefined;
   /** Deprecated and has no effect. Use indexing_options.file_summary instead. */
-  systemPromptIndexSummarization?: string | undefined;
-  systemPromptRewriteQuery?: string | undefined;
+  systemPromptIndexSummarization?: string | null | undefined;
+  systemPromptRewriteQuery?: string | null | undefined;
   tokenId?: string | undefined;
 }
-export type InstancesUpdateResponseCacheThreshold =
+export type UpdateInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type InstancesUpdateResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type InstancesUpdateResponseCustomMetadataItemDataType =
+export type UpdateInstanceResponseCacheTtlCase0 = 600;
+export type UpdateInstanceResponseCacheTtlCase1 = 1800;
+export type UpdateInstanceResponseCacheTtlCase2 = 3600;
+export type UpdateInstanceResponseCacheTtlCase3 = 7200;
+export type UpdateInstanceResponseCacheTtlCase4 = 21600;
+export type UpdateInstanceResponseCacheTtlCase5 = 43200;
+export type UpdateInstanceResponseCacheTtlCase6 = 86400;
+export type UpdateInstanceResponseCacheTtlCase7 = 172800;
+export type UpdateInstanceResponseCacheTtlCase8 = 259200;
+export type UpdateInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type UpdateInstanceResponseCacheTtl =
+  | UpdateInstanceResponseCacheTtlCase0
+  | UpdateInstanceResponseCacheTtlCase1
+  | UpdateInstanceResponseCacheTtlCase2
+  | UpdateInstanceResponseCacheTtlCase3
+  | UpdateInstanceResponseCacheTtlCase4
+  | UpdateInstanceResponseCacheTtlCase5
+  | UpdateInstanceResponseCacheTtlCase6
+  | UpdateInstanceResponseCacheTtlCase7
+  | UpdateInstanceResponseCacheTtlCase8
+  | UpdateInstanceResponseCacheTtlCase9;
+export type UpdateInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface InstancesUpdateResponseCustomMetadataItem {
-  dataType: InstancesUpdateResponseCustomMetadataItemDataType;
+export interface UpdateInstanceResponseCustomMetadataItem {
+  dataType: UpdateInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type InstancesUpdateResponseCustomMetadataList =
-  Array<InstancesUpdateResponseCustomMetadataItem>;
-export type InstancesUpdateResponseFusionMethod = "max" | "rrf";
-export type InstancesUpdateResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type InstancesUpdateResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface InstancesUpdateResponseIndexingOptions {
+export type UpdateInstanceResponseCustomMetadataList =
+  Array<UpdateInstanceResponseCustomMetadataItem>;
+export type UpdateInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type UpdateInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type UpdateInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface UpdateInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
-  keywordTokenizer?: InstancesUpdateResponseIndexingOptionsKeywordTokenizer | null | undefined;
+  keywordTokenizer?: UpdateInstanceResponseIndexingOptionsKeywordTokenizer | null | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type InstancesUpdateResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface InstancesUpdateResponseMetadataCreatedFromEmdashPlugin {
-  type: InstancesUpdateResponseMetadataCreatedFromEmdashPluginType;
+export type UpdateInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface UpdateInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: UpdateInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface InstancesUpdateResponseMetadata {
+export interface UpdateInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | InstancesUpdateResponseMetadataCreatedFromEmdashPlugin
+    | UpdateInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type InstancesUpdateResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type InstancesUpdateResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type InstancesUpdateResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type InstancesUpdateResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type InstancesUpdateResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface InstancesUpdateResponsePublicEndpointParamsRateLimit {
+export type UpdateInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type UpdateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type UpdateInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type UpdateInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type UpdateInstanceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface UpdateInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: InstancesUpdateResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: UpdateInstanceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export type InstancesUpdateResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface InstancesUpdateResponsePublicEndpointParams {
+export type UpdateInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface UpdateInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | InstancesUpdateResponsePublicEndpointParamsAuthorizedHostsList
+    | UpdateInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: InstancesUpdateResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: UpdateInstanceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: InstancesUpdateResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: UpdateInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type InstancesUpdateResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type UpdateInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface InstancesUpdateResponseRetrievalOptionsBoostByItem {
+export interface UpdateInstanceResponseRetrievalOptionsBoostByItem {
+  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+  direction?: UpdateInstanceResponseRetrievalOptionsBoostByItemDirection | null | undefined;
   /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
   field: string;
-  /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
-  direction?: InstancesUpdateResponseRetrievalOptionsBoostByItemDirection | null | undefined;
 }
-export type InstancesUpdateResponseRetrievalOptionsBoostByList =
-  Array<InstancesUpdateResponseRetrievalOptionsBoostByItem>;
-export type InstancesUpdateResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface InstancesUpdateResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type UpdateInstanceResponseRetrievalOptionsBoostByList =
+  Array<UpdateInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type UpdateInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface UpdateInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: InstancesUpdateResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: UpdateInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
-  keywordMatchMode?: InstancesUpdateResponseRetrievalOptionsKeywordMatchMode | null | undefined;
+  keywordMatchMode?: UpdateInstanceResponseRetrievalOptionsKeywordMatchMode | null | undefined;
 }
-export type InstancesUpdateResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type UpdateInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type UpdateInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface InstancesUpdateResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface UpdateInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: InstancesUpdateResponseSourceParamsD1Template | null | undefined;
+  template?: UpdateInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type InstancesUpdateResponseSourceParamsExcludeItemsList = Array<string>;
-export type InstancesUpdateResponseSourceParamsIncludeItemsList = Array<string>;
-export type InstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type UpdateInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface InstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface UpdateInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -5520,349 +6183,407 @@ export interface InstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum content age in seconds to accept (0-604800). */
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
-  source?: InstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
+  source?: UpdateInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource | null | undefined;
 }
-export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface InstancesUpdateResponseSourceParamsWebCrawlerParseOptions {
+export interface UpdateInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | InstancesUpdateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | UpdateInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type InstancesUpdateResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
-export interface InstancesUpdateResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type UpdateInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface UpdateInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?: InstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
-  parseOptions?: InstancesUpdateResponseSourceParamsWebCrawlerParseOptions | null | undefined;
+  discoverOptions?: UpdateInstanceResponseSourceParamsWebCrawlerDiscoverOptions | null | undefined;
+  parseOptions?: UpdateInstanceResponseSourceParamsWebCrawlerParseOptions | null | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: InstancesUpdateResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: UpdateInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface InstancesUpdateResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: InstancesUpdateResponseSourceParamsD1 | null | undefined;
+export interface UpdateInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: UpdateInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: InstancesUpdateResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: UpdateInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: InstancesUpdateResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: UpdateInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: InstancesUpdateResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: UpdateInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type InstancesUpdateResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type InstancesUpdateResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UpdateInstanceResponseSyncIntervalCase0 = 900;
+export type UpdateInstanceResponseSyncIntervalCase1 = 1800;
+export type UpdateInstanceResponseSyncIntervalCase2 = 3600;
+export type UpdateInstanceResponseSyncIntervalCase3 = 7200;
+export type UpdateInstanceResponseSyncIntervalCase4 = 14400;
+export type UpdateInstanceResponseSyncIntervalCase5 = 21600;
+export type UpdateInstanceResponseSyncIntervalCase6 = 43200;
+export type UpdateInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type UpdateInstanceResponseSyncInterval =
+  | UpdateInstanceResponseSyncIntervalCase0
+  | UpdateInstanceResponseSyncIntervalCase1
+  | UpdateInstanceResponseSyncIntervalCase2
+  | UpdateInstanceResponseSyncIntervalCase3
+  | UpdateInstanceResponseSyncIntervalCase4
+  | UpdateInstanceResponseSyncIntervalCase5
+  | UpdateInstanceResponseSyncIntervalCase6
+  | UpdateInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type UpdateInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface UpdateInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: InstancesUpdateResponseCacheThreshold | null | undefined;
+  cacheThreshold?: UpdateInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: InstancesUpdateResponseCacheTtl | null | undefined;
+  cacheTtl?: UpdateInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: InstancesUpdateResponseCustomMetadataList | null | undefined;
+  customMetadata?: UpdateInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: InstancesUpdateResponseFusionMethod | null | undefined;
+  fusionMethod?: UpdateInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: InstancesUpdateResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: UpdateInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: InstancesUpdateResponseMetadata | null | undefined;
+  metadata?: UpdateInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: InstancesUpdateResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: UpdateInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: InstancesUpdateResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: UpdateInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: InstancesUpdateResponseSourceParams | null | undefined;
+  sourceParams?: UpdateInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: InstancesUpdateResponseSyncInterval | null | undefined;
+  syncInterval?: UpdateInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: InstancesUpdateResponseType | null | undefined;
+  type?: UpdateInstanceResponseType | null | undefined;
 }
-export type NamespacesUpdateRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesUpdateRequestPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesUpdateRequestPublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesUpdateRequestPublicEndpointParamsInstancesAllowedList = Array<string>;
-export type NamespacesUpdateRequestPublicEndpointParamsMcp =
-  InstancesCreateRequestPublicEndpointParamsMcp;
-export type NamespacesUpdateRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface NamespacesUpdateRequestPublicEndpointParamsRateLimit {
+export type UpdateNamespaceRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type UpdateNamespaceRequestPublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type UpdateNamespaceRequestPublicEndpointParamsCustomDomainsList = Array<string>;
+/** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
+export type UpdateNamespaceRequestPublicEndpointParamsInstancesAllowedList = Array<string>;
+export type UpdateNamespaceRequestPublicEndpointParamsMcp =
+  CreateInstanceRequestPublicEndpointParamsMcp;
+export type UpdateNamespaceRequestPublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface UpdateNamespaceRequestPublicEndpointParamsRateLimit {
   periodMs?: number | undefined;
   requests?: number | undefined;
   technique?:
-    | NamespacesUpdateRequestPublicEndpointParamsRateLimitTechnique
+    | UpdateNamespaceRequestPublicEndpointParamsRateLimitTechnique
     | (string & {})
     | undefined;
 }
-export type NamespacesUpdateRequestPublicEndpointParamsSearchEndpoint =
-  InstancesCreateRequestPublicEndpointParamsSearchEndpoint;
-export interface NamespacesUpdateRequestPublicEndpointParams {
-  authorizedHosts?: NamespacesUpdateRequestPublicEndpointParamsAuthorizedHostsList | undefined;
+export type UpdateNamespaceRequestPublicEndpointParamsSearchEndpoint =
+  CreateInstanceRequestPublicEndpointParamsSearchEndpoint;
+export interface UpdateNamespaceRequestPublicEndpointParams {
+  authorizedHosts?: UpdateNamespaceRequestPublicEndpointParamsAuthorizedHostsList | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesUpdateRequestPublicEndpointParamsCustomDomainsList | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: UpdateNamespaceRequestPublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | undefined;
   enabled?: boolean | undefined;
   /** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
-  instancesAllowed?: NamespacesUpdateRequestPublicEndpointParamsInstancesAllowedList | undefined;
-  mcp?: InstancesCreateRequestPublicEndpointParamsMcp | undefined;
-  rateLimit?: NamespacesUpdateRequestPublicEndpointParamsRateLimit | undefined;
-  searchEndpoint?: InstancesCreateRequestPublicEndpointParamsSearchEndpoint | undefined;
+  instancesAllowed?: UpdateNamespaceRequestPublicEndpointParamsInstancesAllowedList | undefined;
+  mcp?: CreateInstanceRequestPublicEndpointParamsMcp | undefined;
+  rateLimit?: UpdateNamespaceRequestPublicEndpointParamsRateLimit | undefined;
+  searchEndpoint?: CreateInstanceRequestPublicEndpointParamsSearchEndpoint | undefined;
 }
 export interface UpdateNamespaceRequest {
   accountId: string;
   name: string;
   /** Optional description for the namespace. Max 256 characters. */
   description?: string | null | undefined;
-  publicEndpointParams?: NamespacesUpdateRequestPublicEndpointParams | undefined;
+  publicEndpointParams?: UpdateNamespaceRequestPublicEndpointParams | null | undefined;
 }
-export type NamespacesUpdateResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesUpdateResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesUpdateResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesUpdateResponsePublicEndpointParamsInstancesAllowedList = Array<string>;
-export type NamespacesUpdateResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesUpdateResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
-export interface NamespacesUpdateResponsePublicEndpointParamsRateLimit {
+export type UpdateNamespaceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type UpdateNamespaceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type UpdateNamespaceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+/** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
+export type UpdateNamespaceResponsePublicEndpointParamsInstancesAllowedList = Array<string>;
+export type UpdateNamespaceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type UpdateNamespaceResponsePublicEndpointParamsRateLimitTechnique = "fixed" | "sliding";
+export interface UpdateNamespaceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
-  technique?: NamespacesUpdateResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
+  technique?: UpdateNamespaceResponsePublicEndpointParamsRateLimitTechnique | null | undefined;
 }
-export type NamespacesUpdateResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesUpdateResponsePublicEndpointParams {
+export type UpdateNamespaceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface UpdateNamespaceResponsePublicEndpointParams {
   authorizedHosts?:
-    | NamespacesUpdateResponsePublicEndpointParamsAuthorizedHostsList
+    | UpdateNamespaceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesUpdateResponsePublicEndpointParamsCustomDomainsList | null | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?: UpdateNamespaceResponsePublicEndpointParamsCustomDomainsList | null | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
   /** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit. */
   instancesAllowed?:
-    | NamespacesUpdateResponsePublicEndpointParamsInstancesAllowedList
+    | UpdateNamespaceResponsePublicEndpointParamsInstancesAllowedList
     | null
     | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesUpdateResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: UpdateNamespaceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateNamespaceResponse {
-  createdAt: string;
-  name: string;
+  createdAt: string | null;
   /** Optional description for the namespace. Max 256 characters. */
   description?: string | null | undefined;
+  name: string;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesUpdateResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: UpdateNamespaceResponsePublicEndpointParams | null | undefined;
 }
-export type NamespacesInstancesUpdateRequestCacheThreshold =
+export type UpdateNamespaceInstanceRequestCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesUpdateRequestCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesUpdateRequestCustomMetadataItemDataType =
+export type UpdateNamespaceInstanceRequestCacheTtlCase0 = 600;
+export type UpdateNamespaceInstanceRequestCacheTtlCase1 = 1800;
+export type UpdateNamespaceInstanceRequestCacheTtlCase2 = 3600;
+export type UpdateNamespaceInstanceRequestCacheTtlCase3 = 7200;
+export type UpdateNamespaceInstanceRequestCacheTtlCase4 = 21600;
+export type UpdateNamespaceInstanceRequestCacheTtlCase5 = 43200;
+export type UpdateNamespaceInstanceRequestCacheTtlCase6 = 86400;
+export type UpdateNamespaceInstanceRequestCacheTtlCase7 = 172800;
+export type UpdateNamespaceInstanceRequestCacheTtlCase8 = 259200;
+export type UpdateNamespaceInstanceRequestCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type UpdateNamespaceInstanceRequestCacheTtl =
+  | UpdateNamespaceInstanceRequestCacheTtlCase0
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase1
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase2
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase3
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase4
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase5
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase6
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase7
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase8
+  | (number & {})
+  | UpdateNamespaceInstanceRequestCacheTtlCase9
+  | (number & {});
+export type UpdateNamespaceInstanceRequestCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesUpdateRequestCustomMetadataItem {
-  dataType: NamespacesInstancesUpdateRequestCustomMetadataItemDataType | (string & {});
+export interface UpdateNamespaceInstanceRequestCustomMetadataItem {
+  dataType: UpdateNamespaceInstanceRequestCustomMetadataItemDataType | (string & {});
   fieldName: string;
 }
-export type NamespacesInstancesUpdateRequestCustomMetadataList =
-  Array<NamespacesInstancesUpdateRequestCustomMetadataItem>;
-export type NamespacesInstancesUpdateRequestFusionMethod = "max" | "rrf";
-export type NamespacesInstancesUpdateRequestIndexMethod = InstancesCreateRequestIndexMethod;
-export type NamespacesInstancesUpdateRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesUpdateRequestIndexingOptions {
+export type UpdateNamespaceInstanceRequestCustomMetadataList =
+  Array<UpdateNamespaceInstanceRequestCustomMetadataItem>;
+export type UpdateNamespaceInstanceRequestFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type UpdateNamespaceInstanceRequestIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type UpdateNamespaceInstanceRequestIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface UpdateNamespaceInstanceRequestIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | NamespacesInstancesUpdateRequestIndexingOptionsKeywordTokenizer
+    | UpdateNamespaceInstanceRequestIndexingOptionsKeywordTokenizer
     | (string & {})
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | undefined;
 }
-export type NamespacesInstancesUpdateRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
-export interface NamespacesInstancesUpdateRequestMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesUpdateRequestMetadataCreatedFromEmdashPluginType | (string & {});
+export type UpdateNamespaceInstanceRequestMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface UpdateNamespaceInstanceRequestMetadataCreatedFromEmdashPlugin {
+  type: UpdateNamespaceInstanceRequestMetadataCreatedFromEmdashPluginType | (string & {});
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesUpdateRequestMetadata {
+export interface UpdateNamespaceInstanceRequestMetadata {
   createdFromAisearchWizard?: boolean | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesUpdateRequestMetadataCreatedFromEmdashPlugin
+    | UpdateNamespaceInstanceRequestMetadataCreatedFromEmdashPlugin
     | undefined;
   workerDomain?: string | undefined;
 }
-export type NamespacesInstancesUpdateRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
-export type NamespacesInstancesUpdateRequestPublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesUpdateRequestPublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesUpdateRequestPublicEndpointParamsMcp =
-  InstancesCreateRequestPublicEndpointParamsMcp;
-export type NamespacesInstancesUpdateRequestPublicEndpointParamsRateLimitTechnique =
+export type UpdateNamespaceInstanceRequestPublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type UpdateNamespaceInstanceRequestPublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type UpdateNamespaceInstanceRequestPublicEndpointParamsCustomDomainsList = Array<string>;
+export type UpdateNamespaceInstanceRequestPublicEndpointParamsMcp =
+  CreateInstanceRequestPublicEndpointParamsMcp;
+export type UpdateNamespaceInstanceRequestPublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesUpdateRequestPublicEndpointParamsRateLimit {
+export interface UpdateNamespaceInstanceRequestPublicEndpointParamsRateLimit {
   periodMs?: number | undefined;
   requests?: number | undefined;
   technique?:
-    | NamespacesInstancesUpdateRequestPublicEndpointParamsRateLimitTechnique
+    | UpdateNamespaceInstanceRequestPublicEndpointParamsRateLimitTechnique
     | (string & {})
     | undefined;
 }
-export type NamespacesInstancesUpdateRequestPublicEndpointParamsSearchEndpoint =
-  InstancesCreateRequestPublicEndpointParamsSearchEndpoint;
-export interface NamespacesInstancesUpdateRequestPublicEndpointParams {
+export type UpdateNamespaceInstanceRequestPublicEndpointParamsSearchEndpoint =
+  CreateInstanceRequestPublicEndpointParamsSearchEndpoint;
+export interface UpdateNamespaceInstanceRequestPublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesUpdateRequestPublicEndpointParamsAuthorizedHostsList
+    | UpdateNamespaceInstanceRequestPublicEndpointParamsAuthorizedHostsList
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
-  customDomains?: NamespacesInstancesUpdateRequestPublicEndpointParamsCustomDomainsList | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  customDomains?:
+    | UpdateNamespaceInstanceRequestPublicEndpointParamsCustomDomainsList
+    | null
+    | undefined;
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | undefined;
   enabled?: boolean | undefined;
-  mcp?: InstancesCreateRequestPublicEndpointParamsMcp | undefined;
-  rateLimit?: NamespacesInstancesUpdateRequestPublicEndpointParamsRateLimit | undefined;
-  searchEndpoint?: InstancesCreateRequestPublicEndpointParamsSearchEndpoint | undefined;
+  mcp?: CreateInstanceRequestPublicEndpointParamsMcp | undefined;
+  rateLimit?: UpdateNamespaceInstanceRequestPublicEndpointParamsRateLimit | undefined;
+  searchEndpoint?: CreateInstanceRequestPublicEndpointParamsSearchEndpoint | undefined;
 }
-export type NamespacesInstancesUpdateRequestRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type UpdateNamespaceInstanceRequestRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesUpdateRequestRetrievalOptionsBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface UpdateNamespaceInstanceRequestRetrievalOptionsBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesUpdateRequestRetrievalOptionsBoostByItemDirection
+    | UpdateNamespaceInstanceRequestRetrievalOptionsBoostByItemDirection
     | (string & {})
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesUpdateRequestRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesUpdateRequestRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesUpdateRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesUpdateRequestRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type UpdateNamespaceInstanceRequestRetrievalOptionsBoostByList =
+  Array<UpdateNamespaceInstanceRequestRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type UpdateNamespaceInstanceRequestRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface UpdateNamespaceInstanceRequestRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesUpdateRequestRetrievalOptionsBoostByList | undefined;
+  boostBy?: UpdateNamespaceInstanceRequestRetrievalOptionsBoostByList | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesUpdateRequestRetrievalOptionsKeywordMatchMode
+    | UpdateNamespaceInstanceRequestRetrievalOptionsKeywordMatchMode
     | (string & {})
     | undefined;
 }
-export type NamespacesInstancesUpdateRequestSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type UpdateNamespaceInstanceRequestSearchForAgents = CreateInstanceRequestSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. Omit to keep the stored template. */
+export type UpdateNamespaceInstanceRequestSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface NamespacesInstancesUpdateRequestSourceParamsD1 {
+/** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface UpdateNamespaceInstanceRequestSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. Omit to keep the stored query. */
   query?: string | undefined;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. Omit to keep the stored template. */
-  template?: NamespacesInstancesUpdateRequestSourceParamsD1Template | (string & {}) | undefined;
+  template?: UpdateNamespaceInstanceRequestSourceParamsD1Template | (string & {}) | undefined;
 }
-export type NamespacesInstancesUpdateRequestSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesUpdateRequestSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateNamespaceInstanceRequestSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateNamespaceInstanceRequestSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface UpdateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -5875,270 +6596,314 @@ export interface NamespacesInstancesUpdateRequestSourceParamsWebCrawlerDiscoverO
   maxAge?: number | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptionsSource
+    | UpdateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptionsSource
     | (string & {})
     | undefined;
 }
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptions {
+export interface UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | (string & {})
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorList
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | undefined;
   includeImages?: boolean | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | undefined;
   useBrowserRendering?: boolean | undefined;
 }
-export type NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseType =
-  | "sitemap"
-  | "discover";
-export interface NamespacesInstancesUpdateRequestSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface UpdateNamespaceInstanceRequestSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
-  discoverOptions?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerDiscoverOptions
-    | undefined;
-  parseOptions?: NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseOptions | undefined;
+  discoverOptions?: UpdateNamespaceInstanceRequestSourceParamsWebCrawlerDiscoverOptions | undefined;
+  parseOptions?: UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseOptions | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
   parseType?:
-    | NamespacesInstancesUpdateRequestSourceParamsWebCrawlerParseType
+    | UpdateNamespaceInstanceRequestSourceParamsWebCrawlerParseType
     | (string & {})
     | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | undefined;
 }
-export interface NamespacesInstancesUpdateRequestSourceParams {
-  /** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: NamespacesInstancesUpdateRequestSourceParamsD1 | undefined;
+export interface UpdateNamespaceInstanceRequestSourceParams {
+  /** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: UpdateNamespaceInstanceRequestSourceParamsD1 | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: NamespacesInstancesUpdateRequestSourceParamsExcludeItemsList | undefined;
+  excludeItems?: UpdateNamespaceInstanceRequestSourceParamsExcludeItemsList | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: NamespacesInstancesUpdateRequestSourceParamsIncludeItemsList | undefined;
+  includeItems?: UpdateNamespaceInstanceRequestSourceParamsIncludeItemsList | undefined;
   prefix?: string | undefined;
   r2Jurisdiction?: string | undefined;
-  webCrawler?: NamespacesInstancesUpdateRequestSourceParamsWebCrawler | undefined;
+  webCrawler?: UpdateNamespaceInstanceRequestSourceParamsWebCrawler | undefined;
 }
-export type NamespacesInstancesUpdateRequestSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase0 = 900;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase1 = 1800;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase2 = 3600;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase3 = 7200;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase4 = 14400;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase5 = 21600;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase6 = 43200;
+export type UpdateNamespaceInstanceRequestSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type UpdateNamespaceInstanceRequestSyncInterval =
+  | UpdateNamespaceInstanceRequestSyncIntervalCase0
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase1
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase2
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase3
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase4
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase5
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase6
+  | (number & {})
+  | UpdateNamespaceInstanceRequestSyncIntervalCase7
+  | (number & {});
 export interface UpdateNamespaceInstanceRequest {
   accountId: string;
+  /** Namespace name. */
   namespace: string;
   id: string;
-  aiGatewayId?: string | undefined;
+  aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  aiSearchModel?: string | undefined;
+  aiSearchModel?: string | null | undefined;
   cache?: boolean | undefined;
-  cacheThreshold?: NamespacesInstancesUpdateRequestCacheThreshold | (string & {}) | undefined;
+  cacheThreshold?: UpdateNamespaceInstanceRequestCacheThreshold | (string & {}) | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: NamespacesInstancesUpdateRequestCacheTtl | (number & {}) | undefined;
+  cacheTtl?: UpdateNamespaceInstanceRequestCacheTtl | undefined;
   chunk?: boolean | undefined;
   chunkOverlap?: number | undefined;
   chunkSize?: number | undefined;
-  customMetadata?: NamespacesInstancesUpdateRequestCustomMetadataList | undefined;
-  embeddingModel?: string | undefined;
-  fusionMethod?: NamespacesInstancesUpdateRequestFusionMethod | (string & {}) | undefined;
+  customMetadata?: UpdateNamespaceInstanceRequestCustomMetadataList | undefined;
+  embeddingModel?: string | null | undefined;
+  fusionMethod?: UpdateNamespaceInstanceRequestFusionMethod | (string & {}) | undefined;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | undefined;
-  indexingOptions?: NamespacesInstancesUpdateRequestIndexingOptions | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | undefined;
+  indexingOptions?: UpdateNamespaceInstanceRequestIndexingOptions | null | undefined;
   maxNumResults?: number | undefined;
-  metadata?: NamespacesInstancesUpdateRequestMetadata | undefined;
+  metadata?: UpdateNamespaceInstanceRequestMetadata | undefined;
   paused?: boolean | undefined;
-  publicEndpointParams?: NamespacesInstancesUpdateRequestPublicEndpointParams | undefined;
+  publicEndpointParams?: UpdateNamespaceInstanceRequestPublicEndpointParams | undefined;
   reranking?: boolean | undefined;
-  rerankingModel?: string | undefined;
-  retrievalOptions?: NamespacesInstancesUpdateRequestRetrievalOptions | undefined;
+  rerankingModel?: string | null | undefined;
+  retrievalOptions?: UpdateNamespaceInstanceRequestRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
-  rewriteModel?: string | undefined;
+  rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents?: CreateInstanceRequestSearchForAgents | null | undefined;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
-  source?: string | undefined;
-  sourceParams?: NamespacesInstancesUpdateRequestSourceParams | undefined;
+  source?: string | null | undefined;
+  sourceParams?: UpdateNamespaceInstanceRequestSourceParams | null | undefined;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
   summarization?: boolean | undefined;
   /** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead. */
-  summarizationModel?: string | undefined;
+  summarizationModel?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: NamespacesInstancesUpdateRequestSyncInterval | (number & {}) | undefined;
-  systemPromptAiSearch?: string | undefined;
+  syncInterval?: UpdateNamespaceInstanceRequestSyncInterval | undefined;
+  systemPromptAiSearch?: string | null | undefined;
   /** Deprecated and has no effect. Use indexing_options.file_summary instead. */
-  systemPromptIndexSummarization?: string | undefined;
-  systemPromptRewriteQuery?: string | undefined;
+  systemPromptIndexSummarization?: string | null | undefined;
+  systemPromptRewriteQuery?: string | null | undefined;
   tokenId?: string | undefined;
 }
-export type NamespacesInstancesUpdateResponseCacheThreshold =
+export type UpdateNamespaceInstanceResponseCacheThreshold =
   | "super_strict_match"
   | "close_enough"
   | "flexible_friend"
   | "anything_goes";
-export type NamespacesInstancesUpdateResponseCacheTtl =
-  | 600
-  | 1800
-  | 3600
-  | 7200
-  | 21600
-  | 43200
-  | 86400
-  | 172800
-  | 259200
-  | 518400;
-export type NamespacesInstancesUpdateResponseCustomMetadataItemDataType =
+export type UpdateNamespaceInstanceResponseCacheTtlCase0 = 600;
+export type UpdateNamespaceInstanceResponseCacheTtlCase1 = 1800;
+export type UpdateNamespaceInstanceResponseCacheTtlCase2 = 3600;
+export type UpdateNamespaceInstanceResponseCacheTtlCase3 = 7200;
+export type UpdateNamespaceInstanceResponseCacheTtlCase4 = 21600;
+export type UpdateNamespaceInstanceResponseCacheTtlCase5 = 43200;
+export type UpdateNamespaceInstanceResponseCacheTtlCase6 = 86400;
+export type UpdateNamespaceInstanceResponseCacheTtlCase7 = 172800;
+export type UpdateNamespaceInstanceResponseCacheTtlCase8 = 259200;
+export type UpdateNamespaceInstanceResponseCacheTtlCase9 = 518400;
+/** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
+export type UpdateNamespaceInstanceResponseCacheTtl =
+  | UpdateNamespaceInstanceResponseCacheTtlCase0
+  | UpdateNamespaceInstanceResponseCacheTtlCase1
+  | UpdateNamespaceInstanceResponseCacheTtlCase2
+  | UpdateNamespaceInstanceResponseCacheTtlCase3
+  | UpdateNamespaceInstanceResponseCacheTtlCase4
+  | UpdateNamespaceInstanceResponseCacheTtlCase5
+  | UpdateNamespaceInstanceResponseCacheTtlCase6
+  | UpdateNamespaceInstanceResponseCacheTtlCase7
+  | UpdateNamespaceInstanceResponseCacheTtlCase8
+  | UpdateNamespaceInstanceResponseCacheTtlCase9;
+export type UpdateNamespaceInstanceResponseCustomMetadataItemDataType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesUpdateResponseCustomMetadataItem {
-  dataType: NamespacesInstancesUpdateResponseCustomMetadataItemDataType;
+export interface UpdateNamespaceInstanceResponseCustomMetadataItem {
+  dataType: UpdateNamespaceInstanceResponseCustomMetadataItemDataType;
   fieldName: string;
 }
-export type NamespacesInstancesUpdateResponseCustomMetadataList =
-  Array<NamespacesInstancesUpdateResponseCustomMetadataItem>;
-export type NamespacesInstancesUpdateResponseFusionMethod = "max" | "rrf";
-export type NamespacesInstancesUpdateResponseIndexMethod = InstancesCreateRequestIndexMethod;
-export type NamespacesInstancesUpdateResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
-export interface NamespacesInstancesUpdateResponseIndexingOptions {
+export type UpdateNamespaceInstanceResponseCustomMetadataList =
+  Array<UpdateNamespaceInstanceResponseCustomMetadataItem>;
+export type UpdateNamespaceInstanceResponseFusionMethod = "max" | "rrf";
+/** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
+export type UpdateNamespaceInstanceResponseIndexMethod = CreateInstanceRequestIndexMethod;
+/** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
+export type UpdateNamespaceInstanceResponseIndexingOptionsKeywordTokenizer = "porter" | "trigram";
+export interface UpdateNamespaceInstanceResponseIndexingOptions {
   /** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. */
   fileSummary?: boolean | null | undefined;
   /** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. */
   keywordTokenizer?:
-    | NamespacesInstancesUpdateResponseIndexingOptionsKeywordTokenizer
+    | UpdateNamespaceInstanceResponseIndexingOptionsKeywordTokenizer
     | null
     | undefined;
   /** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. */
   useOcr?: boolean | null | undefined;
 }
-export type NamespacesInstancesUpdateResponseMetadataCreatedFromEmdashPluginType =
-  | "native"
-  | "rest";
-export interface NamespacesInstancesUpdateResponseMetadataCreatedFromEmdashPlugin {
-  type: NamespacesInstancesUpdateResponseMetadataCreatedFromEmdashPluginType;
+export type UpdateNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType = "native" | "rest";
+export interface UpdateNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin {
+  type: UpdateNamespaceInstanceResponseMetadataCreatedFromEmdashPluginType;
   version: string;
+  [key: string]: unknown;
 }
-export interface NamespacesInstancesUpdateResponseMetadata {
+export interface UpdateNamespaceInstanceResponseMetadata {
   createdFromAisearchWizard?: boolean | null | undefined;
   createdFromEmdashPlugin?:
-    | NamespacesInstancesUpdateResponseMetadataCreatedFromEmdashPlugin
+    | UpdateNamespaceInstanceResponseMetadataCreatedFromEmdashPlugin
     | null
     | undefined;
   workerDomain?: string | null | undefined;
 }
-export type NamespacesInstancesUpdateResponsePublicEndpointParamsAuthorizedHostsList =
-  Array<string>;
-export type NamespacesInstancesUpdateResponsePublicEndpointParamsChatCompletionsEndpoint =
-  InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint;
-export type NamespacesInstancesUpdateResponsePublicEndpointParamsCustomDomainsList = Array<string>;
-export type NamespacesInstancesUpdateResponsePublicEndpointParamsMcp =
-  InstancesCreateResponsePublicEndpointParamsMcp;
-export type NamespacesInstancesUpdateResponsePublicEndpointParamsRateLimitTechnique =
+export type UpdateNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList = Array<string>;
+export type UpdateNamespaceInstanceResponsePublicEndpointParamsChatCompletionsEndpoint =
+  CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint;
+/** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
+export type UpdateNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList = Array<string>;
+export type UpdateNamespaceInstanceResponsePublicEndpointParamsMcp =
+  CreateInstanceResponsePublicEndpointParamsMcp;
+export type UpdateNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique =
   | "fixed"
   | "sliding";
-export interface NamespacesInstancesUpdateResponsePublicEndpointParamsRateLimit {
+export interface UpdateNamespaceInstanceResponsePublicEndpointParamsRateLimit {
   periodMs?: number | null | undefined;
   requests?: number | null | undefined;
   technique?:
-    | NamespacesInstancesUpdateResponsePublicEndpointParamsRateLimitTechnique
+    | UpdateNamespaceInstanceResponsePublicEndpointParamsRateLimitTechnique
     | null
     | undefined;
 }
-export type NamespacesInstancesUpdateResponsePublicEndpointParamsSearchEndpoint =
-  InstancesCreateResponsePublicEndpointParamsSearchEndpoint;
-export interface NamespacesInstancesUpdateResponsePublicEndpointParams {
+export type UpdateNamespaceInstanceResponsePublicEndpointParamsSearchEndpoint =
+  CreateInstanceResponsePublicEndpointParamsSearchEndpoint;
+export interface UpdateNamespaceInstanceResponsePublicEndpointParams {
   authorizedHosts?:
-    | NamespacesInstancesUpdateResponsePublicEndpointParamsAuthorizedHostsList
+    | UpdateNamespaceInstanceResponsePublicEndpointParamsAuthorizedHostsList
     | null
     | undefined;
   chatCompletionsEndpoint?:
-    | InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint
+    | CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint
     | null
     | undefined;
   /** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). */
   customDomains?:
-    | NamespacesInstancesUpdateResponsePublicEndpointParamsCustomDomainsList
+    | UpdateNamespaceInstanceResponsePublicEndpointParamsCustomDomainsList
     | null
     | undefined;
-  /** When false, the instance is reachable only via a registered custom domain and the default &lt;public_endpoint_id&gt;.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
+  /** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off -- omitting it resets to true. */
   defaultDomainEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
-  mcp?: InstancesCreateResponsePublicEndpointParamsMcp | null | undefined;
-  rateLimit?: NamespacesInstancesUpdateResponsePublicEndpointParamsRateLimit | null | undefined;
-  searchEndpoint?: InstancesCreateResponsePublicEndpointParamsSearchEndpoint | null | undefined;
+  mcp?: CreateInstanceResponsePublicEndpointParamsMcp | null | undefined;
+  rateLimit?: UpdateNamespaceInstanceResponsePublicEndpointParamsRateLimit | null | undefined;
+  searchEndpoint?: CreateInstanceResponsePublicEndpointParamsSearchEndpoint | null | undefined;
 }
-export type NamespacesInstancesUpdateResponseRetrievalOptionsBoostByItemDirection =
+/** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
+export type UpdateNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection =
   | "asc"
   | "desc"
   | "exists"
   | "not_exists";
-export interface NamespacesInstancesUpdateResponseRetrievalOptionsBoostByItem {
-  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
-  field: string;
+export interface UpdateNamespaceInstanceResponseRetrievalOptionsBoostByItem {
   /** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional -- defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. */
   direction?:
-    | NamespacesInstancesUpdateResponseRetrievalOptionsBoostByItemDirection
+    | UpdateNamespaceInstanceResponseRetrievalOptionsBoostByItemDirection
     | null
     | undefined;
+  /** Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists. */
+  field: string;
 }
-export type NamespacesInstancesUpdateResponseRetrievalOptionsBoostByList =
-  Array<NamespacesInstancesUpdateResponseRetrievalOptionsBoostByItem>;
-export type NamespacesInstancesUpdateResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
-export interface NamespacesInstancesUpdateResponseRetrievalOptions {
+/** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
+export type UpdateNamespaceInstanceResponseRetrievalOptionsBoostByList =
+  Array<UpdateNamespaceInstanceResponseRetrievalOptionsBoostByItem>;
+/** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
+export type UpdateNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode = "and" | "or";
+export interface UpdateNamespaceInstanceResponseRetrievalOptions {
   /** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. */
-  boostBy?: NamespacesInstancesUpdateResponseRetrievalOptionsBoostByList | null | undefined;
+  boostBy?: UpdateNamespaceInstanceResponseRetrievalOptionsBoostByList | null | undefined;
   /** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. */
   keywordMatchMode?:
-    | NamespacesInstancesUpdateResponseRetrievalOptionsKeywordMatchMode
+    | UpdateNamespaceInstanceResponseRetrievalOptionsKeywordMatchMode
     | null
     | undefined;
 }
-export type NamespacesInstancesUpdateResponseSourceParamsD1Template =
+/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+export type UpdateNamespaceInstanceResponseSearchForAgents = CreateInstanceResponseSearchForAgents;
+/** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
+export type UpdateNamespaceInstanceResponseSourceParamsD1Template =
   | "labelled"
   | "content_only"
   | "key_value"
   | "json";
-export interface NamespacesInstancesUpdateResponseSourceParamsD1 {
+/** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+export interface UpdateNamespaceInstanceResponseSourceParamsD1 {
   /** Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. */
   query: string;
   /** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. */
-  template?: NamespacesInstancesUpdateResponseSourceParamsD1Template | null | undefined;
+  template?: UpdateNamespaceInstanceResponseSourceParamsD1Template | null | undefined;
 }
-export type NamespacesInstancesUpdateResponseSourceParamsExcludeItemsList = Array<string>;
-export type NamespacesInstancesUpdateResponseSourceParamsIncludeItemsList = Array<string>;
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptionsSource =
+/** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateNamespaceInstanceResponseSourceParamsExcludeItemsList = Array<string>;
+/** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
+export type UpdateNamespaceInstanceResponseSourceParamsIncludeItemsList = Array<string>;
+/** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource =
   | "all"
   | "sitemaps"
   | "links";
-export interface NamespacesInstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptions {
+/** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
+export interface UpdateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions {
   /** Maximum link-follow depth from the seed URL. */
   depth?: number | null | undefined;
   /** Follow links that point outside the source domain. Must stay `false` because discover crawls only cover the zone you own. */
@@ -6151,238 +6916,282 @@ export interface NamespacesInstancesUpdateResponseSourceParamsWebCrawlerDiscover
   maxAge?: number | null | undefined;
   /** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. */
   source?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptionsSource
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptionsSource
     | null
     | undefined;
 }
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
+/** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil =
   | "load"
   | "domcontentloaded"
   | "networkidle0"
   | "networkidle2";
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
-  InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
-  Array<InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorItem =
+  CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem;
+/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList =
+  Array<CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem>;
+/** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap = {
   [key: string]: string | undefined;
 };
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
+/** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList =
   Array<string>;
-export interface NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptions {
+export interface UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions {
   /** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
   browserRenderingWaitUntil?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntil
     | null
     | undefined;
   /** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
   contentSelector?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsContentSelectorList
     | null
     | undefined;
   /** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. */
   includeHeaders?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsIncludeHeadersMap
     | null
     | undefined;
   includeImages?: boolean | null | undefined;
   /** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'. */
   specificSitemaps?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptionsSpecificSitemapsList
     | null
     | undefined;
   useBrowserRendering?: boolean | null | undefined;
 }
-export type NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseType =
-  | "sitemap"
-  | "discover";
-export interface NamespacesInstancesUpdateResponseSourceParamsWebCrawler {
+/** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
+export type UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseType = "sitemap" | "discover";
+export interface UpdateNamespaceInstanceResponseSourceParamsWebCrawler {
   /** Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'. */
   discoverOptions?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerDiscoverOptions
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerDiscoverOptions
     | null
     | undefined;
   parseOptions?:
-    | NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseOptions
+    | UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseOptions
     | null
     | undefined;
   /** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. */
-  parseType?: NamespacesInstancesUpdateResponseSourceParamsWebCrawlerParseType | null | undefined;
+  parseType?: UpdateNamespaceInstanceResponseSourceParamsWebCrawlerParseType | null | undefined;
   /** Options controlling crawl discovery (e.g. { source: "links" }). */
   crawlOptions?: WebCrawlerCrawlOptions | null | undefined;
 }
-export interface NamespacesInstancesUpdateResponseSourceParams {
-  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `&lt;id&gt;.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
-  d1?: NamespacesInstancesUpdateResponseSourceParamsD1 | null | undefined;
+export interface UpdateNamespaceInstanceResponseSourceParams {
+  /** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. */
+  d1?: UpdateNamespaceInstanceResponseSourceParamsD1 | null | undefined;
   /** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it. */
-  excludeItems?: NamespacesInstancesUpdateResponseSourceParamsExcludeItemsList | null | undefined;
+  excludeItems?: UpdateNamespaceInstanceResponseSourceParamsExcludeItemsList | null | undefined;
   /** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it. */
-  includeItems?: NamespacesInstancesUpdateResponseSourceParamsIncludeItemsList | null | undefined;
+  includeItems?: UpdateNamespaceInstanceResponseSourceParamsIncludeItemsList | null | undefined;
   prefix?: string | null | undefined;
   r2Jurisdiction?: string | null | undefined;
-  webCrawler?: NamespacesInstancesUpdateResponseSourceParamsWebCrawler | null | undefined;
+  webCrawler?: UpdateNamespaceInstanceResponseSourceParamsWebCrawler | null | undefined;
 }
-export type NamespacesInstancesUpdateResponseSyncInterval =
-  | 900
-  | 1800
-  | 3600
-  | 7200
-  | 14400
-  | 21600
-  | 43200
-  | 86400;
-export type NamespacesInstancesUpdateResponseType = "r2" | "web-crawler" | "d1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UpdateNamespaceInstanceResponseSyncIntervalCase0 = 900;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase1 = 1800;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase2 = 3600;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase3 = 7200;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase4 = 14400;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase5 = 21600;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase6 = 43200;
+export type UpdateNamespaceInstanceResponseSyncIntervalCase7 = 86400;
+/** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
+export type UpdateNamespaceInstanceResponseSyncInterval =
+  | UpdateNamespaceInstanceResponseSyncIntervalCase0
+  | UpdateNamespaceInstanceResponseSyncIntervalCase1
+  | UpdateNamespaceInstanceResponseSyncIntervalCase2
+  | UpdateNamespaceInstanceResponseSyncIntervalCase3
+  | UpdateNamespaceInstanceResponseSyncIntervalCase4
+  | UpdateNamespaceInstanceResponseSyncIntervalCase5
+  | UpdateNamespaceInstanceResponseSyncIntervalCase6
+  | UpdateNamespaceInstanceResponseSyncIntervalCase7;
+/** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
+export type UpdateNamespaceInstanceResponseType = "r2" | "web-crawler" | "d1";
 export interface UpdateNamespaceInstanceResponse {
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  createdAt: string;
-  modifiedAt: string;
   aiGatewayId?: string | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   aiSearchModel?: string | null | undefined;
   cache?: boolean | null | undefined;
-  cacheThreshold?: NamespacesInstancesUpdateResponseCacheThreshold | null | undefined;
+  cacheThreshold?: UpdateNamespaceInstanceResponseCacheThreshold | null | undefined;
   /** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). */
-  cacheTtl?: NamespacesInstancesUpdateResponseCacheTtl | null | undefined;
+  cacheTtl?: UpdateNamespaceInstanceResponseCacheTtl | null | undefined;
   chunkOverlap?: number | null | undefined;
   chunkSize?: number | null | undefined;
+  createdAt: string;
   createdBy?: string | null | undefined;
-  customMetadata?: NamespacesInstancesUpdateResponseCustomMetadataList | null | undefined;
+  customMetadata?: UpdateNamespaceInstanceResponseCustomMetadataList | null | undefined;
   embeddingModel?: string | null | undefined;
   enable?: boolean | null | undefined;
   engineVersion?: number | null | undefined;
-  fusionMethod?: NamespacesInstancesUpdateResponseFusionMethod | null | undefined;
+  fusionMethod?: UpdateNamespaceInstanceResponseFusionMethod | null | undefined;
   /** Deprecated -- use index_method instead. Defaults to true for new instances; set false to create a vector-only instance. */
   hybridSearchEnabled?: boolean | null | undefined;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. */
-  indexMethod?: InstancesCreateRequestIndexMethod | null | undefined;
-  indexingOptions?: NamespacesInstancesUpdateResponseIndexingOptions | null | undefined;
+  indexMethod?: CreateInstanceRequestIndexMethod | null | undefined;
+  indexingOptions?: UpdateNamespaceInstanceResponseIndexingOptions | null | undefined;
   lastActivity?: string | null | undefined;
   maxNumResults?: number | null | undefined;
-  metadata?: NamespacesInstancesUpdateResponseMetadata | null | undefined;
+  metadata?: UpdateNamespaceInstanceResponseMetadata | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
   namespace?: string | null | undefined;
   paused?: boolean | null | undefined;
   publicEndpointId?: string | null | undefined;
-  publicEndpointParams?: NamespacesInstancesUpdateResponsePublicEndpointParams | null | undefined;
+  publicEndpointParams?: UpdateNamespaceInstanceResponsePublicEndpointParams | null | undefined;
   reranking?: boolean | null | undefined;
   rerankingModel?: string | null | undefined;
-  retrievalOptions?: NamespacesInstancesUpdateResponseRetrievalOptions | null | undefined;
+  retrievalOptions?: UpdateNamespaceInstanceResponseRetrievalOptions | null | undefined;
   /** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
   rewriteModel?: string | null | undefined;
   rewriteQuery?: boolean | null | undefined;
   /** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
   scoreThreshold?: number | null | undefined;
+  /** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+  searchForAgents: CreateInstanceResponseSearchForAgents | null;
   /** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
   source?: string | null | undefined;
-  sourceParams?: NamespacesInstancesUpdateResponseSourceParams | null | undefined;
+  sourceParams?: UpdateNamespaceInstanceResponseSourceParams | null | undefined;
   status?: string | null | undefined;
   /** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). */
-  syncInterval?: NamespacesInstancesUpdateResponseSyncInterval | null | undefined;
+  syncInterval?: UpdateNamespaceInstanceResponseSyncInterval | null | undefined;
   tokenId?: string | null | undefined;
   /** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. */
-  type?: NamespacesInstancesUpdateResponseType | null | undefined;
+  type?: UpdateNamespaceInstanceResponseType | null | undefined;
 }
 export interface UpdateTokenRequest {
   accountId: string;
   id: string;
   cfApiId: string;
   cfApiKey: string | Redacted.Redacted<string>;
-  name: string;
   legacy?: boolean | undefined;
+  name: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateTokenResponse {
-  id: string;
   cfApiId: string;
   createdAt: string;
-  modifiedAt: string;
-  name: string;
   createdBy?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  id: string;
   legacy?: boolean | null | undefined;
+  modifiedAt: string;
   modifiedBy?: string | null | undefined;
+  name: string;
 }
-export interface NamespacesInstancesItemsUploadRequestFile {
+export interface UploadNamespaceInstanceItemRequest {
+  accountId: string;
+  /** Namespace name. */
+  namespace: string;
+  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
+  id: string;
   /** The file to upload. Filename must not exceed 128 characters. */
-  file: string;
+  file: string | File | Blob;
   /** JSON string of custom metadata key-value pairs. */
   metadata?: string | undefined;
   /** Wait for indexing before responding. After processing, vector-indexed instances use any time remaining in a 25s wait budget to confirm Vectorize ingestion. Processing itself continues uninterrupted and can exceed that budget. If confirmation times out, the response returns the current item state and background indexing continues. Defaults to false. */
   waitForCompletion?: boolean | undefined;
 }
-export interface UploadNamespaceInstanceItemRequest {
-  accountId: string;
-  namespace: string;
-  /** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
-  id: string;
-  file: NamespacesInstancesItemsUploadRequestFile;
-}
-export type NamespacesInstancesItemsUploadResponseMetadataValue = string | number | boolean;
-export type NamespacesInstancesItemsUploadResponseMetadataMap = {
-  [key: string]: NamespacesInstancesItemsUploadResponseMetadataValue | undefined;
+export type UploadNamespaceInstanceItemResponseMetadataValue = string | number | boolean;
+/** Built-in, configured filterable, and retained source metadata for the item. */
+export type UploadNamespaceInstanceItemResponseMetadataMap = {
+  [key: string]: UploadNamespaceInstanceItemResponseMetadataValue | undefined;
 };
-export type NamespacesInstancesItemsUploadResponseNextAction = "INDEX" | "DELETE";
-export type NamespacesInstancesItemsUploadResponseStatus =
+export type UploadNamespaceInstanceItemResponseNextAction = "INDEX" | "DELETE";
+export type UploadNamespaceInstanceItemResponseStatus =
   | "queued"
   | "running"
   | "completed"
   | "error"
   | "skipped"
   | "outdated";
-export type NamespacesInstancesItemsUploadResponseWarningsItemCase0Code =
+export type UploadNamespaceInstanceItemResponseWarningsItemCase0Code =
   "custom_metadata_value_not_indexed";
-export type NamespacesInstancesItemsUploadResponseWarningsItemCase0ExpectedType =
+export type UploadNamespaceInstanceItemResponseWarningsItemCase0ExpectedType =
   | "text"
   | "number"
   | "boolean"
   | "datetime";
-export interface NamespacesInstancesItemsUploadResponseWarningsItemCase0 {
-  code: NamespacesInstancesItemsUploadResponseWarningsItemCase0Code;
-  expectedType: NamespacesInstancesItemsUploadResponseWarningsItemCase0ExpectedType;
+export interface UploadNamespaceInstanceItemResponseWarningsItemCase0 {
+  code: UploadNamespaceInstanceItemResponseWarningsItemCase0Code;
+  expectedType: UploadNamespaceInstanceItemResponseWarningsItemCase0ExpectedType;
   field: string;
 }
-export type NamespacesInstancesItemsUploadResponseWarningsItemCase1Code =
+export type UploadNamespaceInstanceItemResponseWarningsItemCase1Code =
   "custom_metadata_field_not_filterable";
-export interface NamespacesInstancesItemsUploadResponseWarningsItemCase1 {
-  code: NamespacesInstancesItemsUploadResponseWarningsItemCase1Code;
+export interface UploadNamespaceInstanceItemResponseWarningsItemCase1 {
+  code: UploadNamespaceInstanceItemResponseWarningsItemCase1Code;
   field: string;
 }
-export type NamespacesInstancesItemsUploadResponseWarningsItem =
-  | NamespacesInstancesItemsUploadResponseWarningsItemCase0
-  | NamespacesInstancesItemsUploadResponseWarningsItemCase1;
-export type NamespacesInstancesItemsUploadResponseWarningsList =
-  Array<NamespacesInstancesItemsUploadResponseWarningsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UploadNamespaceInstanceItemResponseWarningsItem =
+  | UploadNamespaceInstanceItemResponseWarningsItemCase0
+  | UploadNamespaceInstanceItemResponseWarningsItemCase1;
+export type UploadNamespaceInstanceItemResponseWarningsList =
+  Array<UploadNamespaceInstanceItemResponseWarningsItem>;
 export interface UploadNamespaceInstanceItemResponse {
-  id: string;
   checksum: string;
-  chunksCount: number;
+  chunksCount: number | null;
   createdAt: string;
-  fileSize: number;
+  error?: string | null | undefined;
+  fileSize: number | null;
+  id: string;
   key: string;
   lastSeenAt: string;
   /** Built-in, configured filterable, and retained source metadata for the item. */
-  metadata: NamespacesInstancesItemsUploadResponseMetadataMap;
+  metadata: UploadNamespaceInstanceItemResponseMetadataMap | null;
   namespace: string;
-  nextAction: NamespacesInstancesItemsUploadResponseNextAction;
+  nextAction: UploadNamespaceInstanceItemResponseNextAction | null;
   /** Identifies which data source this item belongs to. "builtin" for uploaded files, "{type}:{source}" for external sources, null for legacy items. */
-  sourceId: string;
-  status: NamespacesInstancesItemsUploadResponseStatus;
-  error?: string | null | undefined;
-  warnings?: NamespacesInstancesItemsUploadResponseWarningsList | null | undefined;
+  sourceId: string | null;
+  status: UploadNamespaceInstanceItemResponseStatus;
+  warnings?: UploadNamespaceInstanceItemResponseWarningsList | null | undefined;
+}
+export interface Error400BodyErrorsItem2 {
+  code: number;
+  message: string;
+}
+export type Error400BodyErrorsList2 = Array<Error400BodyErrorsItem2>;
+export interface Error400Body2 {
+  errors: Error400BodyErrorsList2;
+  success: boolean;
+}
+export type Error409BodyErrorsItemCase0Code = 7106;
+export interface Error409BodyErrorsItemCase0 {
+  code: Error409BodyErrorsItemCase0Code;
+  message: string;
+}
+export type Error409BodyErrorsItemCase1Code = 7109;
+export interface Error409BodyErrorsItemCase1 {
+  code: Error409BodyErrorsItemCase1Code;
+  message: string;
+}
+export type Error409BodyErrorsItemCase2Code = 7124;
+export interface Error409BodyErrorsItemCase2 {
+  code: Error409BodyErrorsItemCase2Code;
+  message: string;
+}
+export type Error409BodyErrorsItem =
+  | Error409BodyErrorsItemCase0
+  | Error409BodyErrorsItemCase1
+  | Error409BodyErrorsItemCase2;
+export type Error409BodyErrorsList = Array<Error409BodyErrorsItem>;
+export interface Error409Body {
+  errors: Error409BodyErrorsList;
+  success: boolean;
 }
 export type ChatCompletionsInstanceError = CloudflareOpError;
-/** Performs a chat completion request against an AI Search instance, using indexed content as context for generating responses. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Chat Completions Performs a chat completion request against an AI Search instance, using indexed content as context for generating responses. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const chatCompletionsInstance: API.OperationMethod<
   ChatCompletionsInstanceRequest,
   ChatCompletionsInstanceResponse,
   ChatCompletionsInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ChatCompletionsInstanceRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ChatCompletionsInstanceResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<ChatCompletionsInstanceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<ChatCompletionsInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6392,15 +7201,15 @@ export const chatCompletionsInstance: API.OperationMethod<
 }));
 
 export type ChatCompletionsNamespaceError = CloudflareOpError;
-/** Performs a chat completion request against multiple AI Search instances in parallel, merging retrieved content as context for generating a response. */
+/** Multi-Instance Chat Completions Performs a chat completion request against multiple AI Search instances in parallel, merging retrieved content as context for generating a response. */
 export const chatCompletionsNamespace: API.OperationMethod<
   ChatCompletionsNamespaceRequest,
   ChatCompletionsNamespaceResponse,
   ChatCompletionsNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ChatCompletionsNamespaceRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<ChatCompletionsNamespaceResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ChatCompletionsNamespaceRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<ChatCompletionsNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6410,15 +7219,15 @@ export const chatCompletionsNamespace: API.OperationMethod<
 }));
 
 export type ChatCompletionsNamespaceInstanceError = CloudflareOpError;
-/** Performs a chat completion request against an AI Search instance, using indexed content as context for generating responses. */
+/** Chat Completions Performs a chat completion request against an AI Search instance, using indexed content as context for generating responses. */
 export const chatCompletionsNamespaceInstance: API.OperationMethod<
   ChatCompletionsNamespaceInstanceRequest,
   ChatCompletionsNamespaceInstanceResponse,
   ChatCompletionsNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ChatCompletionsNamespaceInstanceRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ChatCompletionsNamespaceInstanceResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ChatCompletionsNamespaceInstanceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<ChatCompletionsNamespaceInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6428,15 +7237,15 @@ export const chatCompletionsNamespaceInstance: API.OperationMethod<
 }));
 
 export type ChunksNamespaceInstanceItemError = CloudflareOpError;
-/** Lists chunks for a specific item in an AI Search instance, including their text content. */
+/** List Item Chunks. Lists chunks for a specific item in an AI Search instance, including their text content. */
 export const chunksNamespaceInstanceItem: API.OperationMethod<
   ChunksNamespaceInstanceItemRequest,
   ChunksNamespaceInstanceItemResponse,
   ChunksNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ChunksNamespaceInstanceItemRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<ChunksNamespaceInstanceItemResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<ChunksNamespaceInstanceItemRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<ChunksNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6453,15 +7262,15 @@ export type CreateInstanceError =
   | InvalidTokenCredentials
   | Forbidden
   | CloudflareOpError;
-/** Create a new AI Search instance with the given configuration. If type is omitted or null, a non-blank HTTP(S) source infers web-crawler and any other source infers r2; r2 sources must name an existing bucket. A missing or blank source without a type creates a managed upload-only instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Create an AI Search instance. Create a new AI Search instance with the given configuration. If type is omitted or null, a non-blank HTTP(S) source infers web-crawler and any other source infers r2; r2 sources must name an existing bucket. A missing or blank source without a type creates a managed upload-only instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const createInstance: API.OperationMethod<
   CreateInstanceRequest,
   CreateInstanceResponse,
   CreateInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<CreateInstanceResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<CreateInstanceResponse>,
   errors: [
     ValidationError,
     NotFound,
@@ -6484,15 +7293,15 @@ export type CreateInstanceJobError =
   | UnableToConnect
   | SyncInCooldown
   | CloudflareOpError;
-/** Creates a new indexing job for an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Create new job Creates a new indexing job for an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const createInstanceJob: API.OperationMethod<
   CreateInstanceJobRequest,
   CreateInstanceJobResponse,
   CreateInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateInstanceJobRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<CreateInstanceJobResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateInstanceJobRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateInstanceJobResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, UnableToConnect, SyncInCooldown],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6502,15 +7311,15 @@ export const createInstanceJob: API.OperationMethod<
 }));
 
 export type CreateNamespaceError = NamespaceAlreadyExists | Forbidden | CloudflareOpError;
-/** Create a namespace for organizing AI Search instances. */
+/** Create a namespace Create a namespace for organizing AI Search instances. */
 export const createNamespace: API.OperationMethod<
   CreateNamespaceRequest,
   CreateNamespaceResponse,
   CreateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<CreateNamespaceResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<CreateNamespaceResponse>,
   errors: [NamespaceAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6531,15 +7340,15 @@ export type CreateNamespaceInstanceError =
   | Forbidden
   | InstanceDeletionInProgress
   | CloudflareOpError;
-/** Create a new AI Search instance with the given configuration. If type is omitted or null, a non-blank HTTP(S) source infers web-crawler and any other source infers r2; r2 sources must name an existing bucket. A missing or blank source without a type creates a managed upload-only instance. */
+/** Create an AI Search instance. Create a new AI Search instance with the given configuration. If type is omitted or null, a non-blank HTTP(S) source infers web-crawler and any other source infers r2; r2 sources must name an existing bucket. A missing or blank source without a type creates a managed upload-only instance. */
 export const createNamespaceInstance: API.OperationMethod<
   CreateNamespaceInstanceRequest,
   CreateNamespaceInstanceResponse,
   CreateNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateNamespaceInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<CreateNamespaceInstanceResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<CreateNamespaceInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<CreateNamespaceInstanceResponse>,
   errors: [
     ValidationError,
     NamespaceNotFound,
@@ -6560,15 +7369,15 @@ export const createNamespaceInstance: API.OperationMethod<
 }));
 
 export type CreateNamespaceInstanceJobError = CloudflareOpError;
-/** Creates a new indexing job for an AI Search instance. */
+/** Create new job Creates a new indexing job for an AI Search instance. */
 export const createNamespaceInstanceJob: API.OperationMethod<
   CreateNamespaceInstanceJobRequest,
   CreateNamespaceInstanceJobResponse,
   CreateNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateNamespaceInstanceJobRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<CreateNamespaceInstanceJobResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<CreateNamespaceInstanceJobRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6578,15 +7387,15 @@ export const createNamespaceInstanceJob: API.OperationMethod<
 }));
 
 export type CreateOrUpdateNamespaceInstanceItemError = CloudflareOpError;
-/** Creates or updates an indexed item in an AI Search instance. */
+/** Create or Update Item. Creates or updates an indexed item in an AI Search instance. */
 export const createOrUpdateNamespaceInstanceItem: API.OperationMethod<
   CreateOrUpdateNamespaceInstanceItemRequest,
   CreateOrUpdateNamespaceInstanceItemResponse,
   CreateOrUpdateNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6602,15 +7411,15 @@ export type CreateTokenError =
   | InvalidTokenCredentials
   | Forbidden
   | CloudflareOpError;
-/** Create a stored Cloudflare credential for an AI Search instance to access its data source. */
+/** Create a token Create a stored Cloudflare credential for an AI Search instance to access its data source. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   CreateTokenResponse,
   CreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<CreateTokenResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<CreateTokenResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, InvalidTokenCredentials, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6625,15 +7434,15 @@ export type DeleteInstanceError =
   | InvalidRoute
   | Forbidden
   | CloudflareOpError;
-/** Deletes an AI Search instance and all its indexed data permanently. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Delete an AI Search instance. Deletes an AI Search instance and all its indexed data permanently. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const deleteInstance: API.OperationMethod<
   DeleteInstanceRequest,
   DeleteInstanceResponse,
   DeleteInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<DeleteInstanceResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<DeleteInstanceResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6643,15 +7452,15 @@ export const deleteInstance: API.OperationMethod<
 }));
 
 export type DeleteNamespaceError = NamespaceNotFound | Forbidden | CloudflareOpError;
-/** Deletes a namespace permanently. The namespace must not contain any instances (instances whose deletion is still in progress do not count), and the default namespace cannot be deleted. */
+/** Delete a namespace Deletes a namespace permanently. The namespace must not contain any instances (instances whose deletion is still in progress do not count), and the default namespace cannot be deleted. */
 export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceRequest,
   DeleteNamespaceResponse,
   DeleteNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DeleteNamespaceRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DeleteNamespaceResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteNamespaceRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<DeleteNamespaceResponse>,
   errors: [NamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6667,15 +7476,15 @@ export type DeleteNamespaceInstanceError =
   | InvalidRoute
   | Forbidden
   | CloudflareOpError;
-/** Deletes an AI Search instance and all its indexed data permanently. */
+/** Delete an AI Search instance. Deletes an AI Search instance and all its indexed data permanently. */
 export const deleteNamespaceInstance: API.OperationMethod<
   DeleteNamespaceInstanceRequest,
   DeleteNamespaceInstanceResponse,
   DeleteNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DeleteNamespaceInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<DeleteNamespaceInstanceResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeleteNamespaceInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<DeleteNamespaceInstanceResponse>,
   errors: [ValidationError, NamespaceNotFound, AiSearchInstanceNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6685,15 +7494,15 @@ export const deleteNamespaceInstance: API.OperationMethod<
 }));
 
 export type DeleteNamespaceInstanceItemError = CloudflareOpError;
-/** Deletes a file from a managed AI Search instance and removes its indexed data. */
+/** Delete Item. Deletes a file from a managed AI Search instance and removes its indexed data. */
 export const deleteNamespaceInstanceItem: API.OperationMethod<
   DeleteNamespaceInstanceItemRequest,
   DeleteNamespaceInstanceItemResponse,
   DeleteNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<DeleteNamespaceInstanceItemRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<DeleteNamespaceInstanceItemResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteNamespaceInstanceItemRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<DeleteNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6710,15 +7519,15 @@ export type DeleteTokenError =
   | TokenInUseByInstances
   | Forbidden
   | CloudflareOpError;
-/** Deletes a stored AI Search credential permanently. Credentials in use by an instance cannot be deleted. */
+/** Delete a token Deletes a stored AI Search credential permanently. Credentials in use by an instance cannot be deleted. */
 export const deleteToken: API.OperationMethod<
   DeleteTokenRequest,
   DeleteTokenResponse,
   DeleteTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<DeleteTokenRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DeleteTokenResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteTokenRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<DeleteTokenResponse>,
   errors: [
     ValidationError,
     NotFound,
@@ -6735,15 +7544,15 @@ export const deleteToken: API.OperationMethod<
 }));
 
 export type DownloadNamespaceInstanceItemError = CloudflareOpError;
-/** Downloads the raw file content for a specific item from the managed AI Search instance storage. */
+/** Download Item Content. Downloads the raw file content for a specific item from the managed AI Search instance storage. */
 export const downloadNamespaceInstanceItem: API.OperationMethod<
   DownloadNamespaceInstanceItemRequest,
   DownloadNamespaceInstanceItemResponse,
   DownloadNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<DownloadNamespaceInstanceItemRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<DownloadNamespaceInstanceItemResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DownloadNamespaceInstanceItemRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<DownloadNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6753,15 +7562,15 @@ export const downloadNamespaceInstanceItem: API.OperationMethod<
 }));
 
 export type GetInstanceJobError = ValidationError | NotFound | InvalidRoute | CloudflareOpError;
-/** Retrieves details for a specific AI Search indexing job. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Get a Job Details Retrieves details for a specific AI Search indexing job. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const getInstanceJob: API.OperationMethod<
   GetInstanceJobRequest,
   GetInstanceJobResponse,
   GetInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetInstanceJobRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GetInstanceJobResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetInstanceJobRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetInstanceJobResponse>,
   errors: [ValidationError, NotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6771,15 +7580,15 @@ export const getInstanceJob: API.OperationMethod<
 }));
 
 export type GetNamespaceInstanceItemError = CloudflareOpError;
-/** Retrieves a specific indexed item from an AI Search instance. */
+/** Get Item. Retrieves a specific indexed item from an AI Search instance. */
 export const getNamespaceInstanceItem: API.OperationMethod<
   GetNamespaceInstanceItemRequest,
   GetNamespaceInstanceItemResponse,
   GetNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetNamespaceInstanceItemRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<GetNamespaceInstanceItemResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetNamespaceInstanceItemRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6789,15 +7598,15 @@ export const getNamespaceInstanceItem: API.OperationMethod<
 }));
 
 export type GetNamespaceInstanceJobError = CloudflareOpError;
-/** Retrieves details for a specific AI Search indexing job. */
+/** Get a Job Details Retrieves details for a specific AI Search indexing job. */
 export const getNamespaceInstanceJob: API.OperationMethod<
   GetNamespaceInstanceJobRequest,
   GetNamespaceInstanceJobResponse,
   GetNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetNamespaceInstanceJobRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GetNamespaceInstanceJobResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetNamespaceInstanceJobRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6807,17 +7616,17 @@ export const getNamespaceInstanceJob: API.OperationMethod<
 }));
 
 export type ListInstanceJobsError = CloudflareOpError;
-/** Lists indexing jobs for an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** List Jobs Lists indexing jobs for an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const listInstanceJobs: API.PaginatedOperationMethod<
   ListInstanceJobsRequest,
   ListInstanceJobsResponse,
   ListInstanceJobsError,
   CloudflareOpContext,
-  InstancesJobsListResultItem
+  ListInstanceJobsResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c43, 0) as any as S.Schema<ListInstanceJobsRequest>,
-    output: __S(706, __c44, 2) as any as S.Schema<ListInstanceJobsResponse>,
+    input: __S(1440, __c45, 0) as any as S.Schema<ListInstanceJobsRequest>,
+    output: __S(1474, __c46, 2) as any as S.Schema<ListInstanceJobsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6836,17 +7645,17 @@ export const listInstanceJobs: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInstancesError = InvalidRoute | Forbidden | CloudflareOpError;
-/** Lists all AI Search instances in the account. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** List AI Search instances. Lists all AI Search instances in the account. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const listInstances: API.PaginatedOperationMethod<
   ListInstancesRequest,
   ListInstancesResponse,
   ListInstancesError,
   CloudflareOpContext,
-  InstancesListResultItem
+  ListInstancesResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(720, __c45, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(743, __c46, 7) as any as S.Schema<ListInstancesResponse>,
+    input: __S(1504, __c47, 0) as any as S.Schema<ListInstancesRequest>,
+    output: __S(1555, __c48, 19) as any as S.Schema<ListInstancesResponse>,
     errors: [InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6865,17 +7674,17 @@ export const listInstances: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListNamespaceInstanceItemsError = CloudflareOpError;
-/** Lists indexed items in an AI Search instance. */
+/** Items List. Lists indexed items in an AI Search instance. */
 export const listNamespaceInstanceItems: API.PaginatedOperationMethod<
   ListNamespaceInstanceItemsRequest,
   ListNamespaceInstanceItemsResponse,
   ListNamespaceInstanceItemsError,
   CloudflareOpContext,
-  NamespacesInstancesItemsListResultItem
+  ListNamespaceInstanceItemsResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(752, __c47, 0) as any as S.Schema<ListNamespaceInstanceItemsRequest>,
-    output: __S(755, __c47, 3) as any as S.Schema<ListNamespaceInstanceItemsResponse>,
+    input: __S(1568, __c49, 0) as any as S.Schema<ListNamespaceInstanceItemsRequest>,
+    output: __S(1571, __c49, 3) as any as S.Schema<ListNamespaceInstanceItemsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6894,17 +7703,17 @@ export const listNamespaceInstanceItems: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListNamespaceInstanceJobsError = CloudflareOpError;
-/** Lists indexing jobs for an AI Search instance. */
+/** List Jobs Lists indexing jobs for an AI Search instance. */
 export const listNamespaceInstanceJobs: API.PaginatedOperationMethod<
   ListNamespaceInstanceJobsRequest,
   ListNamespaceInstanceJobsResponse,
   ListNamespaceInstanceJobsError,
   CloudflareOpContext,
-  NamespacesInstancesJobsListResultItem
+  ListNamespaceInstanceJobsResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c48, 0) as any as S.Schema<ListNamespaceInstanceJobsRequest>,
-    output: __S(706, __c44, 2) as any as S.Schema<ListNamespaceInstanceJobsResponse>,
+    input: __S(1600, __c50, 0) as any as S.Schema<ListNamespaceInstanceJobsRequest>,
+    output: __S(1474, __c46, 2) as any as S.Schema<ListNamespaceInstanceJobsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6927,17 +7736,17 @@ export type ListNamespaceInstancesError =
   | InvalidRoute
   | Forbidden
   | CloudflareOpError;
-/** Lists all AI Search instances in the account. */
+/** List AI Search instances. Lists all AI Search instances in the account. */
 export const listNamespaceInstances: API.PaginatedOperationMethod<
   ListNamespaceInstancesRequest,
   ListNamespaceInstancesResponse,
   ListNamespaceInstancesError,
   CloudflareOpContext,
-  NamespacesInstancesListResultItem
+  ListNamespaceInstancesResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(784, __c49, 0) as any as S.Schema<ListNamespaceInstancesRequest>,
-    output: __S(743, __c46, 7) as any as S.Schema<ListNamespaceInstancesResponse>,
+    input: __S(1632, __c51, 0) as any as S.Schema<ListNamespaceInstancesRequest>,
+    output: __S(1555, __c48, 19) as any as S.Schema<ListNamespaceInstancesResponse>,
     errors: [NamespaceNotFound, InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6956,17 +7765,17 @@ export const listNamespaceInstances: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListNamespacesError = CloudflareOpError;
-/** Lists namespaces in the account, including their descriptions and creation times. */
+/** List namespaces Lists namespaces in the account, including their descriptions and creation times. */
 export const listNamespaces: API.PaginatedOperationMethod<
   ListNamespacesRequest,
   ListNamespacesResponse,
   ListNamespacesError,
   CloudflareOpContext,
-  NamespacesListResultItem
+  ListNamespacesResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c50, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(803, __c50, 3) as any as S.Schema<ListNamespacesResponse>,
+    input: __S(1664, __c52, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(1667, __c52, 3) as any as S.Schema<ListNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6985,17 +7794,17 @@ export const listNamespaces: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTokensError = InvalidRoute | Forbidden | CloudflareOpError;
-/** Lists stored AI Search credentials in the account without exposing their secrets. */
+/** List tokens Lists stored AI Search credentials in the account without exposing their secrets. */
 export const listTokens: API.PaginatedOperationMethod<
   ListTokensRequest,
   ListTokensResponse,
   ListTokensError,
   CloudflareOpContext,
-  TokensListResultItem
+  ListTokensResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(816, __c51, 0) as any as S.Schema<ListTokensRequest>,
-    output: __S(819, __c51, 3) as any as S.Schema<ListTokensResponse>,
+    input: __S(1696, __c53, 0) as any as S.Schema<ListTokensRequest>,
+    output: __S(1699, __c53, 3) as any as S.Schema<ListTokensResponse>,
     errors: [InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7014,69 +7823,102 @@ export const listTokens: API.PaginatedOperationMethod<
 ) as any;
 
 export type LogsInstanceJobError = ValidationError | NotFound | InvalidRoute | CloudflareOpError;
-/** Lists log entries for an AI Search indexing job. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
-export const logsInstanceJob: API.OperationMethod<
+/** List Job Logs Lists log entries for an AI Search indexing job. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+export const logsInstanceJob: API.PaginatedOperationMethod<
   LogsInstanceJobRequest,
   LogsInstanceJobResponse,
   LogsInstanceJobError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<LogsInstanceJobRequest>,
-  output: __S(850, __c53, 2) as any as S.Schema<LogsInstanceJobResponse>,
-  errors: [ValidationError, NotFound, InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "LogsInstanceJob",
-}));
+  CloudflareOpContext,
+  LogsInstanceJobResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1728, __c54, 0) as any as S.Schema<LogsInstanceJobRequest>,
+    output: __S(1762, __c55, 2) as any as S.Schema<LogsInstanceJobResponse>,
+    errors: [ValidationError, NotFound, InvalidRoute],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "LogsInstanceJob",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type LogsNamespaceInstanceItemError = CloudflareOpError;
-/** Lists processing logs for a specific item in an AI Search instance. */
-export const logsNamespaceInstanceItem: API.OperationMethod<
+/** Item Logs. Lists processing logs for a specific item in an AI Search instance. */
+export const logsNamespaceInstanceItem: API.PaginatedOperationMethod<
   LogsNamespaceInstanceItemRequest,
   LogsNamespaceInstanceItemResponse,
   LogsNamespaceInstanceItemError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<LogsNamespaceInstanceItemRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<LogsNamespaceInstanceItemResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "LogsNamespaceInstanceItem",
-}));
+  CloudflareOpContext,
+  LogsNamespaceInstanceItemResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1792, __c56, 0) as any as S.Schema<LogsNamespaceInstanceItemRequest>,
+    output: __S(1795, __c56, 3) as any as S.Schema<LogsNamespaceInstanceItemResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "LogsNamespaceInstanceItem",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "limit",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type LogsNamespaceInstanceJobError = CloudflareOpError;
-/** Lists log entries for an AI Search indexing job. */
-export const logsNamespaceInstanceJob: API.OperationMethod<
+/** List Job Logs Lists log entries for an AI Search indexing job. */
+export const logsNamespaceInstanceJob: API.PaginatedOperationMethod<
   LogsNamespaceInstanceJobRequest,
   LogsNamespaceInstanceJobResponse,
   LogsNamespaceInstanceJobError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<LogsNamespaceInstanceJobRequest>,
-  output: __S(850, __c53, 2) as any as S.Schema<LogsNamespaceInstanceJobResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "LogsNamespaceInstanceJob",
-}));
+  CloudflareOpContext,
+  LogsInstanceJobResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1824, __c57, 0) as any as S.Schema<LogsNamespaceInstanceJobRequest>,
+    output: __S(1762, __c55, 2) as any as S.Schema<LogsNamespaceInstanceJobResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "LogsNamespaceInstanceJob",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type MoveNamespacesInstanceError = CloudflareOpError;
-/** Moves an instance from its current namespace to the specified target namespace. Use 'default' with --destination-namespace to move the instance back to the default namespace. Fails with 400 if the target namespace already has an instance with the same id (ids must be unique within a namespace -- the same id can exist in different namespaces). */
+/** Move an instance to a different namespace. Moves an instance from its current namespace to the specified target namespace. Use 'default' with --destination-namespace to move the instance back to the default namespace. Fails with 400 if the target namespace already has an instance with the same id (ids must be unique within a namespace -- the same id can exist in different namespaces). */
 export const moveNamespacesInstance: API.OperationMethod<
   MoveNamespacesInstanceRequest,
   MoveNamespacesInstanceResponse,
   MoveNamespacesInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<MoveNamespacesInstanceRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<MoveNamespacesInstanceResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<MoveNamespacesInstanceRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<MoveNamespacesInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7086,15 +7928,15 @@ export const moveNamespacesInstance: API.OperationMethod<
 }));
 
 export type PatchNamespaceInstanceJobError = CloudflareOpError;
-/** Cancels an in-progress indexing job for an AI Search instance. */
+/** Cancel an indexing job. Cancels an in-progress indexing job for an AI Search instance. */
 export const patchNamespaceInstanceJob: API.OperationMethod<
   PatchNamespaceInstanceJobRequest,
   PatchNamespaceInstanceJobResponse,
   PatchNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<PatchNamespaceInstanceJobRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<PatchNamespaceInstanceJobResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<PatchNamespaceInstanceJobRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<PatchNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7109,15 +7951,15 @@ export type ReadInstanceError =
   | InvalidRoute
   | Forbidden
   | CloudflareOpError;
-/** Retrieve the configuration and status of an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Get an AI Search instance. Retrieve the configuration and status of an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const readInstance: API.OperationMethod<
   ReadInstanceRequest,
   ReadInstanceResponse,
   ReadInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ReadInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<ReadInstanceResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ReadInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<ReadInstanceResponse>,
   errors: [ValidationError, AiSearchInstanceNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7127,15 +7969,15 @@ export const readInstance: API.OperationMethod<
 }));
 
 export type ReadNamespaceError = NamespaceNotFound | Forbidden | CloudflareOpError;
-/** Retrieve a namespace and its description. */
+/** Get a namespace Retrieve a namespace and its description. */
 export const readNamespace: API.OperationMethod<
   ReadNamespaceRequest,
   ReadNamespaceResponse,
   ReadNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ReadNamespaceRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<ReadNamespaceResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ReadNamespaceRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<ReadNamespaceResponse>,
   errors: [NamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7151,15 +7993,15 @@ export type ReadNamespaceInstanceError =
   | InvalidRoute
   | Forbidden
   | CloudflareOpError;
-/** Retrieve the configuration and status of an AI Search instance. */
+/** Get an AI Search instance. Retrieve the configuration and status of an AI Search instance. */
 export const readNamespaceInstance: API.OperationMethod<
   ReadNamespaceInstanceRequest,
   ReadNamespaceInstanceResponse,
   ReadNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ReadNamespaceInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<ReadNamespaceInstanceResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ReadNamespaceInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<ReadNamespaceInstanceResponse>,
   errors: [ValidationError, NamespaceNotFound, AiSearchInstanceNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7175,15 +8017,15 @@ export type ReadTokenError =
   | TokenNotFound
   | Forbidden
   | CloudflareOpError;
-/** Retrieve a stored AI Search credential without exposing its secret. */
+/** Get a token Retrieve a stored AI Search credential without exposing its secret. */
 export const readToken: API.OperationMethod<
   ReadTokenRequest,
   ReadTokenResponse,
   ReadTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ReadTokenRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<ReadTokenResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ReadTokenRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<ReadTokenResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, TokenNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7193,15 +8035,15 @@ export const readToken: API.OperationMethod<
 }));
 
 export type SearchInstanceError = CloudflareOpError;
-/** Executes a semantic search query against an AI Search instance to find relevant indexed content. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Search Executes a semantic search query against an AI Search instance to find relevant indexed content. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const searchInstance: API.OperationMethod<
   SearchInstanceRequest,
   SearchInstanceResponse,
   SearchInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<SearchInstanceRequest>,
-  output: __S(1024, __c64, 0) as any as S.Schema<SearchInstanceResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<SearchInstanceRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<SearchInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7211,15 +8053,15 @@ export const searchInstance: API.OperationMethod<
 }));
 
 export type SearchNamespaceError = CloudflareOpError;
-/** Performs a semantic search query against multiple AI Search instances in parallel, merging the retrieved results into a single ranked response. */
+/** Multi-Instance Search Performs a semantic search query against multiple AI Search instances in parallel, merging the retrieved results into a single ranked response. */
 export const searchNamespace: API.OperationMethod<
   SearchNamespaceRequest,
   SearchNamespaceResponse,
   SearchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<SearchNamespaceRequest>,
-  output: __S(1043, __c65, 3) as any as S.Schema<SearchNamespaceResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<SearchNamespaceRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<SearchNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7229,15 +8071,15 @@ export const searchNamespace: API.OperationMethod<
 }));
 
 export type SearchNamespaceInstanceError = CloudflareOpError;
-/** Executes a semantic search query against an AI Search instance to find relevant indexed content. */
+/** Search Executes a semantic search query against an AI Search instance to find relevant indexed content. */
 export const searchNamespaceInstance: API.OperationMethod<
   SearchNamespaceInstanceRequest,
   SearchNamespaceInstanceResponse,
   SearchNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<SearchNamespaceInstanceRequest>,
-  output: __S(1024, __c64, 0) as any as S.Schema<SearchNamespaceInstanceResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<SearchNamespaceInstanceRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<SearchNamespaceInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7247,15 +8089,15 @@ export const searchNamespaceInstance: API.OperationMethod<
 }));
 
 export type StatsInstanceError = ValidationError | NotFound | InvalidRoute | CloudflareOpError;
-/** Retrieve usage and indexing statistics for an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Get instance statistics. Retrieve usage and indexing statistics for an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const statsInstance: API.OperationMethod<
   StatsInstanceRequest,
   StatsInstanceResponse,
   StatsInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<StatsInstanceRequest>,
-  output: __S(1091, __c68, 3) as any as S.Schema<StatsInstanceResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<StatsInstanceRequest>,
+  output: __S(2243, __c70, 3) as any as S.Schema<StatsInstanceResponse>,
   errors: [ValidationError, NotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7265,15 +8107,15 @@ export const statsInstance: API.OperationMethod<
 }));
 
 export type StatsNamespaceInstanceError = CloudflareOpError;
-/** Retrieve usage and indexing statistics for an AI Search instance. */
+/** Get instance statistics. Retrieve usage and indexing statistics for an AI Search instance. */
 export const statsNamespaceInstance: API.OperationMethod<
   StatsNamespaceInstanceRequest,
   StatsNamespaceInstanceResponse,
   StatsNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<StatsNamespaceInstanceRequest>,
-  output: __S(1091, __c68, 3) as any as S.Schema<StatsNamespaceInstanceResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<StatsNamespaceInstanceRequest>,
+  output: __S(2243, __c70, 3) as any as S.Schema<StatsNamespaceInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7283,15 +8125,15 @@ export const statsNamespaceInstance: API.OperationMethod<
 }));
 
 export type SyncNamespaceInstanceItemError = CloudflareOpError;
-/** Synchronizes an item to an AI Search instance index. */
+/** Sync Item. Synchronizes an item to an AI Search instance index. */
 export const syncNamespaceInstanceItem: API.OperationMethod<
   SyncNamespaceInstanceItemRequest,
   SyncNamespaceInstanceItemResponse,
   SyncNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SyncNamespaceInstanceItemRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<SyncNamespaceInstanceItemResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<SyncNamespaceInstanceItemRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<SyncNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7307,15 +8149,15 @@ export type UpdateInstanceError =
   | InvalidTokenCredentials
   | Forbidden
   | CloudflareOpError;
-/** Updates the configuration of an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
+/** Update an AI Search instance. Updates the configuration of an AI Search instance. Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instances (and descendant paths) instead. */
 export const updateInstance: API.OperationMethod<
   UpdateInstanceRequest,
   UpdateInstanceResponse,
   UpdateInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<UpdateInstanceResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, InvalidTokenCredentials, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7325,15 +8167,15 @@ export const updateInstance: API.OperationMethod<
 }));
 
 export type UpdateNamespaceError = NamespaceNotFound | Forbidden | CloudflareOpError;
-/** Updates the description and/or the public endpoint configuration of an existing namespace. The default namespace's description cannot be modified, but its public endpoint can. */
+/** Update a namespace Updates the description and/or the public endpoint configuration of an existing namespace. The default namespace's description cannot be modified, but its public endpoint can. */
 export const updateNamespace: API.OperationMethod<
   UpdateNamespaceRequest,
   UpdateNamespaceResponse,
   UpdateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<UpdateNamespaceRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateNamespaceResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<UpdateNamespaceRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<UpdateNamespaceResponse>,
   errors: [NamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7351,15 +8193,15 @@ export type UpdateNamespaceInstanceError =
   | WebCrawlerDomainNotOwned
   | Forbidden
   | CloudflareOpError;
-/** Updates the configuration of an AI Search instance. */
+/** Update an AI Search instance. Updates the configuration of an AI Search instance. */
 export const updateNamespaceInstance: API.OperationMethod<
   UpdateNamespaceInstanceRequest,
   UpdateNamespaceInstanceResponse,
   UpdateNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<UpdateNamespaceInstanceRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<UpdateNamespaceInstanceResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<UpdateNamespaceInstanceRequest>,
+  output: __S(654, __c20, 14) as any as S.Schema<UpdateNamespaceInstanceResponse>,
   errors: [
     ValidationError,
     NamespaceNotFound,
@@ -7384,15 +8226,15 @@ export type UpdateTokenError =
   | Forbidden
   | InvalidTokenCredentials
   | CloudflareOpError;
-/** Replace a stored AI Search credential and invalidate cached credentials for instances that use it. */
+/** Update a token Replace a stored AI Search credential and invalidate cached credentials for instances that use it. */
 export const updateToken: API.OperationMethod<
   UpdateTokenRequest,
   UpdateTokenResponse,
   UpdateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<UpdateTokenRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<UpdateTokenResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<UpdateTokenRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<UpdateTokenResponse>,
   errors: [
     ValidationError,
     NotFound,
@@ -7409,15 +8251,15 @@ export const updateToken: API.OperationMethod<
 }));
 
 export type UploadNamespaceInstanceItemError = CloudflareOpError;
-/** Uploads a file to a managed AI Search instance via multipart/form-data. */
+/** Upload Item. Uploads a file to a managed AI Search instance via multipart/form-data. */
 export const uploadNamespaceInstanceItem: API.OperationMethod<
   UploadNamespaceInstanceItemRequest,
   UploadNamespaceInstanceItemResponse,
   UploadNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c76, 1) as any as S.Schema<UploadNamespaceInstanceItemRequest>,
-  output: __S(1222, __c76, 6) as any as S.Schema<UploadNamespaceInstanceItemResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<UploadNamespaceInstanceItemRequest>,
+  output: __S(2501, __c78, 5) as any as S.Schema<UploadNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7432,10 +8274,30 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.Number,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "Error400BodyErrorsItem2" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(1, __c0, 1),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "Error400Body2" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          messages: __S(17, __c1, 1),
-          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
+          aiSearchOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("ai_search_options"))),
+          messages: __S(65, __c2, 1),
           model: S.optional(S.String),
           stream: S.optional(S.Boolean),
         })
@@ -7450,183 +8312,138 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ChatCompletionsInstanceRequest" });
   }
 }
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.NullOr(__S(103, __c6, 7))),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestMessagesItem" });
-    case 1:
-      return S.Array(__S(16, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          filename: S.String,
-          fileData: S.optional(S.NullOr(S.String).pipe(T.Body("file_data"))),
-          fileId: S.optional(S.NullOr(S.String).pipe(T.Body("file_id"))),
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          file: __S(18, __c1, 2),
-          type: S.String,
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2",
-      });
-    case 4:
-      return S.Union([__S(96, __c6, 0), __S(98, __c6, 2), __S(19, __c1, 3)]);
-    case 5:
-      return S.Array(__S(20, __c1, 4));
-    case 6:
-      return S.Union([S.String, __S(21, __c1, 5)]);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(22, __c1, 6),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChoicesItemMessage" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          message: __S(23, __c1, 7),
-          index: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChoicesItem" });
-    case 9:
-      return S.Array(__S(24, __c1, 8));
-  }
-}
 function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            content: S.optional(S.NullOr(__S(235, __c7, 11))),
+            role: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestMessagesItem" });
+    case 1:
+      return S.Array(__S(64, __c2, 0));
+    case 2:
+      return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          metadata: S.optional(S.NullOr(__S(48, __c3, 0))),
-          timestamp: S.optional(S.NullOr(S.Number)),
+          fileData: S.optional(S.NullOr(S.String).pipe(T.Body("file_data"))),
+          fileId: S.optional(S.NullOr(S.String).pipe(T.Body("file_id"))),
+          filename: S.String,
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItemItem" });
+      ).annotate({
+        identifier: "ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2File",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          file: __S(66, __c2, 2),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "ChatCompletionsInstanceResponseChoicesItemMessageContentCase1ItemCase2",
+      });
+    case 4:
+      return S.Union([__S(228, __c7, 4), __S(230, __c7, 6), __S(67, __c2, 3)]);
+    case 5:
+      return S.Array(__S(68, __c2, 4));
+    case 6:
+      return S.Union([S.String, __S(69, __c2, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            content: S.NullOr(__S(70, __c2, 6)),
+            role: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ChatCompletionsInstanceResponseChoicesItemMessage" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.optional(S.NullOr(S.Number)),
+          message: __S(71, __c2, 7),
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceResponseChoicesItem" });
+    case 9:
+      return S.Array(__S(72, __c2, 8));
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(128, __c4, 0))),
+          timestamp: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceResponseChunksItemItem" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          direction: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem",
-      });
-    case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.Number, S.Boolean]);
+      return S.suspend(() =>
+        S.Struct({
+          direction: S.optional(S.String),
+          field: S.String,
+        }),
+      ).annotate({
+        identifier: "ChatCompletionsInstanceRequestAiSearchOptionsRetrievalBoostByItem",
+      });
     case 1:
-      return S.Record(S.String, __S(80, __c5, 0));
+      return S.Array(__S(160, __c5, 0));
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.String,
-          type: S.String,
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0",
-      });
+      return S.Union([S.String, S.Number, S.Boolean]);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          imageUrl: __S(97, __c6, 1).pipe(T.Body("image_url")),
-          type: S.String,
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          filename: S.String,
-          fileData: S.optional(S.String.pipe(T.Body("file_data"))),
-          fileId: S.optional(S.String.pipe(T.Body("file_id"))),
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File",
-      });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          file: __S(99, __c6, 3),
-          type: S.String,
-        }),
-      ).annotate({
-        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2",
-      });
-    case 5:
-      return S.Union([__S(96, __c6, 0), __S(98, __c6, 2), __S(100, __c6, 4)]);
-    case 6:
-      return S.Array(__S(101, __c6, 5));
-    case 7:
-      return S.Union([S.String, __S(102, __c6, 6)]);
-    case 8:
+      return S.Record(S.String, __S(192, __c6, 0));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           cacheThreshold: S.optional(S.String.pipe(T.Body("cache_threshold"))),
           enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsCache" });
-    case 9:
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestAiSearchOptionsCache" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           model: S.optional(S.String),
           rewritePrompt: S.optional(S.String.pipe(T.Body("rewrite_prompt"))),
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite" });
-    case 10:
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestAiSearchOptionsQueryRewrite" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           matchThreshold: S.optional(S.Number.pipe(T.Body("match_threshold"))),
           model: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsReranking" });
-    case 11:
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestAiSearchOptionsReranking" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(__S(65, __c4, 1).pipe(T.Body("boost_by"))),
+          boostBy: S.optional(__S(161, __c5, 1).pipe(T.Body("boost_by"))),
           contextExpansion: S.optional(S.Number.pipe(T.Body("context_expansion"))),
-          filters: S.optional(__S(48, __c3, 0)),
+          filters: S.optional(__S(128, __c4, 0)),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
           keywordMatchMode: S.optional(S.String.pipe(T.Body("keyword_match_mode"))),
           matchThreshold: S.optional(S.Number.pipe(T.Body("match_threshold"))),
@@ -7634,7 +8451,52 @@ function __c6(j: number): any {
           retrievalType: S.optional(S.String.pipe(T.Body("retrieval_type"))),
           returnOnFailure: S.optional(S.Boolean.pipe(T.Body("return_on_failure"))),
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsRetrieval" });
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestAiSearchOptionsRetrieval" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+        }),
+      ).annotate({
+        identifier: "ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1ImageUrl",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          imageUrl: __S(229, __c7, 5).pipe(T.Body("image_url")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase1" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fileData: S.optional(S.String.pipe(T.Body("file_data"))),
+          fileId: S.optional(S.String.pipe(T.Body("file_id"))),
+          filename: S.String,
+        }),
+      ).annotate({
+        identifier: "ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2File",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          file: __S(231, __c7, 7),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestMessagesItemContentCase1ItemCase2" });
+    case 9:
+      return S.Union([__S(228, __c7, 4), __S(230, __c7, 6), __S(232, __c7, 8)]);
+    case 10:
+      return S.Array(__S(233, __c7, 9));
+    case 11:
+      return S.Union([S.String, __S(234, __c7, 10)]);
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -7645,21 +8507,7 @@ function __c6(j: number): any {
           vectorRank: S.optional(S.NullOr(S.Number).pipe(T.Body("vector_rank"))),
           vectorScore: S.optional(S.NullOr(S.Number).pipe(T.Body("vector_score"))),
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItemScoringDetails" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          choices: __S(25, __c1, 9),
-          chunks: __S(130, __c8, 2),
-          id: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          object: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ChatCompletionsInstanceResponse" });
+      ).annotate({ identifier: "ChatCompletionsInstanceResponseChunksItemScoringDetails" });
   }
 }
 function __c8(j: number): any {
@@ -7667,29 +8515,13 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cache: S.optional(__S(104, __c6, 8)),
-          customMetadata: S.optional(__S(81, __c5, 1).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(105, __c6, 9).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(106, __c6, 10)),
-          retrieval: S.optional(__S(107, __c6, 11)),
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          score: S.Number,
-          text: S.String,
-          type: S.String,
-          item: S.optional(S.NullOr(__S(32, __c2, 0))),
-          mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
-          mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
-          scoringDetails: S.optional(S.NullOr(__S(108, __c6, 12)).pipe(T.Body("scoring_details"))),
-          sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItem" });
-    case 2:
-      return S.Array(__S(129, __c8, 1));
+          choices: __S(73, __c2, 9),
+          chunks: __S(290, __c9, 2),
+          id: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          object: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ChatCompletionsInstanceResponse" });
   }
 }
 function __c9(j: number): any {
@@ -7697,10 +8529,40 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cache: S.optional(__S(224, __c7, 0)),
+          customMetadata: S.optional(__S(193, __c6, 1).pipe(T.Body("custom_metadata"))),
+          queryRewrite: S.optional(__S(225, __c7, 1).pipe(T.Body("query_rewrite"))),
+          reranking: S.optional(__S(226, __c7, 2)),
+          retrieval: S.optional(__S(227, __c7, 3)),
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceRequestAiSearchOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          item: S.optional(S.NullOr(__S(96, __c3, 0))),
+          mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
+          mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
+          score: S.Number,
+          scoringDetails: S.optional(S.NullOr(__S(236, __c7, 12)).pipe(T.Body("scoring_details"))),
+          sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionsInstanceResponseChunksItem" });
+    case 2:
+      return S.Array(__S(289, __c9, 1));
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String.pipe(T.Label()),
-          aiSearchOptions: __S(176, __c11, 0).pipe(T.Body("ai_search_options")),
-          messages: __S(17, __c1, 1),
+          aiSearchOptions: __S(384, __c12, 0).pipe(T.Body("ai_search_options")),
+          messages: __S(65, __c2, 1),
           model: S.optional(S.String),
           stream: S.optional(S.Boolean),
         })
@@ -7716,8 +8578,9 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          choices: __S(25, __c1, 9),
-          chunks: __S(178, __c11, 2),
+          choices: __S(73, __c2, 9),
+          chunks: __S(386, __c12, 2),
+          errors: S.optional(S.NullOr(__S(388, __c12, 4))),
           id: S.optional(S.NullOr(S.String)),
           model: S.optional(S.NullOr(S.String)),
           object: S.optional(S.NullOr(S.String)),
@@ -7725,42 +8588,10 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ChatCompletionsNamespaceResponse" });
   }
 }
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceIds: __S(160, __c10, 0).pipe(T.Body("instance_ids")),
-          cache: S.optional(__S(104, __c6, 8)),
-          customMetadata: S.optional(__S(81, __c5, 1).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(105, __c6, 9).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(106, __c6, 10)),
-          retrieval: S.optional(__S(107, __c6, 11)),
-        }),
-      ).annotate({ identifier: "NamespacesChatCompletionsRequestAiSearchOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          instanceId: S.String.pipe(T.Body("instance_id")),
-          score: S.Number,
-          text: S.String,
-          type: S.String,
-          item: S.optional(S.NullOr(__S(32, __c2, 0))),
-          mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
-          mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
-          scoringDetails: S.optional(S.NullOr(__S(108, __c6, 12)).pipe(T.Body("scoring_details"))),
-          sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
-        }),
-      ).annotate({ identifier: "NamespacesChatCompletionsResponseChunksItem" });
-    case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(S.String);
   }
 }
 function __c12(j: number): any {
@@ -7768,11 +8599,52 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cache: S.optional(__S(224, __c7, 0)),
+          customMetadata: S.optional(__S(193, __c6, 1).pipe(T.Body("custom_metadata"))),
+          instanceIds: __S(352, __c11, 0).pipe(T.Body("instance_ids")),
+          queryRewrite: S.optional(__S(225, __c7, 1).pipe(T.Body("query_rewrite"))),
+          reranking: S.optional(__S(226, __c7, 2)),
+          retrieval: S.optional(__S(227, __c7, 3)),
+        }),
+      ).annotate({ identifier: "ChatCompletionsNamespaceRequestAiSearchOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          instanceId: S.String.pipe(T.Body("instance_id")),
+          item: S.optional(S.NullOr(__S(96, __c3, 0))),
+          mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
+          mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
+          score: S.Number,
+          scoringDetails: S.optional(S.NullOr(__S(236, __c7, 12)).pipe(T.Body("scoring_details"))),
+          sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionsNamespaceResponseChunksItem" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          instanceId: S.String.pipe(T.Body("instance_id")),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionsNamespaceResponseErrorsItem" });
+    case 4:
+      return S.Array(__S(387, __c12, 3));
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          messages: __S(17, __c1, 1),
-          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
+          aiSearchOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("ai_search_options"))),
+          messages: __S(65, __c2, 1),
           model: S.optional(S.String),
           stream: S.optional(S.Boolean),
         })
@@ -7787,7 +8659,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ChatCompletionsNamespaceInstanceRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7811,61 +8683,68 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          item: __S(32, __c2, 0),
-          text: S.String,
           endByte: S.optional(S.NullOr(S.Number).pipe(T.Body("end_byte"))),
+          id: S.String,
+          item: __S(96, __c3, 0),
           mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
           mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
           sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
           startByte: S.optional(S.NullOr(S.Number).pipe(T.Body("start_byte"))),
+          text: S.String,
         }),
-      ).annotate({ identifier: "NamespacesInstancesItemsChunksResultItem" });
+      ).annotate({ identifier: "ChunksNamespaceInstanceItemResponseBodyItem" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(449, __c14, 1));
     case 3:
       return S.suspend(() =>
-        __S(210, __c13, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(450, __c14, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChunksNamespaceInstanceItemResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          id: S.String,
-          aiGatewayId: S.optional(S.String.pipe(T.Body("ai_gateway_id"))),
-          aiSearchModel: S.optional(S.String.pipe(T.Body("ai_search_model"))),
+          aiGatewayId: S.optional(S.NullOr(S.String).pipe(T.Body("ai_gateway_id"))),
+          aiSearchModel: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search_model"))),
           cache: S.optional(S.Boolean),
           cacheThreshold: S.optional(S.String.pipe(T.Body("cache_threshold"))),
-          cacheTtl: S.optional(S.Number.pipe(T.Body("cache_ttl"))),
+          cacheTtl: S.optional(__S(608, __c19, 0).pipe(T.Body("cache_ttl"))),
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
-          embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
+          customMetadata: S.optional(__S(610, __c19, 2).pipe(T.Body("custom_metadata"))),
+          embeddingModel: S.optional(S.NullOr(S.String).pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
           hybridSearchEnabled: S.optional(S.Boolean.pipe(T.Body("hybrid_search_enabled"))),
-          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
+          id: S.String,
+          indexMethod: S.optional(__S(640, __c20, 0).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(
+            S.NullOr(__S(672, __c21, 0)).pipe(T.Body("indexing_options")),
+          ),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(321, __c20, 1)),
+          metadata: S.optional(__S(673, __c21, 1)),
           publicEndpointParams: S.optional(
-            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
+            __S(674, __c21, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
-          rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
-          rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
+          rerankingModel: S.optional(S.NullOr(S.String).pipe(T.Body("reranking_model"))),
+          retrievalOptions: S.optional(
+            S.NullOr(__S(675, __c21, 3)).pipe(T.Body("retrieval_options")),
+          ),
+          rewriteModel: S.optional(S.NullOr(S.String).pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
-          source: S.optional(S.String),
-          sourceParams: S.optional(__S(273, __c17, 1).pipe(T.Body("source_params"))),
-          syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
+          searchForAgents: S.optional(
+            S.NullOr(__S(676, __c21, 4)).pipe(T.Body("search_for_agents")),
+          ),
+          source: S.optional(S.NullOr(S.String)),
+          sourceParams: S.optional(S.NullOr(__S(577, __c18, 1)).pipe(T.Body("source_params"))),
+          syncInterval: S.optional(__S(614, __c19, 6).pipe(T.Body("sync_interval"))),
           tokenId: S.optional(S.String.pipe(T.Body("token_id"))),
-          type: S.optional(S.String),
+          type: S.optional(S.NullOr(S.String)),
         })
           .pipe(
             T.Http({
@@ -7878,7 +8757,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateInstanceRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7886,7 +8765,7 @@ function __c15(j: number): any {
           disabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({
-        identifier: "InstancesCreateResponsePublicEndpointParamsChatCompletionsEndpoint",
+        identifier: "CreateInstanceResponsePublicEndpointParamsChatCompletionsEndpoint",
       });
     case 1:
       return S.suspend(() =>
@@ -7894,7 +8773,7 @@ function __c15(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           disabled: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "InstancesCreateResponsePublicEndpointParamsMcp" });
+      ).annotate({ identifier: "CreateInstanceResponsePublicEndpointParamsMcp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7902,34 +8781,7 @@ function __c15(j: number): any {
           requests: S.optional(S.NullOr(S.Number)),
           technique: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InstancesCreateResponsePublicEndpointParamsRateLimit" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          disabled: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "InstancesCreateRequestPublicEndpointParamsChatCompletionsEndpoint",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "InstancesCreateRequestPublicEndpointParamsMcp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          periodMs: S.optional(S.Number.pipe(T.Body("period_ms"))),
-          requests: S.optional(S.Number),
-          technique: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstancesCreateRequestPublicEndpointParamsRateLimit" });
+      ).annotate({ identifier: "CreateInstanceResponsePublicEndpointParamsRateLimit" });
   }
 }
 function __c17(j: number): any {
@@ -7937,21 +8789,26 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.String,
-          template: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestSourceParamsD1" });
+      ).annotate({
+        identifier: "CreateInstanceRequestPublicEndpointParamsChatCompletionsEndpoint",
+      });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          d1: S.optional(__S(272, __c17, 0)),
-          excludeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("include_items"))),
-          prefix: S.optional(S.String),
-          r2Jurisdiction: S.optional(S.String.pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(__S(326, __c20, 6).pipe(T.Body("web_crawler"))),
+          description: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestSourceParams" });
+      ).annotate({ identifier: "CreateInstanceRequestPublicEndpointParamsMcp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          periodMs: S.optional(S.Number.pipe(T.Body("period_ms"))),
+          requests: S.optional(S.Number),
+          technique: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestPublicEndpointParamsRateLimit" });
   }
 }
 function __c18(j: number): any {
@@ -7959,40 +8816,60 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          query: S.String,
+          template: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestSourceParamsD1" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          d1: S.optional(__S(576, __c18, 0)),
+          excludeItems: S.optional(__S(352, __c11, 0).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(__S(352, __c11, 0).pipe(T.Body("include_items"))),
+          prefix: S.optional(S.String),
+          r2Jurisdiction: S.optional(S.String.pipe(T.Body("r2_jurisdiction"))),
+          webCrawler: S.optional(__S(679, __c21, 7).pipe(T.Body("web_crawler"))),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestSourceParams" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+      ]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           dataType: S.String.pipe(T.Body("data_type")),
           fieldName: S.String.pipe(T.Body("field_name")),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestCustomMetadataItem" });
-    case 1:
-      return S.Array(__S(288, __c18, 0));
+      ).annotate({ identifier: "CreateInstanceRequestCustomMetadataItem" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          keyword: S.Boolean,
-          vector: S.Boolean,
-        }),
-      ).annotate({ identifier: "InstancesCreateRequestIndexMethod" });
+      return S.Array(__S(609, __c19, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          version: S.String,
-        }),
-      ).annotate({ identifier: "InstancesCreateRequestMetadataCreatedFromEmdashPlugin" });
+        S.StructWithRest(
+          S.Struct({
+            type: S.String,
+            version: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateInstanceRequestMetadataCreatedFromEmdashPlugin" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          selector: S.String,
-        }),
-      ).annotate({
-        identifier: "InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem",
-      });
-    case 5:
-      return S.Array(__S(292, __c18, 4));
-    case 6:
       return S.Record(S.String, S.String);
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           depth: S.optional(S.NullOr(S.Number)),
@@ -8004,46 +8881,113 @@ function __c18(j: number): any {
           source: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebCrawlerCrawlOptions" });
-    case 8:
+    case 6:
+      return S.Union([
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+        S.Number,
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            hostname: S.String,
+            zoneId: S.String.pipe(T.Body("zone_id")),
+            zoneName: S.String.pipe(T.Body("zone_name")),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateInstanceResponseSearchForAgents" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          keyword: S.Boolean,
+          vector: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestIndexMethod" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          selector: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateInstanceRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem",
+      });
+    case 2:
+      return S.Array(__S(641, __c20, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           fileSummary: S.optional(S.NullOr(S.Boolean).pipe(T.Body("file_summary"))),
           keywordTokenizer: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_tokenizer"))),
           useOcr: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_ocr"))),
         }),
-      ).annotate({ identifier: "InstancesCreateResponseIndexingOptions" });
-    case 9:
+      ).annotate({ identifier: "CreateInstanceResponseIndexingOptions" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           createdFromAisearchWizard: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("created_from_aisearch_wizard")),
           ),
           createdFromEmdashPlugin: S.optional(
-            S.NullOr(__S(291, __c18, 3)).pipe(T.Body("created_from_emdash_plugin")),
+            S.NullOr(__S(611, __c19, 3)).pipe(T.Body("created_from_emdash_plugin")),
           ),
           workerDomain: S.optional(S.NullOr(S.String).pipe(T.Body("worker_domain"))),
         }),
-      ).annotate({ identifier: "InstancesCreateResponseMetadata" });
-    case 10:
+      ).annotate({ identifier: "CreateInstanceResponseMetadata" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           authorizedHosts: S.optional(
-            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("authorized_hosts")),
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("authorized_hosts")),
           ),
           chatCompletionsEndpoint: S.optional(
-            S.NullOr(__S(240, __c15, 0)).pipe(T.Body("chat_completions_endpoint")),
+            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("chat_completions_endpoint")),
           ),
-          customDomains: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("custom_domains"))),
+          customDomains: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("custom_domains"))),
           defaultDomainEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("default_domain_enabled")),
           ),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          mcp: S.optional(S.NullOr(__S(241, __c15, 1))),
-          rateLimit: S.optional(S.NullOr(__S(242, __c15, 2)).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(S.NullOr(__S(240, __c15, 0)).pipe(T.Body("search_endpoint"))),
+          mcp: S.optional(S.NullOr(__S(513, __c16, 1))),
+          rateLimit: S.optional(S.NullOr(__S(514, __c16, 2)).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(S.NullOr(__S(512, __c16, 0)).pipe(T.Body("search_endpoint"))),
         }),
-      ).annotate({ identifier: "InstancesCreateResponsePublicEndpointParams" });
-    case 11:
+      ).annotate({ identifier: "CreateInstanceResponsePublicEndpointParams" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          direction: S.optional(S.NullOr(S.String)),
+          field: S.String,
+        }),
+      ).annotate({ identifier: "CreateInstanceResponseRetrievalOptionsBoostByItem" });
+    case 7:
+      return S.Array(__S(646, __c20, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          boostBy: S.optional(S.NullOr(__S(647, __c20, 7)).pipe(T.Body("boost_by"))),
+          keywordMatchMode: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_match_mode"))),
+        }),
+      ).annotate({ identifier: "CreateInstanceResponseRetrievalOptions" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.String,
+          template: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateInstanceResponseSourceParamsD1" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           depth: S.optional(S.NullOr(S.Number)),
@@ -8055,90 +8999,61 @@ function __c18(j: number): any {
           maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
           source: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InstancesCreateResponseSourceParamsWebCrawlerDiscoverOptions" });
-    case 12:
+      ).annotate({ identifier: "CreateInstanceResponseSourceParamsWebCrawlerDiscoverOptions" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           browserRenderingWaitUntil: S.optional(
             S.NullOr(S.String).pipe(T.Body("browser_rendering_wait_until")),
           ),
           contentSelector: S.optional(
-            S.NullOr(__S(293, __c18, 5)).pipe(T.Body("content_selector")),
+            S.NullOr(__S(642, __c20, 2)).pipe(T.Body("content_selector")),
           ),
-          includeHeaders: S.optional(S.NullOr(__S(294, __c18, 6)).pipe(T.Body("include_headers"))),
+          includeHeaders: S.optional(S.NullOr(__S(612, __c19, 4)).pipe(T.Body("include_headers"))),
           includeImages: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_images"))),
           specificSitemaps: S.optional(
-            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("specific_sitemaps")),
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("specific_sitemaps")),
           ),
           useBrowserRendering: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("use_browser_rendering")),
           ),
         }),
-      ).annotate({ identifier: "InstancesCreateResponseSourceParamsWebCrawlerParseOptions" });
-    case 13:
+      ).annotate({ identifier: "CreateInstanceResponseSourceParamsWebCrawlerParseOptions" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           discoverOptions: S.optional(
-            S.NullOr(__S(299, __c18, 11)).pipe(T.Body("discover_options")),
+            S.NullOr(__S(650, __c20, 10)).pipe(T.Body("discover_options")),
           ),
-          parseOptions: S.optional(S.NullOr(__S(300, __c18, 12)).pipe(T.Body("parse_options"))),
+          parseOptions: S.optional(S.NullOr(__S(651, __c20, 11)).pipe(T.Body("parse_options"))),
           parseType: S.optional(S.NullOr(S.String).pipe(T.Body("parse_type"))),
-          crawlOptions: S.optional(S.NullOr(__S(295, __c18, 7)).pipe(T.Body("crawl_options"))),
+          crawlOptions: S.optional(S.NullOr(__S(613, __c19, 5)).pipe(T.Body("crawl_options"))),
         }),
-      ).annotate({ identifier: "InstancesCreateResponseSourceParamsWebCrawler" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "CreateInstanceResponseSourceParamsWebCrawler" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          field: S.String,
-          direction: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "InstancesCreateResponseRetrievalOptionsBoostByItem" });
-    case 1:
-      return S.Array(__S(304, __c19, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          boostBy: S.optional(S.NullOr(__S(305, __c19, 1)).pipe(T.Body("boost_by"))),
-          keywordMatchMode: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_match_mode"))),
-        }),
-      ).annotate({ identifier: "InstancesCreateResponseRetrievalOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.String,
-          template: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "InstancesCreateResponseSourceParamsD1" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          d1: S.optional(S.NullOr(__S(307, __c19, 3))),
-          excludeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("include_items"))),
+          d1: S.optional(S.NullOr(__S(649, __c20, 9))),
+          excludeItems: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("include_items"))),
           prefix: S.optional(S.NullOr(S.String)),
           r2Jurisdiction: S.optional(S.NullOr(S.String).pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(S.NullOr(__S(301, __c18, 13)).pipe(T.Body("web_crawler"))),
+          webCrawler: S.optional(S.NullOr(__S(652, __c20, 12)).pipe(T.Body("web_crawler"))),
         }),
-      ).annotate({ identifier: "InstancesCreateResponseSourceParams" });
-    case 5:
+      ).annotate({ identifier: "CreateInstanceResponseSourceParams" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
           aiGatewayId: S.optional(S.NullOr(S.String).pipe(T.Body("ai_gateway_id"))),
           aiSearchModel: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search_model"))),
           cache: S.optional(S.NullOr(S.Boolean)),
           cacheThreshold: S.optional(S.NullOr(S.String).pipe(T.Body("cache_threshold"))),
-          cacheTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("cache_ttl"))),
+          cacheTtl: S.optional(S.NullOr(__S(608, __c19, 0)).pipe(T.Body("cache_ttl"))),
           chunkOverlap: S.optional(S.NullOr(S.Number).pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.NullOr(S.Number).pipe(T.Body("chunk_size"))),
+          createdAt: S.String.pipe(T.Body("created_at")),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
-          customMetadata: S.optional(S.NullOr(__S(289, __c18, 1)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(610, __c19, 2)).pipe(T.Body("custom_metadata"))),
           embeddingModel: S.optional(S.NullOr(S.String).pipe(T.Body("embedding_model"))),
           enable: S.optional(S.NullOr(S.Boolean)),
           engineVersion: S.optional(S.NullOr(S.Number).pipe(T.Body("engine_version"))),
@@ -8146,39 +9061,42 @@ function __c19(j: number): any {
           hybridSearchEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("hybrid_search_enabled")),
           ),
-          indexMethod: S.optional(S.NullOr(__S(290, __c18, 2)).pipe(T.Body("index_method"))),
+          id: S.String,
+          indexMethod: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("index_method"))),
           indexingOptions: S.optional(
-            S.NullOr(__S(296, __c18, 8)).pipe(T.Body("indexing_options")),
+            S.NullOr(__S(643, __c20, 3)).pipe(T.Body("indexing_options")),
           ),
           lastActivity: S.optional(S.NullOr(S.String).pipe(T.Body("last_activity"))),
           maxNumResults: S.optional(S.NullOr(S.Number).pipe(T.Body("max_num_results"))),
-          metadata: S.optional(S.NullOr(__S(297, __c18, 9))),
+          metadata: S.optional(S.NullOr(__S(644, __c20, 4))),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
           modifiedBy: S.optional(S.NullOr(S.String).pipe(T.Body("modified_by"))),
           namespace: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
           publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
           publicEndpointParams: S.optional(
-            S.NullOr(__S(298, __c18, 10)).pipe(T.Body("public_endpoint_params")),
+            S.NullOr(__S(645, __c20, 5)).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.NullOr(S.Boolean)),
           rerankingModel: S.optional(S.NullOr(S.String).pipe(T.Body("reranking_model"))),
           retrievalOptions: S.optional(
-            S.NullOr(__S(306, __c19, 2)).pipe(T.Body("retrieval_options")),
+            S.NullOr(__S(648, __c20, 8)).pipe(T.Body("retrieval_options")),
           ),
           rewriteModel: S.optional(S.NullOr(S.String).pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.NullOr(S.Boolean).pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("score_threshold"))),
+          searchForAgents: S.NullOr(__S(615, __c19, 7)).pipe(T.Body("search_for_agents")),
           source: S.optional(S.NullOr(S.String)),
-          sourceParams: S.optional(S.NullOr(__S(308, __c19, 4)).pipe(T.Body("source_params"))),
+          sourceParams: S.optional(S.NullOr(__S(653, __c20, 13)).pipe(T.Body("source_params"))),
           status: S.optional(S.NullOr(S.String)),
-          syncInterval: S.optional(S.NullOr(S.Number).pipe(T.Body("sync_interval"))),
+          syncInterval: S.optional(S.NullOr(__S(614, __c19, 6)).pipe(T.Body("sync_interval"))),
           tokenId: S.optional(S.NullOr(S.String).pipe(T.Body("token_id"))),
           type: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateInstanceResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8187,7 +9105,7 @@ function __c20(j: number): any {
           keywordTokenizer: S.optional(S.String.pipe(T.Body("keyword_tokenizer"))),
           useOcr: S.optional(S.Boolean.pipe(T.Body("use_ocr"))),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestIndexingOptions" });
+      ).annotate({ identifier: "CreateInstanceRequestIndexingOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -8195,34 +9113,42 @@ function __c20(j: number): any {
             S.Boolean.pipe(T.Body("created_from_aisearch_wizard")),
           ),
           createdFromEmdashPlugin: S.optional(
-            __S(291, __c18, 3).pipe(T.Body("created_from_emdash_plugin")),
+            __S(611, __c19, 3).pipe(T.Body("created_from_emdash_plugin")),
           ),
           workerDomain: S.optional(S.String.pipe(T.Body("worker_domain"))),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestMetadata" });
+      ).annotate({ identifier: "CreateInstanceRequestMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authorizedHosts: S.optional(__S(160, __c10, 0).pipe(T.Body("authorized_hosts"))),
+          authorizedHosts: S.optional(__S(352, __c11, 0).pipe(T.Body("authorized_hosts"))),
           chatCompletionsEndpoint: S.optional(
-            __S(256, __c16, 0).pipe(T.Body("chat_completions_endpoint")),
+            __S(544, __c17, 0).pipe(T.Body("chat_completions_endpoint")),
           ),
-          customDomains: S.optional(__S(160, __c10, 0).pipe(T.Body("custom_domains"))),
+          customDomains: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("custom_domains"))),
           defaultDomainEnabled: S.optional(S.Boolean.pipe(T.Body("default_domain_enabled"))),
           enabled: S.optional(S.Boolean),
-          mcp: S.optional(__S(257, __c16, 1)),
-          rateLimit: S.optional(__S(258, __c16, 2).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(__S(256, __c16, 0).pipe(T.Body("search_endpoint"))),
+          mcp: S.optional(__S(545, __c17, 1)),
+          rateLimit: S.optional(__S(546, __c17, 2).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(__S(544, __c17, 0).pipe(T.Body("search_endpoint"))),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestPublicEndpointParams" });
+      ).annotate({ identifier: "CreateInstanceRequestPublicEndpointParams" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(__S(65, __c4, 1).pipe(T.Body("boost_by"))),
+          boostBy: S.optional(__S(161, __c5, 1).pipe(T.Body("boost_by"))),
           keywordMatchMode: S.optional(S.String.pipe(T.Body("keyword_match_mode"))),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestRetrievalOptions" });
+      ).annotate({ identifier: "CreateInstanceRequestRetrievalOptions" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          zoneId: S.String.pipe(T.Body("zone_id")),
+          zoneName: S.String.pipe(T.Body("zone_name")),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestSearchForAgents" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           depth: S.optional(S.Number),
@@ -8232,32 +9158,32 @@ function __c20(j: number): any {
           maxAge: S.optional(S.Number.pipe(T.Body("max_age"))),
           source: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestSourceParamsWebCrawlerDiscoverOptions" });
-    case 5:
+      ).annotate({ identifier: "CreateInstanceRequestSourceParamsWebCrawlerDiscoverOptions" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           browserRenderingWaitUntil: S.optional(
             S.String.pipe(T.Body("browser_rendering_wait_until")),
           ),
-          contentSelector: S.optional(__S(293, __c18, 5).pipe(T.Body("content_selector"))),
-          includeHeaders: S.optional(__S(294, __c18, 6).pipe(T.Body("include_headers"))),
+          contentSelector: S.optional(__S(642, __c20, 2).pipe(T.Body("content_selector"))),
+          includeHeaders: S.optional(__S(612, __c19, 4).pipe(T.Body("include_headers"))),
           includeImages: S.optional(S.Boolean.pipe(T.Body("include_images"))),
-          specificSitemaps: S.optional(__S(160, __c10, 0).pipe(T.Body("specific_sitemaps"))),
+          specificSitemaps: S.optional(__S(352, __c11, 0).pipe(T.Body("specific_sitemaps"))),
           useBrowserRendering: S.optional(S.Boolean.pipe(T.Body("use_browser_rendering"))),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestSourceParamsWebCrawlerParseOptions" });
-    case 6:
+      ).annotate({ identifier: "CreateInstanceRequestSourceParamsWebCrawlerParseOptions" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          discoverOptions: S.optional(__S(324, __c20, 4).pipe(T.Body("discover_options"))),
-          parseOptions: S.optional(__S(325, __c20, 5).pipe(T.Body("parse_options"))),
+          discoverOptions: S.optional(__S(677, __c21, 5).pipe(T.Body("discover_options"))),
+          parseOptions: S.optional(__S(678, __c21, 6).pipe(T.Body("parse_options"))),
           parseType: S.optional(S.String.pipe(T.Body("parse_type"))),
-          crawlOptions: S.optional(__S(295, __c18, 7).pipe(T.Body("crawl_options"))),
+          crawlOptions: S.optional(__S(613, __c19, 5).pipe(T.Body("crawl_options"))),
         }),
-      ).annotate({ identifier: "InstancesCreateRequestSourceParamsWebCrawler" });
+      ).annotate({ identifier: "CreateInstanceRequestSourceParamsWebCrawler" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8277,32 +9203,32 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateInstanceJobRequest" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          source: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          endReason: S.optional(S.NullOr(S.String).pipe(T.Body("end_reason"))),
-          endedAt: S.optional(S.NullOr(S.String).pipe(T.Body("ended_at"))),
-          lastSeenAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_at"))),
-          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateInstanceJobResponse" });
-  }
-}
 function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          endReason: S.optional(S.NullOr(S.String).pipe(T.Body("end_reason"))),
+          endedAt: S.optional(S.NullOr(S.String).pipe(T.Body("ended_at"))),
+          id: S.String,
+          lastSeenAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_at"))),
+          source: S.String,
+          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateInstanceJobResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.NullOr(S.String)),
           name: S.String,
-          description: S.optional(S.String),
           publicEndpointParams: S.optional(
-            __S(416, __c26, 0).pipe(T.Body("public_endpoint_params")),
+            __S(864, __c27, 0).pipe(T.Body("public_endpoint_params")),
           ),
         })
           .pipe(
@@ -8316,46 +9242,30 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateNamespaceRequest" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authorizedHosts: S.optional(
-            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("authorized_hosts")),
-          ),
-          chatCompletionsEndpoint: S.optional(
-            S.NullOr(__S(240, __c15, 0)).pipe(T.Body("chat_completions_endpoint")),
-          ),
-          customDomains: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("custom_domains"))),
-          defaultDomainEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("default_domain_enabled")),
-          ),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          instancesAllowed: S.optional(
-            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("instances_allowed")),
-          ),
-          mcp: S.optional(S.NullOr(__S(241, __c15, 1))),
-          rateLimit: S.optional(S.NullOr(__S(242, __c15, 2)).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(S.NullOr(__S(240, __c15, 0)).pipe(T.Body("search_endpoint"))),
-        }),
-      ).annotate({ identifier: "NamespacesCreateResponsePublicEndpointParams" });
-  }
-}
 function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
-          publicEndpointParams: S.optional(
-            S.NullOr(__S(384, __c24, 0)).pipe(T.Body("public_endpoint_params")),
+          authorizedHosts: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("authorized_hosts")),
           ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateNamespaceResponse" });
+          chatCompletionsEndpoint: S.optional(
+            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("chat_completions_endpoint")),
+          ),
+          customDomains: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("custom_domains"))),
+          defaultDomainEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("default_domain_enabled")),
+          ),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          instancesAllowed: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("instances_allowed")),
+          ),
+          mcp: S.optional(S.NullOr(__S(513, __c16, 1))),
+          rateLimit: S.optional(S.NullOr(__S(514, __c16, 2)).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(S.NullOr(__S(512, __c16, 0)).pipe(T.Body("search_endpoint"))),
+        }),
+      ).annotate({ identifier: "CreateNamespaceResponsePublicEndpointParams" });
   }
 }
 function __c26(j: number): any {
@@ -8363,19 +9273,15 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authorizedHosts: S.optional(__S(160, __c10, 0).pipe(T.Body("authorized_hosts"))),
-          chatCompletionsEndpoint: S.optional(
-            __S(256, __c16, 0).pipe(T.Body("chat_completions_endpoint")),
+          createdAt: S.NullOr(S.String).pipe(T.Body("created_at")),
+          description: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
+          publicEndpointParams: S.optional(
+            S.NullOr(__S(800, __c25, 0)).pipe(T.Body("public_endpoint_params")),
           ),
-          customDomains: S.optional(__S(160, __c10, 0).pipe(T.Body("custom_domains"))),
-          defaultDomainEnabled: S.optional(S.Boolean.pipe(T.Body("default_domain_enabled"))),
-          enabled: S.optional(S.Boolean),
-          instancesAllowed: S.optional(__S(160, __c10, 0).pipe(T.Body("instances_allowed"))),
-          mcp: S.optional(__S(257, __c16, 1)),
-          rateLimit: S.optional(__S(258, __c16, 2).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(__S(256, __c16, 0).pipe(T.Body("search_endpoint"))),
-        }),
-      ).annotate({ identifier: "NamespacesCreateRequestPublicEndpointParams" });
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateNamespaceResponse" });
   }
 }
 function __c27(j: number): any {
@@ -8383,39 +9289,66 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          authorizedHosts: S.optional(__S(352, __c11, 0).pipe(T.Body("authorized_hosts"))),
+          chatCompletionsEndpoint: S.optional(
+            __S(544, __c17, 0).pipe(T.Body("chat_completions_endpoint")),
+          ),
+          customDomains: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("custom_domains"))),
+          defaultDomainEnabled: S.optional(S.Boolean.pipe(T.Body("default_domain_enabled"))),
+          enabled: S.optional(S.Boolean),
+          instancesAllowed: S.optional(__S(352, __c11, 0).pipe(T.Body("instances_allowed"))),
+          mcp: S.optional(__S(545, __c17, 1)),
+          rateLimit: S.optional(__S(546, __c17, 2).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(__S(544, __c17, 0).pipe(T.Body("search_endpoint"))),
+        }),
+      ).annotate({ identifier: "CreateNamespaceRequestPublicEndpointParams" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
-          id: S.String,
-          aiGatewayId: S.optional(S.String.pipe(T.Body("ai_gateway_id"))),
-          aiSearchModel: S.optional(S.String.pipe(T.Body("ai_search_model"))),
+          aiGatewayId: S.optional(S.NullOr(S.String).pipe(T.Body("ai_gateway_id"))),
+          aiSearchModel: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search_model"))),
           cache: S.optional(S.Boolean),
           cacheThreshold: S.optional(S.String.pipe(T.Body("cache_threshold"))),
-          cacheTtl: S.optional(S.Number.pipe(T.Body("cache_ttl"))),
+          cacheTtl: S.optional(__S(608, __c19, 0).pipe(T.Body("cache_ttl"))),
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
-          embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
+          customMetadata: S.optional(__S(610, __c19, 2).pipe(T.Body("custom_metadata"))),
+          embeddingModel: S.optional(S.NullOr(S.String).pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
           hybridSearchEnabled: S.optional(S.Boolean.pipe(T.Body("hybrid_search_enabled"))),
-          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
+          id: S.String,
+          indexMethod: S.optional(__S(640, __c20, 0).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(
+            S.NullOr(__S(672, __c21, 0)).pipe(T.Body("indexing_options")),
+          ),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(321, __c20, 1)),
+          metadata: S.optional(__S(673, __c21, 1)),
           publicEndpointParams: S.optional(
-            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
+            __S(674, __c21, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
-          rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
-          rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
+          rerankingModel: S.optional(S.NullOr(S.String).pipe(T.Body("reranking_model"))),
+          retrievalOptions: S.optional(
+            S.NullOr(__S(675, __c21, 3)).pipe(T.Body("retrieval_options")),
+          ),
+          rewriteModel: S.optional(S.NullOr(S.String).pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
-          source: S.optional(S.String),
-          sourceParams: S.optional(__S(273, __c17, 1).pipe(T.Body("source_params"))),
-          syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
+          searchForAgents: S.optional(
+            S.NullOr(__S(676, __c21, 4)).pipe(T.Body("search_for_agents")),
+          ),
+          source: S.optional(S.NullOr(S.String)),
+          sourceParams: S.optional(S.NullOr(__S(577, __c18, 1)).pipe(T.Body("source_params"))),
+          syncInterval: S.optional(__S(614, __c19, 6).pipe(T.Body("sync_interval"))),
           tokenId: S.optional(S.String.pipe(T.Body("token_id"))),
-          type: S.optional(S.String),
+          type: S.optional(S.NullOr(S.String)),
         })
           .pipe(
             T.Http({
@@ -8428,7 +9361,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateNamespaceInstanceRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8449,7 +9382,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateNamespaceInstanceJobRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8472,29 +9405,29 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateNamespaceInstanceItemRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           checksum: S.String,
-          chunksCount: S.Number.pipe(T.Body("chunks_count")),
+          chunksCount: S.NullOr(S.Number).pipe(T.Body("chunks_count")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
+          error: S.optional(S.NullOr(S.String)),
+          fileSize: S.NullOr(S.Number).pipe(T.Body("file_size")),
+          id: S.String,
           key: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(81, __c5, 1),
+          metadata: S.NullOr(__S(193, __c6, 1)),
           namespace: S.String,
-          nextAction: S.String.pipe(T.Body("next_action")),
-          sourceId: S.String.pipe(T.Body("source_id")),
+          nextAction: S.NullOr(S.String).pipe(T.Body("next_action")),
+          sourceId: S.NullOr(S.String).pipe(T.Body("source_id")),
           status: S.String,
-          error: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrUpdateNamespaceInstanceItemResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8502,8 +9435,8 @@ function __c31(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           cfApiId: S.String.pipe(T.Body("cf_api_id")),
           cfApiKey: S.String.pipe(T.Body("cf_api_key"), T.SensitiveValue({})),
-          name: S.String,
           legacy: S.optional(S.Boolean),
+          name: S.String,
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/ai-search/tokens", code: 200 }),
@@ -8512,25 +9445,25 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateTokenRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           cfApiId: S.String.pipe(T.Body("cf_api_id")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.String,
           legacy: S.optional(S.NullOr(S.Boolean)),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
           modifiedBy: S.optional(S.NullOr(S.String).pipe(T.Body("modified_by"))),
+          name: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTokenResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8549,7 +9482,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8568,7 +9501,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8576,7 +9509,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8596,7 +9529,29 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceInstanceRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "Error409BodyErrorsItemCase0" });
+    case 1:
+      return S.Union([__S(1216, __c38, 0), __S(1216, __c38, 0), __S(1216, __c38, 0)]);
+    case 2:
+      return S.Array(__S(1217, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(1218, __c38, 2),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "Error409Body" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8623,7 +9578,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceInstanceItemResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8642,7 +9597,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteTokenRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8662,12 +9617,14 @@ function __c39(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DownloadNamespaceInstanceItemRequest" });
     case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DownloadNamespaceInstanceItemResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(S.String.pipe(T.BinaryResponseBody())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DownloadNamespaceInstanceItemResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8687,7 +9644,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetInstanceJobRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8708,7 +9665,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetNamespaceInstanceItemRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8729,7 +9686,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetNamespaceInstanceJobRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8750,150 +9707,29 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ListInstanceJobsRequest" });
   }
 }
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          source: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          endReason: S.optional(S.NullOr(S.String).pipe(T.Body("end_reason"))),
-          endedAt: S.optional(S.NullOr(S.String).pipe(T.Body("ended_at"))),
-          lastSeenAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_at"))),
-          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
-        }),
-      ).annotate({ identifier: "InstancesJobsListResultItem" });
-    case 1:
-      return S.Array(__S(704, __c44, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(705, __c44, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInstanceJobsResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          hostname: S.optional(S.String.pipe(T.Query())),
-          namespace: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
-          orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          search: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/ai-search/instances", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInstancesRequest" });
-  }
-}
 function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.String,
-          dataType: S.optional(S.NullOr(S.String)),
-          direction: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          endReason: S.optional(S.NullOr(S.String).pipe(T.Body("end_reason"))),
+          endedAt: S.optional(S.NullOr(S.String).pipe(T.Body("ended_at"))),
+          id: S.String,
+          lastSeenAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_at"))),
+          source: S.String,
+          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
         }),
-      ).annotate({ identifier: "InstancesListResultItemRetrievalOptionsBoostByItem" });
+      ).annotate({ identifier: "ListInstanceJobsResponseBodyItem" });
     case 1:
-      return S.Array(__S(736, __c46, 0));
+      return S.Array(__S(1472, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(S.NullOr(__S(737, __c46, 1)).pipe(T.Body("boost_by"))),
-          keywordMatchMode: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_match_mode"))),
-        }),
-      ).annotate({ identifier: "InstancesListResultItemRetrievalOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.NullOr(S.String)),
-          template: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "InstancesListResultItemSourceParamsD1" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          d1: S.optional(S.NullOr(__S(739, __c46, 3))),
-          excludeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("include_items"))),
-          prefix: S.optional(S.NullOr(S.String)),
-          r2Jurisdiction: S.optional(S.NullOr(S.String).pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(S.NullOr(__S(301, __c18, 13)).pipe(T.Body("web_crawler"))),
-        }),
-      ).annotate({ identifier: "InstancesListResultItemSourceParams" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          aiGatewayId: S.String.pipe(T.Body("ai_gateway_id")),
-          aiSearchModel: S.String.pipe(T.Body("ai_search_model")),
-          cache: S.Boolean,
-          cacheThreshold: S.String.pipe(T.Body("cache_threshold")),
-          cacheTtl: S.Number.pipe(T.Body("cache_ttl")),
-          chunk: S.Boolean,
-          chunkOverlap: S.Number.pipe(T.Body("chunk_overlap")),
-          chunkSize: S.Number.pipe(T.Body("chunk_size")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          createdBy: S.String.pipe(T.Body("created_by")),
-          customMetadata: __S(289, __c18, 1).pipe(T.Body("custom_metadata")),
-          embeddingModel: S.String.pipe(T.Body("embedding_model")),
-          enable: S.Boolean,
-          engineVersion: S.Number.pipe(T.Body("engine_version")),
-          fusionMethod: S.String.pipe(T.Body("fusion_method")),
-          hybridSearchEnabled: S.Boolean.pipe(T.Body("hybrid_search_enabled")),
-          indexMethod: __S(290, __c18, 2).pipe(T.Body("index_method")),
-          indexingOptions: __S(296, __c18, 8).pipe(T.Body("indexing_options")),
-          lastActivity: S.String.pipe(T.Body("last_activity")),
-          maxNumResults: S.Number.pipe(T.Body("max_num_results")),
-          metadata: __S(297, __c18, 9),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          modifiedBy: S.String.pipe(T.Body("modified_by")),
-          namespace: S.String,
-          paused: S.Boolean,
-          publicEndpointId: S.String.pipe(T.Body("public_endpoint_id")),
-          publicEndpointParams: __S(298, __c18, 10).pipe(T.Body("public_endpoint_params")),
-          reranking: S.Boolean,
-          rerankingModel: S.String.pipe(T.Body("reranking_model")),
-          retrievalOptions: __S(738, __c46, 2).pipe(T.Body("retrieval_options")),
-          rewriteModel: S.String.pipe(T.Body("rewrite_model")),
-          rewriteQuery: S.Boolean.pipe(T.Body("rewrite_query")),
-          scoreThreshold: S.Number.pipe(T.Body("score_threshold")),
-          source: S.String,
-          sourceParams: __S(740, __c46, 4).pipe(T.Body("source_params")),
-          status: S.String,
-          summarization: S.Boolean,
-          summarizationModel: S.String.pipe(T.Body("summarization_model")),
-          syncInterval: S.Number.pipe(T.Body("sync_interval")),
-          systemPromptAiSearch: S.String.pipe(T.Body("system_prompt_ai_search")),
-          systemPromptIndexSummarization: S.String.pipe(
-            T.Body("system_prompt_index_summarization"),
-          ),
-          systemPromptRewriteQuery: S.String.pipe(T.Body("system_prompt_rewrite_query")),
-          tokenId: S.String.pipe(T.Body("token_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "InstancesListResultItem" });
-    case 6:
-      return S.Array(__S(741, __c46, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(742, __c46, 6).pipe(T.EnvelopePayload()),
+          result: __S(1473, __c46, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInstancesResponse" });
+      ).annotate({ identifier: "ListInstanceJobsResponse" });
   }
 }
 function __c47(j: number): any {
@@ -8902,17 +9738,316 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          search: S.optional(S.String.pipe(T.Query())),
+          hostname: S.optional(S.String.pipe(T.Query())),
+          namespace: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/ai-search/instances", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInstancesRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            keyword: S.Boolean,
+            vector: S.Boolean,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemIndexMethod" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            fileSummary: S.optional(S.NullOr(S.Boolean).pipe(T.Body("file_summary"))),
+            keywordTokenizer: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_tokenizer"))),
+            useOcr: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_ocr"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemIndexingOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            createdFromAisearchWizard: S.optional(
+              S.NullOr(S.Boolean).pipe(T.Body("created_from_aisearch_wizard")),
+            ),
+            createdFromEmdashPlugin: S.optional(
+              S.NullOr(__S(611, __c19, 3)).pipe(T.Body("created_from_emdash_plugin")),
+            ),
+            workerDomain: S.optional(S.NullOr(S.String).pipe(T.Body("worker_domain"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemMetadata" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            disabled: S.optional(S.NullOr(S.Boolean)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({
+        identifier: "ListInstancesResponseBodyItemPublicEndpointParamsChatCompletionsEndpoint",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            description: S.optional(S.NullOr(S.String)),
+            disabled: S.optional(S.NullOr(S.Boolean)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemPublicEndpointParamsMcp" });
+    case 5:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            periodMs: S.optional(S.NullOr(S.Number).pipe(T.Body("period_ms"))),
+            requests: S.optional(S.NullOr(S.Number)),
+            technique: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemPublicEndpointParamsRateLimit" });
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            authorizedHosts: S.optional(
+              S.NullOr(__S(352, __c11, 0)).pipe(T.Body("authorized_hosts")),
+            ),
+            chatCompletionsEndpoint: S.optional(
+              S.NullOr(__S(1539, __c48, 3)).pipe(T.Body("chat_completions_endpoint")),
+            ),
+            customDomains: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("custom_domains"))),
+            defaultDomainEnabled: S.optional(
+              S.NullOr(S.Boolean).pipe(T.Body("default_domain_enabled")),
+            ),
+            enabled: S.optional(S.NullOr(S.Boolean)),
+            mcp: S.optional(S.NullOr(__S(1540, __c48, 4))),
+            rateLimit: S.optional(S.NullOr(__S(1541, __c48, 5)).pipe(T.Body("rate_limit"))),
+            searchEndpoint: S.optional(
+              S.NullOr(__S(1539, __c48, 3)).pipe(T.Body("search_endpoint")),
+            ),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemPublicEndpointParams" });
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            dataType: S.optional(S.NullOr(S.String)),
+            direction: S.optional(S.NullOr(S.String)),
+            field: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemRetrievalOptionsBoostByItem" });
+    case 8:
+      return S.Array(__S(1543, __c48, 7));
+    case 9:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            boostBy: S.optional(S.NullOr(__S(1544, __c48, 8)).pipe(T.Body("boost_by"))),
+            keywordMatchMode: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_match_mode"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemRetrievalOptions" });
+    case 10:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            query: S.optional(S.NullOr(S.String)),
+            template: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemSourceParamsD1" });
+    case 11:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            depth: S.optional(S.NullOr(S.Number)),
+            includeExternalLinks: S.optional(
+              S.NullOr(S.Boolean).pipe(T.Body("include_external_links")),
+            ),
+            includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
+            limit: S.optional(S.NullOr(S.Number)),
+            maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
+            source: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({
+        identifier: "ListInstancesResponseBodyItemSourceParamsWebCrawlerDiscoverOptions",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            path: S.String,
+            selector: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({
+        identifier:
+          "ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptionsContentSelectorItem",
+      });
+    case 13:
+      return S.Array(__S(1548, __c48, 12));
+    case 14:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            browserRenderingWaitUntil: S.optional(
+              S.NullOr(S.String).pipe(T.Body("browser_rendering_wait_until")),
+            ),
+            contentSelector: S.optional(
+              S.NullOr(__S(1549, __c48, 13)).pipe(T.Body("content_selector")),
+            ),
+            includeHeaders: S.optional(
+              S.NullOr(__S(612, __c19, 4)).pipe(T.Body("include_headers")),
+            ),
+            includeImages: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_images"))),
+            specificSitemaps: S.optional(
+              S.NullOr(__S(352, __c11, 0)).pipe(T.Body("specific_sitemaps")),
+            ),
+            useBrowserRendering: S.optional(
+              S.NullOr(S.Boolean).pipe(T.Body("use_browser_rendering")),
+            ),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemSourceParamsWebCrawlerParseOptions" });
+    case 15:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            discoverOptions: S.optional(
+              S.NullOr(__S(1547, __c48, 11)).pipe(T.Body("discover_options")),
+            ),
+            parseOptions: S.optional(S.NullOr(__S(1550, __c48, 14)).pipe(T.Body("parse_options"))),
+            parseType: S.optional(S.NullOr(S.String).pipe(T.Body("parse_type"))),
+            crawlOptions: S.optional(S.NullOr(__S(613, __c19, 5)).pipe(T.Body("crawl_options"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemSourceParamsWebCrawler" });
+    case 16:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            d1: S.optional(S.NullOr(__S(1546, __c48, 10))),
+            excludeItems: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("exclude_items"))),
+            includeItems: S.optional(S.NullOr(__S(352, __c11, 0)).pipe(T.Body("include_items"))),
+            prefix: S.optional(S.NullOr(S.String)),
+            r2Jurisdiction: S.optional(S.NullOr(S.String).pipe(T.Body("r2_jurisdiction"))),
+            webCrawler: S.optional(S.NullOr(__S(1551, __c48, 15)).pipe(T.Body("web_crawler"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListInstancesResponseBodyItemSourceParams" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          aiGatewayId: S.NullOr(S.String).pipe(T.Body("ai_gateway_id")),
+          aiSearchModel: S.NullOr(S.String).pipe(T.Body("ai_search_model")),
+          cache: S.Boolean,
+          cacheThreshold: S.NullOr(S.String).pipe(T.Body("cache_threshold")),
+          cacheTtl: __S(608, __c19, 0).pipe(T.Body("cache_ttl")),
+          chunk: S.Boolean,
+          chunkOverlap: S.NullOr(S.Number).pipe(T.Body("chunk_overlap")),
+          chunkSize: S.NullOr(S.Number).pipe(T.Body("chunk_size")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          createdBy: S.NullOr(S.String).pipe(T.Body("created_by")),
+          customMetadata: S.NullOr(__S(610, __c19, 2)).pipe(T.Body("custom_metadata")),
+          embeddingModel: S.NullOr(S.String).pipe(T.Body("embedding_model")),
+          enable: S.Boolean,
+          engineVersion: S.Number.pipe(T.Body("engine_version")),
+          fusionMethod: S.String.pipe(T.Body("fusion_method")),
+          hybridSearchEnabled: S.Boolean.pipe(T.Body("hybrid_search_enabled")),
+          id: S.String,
+          indexMethod: __S(1536, __c48, 0).pipe(T.Body("index_method")),
+          indexingOptions: S.NullOr(__S(1537, __c48, 1)).pipe(T.Body("indexing_options")),
+          lastActivity: S.NullOr(S.String).pipe(T.Body("last_activity")),
+          maxNumResults: S.NullOr(S.Number).pipe(T.Body("max_num_results")),
+          metadata: S.NullOr(__S(1538, __c48, 2)),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          modifiedBy: S.NullOr(S.String).pipe(T.Body("modified_by")),
+          namespace: S.String,
+          paused: S.Boolean,
+          publicEndpointId: S.NullOr(S.String).pipe(T.Body("public_endpoint_id")),
+          publicEndpointParams: S.NullOr(__S(1542, __c48, 6)).pipe(
+            T.Body("public_endpoint_params"),
+          ),
+          reranking: S.Boolean,
+          rerankingModel: S.NullOr(S.String).pipe(T.Body("reranking_model")),
+          retrievalOptions: S.NullOr(__S(1545, __c48, 9)).pipe(T.Body("retrieval_options")),
+          rewriteModel: S.NullOr(S.String).pipe(T.Body("rewrite_model")),
+          rewriteQuery: S.Boolean.pipe(T.Body("rewrite_query")),
+          scoreThreshold: S.NullOr(S.Number).pipe(T.Body("score_threshold")),
+          searchForAgents: S.NullOr(__S(615, __c19, 7)).pipe(T.Body("search_for_agents")),
+          source: S.NullOr(S.String),
+          sourceParams: S.NullOr(__S(1552, __c48, 16)).pipe(T.Body("source_params")),
+          status: S.String,
+          summarization: S.Boolean,
+          summarizationModel: S.NullOr(S.String).pipe(T.Body("summarization_model")),
+          syncInterval: __S(614, __c19, 6).pipe(T.Body("sync_interval")),
+          systemPromptAiSearch: S.NullOr(S.String).pipe(T.Body("system_prompt_ai_search")),
+          systemPromptIndexSummarization: S.NullOr(S.String).pipe(
+            T.Body("system_prompt_index_summarization"),
+          ),
+          systemPromptRewriteQuery: S.NullOr(S.String).pipe(T.Body("system_prompt_rewrite_query")),
+          tokenId: S.NullOr(S.String).pipe(T.Body("token_id")),
+          type: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListInstancesResponseBodyItem" });
+    case 18:
+      return S.Array(__S(1553, __c48, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1554, __c48, 18).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInstancesResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          itemId: S.optional(S.String.pipe(T.Query("item_id"))),
-          key: S.optional(S.String.pipe(T.Query())),
-          metadataFilter: S.optional(S.String.pipe(T.Query("metadata_filter"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
           sortBy: S.optional(S.String.pipe(T.Query("sort_by"))),
-          source: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          metadataFilter: S.optional(S.String.pipe(T.Query("metadata_filter"))),
+          itemId: S.optional(S.String.pipe(T.Query("item_id"))),
+          key: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8926,33 +10061,33 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           checksum: S.String,
-          chunksCount: S.Number.pipe(T.Body("chunks_count")),
+          chunksCount: S.NullOr(S.Number).pipe(T.Body("chunks_count")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
+          error: S.optional(S.NullOr(S.String)),
+          fileSize: S.NullOr(S.Number).pipe(T.Body("file_size")),
+          id: S.String,
           key: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(81, __c5, 1),
+          metadata: S.NullOr(__S(193, __c6, 1)),
           namespace: S.String,
-          nextAction: S.String.pipe(T.Body("next_action")),
-          sourceId: S.String.pipe(T.Body("source_id")),
+          nextAction: S.NullOr(S.String).pipe(T.Body("next_action")),
+          sourceId: S.NullOr(S.String).pipe(T.Body("source_id")),
           status: S.String,
-          error: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "NamespacesInstancesItemsListResultItem" });
+      ).annotate({ identifier: "ListNamespaceInstanceItemsResponseBodyItem" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(1569, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(754, __c47, 2).pipe(T.EnvelopePayload()),
+          result: __S(1570, __c49, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespaceInstanceItemsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8974,19 +10109,19 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ListNamespaceInstanceJobsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
-          hostname: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
-          orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
+          hostname: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
         })
           .pipe(
             T.Http({
@@ -8999,7 +10134,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ListNamespaceInstancesRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9021,27 +10156,27 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          name: S.String,
+          createdAt: S.NullOr(S.String).pipe(T.Body("created_at")),
           description: S.optional(S.NullOr(S.String)),
+          name: S.String,
           publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
           publicEndpointParams: S.optional(
-            S.NullOr(__S(384, __c24, 0)).pipe(T.Body("public_endpoint_params")),
+            S.NullOr(__S(800, __c25, 0)).pipe(T.Body("public_endpoint_params")),
           ),
         }),
-      ).annotate({ identifier: "NamespacesListResultItem" });
+      ).annotate({ identifier: "ListNamespacesResponseBodyItem" });
     case 2:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(1665, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(802, __c50, 2).pipe(T.EnvelopePayload()),
+          result: __S(1666, __c52, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9059,29 +10194,29 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           cfApiId: S.String.pipe(T.Body("cf_api_id")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.String,
           legacy: S.optional(S.NullOr(S.Boolean)),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
           modifiedBy: S.optional(S.NullOr(S.String).pipe(T.Body("modified_by"))),
+          name: S.String,
         }),
-      ).annotate({ identifier: "TokensListResultItem" });
+      ).annotate({ identifier: "ListTokensResponseBodyItem" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(1697, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(818, __c51, 2).pipe(T.EnvelopePayload()),
+          result: __S(1698, __c53, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokensResponse" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9103,26 +10238,29 @@ function __c52(j: number): any {
       ).annotate({ identifier: "LogsInstanceJobRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.Number,
           createdAt: S.Number.pipe(T.Body("created_at")),
+          id: S.Number,
           message: S.String,
           messageType: S.Number.pipe(T.Body("message_type")),
         }),
-      ).annotate({ identifier: "InstancesJobsLogsResultItem" });
+      ).annotate({ identifier: "LogsInstanceJobResponseBodyItem" });
     case 1:
-      return S.Array(__S(848, __c53, 0));
+      return S.Array(__S(1760, __c55, 0));
     case 2:
       return S.suspend(() =>
-        __S(849, __c53, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(1761, __c55, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsInstanceJobResponse" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9131,8 +10269,8 @@ function __c54(j: number): any {
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label("item_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -9147,23 +10285,26 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          chunkCount: S.Number,
-          errorType: S.String,
+          chunkCount: S.NullOr(S.Number),
+          errorType: S.NullOr(S.String),
           fileKey: S.String,
-          message: S.String,
-          processingTimeMs: S.Number,
+          message: S.NullOr(S.String),
+          processingTimeMs: S.NullOr(S.Number),
           timestamp: S.String,
         }),
-      ).annotate({ identifier: "NamespacesInstancesItemsLogsResultItem" });
+      ).annotate({ identifier: "LogsNamespaceInstanceItemResponseBodyItem" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(1793, __c56, 1));
     case 3:
       return S.suspend(() =>
-        __S(866, __c54, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(1794, __c56, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsNamespaceInstanceItemResponse" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9186,7 +10327,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "LogsNamespaceInstanceJobRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9207,7 +10348,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "MoveNamespacesInstanceRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9229,7 +10370,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "PatchNamespaceInstanceJobRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9248,7 +10389,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ReadInstanceRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9267,7 +10408,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ReadNamespaceRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9287,7 +10428,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ReadNamespaceInstanceRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9306,15 +10447,15 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ReadTokenRequest" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
-          messages: S.optional(__S(1009, __c63, 1)),
+          aiSearchOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("ai_search_options"))),
+          messages: S.optional(__S(2081, __c65, 1)),
           query: S.optional(S.String),
         })
           .pipe(
@@ -9328,40 +10469,43 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SearchInstanceRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          content: __S(103, __c6, 7),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "InstancesSearchRequestMessagesItem" });
+        S.StructWithRest(
+          S.Struct({
+            content: S.NullOr(__S(235, __c7, 11)),
+            role: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SearchInstanceRequestMessagesItem" });
     case 1:
-      return S.Array(__S(1008, __c63, 0));
+      return S.Array(__S(2080, __c65, 0));
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          chunks: __S(130, __c8, 2),
+          chunks: __S(290, __c9, 2),
           queryKind: S.String.pipe(T.Body("query_kind")),
           searchQuery: S.optional(S.NullOr(S.String).pipe(T.Body("search_query"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchInstanceResponse" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String.pipe(T.Label()),
-          aiSearchOptions: __S(176, __c11, 0).pipe(T.Body("ai_search_options")),
-          messages: S.optional(__S(1009, __c63, 1)),
+          aiSearchOptions: __S(384, __c12, 0).pipe(T.Body("ai_search_options")),
+          messages: S.optional(__S(2081, __c65, 1)),
           query: S.optional(S.String),
         })
           .pipe(
@@ -9376,24 +10520,15 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String.pipe(T.Body("instance_id")),
-          message: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesSearchResponseErrorsItem" });
-    case 2:
-      return S.Array(__S(1041, __c65, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          chunks: __S(178, __c11, 2),
+          chunks: __S(386, __c12, 2),
+          errors: S.optional(S.NullOr(__S(388, __c12, 4))),
           queryKind: S.String.pipe(T.Body("query_kind")),
-          errors: S.optional(S.NullOr(__S(1042, __c65, 2))),
           searchQuery: S.optional(S.NullOr(S.String).pipe(T.Body("search_query"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchNamespaceResponse" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9401,8 +10536,8 @@ function __c66(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
-          messages: S.optional(__S(1009, __c63, 1)),
+          aiSearchOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("ai_search_options"))),
+          messages: S.optional(__S(2081, __c65, 1)),
           query: S.optional(S.String),
         })
           .pipe(
@@ -9416,7 +10551,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "SearchNamespaceInstanceRequest" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9435,7 +10570,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "StatsInstanceRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9444,31 +10579,33 @@ function __c68(j: number): any {
           objectCount: S.Number,
           payloadSizeBytes: S.Number,
         }),
-      ).annotate({ identifier: "InstancesStatsResponseEngineR2" });
+      ).annotate({ identifier: "StatsInstanceResponseEngineR2" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           dimensions: S.Number,
           vectorsCount: S.Number,
         }),
-      ).annotate({ identifier: "InstancesStatsResponseEngineVectorize" });
+      ).annotate({ identifier: "StatsInstanceResponseEngineVectorize" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          r2: S.optional(S.NullOr(__S(1088, __c68, 0))),
-          vectorize: S.optional(S.NullOr(__S(1089, __c68, 1))),
+          r2: S.optional(S.NullOr(__S(2240, __c70, 0))),
+          vectorize: S.optional(S.NullOr(__S(2241, __c70, 1))),
         }),
-      ).annotate({ identifier: "InstancesStatsResponseEngine" });
+      ).annotate({ identifier: "StatsInstanceResponseEngine" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           completed: S.optional(S.NullOr(S.Number)),
           degraded: S.optional(S.NullOr(S.Boolean)),
-          engine: S.optional(S.NullOr(__S(1090, __c68, 2))),
+          engine: S.optional(S.NullOr(__S(2242, __c70, 2))),
           error: S.optional(S.NullOr(S.Number)),
-          fileEmbedErrors: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("file_embed_errors"))),
+          fileEmbedErrors: S.optional(
+            S.NullOr(__S(128, __c4, 0)).pipe(T.Body("file_embed_errors")),
+          ),
           indexSourceErrors: S.optional(
-            S.NullOr(__S(48, __c3, 0)).pipe(T.Body("index_source_errors")),
+            S.NullOr(__S(128, __c4, 0)).pipe(T.Body("index_source_errors")),
           ),
           lastActivity: S.optional(S.NullOr(S.String).pipe(T.Body("last_activity"))),
           outdated: S.optional(S.NullOr(S.Number)),
@@ -9479,7 +10616,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "StatsInstanceResponse" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9499,7 +10636,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "StatsNamespaceInstanceRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9522,49 +10659,58 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SyncNamespaceInstanceItemRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          aiGatewayId: S.optional(S.String.pipe(T.Body("ai_gateway_id"))),
-          aiSearchModel: S.optional(S.String.pipe(T.Body("ai_search_model"))),
+          aiGatewayId: S.optional(S.NullOr(S.String).pipe(T.Body("ai_gateway_id"))),
+          aiSearchModel: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search_model"))),
           cache: S.optional(S.Boolean),
           cacheThreshold: S.optional(S.String.pipe(T.Body("cache_threshold"))),
-          cacheTtl: S.optional(S.Number.pipe(T.Body("cache_ttl"))),
+          cacheTtl: S.optional(__S(608, __c19, 0).pipe(T.Body("cache_ttl"))),
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
-          embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
+          customMetadata: S.optional(__S(610, __c19, 2).pipe(T.Body("custom_metadata"))),
+          embeddingModel: S.optional(S.NullOr(S.String).pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
-          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
+          indexMethod: S.optional(__S(640, __c20, 0).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(
+            S.NullOr(__S(672, __c21, 0)).pipe(T.Body("indexing_options")),
+          ),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(321, __c20, 1)),
+          metadata: S.optional(__S(673, __c21, 1)),
           paused: S.optional(S.Boolean),
           publicEndpointParams: S.optional(
-            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
+            __S(674, __c21, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
-          rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
-          rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
+          rerankingModel: S.optional(S.NullOr(S.String).pipe(T.Body("reranking_model"))),
+          retrievalOptions: S.optional(
+            S.NullOr(__S(675, __c21, 3)).pipe(T.Body("retrieval_options")),
+          ),
+          rewriteModel: S.optional(S.NullOr(S.String).pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
-          source: S.optional(S.String),
-          sourceParams: S.optional(__S(1153, __c72, 1).pipe(T.Body("source_params"))),
+          searchForAgents: S.optional(
+            S.NullOr(__S(676, __c21, 4)).pipe(T.Body("search_for_agents")),
+          ),
+          source: S.optional(S.NullOr(S.String)),
+          sourceParams: S.optional(S.NullOr(__S(2369, __c74, 1)).pipe(T.Body("source_params"))),
           summarization: S.optional(S.Boolean),
-          summarizationModel: S.optional(S.String.pipe(T.Body("summarization_model"))),
-          syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
-          systemPromptAiSearch: S.optional(S.String.pipe(T.Body("system_prompt_ai_search"))),
+          summarizationModel: S.optional(S.NullOr(S.String).pipe(T.Body("summarization_model"))),
+          syncInterval: S.optional(__S(614, __c19, 6).pipe(T.Body("sync_interval"))),
+          systemPromptAiSearch: S.optional(
+            S.NullOr(S.String).pipe(T.Body("system_prompt_ai_search")),
+          ),
           systemPromptIndexSummarization: S.optional(
-            S.String.pipe(T.Body("system_prompt_index_summarization")),
+            S.NullOr(S.String).pipe(T.Body("system_prompt_index_summarization")),
           ),
           systemPromptRewriteQuery: S.optional(
-            S.String.pipe(T.Body("system_prompt_rewrite_query")),
+            S.NullOr(S.String).pipe(T.Body("system_prompt_rewrite_query")),
           ),
           tokenId: S.optional(S.String.pipe(T.Body("token_id"))),
         })
@@ -9579,7 +10725,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateInstanceRequest" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9587,21 +10733,21 @@ function __c72(j: number): any {
           query: S.optional(S.String),
           template: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InstancesUpdateRequestSourceParamsD1" });
+      ).annotate({ identifier: "UpdateInstanceRequestSourceParamsD1" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          d1: S.optional(__S(1152, __c72, 0)),
-          excludeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("include_items"))),
+          d1: S.optional(__S(2368, __c74, 0)),
+          excludeItems: S.optional(__S(352, __c11, 0).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(__S(352, __c11, 0).pipe(T.Body("include_items"))),
           prefix: S.optional(S.String),
           r2Jurisdiction: S.optional(S.String.pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(__S(326, __c20, 6).pipe(T.Body("web_crawler"))),
+          webCrawler: S.optional(__S(679, __c21, 7).pipe(T.Body("web_crawler"))),
         }),
-      ).annotate({ identifier: "InstancesUpdateRequestSourceParams" });
+      ).annotate({ identifier: "UpdateInstanceRequestSourceParams" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9610,7 +10756,7 @@ function __c73(j: number): any {
           name: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           publicEndpointParams: S.optional(
-            __S(416, __c26, 0).pipe(T.Body("public_endpoint_params")),
+            S.NullOr(__S(864, __c27, 0)).pipe(T.Body("public_endpoint_params")),
           ),
         })
           .pipe(
@@ -9624,7 +10770,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateNamespaceRequest" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9632,42 +10778,51 @@ function __c74(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          aiGatewayId: S.optional(S.String.pipe(T.Body("ai_gateway_id"))),
-          aiSearchModel: S.optional(S.String.pipe(T.Body("ai_search_model"))),
+          aiGatewayId: S.optional(S.NullOr(S.String).pipe(T.Body("ai_gateway_id"))),
+          aiSearchModel: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search_model"))),
           cache: S.optional(S.Boolean),
           cacheThreshold: S.optional(S.String.pipe(T.Body("cache_threshold"))),
-          cacheTtl: S.optional(S.Number.pipe(T.Body("cache_ttl"))),
+          cacheTtl: S.optional(__S(608, __c19, 0).pipe(T.Body("cache_ttl"))),
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
-          embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
+          customMetadata: S.optional(__S(610, __c19, 2).pipe(T.Body("custom_metadata"))),
+          embeddingModel: S.optional(S.NullOr(S.String).pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
-          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
+          indexMethod: S.optional(__S(640, __c20, 0).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(
+            S.NullOr(__S(672, __c21, 0)).pipe(T.Body("indexing_options")),
+          ),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(321, __c20, 1)),
+          metadata: S.optional(__S(673, __c21, 1)),
           paused: S.optional(S.Boolean),
           publicEndpointParams: S.optional(
-            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
+            __S(674, __c21, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
-          rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
-          rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
+          rerankingModel: S.optional(S.NullOr(S.String).pipe(T.Body("reranking_model"))),
+          retrievalOptions: S.optional(
+            S.NullOr(__S(675, __c21, 3)).pipe(T.Body("retrieval_options")),
+          ),
+          rewriteModel: S.optional(S.NullOr(S.String).pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
-          source: S.optional(S.String),
-          sourceParams: S.optional(__S(1153, __c72, 1).pipe(T.Body("source_params"))),
+          searchForAgents: S.optional(
+            S.NullOr(__S(676, __c21, 4)).pipe(T.Body("search_for_agents")),
+          ),
+          source: S.optional(S.NullOr(S.String)),
+          sourceParams: S.optional(S.NullOr(__S(2369, __c74, 1)).pipe(T.Body("source_params"))),
           summarization: S.optional(S.Boolean),
-          summarizationModel: S.optional(S.String.pipe(T.Body("summarization_model"))),
-          syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
-          systemPromptAiSearch: S.optional(S.String.pipe(T.Body("system_prompt_ai_search"))),
+          summarizationModel: S.optional(S.NullOr(S.String).pipe(T.Body("summarization_model"))),
+          syncInterval: S.optional(__S(614, __c19, 6).pipe(T.Body("sync_interval"))),
+          systemPromptAiSearch: S.optional(
+            S.NullOr(S.String).pipe(T.Body("system_prompt_ai_search")),
+          ),
           systemPromptIndexSummarization: S.optional(
-            S.String.pipe(T.Body("system_prompt_index_summarization")),
+            S.NullOr(S.String).pipe(T.Body("system_prompt_index_summarization")),
           ),
           systemPromptRewriteQuery: S.optional(
-            S.String.pipe(T.Body("system_prompt_rewrite_query")),
+            S.NullOr(S.String).pipe(T.Body("system_prompt_rewrite_query")),
           ),
           tokenId: S.optional(S.String.pipe(T.Body("token_id"))),
         })
@@ -9682,7 +10837,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UpdateNamespaceInstanceRequest" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9691,8 +10846,8 @@ function __c75(j: number): any {
           id: S.String.pipe(T.Label()),
           cfApiId: S.String.pipe(T.Body("cf_api_id")),
           cfApiKey: S.String.pipe(T.Body("cf_api_key"), T.SensitiveValue({})),
-          name: S.String,
           legacy: S.optional(S.Boolean),
+          name: S.String,
         })
           .pipe(
             T.Http({
@@ -9705,69 +10860,64 @@ function __c75(j: number): any {
       ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          file: S.String,
-          metadata: S.optional(S.String),
-          waitForCompletion: S.optional(S.Boolean.pipe(T.Body("wait_for_completion"))),
-        }),
-      ).annotate({ identifier: "NamespacesInstancesItemsUploadRequestFile" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          file: __S(1216, __c76, 0),
+          file: S.String.pipe(T.FormDataFile()),
+          metadata: S.optional(S.String),
+          waitForCompletion: S.optional(S.Boolean.pipe(T.Body("wait_for_completion"))),
         })
           .pipe(
             T.Http({
               method: "POST",
               uri: "/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items",
               code: 200,
+              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UploadNamespaceInstanceItemRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           expectedType: S.String.pipe(T.Body("expected_type")),
           field: S.String,
         }),
-      ).annotate({ identifier: "NamespacesInstancesItemsUploadResponseWarningsItemCase0" });
-    case 3:
+      ).annotate({ identifier: "UploadNamespaceInstanceItemResponseWarningsItemCase0" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           field: S.String,
         }),
-      ).annotate({ identifier: "NamespacesInstancesItemsUploadResponseWarningsItemCase1" });
+      ).annotate({ identifier: "UploadNamespaceInstanceItemResponseWarningsItemCase1" });
+    case 3:
+      return S.Union([__S(2497, __c78, 1), __S(2498, __c78, 2)]);
     case 4:
-      return S.Union([__S(1218, __c76, 2), __S(1219, __c76, 3)]);
+      return S.Array(__S(2499, __c78, 3));
     case 5:
-      return S.Array(__S(1220, __c76, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           checksum: S.String,
-          chunksCount: S.Number.pipe(T.Body("chunks_count")),
+          chunksCount: S.NullOr(S.Number).pipe(T.Body("chunks_count")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
+          error: S.optional(S.NullOr(S.String)),
+          fileSize: S.NullOr(S.Number).pipe(T.Body("file_size")),
+          id: S.String,
           key: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(81, __c5, 1),
+          metadata: S.NullOr(__S(193, __c6, 1)),
           namespace: S.String,
-          nextAction: S.String.pipe(T.Body("next_action")),
-          sourceId: S.String.pipe(T.Body("source_id")),
+          nextAction: S.NullOr(S.String).pipe(T.Body("next_action")),
+          sourceId: S.NullOr(S.String).pipe(T.Body("source_id")),
           status: S.String,
-          error: S.optional(S.NullOr(S.String)),
-          warnings: S.optional(S.NullOr(__S(1221, __c76, 5))),
+          warnings: S.optional(S.NullOr(__S(2500, __c78, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UploadNamespaceInstanceItemResponse" });
   }

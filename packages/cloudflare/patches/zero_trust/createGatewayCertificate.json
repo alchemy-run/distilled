@@ -2,24 +2,9 @@
   "description": "Align zero_trust#GatewayCertificatesCreate with distilled cloudflare/zero-trust createGatewayCertificate",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#GatewayCertificatesCreate",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayCertificate"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#GatewayCertificatesCreateRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayCertificateRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayCertificate/input/target",
       "value": "com.cloudflare.zero_trust#CreateGatewayCertificateRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#GatewayCertificatesCreateResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayCertificateResponse"
     },
     {
       "op": "replace",

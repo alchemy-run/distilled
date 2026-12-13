@@ -2,24 +2,9 @@
   "description": "Align ssl#CertificatePacksList with distilled cloudflare/ssl listCertificatePacks",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ssl#CertificatePacksList",
-      "path": "/shapes/com.cloudflare.ssl#ListCertificatePacks"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ssl#CertificatePacksListRequest",
-      "path": "/shapes/com.cloudflare.ssl#ListCertificatePacksRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ssl#ListCertificatePacks/input/target",
       "value": "com.cloudflare.ssl#ListCertificatePacksRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ssl#CertificatePacksListResponse",
-      "path": "/shapes/com.cloudflare.ssl#ListCertificatePacksResponse"
     },
     {
       "op": "replace",

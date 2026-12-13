@@ -2,17 +2,13 @@
   "description": "Name the documented instances listing (GET …/applications/{application_id}/instances-v2) listContainerApplicationInstances, like the other containers operations, and page it with the documented cursor: page_token and per_page (default 100, max 1000) in the request, result_info.next_page_token in the response. Drop the deprecated GET …/applications/{application_id}/instances: the docs mark it deprecated in favour of instances-v2, which returns the same instances. GET …/applications/{application_id}/instances-v2 on a missing application returns HTTP 404, code 1609, message {\"error\":\"APPLICATION_NOT_FOUND\"} (live, 2026-11-12), typed ContainerApplicationNotFound.",
   "patches": [
     {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1"
-    },
-    {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultList/member/target",
+      "path": "/shapes/com.cloudflare.containers#CcContainersListContainerInstancesV2/member/target",
       "value": "com.cloudflare.containers#ContainerInstance"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultItem",
+      "from": "/shapes/com.cloudflare.containers#CcContainerInstance",
       "path": "/shapes/com.cloudflare.containers#ContainerInstance"
     },
     {
@@ -22,7 +18,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultItemStatus",
+      "from": "/shapes/com.cloudflare.containers#CcContainerInstanceStatus",
       "path": "/shapes/com.cloudflare.containers#ContainerInstanceStatus"
     },
     {
@@ -32,7 +28,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultItemStatusState",
+      "from": "/shapes/com.cloudflare.containers#CcContainerInstanceStatusState",
       "path": "/shapes/com.cloudflare.containers#ContainerInstanceState"
     },
     {
@@ -42,7 +38,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultItemConfiguration",
+      "from": "/shapes/com.cloudflare.containers#CcContainerInstanceConfiguration",
       "path": "/shapes/com.cloudflare.containers#ContainerInstanceResources"
     },
     {
@@ -52,32 +48,32 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultItemLocation",
+      "from": "/shapes/com.cloudflare.containers#CcContainerInstanceLocation",
       "path": "/shapes/com.cloudflare.containers#ContainerInstanceLocation"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstancesResponse/members/result/target",
       "value": "com.cloudflare.containers#ContainerInstanceList"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResultList",
+      "from": "/shapes/com.cloudflare.containers#CcContainersListContainerInstancesV2",
       "path": "/shapes/com.cloudflare.containers#ContainerInstanceList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListRequest/members/state/target",
+      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstancesRequest/members/state/target",
       "value": "com.cloudflare.containers#ContainerInstanceStateFilter"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListRequestState",
+      "from": "/shapes/com.cloudflare.containers#ListContainerApplicationInstancesRequestState",
       "path": "/shapes/com.cloudflare.containers#ContainerInstanceStateFilter"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesList/traits/smithy.api#paginated",
+      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstances/traits/smithy.api#paginated",
       "value": {
         "mode": "cursor",
         "inputToken": "pageToken",
@@ -88,8 +84,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesList/errors",
-      "before": "traits",
+      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstances/errors",
       "value": [
         {
           "target": "com.cloudflare.containers#InvalidRoute"
@@ -100,19 +95,9 @@
       ]
     },
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesList",
-      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstances"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstances/input/target",
       "value": "com.cloudflare.containers#ListContainerApplicationInstancesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListRequest",
-      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstancesRequest"
     },
     {
       "op": "replace",
@@ -120,45 +105,19 @@
       "value": "com.cloudflare.containers#ListContainerApplicationInstancesResponse"
     },
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.containers#ApplicationsInstancesListResponse",
-      "path": "/shapes/com.cloudflare.containers#ListContainerApplicationInstancesResponse"
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#GetContainerApplicationInstanceResponse/members/status/target",
+      "value": "com.cloudflare.containers#ContainerInstanceStatus"
     },
     {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1RequestState"
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#GetContainerApplicationInstanceResponse/members/configuration/target",
+      "value": "com.cloudflare.containers#ContainerInstanceResources"
     },
     {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1Request"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1ResponseInstancesItemStatusState"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1ResponseInstancesItemStatus"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1ResponseInstancesItemConfiguration"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1ResponseInstancesItemLocation"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1ResponseInstancesItem"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1ResponseInstancesList"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#ApplicationsInstancesListV1Response"
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#GetContainerApplicationInstanceResponse/members/location/target",
+      "value": "com.cloudflare.containers#ContainerInstanceLocation"
     }
   ]
 }

@@ -2,24 +2,9 @@
   "description": "Align magic_transit#IpsecTunnelsGet with distilled cloudflare/magic-transit getIpsecTunnel",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#IpsecTunnelsGet",
-      "path": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnel"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#IpsecTunnelsGetRequest",
-      "path": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnelRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnel/input/target",
       "value": "com.cloudflare.magic_transit#GetIpsecTunnelRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#IpsecTunnelsGetResponse",
-      "path": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnelResponse"
     },
     {
       "op": "replace",
@@ -43,7 +28,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnelRequest/members/x_magic_new_hc_target",
+      "from": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnelRequest/members/xMagicNewHcTarget",
       "path": "/shapes/com.cloudflare.magic_transit#GetIpsecTunnelRequest/members/xMagicNewHcTarget"
     }
   ]
