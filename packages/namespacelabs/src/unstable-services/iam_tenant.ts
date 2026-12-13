@@ -106,6 +106,8 @@ export interface TenantPolicyExpirationPolicy {
   /** The point in time at which the tenant expires. If not set (or explicitly cleared), the tenant does not expire. */
   expiresAt?: string | undefined;
 }
+export type TenantFeature = "TENANT_FEATURE_UNSPECIFIED" | "BAZEL";
+export type TenantFeatureList = Array<TenantFeature | (string & {})>;
 export interface TenantPolicy {
   /** A unique identifier that represents this policy. If none is provided, one will be generated. */
   id?: string | undefined;
@@ -115,6 +117,8 @@ export interface TenantPolicy {
   value?: string | undefined;
   /** A typed expiration policy. When set, `policy` and `value` are not required. Setting an ExpirationPolicy with no `expires_at` timestamp removes a previously configured expiration. */
   expirationPolicy?: TenantPolicyExpirationPolicy | undefined;
+  /** Feature opt-ins combine with those of enrolled tenant groups. Use a separate policy entry without policy/value or expiration_policy. An empty entry clears this tenant's feature opt-ins without disabling group opt-ins. */
+  enabledFeatures?: TenantFeatureList | undefined;
 }
 export type TenantPolicyList = Array<TenantPolicy>;
 /** Labels are key/value pairs attached to entities such as tenants. */
@@ -213,6 +217,8 @@ export interface TenantGroupPolicy {
   policy?: string | undefined;
   /** The policy-specific value. It may be a string, number, or serialized message (e.g. JSON). */
   value?: string | undefined;
+  /** Feature opt-ins combine with those of each tenant and its other groups. Use a separate policy entry without policy/value. An empty entry clears this group's feature opt-ins. */
+  enabledFeatures?: TenantFeatureList | undefined;
 }
 export type TenantGroupPolicyList = Array<TenantGroupPolicy>;
 export interface DescribeTenantGroupResponse {
@@ -416,7 +422,7 @@ export const createTenant: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c20, 0) as any as S.Schema<CreateTenantRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<CreateTenantResponse>,
+  output: __S(96, __c24, 0) as any as S.Schema<CreateTenantResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -449,8 +455,8 @@ export const createTrustRelationship: API.OperationMethod<
   CreateTrustRelationshipError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<CreateTrustRelationshipRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<CreateTrustRelationshipResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<CreateTrustRelationshipRequest>,
+  output: __S(101, __c25, 1) as any as S.Schema<CreateTrustRelationshipResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -483,8 +489,8 @@ export const deleteTenantGroup: API.OperationMethod<
   DeleteTenantGroupError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<DeleteTenantGroupRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteTenantGroupResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<DeleteTenantGroupRequest>,
+  output: __S(120, __c30, 0) as any as S.Schema<DeleteTenantGroupResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -518,7 +524,7 @@ export const deleteTrustRelationship: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteTrustRelationshipRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteTrustRelationshipResponse>,
+  output: __S(120, __c30, 0) as any as S.Schema<DeleteTrustRelationshipResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -654,7 +660,7 @@ export const ensureTenantForExternalAccount: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<EnsureTenantForExternalAccountRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<EnsureTenantForExternalAccountResponse>,
+  output: __S(96, __c24, 0) as any as S.Schema<EnsureTenantForExternalAccountResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -937,7 +943,7 @@ export const removeTenant: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c14, 0) as any as S.Schema<RemoveTenantRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<RemoveTenantResponse>,
+  output: __S(120, __c30, 0) as any as S.Schema<RemoveTenantResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -971,7 +977,7 @@ export const resumeTenant: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(60, __c15, 0) as any as S.Schema<ResumeTenantRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ResumeTenantResponse>,
+  output: __S(120, __c30, 0) as any as S.Schema<ResumeTenantResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -1005,7 +1011,7 @@ export const suspendTenant: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c16, 0) as any as S.Schema<SuspendTenantRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<SuspendTenantResponse>,
+  output: __S(120, __c30, 0) as any as S.Schema<SuspendTenantResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -1039,7 +1045,7 @@ export const updatePolicies: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(68, __c17, 0) as any as S.Schema<UpdatePoliciesRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<UpdatePoliciesResponse>,
+  output: __S(120, __c30, 0) as any as S.Schema<UpdatePoliciesResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -1073,7 +1079,7 @@ export const updateTenant: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c18, 0) as any as S.Schema<UpdateTenantRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<UpdateTenantResponse>,
+  output: __S(96, __c24, 0) as any as S.Schema<UpdateTenantResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -1107,7 +1113,7 @@ export const updateTrustRelationship: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(76, __c19, 0) as any as S.Schema<UpdateTrustRelationshipRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<UpdateTrustRelationshipResponse>,
+  output: __S(120, __c30, 0) as any as S.Schema<UpdateTrustRelationshipResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -1157,7 +1163,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          policies: __S(86, __c21, 2),
+          policies: __S(90, __c22, 2),
           revision: S.String,
         }),
       ).annotate({ identifier: "DescribePoliciesResponse" });
@@ -1182,7 +1188,7 @@ function __c2(j: number): any {
         S.Struct({
           name: S.String,
           policies: __S(13, __c3, 1),
-          enrolledTenantIds: __S(100, __c25, 0),
+          enrolledTenantIds: __S(104, __c26, 0),
           versions: __S(13, __c3, 1),
         }),
       ).annotate({ identifier: "DescribeTenantGroupResponse" });
@@ -1195,6 +1201,7 @@ function __c3(j: number): any {
         S.Struct({
           policy: S.optional(S.String),
           value: S.optional(S.String),
+          enabledFeatures: S.optional(__S(84, __c21, 0)),
         }),
       ).annotate({ identifier: "TenantGroupPolicy" });
     case 1:
@@ -1221,7 +1228,7 @@ function __c4(j: number): any {
           generation: S.String,
           id: S.String,
           createdAt: S.optional(S.String),
-          spec: S.optional(__S(109, __c27, 1)),
+          spec: S.optional(__S(113, __c28, 1)),
         }),
       ).annotate({ identifier: "DescribeTrustRelationshipResponse" });
   }
@@ -1232,10 +1239,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           visibleName: S.optional(S.String),
-          policies: S.optional(__S(86, __c21, 2)),
+          policies: S.optional(__S(90, __c22, 2)),
           externalAccountId: S.optional(S.String),
-          labels: S.optional(__S(89, __c22, 1)),
-          enrolledGroups: S.optional(__S(100, __c25, 0)),
+          labels: S.optional(__S(93, __c23, 1)),
+          enrolledGroups: S.optional(__S(104, __c26, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1275,7 +1282,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           publicKeyPem: S.optional(S.String),
-          permissions: S.optional(__S(105, __c26, 1)),
+          permissions: S.optional(__S(109, __c27, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1334,7 +1341,7 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          grants: S.optional(__S(105, __c26, 1)),
+          grants: S.optional(__S(109, __c27, 1)),
         }),
       ).annotate({ identifier: "AccessPolicy" });
   }
@@ -1413,7 +1420,7 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListTenantsRequest" });
     case 1:
-      return S.Array(__S(90, __c22, 2));
+      return S.Array(__S(94, __c23, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1440,7 +1447,7 @@ function __c13(j: number): any {
         S.Struct({
           id: S.String,
           createdAt: S.optional(S.String),
-          spec: S.optional(__S(109, __c27, 1)),
+          spec: S.optional(__S(113, __c28, 1)),
           generation: S.String,
         }),
       ).annotate({ identifier: "ListTrustRelationshipsResponseEntry" });
@@ -1508,7 +1515,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tenantId: S.optional(S.String),
-          policies: S.optional(__S(86, __c21, 2)),
+          policies: S.optional(__S(90, __c22, 2)),
           revision: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1527,8 +1534,8 @@ function __c18(j: number): any {
         S.Struct({
           tenantId: S.optional(S.String),
           visibleName: S.optional(S.String),
-          policies: S.optional(__S(86, __c21, 2)),
-          labels: S.optional(__S(89, __c22, 1)),
+          policies: S.optional(__S(90, __c22, 2)),
+          labels: S.optional(__S(93, __c23, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1546,7 +1553,7 @@ function __c19(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           generation: S.optional(S.String),
-          spec: S.optional(__S(109, __c27, 1)),
+          spec: S.optional(__S(113, __c28, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1564,9 +1571,9 @@ function __c20(j: number): any {
         S.Struct({
           creatorId: S.optional(S.String),
           visibleName: S.optional(S.String),
-          policies: S.optional(__S(86, __c21, 2)),
+          policies: S.optional(__S(90, __c22, 2)),
           externalAccountId: S.optional(S.String),
-          labels: S.optional(__S(89, __c22, 1)),
+          labels: S.optional(__S(93, __c23, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1580,6 +1587,12 @@ function __c20(j: number): any {
 function __c21(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           expiresAt: S.optional(S.String),
@@ -1591,14 +1604,15 @@ function __c21(j: number): any {
           id: S.optional(S.String),
           policy: S.optional(S.String),
           value: S.optional(S.String),
-          expirationPolicy: S.optional(__S(84, __c21, 0)),
+          expirationPolicy: S.optional(__S(88, __c22, 0)),
+          enabledFeatures: S.optional(__S(84, __c21, 0)),
         }),
       ).annotate({ identifier: "TenantPolicy" });
     case 2:
-      return S.Array(__S(85, __c21, 1));
+      return S.Array(__S(89, __c22, 1));
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1608,7 +1622,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "Label" });
     case 1:
-      return S.Array(__S(88, __c22, 0));
+      return S.Array(__S(92, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1617,19 +1631,9 @@ function __c22(j: number): any {
           externalAccountId: S.String,
           createdAt: S.optional(S.String),
           visibleName: S.String,
-          labels: __S(89, __c22, 1),
+          labels: __S(93, __c23, 1),
         }),
       ).annotate({ identifier: "Tenant" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tenant: S.optional(__S(90, __c22, 2)),
-        }),
-      ).annotate({ identifier: "CreateTenantResponse" });
   }
 }
 function __c24(j: number): any {
@@ -1637,7 +1641,17 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(109, __c27, 1)),
+          tenant: S.optional(__S(94, __c23, 2)),
+        }),
+      ).annotate({ identifier: "CreateTenantResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spec: S.optional(__S(113, __c28, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1654,27 +1668,27 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateTrustRelationshipResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String),
           resourceId: S.optional(S.String),
-          actions: S.optional(__S(100, __c25, 0)),
+          actions: S.optional(__S(104, __c26, 0)),
         }),
       ).annotate({ identifier: "Permission" });
     case 1:
-      return S.Array(__S(104, __c26, 0));
+      return S.Array(__S(108, __c27, 0));
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -1684,15 +1698,15 @@ function __c27(j: number): any {
           issuer: S.optional(S.String),
           subjectMatch: S.optional(S.String),
           audience: S.optional(S.String),
-          defaultPermissions: S.optional(__S(105, __c26, 1)),
+          defaultPermissions: S.optional(__S(109, __c27, 1)),
           defaultTokenDuration: S.optional(S.String),
           maximumTokenDuration: S.optional(S.String),
-          claimMatches: S.optional(__S(108, __c27, 0)),
+          claimMatches: S.optional(__S(112, __c28, 0)),
         }),
       ).annotate({ identifier: "TrustRelationshipSpec" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1708,7 +1722,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteTenantGroupRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteTenantGroupResponse" });
