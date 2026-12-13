@@ -54,6 +54,7 @@ export type CreateServiceAccountTokenRequestPermissionsItem =
   | "collection.write"
   | "resourceGroup.write"
   | "job.write"
+  | "vps.write"
   | "org.serviceAccounts.read"
   | "org.serviceAccounts.write"
   | "org.auditLog.write";
@@ -304,6 +305,7 @@ export type GetServiceAccountResponseAccessTokensItemPermissionsItem =
   | "collection.write"
   | "resourceGroup.write"
   | "job.write"
+  | "vps.write"
   | "org.serviceAccounts.read"
   | "org.serviceAccounts.write"
   | "org.auditLog.write";
@@ -513,6 +515,7 @@ export type UpdateServiceAccountTokenRequestPermissionsItem =
   | "collection.write"
   | "resourceGroup.write"
   | "job.write"
+  | "vps.write"
   | "org.serviceAccounts.read"
   | "org.serviceAccounts.write"
   | "org.auditLog.write";
