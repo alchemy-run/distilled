@@ -1953,7 +1953,9 @@ function __c7(j: number): any {
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssumeRoleWithSAMLRequest" });
     case 1:
       return S.suspend(() =>
@@ -2013,7 +2015,9 @@ function __c9(j: number): any {
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssumeRoleWithWebIdentityRequest" });
     case 1:
       return S.suspend(() =>
