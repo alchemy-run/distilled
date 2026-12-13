@@ -715,6 +715,37 @@ export interface ExpandCapacityRequest {
 export interface ExpandCapacityResponse {
   RequestId?: string | undefined;
 }
+export interface ListClustersRequest {
+  Offset: number;
+  Limit: number;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ClusterInfo {
+  ClusterId?: string | undefined;
+  Name?: string | undefined;
+  Zone?: string | undefined;
+  Type?: string | undefined;
+  Status?: string | undefined;
+  VpcId?: string | undefined;
+  SubnetId?: string | undefined;
+  CreateTime?: string | undefined;
+  ModifyTime?: string | undefined;
+  Tag?: TagList | undefined;
+  SoftVersion?: string | undefined;
+  ClusterDeployType?: string | undefined;
+  DataCapacity?: number | undefined;
+  MasterNodeCount?: number | undefined;
+  WorkerNodeCount?: number | undefined;
+  ClientNodeCount?: number | undefined;
+  OwnerUin?: number | undefined;
+}
+export type ClusterInfoList = Array<ClusterInfo>;
+export interface ListClustersResponse {
+  TotalCount?: number | undefined;
+  ClusterInfoList?: ClusterInfoList | undefined;
+  RequestId?: string | undefined;
+}
 export interface ListLoadTasksRequest {
   ClusterId: string;
   Offset: number;
@@ -927,8 +958,8 @@ export const buildCustomerCluster: API.OperationMethod<
   BuildCustomerClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<BuildCustomerClusterRequest>,
-  output: __S(457, __c57, 1) as any as S.Schema<BuildCustomerClusterResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<BuildCustomerClusterRequest>,
+  output: __S(465, __c58, 1) as any as S.Schema<BuildCustomerClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -944,7 +975,7 @@ export const cancelLoadTask: API.OperationMethod<
   CancelLoadTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<CancelLoadTaskRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<CancelLoadTaskRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelLoadTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -961,7 +992,7 @@ export const cancelPolicyRuleExecuteRecord: API.OperationMethod<
   CancelPolicyRuleExecuteRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<CancelPolicyRuleExecuteRecordRequest>,
+  input: __S(480, __c60, 0) as any as S.Schema<CancelPolicyRuleExecuteRecordRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelPolicyRuleExecuteRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -978,8 +1009,8 @@ export const createDataRepositoryTask: API.OperationMethod<
   CreateDataRepositoryTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<CreateDataRepositoryTaskRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<CreateDataRepositoryTaskResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<CreateDataRepositoryTaskRequest>,
+  output: __S(496, __c62, 0) as any as S.Schema<CreateDataRepositoryTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -995,8 +1026,8 @@ export const createFileset: API.OperationMethod<
   CreateFilesetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<CreateFilesetRequest>,
-  output: __S(497, __c62, 1) as any as S.Schema<CreateFilesetResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<CreateFilesetRequest>,
+  output: __S(505, __c63, 1) as any as S.Schema<CreateFilesetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1030,7 +1061,7 @@ export const createLoadTask: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(65, __c8, 1) as any as S.Schema<CreateLoadTaskRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<CreateLoadTaskResponse>,
+  output: __S(496, __c62, 0) as any as S.Schema<CreateLoadTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1481,6 +1512,23 @@ export const expandCapacity: API.OperationMethod<
   span: "ExpandCapacity",
 }));
 
+export type ListClustersError = TencentCloudOpError;
+export const listClusters: API.OperationMethod<
+  ListClustersRequest,
+  ListClustersResponse,
+  ListClustersError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c44, 0) as any as S.Schema<ListClustersRequest>,
+  output: __S(355, __c44, 3) as any as S.Schema<ListClustersResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListClusters",
+}));
+
 export type ListLoadTasksError = TencentCloudOpError;
 export const listLoadTasks: API.OperationMethod<
   ListLoadTasksRequest,
@@ -1488,8 +1536,8 @@ export const listLoadTasks: API.OperationMethod<
   ListLoadTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<ListLoadTasksRequest>,
-  output: __S(354, __c44, 2) as any as S.Schema<ListLoadTasksResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<ListLoadTasksRequest>,
+  output: __S(362, __c45, 2) as any as S.Schema<ListLoadTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1505,7 +1553,7 @@ export const modifyDataRepositoryBandwidth: API.OperationMethod<
   ModifyDataRepositoryBandwidthError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<ModifyDataRepositoryBandwidthRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<ModifyDataRepositoryBandwidthRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDataRepositoryBandwidthResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1522,7 +1570,7 @@ export const modifyDataRepositoryTaskStatus: API.OperationMethod<
   ModifyDataRepositoryTaskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<ModifyDataRepositoryTaskStatusRequest>,
+  input: __S(392, __c49, 0) as any as S.Schema<ModifyDataRepositoryTaskStatusRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDataRepositoryTaskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1539,7 +1587,7 @@ export const mountMultipleStorageFileSystem: API.OperationMethod<
   MountMultipleStorageFileSystemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<MountMultipleStorageFileSystemRequest>,
+  input: __S(400, __c50, 0) as any as S.Schema<MountMultipleStorageFileSystemRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<MountMultipleStorageFileSystemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1556,7 +1604,7 @@ export const queryClientNodeMountCommand: API.OperationMethod<
   QueryClientNodeMountCommandError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<QueryClientNodeMountCommandRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<QueryClientNodeMountCommandRequest>,
   output: __S(376, __c47, 0) as any as S.Schema<QueryClientNodeMountCommandResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1573,8 +1621,8 @@ export const queryCrossVpcSubnetSupportForClientNode: API.OperationMethod<
   QueryCrossVpcSubnetSupportForClientNodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<QueryCrossVpcSubnetSupportForClientNodeRequest>,
-  output: __S(410, __c51, 2) as any as S.Schema<QueryCrossVpcSubnetSupportForClientNodeResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<QueryCrossVpcSubnetSupportForClientNodeRequest>,
+  output: __S(418, __c52, 2) as any as S.Schema<QueryCrossVpcSubnetSupportForClientNodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1590,8 +1638,8 @@ export const queryDataRepositoryBandwidth: API.OperationMethod<
   QueryDataRepositoryBandwidthError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<QueryDataRepositoryBandwidthRequest>,
-  output: __S(417, __c52, 1) as any as S.Schema<QueryDataRepositoryBandwidthResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<QueryDataRepositoryBandwidthRequest>,
+  output: __S(425, __c53, 1) as any as S.Schema<QueryDataRepositoryBandwidthResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1607,7 +1655,7 @@ export const updateFileset: API.OperationMethod<
   UpdateFilesetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<UpdateFilesetRequest>,
+  input: __S(432, __c54, 0) as any as S.Schema<UpdateFilesetRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateFilesetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1624,7 +1672,7 @@ export const updateFilesetGeneralConfig: API.OperationMethod<
   UpdateFilesetGeneralConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<UpdateFilesetGeneralConfigRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<UpdateFilesetGeneralConfigRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateFilesetGeneralConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1641,7 +1689,7 @@ export const updateLoadTaskPriority: API.OperationMethod<
   UpdateLoadTaskPriorityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<UpdateLoadTaskPriorityRequest>,
+  input: __S(448, __c56, 0) as any as S.Schema<UpdateLoadTaskPriorityRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateLoadTaskPriorityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1658,7 +1706,7 @@ export const updateUserQuota: API.OperationMethod<
   UpdateUserQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UpdateUserQuotaRequest>,
+  input: __S(456, __c57, 0) as any as S.Schema<UpdateUserQuotaRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateUserQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2731,6 +2779,50 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Offset: S.Number,
+          Limit: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "goosefs", version: "2022-05-19", action: "ListClusters" })),
+      ).annotate({ identifier: "ListClustersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Zone: S.optional(S.String),
+          Type: S.optional(S.String),
+          Status: S.optional(S.String),
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          ModifyTime: S.optional(S.String),
+          Tag: S.optional(__S(57, __c7, 1)),
+          SoftVersion: S.optional(S.String),
+          ClusterDeployType: S.optional(S.String),
+          DataCapacity: S.optional(S.Number),
+          MasterNodeCount: S.optional(S.Number),
+          WorkerNodeCount: S.optional(S.Number),
+          ClientNodeCount: S.optional(S.Number),
+          OwnerUin: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ClusterInfo" });
+    case 2:
+      return S.Array(__S(353, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          ClusterInfoList: S.optional(__S(354, __c44, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListClustersResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ClusterId: S.String,
           Offset: S.Number,
           Limit: S.Number,
@@ -2746,29 +2838,11 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          LoadTaskList: S.optional(__S(353, __c44, 1)),
+          LoadTaskList: S.optional(__S(361, __c45, 1)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLoadTasksResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FileSystemId: S.String,
-          Bandwidth: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "goosefs",
-            version: "2022-05-19",
-            action: "ModifyDataRepositoryBandwidth",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDataRepositoryBandwidthRequest" });
   }
 }
 function __c46(j: number): any {
@@ -2807,6 +2881,24 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String,
+          Bandwidth: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "goosefs",
+            version: "2022-05-19",
+            action: "ModifyDataRepositoryBandwidth",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDataRepositoryBandwidthRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FileSystemId: S.String,
           TaskId: S.String,
           ModifyType: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2820,7 +2912,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ModifyDataRepositoryTaskStatusRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2839,7 +2931,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "MountMultipleStorageFileSystemRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2858,7 +2950,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "QueryClientNodeMountCommandRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2878,13 +2970,13 @@ function __c51(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SubnetInfoCollection: S.optional(__S(409, __c51, 1)),
+          SubnetInfoCollection: S.optional(__S(417, __c52, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryCrossVpcSubnetSupportForClientNodeResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2910,7 +3002,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "QueryDataRepositoryBandwidthResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2925,7 +3017,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateFilesetRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2943,7 +3035,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateFilesetGeneralConfigRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2958,7 +3050,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateLoadTaskPriorityRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2972,7 +3064,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateUserQuotaRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2996,7 +3088,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "BuildCustomerClusterResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3008,7 +3100,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CancelLoadTaskRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3027,7 +3119,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "CancelPolicyRuleExecuteRecordRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3057,7 +3149,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateDataRepositoryTaskRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3068,7 +3160,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateDataRepositoryTaskResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

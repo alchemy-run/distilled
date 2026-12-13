@@ -294,7 +294,6 @@ export interface DescribeCaptchaResultResponse {
   EvilBitmap?: number | null | undefined;
   SubmitCaptchaTime?: number | undefined;
   DeviceRiskCategory?: string | null | undefined;
-  Score?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeCaptchaTicketDataRequest {
@@ -873,7 +872,6 @@ function __c3(j: number): any {
           EvilBitmap: S.optional(S.NullOr(S.Number)),
           SubmitCaptchaTime: S.optional(S.Number),
           DeviceRiskCategory: S.optional(S.NullOr(S.String)),
-          Score: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCaptchaResultResponse" });

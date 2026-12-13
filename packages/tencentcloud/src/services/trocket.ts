@@ -67,6 +67,8 @@ export interface CreateConsumerGroupRequest {
   RetryPolicy?: RetryPolicy | undefined;
   LiteTopic?: string | undefined;
   DeadLetterTargetTopic?: string | undefined;
+  LiteSubWildcard?: boolean | undefined;
+  LiteSubModel?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -164,6 +166,8 @@ export interface TopicItem {
   TagList?: TagList | undefined;
   AutoExpireDelete?: boolean | null | undefined;
   AutoExpireTime?: number | null | undefined;
+  CreateTime?: number | null | undefined;
+  UpdateTime?: number | null | undefined;
 }
 export type TopicItemList = Array<TopicItem>;
 export interface ConsumeGroupItem {
@@ -183,6 +187,9 @@ export interface ConsumeGroupItem {
   RetryPolicy?: RetryPolicy | undefined;
   ConsumeModel?: string | undefined;
   DeadLetterTargetTopic?: string | undefined;
+  UpdateTime?: number | null | undefined;
+  LiteSubModel?: string | null | undefined;
+  LiteSubWildcard?: boolean | null | undefined;
 }
 export type ConsumeGroupItemList = Array<ConsumeGroupItem>;
 export interface DetailedRolePerm {
@@ -193,6 +200,10 @@ export interface DetailedRolePerm {
   Remark?: string | undefined;
 }
 export type DetailedRolePermList = Array<DetailedRolePerm>;
+export interface ResourcePermVo {
+  PermRead?: boolean | null | undefined;
+  PermWrite?: boolean | null | undefined;
+}
 export interface RoleItem {
   RoleName: string;
   PermRead: boolean;
@@ -204,6 +215,8 @@ export interface RoleItem {
   ModifiedTime?: number | undefined;
   PermType?: string | undefined;
   DetailedRolePerms?: DetailedRolePermList | null | undefined;
+  TopicPerm?: ResourcePermVo | null | undefined;
+  GroupPerm?: ResourcePermVo | null | undefined;
 }
 export type RoleItemList = Array<RoleItem>;
 export interface CreateMigrationTaskRequest {
@@ -375,6 +388,7 @@ export interface ConsumerClient {
   Version?: string | undefined;
   ConsumerLag?: number | null | undefined;
   ChannelProtocol?: string | null | undefined;
+  ConsumerLabel?: string | null | undefined;
 }
 export interface TopicConsumeStats {
   Topic?: string | undefined;
@@ -425,8 +439,11 @@ export interface DescribeConsumerGroupResponse {
   MessageModel?: string | undefined;
   RetryPolicy?: RetryPolicy | undefined;
   ConsumeModel?: string | undefined;
-  LiteTopic?: string | undefined;
-  DeadLetterTargetTopic?: string | undefined;
+  LiteTopic?: string | null | undefined;
+  DeadLetterTargetTopic?: string | null | undefined;
+  UpdateTime?: number | null | undefined;
+  LiteSubWildcard?: boolean | null | undefined;
+  LiteSubModel?: string | null | undefined;
   RequestId?: string | undefined;
 }
 export interface TagFilter {
@@ -761,6 +778,14 @@ export interface MessageTrackItem {
   ConsumeStatusSource?: string | undefined;
 }
 export type MessageTrackItemList = Array<MessageTrackItem>;
+export interface DuplicateMessageItem {
+  Body?: string | null | undefined;
+  Properties?: string | null | undefined;
+  ProduceTime?: string | null | undefined;
+  MessageId?: string | null | undefined;
+  ProducerAddr?: string | null | undefined;
+}
+export type DuplicateMessageItemList = Array<DuplicateMessageItem>;
 export interface DescribeMessageResponse {
   Body?: string | undefined;
   Properties?: string | undefined;
@@ -772,6 +797,8 @@ export interface DescribeMessageResponse {
   LiteTopic?: string | undefined;
   MessageTracksCount?: number | null | undefined;
   DelayMessageStatus?: string | null | undefined;
+  DuplicateMessagesCount?: number | null | undefined;
+  DuplicateMessages?: DuplicateMessageItemList | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeMessageListRequest {
@@ -800,6 +827,7 @@ export interface MessageItem {
   ProduceTime?: string | null | undefined;
   DeadLetterResendTimes?: number | null | undefined;
   DeadLetterResendSuccessTimes?: number | null | undefined;
+  EnterDeadLetterTime?: string | null | undefined;
 }
 export type MessageItemList = Array<MessageItem>;
 export interface DescribeMessageListResponse {
@@ -1067,6 +1095,7 @@ export interface DescribeTopicResponse {
   MsgTTL?: number | undefined;
   AutoExpireDelete?: boolean | undefined;
   AutoExpireTime?: number | undefined;
+  UpdateTime?: number | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTopicListRequest {
@@ -1899,7 +1928,7 @@ export const describeMessage: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(312, __c39, 0) as any as S.Schema<DescribeMessageRequest>,
-  output: __S(315, __c39, 3) as any as S.Schema<DescribeMessageResponse>,
+  output: __S(317, __c39, 5) as any as S.Schema<DescribeMessageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2493,6 +2522,8 @@ function __c2(j: number): any {
           RetryPolicy: S.optional(__S(32, __c4, 0)),
           LiteTopic: S.optional(S.String),
           DeadLetterTargetTopic: S.optional(S.String),
+          LiteSubWildcard: S.optional(S.Boolean),
+          LiteSubModel: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "trocket", version: "2023-03-08", action: "CreateConsumerGroup" }),
@@ -2737,6 +2768,7 @@ function __c14(j: number): any {
           Version: S.optional(S.String),
           ConsumerLag: S.optional(S.NullOr(S.Number)),
           ChannelProtocol: S.optional(S.NullOr(S.String)),
+          ConsumerLabel: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ConsumerClient" });
   }
@@ -2803,8 +2835,11 @@ function __c17(j: number): any {
           MessageModel: S.optional(S.String),
           RetryPolicy: S.optional(__S(32, __c4, 0)),
           ConsumeModel: S.optional(S.String),
-          LiteTopic: S.optional(S.String),
-          DeadLetterTargetTopic: S.optional(S.String),
+          LiteTopic: S.optional(S.NullOr(S.String)),
+          DeadLetterTargetTopic: S.optional(S.NullOr(S.String)),
+          UpdateTime: S.optional(S.NullOr(S.Number)),
+          LiteSubWildcard: S.optional(S.NullOr(S.Boolean)),
+          LiteSubModel: S.optional(S.NullOr(S.String)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeConsumerGroupResponse" });
@@ -3476,6 +3511,18 @@ function __c39(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          Body: S.optional(S.NullOr(S.String)),
+          Properties: S.optional(S.NullOr(S.String)),
+          ProduceTime: S.optional(S.NullOr(S.String)),
+          MessageId: S.optional(S.NullOr(S.String)),
+          ProducerAddr: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DuplicateMessageItem" });
+    case 4:
+      return S.Array(__S(315, __c39, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           Body: S.optional(S.String),
           Properties: S.optional(S.String),
           ProduceTime: S.optional(S.String),
@@ -3486,6 +3533,8 @@ function __c39(j: number): any {
           LiteTopic: S.optional(S.String),
           MessageTracksCount: S.optional(S.NullOr(S.Number)),
           DelayMessageStatus: S.optional(S.NullOr(S.String)),
+          DuplicateMessagesCount: S.optional(S.NullOr(S.Number)),
+          DuplicateMessages: S.optional(S.NullOr(__S(316, __c39, 4))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMessageResponse" });
@@ -3525,6 +3574,7 @@ function __c40(j: number): any {
           ProduceTime: S.optional(S.NullOr(S.String)),
           DeadLetterResendTimes: S.optional(S.NullOr(S.Number)),
           DeadLetterResendSuccessTimes: S.optional(S.NullOr(S.Number)),
+          EnterDeadLetterTime: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MessageItem" });
     case 2:
@@ -3886,7 +3936,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(513, __c64, 1)),
+          Data: S.optional(__S(514, __c64, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRoleListResponse" });
@@ -4010,6 +4060,7 @@ function __c55(j: number): any {
           MsgTTL: S.optional(S.Number),
           AutoExpireDelete: S.optional(S.Boolean),
           AutoExpireTime: S.optional(S.Number),
+          UpdateTime: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTopicResponse" });
@@ -4203,7 +4254,7 @@ function __c62(j: number): any {
           Type: S.Number,
           Topics: S.optional(__S(521, __c65, 1)),
           Groups: S.optional(__S(505, __c63, 1)),
-          Roles: S.optional(__S(513, __c64, 1)),
+          Roles: S.optional(__S(514, __c64, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "trocket", version: "2023-03-08", action: "CreateMigrationTask" }),
@@ -4232,6 +4283,9 @@ function __c63(j: number): any {
           RetryPolicy: S.optional(__S(32, __c4, 0)),
           ConsumeModel: S.optional(S.String),
           DeadLetterTargetTopic: S.optional(S.String),
+          UpdateTime: S.optional(S.NullOr(S.Number)),
+          LiteSubModel: S.optional(S.NullOr(S.String)),
+          LiteSubWildcard: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "ConsumeGroupItem" });
     case 1:
@@ -4241,6 +4295,13 @@ function __c63(j: number): any {
 function __c64(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PermRead: S.optional(S.NullOr(S.Boolean)),
+          PermWrite: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ResourcePermVo" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           RoleName: S.String,
@@ -4253,10 +4314,12 @@ function __c64(j: number): any {
           ModifiedTime: S.optional(S.Number),
           PermType: S.optional(S.String),
           DetailedRolePerms: S.optional(S.NullOr(__S(529, __c66, 1))),
+          TopicPerm: S.optional(S.NullOr(__S(512, __c64, 0))),
+          GroupPerm: S.optional(S.NullOr(__S(512, __c64, 0))),
         }),
       ).annotate({ identifier: "RoleItem" });
-    case 1:
-      return S.Array(__S(512, __c64, 0));
+    case 2:
+      return S.Array(__S(513, __c64, 1));
   }
 }
 function __c65(j: number): any {
@@ -4277,6 +4340,8 @@ function __c65(j: number): any {
           TagList: S.optional(__S(25, __c3, 1)),
           AutoExpireDelete: S.optional(S.NullOr(S.Boolean)),
           AutoExpireTime: S.optional(S.NullOr(S.Number)),
+          CreateTime: S.optional(S.NullOr(S.Number)),
+          UpdateTime: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "TopicItem" });
     case 1:

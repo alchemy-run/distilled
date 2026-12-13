@@ -3206,6 +3206,7 @@ export interface AlertInfo {
   RiskTreatment?: string | undefined;
   LogType?: string | undefined;
   LogSearch?: string | undefined;
+  NameEn?: string | undefined;
 }
 export type AlertInfoList = Array<AlertInfo>;
 export interface TagCount {
@@ -6324,6 +6325,7 @@ export interface CustomRiskRuleItem {
   StandardTerms?: StandardTermList | undefined;
   AssetTypeIconURL?: string | undefined;
   EnableDefault?: number | undefined;
+  SupportParams?: number | undefined;
 }
 export type CustomRiskRuleItemList = Array<CustomRiskRuleItem>;
 export interface RuleStatisticsItem {
@@ -11164,6 +11166,8 @@ export interface TaskInfo {
   TaskID?: string | undefined;
   Status?: string | undefined;
   Progress?: number | undefined;
+  SubTaskTotal?: number | undefined;
+  SubTaskFinished?: number | undefined;
 }
 export interface DescribeLastScanTaskInfoResponse {
   TaskInfo?: TaskInfo | undefined;
@@ -11237,6 +11241,14 @@ export type ClbListenerListInfoList = Array<ClbListenerListInfo>;
 export interface DescribeListenerListResponse {
   Total?: number | undefined;
   Data?: ClbListenerListInfoList | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeLogAnalysisAccessConfigRequest {
+  MemberId?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribeLogAnalysisAccessConfigResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeLoginTypeGlobalConfRequest {
@@ -16110,6 +16122,48 @@ export interface ModifyImageVulWhitelistRequest {
 export interface ModifyImageVulWhitelistResponse {
   RequestId?: string | undefined;
 }
+export interface LogAnalysisDeliveryRuleGroup {
+  LogSubCategory?: StringList | undefined;
+  IsAllSubCategory?: number | undefined;
+  Region?: string | undefined;
+  LogsetId?: string | undefined;
+  LogsetName?: string | undefined;
+  TopicId?: string | undefined;
+  TopicName?: string | undefined;
+  InstanceId?: string | undefined;
+  DeliveryStatus?: number | undefined;
+  ErrorInfo?: string | undefined;
+  UpdateTime?: string | undefined;
+}
+export type LogAnalysisDeliveryRuleGroupList = Array<LogAnalysisDeliveryRuleGroup>;
+export interface LogAnalysisDeliveryCategory {
+  Product?: string | undefined;
+  LogCategory?: string | undefined;
+  Switch?: number | undefined;
+  DeliveryStatus?: number | undefined;
+  RuleGroups?: LogAnalysisDeliveryRuleGroupList | undefined;
+}
+export type LogAnalysisDeliveryCategoryList = Array<LogAnalysisDeliveryCategory>;
+export interface ModifyLogAnalysisCLSDeliveryDetailRequest {
+  MemberId?: StringList | undefined;
+  DeliveryCategories?: LogAnalysisDeliveryCategoryList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyLogAnalysisCLSDeliveryDetailResponse {
+  RequestId?: string | undefined;
+}
+export interface ModifyLogAnalysisStoreRegionRequest {
+  StoreRegion: string;
+  CleanHistoryLog: boolean;
+  MemberId?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyLogAnalysisStoreRegionResponse {
+  CleanHistoryLog?: boolean | undefined;
+  RequestId?: string | undefined;
+}
 export interface LoginWhitePlaceInput {
   CountryId?: number | undefined;
   ProvinceId?: number | undefined;
@@ -17306,7 +17360,7 @@ export const batchModifyImageSensitiveWhitelist: API.OperationMethod<
   BatchModifyImageSensitiveWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14800, __c925, 0) as any as S.Schema<BatchModifyImageSensitiveWhitelistRequest>,
+  input: __S(14848, __c928, 0) as any as S.Schema<BatchModifyImageSensitiveWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<BatchModifyImageSensitiveWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -17323,7 +17377,7 @@ export const batchModifyImageVirusWhitelist: API.OperationMethod<
   BatchModifyImageVirusWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14992, __c937, 0) as any as S.Schema<BatchModifyImageVirusWhitelistRequest>,
+  input: __S(15040, __c940, 0) as any as S.Schema<BatchModifyImageVirusWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<BatchModifyImageVirusWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18011,8 +18065,8 @@ export const createDspmApplyOrder: API.OperationMethod<
   CreateDspmApplyOrderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c572, 0) as any as S.Schema<CreateDspmApplyOrderRequest>,
-  output: __S(9153, __c572, 1) as any as S.Schema<CreateDspmApplyOrderResponse>,
+  input: __S(9136, __c571, 0) as any as S.Schema<CreateDspmApplyOrderRequest>,
+  output: __S(9137, __c571, 1) as any as S.Schema<CreateDspmApplyOrderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -18148,8 +18202,8 @@ export const createDspmIdentifyComplianceCategoryRelation: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10752,
-    __c672,
+    10720,
+    __c670,
     0,
   ) as any as S.Schema<CreateDspmIdentifyComplianceCategoryRelationRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateDspmIdentifyComplianceCategoryRelationResponse>,
@@ -18389,7 +18443,7 @@ export const createEdrLessAlertExportJob: API.OperationMethod<
   CreateEdrLessAlertExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13408, __c838, 0) as any as S.Schema<CreateEdrLessAlertExportJobRequest>,
+  input: __S(13392, __c837, 0) as any as S.Schema<CreateEdrLessAlertExportJobRequest>,
   output: __S(6240, __c390, 0) as any as S.Schema<CreateEdrLessAlertExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18525,7 +18579,7 @@ export const createIaCFileExportJob: API.OperationMethod<
   CreateIaCFileExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14784, __c924, 0) as any as S.Schema<CreateIaCFileExportJobRequest>,
+  input: __S(14832, __c927, 0) as any as S.Schema<CreateIaCFileExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateIaCFileExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18542,7 +18596,7 @@ export const createIaCFileReScanTask: API.OperationMethod<
   CreateIaCFileReScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14816, __c926, 0) as any as S.Schema<CreateIaCFileReScanTaskRequest>,
+  input: __S(14864, __c929, 0) as any as S.Schema<CreateIaCFileReScanTaskRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateIaCFileReScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18559,7 +18613,7 @@ export const createImageAssetListExportJob: API.OperationMethod<
   CreateImageAssetListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14832, __c927, 0) as any as S.Schema<CreateImageAssetListExportJobRequest>,
+  input: __S(14880, __c930, 0) as any as S.Schema<CreateImageAssetListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageAssetListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18577,8 +18631,8 @@ export const createImageAssociatedContainerListExportJob: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14848,
-    __c928,
+    14896,
+    __c931,
     0,
   ) as any as S.Schema<CreateImageAssociatedContainerListExportJobRequest>,
   output: __S(
@@ -18601,7 +18655,7 @@ export const createImageAssociatedHostListExportJob: API.OperationMethod<
   CreateImageAssociatedHostListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14864, __c929, 0) as any as S.Schema<CreateImageAssociatedHostListExportJobRequest>,
+  input: __S(14912, __c932, 0) as any as S.Schema<CreateImageAssociatedHostListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageAssociatedHostListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18618,7 +18672,7 @@ export const createImageComponentListExportJob: API.OperationMethod<
   CreateImageComponentListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14880, __c930, 0) as any as S.Schema<CreateImageComponentListExportJobRequest>,
+  input: __S(14928, __c933, 0) as any as S.Schema<CreateImageComponentListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageComponentListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18635,7 +18689,7 @@ export const createImageLayerVulListExportJob: API.OperationMethod<
   CreateImageLayerVulListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14896, __c931, 0) as any as S.Schema<CreateImageLayerVulListExportJobRequest>,
+  input: __S(14944, __c934, 0) as any as S.Schema<CreateImageLayerVulListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageLayerVulListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18652,7 +18706,7 @@ export const createImageRegistryConnectivityTask: API.OperationMethod<
   CreateImageRegistryConnectivityTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14914, __c932, 2) as any as S.Schema<CreateImageRegistryConnectivityTaskRequest>,
+  input: __S(14962, __c935, 2) as any as S.Schema<CreateImageRegistryConnectivityTaskRequest>,
   output: __S(6240, __c390, 0) as any as S.Schema<CreateImageRegistryConnectivityTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18669,7 +18723,7 @@ export const createImageRegistryListExportJob: API.OperationMethod<
   CreateImageRegistryListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14928, __c933, 0) as any as S.Schema<CreateImageRegistryListExportJobRequest>,
+  input: __S(14976, __c936, 0) as any as S.Schema<CreateImageRegistryListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageRegistryListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18686,7 +18740,7 @@ export const createImageRegistryScanTask: API.OperationMethod<
   CreateImageRegistryScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14944, __c934, 0) as any as S.Schema<CreateImageRegistryScanTaskRequest>,
+  input: __S(14992, __c937, 0) as any as S.Schema<CreateImageRegistryScanTaskRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateImageRegistryScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18703,7 +18757,7 @@ export const createImageRegistryTimedScanTaskConfig: API.OperationMethod<
   CreateImageRegistryTimedScanTaskConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14976, __c936, 0) as any as S.Schema<CreateImageRegistryTimedScanTaskConfigRequest>,
+  input: __S(15024, __c939, 0) as any as S.Schema<CreateImageRegistryTimedScanTaskConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateImageRegistryTimedScanTaskConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18720,7 +18774,7 @@ export const createImageSensitiveInfoListExportJob: API.OperationMethod<
   CreateImageSensitiveInfoListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c938, 0) as any as S.Schema<CreateImageSensitiveInfoListExportJobRequest>,
+  input: __S(15056, __c941, 0) as any as S.Schema<CreateImageSensitiveInfoListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageSensitiveInfoListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18737,7 +18791,7 @@ export const createImageSensitiveWhitelist: API.OperationMethod<
   CreateImageSensitiveWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15024, __c939, 0) as any as S.Schema<CreateImageSensitiveWhitelistRequest>,
+  input: __S(15072, __c942, 0) as any as S.Schema<CreateImageSensitiveWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateImageSensitiveWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18754,7 +18808,7 @@ export const createImageVirusListExportJob: API.OperationMethod<
   CreateImageVirusListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15040, __c940, 0) as any as S.Schema<CreateImageVirusListExportJobRequest>,
+  input: __S(15088, __c943, 0) as any as S.Schema<CreateImageVirusListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageVirusListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18771,7 +18825,7 @@ export const createImageVirusWhitelist: API.OperationMethod<
   CreateImageVirusWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15056, __c941, 0) as any as S.Schema<CreateImageVirusWhitelistRequest>,
+  input: __S(15104, __c944, 0) as any as S.Schema<CreateImageVirusWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateImageVirusWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18788,7 +18842,7 @@ export const createImageVulListExportJob: API.OperationMethod<
   CreateImageVulListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15072, __c942, 0) as any as S.Schema<CreateImageVulListExportJobRequest>,
+  input: __S(15120, __c945, 0) as any as S.Schema<CreateImageVulListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageVulListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18805,7 +18859,7 @@ export const createImageVulSummaryListExportJob: API.OperationMethod<
   CreateImageVulSummaryListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15088, __c943, 0) as any as S.Schema<CreateImageVulSummaryListExportJobRequest>,
+  input: __S(15136, __c946, 0) as any as S.Schema<CreateImageVulSummaryListExportJobRequest>,
   output: __S(2928, __c183, 0) as any as S.Schema<CreateImageVulSummaryListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18822,7 +18876,7 @@ export const createImageVulWhitelist: API.OperationMethod<
   CreateImageVulWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15104, __c944, 0) as any as S.Schema<CreateImageVulWhitelistRequest>,
+  input: __S(15152, __c947, 0) as any as S.Schema<CreateImageVulWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateImageVulWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18839,7 +18893,7 @@ export const createPodContainerListExportJob: API.OperationMethod<
   CreatePodContainerListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15120, __c945, 0) as any as S.Schema<CreatePodContainerListExportJobRequest>,
+  input: __S(15168, __c948, 0) as any as S.Schema<CreatePodContainerListExportJobRequest>,
   output: __S(2416, __c151, 0) as any as S.Schema<CreatePodContainerListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18856,7 +18910,7 @@ export const createPodServiceListExportJob: API.OperationMethod<
   CreatePodServiceListExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15136, __c946, 0) as any as S.Schema<CreatePodServiceListExportJobRequest>,
+  input: __S(15184, __c949, 0) as any as S.Schema<CreatePodServiceListExportJobRequest>,
   output: __S(2416, __c151, 0) as any as S.Schema<CreatePodServiceListExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -18873,7 +18927,7 @@ export const createPublicAssetsExportJob: API.OperationMethod<
   CreatePublicAssetsExportJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15152, __c947, 0) as any as S.Schema<CreatePublicAssetsExportJobRequest>,
+  input: __S(15200, __c950, 0) as any as S.Schema<CreatePublicAssetsExportJobRequest>,
   output: __S(2416, __c151, 0) as any as S.Schema<CreatePublicAssetsExportJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -25485,6 +25539,23 @@ export const describeListenerList: API.OperationMethod<
   span: "DescribeListenerList",
 }));
 
+export type DescribeLogAnalysisAccessConfigError = TencentCloudOpError;
+export const describeLogAnalysisAccessConfig: API.OperationMethod<
+  DescribeLogAnalysisAccessConfigRequest,
+  DescribeLogAnalysisAccessConfigResponse,
+  DescribeLogAnalysisAccessConfigError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(9040, __c565, 0) as any as S.Schema<DescribeLogAnalysisAccessConfigRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DescribeLogAnalysisAccessConfigResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeLogAnalysisAccessConfig",
+}));
+
 export type DescribeLoginTypeGlobalConfError = TencentCloudOpError;
 export const describeLoginTypeGlobalConf: API.OperationMethod<
   DescribeLoginTypeGlobalConfRequest,
@@ -25492,8 +25563,8 @@ export const describeLoginTypeGlobalConf: API.OperationMethod<
   DescribeLoginTypeGlobalConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9040, __c565, 0) as any as S.Schema<DescribeLoginTypeGlobalConfRequest>,
-  output: __S(9056, __c566, 0) as any as S.Schema<DescribeLoginTypeGlobalConfResponse>,
+  input: __S(9056, __c566, 0) as any as S.Schema<DescribeLoginTypeGlobalConfRequest>,
+  output: __S(9072, __c567, 0) as any as S.Schema<DescribeLoginTypeGlobalConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25509,8 +25580,8 @@ export const describeLoginTypeHost: API.OperationMethod<
   DescribeLoginTypeHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9072, __c567, 0) as any as S.Schema<DescribeLoginTypeHostRequest>,
-  output: __S(9090, __c568, 2) as any as S.Schema<DescribeLoginTypeHostResponse>,
+  input: __S(9088, __c568, 0) as any as S.Schema<DescribeLoginTypeHostRequest>,
+  output: __S(9106, __c569, 2) as any as S.Schema<DescribeLoginTypeHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25526,8 +25597,8 @@ export const describeLoginWhiteCombinedList: API.OperationMethod<
   DescribeLoginWhiteCombinedListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9104, __c569, 0) as any as S.Schema<DescribeLoginWhiteCombinedListRequest>,
-  output: __S(9107, __c569, 3) as any as S.Schema<DescribeLoginWhiteCombinedListResponse>,
+  input: __S(9120, __c570, 0) as any as S.Schema<DescribeLoginWhiteCombinedListRequest>,
+  output: __S(9123, __c570, 3) as any as S.Schema<DescribeLoginWhiteCombinedListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25543,8 +25614,8 @@ export const describeLoginWhiteCustomListEDR: API.OperationMethod<
   DescribeLoginWhiteCustomListEDRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c570, 0) as any as S.Schema<DescribeLoginWhiteCustomListEDRRequest>,
-  output: __S(9121, __c570, 1) as any as S.Schema<DescribeLoginWhiteCustomListEDRResponse>,
+  input: __S(9168, __c573, 0) as any as S.Schema<DescribeLoginWhiteCustomListEDRRequest>,
+  output: __S(9169, __c573, 1) as any as S.Schema<DescribeLoginWhiteCustomListEDRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25560,8 +25631,8 @@ export const describeLoginWhiteHostList: API.OperationMethod<
   DescribeLoginWhiteHostListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c574, 0) as any as S.Schema<DescribeLoginWhiteHostListRequest>,
-  output: __S(9189, __c574, 5) as any as S.Schema<DescribeLoginWhiteHostListResponse>,
+  input: __S(9200, __c575, 0) as any as S.Schema<DescribeLoginWhiteHostListRequest>,
+  output: __S(9205, __c575, 5) as any as S.Schema<DescribeLoginWhiteHostListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25577,8 +25648,8 @@ export const describeLoginWhiteLearnListEDR: API.OperationMethod<
   DescribeLoginWhiteLearnListEDRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9200, __c575, 0) as any as S.Schema<DescribeLoginWhiteLearnListEDRRequest>,
-  output: __S(9201, __c575, 1) as any as S.Schema<DescribeLoginWhiteLearnListEDRResponse>,
+  input: __S(9216, __c576, 0) as any as S.Schema<DescribeLoginWhiteLearnListEDRRequest>,
+  output: __S(9217, __c576, 1) as any as S.Schema<DescribeLoginWhiteLearnListEDRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25594,8 +25665,8 @@ export const describeMachineClearHistory: API.OperationMethod<
   DescribeMachineClearHistoryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c576, 0) as any as S.Schema<DescribeMachineClearHistoryRequest>,
-  output: __S(9219, __c576, 3) as any as S.Schema<DescribeMachineClearHistoryResponse>,
+  input: __S(9232, __c577, 0) as any as S.Schema<DescribeMachineClearHistoryRequest>,
+  output: __S(9235, __c577, 3) as any as S.Schema<DescribeMachineClearHistoryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25611,8 +25682,8 @@ export const describeMachineGeneral: API.OperationMethod<
   DescribeMachineGeneralError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9232, __c577, 0) as any as S.Schema<DescribeMachineGeneralRequest>,
-  output: __S(9235, __c577, 3) as any as S.Schema<DescribeMachineGeneralResponse>,
+  input: __S(9248, __c578, 0) as any as S.Schema<DescribeMachineGeneralRequest>,
+  output: __S(9251, __c578, 3) as any as S.Schema<DescribeMachineGeneralResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25628,8 +25699,8 @@ export const describeMachineLoginType: API.OperationMethod<
   DescribeMachineLoginTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c578, 0) as any as S.Schema<DescribeMachineLoginTypeRequest>,
-  output: __S(9251, __c578, 3) as any as S.Schema<DescribeMachineLoginTypeResponse>,
+  input: __S(9264, __c579, 0) as any as S.Schema<DescribeMachineLoginTypeRequest>,
+  output: __S(9267, __c579, 3) as any as S.Schema<DescribeMachineLoginTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25645,8 +25716,8 @@ export const describeMalwareTimingScanSetting: API.OperationMethod<
   DescribeMalwareTimingScanSettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9264, __c579, 0) as any as S.Schema<DescribeMalwareTimingScanSettingRequest>,
-  output: __S(9267, __c579, 3) as any as S.Schema<DescribeMalwareTimingScanSettingResponse>,
+  input: __S(9280, __c580, 0) as any as S.Schema<DescribeMalwareTimingScanSettingRequest>,
+  output: __S(9283, __c580, 3) as any as S.Schema<DescribeMalwareTimingScanSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25662,8 +25733,8 @@ export const describeMandatoryVulSet: API.OperationMethod<
   DescribeMandatoryVulSetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9296, __c581, 0) as any as S.Schema<DescribeMandatoryVulSetRequest>,
-  output: __S(9299, __c581, 3) as any as S.Schema<DescribeMandatoryVulSetResponse>,
+  input: __S(9312, __c582, 0) as any as S.Schema<DescribeMandatoryVulSetRequest>,
+  output: __S(9315, __c582, 3) as any as S.Schema<DescribeMandatoryVulSetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25679,8 +25750,8 @@ export const describeModifyMachinesLoginTypeTasks: API.OperationMethod<
   DescribeModifyMachinesLoginTypeTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c582, 0) as any as S.Schema<DescribeModifyMachinesLoginTypeTasksRequest>,
-  output: __S(9315, __c582, 3) as any as S.Schema<DescribeModifyMachinesLoginTypeTasksResponse>,
+  input: __S(9328, __c583, 0) as any as S.Schema<DescribeModifyMachinesLoginTypeTasksRequest>,
+  output: __S(9331, __c583, 3) as any as S.Schema<DescribeModifyMachinesLoginTypeTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25696,8 +25767,8 @@ export const describeMultiCloudAssetCount: API.OperationMethod<
   DescribeMultiCloudAssetCountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c584, 0) as any as S.Schema<DescribeMultiCloudAssetCountRequest>,
-  output: __S(9347, __c584, 3) as any as S.Schema<DescribeMultiCloudAssetCountResponse>,
+  input: __S(9360, __c585, 0) as any as S.Schema<DescribeMultiCloudAssetCountRequest>,
+  output: __S(9363, __c585, 3) as any as S.Schema<DescribeMultiCloudAssetCountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25713,8 +25784,8 @@ export const describeNatRules: API.OperationMethod<
   DescribeNatRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9360, __c585, 0) as any as S.Schema<DescribeNatRulesRequest>,
-  output: __S(9365, __c585, 5) as any as S.Schema<DescribeNatRulesResponse>,
+  input: __S(9424, __c589, 0) as any as S.Schema<DescribeNatRulesRequest>,
+  output: __S(9429, __c589, 5) as any as S.Schema<DescribeNatRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25730,8 +25801,8 @@ export const describeNetAttackSetting: API.OperationMethod<
   DescribeNetAttackSettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9424, __c589, 0) as any as S.Schema<DescribeNetAttackSettingRequest>,
-  output: __S(9425, __c589, 1) as any as S.Schema<DescribeNetAttackSettingResponse>,
+  input: __S(9440, __c590, 0) as any as S.Schema<DescribeNetAttackSettingRequest>,
+  output: __S(9441, __c590, 1) as any as S.Schema<DescribeNetAttackSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25747,8 +25818,8 @@ export const describeNFSScanConf: API.OperationMethod<
   DescribeNFSScanConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c590, 0) as any as S.Schema<DescribeNFSScanConfRequest>,
-  output: __S(9441, __c590, 1) as any as S.Schema<DescribeNFSScanConfResponse>,
+  input: __S(9456, __c591, 0) as any as S.Schema<DescribeNFSScanConfRequest>,
+  output: __S(9457, __c591, 1) as any as S.Schema<DescribeNFSScanConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25764,8 +25835,8 @@ export const describeNFSScanHost: API.OperationMethod<
   DescribeNFSScanHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9456, __c591, 0) as any as S.Schema<DescribeNFSScanHostRequest>,
-  output: __S(9090, __c568, 2) as any as S.Schema<DescribeNFSScanHostResponse>,
+  input: __S(9472, __c592, 0) as any as S.Schema<DescribeNFSScanHostRequest>,
+  output: __S(9106, __c569, 2) as any as S.Schema<DescribeNFSScanHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25781,8 +25852,8 @@ export const describeNICAssets: API.OperationMethod<
   DescribeNICAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c592, 0) as any as S.Schema<DescribeNICAssetsRequest>,
-  output: __S(9475, __c592, 3) as any as S.Schema<DescribeNICAssetsResponse>,
+  input: __S(9488, __c593, 0) as any as S.Schema<DescribeNICAssetsRequest>,
+  output: __S(9491, __c593, 3) as any as S.Schema<DescribeNICAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25798,8 +25869,8 @@ export const describeNotifyAgentOfflineDuration: API.OperationMethod<
   DescribeNotifyAgentOfflineDurationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9488, __c593, 0) as any as S.Schema<DescribeNotifyAgentOfflineDurationRequest>,
-  output: __S(9489, __c593, 1) as any as S.Schema<DescribeNotifyAgentOfflineDurationResponse>,
+  input: __S(9504, __c594, 0) as any as S.Schema<DescribeNotifyAgentOfflineDurationRequest>,
+  output: __S(9505, __c594, 1) as any as S.Schema<DescribeNotifyAgentOfflineDurationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25815,8 +25886,8 @@ export const describeNotifyAssetConfig: API.OperationMethod<
   DescribeNotifyAssetConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c594, 0) as any as S.Schema<DescribeNotifyAssetConfigRequest>,
-  output: __S(9505, __c594, 1) as any as S.Schema<DescribeNotifyAssetConfigResponse>,
+  input: __S(9520, __c595, 0) as any as S.Schema<DescribeNotifyAssetConfigRequest>,
+  output: __S(9521, __c595, 1) as any as S.Schema<DescribeNotifyAssetConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25832,8 +25903,8 @@ export const describeNotifySetting: API.OperationMethod<
   DescribeNotifySettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c596, 0) as any as S.Schema<DescribeNotifySettingRequest>,
-  output: __S(9537, __c596, 1) as any as S.Schema<DescribeNotifySettingResponse>,
+  input: __S(9552, __c597, 0) as any as S.Schema<DescribeNotifySettingRequest>,
+  output: __S(9553, __c597, 1) as any as S.Schema<DescribeNotifySettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25849,8 +25920,8 @@ export const describeNotifySettingAk: API.OperationMethod<
   DescribeNotifySettingAkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c598, 0) as any as S.Schema<DescribeNotifySettingAkRequest>,
-  output: __S(9569, __c598, 1) as any as S.Schema<DescribeNotifySettingAkResponse>,
+  input: __S(9584, __c599, 0) as any as S.Schema<DescribeNotifySettingAkRequest>,
+  output: __S(9585, __c599, 1) as any as S.Schema<DescribeNotifySettingAkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25866,8 +25937,8 @@ export const describeNotifySettingAlert: API.OperationMethod<
   DescribeNotifySettingAlertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9600, __c600, 0) as any as S.Schema<DescribeNotifySettingAlertRequest>,
-  output: __S(9601, __c600, 1) as any as S.Schema<DescribeNotifySettingAlertResponse>,
+  input: __S(9616, __c601, 0) as any as S.Schema<DescribeNotifySettingAlertRequest>,
+  output: __S(9617, __c601, 1) as any as S.Schema<DescribeNotifySettingAlertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25883,8 +25954,8 @@ export const describeOrganizationInfo: API.OperationMethod<
   DescribeOrganizationInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9616, __c601, 0) as any as S.Schema<DescribeOrganizationInfoRequest>,
-  output: __S(9621, __c601, 5) as any as S.Schema<DescribeOrganizationInfoResponse>,
+  input: __S(9648, __c603, 0) as any as S.Schema<DescribeOrganizationInfoRequest>,
+  output: __S(9653, __c603, 5) as any as S.Schema<DescribeOrganizationInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25900,8 +25971,8 @@ export const describeOrganizationUserInfo: API.OperationMethod<
   DescribeOrganizationUserInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9648, __c603, 0) as any as S.Schema<DescribeOrganizationUserInfoRequest>,
-  output: __S(9651, __c603, 3) as any as S.Schema<DescribeOrganizationUserInfoResponse>,
+  input: __S(9664, __c604, 0) as any as S.Schema<DescribeOrganizationUserInfoRequest>,
+  output: __S(9667, __c604, 3) as any as S.Schema<DescribeOrganizationUserInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25917,8 +25988,8 @@ export const describeOtherCloudAssets: API.OperationMethod<
   DescribeOtherCloudAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c604, 0) as any as S.Schema<DescribeOtherCloudAssetsRequest>,
-  output: __S(9665, __c604, 1) as any as S.Schema<DescribeOtherCloudAssetsResponse>,
+  input: __S(9680, __c605, 0) as any as S.Schema<DescribeOtherCloudAssetsRequest>,
+  output: __S(9681, __c605, 1) as any as S.Schema<DescribeOtherCloudAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25934,7 +26005,7 @@ export const describePodContainerList: API.OperationMethod<
   DescribePodContainerListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9680, __c605, 0) as any as S.Schema<DescribePodContainerListRequest>,
+  input: __S(9696, __c606, 0) as any as S.Schema<DescribePodContainerListRequest>,
   output: __S(3888, __c243, 0) as any as S.Schema<DescribePodContainerListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -25951,8 +26022,8 @@ export const describePolicyHitData: API.OperationMethod<
   DescribePolicyHitDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c606, 0) as any as S.Schema<DescribePolicyHitDataRequest>,
-  output: __S(9697, __c606, 1) as any as S.Schema<DescribePolicyHitDataResponse>,
+  input: __S(9712, __c607, 0) as any as S.Schema<DescribePolicyHitDataRequest>,
+  output: __S(9713, __c607, 1) as any as S.Schema<DescribePolicyHitDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25968,8 +26039,8 @@ export const describePortDetectList: API.OperationMethod<
   DescribePortDetectListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9712, __c607, 0) as any as S.Schema<DescribePortDetectListRequest>,
-  output: __S(9715, __c607, 3) as any as S.Schema<DescribePortDetectListResponse>,
+  input: __S(9728, __c608, 0) as any as S.Schema<DescribePortDetectListRequest>,
+  output: __S(9731, __c608, 3) as any as S.Schema<DescribePortDetectListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -25985,8 +26056,8 @@ export const describePortScanTaskCount: API.OperationMethod<
   DescribePortScanTaskCountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c608, 0) as any as S.Schema<DescribePortScanTaskCountRequest>,
-  output: __S(9729, __c608, 1) as any as S.Schema<DescribePortScanTaskCountResponse>,
+  input: __S(9744, __c609, 0) as any as S.Schema<DescribePortScanTaskCountRequest>,
+  output: __S(9745, __c609, 1) as any as S.Schema<DescribePortScanTaskCountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26002,8 +26073,8 @@ export const describePreventUninstallGlobalConf: API.OperationMethod<
   DescribePreventUninstallGlobalConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9744, __c609, 0) as any as S.Schema<DescribePreventUninstallGlobalConfRequest>,
-  output: __S(9056, __c566, 0) as any as S.Schema<DescribePreventUninstallGlobalConfResponse>,
+  input: __S(9760, __c610, 0) as any as S.Schema<DescribePreventUninstallGlobalConfRequest>,
+  output: __S(9072, __c567, 0) as any as S.Schema<DescribePreventUninstallGlobalConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26019,8 +26090,8 @@ export const describePreventUninstallHost: API.OperationMethod<
   DescribePreventUninstallHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c610, 0) as any as S.Schema<DescribePreventUninstallHostRequest>,
-  output: __S(9090, __c568, 2) as any as S.Schema<DescribePreventUninstallHostResponse>,
+  input: __S(9776, __c611, 0) as any as S.Schema<DescribePreventUninstallHostRequest>,
+  output: __S(9106, __c569, 2) as any as S.Schema<DescribePreventUninstallHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26036,8 +26107,8 @@ export const describeProcessDaemonGlobalConf: API.OperationMethod<
   DescribeProcessDaemonGlobalConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9776, __c611, 0) as any as S.Schema<DescribeProcessDaemonGlobalConfRequest>,
-  output: __S(9056, __c566, 0) as any as S.Schema<DescribeProcessDaemonGlobalConfResponse>,
+  input: __S(9792, __c612, 0) as any as S.Schema<DescribeProcessDaemonGlobalConfRequest>,
+  output: __S(9072, __c567, 0) as any as S.Schema<DescribeProcessDaemonGlobalConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26053,8 +26124,8 @@ export const describeProcessDaemonHost: API.OperationMethod<
   DescribeProcessDaemonHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c612, 0) as any as S.Schema<DescribeProcessDaemonHostRequest>,
-  output: __S(9090, __c568, 2) as any as S.Schema<DescribeProcessDaemonHostResponse>,
+  input: __S(9824, __c614, 0) as any as S.Schema<DescribeProcessDaemonHostRequest>,
+  output: __S(9106, __c569, 2) as any as S.Schema<DescribeProcessDaemonHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26070,8 +26141,8 @@ export const describePublicCloudAssets: API.OperationMethod<
   DescribePublicCloudAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c614, 0) as any as S.Schema<DescribePublicCloudAssetsRequest>,
-  output: __S(9827, __c614, 3) as any as S.Schema<DescribePublicCloudAssetsResponse>,
+  input: __S(9840, __c615, 0) as any as S.Schema<DescribePublicCloudAssetsRequest>,
+  output: __S(9843, __c615, 3) as any as S.Schema<DescribePublicCloudAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26087,8 +26158,8 @@ export const describePublicIpAssets: API.OperationMethod<
   DescribePublicIpAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9840, __c615, 0) as any as S.Schema<DescribePublicIpAssetsRequest>,
-  output: __S(9843, __c615, 3) as any as S.Schema<DescribePublicIpAssetsResponse>,
+  input: __S(9856, __c616, 0) as any as S.Schema<DescribePublicIpAssetsRequest>,
+  output: __S(9859, __c616, 3) as any as S.Schema<DescribePublicIpAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26104,8 +26175,8 @@ export const describeRaspLicenseList: API.OperationMethod<
   DescribeRaspLicenseListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c616, 0) as any as S.Schema<DescribeRaspLicenseListRequest>,
-  output: __S(9860, __c616, 4) as any as S.Schema<DescribeRaspLicenseListResponse>,
+  input: __S(9872, __c617, 0) as any as S.Schema<DescribeRaspLicenseListRequest>,
+  output: __S(9876, __c617, 4) as any as S.Schema<DescribeRaspLicenseListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26121,8 +26192,8 @@ export const describeRegistryOverview: API.OperationMethod<
   DescribeRegistryOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9872, __c617, 0) as any as S.Schema<DescribeRegistryOverviewRequest>,
-  output: __S(9875, __c617, 3) as any as S.Schema<DescribeRegistryOverviewResponse>,
+  input: __S(9888, __c618, 0) as any as S.Schema<DescribeRegistryOverviewRequest>,
+  output: __S(9891, __c618, 3) as any as S.Schema<DescribeRegistryOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26138,7 +26209,7 @@ export const describeRegistryRegionList: API.OperationMethod<
   DescribeRegistryRegionListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c618, 0) as any as S.Schema<DescribeRegistryRegionListRequest>,
+  input: __S(9904, __c619, 0) as any as S.Schema<DescribeRegistryRegionListRequest>,
   output: __S(2801, __c175, 1) as any as S.Schema<DescribeRegistryRegionListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -26155,8 +26226,8 @@ export const describeRepositoryImageAssets: API.OperationMethod<
   DescribeRepositoryImageAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9904, __c619, 0) as any as S.Schema<DescribeRepositoryImageAssetsRequest>,
-  output: __S(9907, __c619, 3) as any as S.Schema<DescribeRepositoryImageAssetsResponse>,
+  input: __S(9920, __c620, 0) as any as S.Schema<DescribeRepositoryImageAssetsRequest>,
+  output: __S(9923, __c620, 3) as any as S.Schema<DescribeRepositoryImageAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26172,8 +26243,8 @@ export const describeReverseShellSystemPolicyConfig: API.OperationMethod<
   DescribeReverseShellSystemPolicyConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c620, 0) as any as S.Schema<DescribeReverseShellSystemPolicyConfigRequest>,
-  output: __S(9921, __c620, 1) as any as S.Schema<DescribeReverseShellSystemPolicyConfigResponse>,
+  input: __S(9936, __c621, 0) as any as S.Schema<DescribeReverseShellSystemPolicyConfigRequest>,
+  output: __S(9937, __c621, 1) as any as S.Schema<DescribeReverseShellSystemPolicyConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26189,7 +26260,7 @@ export const describeRiskBucketList: API.OperationMethod<
   DescribeRiskBucketListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9936, __c621, 0) as any as S.Schema<DescribeRiskBucketListRequest>,
+  input: __S(9952, __c622, 0) as any as S.Schema<DescribeRiskBucketListRequest>,
   output: __S(4674, __c292, 2) as any as S.Schema<DescribeRiskBucketListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -26206,8 +26277,8 @@ export const describeRiskCallRecord: API.OperationMethod<
   DescribeRiskCallRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c622, 0) as any as S.Schema<DescribeRiskCallRecordRequest>,
-  output: __S(9955, __c622, 3) as any as S.Schema<DescribeRiskCallRecordResponse>,
+  input: __S(9968, __c623, 0) as any as S.Schema<DescribeRiskCallRecordRequest>,
+  output: __S(9971, __c623, 3) as any as S.Schema<DescribeRiskCallRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26223,8 +26294,8 @@ export const describeRiskCenterAssetViewCFGRiskList: API.OperationMethod<
   DescribeRiskCenterAssetViewCFGRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9968, __c623, 0) as any as S.Schema<DescribeRiskCenterAssetViewCFGRiskListRequest>,
-  output: __S(9971, __c623, 3) as any as S.Schema<DescribeRiskCenterAssetViewCFGRiskListResponse>,
+  input: __S(10000, __c625, 0) as any as S.Schema<DescribeRiskCenterAssetViewCFGRiskListRequest>,
+  output: __S(10003, __c625, 3) as any as S.Schema<DescribeRiskCenterAssetViewCFGRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26240,8 +26311,8 @@ export const describeRiskCenterAssetViewPortRiskList: API.OperationMethod<
   DescribeRiskCenterAssetViewPortRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10000, __c625, 0) as any as S.Schema<DescribeRiskCenterAssetViewPortRiskListRequest>,
-  output: __S(10003, __c625, 3) as any as S.Schema<DescribeRiskCenterAssetViewPortRiskListResponse>,
+  input: __S(10016, __c626, 0) as any as S.Schema<DescribeRiskCenterAssetViewPortRiskListRequest>,
+  output: __S(10019, __c626, 3) as any as S.Schema<DescribeRiskCenterAssetViewPortRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26257,8 +26328,8 @@ export const describeRiskCenterAssetViewVULRiskList: API.OperationMethod<
   DescribeRiskCenterAssetViewVULRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c626, 0) as any as S.Schema<DescribeRiskCenterAssetViewVULRiskListRequest>,
-  output: __S(10019, __c626, 3) as any as S.Schema<DescribeRiskCenterAssetViewVULRiskListResponse>,
+  input: __S(10032, __c627, 0) as any as S.Schema<DescribeRiskCenterAssetViewVULRiskListRequest>,
+  output: __S(10035, __c627, 3) as any as S.Schema<DescribeRiskCenterAssetViewVULRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26275,13 +26346,13 @@ export const describeRiskCenterAssetViewWeakPasswordRiskList: API.OperationMetho
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10032,
-    __c627,
+    10048,
+    __c628,
     0,
   ) as any as S.Schema<DescribeRiskCenterAssetViewWeakPasswordRiskListRequest>,
   output: __S(
-    10035,
-    __c627,
+    10051,
+    __c628,
     3,
   ) as any as S.Schema<DescribeRiskCenterAssetViewWeakPasswordRiskListResponse>,
   errors: [],
@@ -26299,8 +26370,8 @@ export const describeRiskCenterCFGViewCFGRiskList: API.OperationMethod<
   DescribeRiskCenterCFGViewCFGRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c628, 0) as any as S.Schema<DescribeRiskCenterCFGViewCFGRiskListRequest>,
-  output: __S(10051, __c628, 3) as any as S.Schema<DescribeRiskCenterCFGViewCFGRiskListResponse>,
+  input: __S(10064, __c629, 0) as any as S.Schema<DescribeRiskCenterCFGViewCFGRiskListRequest>,
+  output: __S(10067, __c629, 3) as any as S.Schema<DescribeRiskCenterCFGViewCFGRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26316,8 +26387,8 @@ export const describeRiskCenterPortViewPortRiskList: API.OperationMethod<
   DescribeRiskCenterPortViewPortRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10064, __c629, 0) as any as S.Schema<DescribeRiskCenterPortViewPortRiskListRequest>,
-  output: __S(10067, __c629, 3) as any as S.Schema<DescribeRiskCenterPortViewPortRiskListResponse>,
+  input: __S(10080, __c630, 0) as any as S.Schema<DescribeRiskCenterPortViewPortRiskListRequest>,
+  output: __S(10083, __c630, 3) as any as S.Schema<DescribeRiskCenterPortViewPortRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26333,8 +26404,8 @@ export const describeRiskCenterRiskTrendAnalysis: API.OperationMethod<
   DescribeRiskCenterRiskTrendAnalysisError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c630, 0) as any as S.Schema<DescribeRiskCenterRiskTrendAnalysisRequest>,
-  output: __S(10083, __c630, 3) as any as S.Schema<DescribeRiskCenterRiskTrendAnalysisResponse>,
+  input: __S(10096, __c631, 0) as any as S.Schema<DescribeRiskCenterRiskTrendAnalysisRequest>,
+  output: __S(10099, __c631, 3) as any as S.Schema<DescribeRiskCenterRiskTrendAnalysisResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26350,8 +26421,8 @@ export const describeRiskCenterServerRiskList: API.OperationMethod<
   DescribeRiskCenterServerRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10096, __c631, 0) as any as S.Schema<DescribeRiskCenterServerRiskListRequest>,
-  output: __S(10101, __c631, 5) as any as S.Schema<DescribeRiskCenterServerRiskListResponse>,
+  input: __S(10112, __c632, 0) as any as S.Schema<DescribeRiskCenterServerRiskListRequest>,
+  output: __S(10117, __c632, 5) as any as S.Schema<DescribeRiskCenterServerRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26367,8 +26438,8 @@ export const describeRiskCenterVULViewVULRiskList: API.OperationMethod<
   DescribeRiskCenterVULViewVULRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c632, 0) as any as S.Schema<DescribeRiskCenterVULViewVULRiskListRequest>,
-  output: __S(10115, __c632, 3) as any as S.Schema<DescribeRiskCenterVULViewVULRiskListResponse>,
+  input: __S(10128, __c633, 0) as any as S.Schema<DescribeRiskCenterVULViewVULRiskListRequest>,
+  output: __S(10131, __c633, 3) as any as S.Schema<DescribeRiskCenterVULViewVULRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26384,8 +26455,8 @@ export const describeRiskCenterWebsiteRiskList: API.OperationMethod<
   DescribeRiskCenterWebsiteRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10128, __c633, 0) as any as S.Schema<DescribeRiskCenterWebsiteRiskListRequest>,
-  output: __S(10131, __c633, 3) as any as S.Schema<DescribeRiskCenterWebsiteRiskListResponse>,
+  input: __S(10144, __c634, 0) as any as S.Schema<DescribeRiskCenterWebsiteRiskListRequest>,
+  output: __S(10147, __c634, 3) as any as S.Schema<DescribeRiskCenterWebsiteRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26401,8 +26472,8 @@ export const describeRiskDetailList: API.OperationMethod<
   DescribeRiskDetailListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c634, 0) as any as S.Schema<DescribeRiskDetailListRequest>,
-  output: __S(10147, __c634, 3) as any as S.Schema<DescribeRiskDetailListResponse>,
+  input: __S(10176, __c636, 0) as any as S.Schema<DescribeRiskDetailListRequest>,
+  output: __S(10179, __c636, 3) as any as S.Schema<DescribeRiskDetailListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26418,8 +26489,8 @@ export const describeRiskItemList: API.OperationMethod<
   DescribeRiskItemListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c636, 0) as any as S.Schema<DescribeRiskItemListRequest>,
-  output: __S(10179, __c636, 3) as any as S.Schema<DescribeRiskItemListResponse>,
+  input: __S(10192, __c637, 0) as any as S.Schema<DescribeRiskItemListRequest>,
+  output: __S(10195, __c637, 3) as any as S.Schema<DescribeRiskItemListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26435,8 +26506,8 @@ export const describeRiskRuleDetail: API.OperationMethod<
   DescribeRiskRuleDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10192, __c637, 0) as any as S.Schema<DescribeRiskRuleDetailRequest>,
-  output: __S(10193, __c637, 1) as any as S.Schema<DescribeRiskRuleDetailResponse>,
+  input: __S(10208, __c638, 0) as any as S.Schema<DescribeRiskRuleDetailRequest>,
+  output: __S(10209, __c638, 1) as any as S.Schema<DescribeRiskRuleDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26452,8 +26523,8 @@ export const describeRiskRules: API.OperationMethod<
   DescribeRiskRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c638, 0) as any as S.Schema<DescribeRiskRulesRequest>,
-  output: __S(10211, __c638, 3) as any as S.Schema<DescribeRiskRulesResponse>,
+  input: __S(10224, __c639, 0) as any as S.Schema<DescribeRiskRulesRequest>,
+  output: __S(10227, __c639, 3) as any as S.Schema<DescribeRiskRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26469,8 +26540,8 @@ export const describeRiskScanCronConfig: API.OperationMethod<
   DescribeRiskScanCronConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10224, __c639, 0) as any as S.Schema<DescribeRiskScanCronConfigRequest>,
-  output: __S(10226, __c639, 2) as any as S.Schema<DescribeRiskScanCronConfigResponse>,
+  input: __S(10240, __c640, 0) as any as S.Schema<DescribeRiskScanCronConfigRequest>,
+  output: __S(10242, __c640, 2) as any as S.Schema<DescribeRiskScanCronConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26486,8 +26557,8 @@ export const describeRiskTrendData: API.OperationMethod<
   DescribeRiskTrendDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c640, 0) as any as S.Schema<DescribeRiskTrendDataRequest>,
-  output: __S(10243, __c640, 3) as any as S.Schema<DescribeRiskTrendDataResponse>,
+  input: __S(10256, __c641, 0) as any as S.Schema<DescribeRiskTrendDataRequest>,
+  output: __S(10259, __c641, 3) as any as S.Schema<DescribeRiskTrendDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26503,8 +26574,8 @@ export const describeSandboxACLAlertList: API.OperationMethod<
   DescribeSandboxACLAlertListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10256, __c641, 0) as any as S.Schema<DescribeSandboxACLAlertListRequest>,
-  output: __S(10259, __c641, 3) as any as S.Schema<DescribeSandboxACLAlertListResponse>,
+  input: __S(10272, __c642, 0) as any as S.Schema<DescribeSandboxACLAlertListRequest>,
+  output: __S(10275, __c642, 3) as any as S.Schema<DescribeSandboxACLAlertListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26520,8 +26591,8 @@ export const describeSandboxACLRuleList: API.OperationMethod<
   DescribeSandboxACLRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c642, 0) as any as S.Schema<DescribeSandboxACLRuleListRequest>,
-  output: __S(10275, __c642, 3) as any as S.Schema<DescribeSandboxACLRuleListResponse>,
+  input: __S(10288, __c643, 0) as any as S.Schema<DescribeSandboxACLRuleListRequest>,
+  output: __S(10291, __c643, 3) as any as S.Schema<DescribeSandboxACLRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26537,8 +26608,8 @@ export const describeSandboxACLSystemRuleList: API.OperationMethod<
   DescribeSandboxACLSystemRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c644, 0) as any as S.Schema<DescribeSandboxACLSystemRuleListRequest>,
-  output: __S(10307, __c644, 3) as any as S.Schema<DescribeSandboxACLSystemRuleListResponse>,
+  input: __S(10320, __c645, 0) as any as S.Schema<DescribeSandboxACLSystemRuleListRequest>,
+  output: __S(10323, __c645, 3) as any as S.Schema<DescribeSandboxACLSystemRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26554,8 +26625,8 @@ export const describeSandboxDLPAlertList: API.OperationMethod<
   DescribeSandboxDLPAlertListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10320, __c645, 0) as any as S.Schema<DescribeSandboxDLPAlertListRequest>,
-  output: __S(10323, __c645, 3) as any as S.Schema<DescribeSandboxDLPAlertListResponse>,
+  input: __S(10336, __c646, 0) as any as S.Schema<DescribeSandboxDLPAlertListRequest>,
+  output: __S(10339, __c646, 3) as any as S.Schema<DescribeSandboxDLPAlertListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26571,8 +26642,8 @@ export const describeSandboxDLPRuleList: API.OperationMethod<
   DescribeSandboxDLPRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c646, 0) as any as S.Schema<DescribeSandboxDLPRuleListRequest>,
-  output: __S(10339, __c646, 3) as any as S.Schema<DescribeSandboxDLPRuleListResponse>,
+  input: __S(10368, __c648, 0) as any as S.Schema<DescribeSandboxDLPRuleListRequest>,
+  output: __S(10371, __c648, 3) as any as S.Schema<DescribeSandboxDLPRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26588,8 +26659,8 @@ export const describeSandboxDLPSystemRuleList: API.OperationMethod<
   DescribeSandboxDLPSystemRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c648, 0) as any as S.Schema<DescribeSandboxDLPSystemRuleListRequest>,
-  output: __S(10371, __c648, 3) as any as S.Schema<DescribeSandboxDLPSystemRuleListResponse>,
+  input: __S(10384, __c649, 0) as any as S.Schema<DescribeSandboxDLPSystemRuleListRequest>,
+  output: __S(10387, __c649, 3) as any as S.Schema<DescribeSandboxDLPSystemRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26605,8 +26676,8 @@ export const describeSandboxFileRuleList: API.OperationMethod<
   DescribeSandboxFileRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10384, __c649, 0) as any as S.Schema<DescribeSandboxFileRuleListRequest>,
-  output: __S(10387, __c649, 3) as any as S.Schema<DescribeSandboxFileRuleListResponse>,
+  input: __S(10400, __c650, 0) as any as S.Schema<DescribeSandboxFileRuleListRequest>,
+  output: __S(10403, __c650, 3) as any as S.Schema<DescribeSandboxFileRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26622,8 +26693,8 @@ export const describeSandboxLLMAuditAlertList: API.OperationMethod<
   DescribeSandboxLLMAuditAlertListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c650, 0) as any as S.Schema<DescribeSandboxLLMAuditAlertListRequest>,
-  output: __S(10403, __c650, 3) as any as S.Schema<DescribeSandboxLLMAuditAlertListResponse>,
+  input: __S(10416, __c651, 0) as any as S.Schema<DescribeSandboxLLMAuditAlertListRequest>,
+  output: __S(10419, __c651, 3) as any as S.Schema<DescribeSandboxLLMAuditAlertListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26639,8 +26710,8 @@ export const describeSandboxLLMAuditRuleList: API.OperationMethod<
   DescribeSandboxLLMAuditRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10416, __c651, 0) as any as S.Schema<DescribeSandboxLLMAuditRuleListRequest>,
-  output: __S(10421, __c651, 5) as any as S.Schema<DescribeSandboxLLMAuditRuleListResponse>,
+  input: __S(10432, __c652, 0) as any as S.Schema<DescribeSandboxLLMAuditRuleListRequest>,
+  output: __S(10437, __c652, 5) as any as S.Schema<DescribeSandboxLLMAuditRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26656,8 +26727,8 @@ export const describeSandboxLLMAuditSystemRuleList: API.OperationMethod<
   DescribeSandboxLLMAuditSystemRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c652, 0) as any as S.Schema<DescribeSandboxLLMAuditSystemRuleListRequest>,
-  output: __S(10435, __c652, 3) as any as S.Schema<DescribeSandboxLLMAuditSystemRuleListResponse>,
+  input: __S(10448, __c653, 0) as any as S.Schema<DescribeSandboxLLMAuditSystemRuleListRequest>,
+  output: __S(10451, __c653, 3) as any as S.Schema<DescribeSandboxLLMAuditSystemRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26673,8 +26744,8 @@ export const describeScanReportList: API.OperationMethod<
   DescribeScanReportListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10448, __c653, 0) as any as S.Schema<DescribeScanReportListRequest>,
-  output: __S(10451, __c653, 3) as any as S.Schema<DescribeScanReportListResponse>,
+  input: __S(10464, __c654, 0) as any as S.Schema<DescribeScanReportListRequest>,
+  output: __S(10467, __c654, 3) as any as S.Schema<DescribeScanReportListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26690,8 +26761,8 @@ export const describeScanStatistic: API.OperationMethod<
   DescribeScanStatisticError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c654, 0) as any as S.Schema<DescribeScanStatisticRequest>,
-  output: __S(10465, __c654, 1) as any as S.Schema<DescribeScanStatisticResponse>,
+  input: __S(10480, __c655, 0) as any as S.Schema<DescribeScanStatisticRequest>,
+  output: __S(10481, __c655, 1) as any as S.Schema<DescribeScanStatisticResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26707,8 +26778,8 @@ export const describeScanTaskList: API.OperationMethod<
   DescribeScanTaskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10480, __c655, 0) as any as S.Schema<DescribeScanTaskListRequest>,
-  output: __S(10483, __c655, 3) as any as S.Schema<DescribeScanTaskListResponse>,
+  input: __S(10496, __c656, 0) as any as S.Schema<DescribeScanTaskListRequest>,
+  output: __S(10499, __c656, 3) as any as S.Schema<DescribeScanTaskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26724,8 +26795,8 @@ export const describeScanTaskRecordList: API.OperationMethod<
   DescribeScanTaskRecordListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c656, 0) as any as S.Schema<DescribeScanTaskRecordListRequest>,
-  output: __S(10499, __c656, 3) as any as S.Schema<DescribeScanTaskRecordListResponse>,
+  input: __S(10512, __c657, 0) as any as S.Schema<DescribeScanTaskRecordListRequest>,
+  output: __S(10515, __c657, 3) as any as S.Schema<DescribeScanTaskRecordListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26741,8 +26812,8 @@ export const describeSCFAliasList: API.OperationMethod<
   DescribeSCFAliasListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10512, __c657, 0) as any as S.Schema<DescribeSCFAliasListRequest>,
-  output: __S(10515, __c657, 3) as any as S.Schema<DescribeSCFAliasListResponse>,
+  input: __S(10560, __c660, 0) as any as S.Schema<DescribeSCFAliasListRequest>,
+  output: __S(10563, __c660, 3) as any as S.Schema<DescribeSCFAliasListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26758,8 +26829,8 @@ export const describeScfCustomDomainEndpoints: API.OperationMethod<
   DescribeScfCustomDomainEndpointsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c660, 0) as any as S.Schema<DescribeScfCustomDomainEndpointsRequest>,
-  output: __S(10563, __c660, 3) as any as S.Schema<DescribeScfCustomDomainEndpointsResponse>,
+  input: __S(10576, __c661, 0) as any as S.Schema<DescribeScfCustomDomainEndpointsRequest>,
+  output: __S(10579, __c661, 3) as any as S.Schema<DescribeScfCustomDomainEndpointsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26775,8 +26846,8 @@ export const describeSCFFunctionList: API.OperationMethod<
   DescribeSCFFunctionListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10576, __c661, 0) as any as S.Schema<DescribeSCFFunctionListRequest>,
-  output: __S(10579, __c661, 3) as any as S.Schema<DescribeSCFFunctionListResponse>,
+  input: __S(10592, __c662, 0) as any as S.Schema<DescribeSCFFunctionListRequest>,
+  output: __S(10595, __c662, 3) as any as S.Schema<DescribeSCFFunctionListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26792,8 +26863,8 @@ export const describeSCFFunctionVersionList: API.OperationMethod<
   DescribeSCFFunctionVersionListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c662, 0) as any as S.Schema<DescribeSCFFunctionVersionListRequest>,
-  output: __S(10595, __c662, 3) as any as S.Schema<DescribeSCFFunctionVersionListResponse>,
+  input: __S(10608, __c663, 0) as any as S.Schema<DescribeSCFFunctionVersionListRequest>,
+  output: __S(10611, __c663, 3) as any as S.Schema<DescribeSCFFunctionVersionListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26809,8 +26880,8 @@ export const describeSCFNamespaceList: API.OperationMethod<
   DescribeSCFNamespaceListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10608, __c663, 0) as any as S.Schema<DescribeSCFNamespaceListRequest>,
-  output: __S(10609, __c663, 1) as any as S.Schema<DescribeSCFNamespaceListResponse>,
+  input: __S(10624, __c664, 0) as any as S.Schema<DescribeSCFNamespaceListRequest>,
+  output: __S(10625, __c664, 1) as any as S.Schema<DescribeSCFNamespaceListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26826,8 +26897,8 @@ export const describeSearchBugInfo: API.OperationMethod<
   DescribeSearchBugInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c664, 0) as any as S.Schema<DescribeSearchBugInfoRequest>,
-  output: __S(10632, __c664, 8) as any as S.Schema<DescribeSearchBugInfoResponse>,
+  input: __S(10640, __c665, 0) as any as S.Schema<DescribeSearchBugInfoRequest>,
+  output: __S(10648, __c665, 8) as any as S.Schema<DescribeSearchBugInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26843,8 +26914,8 @@ export const describeSecurityGroupPolicy: API.OperationMethod<
   DescribeSecurityGroupPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10640, __c665, 0) as any as S.Schema<DescribeSecurityGroupPolicyRequest>,
-  output: __S(10643, __c665, 3) as any as S.Schema<DescribeSecurityGroupPolicyResponse>,
+  input: __S(10656, __c666, 0) as any as S.Schema<DescribeSecurityGroupPolicyRequest>,
+  output: __S(10659, __c666, 3) as any as S.Schema<DescribeSecurityGroupPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26860,8 +26931,8 @@ export const describeSecurityRiskTrend: API.OperationMethod<
   DescribeSecurityRiskTrendError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c666, 0) as any as S.Schema<DescribeSecurityRiskTrendRequest>,
-  output: __S(10663, __c666, 7) as any as S.Schema<DescribeSecurityRiskTrendResponse>,
+  input: __S(10672, __c667, 0) as any as S.Schema<DescribeSecurityRiskTrendRequest>,
+  output: __S(10679, __c667, 7) as any as S.Schema<DescribeSecurityRiskTrendResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26877,8 +26948,8 @@ export const describeSecurityScoreOverview: API.OperationMethod<
   DescribeSecurityScoreOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10672, __c667, 0) as any as S.Schema<DescribeSecurityScoreOverviewRequest>,
-  output: __S(10684, __c667, 12) as any as S.Schema<DescribeSecurityScoreOverviewResponse>,
+  input: __S(10688, __c668, 0) as any as S.Schema<DescribeSecurityScoreOverviewRequest>,
+  output: __S(10700, __c668, 12) as any as S.Schema<DescribeSecurityScoreOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26894,8 +26965,8 @@ export const describeSecurityScoreRule: API.OperationMethod<
   DescribeSecurityScoreRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c668, 0) as any as S.Schema<DescribeSecurityScoreRuleRequest>,
-  output: __S(10689, __c668, 1) as any as S.Schema<DescribeSecurityScoreRuleResponse>,
+  input: __S(10704, __c669, 0) as any as S.Schema<DescribeSecurityScoreRuleRequest>,
+  output: __S(10705, __c669, 1) as any as S.Schema<DescribeSecurityScoreRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26911,8 +26982,8 @@ export const describeSkillScanAlertDetail: API.OperationMethod<
   DescribeSkillScanAlertDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10704, __c669, 0) as any as S.Schema<DescribeSkillScanAlertDetailRequest>,
-  output: __S(10705, __c669, 1) as any as S.Schema<DescribeSkillScanAlertDetailResponse>,
+  input: __S(10736, __c671, 0) as any as S.Schema<DescribeSkillScanAlertDetailRequest>,
+  output: __S(10737, __c671, 1) as any as S.Schema<DescribeSkillScanAlertDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26928,8 +26999,8 @@ export const describeSkillScanAlertList: API.OperationMethod<
   DescribeSkillScanAlertListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10768, __c673, 0) as any as S.Schema<DescribeSkillScanAlertListRequest>,
-  output: __S(10771, __c673, 3) as any as S.Schema<DescribeSkillScanAlertListResponse>,
+  input: __S(10784, __c674, 0) as any as S.Schema<DescribeSkillScanAlertListRequest>,
+  output: __S(10787, __c674, 3) as any as S.Schema<DescribeSkillScanAlertListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26945,8 +27016,8 @@ export const describeSkillScanPayInfo: API.OperationMethod<
   DescribeSkillScanPayInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c674, 0) as any as S.Schema<DescribeSkillScanPayInfoRequest>,
-  output: __S(10785, __c674, 1) as any as S.Schema<DescribeSkillScanPayInfoResponse>,
+  input: __S(10800, __c675, 0) as any as S.Schema<DescribeSkillScanPayInfoRequest>,
+  output: __S(10801, __c675, 1) as any as S.Schema<DescribeSkillScanPayInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26962,8 +27033,8 @@ export const describeSkillScanResult: API.OperationMethod<
   DescribeSkillScanResultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10800, __c675, 0) as any as S.Schema<DescribeSkillScanResultRequest>,
-  output: __S(10802, __c675, 2) as any as S.Schema<DescribeSkillScanResultResponse>,
+  input: __S(10816, __c676, 0) as any as S.Schema<DescribeSkillScanResultRequest>,
+  output: __S(10818, __c676, 2) as any as S.Schema<DescribeSkillScanResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26979,8 +27050,8 @@ export const describeSkillScanTaskList: API.OperationMethod<
   DescribeSkillScanTaskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c676, 0) as any as S.Schema<DescribeSkillScanTaskListRequest>,
-  output: __S(10819, __c676, 3) as any as S.Schema<DescribeSkillScanTaskListResponse>,
+  input: __S(10832, __c677, 0) as any as S.Schema<DescribeSkillScanTaskListRequest>,
+  output: __S(10835, __c677, 3) as any as S.Schema<DescribeSkillScanTaskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -26996,8 +27067,8 @@ export const describeSourceIPAsset: API.OperationMethod<
   DescribeSourceIPAssetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10832, __c677, 0) as any as S.Schema<DescribeSourceIPAssetRequest>,
-  output: __S(10834, __c677, 2) as any as S.Schema<DescribeSourceIPAssetResponse>,
+  input: __S(10848, __c678, 0) as any as S.Schema<DescribeSourceIPAssetRequest>,
+  output: __S(10850, __c678, 2) as any as S.Schema<DescribeSourceIPAssetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27013,8 +27084,8 @@ export const describeSourceIPDetail: API.OperationMethod<
   DescribeSourceIPDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10864, __c679, 0) as any as S.Schema<DescribeSourceIPDetailRequest>,
-  output: __S(10865, __c679, 1) as any as S.Schema<DescribeSourceIPDetailResponse>,
+  input: __S(10880, __c680, 0) as any as S.Schema<DescribeSourceIPDetailRequest>,
+  output: __S(10881, __c680, 1) as any as S.Schema<DescribeSourceIPDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27030,8 +27101,8 @@ export const describeSubnetAssets: API.OperationMethod<
   DescribeSubnetAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10880, __c680, 0) as any as S.Schema<DescribeSubnetAssetsRequest>,
-  output: __S(10883, __c680, 3) as any as S.Schema<DescribeSubnetAssetsResponse>,
+  input: __S(10896, __c681, 0) as any as S.Schema<DescribeSubnetAssetsRequest>,
+  output: __S(10899, __c681, 3) as any as S.Schema<DescribeSubnetAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27047,8 +27118,8 @@ export const describeSubUserInfo: API.OperationMethod<
   DescribeSubUserInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10896, __c681, 0) as any as S.Schema<DescribeSubUserInfoRequest>,
-  output: __S(10899, __c681, 3) as any as S.Schema<DescribeSubUserInfoResponse>,
+  input: __S(10912, __c682, 0) as any as S.Schema<DescribeSubUserInfoRequest>,
+  output: __S(10915, __c682, 3) as any as S.Schema<DescribeSubUserInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27064,8 +27135,8 @@ export const describeTagRuleAssets: API.OperationMethod<
   DescribeTagRuleAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10912, __c682, 0) as any as S.Schema<DescribeTagRuleAssetsRequest>,
-  output: __S(10915, __c682, 3) as any as S.Schema<DescribeTagRuleAssetsResponse>,
+  input: __S(10928, __c683, 0) as any as S.Schema<DescribeTagRuleAssetsRequest>,
+  output: __S(10931, __c683, 3) as any as S.Schema<DescribeTagRuleAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27081,8 +27152,8 @@ export const describeTaskLogList: API.OperationMethod<
   DescribeTaskLogListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10928, __c683, 0) as any as S.Schema<DescribeTaskLogListRequest>,
-  output: __S(10931, __c683, 3) as any as S.Schema<DescribeTaskLogListResponse>,
+  input: __S(10960, __c685, 0) as any as S.Schema<DescribeTaskLogListRequest>,
+  output: __S(10963, __c685, 3) as any as S.Schema<DescribeTaskLogListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27098,8 +27169,8 @@ export const describeTaskLogURL: API.OperationMethod<
   DescribeTaskLogURLError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10964, __c685, 4) as any as S.Schema<DescribeTaskLogURLRequest>,
-  output: __S(10967, __c685, 7) as any as S.Schema<DescribeTaskLogURLResponse>,
+  input: __S(10980, __c686, 4) as any as S.Schema<DescribeTaskLogURLRequest>,
+  output: __S(10983, __c686, 7) as any as S.Schema<DescribeTaskLogURLResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27115,8 +27186,8 @@ export const describeTaskPredictCostQuota: API.OperationMethod<
   DescribeTaskPredictCostQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c686, 0) as any as S.Schema<DescribeTaskPredictCostQuotaRequest>,
-  output: __S(10977, __c686, 1) as any as S.Schema<DescribeTaskPredictCostQuotaResponse>,
+  input: __S(10992, __c687, 0) as any as S.Schema<DescribeTaskPredictCostQuotaRequest>,
+  output: __S(10993, __c687, 1) as any as S.Schema<DescribeTaskPredictCostQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27132,8 +27203,8 @@ export const describeTCRInstanceList: API.OperationMethod<
   DescribeTCRInstanceListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10992, __c687, 0) as any as S.Schema<DescribeTCRInstanceListRequest>,
-  output: __S(10995, __c687, 3) as any as S.Schema<DescribeTCRInstanceListResponse>,
+  input: __S(11008, __c688, 0) as any as S.Schema<DescribeTCRInstanceListRequest>,
+  output: __S(11011, __c688, 3) as any as S.Schema<DescribeTCRInstanceListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27149,8 +27220,8 @@ export const describeTopAttackInfo: API.OperationMethod<
   DescribeTopAttackInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11008, __c688, 0) as any as S.Schema<DescribeTopAttackInfoRequest>,
-  output: __S(11009, __c688, 1) as any as S.Schema<DescribeTopAttackInfoResponse>,
+  input: __S(11024, __c689, 0) as any as S.Schema<DescribeTopAttackInfoRequest>,
+  output: __S(11025, __c689, 1) as any as S.Schema<DescribeTopAttackInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27166,8 +27237,8 @@ export const describeUebaBehaviorSummary: API.OperationMethod<
   DescribeUebaBehaviorSummaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11024, __c689, 0) as any as S.Schema<DescribeUebaBehaviorSummaryRequest>,
-  output: __S(11030, __c689, 6) as any as S.Schema<DescribeUebaBehaviorSummaryResponse>,
+  input: __S(11040, __c690, 0) as any as S.Schema<DescribeUebaBehaviorSummaryRequest>,
+  output: __S(11046, __c690, 6) as any as S.Schema<DescribeUebaBehaviorSummaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27183,8 +27254,8 @@ export const describeUebaRule: API.OperationMethod<
   DescribeUebaRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c690, 0) as any as S.Schema<DescribeUebaRuleRequest>,
-  output: __S(11046, __c690, 6) as any as S.Schema<DescribeUebaRuleResponse>,
+  input: __S(11056, __c691, 0) as any as S.Schema<DescribeUebaRuleRequest>,
+  output: __S(11062, __c691, 6) as any as S.Schema<DescribeUebaRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27200,8 +27271,8 @@ export const describeUebaUserSummary: API.OperationMethod<
   DescribeUebaUserSummaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11056, __c691, 0) as any as S.Schema<DescribeUebaUserSummaryRequest>,
-  output: __S(11060, __c691, 4) as any as S.Schema<DescribeUebaUserSummaryResponse>,
+  input: __S(11072, __c692, 0) as any as S.Schema<DescribeUebaUserSummaryRequest>,
+  output: __S(11076, __c692, 4) as any as S.Schema<DescribeUebaUserSummaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27217,8 +27288,8 @@ export const describeUserAKInfoList: API.OperationMethod<
   DescribeUserAKInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c692, 0) as any as S.Schema<DescribeUserAKInfoListRequest>,
-  output: __S(11075, __c692, 3) as any as S.Schema<DescribeUserAKInfoListResponse>,
+  input: __S(11088, __c693, 0) as any as S.Schema<DescribeUserAKInfoListRequest>,
+  output: __S(11091, __c693, 3) as any as S.Schema<DescribeUserAKInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27234,8 +27305,8 @@ export const describeUserCallRecord: API.OperationMethod<
   DescribeUserCallRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11088, __c693, 0) as any as S.Schema<DescribeUserCallRecordRequest>,
-  output: __S(11091, __c693, 3) as any as S.Schema<DescribeUserCallRecordResponse>,
+  input: __S(11104, __c694, 0) as any as S.Schema<DescribeUserCallRecordRequest>,
+  output: __S(11107, __c694, 3) as any as S.Schema<DescribeUserCallRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27251,8 +27322,8 @@ export const describeUserCSPMInfoList: API.OperationMethod<
   DescribeUserCSPMInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11104, __c694, 0) as any as S.Schema<DescribeUserCSPMInfoListRequest>,
-  output: __S(11107, __c694, 3) as any as S.Schema<DescribeUserCSPMInfoListResponse>,
+  input: __S(11136, __c696, 0) as any as S.Schema<DescribeUserCSPMInfoListRequest>,
+  output: __S(11139, __c696, 3) as any as S.Schema<DescribeUserCSPMInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27268,8 +27339,8 @@ export const describeUserDspmInfoList: API.OperationMethod<
   DescribeUserDspmInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11136, __c696, 0) as any as S.Schema<DescribeUserDspmInfoListRequest>,
-  output: __S(11139, __c696, 3) as any as S.Schema<DescribeUserDspmInfoListResponse>,
+  input: __S(11152, __c697, 0) as any as S.Schema<DescribeUserDspmInfoListRequest>,
+  output: __S(11155, __c697, 3) as any as S.Schema<DescribeUserDspmInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27285,8 +27356,8 @@ export const describeUserInfo: API.OperationMethod<
   DescribeUserInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11152, __c697, 0) as any as S.Schema<DescribeUserInfoRequest>,
-  output: __S(11154, __c697, 2) as any as S.Schema<DescribeUserInfoResponse>,
+  input: __S(11168, __c698, 0) as any as S.Schema<DescribeUserInfoRequest>,
+  output: __S(11170, __c698, 2) as any as S.Schema<DescribeUserInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27302,8 +27373,8 @@ export const describeVdbAndPocInfo: API.OperationMethod<
   DescribeVdbAndPocInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11168, __c698, 0) as any as S.Schema<DescribeVdbAndPocInfoRequest>,
-  output: __S(11169, __c698, 1) as any as S.Schema<DescribeVdbAndPocInfoResponse>,
+  input: __S(11184, __c699, 0) as any as S.Schema<DescribeVdbAndPocInfoRequest>,
+  output: __S(11185, __c699, 1) as any as S.Schema<DescribeVdbAndPocInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27319,8 +27390,8 @@ export const describeVoucherEligibility: API.OperationMethod<
   DescribeVoucherEligibilityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11184, __c699, 0) as any as S.Schema<DescribeVoucherEligibilityRequest>,
-  output: __S(11185, __c699, 1) as any as S.Schema<DescribeVoucherEligibilityResponse>,
+  input: __S(11200, __c700, 0) as any as S.Schema<DescribeVoucherEligibilityRequest>,
+  output: __S(11201, __c700, 1) as any as S.Schema<DescribeVoucherEligibilityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27336,8 +27407,8 @@ export const describeVpcAssets: API.OperationMethod<
   DescribeVpcAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11200, __c700, 0) as any as S.Schema<DescribeVpcAssetsRequest>,
-  output: __S(11203, __c700, 3) as any as S.Schema<DescribeVpcAssetsResponse>,
+  input: __S(11216, __c701, 0) as any as S.Schema<DescribeVpcAssetsRequest>,
+  output: __S(11219, __c701, 3) as any as S.Schema<DescribeVpcAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27353,8 +27424,8 @@ export const describeVulComponentRelateHost: API.OperationMethod<
   DescribeVulComponentRelateHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11216, __c701, 0) as any as S.Schema<DescribeVulComponentRelateHostRequest>,
-  output: __S(11217, __c701, 1) as any as S.Schema<DescribeVulComponentRelateHostResponse>,
+  input: __S(11232, __c702, 0) as any as S.Schema<DescribeVulComponentRelateHostRequest>,
+  output: __S(11233, __c702, 1) as any as S.Schema<DescribeVulComponentRelateHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27370,8 +27441,8 @@ export const describeVulFixableMachineList: API.OperationMethod<
   DescribeVulFixableMachineListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11248, __c703, 0) as any as S.Schema<DescribeVulFixableMachineListRequest>,
-  output: __S(11253, __c703, 5) as any as S.Schema<DescribeVulFixableMachineListResponse>,
+  input: __S(11264, __c704, 0) as any as S.Schema<DescribeVulFixableMachineListRequest>,
+  output: __S(11269, __c704, 5) as any as S.Schema<DescribeVulFixableMachineListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27387,8 +27458,8 @@ export const describeVulFixedHostDetail: API.OperationMethod<
   DescribeVulFixedHostDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11264, __c704, 0) as any as S.Schema<DescribeVulFixedHostDetailRequest>,
-  output: __S(11267, __c704, 3) as any as S.Schema<DescribeVulFixedHostDetailResponse>,
+  input: __S(11280, __c705, 0) as any as S.Schema<DescribeVulFixedHostDetailRequest>,
+  output: __S(11283, __c705, 3) as any as S.Schema<DescribeVulFixedHostDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27404,8 +27475,8 @@ export const describeVulFixedList: API.OperationMethod<
   DescribeVulFixedListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11280, __c705, 0) as any as S.Schema<DescribeVulFixedListRequest>,
-  output: __S(11283, __c705, 3) as any as S.Schema<DescribeVulFixedListResponse>,
+  input: __S(11296, __c706, 0) as any as S.Schema<DescribeVulFixedListRequest>,
+  output: __S(11299, __c706, 3) as any as S.Schema<DescribeVulFixedListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27421,8 +27492,8 @@ export const describeVulFixRecommendList: API.OperationMethod<
   DescribeVulFixRecommendListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11296, __c706, 0) as any as S.Schema<DescribeVulFixRecommendListRequest>,
-  output: __S(11299, __c706, 3) as any as S.Schema<DescribeVulFixRecommendListResponse>,
+  input: __S(11360, __c710, 0) as any as S.Schema<DescribeVulFixRecommendListRequest>,
+  output: __S(11363, __c710, 3) as any as S.Schema<DescribeVulFixRecommendListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27438,8 +27509,8 @@ export const describeVulFixTaskDetail: API.OperationMethod<
   DescribeVulFixTaskDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11360, __c710, 0) as any as S.Schema<DescribeVulFixTaskDetailRequest>,
-  output: __S(11366, __c710, 6) as any as S.Schema<DescribeVulFixTaskDetailResponse>,
+  input: __S(11376, __c711, 0) as any as S.Schema<DescribeVulFixTaskDetailRequest>,
+  output: __S(11382, __c711, 6) as any as S.Schema<DescribeVulFixTaskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27455,8 +27526,8 @@ export const describeVulFixTaskList: API.OperationMethod<
   DescribeVulFixTaskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11376, __c711, 0) as any as S.Schema<DescribeVulFixTaskListRequest>,
-  output: __S(11379, __c711, 3) as any as S.Schema<DescribeVulFixTaskListResponse>,
+  input: __S(11392, __c712, 0) as any as S.Schema<DescribeVulFixTaskListRequest>,
+  output: __S(11395, __c712, 3) as any as S.Schema<DescribeVulFixTaskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27472,8 +27543,8 @@ export const describeVulHostRelateComponent: API.OperationMethod<
   DescribeVulHostRelateComponentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11392, __c712, 0) as any as S.Schema<DescribeVulHostRelateComponentRequest>,
-  output: __S(11393, __c712, 1) as any as S.Schema<DescribeVulHostRelateComponentResponse>,
+  input: __S(11408, __c713, 0) as any as S.Schema<DescribeVulHostRelateComponentRequest>,
+  output: __S(11409, __c713, 1) as any as S.Schema<DescribeVulHostRelateComponentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27489,8 +27560,8 @@ export const describeVulIgnoreRuleList: API.OperationMethod<
   DescribeVulIgnoreRuleListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11408, __c713, 0) as any as S.Schema<DescribeVulIgnoreRuleListRequest>,
-  output: __S(11411, __c713, 3) as any as S.Schema<DescribeVulIgnoreRuleListResponse>,
+  input: __S(11424, __c714, 0) as any as S.Schema<DescribeVulIgnoreRuleListRequest>,
+  output: __S(11427, __c714, 3) as any as S.Schema<DescribeVulIgnoreRuleListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27506,8 +27577,8 @@ export const describeVulItemList: API.OperationMethod<
   DescribeVulItemListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11424, __c714, 0) as any as S.Schema<DescribeVulItemListRequest>,
-  output: __S(11426, __c714, 2) as any as S.Schema<DescribeVulItemListResponse>,
+  input: __S(11440, __c715, 0) as any as S.Schema<DescribeVulItemListRequest>,
+  output: __S(11442, __c715, 2) as any as S.Schema<DescribeVulItemListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27523,8 +27594,8 @@ export const describeVulLabelList: API.OperationMethod<
   DescribeVulLabelListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11440, __c715, 0) as any as S.Schema<DescribeVulLabelListRequest>,
-  output: __S(11441, __c715, 1) as any as S.Schema<DescribeVulLabelListResponse>,
+  input: __S(11456, __c716, 0) as any as S.Schema<DescribeVulLabelListRequest>,
+  output: __S(11457, __c716, 1) as any as S.Schema<DescribeVulLabelListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27540,8 +27611,8 @@ export const describeVULList: API.OperationMethod<
   DescribeVULListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c716, 0) as any as S.Schema<DescribeVULListRequest>,
-  output: __S(11459, __c716, 3) as any as S.Schema<DescribeVULListResponse>,
+  input: __S(11472, __c717, 0) as any as S.Schema<DescribeVULListRequest>,
+  output: __S(11475, __c717, 3) as any as S.Schema<DescribeVULListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27557,8 +27628,8 @@ export const describeVULRiskAdvanceCFGList: API.OperationMethod<
   DescribeVULRiskAdvanceCFGListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11472, __c717, 0) as any as S.Schema<DescribeVULRiskAdvanceCFGListRequest>,
-  output: __S(11475, __c717, 3) as any as S.Schema<DescribeVULRiskAdvanceCFGListResponse>,
+  input: __S(11488, __c718, 0) as any as S.Schema<DescribeVULRiskAdvanceCFGListRequest>,
+  output: __S(11491, __c718, 3) as any as S.Schema<DescribeVULRiskAdvanceCFGListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27574,8 +27645,8 @@ export const describeVULRiskDetail: API.OperationMethod<
   DescribeVULRiskDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11504, __c719, 0) as any as S.Schema<DescribeVULRiskDetailRequest>,
-  output: __S(11510, __c719, 6) as any as S.Schema<DescribeVULRiskDetailResponse>,
+  input: __S(11520, __c720, 0) as any as S.Schema<DescribeVULRiskDetailRequest>,
+  output: __S(11526, __c720, 6) as any as S.Schema<DescribeVULRiskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27591,8 +27662,8 @@ export const describeVulRiskList: API.OperationMethod<
   DescribeVulRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11520, __c720, 0) as any as S.Schema<DescribeVulRiskListRequest>,
-  output: __S(11523, __c720, 3) as any as S.Schema<DescribeVulRiskListResponse>,
+  input: __S(11552, __c722, 0) as any as S.Schema<DescribeVulRiskListRequest>,
+  output: __S(11555, __c722, 3) as any as S.Schema<DescribeVulRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27608,8 +27679,8 @@ export const describeVulRiskRelateComponent: API.OperationMethod<
   DescribeVulRiskRelateComponentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11552, __c722, 0) as any as S.Schema<DescribeVulRiskRelateComponentRequest>,
-  output: __S(11555, __c722, 3) as any as S.Schema<DescribeVulRiskRelateComponentResponse>,
+  input: __S(11568, __c723, 0) as any as S.Schema<DescribeVulRiskRelateComponentRequest>,
+  output: __S(11571, __c723, 3) as any as S.Schema<DescribeVulRiskRelateComponentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27625,8 +27696,8 @@ export const describeVulRiskRelateHost: API.OperationMethod<
   DescribeVulRiskRelateHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11568, __c723, 0) as any as S.Schema<DescribeVulRiskRelateHostRequest>,
-  output: __S(11571, __c723, 3) as any as S.Schema<DescribeVulRiskRelateHostResponse>,
+  input: __S(11584, __c724, 0) as any as S.Schema<DescribeVulRiskRelateHostRequest>,
+  output: __S(11587, __c724, 3) as any as S.Schema<DescribeVulRiskRelateHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27642,8 +27713,8 @@ export const describeVulScanPeriodic: API.OperationMethod<
   DescribeVulScanPeriodicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11584, __c724, 0) as any as S.Schema<DescribeVulScanPeriodicRequest>,
-  output: __S(11585, __c724, 1) as any as S.Schema<DescribeVulScanPeriodicResponse>,
+  input: __S(11600, __c725, 0) as any as S.Schema<DescribeVulScanPeriodicRequest>,
+  output: __S(11601, __c725, 1) as any as S.Schema<DescribeVulScanPeriodicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27659,8 +27730,8 @@ export const describeVulScanTaskDetail: API.OperationMethod<
   DescribeVulScanTaskDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11600, __c725, 0) as any as S.Schema<DescribeVulScanTaskDetailRequest>,
-  output: __S(11603, __c725, 3) as any as S.Schema<DescribeVulScanTaskDetailResponse>,
+  input: __S(11616, __c726, 0) as any as S.Schema<DescribeVulScanTaskDetailRequest>,
+  output: __S(11619, __c726, 3) as any as S.Schema<DescribeVulScanTaskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27676,8 +27747,8 @@ export const describeVulScanTaskList: API.OperationMethod<
   DescribeVulScanTaskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11616, __c726, 0) as any as S.Schema<DescribeVulScanTaskListRequest>,
-  output: __S(11619, __c726, 3) as any as S.Schema<DescribeVulScanTaskListResponse>,
+  input: __S(11632, __c727, 0) as any as S.Schema<DescribeVulScanTaskListRequest>,
+  output: __S(11635, __c727, 3) as any as S.Schema<DescribeVulScanTaskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27693,8 +27764,8 @@ export const describeVulViewVulRiskList: API.OperationMethod<
   DescribeVulViewVulRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11632, __c727, 0) as any as S.Schema<DescribeVulViewVulRiskListRequest>,
-  output: __S(11635, __c727, 3) as any as S.Schema<DescribeVulViewVulRiskListResponse>,
+  input: __S(11648, __c728, 0) as any as S.Schema<DescribeVulViewVulRiskListRequest>,
+  output: __S(11651, __c728, 3) as any as S.Schema<DescribeVulViewVulRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27710,8 +27781,8 @@ export const describeWebhookPolicyList: API.OperationMethod<
   DescribeWebhookPolicyListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c728, 0) as any as S.Schema<DescribeWebhookPolicyListRequest>,
-  output: __S(11653, __c728, 5) as any as S.Schema<DescribeWebhookPolicyListResponse>,
+  input: __S(11664, __c729, 0) as any as S.Schema<DescribeWebhookPolicyListRequest>,
+  output: __S(11669, __c729, 5) as any as S.Schema<DescribeWebhookPolicyListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27727,8 +27798,8 @@ export const describeWebhookReceiverList: API.OperationMethod<
   DescribeWebhookReceiverListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11680, __c730, 0) as any as S.Schema<DescribeWebhookReceiverListRequest>,
-  output: __S(11683, __c730, 3) as any as S.Schema<DescribeWebhookReceiverListResponse>,
+  input: __S(11696, __c731, 0) as any as S.Schema<DescribeWebhookReceiverListRequest>,
+  output: __S(11699, __c731, 3) as any as S.Schema<DescribeWebhookReceiverListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27744,7 +27815,7 @@ export const disableAISchedule: API.OperationMethod<
   DisableAIScheduleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11696, __c731, 0) as any as S.Schema<DisableAIScheduleRequest>,
+  input: __S(11712, __c732, 0) as any as S.Schema<DisableAIScheduleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DisableAIScheduleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27761,7 +27832,7 @@ export const downloadDspmExportLog: API.OperationMethod<
   DownloadDspmExportLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11712, __c732, 0) as any as S.Schema<DownloadDspmExportLogRequest>,
+  input: __S(11744, __c734, 0) as any as S.Schema<DownloadDspmExportLogRequest>,
   output: __S(1952, __c122, 0) as any as S.Schema<DownloadDspmExportLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27778,7 +27849,7 @@ export const enableAISchedule: API.OperationMethod<
   EnableAIScheduleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11744, __c734, 0) as any as S.Schema<EnableAIScheduleRequest>,
+  input: __S(11760, __c735, 0) as any as S.Schema<EnableAIScheduleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<EnableAIScheduleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27795,7 +27866,7 @@ export const exportClientSettingHostList: API.OperationMethod<
   ExportClientSettingHostListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11760, __c735, 0) as any as S.Schema<ExportClientSettingHostListRequest>,
+  input: __S(11776, __c736, 0) as any as S.Schema<ExportClientSettingHostListRequest>,
   output: __S(6240, __c390, 0) as any as S.Schema<ExportClientSettingHostListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27812,7 +27883,7 @@ export const exportCSIPMalwareScanTaskDetail: API.OperationMethod<
   ExportCSIPMalwareScanTaskDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11776, __c736, 0) as any as S.Schema<ExportCSIPMalwareScanTaskDetailRequest>,
+  input: __S(11792, __c737, 0) as any as S.Schema<ExportCSIPMalwareScanTaskDetailRequest>,
   output: __S(6240, __c390, 0) as any as S.Schema<ExportCSIPMalwareScanTaskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27829,7 +27900,7 @@ export const exportEDRRules: API.OperationMethod<
   ExportEDRRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11792, __c737, 0) as any as S.Schema<ExportEDRRulesRequest>,
+  input: __S(11808, __c738, 0) as any as S.Schema<ExportEDRRulesRequest>,
   output: __S(6240, __c390, 0) as any as S.Schema<ExportEDRRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27846,8 +27917,8 @@ export const exportTasks: API.OperationMethod<
   ExportTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11808, __c738, 0) as any as S.Schema<ExportTasksRequest>,
-  output: __S(11809, __c738, 1) as any as S.Schema<ExportTasksResponse>,
+  input: __S(11824, __c739, 0) as any as S.Schema<ExportTasksRequest>,
+  output: __S(11825, __c739, 1) as any as S.Schema<ExportTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -27863,7 +27934,7 @@ export const installClusterAgent: API.OperationMethod<
   InstallClusterAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11824, __c739, 0) as any as S.Schema<InstallClusterAgentRequest>,
+  input: __S(11840, __c740, 0) as any as S.Schema<InstallClusterAgentRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<InstallClusterAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27880,7 +27951,7 @@ export const installKeySandboxSkill: API.OperationMethod<
   InstallKeySandboxSkillError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11840, __c740, 0) as any as S.Schema<InstallKeySandboxSkillRequest>,
+  input: __S(11856, __c741, 0) as any as S.Schema<InstallKeySandboxSkillRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<InstallKeySandboxSkillResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27897,7 +27968,7 @@ export const installSandboxPlugin: API.OperationMethod<
   InstallSandboxPluginError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11856, __c741, 0) as any as S.Schema<InstallSandboxPluginRequest>,
+  input: __S(11872, __c742, 0) as any as S.Schema<InstallSandboxPluginRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<InstallSandboxPluginResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27914,7 +27985,7 @@ export const modifyAgentConfigSetting: API.OperationMethod<
   ModifyAgentConfigSettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11872, __c742, 0) as any as S.Schema<ModifyAgentConfigSettingRequest>,
+  input: __S(11888, __c743, 0) as any as S.Schema<ModifyAgentConfigSettingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAgentConfigSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27931,7 +28002,7 @@ export const modifyAgentRunMode: API.OperationMethod<
   ModifyAgentRunModeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11888, __c743, 0) as any as S.Schema<ModifyAgentRunModeRequest>,
+  input: __S(11920, __c745, 0) as any as S.Schema<ModifyAgentRunModeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAgentRunModeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27948,7 +28019,7 @@ export const modifyAgentRunPolicy: API.OperationMethod<
   ModifyAgentRunPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11920, __c745, 0) as any as S.Schema<ModifyAgentRunPolicyRequest>,
+  input: __S(11936, __c746, 0) as any as S.Schema<ModifyAgentRunPolicyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAgentRunPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27965,7 +28036,7 @@ export const modifyAILinkSetting: API.OperationMethod<
   ModifyAILinkSettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11936, __c746, 0) as any as S.Schema<ModifyAILinkSettingRequest>,
+  input: __S(11952, __c747, 0) as any as S.Schema<ModifyAILinkSettingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAILinkSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27982,7 +28053,7 @@ export const modifyAISchedule: API.OperationMethod<
   ModifyAIScheduleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11952, __c747, 0) as any as S.Schema<ModifyAIScheduleRequest>,
+  input: __S(11968, __c748, 0) as any as S.Schema<ModifyAIScheduleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAIScheduleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -27999,7 +28070,7 @@ export const modifyAlarmRiskStatus: API.OperationMethod<
   ModifyAlarmRiskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11970, __c748, 2) as any as S.Schema<ModifyAlarmRiskStatusRequest>,
+  input: __S(11986, __c749, 2) as any as S.Schema<ModifyAlarmRiskStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAlarmRiskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28016,7 +28087,7 @@ export const modifyAssetCoreAttribute: API.OperationMethod<
   ModifyAssetCoreAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11984, __c749, 0) as any as S.Schema<ModifyAssetCoreAttributeRequest>,
+  input: __S(12000, __c750, 0) as any as S.Schema<ModifyAssetCoreAttributeRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<ModifyAssetCoreAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28033,7 +28104,7 @@ export const modifyAssetFilterView: API.OperationMethod<
   ModifyAssetFilterViewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12000, __c750, 0) as any as S.Schema<ModifyAssetFilterViewRequest>,
+  input: __S(12016, __c751, 0) as any as S.Schema<ModifyAssetFilterViewRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<ModifyAssetFilterViewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28050,8 +28121,8 @@ export const modifyAssetTag: API.OperationMethod<
   ModifyAssetTagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12016, __c751, 0) as any as S.Schema<ModifyAssetTagRequest>,
-  output: __S(12017, __c751, 1) as any as S.Schema<ModifyAssetTagResponse>,
+  input: __S(12032, __c752, 0) as any as S.Schema<ModifyAssetTagRequest>,
+  output: __S(12033, __c752, 1) as any as S.Schema<ModifyAssetTagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -28067,7 +28138,7 @@ export const modifyAssetTags: API.OperationMethod<
   ModifyAssetTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12032, __c752, 0) as any as S.Schema<ModifyAssetTagsRequest>,
+  input: __S(12048, __c753, 0) as any as S.Schema<ModifyAssetTagsRequest>,
   output: __S(4096, __c256, 0) as any as S.Schema<ModifyAssetTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28084,7 +28155,7 @@ export const modifyAssetTagsByAssetInfo: API.OperationMethod<
   ModifyAssetTagsByAssetInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12049, __c753, 1) as any as S.Schema<ModifyAssetTagsByAssetInfoRequest>,
+  input: __S(12065, __c754, 1) as any as S.Schema<ModifyAssetTagsByAssetInfoRequest>,
   output: __S(4096, __c256, 0) as any as S.Schema<ModifyAssetTagsByAssetInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28101,7 +28172,7 @@ export const modifyBanMode: API.OperationMethod<
   ModifyBanModeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12064, __c754, 0) as any as S.Schema<ModifyBanModeRequest>,
+  input: __S(12096, __c756, 0) as any as S.Schema<ModifyBanModeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBanModeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28118,7 +28189,7 @@ export const modifyBaselineIgnorePolicy: API.OperationMethod<
   ModifyBaselineIgnorePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12096, __c756, 0) as any as S.Schema<ModifyBaselineIgnorePolicyRequest>,
+  input: __S(12112, __c757, 0) as any as S.Schema<ModifyBaselineIgnorePolicyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBaselineIgnorePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28135,7 +28206,7 @@ export const modifyBaselinePolicy: API.OperationMethod<
   ModifyBaselinePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12112, __c757, 0) as any as S.Schema<ModifyBaselinePolicyRequest>,
+  input: __S(12128, __c758, 0) as any as S.Schema<ModifyBaselinePolicyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBaselinePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28152,7 +28223,7 @@ export const modifyBaselinePolicyEnable: API.OperationMethod<
   ModifyBaselinePolicyEnableError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12128, __c758, 0) as any as S.Schema<ModifyBaselinePolicyEnableRequest>,
+  input: __S(12144, __c759, 0) as any as S.Schema<ModifyBaselinePolicyEnableRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBaselinePolicyEnableResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28169,7 +28240,7 @@ export const modifyBaselineSyncConf: API.OperationMethod<
   ModifyBaselineSyncConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12144, __c759, 0) as any as S.Schema<ModifyBaselineSyncConfRequest>,
+  input: __S(12160, __c760, 0) as any as S.Schema<ModifyBaselineSyncConfRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBaselineSyncConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28186,7 +28257,7 @@ export const modifyBaselineUserOtherConf: API.OperationMethod<
   ModifyBaselineUserOtherConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12160, __c760, 0) as any as S.Schema<ModifyBaselineUserOtherConfRequest>,
+  input: __S(12176, __c761, 0) as any as S.Schema<ModifyBaselineUserOtherConfRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBaselineUserOtherConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28203,7 +28274,7 @@ export const modifyBaselineUserWeakPasswordConf: API.OperationMethod<
   ModifyBaselineUserWeakPasswordConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12176, __c761, 0) as any as S.Schema<ModifyBaselineUserWeakPasswordConfRequest>,
+  input: __S(12192, __c762, 0) as any as S.Schema<ModifyBaselineUserWeakPasswordConfRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBaselineUserWeakPasswordConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28220,7 +28291,7 @@ export const modifyBruteAttackBanStatus: API.OperationMethod<
   ModifyBruteAttackBanStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c762, 0) as any as S.Schema<ModifyBruteAttackBanStatusRequest>,
+  input: __S(12208, __c763, 0) as any as S.Schema<ModifyBruteAttackBanStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBruteAttackBanStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28237,7 +28308,7 @@ export const modifyBruteAttackRules: API.OperationMethod<
   ModifyBruteAttackRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12210, __c763, 2) as any as S.Schema<ModifyBruteAttackRulesRequest>,
+  input: __S(12226, __c764, 2) as any as S.Schema<ModifyBruteAttackRulesRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBruteAttackRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28254,7 +28325,7 @@ export const modifyClusterAuditLogStatus: API.OperationMethod<
   ModifyClusterAuditLogStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12224, __c764, 0) as any as S.Schema<ModifyClusterAuditLogStatusRequest>,
+  input: __S(12240, __c765, 0) as any as S.Schema<ModifyClusterAuditLogStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyClusterAuditLogStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28271,7 +28342,7 @@ export const modifyClusterDefendStatus: API.OperationMethod<
   ModifyClusterDefendStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12240, __c765, 0) as any as S.Schema<ModifyClusterDefendStatusRequest>,
+  input: __S(12272, __c767, 0) as any as S.Schema<ModifyClusterDefendStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyClusterDefendStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28288,7 +28359,7 @@ export const modifyCosAuditBucketMonitorStatus: API.OperationMethod<
   ModifyCosAuditBucketMonitorStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12272, __c767, 0) as any as S.Schema<ModifyCosAuditBucketMonitorStatusRequest>,
+  input: __S(12288, __c768, 0) as any as S.Schema<ModifyCosAuditBucketMonitorStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyCosAuditBucketMonitorStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28305,7 +28376,7 @@ export const modifyCosAuditMonitorAccount: API.OperationMethod<
   ModifyCosAuditMonitorAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12288, __c768, 0) as any as S.Schema<ModifyCosAuditMonitorAccountRequest>,
+  input: __S(12304, __c769, 0) as any as S.Schema<ModifyCosAuditMonitorAccountRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyCosAuditMonitorAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28322,7 +28393,7 @@ export const modifyCosAuditObjectIdentifyStatus: API.OperationMethod<
   ModifyCosAuditObjectIdentifyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12304, __c769, 0) as any as S.Schema<ModifyCosAuditObjectIdentifyStatusRequest>,
+  input: __S(12320, __c770, 0) as any as S.Schema<ModifyCosAuditObjectIdentifyStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyCosAuditObjectIdentifyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28339,8 +28410,8 @@ export const modifyCosAuditObjectSampleRate: API.OperationMethod<
   ModifyCosAuditObjectSampleRateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12320, __c770, 0) as any as S.Schema<ModifyCosAuditObjectSampleRateRequest>,
-  output: __S(12321, __c770, 1) as any as S.Schema<ModifyCosAuditObjectSampleRateResponse>,
+  input: __S(12336, __c771, 0) as any as S.Schema<ModifyCosAuditObjectSampleRateRequest>,
+  output: __S(12337, __c771, 1) as any as S.Schema<ModifyCosAuditObjectSampleRateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -28356,7 +28427,7 @@ export const modifyCosMarkInfo: API.OperationMethod<
   ModifyCosMarkInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12336, __c771, 0) as any as S.Schema<ModifyCosMarkInfoRequest>,
+  input: __S(12352, __c772, 0) as any as S.Schema<ModifyCosMarkInfoRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyCosMarkInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28373,7 +28444,7 @@ export const modifyCSIPLicenseBinds: API.OperationMethod<
   ModifyCSIPLicenseBindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12352, __c772, 0) as any as S.Schema<ModifyCSIPLicenseBindsRequest>,
+  input: __S(12368, __c773, 0) as any as S.Schema<ModifyCSIPLicenseBindsRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<ModifyCSIPLicenseBindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28390,8 +28461,8 @@ export const modifyCSIPLicenseUnBinds: API.OperationMethod<
   ModifyCSIPLicenseUnBindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12368, __c773, 0) as any as S.Schema<ModifyCSIPLicenseUnBindsRequest>,
-  output: __S(12386, __c774, 2) as any as S.Schema<ModifyCSIPLicenseUnBindsResponse>,
+  input: __S(12384, __c774, 0) as any as S.Schema<ModifyCSIPLicenseUnBindsRequest>,
+  output: __S(12402, __c775, 2) as any as S.Schema<ModifyCSIPLicenseUnBindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -28407,7 +28478,7 @@ export const modifyCSIPRaspLicenseBinds: API.OperationMethod<
   ModifyCSIPRaspLicenseBindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12400, __c775, 0) as any as S.Schema<ModifyCSIPRaspLicenseBindsRequest>,
+  input: __S(12416, __c776, 0) as any as S.Schema<ModifyCSIPRaspLicenseBindsRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<ModifyCSIPRaspLicenseBindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28424,8 +28495,8 @@ export const modifyCSIPRaspLicenseUnBinds: API.OperationMethod<
   ModifyCSIPRaspLicenseUnBindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12416, __c776, 0) as any as S.Schema<ModifyCSIPRaspLicenseUnBindsRequest>,
-  output: __S(12386, __c774, 2) as any as S.Schema<ModifyCSIPRaspLicenseUnBindsResponse>,
+  input: __S(12432, __c777, 0) as any as S.Schema<ModifyCSIPRaspLicenseUnBindsRequest>,
+  output: __S(12402, __c775, 2) as any as S.Schema<ModifyCSIPRaspLicenseUnBindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -28441,7 +28512,7 @@ export const modifyCspmShardConfig: API.OperationMethod<
   ModifyCspmShardConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12432, __c777, 0) as any as S.Schema<ModifyCspmShardConfigRequest>,
+  input: __S(12464, __c779, 0) as any as S.Schema<ModifyCspmShardConfigRequest>,
   output: __S(5136, __c321, 0) as any as S.Schema<ModifyCspmShardConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28458,7 +28529,7 @@ export const modifyDspmAccessRecord: API.OperationMethod<
   ModifyDspmAccessRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12466, __c779, 2) as any as S.Schema<ModifyDspmAccessRecordRequest>,
+  input: __S(12482, __c780, 2) as any as S.Schema<ModifyDspmAccessRecordRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmAccessRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28475,7 +28546,7 @@ export const modifyDspmApplyingIdentifyComplianceGroup: API.OperationMethod<
   ModifyDspmApplyingIdentifyComplianceGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12480, __c780, 0) as any as S.Schema<ModifyDspmApplyingIdentifyComplianceGroupRequest>,
+  input: __S(12496, __c781, 0) as any as S.Schema<ModifyDspmApplyingIdentifyComplianceGroupRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmApplyingIdentifyComplianceGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28492,7 +28563,7 @@ export const modifyDspmApproveStatus: API.OperationMethod<
   ModifyDspmApproveStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12496, __c781, 0) as any as S.Schema<ModifyDspmApproveStatusRequest>,
+  input: __S(12512, __c782, 0) as any as S.Schema<ModifyDspmApproveStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmApproveStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28509,7 +28580,7 @@ export const modifyDspmAssetAccount: API.OperationMethod<
   ModifyDspmAssetAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12512, __c782, 0) as any as S.Schema<ModifyDspmAssetAccountRequest>,
+  input: __S(12528, __c783, 0) as any as S.Schema<ModifyDspmAssetAccountRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmAssetAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28526,7 +28597,7 @@ export const modifyDspmAssetAccountPrivileges: API.OperationMethod<
   ModifyDspmAssetAccountPrivilegesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12528, __c783, 0) as any as S.Schema<ModifyDspmAssetAccountPrivilegesRequest>,
+  input: __S(12544, __c784, 0) as any as S.Schema<ModifyDspmAssetAccountPrivilegesRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmAssetAccountPrivilegesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28543,8 +28614,8 @@ export const modifyDspmAssetDataScanTask: API.OperationMethod<
   ModifyDspmAssetDataScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c784, 0) as any as S.Schema<ModifyDspmAssetDataScanTaskRequest>,
-  output: __S(12545, __c784, 1) as any as S.Schema<ModifyDspmAssetDataScanTaskResponse>,
+  input: __S(12560, __c785, 0) as any as S.Schema<ModifyDspmAssetDataScanTaskRequest>,
+  output: __S(12561, __c785, 1) as any as S.Schema<ModifyDspmAssetDataScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -28560,8 +28631,8 @@ export const modifyDspmAssetDataScanTaskStatus: API.OperationMethod<
   ModifyDspmAssetDataScanTaskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12560, __c785, 0) as any as S.Schema<ModifyDspmAssetDataScanTaskStatusRequest>,
-  output: __S(12563, __c785, 3) as any as S.Schema<ModifyDspmAssetDataScanTaskStatusResponse>,
+  input: __S(12576, __c786, 0) as any as S.Schema<ModifyDspmAssetDataScanTaskStatusRequest>,
+  output: __S(12579, __c786, 3) as any as S.Schema<ModifyDspmAssetDataScanTaskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -28577,7 +28648,7 @@ export const modifyDspmAssetLogDeliverySwitch: API.OperationMethod<
   ModifyDspmAssetLogDeliverySwitchError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12576, __c786, 0) as any as S.Schema<ModifyDspmAssetLogDeliverySwitchRequest>,
+  input: __S(12592, __c787, 0) as any as S.Schema<ModifyDspmAssetLogDeliverySwitchRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmAssetLogDeliverySwitchResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28594,7 +28665,7 @@ export const modifyDspmAssetSecurityAnalysisSwitch: API.OperationMethod<
   ModifyDspmAssetSecurityAnalysisSwitchError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12594, __c787, 2) as any as S.Schema<ModifyDspmAssetSecurityAnalysisSwitchRequest>,
+  input: __S(12610, __c788, 2) as any as S.Schema<ModifyDspmAssetSecurityAnalysisSwitchRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmAssetSecurityAnalysisSwitchResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28611,7 +28682,7 @@ export const modifyDspmAuditFilterStrategy: API.OperationMethod<
   ModifyDspmAuditFilterStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12608, __c788, 0) as any as S.Schema<ModifyDspmAuditFilterStrategyRequest>,
+  input: __S(12640, __c790, 0) as any as S.Schema<ModifyDspmAuditFilterStrategyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmAuditFilterStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28628,7 +28699,7 @@ export const modifyDspmBackupSetting: API.OperationMethod<
   ModifyDspmBackupSettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12640, __c790, 0) as any as S.Schema<ModifyDspmBackupSettingRequest>,
+  input: __S(12656, __c791, 0) as any as S.Schema<ModifyDspmBackupSettingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmBackupSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28645,7 +28716,7 @@ export const modifyDspmCkafkaSave: API.OperationMethod<
   ModifyDspmCkafkaSaveError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12656, __c791, 0) as any as S.Schema<ModifyDspmCkafkaSaveRequest>,
+  input: __S(12672, __c792, 0) as any as S.Schema<ModifyDspmCkafkaSaveRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmCkafkaSaveResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28662,7 +28733,7 @@ export const modifyDspmCkafkaStart: API.OperationMethod<
   ModifyDspmCkafkaStartError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12688, __c793, 0) as any as S.Schema<ModifyDspmCkafkaStartRequest>,
+  input: __S(12704, __c794, 0) as any as S.Schema<ModifyDspmCkafkaStartRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmCkafkaStartResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28679,7 +28750,7 @@ export const modifyDspmCkafkaStop: API.OperationMethod<
   ModifyDspmCkafkaStopError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12704, __c794, 0) as any as S.Schema<ModifyDspmCkafkaStopRequest>,
+  input: __S(12720, __c795, 0) as any as S.Schema<ModifyDspmCkafkaStopRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmCkafkaStopResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28696,7 +28767,7 @@ export const modifyDspmIdentifyCategory: API.OperationMethod<
   ModifyDspmIdentifyCategoryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12720, __c795, 0) as any as S.Schema<ModifyDspmIdentifyCategoryRequest>,
+  input: __S(12736, __c796, 0) as any as S.Schema<ModifyDspmIdentifyCategoryRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyCategoryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28713,7 +28784,7 @@ export const modifyDspmIdentifyComplianceGroup: API.OperationMethod<
   ModifyDspmIdentifyComplianceGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12736, __c796, 0) as any as S.Schema<ModifyDspmIdentifyComplianceGroupRequest>,
+  input: __S(12752, __c797, 0) as any as S.Schema<ModifyDspmIdentifyComplianceGroupRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyComplianceGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28730,7 +28801,7 @@ export const modifyDspmIdentifyComplianceGroupStatus: API.OperationMethod<
   ModifyDspmIdentifyComplianceGroupStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12752, __c797, 0) as any as S.Schema<ModifyDspmIdentifyComplianceGroupStatusRequest>,
+  input: __S(12768, __c798, 0) as any as S.Schema<ModifyDspmIdentifyComplianceGroupStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyComplianceGroupStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28747,7 +28818,7 @@ export const modifyDspmIdentifyComplianceRuleLevelInfo: API.OperationMethod<
   ModifyDspmIdentifyComplianceRuleLevelInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12768, __c798, 0) as any as S.Schema<ModifyDspmIdentifyComplianceRuleLevelInfoRequest>,
+  input: __S(12784, __c799, 0) as any as S.Schema<ModifyDspmIdentifyComplianceRuleLevelInfoRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyComplianceRuleLevelInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28764,7 +28835,7 @@ export const modifyDspmIdentifyInfo: API.OperationMethod<
   ModifyDspmIdentifyInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12784, __c799, 0) as any as S.Schema<ModifyDspmIdentifyInfoRequest>,
+  input: __S(12800, __c800, 0) as any as S.Schema<ModifyDspmIdentifyInfoRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28781,7 +28852,7 @@ export const modifyDspmIdentifyLevelGroup: API.OperationMethod<
   ModifyDspmIdentifyLevelGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12800, __c800, 0) as any as S.Schema<ModifyDspmIdentifyLevelGroupRequest>,
+  input: __S(12832, __c802, 0) as any as S.Schema<ModifyDspmIdentifyLevelGroupRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyLevelGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28798,7 +28869,7 @@ export const modifyDspmIdentifyLevelItem: API.OperationMethod<
   ModifyDspmIdentifyLevelItemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12832, __c802, 0) as any as S.Schema<ModifyDspmIdentifyLevelItemRequest>,
+  input: __S(12848, __c803, 0) as any as S.Schema<ModifyDspmIdentifyLevelItemRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyLevelItemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28815,7 +28886,7 @@ export const modifyDspmIdentifyRule: API.OperationMethod<
   ModifyDspmIdentifyRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12848, __c803, 0) as any as S.Schema<ModifyDspmIdentifyRuleRequest>,
+  input: __S(12864, __c804, 0) as any as S.Schema<ModifyDspmIdentifyRuleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28832,7 +28903,7 @@ export const modifyDspmIdentifyRuleStatus: API.OperationMethod<
   ModifyDspmIdentifyRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12864, __c804, 0) as any as S.Schema<ModifyDspmIdentifyRuleStatusRequest>,
+  input: __S(12880, __c805, 0) as any as S.Schema<ModifyDspmIdentifyRuleStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIdentifyRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28849,7 +28920,7 @@ export const modifyDspmIpInfo: API.OperationMethod<
   ModifyDspmIpInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12880, __c805, 0) as any as S.Schema<ModifyDspmIpInfoRequest>,
+  input: __S(12896, __c806, 0) as any as S.Schema<ModifyDspmIpInfoRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmIpInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28866,7 +28937,7 @@ export const modifyDspmLogDeliveryType: API.OperationMethod<
   ModifyDspmLogDeliveryTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c806, 0) as any as S.Schema<ModifyDspmLogDeliveryTypeRequest>,
+  input: __S(12912, __c807, 0) as any as S.Schema<ModifyDspmLogDeliveryTypeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmLogDeliveryTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28883,7 +28954,7 @@ export const modifyDspmPersonalIdentify: API.OperationMethod<
   ModifyDspmPersonalIdentifyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12912, __c807, 0) as any as S.Schema<ModifyDspmPersonalIdentifyRequest>,
+  input: __S(12928, __c808, 0) as any as S.Schema<ModifyDspmPersonalIdentifyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmPersonalIdentifyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28900,7 +28971,7 @@ export const modifyDspmRestoreLogTask: API.OperationMethod<
   ModifyDspmRestoreLogTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12928, __c808, 0) as any as S.Schema<ModifyDspmRestoreLogTaskRequest>,
+  input: __S(12944, __c809, 0) as any as S.Schema<ModifyDspmRestoreLogTaskRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmRestoreLogTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28917,7 +28988,7 @@ export const modifyDspmRiskInfo: API.OperationMethod<
   ModifyDspmRiskInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12944, __c809, 0) as any as S.Schema<ModifyDspmRiskInfoRequest>,
+  input: __S(12960, __c810, 0) as any as S.Schema<ModifyDspmRiskInfoRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmRiskInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28934,7 +29005,7 @@ export const modifyDspmRiskStrategy: API.OperationMethod<
   ModifyDspmRiskStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12960, __c810, 0) as any as S.Schema<ModifyDspmRiskStrategyRequest>,
+  input: __S(12976, __c811, 0) as any as S.Schema<ModifyDspmRiskStrategyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmRiskStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28951,7 +29022,7 @@ export const modifyDspmWhitelistStrategy: API.OperationMethod<
   ModifyDspmWhitelistStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12976, __c811, 0) as any as S.Schema<ModifyDspmWhitelistStrategyRequest>,
+  input: __S(13008, __c813, 0) as any as S.Schema<ModifyDspmWhitelistStrategyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDspmWhitelistStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28968,7 +29039,7 @@ export const modifyEdrAlertIsolation: API.OperationMethod<
   ModifyEdrAlertIsolationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13008, __c813, 0) as any as S.Schema<ModifyEdrAlertIsolationRequest>,
+  input: __S(13024, __c814, 0) as any as S.Schema<ModifyEdrAlertIsolationRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEdrAlertIsolationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -28985,8 +29056,8 @@ export const modifyEdrAlertPermanentIgnore: API.OperationMethod<
   ModifyEdrAlertPermanentIgnoreError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13024, __c814, 0) as any as S.Schema<ModifyEdrAlertPermanentIgnoreRequest>,
-  output: __S(13025, __c814, 1) as any as S.Schema<ModifyEdrAlertPermanentIgnoreResponse>,
+  input: __S(13040, __c815, 0) as any as S.Schema<ModifyEdrAlertPermanentIgnoreRequest>,
+  output: __S(13041, __c815, 1) as any as S.Schema<ModifyEdrAlertPermanentIgnoreResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -29002,7 +29073,7 @@ export const modifyEdrAlertStatus: API.OperationMethod<
   ModifyEdrAlertStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13040, __c815, 0) as any as S.Schema<ModifyEdrAlertStatusRequest>,
+  input: __S(13056, __c816, 0) as any as S.Schema<ModifyEdrAlertStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEdrAlertStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29019,7 +29090,7 @@ export const modifyEdrExcludeNetworkSegments: API.OperationMethod<
   ModifyEdrExcludeNetworkSegmentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13056, __c816, 0) as any as S.Schema<ModifyEdrExcludeNetworkSegmentsRequest>,
+  input: __S(13072, __c817, 0) as any as S.Schema<ModifyEdrExcludeNetworkSegmentsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEdrExcludeNetworkSegmentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29036,7 +29107,7 @@ export const modifyEdrLogCollectPath: API.OperationMethod<
   ModifyEdrLogCollectPathError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13072, __c817, 0) as any as S.Schema<ModifyEdrLogCollectPathRequest>,
+  input: __S(13088, __c818, 0) as any as S.Schema<ModifyEdrLogCollectPathRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEdrLogCollectPathResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29053,7 +29124,7 @@ export const modifyEDRRule: API.OperationMethod<
   ModifyEDRRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13092, __c818, 4) as any as S.Schema<ModifyEDRRuleRequest>,
+  input: __S(13108, __c819, 4) as any as S.Schema<ModifyEDRRuleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEDRRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29070,7 +29141,7 @@ export const modifyEDRRulesAction: API.OperationMethod<
   ModifyEDRRulesActionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13104, __c819, 0) as any as S.Schema<ModifyEDRRulesActionRequest>,
+  input: __S(13120, __c820, 0) as any as S.Schema<ModifyEDRRulesActionRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEDRRulesActionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29087,7 +29158,7 @@ export const modifyEDRRuleStatus: API.OperationMethod<
   ModifyEDRRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13120, __c820, 0) as any as S.Schema<ModifyEDRRuleStatusRequest>,
+  input: __S(13136, __c821, 0) as any as S.Schema<ModifyEDRRuleStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyEDRRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29104,8 +29175,8 @@ export const modifyExposureAutoTagRule: API.OperationMethod<
   ModifyExposureAutoTagRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13136, __c821, 0) as any as S.Schema<ModifyExposureAutoTagRuleRequest>,
-  output: __S(13137, __c821, 1) as any as S.Schema<ModifyExposureAutoTagRuleResponse>,
+  input: __S(13152, __c822, 0) as any as S.Schema<ModifyExposureAutoTagRuleRequest>,
+  output: __S(13153, __c822, 1) as any as S.Schema<ModifyExposureAutoTagRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -29121,7 +29192,7 @@ export const modifyExposureAutoTagRuleStatus: API.OperationMethod<
   ModifyExposureAutoTagRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13152, __c822, 0) as any as S.Schema<ModifyExposureAutoTagRuleStatusRequest>,
+  input: __S(13232, __c827, 0) as any as S.Schema<ModifyExposureAutoTagRuleStatusRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<ModifyExposureAutoTagRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29138,7 +29209,7 @@ export const modifyExposureTag: API.OperationMethod<
   ModifyExposureTagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13232, __c827, 0) as any as S.Schema<ModifyExposureTagRequest>,
+  input: __S(13248, __c828, 0) as any as S.Schema<ModifyExposureTagRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<ModifyExposureTagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29155,7 +29226,7 @@ export const modifyIaCTokenPeriod: API.OperationMethod<
   ModifyIaCTokenPeriodError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13248, __c828, 0) as any as S.Schema<ModifyIaCTokenPeriodRequest>,
+  input: __S(13264, __c829, 0) as any as S.Schema<ModifyIaCTokenPeriodRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyIaCTokenPeriodResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29172,7 +29243,7 @@ export const modifyImageRegistry: API.OperationMethod<
   ModifyImageRegistryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13264, __c829, 0) as any as S.Schema<ModifyImageRegistryRequest>,
+  input: __S(13280, __c830, 0) as any as S.Schema<ModifyImageRegistryRequest>,
   output: __S(2370, __c148, 2) as any as S.Schema<ModifyImageRegistryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29189,7 +29260,7 @@ export const modifyImageRegistryTimedScanTaskConfig: API.OperationMethod<
   ModifyImageRegistryTimedScanTaskConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13280, __c830, 0) as any as S.Schema<ModifyImageRegistryTimedScanTaskConfigRequest>,
+  input: __S(13296, __c831, 0) as any as S.Schema<ModifyImageRegistryTimedScanTaskConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyImageRegistryTimedScanTaskConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29206,7 +29277,7 @@ export const modifyImageSensitiveWhitelist: API.OperationMethod<
   ModifyImageSensitiveWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13296, __c831, 0) as any as S.Schema<ModifyImageSensitiveWhitelistRequest>,
+  input: __S(13312, __c832, 0) as any as S.Schema<ModifyImageSensitiveWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyImageSensitiveWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29223,7 +29294,7 @@ export const modifyImageVirusWhitelist: API.OperationMethod<
   ModifyImageVirusWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13312, __c832, 0) as any as S.Schema<ModifyImageVirusWhitelistRequest>,
+  input: __S(13328, __c833, 0) as any as S.Schema<ModifyImageVirusWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyImageVirusWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29240,7 +29311,7 @@ export const modifyImageVulWhitelist: API.OperationMethod<
   ModifyImageVulWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13328, __c833, 0) as any as S.Schema<ModifyImageVulWhitelistRequest>,
+  input: __S(13344, __c834, 0) as any as S.Schema<ModifyImageVulWhitelistRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyImageVulWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29250,6 +29321,40 @@ export const modifyImageVulWhitelist: API.OperationMethod<
   span: "ModifyImageVulWhitelist",
 }));
 
+export type ModifyLogAnalysisCLSDeliveryDetailError = TencentCloudOpError;
+export const modifyLogAnalysisCLSDeliveryDetail: API.OperationMethod<
+  ModifyLogAnalysisCLSDeliveryDetailRequest,
+  ModifyLogAnalysisCLSDeliveryDetailResponse,
+  ModifyLogAnalysisCLSDeliveryDetailError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(13364, __c835, 4) as any as S.Schema<ModifyLogAnalysisCLSDeliveryDetailRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<ModifyLogAnalysisCLSDeliveryDetailResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyLogAnalysisCLSDeliveryDetail",
+}));
+
+export type ModifyLogAnalysisStoreRegionError = TencentCloudOpError;
+export const modifyLogAnalysisStoreRegion: API.OperationMethod<
+  ModifyLogAnalysisStoreRegionRequest,
+  ModifyLogAnalysisStoreRegionResponse,
+  ModifyLogAnalysisStoreRegionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(13376, __c836, 0) as any as S.Schema<ModifyLogAnalysisStoreRegionRequest>,
+  output: __S(13377, __c836, 1) as any as S.Schema<ModifyLogAnalysisStoreRegionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyLogAnalysisStoreRegion",
+}));
+
 export type ModifyLoginWhiteCustomEDRError = TencentCloudOpError;
 export const modifyLoginWhiteCustomEDR: API.OperationMethod<
   ModifyLoginWhiteCustomEDRRequest,
@@ -29257,8 +29362,8 @@ export const modifyLoginWhiteCustomEDR: API.OperationMethod<
   ModifyLoginWhiteCustomEDRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13344, __c834, 0) as any as S.Schema<ModifyLoginWhiteCustomEDRRequest>,
-  output: __S(13345, __c834, 1) as any as S.Schema<ModifyLoginWhiteCustomEDRResponse>,
+  input: __S(13408, __c838, 0) as any as S.Schema<ModifyLoginWhiteCustomEDRRequest>,
+  output: __S(13409, __c838, 1) as any as S.Schema<ModifyLoginWhiteCustomEDRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -29274,7 +29379,7 @@ export const modifyLoginWhiteLearnEDR: API.OperationMethod<
   ModifyLoginWhiteLearnEDRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13376, __c836, 0) as any as S.Schema<ModifyLoginWhiteLearnEDRRequest>,
+  input: __S(13440, __c840, 0) as any as S.Schema<ModifyLoginWhiteLearnEDRRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyLoginWhiteLearnEDRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29291,7 +29396,7 @@ export const modifyLoginWhiteRecord: API.OperationMethod<
   ModifyLoginWhiteRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13392, __c837, 0) as any as S.Schema<ModifyLoginWhiteRecordRequest>,
+  input: __S(13456, __c841, 0) as any as S.Schema<ModifyLoginWhiteRecordRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyLoginWhiteRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29308,7 +29413,7 @@ export const modifyMachineAutoClearConfig: API.OperationMethod<
   ModifyMachineAutoClearConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13424, __c839, 0) as any as S.Schema<ModifyMachineAutoClearConfigRequest>,
+  input: __S(13472, __c842, 0) as any as S.Schema<ModifyMachineAutoClearConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyMachineAutoClearConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29325,7 +29430,7 @@ export const modifyMachineRemark: API.OperationMethod<
   ModifyMachineRemarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13440, __c840, 0) as any as S.Schema<ModifyMachineRemarkRequest>,
+  input: __S(13488, __c843, 0) as any as S.Schema<ModifyMachineRemarkRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyMachineRemarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29342,7 +29447,7 @@ export const modifyMachinesLoginType: API.OperationMethod<
   ModifyMachinesLoginTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13456, __c841, 0) as any as S.Schema<ModifyMachinesLoginTypeRequest>,
+  input: __S(13504, __c844, 0) as any as S.Schema<ModifyMachinesLoginTypeRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<ModifyMachinesLoginTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29359,7 +29464,7 @@ export const modifyMalwareTimingScanSettings: API.OperationMethod<
   ModifyMalwareTimingScanSettingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13472, __c842, 0) as any as S.Schema<ModifyMalwareTimingScanSettingsRequest>,
+  input: __S(13520, __c845, 0) as any as S.Schema<ModifyMalwareTimingScanSettingsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyMalwareTimingScanSettingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29376,7 +29481,7 @@ export const modifyNetAttackSetting: API.OperationMethod<
   ModifyNetAttackSettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13488, __c843, 0) as any as S.Schema<ModifyNetAttackSettingRequest>,
+  input: __S(13536, __c846, 0) as any as S.Schema<ModifyNetAttackSettingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNetAttackSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29393,7 +29498,7 @@ export const modifyNFSScanConf: API.OperationMethod<
   ModifyNFSScanConfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13504, __c844, 0) as any as S.Schema<ModifyNFSScanConfRequest>,
+  input: __S(13552, __c847, 0) as any as S.Schema<ModifyNFSScanConfRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNFSScanConfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29410,7 +29515,7 @@ export const modifyNFSScanHost: API.OperationMethod<
   ModifyNFSScanHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13520, __c845, 0) as any as S.Schema<ModifyNFSScanHostRequest>,
+  input: __S(13568, __c848, 0) as any as S.Schema<ModifyNFSScanHostRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNFSScanHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29427,7 +29532,7 @@ export const modifyNotifyAgentOfflineDuration: API.OperationMethod<
   ModifyNotifyAgentOfflineDurationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13536, __c846, 0) as any as S.Schema<ModifyNotifyAgentOfflineDurationRequest>,
+  input: __S(13600, __c850, 0) as any as S.Schema<ModifyNotifyAgentOfflineDurationRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNotifyAgentOfflineDurationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29444,7 +29549,7 @@ export const modifyNotifyAssetConfig: API.OperationMethod<
   ModifyNotifyAssetConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13552, __c847, 0) as any as S.Schema<ModifyNotifyAssetConfigRequest>,
+  input: __S(13616, __c851, 0) as any as S.Schema<ModifyNotifyAssetConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNotifyAssetConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29461,7 +29566,7 @@ export const modifyNotifyMember: API.OperationMethod<
   ModifyNotifyMemberError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13568, __c848, 0) as any as S.Schema<ModifyNotifyMemberRequest>,
+  input: __S(13632, __c852, 0) as any as S.Schema<ModifyNotifyMemberRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNotifyMemberResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29478,7 +29583,7 @@ export const modifyNotifySetting: API.OperationMethod<
   ModifyNotifySettingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13600, __c850, 0) as any as S.Schema<ModifyNotifySettingRequest>,
+  input: __S(13648, __c853, 0) as any as S.Schema<ModifyNotifySettingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNotifySettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29495,7 +29600,7 @@ export const modifyNotifySettingAk: API.OperationMethod<
   ModifyNotifySettingAkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13616, __c851, 0) as any as S.Schema<ModifyNotifySettingAkRequest>,
+  input: __S(13664, __c854, 0) as any as S.Schema<ModifyNotifySettingAkRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNotifySettingAkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29512,7 +29617,7 @@ export const modifyNotifySettingAlert: API.OperationMethod<
   ModifyNotifySettingAlertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13632, __c852, 0) as any as S.Schema<ModifyNotifySettingAlertRequest>,
+  input: __S(13680, __c855, 0) as any as S.Schema<ModifyNotifySettingAlertRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyNotifySettingAlertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29529,7 +29634,7 @@ export const modifyOrganizationAccountStatus: API.OperationMethod<
   ModifyOrganizationAccountStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13648, __c853, 0) as any as S.Schema<ModifyOrganizationAccountStatusRequest>,
+  input: __S(13696, __c856, 0) as any as S.Schema<ModifyOrganizationAccountStatusRequest>,
   output: __S(7040, __c440, 0) as any as S.Schema<ModifyOrganizationAccountStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29546,7 +29651,7 @@ export const modifyPayConfig: API.OperationMethod<
   ModifyPayConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13666, __c854, 2) as any as S.Schema<ModifyPayConfigRequest>,
+  input: __S(13714, __c857, 2) as any as S.Schema<ModifyPayConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyPayConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29563,7 +29668,7 @@ export const modifyPolicyStatus: API.OperationMethod<
   ModifyPolicyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13680, __c855, 0) as any as S.Schema<ModifyPolicyStatusRequest>,
+  input: __S(13728, __c858, 0) as any as S.Schema<ModifyPolicyStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyPolicyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29580,8 +29685,8 @@ export const modifyProtectionSetting: API.OperationMethod<
   ModifyProtectionSetting_Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13698, __c856, 2) as any as S.Schema<ModifyProtectionSettingRequest>,
-  output: __S(13699, __c856, 3) as any as S.Schema<ModifyProtectionSettingResponse>,
+  input: __S(13746, __c859, 2) as any as S.Schema<ModifyProtectionSettingRequest>,
+  output: __S(13747, __c859, 3) as any as S.Schema<ModifyProtectionSettingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -29597,7 +29702,7 @@ export const modifyRaspLicenseBinds: API.OperationMethod<
   ModifyRaspLicenseBindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13712, __c857, 0) as any as S.Schema<ModifyRaspLicenseBindsRequest>,
+  input: __S(13792, __c862, 0) as any as S.Schema<ModifyRaspLicenseBindsRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<ModifyRaspLicenseBindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29614,7 +29719,7 @@ export const modifyReverseShellSystemPolicyConfig: API.OperationMethod<
   ModifyReverseShellSystemPolicyConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13728, __c858, 0) as any as S.Schema<ModifyReverseShellSystemPolicyConfigRequest>,
+  input: __S(13808, __c863, 0) as any as S.Schema<ModifyReverseShellSystemPolicyConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyReverseShellSystemPolicyConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29631,7 +29736,7 @@ export const modifyRiskCenterRiskStatus: API.OperationMethod<
   ModifyRiskCenterRiskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13746, __c859, 2) as any as S.Schema<ModifyRiskCenterRiskStatusRequest>,
+  input: __S(13826, __c864, 2) as any as S.Schema<ModifyRiskCenterRiskStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyRiskCenterRiskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29648,7 +29753,7 @@ export const modifyRiskCenterScanTask: API.OperationMethod<
   ModifyRiskCenterScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13792, __c862, 0) as any as S.Schema<ModifyRiskCenterScanTaskRequest>,
+  input: __S(13840, __c865, 0) as any as S.Schema<ModifyRiskCenterScanTaskRequest>,
   output: __S(121, __c7, 9) as any as S.Schema<ModifyRiskCenterScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29665,7 +29770,7 @@ export const modifyRiskScanCronConfig: API.OperationMethod<
   ModifyRiskScanCronConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13808, __c863, 0) as any as S.Schema<ModifyRiskScanCronConfigRequest>,
+  input: __S(13856, __c866, 0) as any as S.Schema<ModifyRiskScanCronConfigRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<ModifyRiskScanCronConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29682,7 +29787,7 @@ export const modifySandboxACLRule: API.OperationMethod<
   ModifySandboxACLRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13824, __c864, 0) as any as S.Schema<ModifySandboxACLRuleRequest>,
+  input: __S(13872, __c867, 0) as any as S.Schema<ModifySandboxACLRuleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxACLRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29699,7 +29804,7 @@ export const modifySandboxACLRuleStatus: API.OperationMethod<
   ModifySandboxACLRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13840, __c865, 0) as any as S.Schema<ModifySandboxACLRuleStatusRequest>,
+  input: __S(13888, __c868, 0) as any as S.Schema<ModifySandboxACLRuleStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxACLRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29716,7 +29821,7 @@ export const modifySandboxAlertStatus: API.OperationMethod<
   ModifySandboxAlertStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c866, 0) as any as S.Schema<ModifySandboxAlertStatusRequest>,
+  input: __S(13904, __c869, 0) as any as S.Schema<ModifySandboxAlertStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxAlertStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29733,7 +29838,7 @@ export const modifySandboxDLPRule: API.OperationMethod<
   ModifySandboxDLPRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13872, __c867, 0) as any as S.Schema<ModifySandboxDLPRuleRequest>,
+  input: __S(13920, __c870, 0) as any as S.Schema<ModifySandboxDLPRuleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxDLPRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29750,7 +29855,7 @@ export const modifySandboxDLPRuleStatus: API.OperationMethod<
   ModifySandboxDLPRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13888, __c868, 0) as any as S.Schema<ModifySandboxDLPRuleStatusRequest>,
+  input: __S(13936, __c871, 0) as any as S.Schema<ModifySandboxDLPRuleStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxDLPRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29767,7 +29872,7 @@ export const modifySandboxFileRule: API.OperationMethod<
   ModifySandboxFileRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13904, __c869, 0) as any as S.Schema<ModifySandboxFileRuleRequest>,
+  input: __S(13968, __c873, 0) as any as S.Schema<ModifySandboxFileRuleRequest>,
   output: __S(13776, __c861, 0) as any as S.Schema<ModifySandboxFileRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29784,7 +29889,7 @@ export const modifySandboxFileRuleStatus: API.OperationMethod<
   ModifySandboxFileRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13920, __c870, 0) as any as S.Schema<ModifySandboxFileRuleStatusRequest>,
+  input: __S(13984, __c874, 0) as any as S.Schema<ModifySandboxFileRuleStatusRequest>,
   output: __S(1376, __c86, 0) as any as S.Schema<ModifySandboxFileRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29801,7 +29906,7 @@ export const modifySandboxLLMAuditRule: API.OperationMethod<
   ModifySandboxLLMAuditRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13936, __c871, 0) as any as S.Schema<ModifySandboxLLMAuditRuleRequest>,
+  input: __S(14000, __c875, 0) as any as S.Schema<ModifySandboxLLMAuditRuleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxLLMAuditRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29818,7 +29923,7 @@ export const modifySandboxLLMAuditRuleStatus: API.OperationMethod<
   ModifySandboxLLMAuditRuleStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13968, __c873, 0) as any as S.Schema<ModifySandboxLLMAuditRuleStatusRequest>,
+  input: __S(14016, __c876, 0) as any as S.Schema<ModifySandboxLLMAuditRuleStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySandboxLLMAuditRuleStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29835,7 +29940,7 @@ export const modifySecurityScoreRule: API.OperationMethod<
   ModifySecurityScoreRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13986, __c874, 2) as any as S.Schema<ModifySecurityScoreRuleRequest>,
+  input: __S(14034, __c877, 2) as any as S.Schema<ModifySecurityScoreRuleRequest>,
   output: __S(5840, __c365, 0) as any as S.Schema<ModifySecurityScoreRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29852,7 +29957,7 @@ export const modifyShareUserAK: API.OperationMethod<
   ModifyShareUserAKError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14000, __c875, 0) as any as S.Schema<ModifyShareUserAKRequest>,
+  input: __S(14048, __c878, 0) as any as S.Schema<ModifyShareUserAKRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<ModifyShareUserAKResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29869,7 +29974,7 @@ export const modifyShareUserCSPM: API.OperationMethod<
   ModifyShareUserCSPMError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14016, __c876, 0) as any as S.Schema<ModifyShareUserCSPMRequest>,
+  input: __S(14064, __c879, 0) as any as S.Schema<ModifyShareUserCSPMRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<ModifyShareUserCSPMResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29886,7 +29991,7 @@ export const modifyShareUserDspm: API.OperationMethod<
   ModifyShareUserDspmError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14032, __c877, 0) as any as S.Schema<ModifyShareUserDspmRequest>,
+  input: __S(14080, __c880, 0) as any as S.Schema<ModifyShareUserDspmRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<ModifyShareUserDspmResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29903,8 +30008,8 @@ export const modifySkillScanAlertStatus: API.OperationMethod<
   ModifySkillScanAlertStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14048, __c878, 0) as any as S.Schema<ModifySkillScanAlertStatusRequest>,
-  output: __S(14049, __c878, 1) as any as S.Schema<ModifySkillScanAlertStatusResponse>,
+  input: __S(14096, __c881, 0) as any as S.Schema<ModifySkillScanAlertStatusRequest>,
+  output: __S(14097, __c881, 1) as any as S.Schema<ModifySkillScanAlertStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -29920,7 +30025,7 @@ export const modifyUebaRuleSwitch: API.OperationMethod<
   ModifyUebaRuleSwitchError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14064, __c879, 0) as any as S.Schema<ModifyUebaRuleSwitchRequest>,
+  input: __S(14112, __c882, 0) as any as S.Schema<ModifyUebaRuleSwitchRequest>,
   output: __S(1568, __c98, 0) as any as S.Schema<ModifyUebaRuleSwitchResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29937,7 +30042,7 @@ export const modifyVulScanPeriodic: API.OperationMethod<
   ModifyVulScanPeriodicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c880, 0) as any as S.Schema<ModifyVulScanPeriodicRequest>,
+  input: __S(14144, __c884, 0) as any as S.Schema<ModifyVulScanPeriodicRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyVulScanPeriodicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29954,7 +30059,7 @@ export const modifyVulWhitelistConfig: API.OperationMethod<
   ModifyVulWhitelistConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14096, __c881, 0) as any as S.Schema<ModifyVulWhitelistConfigRequest>,
+  input: __S(14160, __c885, 0) as any as S.Schema<ModifyVulWhitelistConfigRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyVulWhitelistConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29971,7 +30076,7 @@ export const modifyVulWhitelistSwitch: API.OperationMethod<
   ModifyVulWhitelistSwitchError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14112, __c882, 0) as any as S.Schema<ModifyVulWhitelistSwitchRequest>,
+  input: __S(14176, __c886, 0) as any as S.Schema<ModifyVulWhitelistSwitchRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyVulWhitelistSwitchResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -29988,7 +30093,7 @@ export const modifyWebhookPolicy: API.OperationMethod<
   ModifyWebhookPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14144, __c884, 0) as any as S.Schema<ModifyWebhookPolicyRequest>,
+  input: __S(14192, __c887, 0) as any as S.Schema<ModifyWebhookPolicyRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<ModifyWebhookPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30005,7 +30110,7 @@ export const modifyWebhookPolicyStatus: API.OperationMethod<
   ModifyWebhookPolicyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14160, __c885, 0) as any as S.Schema<ModifyWebhookPolicyStatusRequest>,
+  input: __S(14208, __c888, 0) as any as S.Schema<ModifyWebhookPolicyStatusRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyWebhookPolicyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30022,7 +30127,7 @@ export const modifyWebhookReceiver: API.OperationMethod<
   ModifyWebhookReceiverError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14176, __c886, 0) as any as S.Schema<ModifyWebhookReceiverRequest>,
+  input: __S(14224, __c889, 0) as any as S.Schema<ModifyWebhookReceiverRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<ModifyWebhookReceiverResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30039,7 +30144,7 @@ export const operateRisk: API.OperationMethod<
   OperateRiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14192, __c887, 0) as any as S.Schema<OperateRiskRequest>,
+  input: __S(14240, __c890, 0) as any as S.Schema<OperateRiskRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<OperateRiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30056,7 +30161,7 @@ export const operateRiskRulePolicy: API.OperationMethod<
   OperateRiskRulePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14208, __c888, 0) as any as S.Schema<OperateRiskRulePolicyRequest>,
+  input: __S(14256, __c891, 0) as any as S.Schema<OperateRiskRulePolicyRequest>,
   output: __S(1104, __c69, 0) as any as S.Schema<OperateRiskRulePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30073,7 +30178,7 @@ export const resetDspmAssetAccountPassword: API.OperationMethod<
   ResetDspmAssetAccountPasswordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14224, __c889, 0) as any as S.Schema<ResetDspmAssetAccountPasswordRequest>,
+  input: __S(14272, __c892, 0) as any as S.Schema<ResetDspmAssetAccountPasswordRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ResetDspmAssetAccountPasswordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30090,7 +30195,7 @@ export const retryDspmExportLog: API.OperationMethod<
   RetryDspmExportLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14240, __c890, 0) as any as S.Schema<RetryDspmExportLogRequest>,
+  input: __S(14288, __c893, 0) as any as S.Schema<RetryDspmExportLogRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<RetryDspmExportLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30107,7 +30212,7 @@ export const revertDspmAssetAccount: API.OperationMethod<
   RevertDspmAssetAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14256, __c891, 0) as any as S.Schema<RevertDspmAssetAccountRequest>,
+  input: __S(14320, __c895, 0) as any as S.Schema<RevertDspmAssetAccountRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<RevertDspmAssetAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30124,7 +30229,7 @@ export const scanBaselineAssetItemList: API.OperationMethod<
   ScanBaselineAssetItemListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14272, __c892, 0) as any as S.Schema<ScanBaselineAssetItemListRequest>,
+  input: __S(14336, __c896, 0) as any as S.Schema<ScanBaselineAssetItemListRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ScanBaselineAssetItemListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30141,7 +30246,7 @@ export const scanBaselineItemList: API.OperationMethod<
   ScanBaselineItemListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14288, __c893, 0) as any as S.Schema<ScanBaselineItemListRequest>,
+  input: __S(14352, __c897, 0) as any as S.Schema<ScanBaselineItemListRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ScanBaselineItemListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30158,7 +30263,7 @@ export const scanBaselinePolicyList: API.OperationMethod<
   ScanBaselinePolicyListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14320, __c895, 0) as any as S.Schema<ScanBaselinePolicyListRequest>,
+  input: __S(14368, __c898, 0) as any as S.Schema<ScanBaselinePolicyListRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ScanBaselinePolicyListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30175,7 +30280,7 @@ export const scanBaselineRiskList: API.OperationMethod<
   ScanBaselineRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14336, __c896, 0) as any as S.Schema<ScanBaselineRiskListRequest>,
+  input: __S(14384, __c899, 0) as any as S.Schema<ScanBaselineRiskListRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ScanBaselineRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30192,8 +30297,8 @@ export const scanCSIPTaskAgain: API.OperationMethod<
   ScanCSIPTaskAgainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14352, __c897, 0) as any as S.Schema<ScanCSIPTaskAgainRequest>,
-  output: __S(14353, __c897, 1) as any as S.Schema<ScanCSIPTaskAgainResponse>,
+  input: __S(14400, __c900, 0) as any as S.Schema<ScanCSIPTaskAgainRequest>,
+  output: __S(14401, __c900, 1) as any as S.Schema<ScanCSIPTaskAgainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -30209,8 +30314,8 @@ export const scanEDRTaskAgain: API.OperationMethod<
   ScanEDRTaskAgainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14368, __c898, 0) as any as S.Schema<ScanEDRTaskAgainRequest>,
-  output: __S(14369, __c898, 1) as any as S.Schema<ScanEDRTaskAgainResponse>,
+  input: __S(14416, __c901, 0) as any as S.Schema<ScanEDRTaskAgainRequest>,
+  output: __S(14417, __c901, 1) as any as S.Schema<ScanEDRTaskAgainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -30226,7 +30331,7 @@ export const sendDspmAssetLoginSmsCode: API.OperationMethod<
   SendDspmAssetLoginSmsCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14384, __c899, 0) as any as S.Schema<SendDspmAssetLoginSmsCodeRequest>,
+  input: __S(14432, __c902, 0) as any as S.Schema<SendDspmAssetLoginSmsCodeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<SendDspmAssetLoginSmsCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30243,7 +30348,7 @@ export const sendDspmCkafkaTest: API.OperationMethod<
   SendDspmCkafkaTestError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14400, __c900, 0) as any as S.Schema<SendDspmCkafkaTestRequest>,
+  input: __S(14448, __c903, 0) as any as S.Schema<SendDspmCkafkaTestRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<SendDspmCkafkaTestResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30260,8 +30365,8 @@ export const startOrModifyPreventUninstall: API.OperationMethod<
   StartOrModifyPreventUninstallError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14416, __c901, 0) as any as S.Schema<StartOrModifyPreventUninstallRequest>,
-  output: __S(14417, __c901, 1) as any as S.Schema<StartOrModifyPreventUninstallResponse>,
+  input: __S(14464, __c904, 0) as any as S.Schema<StartOrModifyPreventUninstallRequest>,
+  output: __S(14465, __c904, 1) as any as S.Schema<StartOrModifyPreventUninstallResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -30277,8 +30382,8 @@ export const startOrModifyProcessDaemon: API.OperationMethod<
   StartOrModifyProcessDaemonError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14432, __c902, 0) as any as S.Schema<StartOrModifyProcessDaemonRequest>,
-  output: __S(14433, __c902, 1) as any as S.Schema<StartOrModifyProcessDaemonResponse>,
+  input: __S(14496, __c906, 0) as any as S.Schema<StartOrModifyProcessDaemonRequest>,
+  output: __S(14497, __c906, 1) as any as S.Schema<StartOrModifyProcessDaemonResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -30294,7 +30399,7 @@ export const stopBaselineScanTask: API.OperationMethod<
   StopBaselineScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14448, __c903, 0) as any as S.Schema<StopBaselineScanTaskRequest>,
+  input: __S(14512, __c907, 0) as any as S.Schema<StopBaselineScanTaskRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<StopBaselineScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30311,7 +30416,7 @@ export const stopCSIPManualMalwareScan: API.OperationMethod<
   StopCSIPManualMalwareScanError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14464, __c904, 0) as any as S.Schema<StopCSIPManualMalwareScanRequest>,
+  input: __S(14528, __c908, 0) as any as S.Schema<StopCSIPManualMalwareScanRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<StopCSIPManualMalwareScanResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30328,7 +30433,7 @@ export const stopEDRScanTask: API.OperationMethod<
   StopEDRScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14496, __c906, 0) as any as S.Schema<StopEDRScanTaskRequest>,
+  input: __S(14544, __c909, 0) as any as S.Schema<StopEDRScanTaskRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<StopEDRScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30345,7 +30450,7 @@ export const stopImageRegistryScanTask: API.OperationMethod<
   StopImageRegistryScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14512, __c907, 0) as any as S.Schema<StopImageRegistryScanTaskRequest>,
+  input: __S(14560, __c910, 0) as any as S.Schema<StopImageRegistryScanTaskRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<StopImageRegistryScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30362,7 +30467,7 @@ export const stopPreventUninstall: API.OperationMethod<
   StopPreventUninstallError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14528, __c908, 0) as any as S.Schema<StopPreventUninstallRequest>,
+  input: __S(14576, __c911, 0) as any as S.Schema<StopPreventUninstallRequest>,
   output: __S(8464, __c529, 0) as any as S.Schema<StopPreventUninstallResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30379,7 +30484,7 @@ export const stopProcessDaemon: API.OperationMethod<
   StopProcessDaemonError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14544, __c909, 0) as any as S.Schema<StopProcessDaemonRequest>,
+  input: __S(14592, __c912, 0) as any as S.Schema<StopProcessDaemonRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<StopProcessDaemonResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30396,7 +30501,7 @@ export const stopRiskCenterTask: API.OperationMethod<
   StopRiskCenterTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14560, __c910, 0) as any as S.Schema<StopRiskCenterTaskRequest>,
+  input: __S(14608, __c913, 0) as any as S.Schema<StopRiskCenterTaskRequest>,
   output: __S(7040, __c440, 0) as any as S.Schema<StopRiskCenterTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30413,7 +30518,7 @@ export const stopVulScanTask: API.OperationMethod<
   StopVulScanTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14576, __c911, 0) as any as S.Schema<StopVulScanTaskRequest>,
+  input: __S(14624, __c914, 0) as any as S.Schema<StopVulScanTaskRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<StopVulScanTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30430,7 +30535,7 @@ export const syncDspmAssets: API.OperationMethod<
   SyncDspmAssetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14592, __c912, 0) as any as S.Schema<SyncDspmAssetsRequest>,
+  input: __S(14640, __c915, 0) as any as S.Schema<SyncDspmAssetsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<SyncDspmAssetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30447,7 +30552,7 @@ export const syncDspmUsers: API.OperationMethod<
   SyncDspmUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14608, __c913, 0) as any as S.Schema<SyncDspmUsersRequest>,
+  input: __S(14672, __c917, 0) as any as S.Schema<SyncDspmUsersRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<SyncDspmUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30464,7 +30569,7 @@ export const syncImageRegistry: API.OperationMethod<
   SyncImageRegistryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14624, __c914, 0) as any as S.Schema<SyncImageRegistryRequest>,
+  input: __S(14688, __c918, 0) as any as S.Schema<SyncImageRegistryRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<SyncImageRegistryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30481,8 +30586,8 @@ export const testWebhookReceiver: API.OperationMethod<
   TestWebhookReceiverError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14640, __c915, 0) as any as S.Schema<TestWebhookReceiverRequest>,
-  output: __S(14641, __c915, 1) as any as S.Schema<TestWebhookReceiverResponse>,
+  input: __S(14704, __c919, 0) as any as S.Schema<TestWebhookReceiverRequest>,
+  output: __S(14705, __c919, 1) as any as S.Schema<TestWebhookReceiverResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -30498,7 +30603,7 @@ export const uninstallClusterAgent: API.OperationMethod<
   UninstallClusterAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14672, __c917, 0) as any as S.Schema<UninstallClusterAgentRequest>,
+  input: __S(14720, __c920, 0) as any as S.Schema<UninstallClusterAgentRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<UninstallClusterAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30515,7 +30620,7 @@ export const uninstallKeySandboxSkill: API.OperationMethod<
   UninstallKeySandboxSkillError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14688, __c918, 0) as any as S.Schema<UninstallKeySandboxSkillRequest>,
+  input: __S(14736, __c921, 0) as any as S.Schema<UninstallKeySandboxSkillRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<UninstallKeySandboxSkillResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30532,7 +30637,7 @@ export const updateAccessKeyAlarmStatus: API.OperationMethod<
   UpdateAccessKeyAlarmStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14704, __c919, 0) as any as S.Schema<UpdateAccessKeyAlarmStatusRequest>,
+  input: __S(14752, __c922, 0) as any as S.Schema<UpdateAccessKeyAlarmStatusRequest>,
   output: __S(1568, __c98, 0) as any as S.Schema<UpdateAccessKeyAlarmStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30549,7 +30654,7 @@ export const updateAccessKeyRemark: API.OperationMethod<
   UpdateAccessKeyRemarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14720, __c920, 0) as any as S.Schema<UpdateAccessKeyRemarkRequest>,
+  input: __S(14768, __c923, 0) as any as S.Schema<UpdateAccessKeyRemarkRequest>,
   output: __S(1568, __c98, 0) as any as S.Schema<UpdateAccessKeyRemarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30566,8 +30671,8 @@ export const updateAlertStatusList: API.OperationMethod<
   UpdateAlertStatusListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14738, __c921, 2) as any as S.Schema<UpdateAlertStatusListRequest>,
-  output: __S(14739, __c921, 3) as any as S.Schema<UpdateAlertStatusListResponse>,
+  input: __S(14786, __c924, 2) as any as S.Schema<UpdateAlertStatusListRequest>,
+  output: __S(14787, __c924, 3) as any as S.Schema<UpdateAlertStatusListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -30583,7 +30688,7 @@ export const updateClusterOwner: API.OperationMethod<
   UpdateClusterOwnerError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c922, 0) as any as S.Schema<UpdateClusterOwnerRequest>,
+  input: __S(14800, __c925, 0) as any as S.Schema<UpdateClusterOwnerRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<UpdateClusterOwnerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -30600,7 +30705,7 @@ export const verifyDspmAssetLoginCode: API.OperationMethod<
   VerifyDspmAssetLoginCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14768, __c923, 0) as any as S.Schema<VerifyDspmAssetLoginCodeRequest>,
+  input: __S(14816, __c926, 0) as any as S.Schema<VerifyDspmAssetLoginCodeRequest>,
   output: __S(6432, __c402, 0) as any as S.Schema<VerifyDspmAssetLoginCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -33617,6 +33722,7 @@ function __c136(j: number): any {
           RiskTreatment: S.optional(S.String),
           LogType: S.optional(S.String),
           LogSearch: S.optional(S.String),
+          NameEn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlertInfo" });
     case 5:
@@ -39349,6 +39455,7 @@ function __c324(j: number): any {
           StandardTerms: S.optional(__S(2593, __c162, 1)),
           AssetTypeIconURL: S.optional(S.String),
           EnableDefault: S.optional(S.Number),
+          SupportParams: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CustomRiskRuleItem" });
     case 2:
@@ -41214,7 +41321,7 @@ function __c372(j: number): any {
           Host: S.optional(S.String),
           AccountType: S.optional(S.Number),
           Subject: S.optional(S.String),
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           Status: S.optional(S.Number),
           CreateTime: S.optional(S.String),
           ValidateFrom: S.optional(S.String),
@@ -41226,7 +41333,7 @@ function __c372(j: number): any {
           OwnerUin: S.optional(__S(5888, __c368, 0)),
           Person: S.optional(__S(5904, __c369, 0)),
           RiskCount: S.optional(__S(5936, __c371, 0)),
-          PresetPrivilege: S.optional(__S(9174, __c573, 6)),
+          PresetPrivilege: S.optional(__S(9158, __c572, 6)),
         }),
       ).annotate({ identifier: "DspmAssetAccount" });
     case 1:
@@ -41496,7 +41603,7 @@ function __c383(j: number): any {
           AssetName: S.optional(S.String),
           Region: S.optional(S.String),
           ApplyType: S.optional(S.Number),
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           ValidatePeriod: S.optional(S.Number),
           Reason: S.optional(S.String),
           ApproverSteps: S.optional(__S(6129, __c383, 1)),
@@ -41585,7 +41692,7 @@ function __c386(j: number): any {
           AssetId: S.optional(S.String),
           AssetName: S.optional(S.String),
           ApplyType: S.optional(S.Number),
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           ValidatePeriod: S.optional(S.Number),
           Reason: S.optional(S.String),
           ManagerType: S.optional(S.Number),
@@ -41692,7 +41799,7 @@ function __c388(j: number): any {
           IsManager: S.optional(S.Number),
           Host: S.optional(S.String),
           AccountType: S.optional(S.Number),
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           Status: S.optional(S.Number),
           CreateTime: S.optional(S.String),
           ValidateFrom: S.optional(S.String),
@@ -41706,7 +41813,7 @@ function __c388(j: number): any {
           IdentifyType: S.optional(S.Number),
           Person: S.optional(__S(5904, __c369, 0)),
           CreatorUin: S.optional(__S(5888, __c368, 0)),
-          PresetPrivilege: S.optional(__S(9174, __c573, 6)),
+          PresetPrivilege: S.optional(__S(9158, __c572, 6)),
           PrivateIp: S.optional(S.String),
           IdentifyId: S.optional(S.String),
           AppId: S.optional(S.Number),
@@ -41780,7 +41887,7 @@ function __c392(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDspmAssetAccountPresetPrivilegesResponse" });
@@ -43423,7 +43530,7 @@ function __c437(j: number): any {
           ValidateFrom: S.optional(S.String),
           ValidateTo: S.optional(S.String),
           ValidatePeriod: S.optional(S.Number),
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           ValidStatus: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DspmPersonApplyHistoryItem" });
@@ -46894,8 +47001,8 @@ function __c537(j: number): any {
           CancelReason: S.optional(S.String),
           Name: S.optional(S.String),
           Schedule: S.optional(__S(13184, __c824, 0)),
-          Target: S.optional(__S(14961, __c935, 1)),
-          Filter: S.optional(__S(14962, __c935, 2)),
+          Target: S.optional(__S(15009, __c938, 1)),
+          Filter: S.optional(__S(15010, __c938, 2)),
         }),
       ).annotate({ identifier: "ImageRegistryScanTaskInfo" });
     case 2:
@@ -46934,8 +47041,8 @@ function __c538(j: number): any {
           Enable: S.optional(S.Boolean),
           ScanType: S.optional(__S(48, __c3, 0)),
           Schedule: S.optional(__S(13184, __c824, 0)),
-          Target: S.optional(__S(14961, __c935, 1)),
-          Filter: S.optional(__S(14962, __c935, 2)),
+          Target: S.optional(__S(15009, __c938, 1)),
+          Filter: S.optional(__S(15010, __c938, 2)),
           Timeout: S.optional(S.Number),
           LastScanTime: S.optional(S.String),
           OwnerAccountName: S.optional(S.String),
@@ -47673,6 +47780,8 @@ function __c561(j: number): any {
           TaskID: S.optional(S.String),
           Status: S.optional(S.String),
           Progress: S.optional(S.Number),
+          SubTaskTotal: S.optional(S.Number),
+          SubTaskFinished: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TaskInfo" });
     case 2:
@@ -47814,13 +47923,30 @@ function __c565(j: number): any {
           T.Action({
             service: "csip",
             version: "2022-11-21",
+            action: "DescribeLogAnalysisAccessConfig",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeLogAnalysisAccessConfigRequest" });
+  }
+}
+function __c566(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
             action: "DescribeLoginTypeGlobalConf",
           }),
         ),
       ).annotate({ identifier: "DescribeLoginTypeGlobalConfRequest" });
   }
 }
-function __c566(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47838,7 +47964,7 @@ function __c566(j: number): any {
       ).annotate({ identifier: "DescribeLoginTypeGlobalConfResponse" });
   }
 }
-function __c567(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47856,7 +47982,7 @@ function __c567(j: number): any {
       ).annotate({ identifier: "DescribeLoginTypeHostRequest" });
   }
 }
-function __c568(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47878,18 +48004,18 @@ function __c568(j: number): any {
         }),
       ).annotate({ identifier: "ClientSettingHost" });
     case 1:
-      return S.Array(__S(9088, __c568, 0));
+      return S.Array(__S(9104, __c569, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          List: S.optional(__S(9089, __c568, 1)),
+          List: S.optional(__S(9105, __c569, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLoginTypeHostResponse" });
   }
 }
-function __c569(j: number): any {
+function __c570(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47928,18 +48054,91 @@ function __c569(j: number): any {
         }),
       ).annotate({ identifier: "LoginWhiteCombinedInfo" });
     case 2:
-      return S.Array(__S(9105, __c569, 1));
+      return S.Array(__S(9121, __c570, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          LoginWhiteCombinedInfos: S.optional(__S(9106, __c569, 2)),
+          LoginWhiteCombinedInfos: S.optional(__S(9122, __c570, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLoginWhiteCombinedListResponse" });
   }
 }
-function __c570(j: number): any {
+function __c571(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AssetId: S.String,
+          ApplyType: S.Number,
+          Privilege: S.optional(__S(9158, __c572, 6)),
+          Host: S.optional(S.String),
+          ValidatePeriod: S.optional(S.Number),
+          ApproverUin: S.optional(__S(48, __c3, 0)),
+          Reason: S.optional(S.String),
+          ManagerType: S.optional(S.Number),
+          Subject: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "CreateDspmApplyOrder" }),
+        ),
+      ).annotate({ identifier: "CreateDspmApplyOrderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrderId: S.optional(S.String),
+          AutoApproval: S.optional(S.NullOr(S.Boolean)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDspmApplyOrderResponse" });
+  }
+}
+function __c572(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Privileges: S.optional(__S(48, __c3, 0)),
+          Database: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DspmDatabasePrivilege" });
+    case 1:
+      return S.Array(__S(9152, __c572, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Database: S.optional(S.String),
+          Table: S.optional(S.String),
+          Privileges: S.optional(__S(48, __c3, 0)),
+        }),
+      ).annotate({ identifier: "DspmTablePrivilege" });
+    case 3:
+      return S.Array(__S(9154, __c572, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Database: S.optional(S.String),
+          Table: S.optional(S.String),
+          Column: S.optional(S.String),
+          Privileges: S.optional(__S(48, __c3, 0)),
+        }),
+      ).annotate({ identifier: "DspmColumnPrivilege" });
+    case 5:
+      return S.Array(__S(9156, __c572, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          UseDefaultPrivilege: S.optional(S.Number),
+          GlobalPrivileges: S.optional(__S(48, __c3, 0)),
+          DatabasePrivilegesList: S.optional(__S(9153, __c572, 1)),
+          TablePrivileges: S.optional(__S(9155, __c572, 3)),
+          ColumnPrivileges: S.optional(__S(9157, __c572, 5)),
+        }),
+      ).annotate({ identifier: "DspmDbAccountPrivilege" });
+  }
+}
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47963,13 +48162,13 @@ function __c570(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          List: S.optional(__S(9139, __c571, 3)),
+          List: S.optional(__S(9187, __c574, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLoginWhiteCustomListEDRResponse" });
   }
 }
-function __c571(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47981,7 +48180,7 @@ function __c571(j: number): any {
         }),
       ).annotate({ identifier: "LoginWhitePlace" });
     case 1:
-      return S.Array(__S(9136, __c571, 0));
+      return S.Array(__S(9184, __c574, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -47992,7 +48191,7 @@ function __c571(j: number): any {
           UserName: S.optional(S.String),
           StartTime: S.optional(S.String),
           EndTime: S.optional(S.String),
-          Places: S.optional(__S(9137, __c571, 1)),
+          Places: S.optional(__S(9185, __c574, 1)),
           Locations: S.optional(S.String),
           Scope: S.optional(S.Number),
           QUUIDS: S.optional(__S(48, __c3, 0)),
@@ -48007,83 +48206,10 @@ function __c571(j: number): any {
         }),
       ).annotate({ identifier: "LoginWhiteItem" });
     case 3:
-      return S.Array(__S(9138, __c571, 2));
+      return S.Array(__S(9186, __c574, 2));
   }
 }
-function __c572(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AssetId: S.String,
-          ApplyType: S.Number,
-          Privilege: S.optional(__S(9174, __c573, 6)),
-          Host: S.optional(S.String),
-          ValidatePeriod: S.optional(S.Number),
-          ApproverUin: S.optional(__S(48, __c3, 0)),
-          Reason: S.optional(S.String),
-          ManagerType: S.optional(S.Number),
-          Subject: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "CreateDspmApplyOrder" }),
-        ),
-      ).annotate({ identifier: "CreateDspmApplyOrderRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          OrderId: S.optional(S.String),
-          AutoApproval: S.optional(S.NullOr(S.Boolean)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDspmApplyOrderResponse" });
-  }
-}
-function __c573(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Privileges: S.optional(__S(48, __c3, 0)),
-          Database: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DspmDatabasePrivilege" });
-    case 1:
-      return S.Array(__S(9168, __c573, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Database: S.optional(S.String),
-          Table: S.optional(S.String),
-          Privileges: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "DspmTablePrivilege" });
-    case 3:
-      return S.Array(__S(9170, __c573, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Database: S.optional(S.String),
-          Table: S.optional(S.String),
-          Column: S.optional(S.String),
-          Privileges: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "DspmColumnPrivilege" });
-    case 5:
-      return S.Array(__S(9172, __c573, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          UseDefaultPrivilege: S.optional(S.Number),
-          GlobalPrivileges: S.optional(__S(48, __c3, 0)),
-          DatabasePrivilegesList: S.optional(__S(9169, __c573, 1)),
-          TablePrivileges: S.optional(__S(9171, __c573, 3)),
-          ColumnPrivileges: S.optional(__S(9173, __c573, 5)),
-        }),
-      ).annotate({ identifier: "DspmDbAccountPrivilege" });
-  }
-}
-function __c574(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48111,7 +48237,7 @@ function __c574(j: number): any {
         }),
       ).annotate({ identifier: "MachineTag" });
     case 2:
-      return S.Array(__S(9185, __c574, 1));
+      return S.Array(__S(9201, __c575, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -48120,22 +48246,22 @@ function __c574(j: number): any {
           MachineName: S.optional(S.String),
           MachineIp: S.optional(S.String),
           MachineWanIp: S.optional(S.String),
-          Tags: S.optional(__S(9186, __c574, 2)),
+          Tags: S.optional(__S(9202, __c575, 2)),
         }),
       ).annotate({ identifier: "HostDesc" });
     case 4:
-      return S.Array(__S(9187, __c574, 3));
+      return S.Array(__S(9203, __c575, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Hosts: S.optional(__S(9188, __c574, 4)),
+          Hosts: S.optional(__S(9204, __c575, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLoginWhiteHostListResponse" });
   }
 }
-function __c575(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48159,14 +48285,14 @@ function __c575(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          List: S.optional(__S(9139, __c571, 3)),
+          List: S.optional(__S(9187, __c574, 3)),
           AutoLearnEnable: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLoginWhiteLearnListEDRResponse" });
   }
 }
-function __c576(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48199,18 +48325,18 @@ function __c576(j: number): any {
         }),
       ).annotate({ identifier: "MachineClearHistory" });
     case 2:
-      return S.Array(__S(9217, __c576, 1));
+      return S.Array(__S(9233, __c577, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          List: S.optional(__S(9218, __c576, 2)),
+          List: S.optional(__S(9234, __c577, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMachineClearHistoryResponse" });
   }
 }
-function __c577(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48229,7 +48355,7 @@ function __c577(j: number): any {
         }),
       ).annotate({ identifier: "CloudFromCnt" });
     case 2:
-      return S.Array(__S(9233, __c577, 1));
+      return S.Array(__S(9249, __c578, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -48247,7 +48373,7 @@ function __c577(j: number): any {
           LHGeneralDiscountCnt: S.optional(S.Number),
           CompareYesterdayMachineCnt: S.optional(S.Number),
           MachineDestroyAfterOfflineHours: S.optional(S.Number),
-          CloudFrom: S.optional(__S(9234, __c577, 2)),
+          CloudFrom: S.optional(__S(9250, __c578, 2)),
           TencentCloudMachineCnt: S.optional(S.Number),
           AliCloudMachineCnt: S.optional(S.Number),
           BaiduCloudMachineCnt: S.optional(S.Number),
@@ -48258,7 +48384,7 @@ function __c577(j: number): any {
       ).annotate({ identifier: "DescribeMachineGeneralResponse" });
   }
 }
-function __c578(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48280,17 +48406,17 @@ function __c578(j: number): any {
         }),
       ).annotate({ identifier: "MachineLoginType" });
     case 2:
-      return S.Array(__S(9249, __c578, 1));
+      return S.Array(__S(9265, __c579, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(9250, __c578, 2)),
+          List: S.optional(__S(9266, __c579, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMachineLoginTypeResponse" });
   }
 }
-function __c579(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48315,7 +48441,7 @@ function __c579(j: number): any {
         }),
       ).annotate({ identifier: "QuaraTypeDictItem" });
     case 2:
-      return S.Array(__S(9265, __c579, 1));
+      return S.Array(__S(9281, __c580, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -48329,8 +48455,8 @@ function __c579(j: number): any {
           TagIds: S.optional(__S(48, __c3, 0)),
           InstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           ExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          ClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          ExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
+          ClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          ExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
           RealTimeMonitoring: S.optional(S.Number),
           MonitoringPattern: S.optional(S.Number),
           MonitorCustomPaths: S.optional(__S(48, __c3, 0)),
@@ -48346,17 +48472,17 @@ function __c579(j: number): any {
           QuaraTagIds: S.optional(__S(48, __c3, 0)),
           QuaraInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           QuaraExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          QuaraClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          QuaraExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
+          QuaraClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          QuaraExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
           Timeout: S.optional(S.Number),
           QuaraTypes: S.optional(__S(48, __c3, 0)),
-          QuaraTypeDict: S.optional(__S(9266, __c579, 2)),
+          QuaraTypeDict: S.optional(__S(9282, __c580, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMalwareTimingScanSettingResponse" });
   }
 }
-function __c580(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48366,10 +48492,10 @@ function __c580(j: number): any {
         }),
       ).annotate({ identifier: "ClusterIDWithAppIdItem" });
     case 1:
-      return S.Array(__S(9280, __c580, 0));
+      return S.Array(__S(9296, __c581, 0));
   }
 }
-function __c581(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48391,18 +48517,18 @@ function __c581(j: number): any {
         }),
       ).annotate({ identifier: "VulInfoListItem" });
     case 2:
-      return S.Array(__S(9297, __c581, 1));
+      return S.Array(__S(9313, __c582, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          Data: S.optional(__S(9298, __c581, 2)),
+          Data: S.optional(__S(9314, __c582, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMandatoryVulSetResponse" });
   }
 }
-function __c582(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48423,24 +48549,24 @@ function __c582(j: number): any {
           Id: S.optional(S.Number),
           Status: S.optional(S.Number),
           SuccessCount: S.optional(S.Number),
-          FailList: S.optional(__S(9329, __c583, 1)),
+          FailList: S.optional(__S(9345, __c584, 1)),
           SuccessInstances: S.optional(__S(48, __c3, 0)),
           ProgressingInstances: S.optional(__S(48, __c3, 0)),
           FailedHostCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ModifyMachinesLoginTypeTask" });
     case 2:
-      return S.Array(__S(9313, __c582, 1));
+      return S.Array(__S(9329, __c583, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(9314, __c582, 2)),
+          List: S.optional(__S(9330, __c583, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeModifyMachinesLoginTypeTasksResponse" });
   }
 }
-function __c583(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48456,10 +48582,10 @@ function __c583(j: number): any {
         }),
       ).annotate({ identifier: "ModifyLoginTypeFailInfo" });
     case 1:
-      return S.Array(__S(9328, __c583, 0));
+      return S.Array(__S(9344, __c584, 0));
   }
 }
-function __c584(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48482,62 +48608,15 @@ function __c584(j: number): any {
         }),
       ).annotate({ identifier: "CloudAssetInfo" });
     case 2:
-      return S.Array(__S(9345, __c584, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          CloudAssetInfos: S.optional(__S(9346, __c584, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeMultiCloudAssetCountResponse" });
-  }
-}
-function __c585(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AssetID: S.String,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "DescribeNatRules" })),
-      ).annotate({ identifier: "DescribeNatRulesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          IpProtocol: S.optional(S.String),
-          PublicIpAddress: S.optional(S.String),
-          PublicPort: S.optional(S.Number),
-          PrivateIpAddress: S.optional(S.String),
-          PrivatePort: S.optional(S.Number),
-          Description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NatDnatRuleItem" });
-    case 2:
       return S.Array(__S(9361, __c585, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NatGatewaySnatId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
-          ResourceType: S.optional(S.String),
-          PrivateIpAddress: S.optional(S.String),
-          PublicIpAddresses: S.optional(S.String),
-          Description: S.optional(S.String),
-          CreatedTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NatSnatRuleItem" });
-    case 4:
-      return S.Array(__S(9363, __c585, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          DnatRules: S.optional(__S(9362, __c585, 2)),
-          SnatRules: S.optional(__S(9364, __c585, 4)),
+          TotalCount: S.optional(S.Number),
+          CloudAssetInfos: S.optional(__S(9362, __c585, 2)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeNatRulesResponse" });
+      ).annotate({ identifier: "DescribeMultiCloudAssetCountResponse" });
   }
 }
 function __c586(j: number): any {
@@ -48583,6 +48662,53 @@ function __c589(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AssetID: S.String,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "DescribeNatRules" })),
+      ).annotate({ identifier: "DescribeNatRulesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IpProtocol: S.optional(S.String),
+          PublicIpAddress: S.optional(S.String),
+          PublicPort: S.optional(S.Number),
+          PrivateIpAddress: S.optional(S.String),
+          PrivatePort: S.optional(S.Number),
+          Description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NatDnatRuleItem" });
+    case 2:
+      return S.Array(__S(9425, __c589, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          NatGatewaySnatId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+          ResourceType: S.optional(S.String),
+          PrivateIpAddress: S.optional(S.String),
+          PublicIpAddresses: S.optional(S.String),
+          Description: S.optional(S.String),
+          CreatedTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NatSnatRuleItem" });
+    case 4:
+      return S.Array(__S(9427, __c589, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          DnatRules: S.optional(__S(9426, __c589, 2)),
+          SnatRules: S.optional(__S(9428, __c589, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeNatRulesResponse" });
+  }
+}
+function __c590(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -48607,7 +48733,7 @@ function __c589(j: number): any {
       ).annotate({ identifier: "DescribeNetAttackSettingResponse" });
   }
 }
-function __c590(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48630,7 +48756,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "DescribeNFSScanConfResponse" });
   }
 }
-function __c591(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48648,7 +48774,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "DescribeNFSScanHostRequest" });
   }
 }
-function __c592(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48689,11 +48815,11 @@ function __c592(j: number): any {
         }),
       ).annotate({ identifier: "NICAsset" });
     case 2:
-      return S.Array(__S(9473, __c592, 1));
+      return S.Array(__S(9489, __c593, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(9474, __c592, 2)),
+          Data: S.optional(__S(9490, __c593, 2)),
           TotalCount: S.optional(S.Number),
           RegionList: S.optional(__S(2673, __c167, 1)),
           AssetTypeList: S.optional(__S(2673, __c167, 1)),
@@ -48704,7 +48830,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "DescribeNICAssetsResponse" });
   }
 }
-function __c593(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48727,7 +48853,7 @@ function __c593(j: number): any {
       ).annotate({ identifier: "DescribeNotifyAgentOfflineDurationResponse" });
   }
 }
-function __c594(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48741,13 +48867,13 @@ function __c594(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(9521, __c595, 1)),
+          Items: S.optional(__S(9537, __c596, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeNotifyAssetConfigResponse" });
   }
 }
-function __c595(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48764,10 +48890,10 @@ function __c595(j: number): any {
         }),
       ).annotate({ identifier: "NotifyAssetConfigItem" });
     case 1:
-      return S.Array(__S(9520, __c595, 0));
+      return S.Array(__S(9536, __c596, 0));
   }
 }
-function __c596(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48780,14 +48906,14 @@ function __c596(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(9553, __c597, 1)),
+          List: S.optional(__S(9569, __c598, 1)),
           MemberId: S.optional(__S(48, __c3, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeNotifySettingResponse" });
   }
 }
-function __c597(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48804,10 +48930,10 @@ function __c597(j: number): any {
         }),
       ).annotate({ identifier: "NotifySetting" });
     case 1:
-      return S.Array(__S(9552, __c597, 0));
+      return S.Array(__S(9568, __c598, 0));
   }
 }
-function __c598(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48820,7 +48946,7 @@ function __c598(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Alert: S.optional(__S(9585, __c599, 1)),
+          Alert: S.optional(__S(9601, __c600, 1)),
           AlertGranularity: S.optional(S.Number),
           Asset: S.optional(__S(48, __c3, 0)),
           BeginTime: S.optional(S.String),
@@ -48830,7 +48956,7 @@ function __c598(j: number): any {
       ).annotate({ identifier: "DescribeNotifySettingAkResponse" });
   }
 }
-function __c599(j: number): any {
+function __c600(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48840,10 +48966,10 @@ function __c599(j: number): any {
         }),
       ).annotate({ identifier: "LevelOption" });
     case 1:
-      return S.Array(__S(9584, __c599, 0));
+      return S.Array(__S(9600, __c600, 0));
   }
 }
-function __c600(j: number): any {
+function __c601(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48860,13 +48986,32 @@ function __c600(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Settings: S.optional(__S(9553, __c597, 1)),
+          Settings: S.optional(__S(9569, __c598, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeNotifySettingAlertResponse" });
   }
 }
-function __c601(j: number): any {
+function __c602(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          View: S.optional(S.String),
+          Filter: S.optional(__S(2912, __c182, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateDspmAssetAccessTopologyExportJob",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDspmAssetAccessTopologyExportJobRequest" });
+  }
+}
+function __c603(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48886,7 +49031,7 @@ function __c601(j: number): any {
         }),
       ).annotate({ identifier: "CloudCountDesc" });
     case 2:
-      return S.Array(__S(9617, __c601, 1));
+      return S.Array(__S(9649, __c603, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -48915,42 +49060,23 @@ function __c601(j: number): any {
           CSIPProtect: S.optional(S.String),
           QuotaConsumer: S.optional(S.Number),
           EnableAdminCount: S.optional(S.Number),
-          CloudCountDesc: S.optional(__S(9618, __c601, 2)),
+          CloudCountDesc: S.optional(__S(9650, __c603, 2)),
           AdminCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OrganizationInfo" });
     case 4:
-      return S.Array(__S(9619, __c601, 3));
+      return S.Array(__S(9651, __c603, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(9620, __c601, 4)),
+          Data: S.optional(__S(9652, __c603, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeOrganizationInfoResponse" });
   }
 }
-function __c602(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          View: S.optional(S.String),
-          Filter: S.optional(__S(2912, __c182, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateDspmAssetAccessTopologyExportJob",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDspmAssetAccessTopologyExportJobRequest" });
-  }
-}
-function __c603(j: number): any {
+function __c604(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48999,12 +49125,12 @@ function __c603(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationUserInfo" });
     case 2:
-      return S.Array(__S(9649, __c603, 1));
+      return S.Array(__S(9665, __c604, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(9650, __c603, 2)),
+          Data: S.optional(__S(9666, __c604, 2)),
           JoinTypeLst: S.optional(__S(2673, __c167, 1)),
           CloudTypeLst: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
@@ -49012,7 +49138,7 @@ function __c603(j: number): any {
       ).annotate({ identifier: "DescribeOrganizationUserInfoResponse" });
   }
 }
-function __c604(j: number): any {
+function __c605(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49039,7 +49165,7 @@ function __c604(j: number): any {
       ).annotate({ identifier: "DescribeOtherCloudAssetsResponse" });
   }
 }
-function __c605(j: number): any {
+function __c606(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49054,7 +49180,7 @@ function __c605(j: number): any {
       ).annotate({ identifier: "DescribePodContainerListRequest" });
   }
 }
-function __c606(j: number): any {
+function __c607(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49075,7 +49201,7 @@ function __c606(j: number): any {
       ).annotate({ identifier: "DescribePolicyHitDataResponse" });
   }
 }
-function __c607(j: number): any {
+function __c608(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49100,18 +49226,18 @@ function __c607(j: number): any {
         }),
       ).annotate({ identifier: "PortDetectInfo" });
     case 2:
-      return S.Array(__S(9713, __c607, 1));
+      return S.Array(__S(9729, __c608, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          PortDetectList: S.optional(__S(9714, __c607, 2)),
+          PortDetectList: S.optional(__S(9730, __c608, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePortDetectListResponse" });
   }
 }
-function __c608(j: number): any {
+function __c609(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49131,7 +49257,7 @@ function __c608(j: number): any {
       ).annotate({ identifier: "DescribePortScanTaskCountResponse" });
   }
 }
-function __c609(j: number): any {
+function __c610(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49148,7 +49274,7 @@ function __c609(j: number): any {
       ).annotate({ identifier: "DescribePreventUninstallGlobalConfRequest" });
   }
 }
-function __c610(j: number): any {
+function __c611(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49170,7 +49296,7 @@ function __c610(j: number): any {
       ).annotate({ identifier: "DescribePreventUninstallHostRequest" });
   }
 }
-function __c611(j: number): any {
+function __c612(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49185,24 +49311,6 @@ function __c611(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DescribeProcessDaemonGlobalConfRequest" });
-  }
-}
-function __c612(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Filters: S.optional(__S(13217, __c826, 1)),
-          Limit: S.optional(S.Number),
-          Offset: S.optional(S.Number),
-          Order: S.optional(S.String),
-          By: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "DescribeProcessDaemonHost" }),
-        ),
-      ).annotate({ identifier: "DescribeProcessDaemonHostRequest" });
   }
 }
 function __c613(j: number): any {
@@ -49225,6 +49333,24 @@ function __c613(j: number): any {
   }
 }
 function __c614(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Filters: S.optional(__S(13217, __c826, 1)),
+          Limit: S.optional(S.Number),
+          Offset: S.optional(S.Number),
+          Order: S.optional(S.String),
+          By: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "DescribeProcessDaemonHost" }),
+        ),
+      ).annotate({ identifier: "DescribeProcessDaemonHostRequest" });
+  }
+}
+function __c615(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49273,12 +49399,12 @@ function __c614(j: number): any {
         }),
       ).annotate({ identifier: "PublicAssetInfo" });
     case 2:
-      return S.Array(__S(9825, __c614, 1));
+      return S.Array(__S(9841, __c615, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Assets: S.optional(__S(9826, __c614, 2)),
+          Assets: S.optional(__S(9842, __c615, 2)),
           AssetTypeList: S.optional(__S(2577, __c161, 1)),
           RegionList: S.optional(__S(2577, __c161, 1)),
           RequestId: S.optional(S.String),
@@ -49286,7 +49412,7 @@ function __c614(j: number): any {
       ).annotate({ identifier: "DescribePublicCloudAssetsResponse" });
   }
 }
-function __c615(j: number): any {
+function __c616(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49340,11 +49466,11 @@ function __c615(j: number): any {
         }),
       ).annotate({ identifier: "IpAssetListVO" });
     case 2:
-      return S.Array(__S(9841, __c615, 1));
+      return S.Array(__S(9857, __c616, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(9842, __c615, 2)),
+          Data: S.optional(__S(9858, __c616, 2)),
           Total: S.optional(S.Number),
           AssetLocationList: S.optional(__S(2673, __c167, 1)),
           IpTypeList: S.optional(__S(2673, __c167, 1)),
@@ -49357,7 +49483,7 @@ function __c615(j: number): any {
       ).annotate({ identifier: "DescribePublicIpAssetsResponse" });
   }
 }
-function __c616(j: number): any {
+function __c617(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49406,25 +49532,25 @@ function __c616(j: number): any {
           LatestUpdateTime: S.optional(S.String),
           ClusterName: S.optional(S.String),
           ClusterId: S.optional(S.String),
-          OrderDetail: S.optional(__S(9857, __c616, 1)),
+          OrderDetail: S.optional(__S(9873, __c617, 1)),
           IsUnBind: S.optional(S.Boolean),
           UUID: S.optional(S.String),
           Reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "RaspLicenseList" });
     case 3:
-      return S.Array(__S(9858, __c616, 2));
+      return S.Array(__S(9874, __c617, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          List: S.optional(__S(9859, __c616, 3)),
+          List: S.optional(__S(9875, __c617, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRaspLicenseListResponse" });
   }
 }
-function __c617(j: number): any {
+function __c618(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49443,19 +49569,19 @@ function __c617(j: number): any {
         }),
       ).annotate({ identifier: "ImageRegistryTypeCountItem" });
     case 2:
-      return S.Array(__S(9873, __c617, 1));
+      return S.Array(__S(9889, __c618, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           RegistryCount: S.optional(S.Number),
           RegistryConnectFailedCount: S.optional(S.Number),
-          RegistryTypeList: S.optional(__S(9874, __c617, 2)),
+          RegistryTypeList: S.optional(__S(9890, __c618, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRegistryOverviewResponse" });
   }
 }
-function __c618(j: number): any {
+function __c619(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49472,7 +49598,7 @@ function __c618(j: number): any {
       ).annotate({ identifier: "DescribeRegistryRegionListRequest" });
   }
 }
-function __c619(j: number): any {
+function __c620(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49513,11 +49639,11 @@ function __c619(j: number): any {
         }),
       ).annotate({ identifier: "RepositoryImageVO" });
     case 2:
-      return S.Array(__S(9905, __c619, 1));
+      return S.Array(__S(9921, __c620, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(9906, __c619, 2)),
+          Data: S.optional(__S(9922, __c620, 2)),
           Total: S.optional(S.Number),
           RegionList: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
@@ -49525,7 +49651,7 @@ function __c619(j: number): any {
       ).annotate({ identifier: "DescribeRepositoryImageAssetsResponse" });
   }
 }
-function __c620(j: number): any {
+function __c621(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49557,7 +49683,7 @@ function __c620(j: number): any {
       ).annotate({ identifier: "DescribeReverseShellSystemPolicyConfigResponse" });
   }
 }
-function __c621(j: number): any {
+function __c622(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49572,7 +49698,7 @@ function __c621(j: number): any {
       ).annotate({ identifier: "DescribeRiskBucketListRequest" });
   }
 }
-function __c622(j: number): any {
+function __c623(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49597,18 +49723,32 @@ function __c622(j: number): any {
         }),
       ).annotate({ identifier: "RiskCallRecord" });
     case 2:
-      return S.Array(__S(9953, __c622, 1));
+      return S.Array(__S(9969, __c623, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(9954, __c622, 2)),
+          Data: S.optional(__S(9970, __c623, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskCallRecordResponse" });
   }
 }
-function __c623(j: number): any {
+function __c624(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Filter: S.optional(__S(2912, __c182, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "CreateDspmAssetsExportJob" }),
+        ),
+      ).annotate({ identifier: "CreateDspmAssetsExportJobRequest" });
+  }
+}
+function __c625(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49652,12 +49792,12 @@ function __c623(j: number): any {
         }),
       ).annotate({ identifier: "AssetViewCFGRisk" });
     case 2:
-      return S.Array(__S(9969, __c623, 1));
+      return S.Array(__S(10001, __c625, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(9970, __c623, 2)),
+          Data: S.optional(__S(10002, __c625, 2)),
           StatusLists: S.optional(__S(2673, __c167, 1)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           CFGNameLists: S.optional(__S(2673, __c167, 1)),
@@ -49669,21 +49809,7 @@ function __c623(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterAssetViewCFGRiskListResponse" });
   }
 }
-function __c624(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Filter: S.optional(__S(2912, __c182, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "CreateDspmAssetsExportJob" }),
-        ),
-      ).annotate({ identifier: "CreateDspmAssetsExportJobRequest" });
-  }
-}
-function __c625(j: number): any {
+function __c626(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49727,12 +49853,12 @@ function __c625(j: number): any {
         }),
       ).annotate({ identifier: "AssetViewPortRisk" });
     case 2:
-      return S.Array(__S(10001, __c625, 1));
+      return S.Array(__S(10017, __c626, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10002, __c625, 2)),
+          Data: S.optional(__S(10018, __c626, 2)),
           StatusLists: S.optional(__S(2673, __c167, 1)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           SuggestionLists: S.optional(__S(2673, __c167, 1)),
@@ -49743,7 +49869,7 @@ function __c625(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterAssetViewPortRiskListResponse" });
   }
 }
-function __c626(j: number): any {
+function __c627(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49799,12 +49925,12 @@ function __c626(j: number): any {
         }),
       ).annotate({ identifier: "AssetViewVULRisk" });
     case 2:
-      return S.Array(__S(10017, __c626, 1));
+      return S.Array(__S(10033, __c627, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10018, __c626, 2)),
+          Data: S.optional(__S(10034, __c627, 2)),
           StatusLists: S.optional(__S(2673, __c167, 1)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           FromLists: S.optional(__S(2673, __c167, 1)),
@@ -49815,7 +49941,7 @@ function __c626(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterAssetViewVULRiskListResponse" });
   }
 }
-function __c627(j: number): any {
+function __c628(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49860,12 +49986,12 @@ function __c627(j: number): any {
         }),
       ).annotate({ identifier: "AssetViewWeakPassRisk" });
     case 2:
-      return S.Array(__S(10033, __c627, 1));
+      return S.Array(__S(10049, __c628, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10034, __c627, 2)),
+          Data: S.optional(__S(10050, __c628, 2)),
           StatusLists: S.optional(__S(2673, __c167, 1)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           FromLists: S.optional(__S(2673, __c167, 1)),
@@ -49876,7 +50002,7 @@ function __c627(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterAssetViewWeakPasswordRiskListResponse" });
   }
 }
-function __c628(j: number): any {
+function __c629(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49915,12 +50041,12 @@ function __c628(j: number): any {
         }),
       ).annotate({ identifier: "CFGViewCFGRisk" });
     case 2:
-      return S.Array(__S(10049, __c628, 1));
+      return S.Array(__S(10065, __c629, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10050, __c628, 2)),
+          Data: S.optional(__S(10066, __c629, 2)),
           StatusLists: S.optional(__S(2673, __c167, 1)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           CFGNameLists: S.optional(__S(2673, __c167, 1)),
@@ -49932,7 +50058,7 @@ function __c628(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterCFGViewCFGRiskListResponse" });
   }
 }
-function __c629(j: number): any {
+function __c630(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49971,12 +50097,12 @@ function __c629(j: number): any {
         }),
       ).annotate({ identifier: "PortViewPortRisk" });
     case 2:
-      return S.Array(__S(10065, __c629, 1));
+      return S.Array(__S(10081, __c630, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10066, __c629, 2)),
+          Data: S.optional(__S(10082, __c630, 2)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           SuggestionLists: S.optional(__S(2673, __c167, 1)),
           FromLists: S.optional(__S(2673, __c167, 1)),
@@ -49985,7 +50111,7 @@ function __c629(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterPortViewPortRiskListResponse" });
   }
 }
-function __c630(j: number): any {
+function __c631(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50016,18 +50142,18 @@ function __c630(j: number): any {
         }),
       ).annotate({ identifier: "RiskCenterOverviewTrendAnalysis" });
     case 2:
-      return S.Array(__S(10081, __c630, 1));
+      return S.Array(__S(10097, __c631, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10082, __c630, 2)),
+          Data: S.optional(__S(10098, __c631, 2)),
           DateTypeLists: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskCenterRiskTrendAnalysisResponse" });
   }
 }
-function __c631(j: number): any {
+function __c632(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50052,7 +50178,7 @@ function __c631(j: number): any {
         }),
       ).annotate({ identifier: "ServerRiskSuggestion" });
     case 2:
-      return S.Array(__S(10097, __c631, 1));
+      return S.Array(__S(10113, __c632, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -50078,27 +50204,27 @@ function __c631(j: number): any {
           ServiceSnapshot: S.optional(S.String),
           Url: S.optional(S.String),
           Index: S.optional(S.String),
-          RiskList: S.optional(__S(10098, __c631, 2)),
-          SuggestionList: S.optional(__S(10098, __c631, 2)),
+          RiskList: S.optional(__S(10114, __c632, 2)),
+          SuggestionList: S.optional(__S(10114, __c632, 2)),
           StatusCode: S.optional(S.String),
           NewLevel: S.optional(S.String),
           XspmStatus: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ServerRisk" });
     case 4:
-      return S.Array(__S(10099, __c631, 3));
+      return S.Array(__S(10115, __c632, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10100, __c631, 4)),
+          Data: S.optional(__S(10116, __c632, 4)),
           InstanceTypeLists: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskCenterServerRiskListResponse" });
   }
 }
-function __c632(j: number): any {
+function __c633(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50145,12 +50271,12 @@ function __c632(j: number): any {
         }),
       ).annotate({ identifier: "VULViewVULRisk" });
     case 2:
-      return S.Array(__S(10113, __c632, 1));
+      return S.Array(__S(10129, __c633, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10114, __c632, 2)),
+          Data: S.optional(__S(10130, __c633, 2)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           FromLists: S.optional(__S(2673, __c167, 1)),
           VULTypeLists: S.optional(__S(2673, __c167, 1)),
@@ -50159,7 +50285,7 @@ function __c632(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterVULViewVULRiskListResponse" });
   }
 }
-function __c633(j: number): any {
+function __c634(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50201,12 +50327,12 @@ function __c633(j: number): any {
         }),
       ).annotate({ identifier: "WebsiteRisk" });
     case 2:
-      return S.Array(__S(10129, __c633, 1));
+      return S.Array(__S(10145, __c634, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10130, __c633, 2)),
+          Data: S.optional(__S(10146, __c634, 2)),
           StatusLists: S.optional(__S(2673, __c167, 1)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           InstanceTypeLists: S.optional(__S(2673, __c167, 1)),
@@ -50216,7 +50342,36 @@ function __c633(j: number): any {
       ).annotate({ identifier: "DescribeRiskCenterWebsiteRiskListResponse" });
   }
 }
-function __c634(j: number): any {
+function __c635(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Rule: S.String,
+          IsEnabled: S.Number,
+          Description: S.optional(S.String),
+          Remark: S.optional(S.String),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateDspmAuditFilterStrategy",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDspmAuditFilterStrategyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AuditFilterStrategyId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDspmAuditFilterStrategyResponse" });
+  }
+}
+function __c636(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50256,47 +50411,18 @@ function __c634(j: number): any {
         }),
       ).annotate({ identifier: "RiskDetailItem" });
     case 2:
-      return S.Array(__S(10145, __c634, 1));
+      return S.Array(__S(10177, __c636, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AssetRiskDetailList: S.optional(__S(10146, __c634, 2)),
+          AssetRiskDetailList: S.optional(__S(10178, __c636, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskDetailListResponse" });
   }
 }
-function __c635(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Rule: S.String,
-          IsEnabled: S.Number,
-          Description: S.optional(S.String),
-          Remark: S.optional(S.String),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateDspmAuditFilterStrategy",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDspmAuditFilterStrategyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AuditFilterStrategyId: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDspmAuditFilterStrategyResponse" });
-  }
-}
-function __c636(j: number): any {
+function __c637(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50322,18 +50448,18 @@ function __c636(j: number): any {
         }),
       ).annotate({ identifier: "CosRiskViewInfo" });
     case 2:
-      return S.Array(__S(10177, __c636, 1));
+      return S.Array(__S(10193, __c637, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10178, __c636, 2)),
+          Data: S.optional(__S(10194, __c637, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskItemListResponse" });
   }
 }
-function __c637(j: number): any {
+function __c638(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50358,7 +50484,7 @@ function __c637(j: number): any {
       ).annotate({ identifier: "DescribeRiskRuleDetailResponse" });
   }
 }
-function __c638(j: number): any {
+function __c639(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50386,19 +50512,19 @@ function __c638(j: number): any {
         }),
       ).annotate({ identifier: "RiskRuleItem" });
     case 2:
-      return S.Array(__S(10209, __c638, 1));
+      return S.Array(__S(10225, __c639, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RiskRuleList: S.optional(__S(10210, __c638, 2)),
+          RiskRuleList: S.optional(__S(10226, __c639, 2)),
           InstanceTypeList: S.optional(__S(2577, __c161, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskRulesResponse" });
   }
 }
-function __c639(j: number): any {
+function __c640(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50426,13 +50552,13 @@ function __c639(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          CronConfig: S.optional(__S(10225, __c639, 1)),
+          CronConfig: S.optional(__S(10241, __c640, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskScanCronConfigResponse" });
   }
 }
-function __c640(j: number): any {
+function __c641(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50452,17 +50578,17 @@ function __c640(j: number): any {
         }),
       ).annotate({ identifier: "CosRiskTrendInfo" });
     case 2:
-      return S.Array(__S(10241, __c640, 1));
+      return S.Array(__S(10257, __c641, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CosRiskTrendData: S.optional(__S(10242, __c640, 2)),
+          CosRiskTrendData: S.optional(__S(10258, __c641, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskTrendDataResponse" });
   }
 }
-function __c641(j: number): any {
+function __c642(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50502,18 +50628,18 @@ function __c641(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxACLAlertInfo" });
     case 2:
-      return S.Array(__S(10257, __c641, 1));
+      return S.Array(__S(10273, __c642, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10258, __c641, 2)),
+          Data: S.optional(__S(10274, __c642, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxACLAlertListResponse" });
   }
 }
-function __c642(j: number): any {
+function __c643(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50542,25 +50668,25 @@ function __c642(j: number): any {
           SystemRuleContent: S.optional(__S(195, __c12, 3)),
           UserRuleContent: S.optional(__S(195, __c12, 3)),
           EffectScope: S.optional(__S(162, __c10, 2)),
-          InactiveAssets: S.optional(__S(10289, __c643, 1)),
+          InactiveAssets: S.optional(__S(10305, __c644, 1)),
           InsertTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           RuleAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrafficSandboxACLRuleInfo" });
     case 2:
-      return S.Array(__S(10273, __c642, 1));
+      return S.Array(__S(10289, __c643, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10274, __c642, 2)),
+          Data: S.optional(__S(10290, __c643, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxACLRuleListResponse" });
   }
 }
-function __c643(j: number): any {
+function __c644(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50571,10 +50697,10 @@ function __c643(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxInactiveAsset" });
     case 1:
-      return S.Array(__S(10288, __c643, 0));
+      return S.Array(__S(10304, __c644, 0));
   }
 }
-function __c644(j: number): any {
+function __c645(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50600,18 +50726,18 @@ function __c644(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxACLSystemRuleItem" });
     case 2:
-      return S.Array(__S(10305, __c644, 1));
+      return S.Array(__S(10321, __c645, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10306, __c644, 2)),
+          Data: S.optional(__S(10322, __c645, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxACLSystemRuleListResponse" });
   }
 }
-function __c645(j: number): any {
+function __c646(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50661,54 +50787,6 @@ function __c645(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxDLPAlertInfo" });
     case 2:
-      return S.Array(__S(10321, __c645, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(10322, __c645, 2)),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeSandboxDLPAlertListResponse" });
-  }
-}
-function __c646(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          Filters: S.optional(__S(2401, __c150, 1)),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "DescribeSandboxDLPRuleList",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeSandboxDLPRuleListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ID: S.optional(S.Number),
-          RuleName: S.optional(S.String),
-          Level: S.optional(S.String),
-          Status: S.optional(S.String),
-          BelongAssetType: S.optional(S.String),
-          SystemRuleContent: S.optional(__S(225, __c14, 1)),
-          UserRuleContent: S.optional(__S(225, __c14, 1)),
-          UserRuleInfo: S.optional(__S(228, __c14, 4)),
-          EffectScope: S.optional(__S(162, __c10, 2)),
-          InactiveAssets: S.optional(__S(10289, __c643, 1)),
-          InsertTime: S.optional(S.String),
-          UpdateTime: S.optional(S.String),
-          RuleAction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TrafficSandboxDLPRuleInfo" });
-    case 2:
       return S.Array(__S(10337, __c646, 1));
     case 3:
       return S.suspend(() =>
@@ -50717,7 +50795,7 @@ function __c646(j: number): any {
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeSandboxDLPRuleListResponse" });
+      ).annotate({ identifier: "DescribeSandboxDLPAlertListResponse" });
   }
 }
 function __c647(j: number): any {
@@ -50771,6 +50849,54 @@ function __c648(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Filters: S.optional(__S(2401, __c150, 1)),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "DescribeSandboxDLPRuleList",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeSandboxDLPRuleListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ID: S.optional(S.Number),
+          RuleName: S.optional(S.String),
+          Level: S.optional(S.String),
+          Status: S.optional(S.String),
+          BelongAssetType: S.optional(S.String),
+          SystemRuleContent: S.optional(__S(225, __c14, 1)),
+          UserRuleContent: S.optional(__S(225, __c14, 1)),
+          UserRuleInfo: S.optional(__S(228, __c14, 4)),
+          EffectScope: S.optional(__S(162, __c10, 2)),
+          InactiveAssets: S.optional(__S(10305, __c644, 1)),
+          InsertTime: S.optional(S.String),
+          UpdateTime: S.optional(S.String),
+          RuleAction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TrafficSandboxDLPRuleInfo" });
+    case 2:
+      return S.Array(__S(10369, __c648, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(10370, __c648, 2)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeSandboxDLPRuleListResponse" });
+  }
+}
+function __c649(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          Filters: S.optional(__S(2401, __c150, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -50789,18 +50915,18 @@ function __c648(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxDLPSystemRuleItem" });
     case 2:
-      return S.Array(__S(10369, __c648, 1));
+      return S.Array(__S(10385, __c649, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10370, __c648, 2)),
+          Data: S.optional(__S(10386, __c649, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxDLPSystemRuleListResponse" });
   }
 }
-function __c649(j: number): any {
+function __c650(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50826,18 +50952,18 @@ function __c649(j: number): any {
         }),
       ).annotate({ identifier: "CommandSandboxFileRule" });
     case 2:
-      return S.Array(__S(10385, __c649, 1));
+      return S.Array(__S(10401, __c650, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RuleList: S.optional(__S(10386, __c649, 2)),
+          RuleList: S.optional(__S(10402, __c650, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxFileRuleListResponse" });
   }
 }
-function __c650(j: number): any {
+function __c651(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50876,18 +51002,18 @@ function __c650(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxLLMAuditAlertInfo" });
     case 2:
-      return S.Array(__S(10401, __c650, 1));
+      return S.Array(__S(10417, __c651, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10402, __c650, 2)),
+          Data: S.optional(__S(10418, __c651, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxLLMAuditAlertListResponse" });
   }
 }
-function __c651(j: number): any {
+function __c652(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50913,7 +51039,7 @@ function __c651(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxLLMAuditRuleRef" });
     case 2:
-      return S.Array(__S(10417, __c651, 1));
+      return S.Array(__S(10433, __c652, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -50922,27 +51048,27 @@ function __c651(j: number): any {
           Level: S.optional(S.String),
           Status: S.optional(S.String),
           BelongAssetType: S.optional(S.String),
-          SystemRuleRefs: S.optional(__S(10418, __c651, 2)),
+          SystemRuleRefs: S.optional(__S(10434, __c652, 2)),
           EffectScope: S.optional(__S(162, __c10, 2)),
-          InactiveAssets: S.optional(__S(10289, __c643, 1)),
+          InactiveAssets: S.optional(__S(10305, __c644, 1)),
           InsertTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           RuleAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrafficSandboxLLMAuditRuleInfo" });
     case 4:
-      return S.Array(__S(10419, __c651, 3));
+      return S.Array(__S(10435, __c652, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10420, __c651, 4)),
+          Data: S.optional(__S(10436, __c652, 4)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxLLMAuditRuleListResponse" });
   }
 }
-function __c652(j: number): any {
+function __c653(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50965,18 +51091,18 @@ function __c652(j: number): any {
         }),
       ).annotate({ identifier: "TrafficSandboxLLMAuditSystemRuleItem" });
     case 2:
-      return S.Array(__S(10433, __c652, 1));
+      return S.Array(__S(10449, __c653, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LLMRules: S.optional(__S(10434, __c652, 2)),
-          ToolCallRules: S.optional(__S(10434, __c652, 2)),
+          LLMRules: S.optional(__S(10450, __c653, 2)),
+          ToolCallRules: S.optional(__S(10450, __c653, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSandboxLLMAuditSystemRuleListResponse" });
   }
 }
-function __c653(j: number): any {
+function __c654(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51006,19 +51132,19 @@ function __c653(j: number): any {
         }),
       ).annotate({ identifier: "ScanTaskInfo" });
     case 2:
-      return S.Array(__S(10449, __c653, 1));
+      return S.Array(__S(10465, __c654, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10450, __c653, 2)),
+          Data: S.optional(__S(10466, __c654, 2)),
           UINList: S.optional(__S(48, __c3, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeScanReportListResponse" });
   }
 }
-function __c654(j: number): any {
+function __c655(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51046,7 +51172,7 @@ function __c654(j: number): any {
       ).annotate({ identifier: "DescribeScanStatisticResponse" });
   }
 }
-function __c655(j: number): any {
+function __c656(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51105,12 +51231,12 @@ function __c655(j: number): any {
         }),
       ).annotate({ identifier: "ScanTaskInfoList" });
     case 2:
-      return S.Array(__S(10481, __c655, 1));
+      return S.Array(__S(10497, __c656, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10482, __c655, 2)),
+          Data: S.optional(__S(10498, __c656, 2)),
           UINList: S.optional(__S(48, __c3, 0)),
           TaskModeList: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
@@ -51118,7 +51244,7 @@ function __c655(j: number): any {
       ).annotate({ identifier: "DescribeScanTaskListResponse" });
   }
 }
-function __c656(j: number): any {
+function __c657(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51151,49 +51277,15 @@ function __c656(j: number): any {
         }),
       ).annotate({ identifier: "ScanTaskRecordItem" });
     case 2:
-      return S.Array(__S(10497, __c656, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          TaskRecordList: S.optional(__S(10498, __c656, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeScanTaskRecordListResponse" });
-  }
-}
-function __c657(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SCFRegion: S.String,
-          Namespace: S.String,
-          FunctionName: S.String,
-          Limit: S.Number,
-          Offset: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "DescribeSCFAliasList" }),
-        ),
-      ).annotate({ identifier: "DescribeSCFAliasListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          FunctionVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SCFAliasInfo" });
-    case 2:
       return S.Array(__S(10513, __c657, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(10514, __c657, 2)),
           TotalCount: S.optional(S.Number),
+          TaskRecordList: S.optional(__S(10514, __c657, 2)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeSCFAliasListResponse" });
+      ).annotate({ identifier: "DescribeScanTaskRecordListResponse" });
   }
 }
 function __c658(j: number): any {
@@ -51231,6 +51323,40 @@ function __c660(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          SCFRegion: S.String,
+          Namespace: S.String,
+          FunctionName: S.String,
+          Limit: S.Number,
+          Offset: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "DescribeSCFAliasList" }),
+        ),
+      ).annotate({ identifier: "DescribeSCFAliasListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          FunctionVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SCFAliasInfo" });
+    case 2:
+      return S.Array(__S(10561, __c660, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          List: S.optional(__S(10562, __c660, 2)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeSCFAliasListResponse" });
+  }
+}
+function __c661(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           AssetID: S.String,
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -51252,17 +51378,17 @@ function __c660(j: number): any {
         }),
       ).annotate({ identifier: "ScfCustomDomainEndpointItem" });
     case 2:
-      return S.Array(__S(10561, __c660, 1));
+      return S.Array(__S(10577, __c661, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Endpoints: S.optional(__S(10562, __c660, 2)),
+          Endpoints: S.optional(__S(10578, __c661, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeScfCustomDomainEndpointsResponse" });
   }
 }
-function __c661(j: number): any {
+function __c662(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51287,18 +51413,18 @@ function __c661(j: number): any {
         }),
       ).annotate({ identifier: "SCFFunctionInfo" });
     case 2:
-      return S.Array(__S(10577, __c661, 1));
+      return S.Array(__S(10593, __c662, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(10578, __c661, 2)),
+          List: S.optional(__S(10594, __c662, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSCFFunctionListResponse" });
   }
 }
-function __c662(j: number): any {
+function __c663(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51325,18 +51451,18 @@ function __c662(j: number): any {
         }),
       ).annotate({ identifier: "SCFFunctionVersionInfo" });
     case 2:
-      return S.Array(__S(10593, __c662, 1));
+      return S.Array(__S(10609, __c663, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(10594, __c662, 2)),
+          List: S.optional(__S(10610, __c663, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSCFFunctionVersionListResponse" });
   }
 }
-function __c663(j: number): any {
+function __c664(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51359,7 +51485,7 @@ function __c663(j: number): any {
       ).annotate({ identifier: "DescribeSCFNamespaceListResponse" });
   }
 }
-function __c664(j: number): any {
+function __c665(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51397,7 +51523,7 @@ function __c664(j: number): any {
         }),
       ).annotate({ identifier: "BugInfoDetail" });
     case 2:
-      return S.Array(__S(10625, __c664, 1));
+      return S.Array(__S(10641, __c665, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -51414,7 +51540,7 @@ function __c664(j: number): any {
         }),
       ).annotate({ identifier: "AssetInfoDetail" });
     case 4:
-      return S.Array(__S(10627, __c664, 3));
+      return S.Array(__S(10643, __c665, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -51427,26 +51553,26 @@ function __c664(j: number): any {
         }),
       ).annotate({ identifier: "ProductSupport" });
     case 6:
-      return S.Array(__S(10629, __c664, 5));
+      return S.Array(__S(10645, __c665, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           StateCode: S.optional(S.String),
-          DataBug: S.optional(__S(10626, __c664, 2)),
-          DataAsset: S.optional(__S(10628, __c664, 4)),
+          DataBug: S.optional(__S(10642, __c665, 2)),
+          DataAsset: S.optional(__S(10644, __c665, 4)),
           VSSScan: S.optional(S.Boolean),
           CWPScan: S.optional(S.String),
           CFWPatch: S.optional(S.String),
           WafPatch: S.optional(S.Number),
           CWPFix: S.optional(S.Number),
-          DataSupport: S.optional(__S(10630, __c664, 6)),
+          DataSupport: S.optional(__S(10646, __c665, 6)),
           CveId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataSearchBug" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10631, __c664, 7)),
+          Data: S.optional(__S(10647, __c665, 7)),
           ReturnCode: S.optional(S.Number),
           ReturnMsg: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -51454,7 +51580,7 @@ function __c664(j: number): any {
       ).annotate({ identifier: "DescribeSearchBugInfoResponse" });
   }
 }
-function __c665(j: number): any {
+function __c666(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51486,19 +51612,19 @@ function __c665(j: number): any {
         }),
       ).annotate({ identifier: "SecurityGroupPolicyItem" });
     case 2:
-      return S.Array(__S(10641, __c665, 1));
+      return S.Array(__S(10657, __c666, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           SecurityGroupIDList: S.optional(__S(48, __c3, 0)),
-          Egress: S.optional(__S(10642, __c665, 2)),
-          Ingress: S.optional(__S(10642, __c665, 2)),
+          Egress: S.optional(__S(10658, __c666, 2)),
+          Ingress: S.optional(__S(10658, __c666, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecurityGroupPolicyResponse" });
   }
 }
-function __c666(j: number): any {
+function __c667(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51517,16 +51643,16 @@ function __c666(j: number): any {
         }),
       ).annotate({ identifier: "TrendDataPoint" });
     case 2:
-      return S.Array(__S(10657, __c666, 1));
+      return S.Array(__S(10673, __c667, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           DimensionId: S.optional(S.String),
-          DataPoints: S.optional(__S(10658, __c666, 2)),
+          DataPoints: S.optional(__S(10674, __c667, 2)),
         }),
       ).annotate({ identifier: "DimensionTrendData" });
     case 4:
-      return S.Array(__S(10659, __c666, 3));
+      return S.Array(__S(10675, __c667, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -51536,18 +51662,18 @@ function __c666(j: number): any {
         }),
       ).annotate({ identifier: "RiskTrendItem" });
     case 6:
-      return S.Array(__S(10661, __c666, 5));
+      return S.Array(__S(10677, __c667, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          TrendData: S.optional(__S(10660, __c666, 4)),
-          RiskItems: S.optional(__S(10662, __c666, 6)),
+          TrendData: S.optional(__S(10676, __c667, 4)),
+          RiskItems: S.optional(__S(10678, __c667, 6)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecurityRiskTrendResponse" });
   }
 }
-function __c667(j: number): any {
+function __c668(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51574,7 +51700,7 @@ function __c667(j: number): any {
         }),
       ).annotate({ identifier: "SeverityItem" });
     case 2:
-      return S.Array(__S(10673, __c667, 1));
+      return S.Array(__S(10689, __c668, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -51586,7 +51712,7 @@ function __c667(j: number): any {
         }),
       ).annotate({ identifier: "ProtectionConfigItem" });
     case 4:
-      return S.Array(__S(10675, __c667, 3));
+      return S.Array(__S(10691, __c668, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -51597,15 +51723,15 @@ function __c667(j: number): any {
         }),
       ).annotate({ identifier: "ExpiringProduct" });
     case 6:
-      return S.Array(__S(10677, __c667, 5));
+      return S.Array(__S(10693, __c668, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ConfigItems: S.optional(__S(10676, __c667, 4)),
+          ConfigItems: S.optional(__S(10692, __c668, 4)),
           EligibleAssetCount: S.optional(S.Number),
           ProtectedAssetCount: S.optional(S.Number),
           CoveragePercent: S.optional(S.Number),
-          ExpiringProducts: S.optional(__S(10678, __c667, 6)),
+          ExpiringProducts: S.optional(__S(10694, __c668, 6)),
         }),
       ).annotate({ identifier: "ProtectionDetail" });
     case 8:
@@ -51617,14 +51743,14 @@ function __c667(j: number): any {
           MaxDeductScore: S.optional(S.Number),
           DeductScore: S.optional(S.Number),
           RiskCount: S.optional(S.Number),
-          SeverityItems: S.optional(__S(10674, __c667, 2)),
+          SeverityItems: S.optional(__S(10690, __c668, 2)),
           DeductReason: S.optional(S.String),
           ActionText: S.optional(S.String),
-          ProtectionDetail: S.optional(__S(10679, __c667, 7)),
+          ProtectionDetail: S.optional(__S(10695, __c668, 7)),
         }),
       ).annotate({ identifier: "CategoryItem" });
     case 9:
-      return S.Array(__S(10680, __c667, 8));
+      return S.Array(__S(10696, __c668, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -51632,11 +51758,11 @@ function __c667(j: number): any {
           DimensionName: S.optional(S.String),
           MaxDeductScore: S.optional(S.Number),
           DeductScore: S.optional(S.Number),
-          Categories: S.optional(__S(10681, __c667, 9)),
+          Categories: S.optional(__S(10697, __c668, 9)),
         }),
       ).annotate({ identifier: "DimensionItem" });
     case 11:
-      return S.Array(__S(10682, __c667, 10));
+      return S.Array(__S(10698, __c668, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -51647,13 +51773,13 @@ function __c667(j: number): any {
           RiskCategoryCount: S.optional(S.Number),
           DeductScore: S.optional(S.Number),
           CalculatedAt: S.optional(S.String),
-          Dimensions: S.optional(__S(10683, __c667, 11)),
+          Dimensions: S.optional(__S(10699, __c668, 11)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecurityScoreOverviewResponse" });
   }
 }
-function __c668(j: number): any {
+function __c669(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51674,7 +51800,28 @@ function __c668(j: number): any {
       ).annotate({ identifier: "DescribeSecurityScoreRuleResponse" });
   }
 }
-function __c669(j: number): any {
+function __c670(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ComplianceId: S.Number,
+          CategoryId: S.Number,
+          ParentCategoryId: S.Number,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          OperationSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateDspmIdentifyComplianceCategoryRelation",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDspmIdentifyComplianceCategoryRelationRequest" });
+  }
+}
+function __c671(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51715,9 +51862,9 @@ function __c669(j: number): any {
           SkillDescription: S.optional(S.String),
           RiskDescription: S.optional(S.String),
           Mitigation: S.optional(S.String),
-          CapabilityTags: S.optional(__S(10737, __c671, 1)),
-          RuleCatalog: S.optional(__S(10721, __c670, 1)),
-          ScanItems: S.optional(__S(10741, __c671, 5)),
+          CapabilityTags: S.optional(__S(10769, __c673, 1)),
+          RuleCatalog: S.optional(__S(10753, __c672, 1)),
+          ScanItems: S.optional(__S(10773, __c673, 5)),
           ReportURL: S.optional(S.String),
           ScannedAt: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -51725,7 +51872,7 @@ function __c669(j: number): any {
       ).annotate({ identifier: "DescribeSkillScanAlertDetailResponse" });
   }
 }
-function __c670(j: number): any {
+function __c672(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51735,10 +51882,10 @@ function __c670(j: number): any {
         }),
       ).annotate({ identifier: "SkillRuleCatalogItem" });
     case 1:
-      return S.Array(__S(10720, __c670, 0));
+      return S.Array(__S(10752, __c672, 0));
   }
 }
-function __c671(j: number): any {
+function __c673(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51748,7 +51895,7 @@ function __c671(j: number): any {
         }),
       ).annotate({ identifier: "SkillCapabilityTag" });
     case 1:
-      return S.Array(__S(10736, __c671, 0));
+      return S.Array(__S(10768, __c673, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51757,40 +51904,19 @@ function __c671(j: number): any {
         }),
       ).annotate({ identifier: "SkillScanRuleHit" });
     case 3:
-      return S.Array(__S(10738, __c671, 2));
+      return S.Array(__S(10770, __c673, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ScanType: S.optional(S.String),
-          RuleList: S.optional(__S(10739, __c671, 3)),
+          RuleList: S.optional(__S(10771, __c673, 3)),
         }),
       ).annotate({ identifier: "SkillScanEngineResult" });
     case 5:
-      return S.Array(__S(10740, __c671, 4));
+      return S.Array(__S(10772, __c673, 4));
   }
 }
-function __c672(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ComplianceId: S.Number,
-          CategoryId: S.Number,
-          ParentCategoryId: S.Number,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          OperationSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateDspmIdentifyComplianceCategoryRelation",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDspmIdentifyComplianceCategoryRelationRequest" });
-  }
-}
-function __c673(j: number): any {
+function __c674(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51837,19 +51963,19 @@ function __c673(j: number): any {
         }),
       ).annotate({ identifier: "SkillScanAlertItem" });
     case 2:
-      return S.Array(__S(10769, __c673, 1));
+      return S.Array(__S(10785, __c674, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AlertList: S.optional(__S(10770, __c673, 2)),
-          RuleCatalog: S.optional(__S(10721, __c670, 1)),
+          AlertList: S.optional(__S(10786, __c674, 2)),
+          RuleCatalog: S.optional(__S(10753, __c672, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSkillScanAlertListResponse" });
   }
 }
-function __c674(j: number): any {
+function __c675(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51885,7 +52011,7 @@ function __c674(j: number): any {
       ).annotate({ identifier: "DescribeSkillScanPayInfoResponse" });
   }
 }
-function __c675(j: number): any {
+function __c676(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51911,9 +52037,9 @@ function __c675(j: number): any {
           RiskDescription: S.optional(S.String),
           SecurityScore: S.optional(S.Number),
           EngineVersion: S.optional(S.Number),
-          CapabilityTags: S.optional(__S(10737, __c671, 1)),
-          RuleCatalog: S.optional(__S(10721, __c670, 1)),
-          ScanItems: S.optional(__S(10741, __c671, 5)),
+          CapabilityTags: S.optional(__S(10769, __c673, 1)),
+          RuleCatalog: S.optional(__S(10753, __c672, 1)),
+          ScanItems: S.optional(__S(10773, __c673, 5)),
           ReportURL: S.optional(S.String),
           ScannedAt: S.optional(S.String),
           CreatedAt: S.optional(S.String),
@@ -51925,13 +52051,13 @@ function __c675(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Status: S.optional(S.String),
-          Data: S.optional(__S(10801, __c675, 1)),
+          Data: S.optional(__S(10817, __c676, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSkillScanResultResponse" });
   }
 }
-function __c676(j: number): any {
+function __c677(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51956,18 +52082,18 @@ function __c676(j: number): any {
         }),
       ).annotate({ identifier: "SkillScanTaskItem" });
     case 2:
-      return S.Array(__S(10817, __c676, 1));
+      return S.Array(__S(10833, __c677, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          TaskList: S.optional(__S(10818, __c676, 2)),
+          TaskList: S.optional(__S(10834, __c677, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSkillScanTaskListResponse" });
   }
 }
-function __c677(j: number): any {
+function __c678(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51980,18 +52106,18 @@ function __c677(j: number): any {
         ),
       ).annotate({ identifier: "DescribeSourceIPAssetRequest" });
     case 1:
-      return S.Array(__S(10848, __c678, 0));
+      return S.Array(__S(10864, __c679, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10833, __c677, 1)),
+          Data: S.optional(__S(10849, __c678, 1)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSourceIPAssetResponse" });
   }
 }
-function __c678(j: number): any {
+function __c679(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52019,7 +52145,7 @@ function __c678(j: number): any {
       ).annotate({ identifier: "SourceIPAsset" });
   }
 }
-function __c679(j: number): any {
+function __c680(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52034,13 +52160,13 @@ function __c679(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SourceIPInfo: S.optional(__S(10848, __c678, 0)),
+          SourceIPInfo: S.optional(__S(10864, __c679, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSourceIPDetailResponse" });
   }
 }
-function __c680(j: number): any {
+function __c681(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52077,11 +52203,11 @@ function __c680(j: number): any {
         }),
       ).annotate({ identifier: "SubnetAsset" });
     case 2:
-      return S.Array(__S(10881, __c680, 1));
+      return S.Array(__S(10897, __c681, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10882, __c680, 2)),
+          Data: S.optional(__S(10898, __c681, 2)),
           TotalCount: S.optional(S.Number),
           RegionList: S.optional(__S(2673, __c167, 1)),
           VpcList: S.optional(__S(2673, __c167, 1)),
@@ -52092,7 +52218,7 @@ function __c680(j: number): any {
       ).annotate({ identifier: "DescribeSubnetAssetsResponse" });
   }
 }
-function __c681(j: number): any {
+function __c682(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52129,12 +52255,12 @@ function __c681(j: number): any {
         }),
       ).annotate({ identifier: "SubUserInfo" });
     case 2:
-      return S.Array(__S(10897, __c681, 1));
+      return S.Array(__S(10913, __c682, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10898, __c681, 2)),
+          Data: S.optional(__S(10914, __c682, 2)),
           CloudTypeLst: S.optional(__S(2673, __c167, 1)),
           OwnerAppIDLst: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
@@ -52142,7 +52268,7 @@ function __c681(j: number): any {
       ).annotate({ identifier: "DescribeSubUserInfoResponse" });
   }
 }
-function __c682(j: number): any {
+function __c683(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52173,19 +52299,41 @@ function __c682(j: number): any {
         }),
       ).annotate({ identifier: "AssetTagPreviewAssetItem" });
     case 2:
-      return S.Array(__S(10913, __c682, 1));
+      return S.Array(__S(10929, __c683, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Assets: S.optional(__S(10914, __c682, 2)),
+          Assets: S.optional(__S(10930, __c683, 2)),
           AssetTypeList: S.optional(__S(2577, __c161, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTagRuleAssetsResponse" });
   }
 }
-function __c683(j: number): any {
+function __c684(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Description: S.optional(S.String),
+          LevelGroupId: S.optional(S.Number),
+          Status: S.optional(S.Number),
+          OperationSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateDspmIdentifyComplianceGroup",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDspmIdentifyComplianceGroupRequest" });
+  }
+}
+function __c685(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52217,12 +52365,12 @@ function __c683(j: number): any {
         }),
       ).annotate({ identifier: "TaskLogInfo" });
     case 2:
-      return S.Array(__S(10929, __c683, 1));
+      return S.Array(__S(10961, __c685, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(10930, __c683, 2)),
+          Data: S.optional(__S(10962, __c685, 2)),
           NotViewNumber: S.optional(S.Number),
           ReportTemplateNumber: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -52230,29 +52378,7 @@ function __c683(j: number): any {
       ).annotate({ identifier: "DescribeTaskLogListResponse" });
   }
 }
-function __c684(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Description: S.optional(S.String),
-          LevelGroupId: S.optional(S.Number),
-          Status: S.optional(S.Number),
-          OperationSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateDspmIdentifyComplianceGroup",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDspmIdentifyComplianceGroupRequest" });
-  }
-}
-function __c685(j: number): any {
+function __c686(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52261,7 +52387,7 @@ function __c685(j: number): any {
         }),
       ).annotate({ identifier: "ReportItemKey" });
     case 1:
-      return S.Array(__S(10960, __c685, 0));
+      return S.Array(__S(10976, __c686, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52270,14 +52396,14 @@ function __c685(j: number): any {
         }),
       ).annotate({ identifier: "ReportTaskIdList" });
     case 3:
-      return S.Array(__S(10962, __c685, 2));
+      return S.Array(__S(10978, __c686, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           Type: S.Number,
           MemberId: S.optional(__S(48, __c3, 0)),
-          ReportItemKeyList: S.optional(__S(10961, __c685, 1)),
-          ReportTaskIdList: S.optional(__S(10963, __c685, 3)),
+          ReportItemKeyList: S.optional(__S(10977, __c686, 1)),
+          ReportTaskIdList: S.optional(__S(10979, __c686, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "DescribeTaskLogURL" })),
       ).annotate({ identifier: "DescribeTaskLogURLRequest" });
@@ -52291,17 +52417,17 @@ function __c685(j: number): any {
         }),
       ).annotate({ identifier: "TaskLogURL" });
     case 6:
-      return S.Array(__S(10965, __c685, 5));
+      return S.Array(__S(10981, __c686, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(10966, __c685, 6)),
+          Data: S.optional(__S(10982, __c686, 6)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskLogURLResponse" });
   }
 }
-function __c686(j: number): any {
+function __c687(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52328,7 +52454,7 @@ function __c686(j: number): any {
       ).annotate({ identifier: "DescribeTaskPredictCostQuotaResponse" });
   }
 }
-function __c687(j: number): any {
+function __c688(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52355,18 +52481,18 @@ function __c687(j: number): any {
         }),
       ).annotate({ identifier: "TcrRegistry" });
     case 2:
-      return S.Array(__S(10993, __c687, 1));
+      return S.Array(__S(11009, __c688, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Registries: S.optional(__S(10994, __c687, 2)),
+          Registries: S.optional(__S(11010, __c688, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTCRInstanceListResponse" });
   }
 }
-function __c688(j: number): any {
+function __c689(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52392,7 +52518,7 @@ function __c688(j: number): any {
       ).annotate({ identifier: "DescribeTopAttackInfoResponse" });
   }
 }
-function __c689(j: number): any {
+function __c690(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52416,20 +52542,20 @@ function __c689(j: number): any {
         }),
       ).annotate({ identifier: "NodeInfo" });
     case 2:
-      return S.Array(__S(11025, __c689, 1));
+      return S.Array(__S(11041, __c690, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Date: S.optional(S.NullOr(S.String)),
-          NodeInfo: S.optional(S.NullOr(__S(11026, __c689, 2))),
+          NodeInfo: S.optional(S.NullOr(__S(11042, __c690, 2))),
         }),
       ).annotate({ identifier: "BehaviorInfo" });
     case 4:
-      return S.Array(__S(11027, __c689, 3));
+      return S.Array(__S(11043, __c690, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          BehaviorInfo: S.optional(S.NullOr(__S(11028, __c689, 4))),
+          BehaviorInfo: S.optional(S.NullOr(__S(11044, __c690, 4))),
           AbnormalCount: S.optional(S.NullOr(S.Number)),
           IsAccess: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -52437,13 +52563,13 @@ function __c689(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(11029, __c689, 5))),
+          Data: S.optional(S.NullOr(__S(11045, __c690, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUebaBehaviorSummaryResponse" });
   }
 }
-function __c690(j: number): any {
+function __c691(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52466,7 +52592,7 @@ function __c690(j: number): any {
           EventType: S.optional(S.Number),
           Content: S.optional(S.String),
           Filters: S.optional(__S(2897, __c181, 1)),
-          StatisticalFilter: S.optional(__S(11041, __c690, 1)),
+          StatisticalFilter: S.optional(__S(11057, __c691, 1)),
         }),
       ).annotate({ identifier: "UebaEventContent" });
     case 3:
@@ -52475,7 +52601,7 @@ function __c690(j: number): any {
           RuleName: S.optional(S.String),
           UserType: S.optional(S.Number),
           TimeInterval: S.optional(S.Number),
-          EventContent: S.optional(__S(11042, __c690, 2)),
+          EventContent: S.optional(__S(11058, __c691, 2)),
           AlertName: S.optional(S.String),
           AlterLevel: S.optional(S.Number),
           Operator: S.optional(__S(48, __c3, 0)),
@@ -52499,24 +52625,24 @@ function __c690(j: number): any {
           MemberID: S.optional(S.String),
           Uin: S.optional(S.String),
           Nickname: S.optional(S.String),
-          CustomRuleDetail: S.optional(__S(11043, __c690, 3)),
+          CustomRuleDetail: S.optional(__S(11059, __c691, 3)),
           CloudType: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UebaRule" });
     case 5:
-      return S.Array(__S(11044, __c690, 4));
+      return S.Array(__S(11060, __c691, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(11045, __c690, 5)),
+          Data: S.optional(__S(11061, __c691, 5)),
           AlterType: S.optional(__S(2673, __c167, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUebaRuleResponse" });
   }
 }
-function __c691(j: number): any {
+function __c692(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52537,7 +52663,7 @@ function __c691(j: number): any {
         }),
       ).annotate({ identifier: "UebaUserSummaryElement" });
     case 2:
-      return S.Array(__S(11057, __c691, 1));
+      return S.Array(__S(11073, __c692, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -52546,19 +52672,19 @@ function __c691(j: number): any {
           UserCount: S.optional(S.NullOr(S.Number)),
           SubUserCount: S.optional(S.NullOr(S.Number)),
           CustomUserCount: S.optional(S.NullOr(S.Number)),
-          Element: S.optional(S.NullOr(__S(11058, __c691, 2))),
+          Element: S.optional(S.NullOr(__S(11074, __c692, 2))),
         }),
       ).annotate({ identifier: "UebaUserSummary" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(11059, __c691, 3))),
+          Data: S.optional(S.NullOr(__S(11075, __c692, 3))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUebaUserSummaryResponse" });
   }
 }
-function __c692(j: number): any {
+function __c693(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52584,11 +52710,11 @@ function __c692(j: number): any {
         }),
       ).annotate({ identifier: "UserAKInfo" });
     case 2:
-      return S.Array(__S(11073, __c692, 1));
+      return S.Array(__S(11089, __c693, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11074, __c692, 2)),
+          List: S.optional(__S(11090, __c693, 2)),
           SelectedAKNum: S.optional(S.Number),
           Count: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -52596,7 +52722,7 @@ function __c692(j: number): any {
       ).annotate({ identifier: "DescribeUserAKInfoListResponse" });
   }
 }
-function __c693(j: number): any {
+function __c694(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52627,18 +52753,39 @@ function __c693(j: number): any {
         }),
       ).annotate({ identifier: "UserCallRecord" });
     case 2:
-      return S.Array(__S(11089, __c693, 1));
+      return S.Array(__S(11105, __c694, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11090, __c693, 2)),
+          Data: S.optional(__S(11106, __c694, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUserCallRecordResponse" });
   }
 }
-function __c694(j: number): any {
+function __c695(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FromId: S.Number,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          OperationSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateDspmIdentifyComplianceGroupCopy",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDspmIdentifyComplianceGroupCopyRequest" });
+  }
+}
+function __c696(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52666,11 +52813,11 @@ function __c694(j: number): any {
         }),
       ).annotate({ identifier: "UserCSPMInfo" });
     case 2:
-      return S.Array(__S(11105, __c694, 1));
+      return S.Array(__S(11137, __c696, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11106, __c694, 2)),
+          List: S.optional(__S(11138, __c696, 2)),
           SelectedCSPMNum: S.optional(S.Number),
           Count: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -52678,28 +52825,7 @@ function __c694(j: number): any {
       ).annotate({ identifier: "DescribeUserCSPMInfoListResponse" });
   }
 }
-function __c695(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FromId: S.Number,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Name: S.optional(S.String),
-          Description: S.optional(S.String),
-          OperationSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateDspmIdentifyComplianceGroupCopy",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDspmIdentifyComplianceGroupCopyRequest" });
-  }
-}
-function __c696(j: number): any {
+function __c697(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52730,11 +52856,11 @@ function __c696(j: number): any {
         }),
       ).annotate({ identifier: "UserDspmInfo" });
     case 2:
-      return S.Array(__S(11137, __c696, 1));
+      return S.Array(__S(11153, __c697, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11138, __c696, 2)),
+          List: S.optional(__S(11154, __c697, 2)),
           SelectedAssetNum: S.optional(S.Number),
           Count: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -52742,7 +52868,7 @@ function __c696(j: number): any {
       ).annotate({ identifier: "DescribeUserDspmInfoListResponse" });
   }
 }
-function __c697(j: number): any {
+function __c698(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52770,13 +52896,13 @@ function __c697(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          UserInfo: S.optional(__S(11153, __c697, 1)),
+          UserInfo: S.optional(__S(11169, __c698, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUserInfoResponse" });
   }
 }
-function __c698(j: number): any {
+function __c699(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52796,7 +52922,7 @@ function __c698(j: number): any {
       ).annotate({ identifier: "DescribeVdbAndPocInfoResponse" });
   }
 }
-function __c699(j: number): any {
+function __c700(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52821,7 +52947,7 @@ function __c699(j: number): any {
       ).annotate({ identifier: "DescribeVoucherEligibilityResponse" });
   }
 }
-function __c700(j: number): any {
+function __c701(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52852,11 +52978,11 @@ function __c700(j: number): any {
         }),
       ).annotate({ identifier: "Vpc" });
     case 2:
-      return S.Array(__S(11201, __c700, 1));
+      return S.Array(__S(11217, __c701, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11202, __c700, 2)),
+          Data: S.optional(__S(11218, __c701, 2)),
           TotalCount: S.optional(S.Number),
           VpcList: S.optional(__S(2673, __c167, 1)),
           RegionList: S.optional(__S(2673, __c167, 1)),
@@ -52866,7 +52992,7 @@ function __c700(j: number): any {
       ).annotate({ identifier: "DescribeVpcAssetsResponse" });
   }
 }
-function __c701(j: number): any {
+function __c702(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52889,14 +53015,14 @@ function __c701(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11234, __c702, 2)),
+          List: S.optional(__S(11250, __c703, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulComponentRelateHostResponse" });
   }
 }
-function __c702(j: number): any {
+function __c703(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52917,7 +53043,7 @@ function __c702(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          HostInfo: S.optional(__S(11232, __c702, 0)),
+          HostInfo: S.optional(__S(11248, __c703, 0)),
           EffectVersion: S.optional(S.String),
           Path: S.optional(S.String),
           ProcessID: S.optional(S.String),
@@ -52926,10 +53052,10 @@ function __c702(j: number): any {
         }),
       ).annotate({ identifier: "HostVulComponent" });
     case 2:
-      return S.Array(__S(11233, __c702, 1));
+      return S.Array(__S(11249, __c703, 1));
   }
 }
-function __c703(j: number): any {
+function __c704(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52974,7 +53100,7 @@ function __c703(j: number): any {
         }),
       ).annotate({ identifier: "VulFixableMachineItem" });
     case 2:
-      return S.Array(__S(11249, __c703, 1));
+      return S.Array(__S(11265, __c704, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -52987,21 +53113,21 @@ function __c703(j: number): any {
         }),
       ).annotate({ identifier: "VulFixSummaryItem" });
     case 4:
-      return S.Array(__S(11251, __c703, 3));
+      return S.Array(__S(11267, __c704, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11250, __c703, 2)),
+          Data: S.optional(__S(11266, __c704, 2)),
           TotalCount: S.optional(S.Number),
           FixableCount: S.optional(S.Number),
           NotFixableCount: S.optional(S.Number),
-          VulSummary: S.optional(__S(11252, __c703, 4)),
+          VulSummary: S.optional(__S(11268, __c704, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulFixableMachineListResponse" });
   }
 }
-function __c704(j: number): any {
+function __c705(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53030,7 +53156,7 @@ function __c704(j: number): any {
         }),
       ).annotate({ identifier: "ComponentDetailItem" });
     case 2:
-      return S.Array(__S(11265, __c704, 1));
+      return S.Array(__S(11281, __c705, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -53042,14 +53168,14 @@ function __c704(j: number): any {
           MachineName: S.optional(S.String),
           PublicIp: S.optional(S.NullOr(S.String)),
           PrivateIp: S.optional(S.String),
-          ComponentDetails: S.optional(__S(11266, __c704, 2)),
+          ComponentDetails: S.optional(__S(11282, __c705, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulFixedHostDetailResponse" });
   }
 }
-function __c705(j: number): any {
+function __c706(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53084,64 +53210,15 @@ function __c705(j: number): any {
         }),
       ).annotate({ identifier: "VulFixedItem" });
     case 2:
-      return S.Array(__S(11281, __c705, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(11282, __c705, 2)),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeVulFixedListResponse" });
-  }
-}
-function __c706(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          VulIds: __S(9392, __c587, 0),
-          InstanceIds: __S(48, __c3, 0),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "DescribeVulFixRecommendList",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeVulFixRecommendListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VulId: S.optional(S.Number),
-          VulName: S.optional(S.String),
-          CveId: S.optional(S.String),
-          IsCurrent: S.optional(S.Boolean),
-          AffectedHostCount: S.optional(S.Number),
-          AffectedComponentCount: S.optional(S.Number),
-          InstanceIds: S.optional(__S(48, __c3, 0)),
-          Components: S.optional(__S(48, __c3, 0)),
-          NeedReboot: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VulFixRecommendItem" });
-    case 2:
       return S.Array(__S(11297, __c706, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Data: S.optional(__S(11298, __c706, 2)),
           TotalCount: S.optional(S.Number),
-          RecommendCount: S.optional(S.Number),
-          BaseComponents: S.optional(__S(48, __c3, 0)),
-          AllVulIds: S.optional(__S(9392, __c587, 0)),
-          Truncated: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeVulFixRecommendListResponse" });
+      ).annotate({ identifier: "DescribeVulFixedListResponse" });
   }
 }
 function __c707(j: number): any {
@@ -53241,6 +53318,55 @@ function __c710(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          VulIds: __S(9392, __c587, 0),
+          InstanceIds: __S(48, __c3, 0),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "DescribeVulFixRecommendList",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeVulFixRecommendListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VulId: S.optional(S.Number),
+          VulName: S.optional(S.String),
+          CveId: S.optional(S.String),
+          IsCurrent: S.optional(S.Boolean),
+          AffectedHostCount: S.optional(S.Number),
+          AffectedComponentCount: S.optional(S.Number),
+          InstanceIds: S.optional(__S(48, __c3, 0)),
+          Components: S.optional(__S(48, __c3, 0)),
+          NeedReboot: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "VulFixRecommendItem" });
+    case 2:
+      return S.Array(__S(11361, __c710, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(11362, __c710, 2)),
+          TotalCount: S.optional(S.Number),
+          RecommendCount: S.optional(S.Number),
+          BaseComponents: S.optional(__S(48, __c3, 0)),
+          AllVulIds: S.optional(__S(9392, __c587, 0)),
+          Truncated: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeVulFixRecommendListResponse" });
+  }
+}
+function __c711(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           TaskId: S.Number,
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -53282,7 +53408,7 @@ function __c710(j: number): any {
         }),
       ).annotate({ identifier: "VulFixTaskDetailItem" });
     case 2:
-      return S.Array(__S(11361, __c710, 1));
+      return S.Array(__S(11377, __c711, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -53296,7 +53422,7 @@ function __c710(j: number): any {
         }),
       ).annotate({ identifier: "VulFixStatusItem" });
     case 4:
-      return S.Array(__S(11363, __c710, 3));
+      return S.Array(__S(11379, __c711, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -53314,21 +53440,21 @@ function __c710(j: number): any {
           VulNames: S.optional(__S(48, __c3, 0)),
           StartTime: S.optional(S.String),
           EndTime: S.optional(S.String),
-          VulFixStatusList: S.optional(__S(11364, __c710, 4)),
+          VulFixStatusList: S.optional(__S(11380, __c711, 4)),
         }),
       ).annotate({ identifier: "VulFixTaskInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11362, __c710, 2)),
+          Data: S.optional(__S(11378, __c711, 2)),
           TotalCount: S.optional(S.Number),
-          TaskInfo: S.optional(__S(11365, __c710, 5)),
+          TaskInfo: S.optional(__S(11381, __c711, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulFixTaskDetailResponse" });
   }
 }
-function __c711(j: number): any {
+function __c712(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53368,18 +53494,18 @@ function __c711(j: number): any {
         }),
       ).annotate({ identifier: "VulFixTaskItem" });
     case 2:
-      return S.Array(__S(11377, __c711, 1));
+      return S.Array(__S(11393, __c712, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11378, __c711, 2)),
+          Data: S.optional(__S(11394, __c712, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulFixTaskListResponse" });
   }
 }
-function __c712(j: number): any {
+function __c713(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53399,13 +53525,13 @@ function __c712(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11234, __c702, 2)),
+          List: S.optional(__S(11250, __c703, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulHostRelateComponentResponse" });
   }
 }
-function __c713(j: number): any {
+function __c714(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53437,18 +53563,18 @@ function __c713(j: number): any {
         }),
       ).annotate({ identifier: "VulWhitelist" });
     case 2:
-      return S.Array(__S(11409, __c713, 1));
+      return S.Array(__S(11425, __c714, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11410, __c713, 2)),
+          List: S.optional(__S(11426, __c714, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulIgnoreRuleListResponse" });
   }
 }
-function __c714(j: number): any {
+function __c715(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53468,14 +53594,14 @@ function __c714(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11425, __c714, 1)),
+          List: S.optional(__S(11441, __c715, 1)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulItemListResponse" });
   }
 }
-function __c715(j: number): any {
+function __c716(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53494,7 +53620,7 @@ function __c715(j: number): any {
       ).annotate({ identifier: "DescribeVulLabelListResponse" });
   }
 }
-function __c716(j: number): any {
+function __c717(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53540,12 +53666,12 @@ function __c716(j: number): any {
         }),
       ).annotate({ identifier: "VULBaseInfo" });
     case 2:
-      return S.Array(__S(11457, __c716, 1));
+      return S.Array(__S(11473, __c717, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(11458, __c716, 2)),
+          Data: S.optional(__S(11474, __c717, 2)),
           VULTypeLists: S.optional(__S(2673, __c167, 1)),
           RiskLevels: S.optional(__S(2673, __c167, 1)),
           Tags: S.optional(__S(2673, __c167, 1)),
@@ -53557,7 +53683,7 @@ function __c716(j: number): any {
       ).annotate({ identifier: "DescribeVULListResponse" });
   }
 }
-function __c717(j: number): any {
+function __c718(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53595,16 +53721,16 @@ function __c717(j: number): any {
           References: S.optional(S.String),
           CVSS: S.optional(S.String),
           AttackHeat: S.optional(S.String),
-          ServiceSupport: S.optional(__S(11489, __c718, 1)),
+          ServiceSupport: S.optional(__S(11505, __c719, 1)),
           RecentScanTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "VULRiskAdvanceCFGList" });
     case 2:
-      return S.Array(__S(11473, __c717, 1));
+      return S.Array(__S(11489, __c718, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11474, __c717, 2)),
+          Data: S.optional(__S(11490, __c718, 2)),
           TotalCount: S.optional(S.Number),
           RiskLevelLists: S.optional(__S(2673, __c167, 1)),
           VULTypeLists: S.optional(__S(2673, __c167, 1)),
@@ -53615,7 +53741,7 @@ function __c717(j: number): any {
       ).annotate({ identifier: "DescribeVULRiskAdvanceCFGListResponse" });
   }
 }
-function __c718(j: number): any {
+function __c719(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53627,10 +53753,10 @@ function __c718(j: number): any {
         }),
       ).annotate({ identifier: "ServiceSupport" });
     case 1:
-      return S.Array(__S(11488, __c718, 0));
+      return S.Array(__S(11504, __c719, 0));
   }
 }
-function __c719(j: number): any {
+function __c720(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53653,7 +53779,7 @@ function __c719(j: number): any {
         }),
       ).annotate({ identifier: "VulTrend" });
     case 2:
-      return S.Array(__S(11505, __c719, 1));
+      return S.Array(__S(11521, __c720, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -53662,22 +53788,22 @@ function __c719(j: number): any {
         }),
       ).annotate({ identifier: "VulImpactComponentInfo" });
     case 4:
-      return S.Array(__S(11507, __c719, 3));
+      return S.Array(__S(11523, __c720, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           Fix: S.optional(S.String),
           References: S.optional(S.String),
           Describe: S.optional(S.String),
-          ImpactComponent: S.optional(__S(11508, __c719, 4)),
+          ImpactComponent: S.optional(__S(11524, __c720, 4)),
         }),
       ).annotate({ identifier: "VULRiskInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ServiceSupport: S.optional(__S(11489, __c718, 1)),
-          VulTrend: S.optional(__S(11506, __c719, 2)),
-          VulData: S.optional(__S(11509, __c719, 5)),
+          ServiceSupport: S.optional(__S(11505, __c719, 1)),
+          VulTrend: S.optional(__S(11522, __c720, 2)),
+          VulData: S.optional(__S(11525, __c720, 5)),
           QuestionId: S.optional(S.String),
           SessionId: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -53685,7 +53811,25 @@ function __c719(j: number): any {
       ).annotate({ identifier: "DescribeVULRiskDetailResponse" });
   }
 }
-function __c720(j: number): any {
+function __c721(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Filter: S.optional(__S(2912, __c182, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateDspmIdentifyInfoListExportJob",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDspmIdentifyInfoListExportJobRequest" });
+  }
+}
+function __c722(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53726,36 +53870,18 @@ function __c720(j: number): any {
         }),
       ).annotate({ identifier: "VulRiskItem" });
     case 2:
-      return S.Array(__S(11521, __c720, 1));
+      return S.Array(__S(11553, __c722, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          VulRiskList: S.optional(__S(11522, __c720, 2)),
+          VulRiskList: S.optional(__S(11554, __c722, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulRiskListResponse" });
   }
 }
-function __c721(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Filter: S.optional(__S(2912, __c182, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateDspmIdentifyInfoListExportJob",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDspmIdentifyInfoListExportJobRequest" });
-  }
-}
-function __c722(j: number): any {
+function __c723(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53780,17 +53906,17 @@ function __c722(j: number): any {
         }),
       ).annotate({ identifier: "VulComponentSummary" });
     case 2:
-      return S.Array(__S(11553, __c722, 1));
+      return S.Array(__S(11569, __c723, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11554, __c722, 2)),
+          List: S.optional(__S(11570, __c723, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulRiskRelateComponentResponse" });
   }
 }
-function __c723(j: number): any {
+function __c724(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53828,18 +53954,18 @@ function __c723(j: number): any {
         }),
       ).annotate({ identifier: "VulHostBriefInfo" });
     case 2:
-      return S.Array(__S(11569, __c723, 1));
+      return S.Array(__S(11585, __c724, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11570, __c723, 2)),
+          List: S.optional(__S(11586, __c724, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulRiskRelateHostResponse" });
   }
 }
-function __c724(j: number): any {
+function __c725(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53874,7 +54000,7 @@ function __c724(j: number): any {
       ).annotate({ identifier: "DescribeVulScanPeriodicResponse" });
   }
 }
-function __c725(j: number): any {
+function __c726(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53909,11 +54035,11 @@ function __c725(j: number): any {
         }),
       ).annotate({ identifier: "VulScanTaskDetail" });
     case 2:
-      return S.Array(__S(11601, __c725, 1));
+      return S.Array(__S(11617, __c726, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11602, __c725, 2)),
+          List: S.optional(__S(11618, __c726, 2)),
           Total: S.optional(S.Number),
           Vuls: S.optional(S.Number),
           Scanned: S.optional(S.Number),
@@ -53931,7 +54057,7 @@ function __c725(j: number): any {
       ).annotate({ identifier: "DescribeVulScanTaskDetailResponse" });
   }
 }
-function __c726(j: number): any {
+function __c727(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53969,18 +54095,18 @@ function __c726(j: number): any {
         }),
       ).annotate({ identifier: "VulScanTask" });
     case 2:
-      return S.Array(__S(11617, __c726, 1));
+      return S.Array(__S(11633, __c727, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(11618, __c726, 2)),
+          List: S.optional(__S(11634, __c727, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVulScanTaskListResponse" });
   }
 }
-function __c727(j: number): any {
+function __c728(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54035,12 +54161,12 @@ function __c727(j: number): any {
         }),
       ).annotate({ identifier: "VULViewVULRiskData" });
     case 2:
-      return S.Array(__S(11633, __c727, 1));
+      return S.Array(__S(11649, __c728, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Data: S.optional(__S(11634, __c727, 2)),
+          Data: S.optional(__S(11650, __c728, 2)),
           LevelLists: S.optional(__S(2673, __c167, 1)),
           FromLists: S.optional(__S(2673, __c167, 1)),
           VULTypeLists: S.optional(__S(2673, __c167, 1)),
@@ -54050,7 +54176,7 @@ function __c727(j: number): any {
       ).annotate({ identifier: "DescribeVulViewVulRiskListResponse" });
   }
 }
-function __c728(j: number): any {
+function __c729(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54074,36 +54200,36 @@ function __c728(j: number): any {
         }),
       ).annotate({ identifier: "WebhookReceiverBrief" });
     case 2:
-      return S.Array(__S(11649, __c728, 1));
+      return S.Array(__S(11665, __c729, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.Number),
           Name: S.optional(S.String),
           Status: S.optional(S.String),
-          NotifyItems: S.optional(__S(11665, __c729, 1)),
+          NotifyItems: S.optional(__S(11681, __c730, 1)),
           MemberId: S.optional(__S(48, __c3, 0)),
-          AssetScope: S.optional(__S(11666, __c729, 2)),
+          AssetScope: S.optional(__S(11682, __c730, 2)),
           ReceiveFormat: S.optional(S.String),
           MsgLanguage: S.optional(S.String),
           CustomFields: S.optional(__S(2193, __c137, 1)),
           ReceiverIDList: S.optional(__S(9392, __c587, 0)),
-          ReceiverList: S.optional(__S(11650, __c728, 2)),
+          ReceiverList: S.optional(__S(11666, __c729, 2)),
         }),
       ).annotate({ identifier: "WebhookPolicy" });
     case 4:
-      return S.Array(__S(11651, __c728, 3));
+      return S.Array(__S(11667, __c729, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11652, __c728, 4)),
+          Data: S.optional(__S(11668, __c729, 4)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeWebhookPolicyListResponse" });
   }
 }
-function __c729(j: number): any {
+function __c730(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54116,7 +54242,7 @@ function __c729(j: number): any {
         }),
       ).annotate({ identifier: "WebhookNotifyItem" });
     case 1:
-      return S.Array(__S(11664, __c729, 0));
+      return S.Array(__S(11680, __c730, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -54130,7 +54256,7 @@ function __c729(j: number): any {
       ).annotate({ identifier: "WebhookAssetScope" });
   }
 }
-function __c730(j: number): any {
+function __c731(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54164,18 +54290,18 @@ function __c730(j: number): any {
         }),
       ).annotate({ identifier: "WebhookReceiver" });
     case 2:
-      return S.Array(__S(11681, __c730, 1));
+      return S.Array(__S(11697, __c731, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(11682, __c730, 2)),
+          Data: S.optional(__S(11698, __c731, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeWebhookReceiverListResponse" });
   }
 }
-function __c731(j: number): any {
+function __c732(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54184,20 +54310,6 @@ function __c731(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "DisableAISchedule" })),
       ).annotate({ identifier: "DisableAIScheduleRequest" });
-  }
-}
-function __c732(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          TaskId: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "DownloadDspmExportLog" }),
-        ),
-      ).annotate({ identifier: "DownloadDspmExportLogRequest" });
   }
 }
 function __c733(j: number): any {
@@ -54235,13 +54347,27 @@ function __c734(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          TaskId: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "DownloadDspmExportLog" }),
+        ),
+      ).annotate({ identifier: "DownloadDspmExportLogRequest" });
+  }
+}
+function __c735(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ScheduleId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "EnableAISchedule" })),
       ).annotate({ identifier: "EnableAIScheduleRequest" });
   }
 }
-function __c735(j: number): any {
+function __c736(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54260,7 +54386,7 @@ function __c735(j: number): any {
       ).annotate({ identifier: "ExportClientSettingHostListRequest" });
   }
 }
-function __c736(j: number): any {
+function __c737(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54279,7 +54405,7 @@ function __c736(j: number): any {
       ).annotate({ identifier: "ExportCSIPMalwareScanTaskDetailRequest" });
   }
 }
-function __c737(j: number): any {
+function __c738(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54294,7 +54420,7 @@ function __c737(j: number): any {
       ).annotate({ identifier: "ExportEDRRulesRequest" });
   }
 }
-function __c738(j: number): any {
+function __c739(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54315,7 +54441,7 @@ function __c738(j: number): any {
       ).annotate({ identifier: "ExportTasksResponse" });
   }
 }
-function __c739(j: number): any {
+function __c740(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54329,7 +54455,7 @@ function __c739(j: number): any {
       ).annotate({ identifier: "InstallClusterAgentRequest" });
   }
 }
-function __c740(j: number): any {
+function __c741(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54343,7 +54469,7 @@ function __c740(j: number): any {
       ).annotate({ identifier: "InstallKeySandboxSkillRequest" });
   }
 }
-function __c741(j: number): any {
+function __c742(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54357,7 +54483,7 @@ function __c741(j: number): any {
       ).annotate({ identifier: "InstallSandboxPluginRequest" });
   }
 }
-function __c742(j: number): any {
+function __c743(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54373,24 +54499,6 @@ function __c742(j: number): any {
           T.Action({ service: "csip", version: "2022-11-21", action: "ModifyAgentConfigSetting" }),
         ),
       ).annotate({ identifier: "ModifyAgentConfigSettingRequest" });
-  }
-}
-function __c743(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          CustomPolicy: S.optional(__S(1792, __c112, 0)),
-          AdvanceModeQuuids: S.optional(__S(48, __c3, 0)),
-          CustomModeQuuids: S.optional(__S(48, __c3, 0)),
-          EnhanceLogMode: S.optional(S.Number),
-          MalwarePocMode: S.optional(S.Number),
-          ReportSourcePort: S.optional(S.Number),
-          LogCollectSettings: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyAgentRunMode" })),
-      ).annotate({ identifier: "ModifyAgentRunModeRequest" });
   }
 }
 function __c744(j: number): any {
@@ -54419,6 +54527,24 @@ function __c745(j: number): any {
         S.Struct({
           MemberId: S.optional(__S(48, __c3, 0)),
           CustomPolicy: S.optional(__S(1792, __c112, 0)),
+          AdvanceModeQuuids: S.optional(__S(48, __c3, 0)),
+          CustomModeQuuids: S.optional(__S(48, __c3, 0)),
+          EnhanceLogMode: S.optional(S.Number),
+          MalwarePocMode: S.optional(S.Number),
+          ReportSourcePort: S.optional(S.Number),
+          LogCollectSettings: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyAgentRunMode" })),
+      ).annotate({ identifier: "ModifyAgentRunModeRequest" });
+  }
+}
+function __c746(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          CustomPolicy: S.optional(__S(1792, __c112, 0)),
           AdvanceModeInstanceIDs: S.optional(__S(48, __c3, 0)),
           CustomModeInstanceIDs: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -54428,7 +54554,7 @@ function __c745(j: number): any {
       ).annotate({ identifier: "ModifyAgentRunPolicyRequest" });
   }
 }
-function __c746(j: number): any {
+function __c747(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54453,7 +54579,7 @@ function __c746(j: number): any {
       ).annotate({ identifier: "ModifyAILinkSettingRequest" });
   }
 }
-function __c747(j: number): any {
+function __c748(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54471,7 +54597,7 @@ function __c747(j: number): any {
       ).annotate({ identifier: "ModifyAIScheduleRequest" });
   }
 }
-function __c748(j: number): any {
+function __c749(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54481,11 +54607,11 @@ function __c748(j: number): any {
         }),
       ).annotate({ identifier: "CosAlarmRiskIdInfo" });
     case 1:
-      return S.Array(__S(11968, __c748, 0));
+      return S.Array(__S(11984, __c749, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AlarmRiskIdSet: __S(11969, __c748, 1),
+          AlarmRiskIdSet: __S(11985, __c749, 1),
           AlarmRiskType: S.Number,
           HandleStatus: S.Number,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -54495,7 +54621,7 @@ function __c748(j: number): any {
       ).annotate({ identifier: "ModifyAlarmRiskStatusRequest" });
   }
 }
-function __c749(j: number): any {
+function __c750(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54510,7 +54636,7 @@ function __c749(j: number): any {
       ).annotate({ identifier: "ModifyAssetCoreAttributeRequest" });
   }
 }
-function __c750(j: number): any {
+function __c751(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54525,7 +54651,7 @@ function __c750(j: number): any {
       ).annotate({ identifier: "ModifyAssetFilterViewRequest" });
   }
 }
-function __c751(j: number): any {
+function __c752(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54552,7 +54678,7 @@ function __c751(j: number): any {
       ).annotate({ identifier: "ModifyAssetTagResponse" });
   }
 }
-function __c752(j: number): any {
+function __c753(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54566,7 +54692,7 @@ function __c752(j: number): any {
       ).annotate({ identifier: "ModifyAssetTagsRequest" });
   }
 }
-function __c753(j: number): any {
+function __c754(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(3744, __c234, 0));
@@ -54574,7 +54700,7 @@ function __c753(j: number): any {
       return S.suspend(() =>
         S.Struct({
           MemberId: S.optional(__S(48, __c3, 0)),
-          Assets: S.optional(__S(12048, __c753, 0)),
+          Assets: S.optional(__S(12064, __c754, 0)),
           TagIDs: S.optional(__S(48, __c3, 0)),
           OperationType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -54586,19 +54712,6 @@ function __c753(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ModifyAssetTagsByAssetInfoRequest" });
-  }
-}
-function __c754(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Mode: S.String,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Ttl: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyBanMode" })),
-      ).annotate({ identifier: "ModifyBanModeRequest" });
   }
 }
 function __c755(j: number): any {
@@ -54633,6 +54746,19 @@ function __c756(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Mode: S.String,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Ttl: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyBanMode" })),
+      ).annotate({ identifier: "ModifyBanModeRequest" });
+  }
+}
+function __c757(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ItemID: S.Number,
           ScopeType: S.String,
           Remark: S.String,
@@ -54651,7 +54777,7 @@ function __c756(j: number): any {
       ).annotate({ identifier: "ModifyBaselineIgnorePolicyRequest" });
   }
 }
-function __c757(j: number): any {
+function __c758(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54665,7 +54791,7 @@ function __c757(j: number): any {
       ).annotate({ identifier: "ModifyBaselinePolicyRequest" });
   }
 }
-function __c758(j: number): any {
+function __c759(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54685,7 +54811,7 @@ function __c758(j: number): any {
       ).annotate({ identifier: "ModifyBaselinePolicyEnableRequest" });
   }
 }
-function __c759(j: number): any {
+function __c760(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54699,7 +54825,7 @@ function __c759(j: number): any {
       ).annotate({ identifier: "ModifyBaselineSyncConfRequest" });
   }
 }
-function __c760(j: number): any {
+function __c761(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54717,7 +54843,7 @@ function __c760(j: number): any {
       ).annotate({ identifier: "ModifyBaselineUserOtherConfRequest" });
   }
 }
-function __c761(j: number): any {
+function __c762(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54735,7 +54861,7 @@ function __c761(j: number): any {
       ).annotate({ identifier: "ModifyBaselineUserWeakPasswordConfRequest" });
   }
 }
-function __c762(j: number): any {
+function __c763(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54756,7 +54882,7 @@ function __c762(j: number): any {
       ).annotate({ identifier: "ModifyBruteAttackBanStatusRequest" });
   }
 }
-function __c763(j: number): any {
+function __c764(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54766,11 +54892,11 @@ function __c763(j: number): any {
         }),
       ).annotate({ identifier: "BruteAttackRule" });
     case 1:
-      return S.Array(__S(12208, __c763, 0));
+      return S.Array(__S(12224, __c764, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Rules: __S(12209, __c763, 1),
+          Rules: __S(12225, __c764, 1),
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -54779,7 +54905,7 @@ function __c763(j: number): any {
       ).annotate({ identifier: "ModifyBruteAttackRulesRequest" });
   }
 }
-function __c764(j: number): any {
+function __c765(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54798,23 +54924,6 @@ function __c764(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ModifyClusterAuditLogStatusRequest" });
-  }
-}
-function __c765(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DefendStatus: S.Boolean,
-          UnbindHostLicense: S.optional(S.Boolean),
-          OperatedMemberId: S.optional(__S(48, __c3, 0)),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          ClusterCaMD5List: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyClusterDefendStatus" }),
-        ),
-      ).annotate({ identifier: "ModifyClusterDefendStatusRequest" });
   }
 }
 function __c766(j: number): any {
@@ -54839,6 +54948,23 @@ function __c767(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          DefendStatus: S.Boolean,
+          UnbindHostLicense: S.optional(S.Boolean),
+          OperatedMemberId: S.optional(__S(48, __c3, 0)),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          ClusterCaMD5List: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyClusterDefendStatus" }),
+        ),
+      ).annotate({ identifier: "ModifyClusterDefendStatusRequest" });
+  }
+}
+function __c768(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           BucketNameSet: __S(48, __c3, 0),
           MonitorStatus: S.Number,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -54852,7 +54978,7 @@ function __c767(j: number): any {
       ).annotate({ identifier: "ModifyCosAuditBucketMonitorStatusRequest" });
   }
 }
-function __c768(j: number): any {
+function __c769(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54871,7 +54997,7 @@ function __c768(j: number): any {
       ).annotate({ identifier: "ModifyCosAuditMonitorAccountRequest" });
   }
 }
-function __c769(j: number): any {
+function __c770(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54890,7 +55016,7 @@ function __c769(j: number): any {
       ).annotate({ identifier: "ModifyCosAuditObjectIdentifyStatusRequest" });
   }
 }
-function __c770(j: number): any {
+function __c771(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54919,7 +55045,7 @@ function __c770(j: number): any {
       ).annotate({ identifier: "ModifyCosAuditObjectSampleRateResponse" });
   }
 }
-function __c771(j: number): any {
+function __c772(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54931,7 +55057,7 @@ function __c771(j: number): any {
       ).annotate({ identifier: "ModifyCosMarkInfoRequest" });
   }
 }
-function __c772(j: number): any {
+function __c773(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54947,7 +55073,7 @@ function __c772(j: number): any {
       ).annotate({ identifier: "ModifyCSIPLicenseBindsRequest" });
   }
 }
-function __c773(j: number): any {
+function __c774(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54961,7 +55087,7 @@ function __c773(j: number): any {
       ).annotate({ identifier: "ModifyCSIPLicenseUnBindsRequest" });
   }
 }
-function __c774(j: number): any {
+function __c775(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54971,20 +55097,20 @@ function __c774(j: number): any {
         }),
       ).annotate({ identifier: "LicenseUnbindFailedItem" });
     case 1:
-      return S.Array(__S(12384, __c774, 0));
+      return S.Array(__S(12400, __c775, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
           SuccessNum: S.optional(S.Number),
           FailedNum: S.optional(S.Number),
-          FailedList: S.optional(__S(12385, __c774, 1)),
+          FailedList: S.optional(__S(12401, __c775, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyCSIPLicenseUnBindsResponse" });
   }
 }
-function __c775(j: number): any {
+function __c776(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55005,7 +55131,7 @@ function __c775(j: number): any {
       ).annotate({ identifier: "ModifyCSIPRaspLicenseBindsRequest" });
   }
 }
-function __c776(j: number): any {
+function __c777(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55021,19 +55147,6 @@ function __c776(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ModifyCSIPRaspLicenseUnBindsRequest" });
-  }
-}
-function __c777(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AutoShardStatus: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyCspmShardConfig" }),
-        ),
-      ).annotate({ identifier: "ModifyCspmShardConfigRequest" });
   }
 }
 function __c778(j: number): any {
@@ -55055,6 +55168,19 @@ function __c779(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AutoShardStatus: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyCspmShardConfig" }),
+        ),
+      ).annotate({ identifier: "ModifyCspmShardConfigRequest" });
+  }
+}
+function __c780(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           SourceIp: S.optional(S.String),
           AssetId: S.optional(S.String),
           Region: S.optional(S.String),
@@ -55064,12 +55190,12 @@ function __c779(j: number): any {
         }),
       ).annotate({ identifier: "DspmAccessRecordId" });
     case 1:
-      return S.Array(__S(12464, __c779, 0));
+      return S.Array(__S(12480, __c780, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           MemberId: S.optional(__S(48, __c3, 0)),
-          Id: S.optional(__S(12465, __c779, 1)),
+          Id: S.optional(__S(12481, __c780, 1)),
           View: S.optional(S.String),
           Noted: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -55079,7 +55205,7 @@ function __c779(j: number): any {
       ).annotate({ identifier: "ModifyDspmAccessRecordRequest" });
   }
 }
-function __c780(j: number): any {
+function __c781(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55098,7 +55224,7 @@ function __c780(j: number): any {
       ).annotate({ identifier: "ModifyDspmApplyingIdentifyComplianceGroupRequest" });
   }
 }
-function __c781(j: number): any {
+function __c782(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55113,7 +55239,7 @@ function __c781(j: number): any {
       ).annotate({ identifier: "ModifyDspmApproveStatusRequest" });
   }
 }
-function __c782(j: number): any {
+function __c783(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55132,14 +55258,14 @@ function __c782(j: number): any {
       ).annotate({ identifier: "ModifyDspmAssetAccountRequest" });
   }
 }
-function __c783(j: number): any {
+function __c784(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AssetId: S.String,
           Account: S.String,
-          Privilege: S.optional(__S(9174, __c573, 6)),
+          Privilege: S.optional(__S(9158, __c572, 6)),
           Host: S.optional(S.String),
           RiskId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -55153,7 +55279,7 @@ function __c783(j: number): any {
       ).annotate({ identifier: "ModifyDspmAssetAccountPrivilegesRequest" });
   }
 }
-function __c784(j: number): any {
+function __c785(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55182,7 +55308,7 @@ function __c784(j: number): any {
       ).annotate({ identifier: "ModifyDspmAssetDataScanTaskResponse" });
   }
 }
-function __c785(j: number): any {
+function __c786(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55207,17 +55333,17 @@ function __c785(j: number): any {
         }),
       ).annotate({ identifier: "DspmAssetIdentifyTaskStatus" });
     case 2:
-      return S.Array(__S(12561, __c785, 1));
+      return S.Array(__S(12577, __c786, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataSet: S.optional(__S(12562, __c785, 2)),
+          DataSet: S.optional(__S(12578, __c786, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyDspmAssetDataScanTaskStatusResponse" });
   }
 }
-function __c786(j: number): any {
+function __c787(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55236,7 +55362,7 @@ function __c786(j: number): any {
       ).annotate({ identifier: "ModifyDspmAssetLogDeliverySwitchRequest" });
   }
 }
-function __c787(j: number): any {
+function __c788(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55248,11 +55374,11 @@ function __c787(j: number): any {
         }),
       ).annotate({ identifier: "DspmAssetInstance" });
     case 1:
-      return S.Array(__S(12592, __c787, 0));
+      return S.Array(__S(12608, __c788, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Instances: __S(12593, __c787, 1),
+          Instances: __S(12609, __c788, 1),
           MemberId: S.optional(__S(48, __c3, 0)),
           Enable: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -55264,29 +55390,6 @@ function __c787(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ModifyDspmAssetSecurityAnalysisSwitchRequest" });
-  }
-}
-function __c788(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AuditFilterStrategyId: S.Number,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Name: S.optional(S.String),
-          Description: S.optional(S.String),
-          Rule: S.optional(S.String),
-          IsEnabled: S.optional(S.Number),
-          Remark: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyDspmAuditFilterStrategy",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDspmAuditFilterStrategyRequest" });
   }
 }
 function __c789(j: number): any {
@@ -55324,6 +55427,29 @@ function __c790(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AuditFilterStrategyId: S.Number,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          Rule: S.optional(S.String),
+          IsEnabled: S.optional(S.Number),
+          Remark: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyDspmAuditFilterStrategy",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDspmAuditFilterStrategyRequest" });
+  }
+}
+function __c791(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           MemberId: S.optional(__S(48, __c3, 0)),
           BackupLogSaveTime: S.optional(S.Number),
           RestoreLogSaveTime: S.optional(S.Number),
@@ -55336,7 +55462,7 @@ function __c790(j: number): any {
       ).annotate({ identifier: "ModifyDspmBackupSettingRequest" });
   }
 }
-function __c791(j: number): any {
+function __c792(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55348,7 +55474,7 @@ function __c791(j: number): any {
           RouteInfo: __S(6592, __c412, 0),
           Username: S.String,
           Password: S.String.pipe(T.SensitiveValue({})),
-          LogDeliveryInfo: __S(12673, __c792, 1),
+          LogDeliveryInfo: __S(12689, __c793, 1),
           IsOverwrite: S.optional(S.Boolean),
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -55358,7 +55484,7 @@ function __c791(j: number): any {
       ).annotate({ identifier: "ModifyDspmCkafkaSaveRequest" });
   }
 }
-function __c792(j: number): any {
+function __c793(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55369,15 +55495,15 @@ function __c792(j: number): any {
         }),
       ).annotate({ identifier: "LogDeliveryInfo" });
     case 1:
-      return S.Array(__S(12672, __c792, 0));
+      return S.Array(__S(12688, __c793, 0));
   }
 }
-function __c793(j: number): any {
+function __c794(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          LogDeliveryInfo: __S(12673, __c792, 1),
+          LogDeliveryInfo: __S(12689, __c793, 1),
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -55386,12 +55512,12 @@ function __c793(j: number): any {
       ).annotate({ identifier: "ModifyDspmCkafkaStartRequest" });
   }
 }
-function __c794(j: number): any {
+function __c795(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          LogDeliveryInfo: __S(12673, __c792, 1),
+          LogDeliveryInfo: __S(12689, __c793, 1),
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -55400,7 +55526,7 @@ function __c794(j: number): any {
       ).annotate({ identifier: "ModifyDspmCkafkaStopRequest" });
   }
 }
-function __c795(j: number): any {
+function __c796(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55420,7 +55546,7 @@ function __c795(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyCategoryRequest" });
   }
 }
-function __c796(j: number): any {
+function __c797(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55442,7 +55568,7 @@ function __c796(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyComplianceGroupRequest" });
   }
 }
-function __c797(j: number): any {
+function __c798(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55462,7 +55588,7 @@ function __c797(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyComplianceGroupStatusRequest" });
   }
 }
-function __c798(j: number): any {
+function __c799(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55483,7 +55609,7 @@ function __c798(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyComplianceRuleLevelInfoRequest" });
   }
 }
-function __c799(j: number): any {
+function __c800(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55495,28 +55621,6 @@ function __c799(j: number): any {
           T.Action({ service: "csip", version: "2022-11-21", action: "ModifyDspmIdentifyInfo" }),
         ),
       ).annotate({ identifier: "ModifyDspmIdentifyInfoRequest" });
-  }
-}
-function __c800(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.Number,
-          Name: S.String,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Description: S.optional(S.String),
-          LevelItems: S.optional(__S(6833, __c427, 1)),
-          OperationSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyDspmIdentifyLevelGroup",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDspmIdentifyLevelGroupRequest" });
   }
 }
 function __c801(j: number): any {
@@ -55558,6 +55662,28 @@ function __c802(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Id: S.Number,
+          Name: S.String,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Description: S.optional(S.String),
+          LevelItems: S.optional(__S(6833, __c427, 1)),
+          OperationSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyDspmIdentifyLevelGroup",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDspmIdentifyLevelGroupRequest" });
+  }
+}
+function __c803(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.Number,
           Name: S.optional(S.String),
           MemberId: S.optional(__S(48, __c3, 0)),
           LevelScore: S.optional(S.Number),
@@ -55573,7 +55699,7 @@ function __c802(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyLevelItemRequest" });
   }
 }
-function __c803(j: number): any {
+function __c804(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55593,7 +55719,7 @@ function __c803(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyRuleRequest" });
   }
 }
-function __c804(j: number): any {
+function __c805(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55613,7 +55739,7 @@ function __c804(j: number): any {
       ).annotate({ identifier: "ModifyDspmIdentifyRuleStatusRequest" });
   }
 }
-function __c805(j: number): any {
+function __c806(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55626,7 +55752,7 @@ function __c805(j: number): any {
       ).annotate({ identifier: "ModifyDspmIpInfoRequest" });
   }
 }
-function __c806(j: number): any {
+function __c807(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55642,7 +55768,7 @@ function __c806(j: number): any {
       ).annotate({ identifier: "ModifyDspmLogDeliveryTypeRequest" });
   }
 }
-function __c807(j: number): any {
+function __c808(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55661,7 +55787,7 @@ function __c807(j: number): any {
       ).annotate({ identifier: "ModifyDspmPersonalIdentifyRequest" });
   }
 }
-function __c808(j: number): any {
+function __c809(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55675,7 +55801,7 @@ function __c808(j: number): any {
       ).annotate({ identifier: "ModifyDspmRestoreLogTaskRequest" });
   }
 }
-function __c809(j: number): any {
+function __c810(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55688,7 +55814,7 @@ function __c809(j: number): any {
       ).annotate({ identifier: "ModifyDspmRiskInfoRequest" });
   }
 }
-function __c810(j: number): any {
+function __c811(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55707,27 +55833,6 @@ function __c810(j: number): any {
           T.Action({ service: "csip", version: "2022-11-21", action: "ModifyDspmRiskStrategy" }),
         ),
       ).annotate({ identifier: "ModifyDspmRiskStrategyRequest" });
-  }
-}
-function __c811(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          WhitelistStrategyId: S.optional(S.String),
-          Name: S.optional(S.String),
-          Rule: S.optional(S.String),
-          Remark: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyDspmWhitelistStrategy",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDspmWhitelistStrategyRequest" });
   }
 }
 function __c812(j: number): any {
@@ -55759,6 +55864,27 @@ function __c813(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          WhitelistStrategyId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Rule: S.optional(S.String),
+          Remark: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyDspmWhitelistStrategy",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDspmWhitelistStrategyRequest" });
+  }
+}
+function __c814(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Targets: __S(7440, __c465, 0),
           Status: S.String,
           MemberId: S.optional(__S(48, __c3, 0)),
@@ -55770,7 +55896,7 @@ function __c813(j: number): any {
       ).annotate({ identifier: "ModifyEdrAlertIsolationRequest" });
   }
 }
-function __c814(j: number): any {
+function __c815(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55795,7 +55921,7 @@ function __c814(j: number): any {
       ).annotate({ identifier: "ModifyEdrAlertPermanentIgnoreResponse" });
   }
 }
-function __c815(j: number): any {
+function __c816(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55810,7 +55936,7 @@ function __c815(j: number): any {
       ).annotate({ identifier: "ModifyEdrAlertStatusRequest" });
   }
 }
-function __c816(j: number): any {
+function __c817(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55828,7 +55954,7 @@ function __c816(j: number): any {
       ).annotate({ identifier: "ModifyEdrExcludeNetworkSegmentsRequest" });
   }
 }
-function __c817(j: number): any {
+function __c818(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55842,7 +55968,7 @@ function __c817(j: number): any {
       ).annotate({ identifier: "ModifyEdrLogCollectPathRequest" });
   }
 }
-function __c818(j: number): any {
+function __c819(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55852,7 +55978,7 @@ function __c818(j: number): any {
         }),
       ).annotate({ identifier: "ImageIDWithAppIdItem" });
     case 1:
-      return S.Array(__S(13088, __c818, 0));
+      return S.Array(__S(13104, __c819, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -55861,7 +55987,7 @@ function __c818(j: number): any {
         }),
       ).annotate({ identifier: "SuperNodeWithAppIdItem" });
     case 3:
-      return S.Array(__S(13090, __c818, 2));
+      return S.Array(__S(13106, __c819, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -55893,9 +56019,9 @@ function __c818(j: number): any {
           InstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           ExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           TagIDs: S.optional(__S(48, __c3, 0)),
-          ClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          ExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          ImageIDsWithAppId: S.optional(__S(13089, __c818, 1)),
+          ClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          ExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          ImageIDsWithAppId: S.optional(__S(13105, __c819, 1)),
           ConditionMatches: S.optional(__S(7651, __c478, 3)),
           FileOperationRules: S.optional(__S(7633, __c477, 1)),
           K8sApiRule: S.optional(__S(7652, __c478, 4)),
@@ -55903,13 +56029,13 @@ function __c818(j: number): any {
           MemShellScanRule: S.optional(__S(7654, __c478, 6)),
           RaspAllowRule: S.optional(__S(7655, __c478, 7)),
           ContainerNodeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          SuperNodeUniqueIDsWithAppId: S.optional(__S(13091, __c818, 3)),
+          SuperNodeUniqueIDsWithAppId: S.optional(__S(13107, __c819, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyEDRRule" })),
       ).annotate({ identifier: "ModifyEDRRuleRequest" });
   }
 }
-function __c819(j: number): any {
+function __c820(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55925,7 +56051,7 @@ function __c819(j: number): any {
       ).annotate({ identifier: "ModifyEDRRulesActionRequest" });
   }
 }
-function __c820(j: number): any {
+function __c821(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55942,7 +56068,7 @@ function __c820(j: number): any {
       ).annotate({ identifier: "ModifyEDRRuleStatusRequest" });
   }
 }
-function __c821(j: number): any {
+function __c822(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55970,25 +56096,6 @@ function __c821(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyExposureAutoTagRuleResponse" });
-  }
-}
-function __c822(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RuleID: S.Number,
-          Enable: S.Boolean,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyExposureAutoTagRuleStatus",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyExposureAutoTagRuleStatusRequest" });
   }
 }
 function __c823(j: number): any {
@@ -56064,6 +56171,25 @@ function __c827(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          RuleID: S.Number,
+          Enable: S.Boolean,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyExposureAutoTagRuleStatus",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyExposureAutoTagRuleStatusRequest" });
+  }
+}
+function __c828(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ExposureIDs: __S(9392, __c587, 0),
           Tag: S.String,
           MemberId: S.optional(__S(48, __c3, 0)),
@@ -56073,7 +56199,7 @@ function __c827(j: number): any {
       ).annotate({ identifier: "ModifyExposureTagRequest" });
   }
 }
-function __c828(j: number): any {
+function __c829(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56087,7 +56213,7 @@ function __c828(j: number): any {
       ).annotate({ identifier: "ModifyIaCTokenPeriodRequest" });
   }
 }
-function __c829(j: number): any {
+function __c830(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56115,7 +56241,7 @@ function __c829(j: number): any {
       ).annotate({ identifier: "ModifyImageRegistryRequest" });
   }
 }
-function __c830(j: number): any {
+function __c831(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56126,8 +56252,8 @@ function __c830(j: number): any {
           Enable: S.optional(S.Boolean),
           ScanType: S.optional(__S(48, __c3, 0)),
           Schedule: S.optional(__S(13184, __c824, 0)),
-          Target: S.optional(__S(14961, __c935, 1)),
-          Filter: S.optional(__S(14962, __c935, 2)),
+          Target: S.optional(__S(15009, __c938, 1)),
+          Filter: S.optional(__S(15010, __c938, 2)),
           Timeout: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -56140,7 +56266,7 @@ function __c830(j: number): any {
       ).annotate({ identifier: "ModifyImageRegistryTimedScanTaskConfigRequest" });
   }
 }
-function __c831(j: number): any {
+function __c832(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56163,7 +56289,7 @@ function __c831(j: number): any {
       ).annotate({ identifier: "ModifyImageSensitiveWhitelistRequest" });
   }
 }
-function __c832(j: number): any {
+function __c833(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56183,7 +56309,7 @@ function __c832(j: number): any {
       ).annotate({ identifier: "ModifyImageVirusWhitelistRequest" });
   }
 }
-function __c833(j: number): any {
+function __c834(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56202,7 +56328,101 @@ function __c833(j: number): any {
       ).annotate({ identifier: "ModifyImageVulWhitelistRequest" });
   }
 }
-function __c834(j: number): any {
+function __c835(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          LogSubCategory: S.optional(__S(48, __c3, 0)),
+          IsAllSubCategory: S.optional(S.Number),
+          Region: S.optional(S.String),
+          LogsetId: S.optional(S.String),
+          LogsetName: S.optional(S.String),
+          TopicId: S.optional(S.String),
+          TopicName: S.optional(S.String),
+          InstanceId: S.optional(S.String),
+          DeliveryStatus: S.optional(S.Number),
+          ErrorInfo: S.optional(S.String),
+          UpdateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogAnalysisDeliveryRuleGroup" });
+    case 1:
+      return S.Array(__S(13360, __c835, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Product: S.optional(S.String),
+          LogCategory: S.optional(S.String),
+          Switch: S.optional(S.Number),
+          DeliveryStatus: S.optional(S.Number),
+          RuleGroups: S.optional(__S(13361, __c835, 1)),
+        }),
+      ).annotate({ identifier: "LogAnalysisDeliveryCategory" });
+    case 3:
+      return S.Array(__S(13362, __c835, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          DeliveryCategories: S.optional(__S(13363, __c835, 3)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyLogAnalysisCLSDeliveryDetail",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyLogAnalysisCLSDeliveryDetailRequest" });
+  }
+}
+function __c836(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StoreRegion: S.String,
+          CleanHistoryLog: S.Boolean,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyLogAnalysisStoreRegion",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyLogAnalysisStoreRegionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CleanHistoryLog: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyLogAnalysisStoreRegionResponse" });
+  }
+}
+function __c837(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Filters: S.optional(__S(13217, __c826, 1)),
+          Order: S.optional(S.String),
+          By: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "CreateEdrLessAlertExportJob",
+          }),
+        ),
+      ).annotate({ identifier: "CreateEdrLessAlertExportJobRequest" });
+  }
+}
+function __c838(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56213,7 +56433,7 @@ function __c834(j: number): any {
           UserName: S.optional(S.String),
           StartTime: S.optional(S.String),
           EndTime: S.optional(S.String),
-          Places: S.optional(__S(13361, __c835, 1)),
+          Places: S.optional(__S(13425, __c839, 1)),
           Remark: S.optional(S.String),
           Scope: S.optional(S.Number),
           InstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
@@ -56235,7 +56455,7 @@ function __c834(j: number): any {
       ).annotate({ identifier: "ModifyLoginWhiteCustomEDRResponse" });
   }
 }
-function __c835(j: number): any {
+function __c839(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56246,16 +56466,16 @@ function __c835(j: number): any {
         }),
       ).annotate({ identifier: "LoginWhitePlaceInput" });
     case 1:
-      return S.Array(__S(13360, __c835, 0));
+      return S.Array(__S(13424, __c839, 0));
   }
 }
-function __c836(j: number): any {
+function __c840(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Id: S.Number,
-          Places: __S(13361, __c835, 1),
+          Places: __S(13425, __c839, 1),
           MemberId: S.optional(__S(48, __c3, 0)),
           RuleAppId: S.optional(S.Number),
           Remark: S.optional(S.String),
@@ -56270,7 +56490,7 @@ function __c836(j: number): any {
       ).annotate({ identifier: "ModifyLoginWhiteLearnEDRRequest" });
   }
 }
-function __c837(j: number): any {
+function __c841(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56292,27 +56512,7 @@ function __c837(j: number): any {
       ).annotate({ identifier: "ModifyLoginWhiteRecordRequest" });
   }
 }
-function __c838(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Filters: S.optional(__S(13217, __c826, 1)),
-          Order: S.optional(S.String),
-          By: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "CreateEdrLessAlertExportJob",
-          }),
-        ),
-      ).annotate({ identifier: "CreateEdrLessAlertExportJobRequest" });
-  }
-}
-function __c839(j: number): any {
+function __c842(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56330,7 +56530,7 @@ function __c839(j: number): any {
       ).annotate({ identifier: "ModifyMachineAutoClearConfigRequest" });
   }
 }
-function __c840(j: number): any {
+function __c843(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56345,7 +56545,7 @@ function __c840(j: number): any {
       ).annotate({ identifier: "ModifyMachineRemarkRequest" });
   }
 }
-function __c841(j: number): any {
+function __c844(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56365,7 +56565,7 @@ function __c841(j: number): any {
       ).annotate({ identifier: "ModifyMachinesLoginTypeRequest" });
   }
 }
-function __c842(j: number): any {
+function __c845(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56381,8 +56581,8 @@ function __c842(j: number): any {
           TagIds: S.optional(__S(48, __c3, 0)),
           InstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           ExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          ClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          ExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
+          ClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          ExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
           RealTimeMonitoring: S.optional(S.Number),
           MonitoringPattern: S.optional(S.Number),
           MonitorCustomPaths: S.optional(__S(48, __c3, 0)),
@@ -56398,8 +56598,8 @@ function __c842(j: number): any {
           QuaraTagIds: S.optional(__S(48, __c3, 0)),
           QuaraInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           QuaraExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          QuaraClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          QuaraExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
+          QuaraClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          QuaraExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
           Timeout: S.optional(S.Number),
           QuaraTypes: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -56413,7 +56613,7 @@ function __c842(j: number): any {
       ).annotate({ identifier: "ModifyMalwareTimingScanSettingsRequest" });
   }
 }
-function __c843(j: number): any {
+function __c846(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56427,8 +56627,8 @@ function __c843(j: number): any {
           ExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
           TagIDs: S.optional(__S(48, __c3, 0)),
           TCSSScope: S.optional(S.Number),
-          ClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          ExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
+          ClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          ExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNetAttackSetting" }),
@@ -56436,7 +56636,7 @@ function __c843(j: number): any {
       ).annotate({ identifier: "ModifyNetAttackSettingRequest" });
   }
 }
-function __c844(j: number): any {
+function __c847(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56452,7 +56652,7 @@ function __c844(j: number): any {
       ).annotate({ identifier: "ModifyNFSScanConfRequest" });
   }
 }
-function __c845(j: number): any {
+function __c848(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56462,47 +56662,6 @@ function __c845(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNFSScanHost" })),
       ).annotate({ identifier: "ModifyNFSScanHostRequest" });
-  }
-}
-function __c846(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Duration: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyNotifyAgentOfflineDuration",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyNotifyAgentOfflineDurationRequest" });
-  }
-}
-function __c847(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Items: S.optional(__S(9521, __c595, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNotifyAssetConfig" }),
-        ),
-      ).annotate({ identifier: "ModifyNotifyAssetConfigRequest" });
-  }
-}
-function __c848(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNotifyMember" })),
-      ).annotate({ identifier: "ModifyNotifyMemberRequest" });
   }
 }
 function __c849(j: number): any {
@@ -56559,6 +56718,47 @@ function __c850(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Duration: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyNotifyAgentOfflineDuration",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyNotifyAgentOfflineDurationRequest" });
+  }
+}
+function __c851(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(__S(9537, __c596, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNotifyAssetConfig" }),
+        ),
+      ).annotate({ identifier: "ModifyNotifyAssetConfigRequest" });
+  }
+}
+function __c852(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNotifyMember" })),
+      ).annotate({ identifier: "ModifyNotifyMemberRequest" });
+  }
+}
+function __c853(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Module: S.optional(S.String),
           Mode: S.optional(S.Number),
           Status: S.optional(S.Number),
@@ -56572,12 +56772,12 @@ function __c850(j: number): any {
       ).annotate({ identifier: "ModifyNotifySettingRequest" });
   }
 }
-function __c851(j: number): any {
+function __c854(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Alert: S.optional(__S(9585, __c599, 1)),
+          Alert: S.optional(__S(9601, __c600, 1)),
           AlertGranularity: S.optional(S.Number),
           Asset: S.optional(__S(48, __c3, 0)),
           BeginTime: S.optional(S.String),
@@ -56589,12 +56789,12 @@ function __c851(j: number): any {
       ).annotate({ identifier: "ModifyNotifySettingAkRequest" });
   }
 }
-function __c852(j: number): any {
+function __c855(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Settings: __S(9553, __c597, 1),
+          Settings: __S(9569, __c598, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "csip", version: "2022-11-21", action: "ModifyNotifySettingAlert" }),
@@ -56602,7 +56802,7 @@ function __c852(j: number): any {
       ).annotate({ identifier: "ModifyNotifySettingAlertRequest" });
   }
 }
-function __c853(j: number): any {
+function __c856(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56620,7 +56820,7 @@ function __c853(j: number): any {
       ).annotate({ identifier: "ModifyOrganizationAccountStatusRequest" });
   }
 }
-function __c854(j: number): any {
+function __c857(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56641,14 +56841,14 @@ function __c854(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          HostConfig: S.optional(__S(13664, __c854, 0)),
-          ContainerConfig: S.optional(__S(13665, __c854, 1)),
+          HostConfig: S.optional(__S(13712, __c857, 0)),
+          ContainerConfig: S.optional(__S(13713, __c857, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "ModifyPayConfig" })),
       ).annotate({ identifier: "ModifyPayConfigRequest" });
   }
 }
-function __c855(j: number): any {
+function __c858(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56660,7 +56860,7 @@ function __c855(j: number): any {
       ).annotate({ identifier: "ModifyPolicyStatusRequest" });
   }
 }
-function __c856(j: number): any {
+function __c859(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56679,12 +56879,12 @@ function __c856(j: number): any {
         }),
       ).annotate({ identifier: "ModifyProtectionSetting" });
     case 1:
-      return S.Array(__S(13696, __c856, 0));
+      return S.Array(__S(13744, __c859, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           AssetType: S.String,
-          Config: S.optional(__S(13697, __c856, 1)),
+          Config: S.optional(__S(13745, __c859, 1)),
           IsALL: S.optional(S.Boolean),
           Filters: S.optional(__S(2401, __c150, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -56699,81 +56899,6 @@ function __c856(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyProtectionSettingResponse" });
-  }
-}
-function __c857(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AssetType: S.String,
-          ResourceID: S.String,
-          InquireKey: S.String,
-          QUUID: S.optional(__S(48, __c3, 0)),
-          IsALL: S.optional(S.Boolean),
-          Filters: S.optional(__S(2401, __c150, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyRaspLicenseBinds" }),
-        ),
-      ).annotate({ identifier: "ModifyRaspLicenseBindsRequest" });
-  }
-}
-function __c858(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          InnerNetAlarmShow: S.optional(S.Boolean),
-          InnerIPShow: S.optional(S.Boolean),
-          CWPScope: S.optional(S.Number),
-          InstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          ExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
-          TagIDs: S.optional(__S(48, __c3, 0)),
-          TCSSScope: S.optional(S.Number),
-          ClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          ExcludeClusterIDsWithAppId: S.optional(__S(9281, __c580, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyReverseShellSystemPolicyConfig",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyReverseShellSystemPolicyConfigRequest" });
-  }
-}
-function __c859(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.String,
-          PublicIPDomain: S.optional(S.String),
-          InstanceId: S.optional(S.String),
-          AppId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RiskCenterStatusKey" });
-    case 1:
-      return S.Array(__S(13744, __c859, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          RiskStatusKeys: __S(13745, __c859, 1),
-          Status: S.Number,
-          Type: S.Number,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifyRiskCenterRiskStatus",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyRiskCenterRiskStatusRequest" });
   }
 }
 function __c860(j: number): any {
@@ -56813,6 +56938,81 @@ function __c862(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AssetType: S.String,
+          ResourceID: S.String,
+          InquireKey: S.String,
+          QUUID: S.optional(__S(48, __c3, 0)),
+          IsALL: S.optional(S.Boolean),
+          Filters: S.optional(__S(2401, __c150, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyRaspLicenseBinds" }),
+        ),
+      ).annotate({ identifier: "ModifyRaspLicenseBindsRequest" });
+  }
+}
+function __c863(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          InnerNetAlarmShow: S.optional(S.Boolean),
+          InnerIPShow: S.optional(S.Boolean),
+          CWPScope: S.optional(S.Number),
+          InstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
+          ExcludeInstanceIDsWithAppId: S.optional(__S(8481, __c530, 1)),
+          TagIDs: S.optional(__S(48, __c3, 0)),
+          TCSSScope: S.optional(S.Number),
+          ClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          ExcludeClusterIDsWithAppId: S.optional(__S(9297, __c581, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyReverseShellSystemPolicyConfig",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyReverseShellSystemPolicyConfigRequest" });
+  }
+}
+function __c864(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.String,
+          PublicIPDomain: S.optional(S.String),
+          InstanceId: S.optional(S.String),
+          AppId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RiskCenterStatusKey" });
+    case 1:
+      return S.Array(__S(13824, __c864, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          RiskStatusKeys: __S(13825, __c864, 1),
+          Status: S.Number,
+          Type: S.Number,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifyRiskCenterRiskStatus",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyRiskCenterRiskStatusRequest" });
+  }
+}
+function __c865(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           TaskName: S.String,
           ScanAssetType: S.Number,
           ScanItem: __S(48, __c3, 0),
@@ -56832,7 +57032,7 @@ function __c862(j: number): any {
       ).annotate({ identifier: "ModifyRiskCenterScanTaskRequest" });
   }
 }
-function __c863(j: number): any {
+function __c866(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56850,7 +57050,7 @@ function __c863(j: number): any {
       ).annotate({ identifier: "ModifyRiskScanCronConfigRequest" });
   }
 }
-function __c864(j: number): any {
+function __c867(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56870,7 +57070,7 @@ function __c864(j: number): any {
       ).annotate({ identifier: "ModifySandboxACLRuleRequest" });
   }
 }
-function __c865(j: number): any {
+function __c868(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56888,7 +57088,7 @@ function __c865(j: number): any {
       ).annotate({ identifier: "ModifySandboxACLRuleStatusRequest" });
   }
 }
-function __c866(j: number): any {
+function __c869(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56904,7 +57104,7 @@ function __c866(j: number): any {
       ).annotate({ identifier: "ModifySandboxAlertStatusRequest" });
   }
 }
-function __c867(j: number): any {
+function __c870(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56925,7 +57125,7 @@ function __c867(j: number): any {
       ).annotate({ identifier: "ModifySandboxDLPRuleRequest" });
   }
 }
-function __c868(j: number): any {
+function __c871(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56941,58 +57141,6 @@ function __c868(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ModifySandboxDLPRuleStatusRequest" });
-  }
-}
-function __c869(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          RuleID: S.optional(S.Number),
-          RuleContent: S.optional(__S(256, __c16, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifySandboxFileRule" }),
-        ),
-      ).annotate({ identifier: "ModifySandboxFileRuleRequest" });
-  }
-}
-function __c870(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          IDList: __S(9392, __c587, 0),
-          Status: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "csip",
-            version: "2022-11-21",
-            action: "ModifySandboxFileRuleStatus",
-          }),
-        ),
-      ).annotate({ identifier: "ModifySandboxFileRuleStatusRequest" });
-  }
-}
-function __c871(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ID: S.Number,
-          RuleName: S.optional(S.String),
-          Level: S.optional(S.String),
-          SystemRuleIDList: S.optional(__S(48, __c3, 0)),
-          EffectScope: S.optional(__S(162, __c10, 2)),
-          RuleAction: S.optional(S.String),
-          Status: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifySandboxLLMAuditRule" }),
-        ),
-      ).annotate({ identifier: "ModifySandboxLLMAuditRuleRequest" });
   }
 }
 function __c872(j: number): any {
@@ -57018,6 +57166,58 @@ function __c873(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          RuleID: S.optional(S.Number),
+          RuleContent: S.optional(__S(256, __c16, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifySandboxFileRule" }),
+        ),
+      ).annotate({ identifier: "ModifySandboxFileRuleRequest" });
+  }
+}
+function __c874(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          IDList: __S(9392, __c587, 0),
+          Status: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "csip",
+            version: "2022-11-21",
+            action: "ModifySandboxFileRuleStatus",
+          }),
+        ),
+      ).annotate({ identifier: "ModifySandboxFileRuleStatusRequest" });
+  }
+}
+function __c875(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ID: S.Number,
+          RuleName: S.optional(S.String),
+          Level: S.optional(S.String),
+          SystemRuleIDList: S.optional(__S(48, __c3, 0)),
+          EffectScope: S.optional(__S(162, __c10, 2)),
+          RuleAction: S.optional(S.String),
+          Status: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifySandboxLLMAuditRule" }),
+        ),
+      ).annotate({ identifier: "ModifySandboxLLMAuditRuleRequest" });
+  }
+}
+function __c876(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           IDList: __S(9392, __c587, 0),
           Status: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -57031,7 +57231,7 @@ function __c873(j: number): any {
       ).annotate({ identifier: "ModifySandboxLLMAuditRuleStatusRequest" });
   }
 }
-function __c874(j: number): any {
+function __c877(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57045,11 +57245,11 @@ function __c874(j: number): any {
         }),
       ).annotate({ identifier: "ModifyRuleItem" });
     case 1:
-      return S.Array(__S(13984, __c874, 0));
+      return S.Array(__S(14032, __c877, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Rules: __S(13985, __c874, 1),
+          Rules: __S(14033, __c877, 1),
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -57058,7 +57258,7 @@ function __c874(j: number): any {
       ).annotate({ identifier: "ModifySecurityScoreRuleRequest" });
   }
 }
-function __c875(j: number): any {
+function __c878(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57070,7 +57270,7 @@ function __c875(j: number): any {
       ).annotate({ identifier: "ModifyShareUserAKRequest" });
   }
 }
-function __c876(j: number): any {
+function __c879(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57084,7 +57284,7 @@ function __c876(j: number): any {
       ).annotate({ identifier: "ModifyShareUserCSPMRequest" });
   }
 }
-function __c877(j: number): any {
+function __c880(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57098,7 +57298,7 @@ function __c877(j: number): any {
       ).annotate({ identifier: "ModifyShareUserDspmRequest" });
   }
 }
-function __c878(j: number): any {
+function __c881(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57124,7 +57324,7 @@ function __c878(j: number): any {
       ).annotate({ identifier: "ModifySkillScanAlertStatusResponse" });
   }
 }
-function __c879(j: number): any {
+function __c882(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57137,67 +57337,6 @@ function __c879(j: number): any {
           T.Action({ service: "csip", version: "2022-11-21", action: "ModifyUebaRuleSwitch" }),
         ),
       ).annotate({ identifier: "ModifyUebaRuleSwitchRequest" });
-  }
-}
-function __c880(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.Number,
-          VulCategory: __S(48, __c3, 0),
-          Level: __S(48, __c3, 0),
-          Method: S.String,
-          StartTime: S.String,
-          EndTime: S.String,
-          AssetRange: S.Number,
-          CycleType: S.Number,
-          Timeout: S.Number,
-          CycleValue: S.optional(__S(9392, __c587, 0)),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          AssetList: S.optional(__S(48, __c3, 0)),
-          AllowSync: S.optional(S.Number),
-          EnableSync: S.optional(S.Number),
-          SyncTo: S.optional(__S(9392, __c587, 0)),
-          TagIds: S.optional(__S(9392, __c587, 0)),
-          PreferCloudSource: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyVulScanPeriodic" }),
-        ),
-      ).annotate({ identifier: "ModifyVulScanPeriodicRequest" });
-  }
-}
-function __c881(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.optional(S.Number),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Remark: S.optional(S.String),
-          AssetRange: S.optional(S.Number),
-          AssetList: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyVulWhitelistConfig" }),
-        ),
-      ).annotate({ identifier: "ModifyVulWhitelistConfigRequest" });
-  }
-}
-function __c882(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.optional(__S(9392, __c587, 0)),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Switch: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyVulWhitelistSwitch" }),
-        ),
-      ).annotate({ identifier: "ModifyVulWhitelistSwitchRequest" });
   }
 }
 function __c883(j: number): any {
@@ -57229,10 +57368,71 @@ function __c884(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Status: S.Number,
+          VulCategory: __S(48, __c3, 0),
+          Level: __S(48, __c3, 0),
+          Method: S.String,
+          StartTime: S.String,
+          EndTime: S.String,
+          AssetRange: S.Number,
+          CycleType: S.Number,
+          Timeout: S.Number,
+          CycleValue: S.optional(__S(9392, __c587, 0)),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          AssetList: S.optional(__S(48, __c3, 0)),
+          AllowSync: S.optional(S.Number),
+          EnableSync: S.optional(S.Number),
+          SyncTo: S.optional(__S(9392, __c587, 0)),
+          TagIds: S.optional(__S(9392, __c587, 0)),
+          PreferCloudSource: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyVulScanPeriodic" }),
+        ),
+      ).annotate({ identifier: "ModifyVulScanPeriodicRequest" });
+  }
+}
+function __c885(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.Number),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Remark: S.optional(S.String),
+          AssetRange: S.optional(S.Number),
+          AssetList: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyVulWhitelistConfig" }),
+        ),
+      ).annotate({ identifier: "ModifyVulWhitelistConfigRequest" });
+  }
+}
+function __c886(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(__S(9392, __c587, 0)),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Switch: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ModifyVulWhitelistSwitch" }),
+        ),
+      ).annotate({ identifier: "ModifyVulWhitelistSwitchRequest" });
+  }
+}
+function __c887(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Status: S.String,
-          NotifyItems: __S(11665, __c729, 1),
-          AssetScope: __S(11666, __c729, 2),
+          NotifyItems: __S(11681, __c730, 1),
+          AssetScope: __S(11682, __c730, 2),
           ReceiveFormat: S.String,
           ReceiverIDList: __S(9392, __c587, 0),
           MemberId: S.optional(__S(48, __c3, 0)),
@@ -57246,7 +57446,7 @@ function __c884(j: number): any {
       ).annotate({ identifier: "ModifyWebhookPolicyRequest" });
   }
 }
-function __c885(j: number): any {
+function __c888(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57260,7 +57460,7 @@ function __c885(j: number): any {
       ).annotate({ identifier: "ModifyWebhookPolicyStatusRequest" });
   }
 }
-function __c886(j: number): any {
+function __c889(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57281,7 +57481,7 @@ function __c886(j: number): any {
       ).annotate({ identifier: "ModifyWebhookReceiverRequest" });
   }
 }
-function __c887(j: number): any {
+function __c890(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57296,7 +57496,7 @@ function __c887(j: number): any {
       ).annotate({ identifier: "OperateRiskRequest" });
   }
 }
-function __c888(j: number): any {
+function __c891(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57313,7 +57513,7 @@ function __c888(j: number): any {
       ).annotate({ identifier: "OperateRiskRulePolicyRequest" });
   }
 }
-function __c889(j: number): any {
+function __c892(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57333,7 +57533,7 @@ function __c889(j: number): any {
       ).annotate({ identifier: "ResetDspmAssetAccountPasswordRequest" });
   }
 }
-function __c890(j: number): any {
+function __c893(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57343,62 +57543,6 @@ function __c890(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "RetryDspmExportLog" })),
       ).annotate({ identifier: "RetryDspmExportLogRequest" });
-  }
-}
-function __c891(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AssetId: S.String,
-          Account: S.String,
-          Host: S.optional(S.String),
-          PrivilegeFlag: S.optional(S.Number),
-          PasswordFlag: S.optional(S.Number),
-          RiskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "RevertDspmAssetAccount" }),
-        ),
-      ).annotate({ identifier: "RevertDspmAssetAccountRequest" });
-  }
-}
-function __c892(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PolicyType: S.String,
-          PolicyID: S.Number,
-          ParentCategoryID: S.Number,
-          ItemIDList: __S(9392, __c587, 0),
-          AssetID: S.String,
-          CategoryID: S.optional(S.Number),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          AssetType: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ScanBaselineAssetItemList" }),
-        ),
-      ).annotate({ identifier: "ScanBaselineAssetItemListRequest" });
-  }
-}
-function __c893(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PolicyType: S.String,
-          PolicyID: S.Number,
-          ParentCategoryID: S.Number,
-          ItemIDList: __S(9392, __c587, 0),
-          CategoryID: S.optional(S.Number),
-          MemberId: S.optional(__S(48, __c3, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "ScanBaselineItemList" }),
-        ),
-      ).annotate({ identifier: "ScanBaselineItemListRequest" });
   }
 }
 function __c894(j: number): any {
@@ -57426,6 +57570,62 @@ function __c895(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AssetId: S.String,
+          Account: S.String,
+          Host: S.optional(S.String),
+          PrivilegeFlag: S.optional(S.Number),
+          PasswordFlag: S.optional(S.Number),
+          RiskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "RevertDspmAssetAccount" }),
+        ),
+      ).annotate({ identifier: "RevertDspmAssetAccountRequest" });
+  }
+}
+function __c896(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PolicyType: S.String,
+          PolicyID: S.Number,
+          ParentCategoryID: S.Number,
+          ItemIDList: __S(9392, __c587, 0),
+          AssetID: S.String,
+          CategoryID: S.optional(S.Number),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          AssetType: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ScanBaselineAssetItemList" }),
+        ),
+      ).annotate({ identifier: "ScanBaselineAssetItemListRequest" });
+  }
+}
+function __c897(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PolicyType: S.String,
+          PolicyID: S.Number,
+          ParentCategoryID: S.Number,
+          ItemIDList: __S(9392, __c587, 0),
+          CategoryID: S.optional(S.Number),
+          MemberId: S.optional(__S(48, __c3, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "ScanBaselineItemList" }),
+        ),
+      ).annotate({ identifier: "ScanBaselineItemListRequest" });
+  }
+}
+function __c898(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           PolicyType: S.String,
           PolicyIDList: __S(9392, __c587, 0),
           MemberId: S.optional(__S(48, __c3, 0)),
@@ -57436,7 +57636,7 @@ function __c895(j: number): any {
       ).annotate({ identifier: "ScanBaselinePolicyListRequest" });
   }
 }
-function __c896(j: number): any {
+function __c899(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57455,7 +57655,7 @@ function __c896(j: number): any {
       ).annotate({ identifier: "ScanBaselineRiskListRequest" });
   }
 }
-function __c897(j: number): any {
+function __c900(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57477,7 +57677,7 @@ function __c897(j: number): any {
       ).annotate({ identifier: "ScanCSIPTaskAgainResponse" });
   }
 }
-function __c898(j: number): any {
+function __c901(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57497,7 +57697,7 @@ function __c898(j: number): any {
       ).annotate({ identifier: "ScanEDRTaskAgainResponse" });
   }
 }
-function __c899(j: number): any {
+function __c902(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57512,7 +57712,7 @@ function __c899(j: number): any {
       ).annotate({ identifier: "SendDspmAssetLoginSmsCodeRequest" });
   }
 }
-function __c900(j: number): any {
+function __c903(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57531,7 +57731,7 @@ function __c900(j: number): any {
       ).annotate({ identifier: "SendDspmCkafkaTestRequest" });
   }
 }
-function __c901(j: number): any {
+function __c904(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57553,7 +57753,7 @@ function __c901(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          FailList: S.optional(__S(9329, __c583, 1)),
+          FailList: S.optional(__S(9345, __c584, 1)),
           FailedHostCount: S.optional(S.Number),
           TaskId: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -57561,7 +57761,22 @@ function __c901(j: number): any {
       ).annotate({ identifier: "StartOrModifyPreventUninstallResponse" });
   }
 }
-function __c902(j: number): any {
+function __c905(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          BusinessAction: S.String,
+          MemberId: S.optional(__S(48, __c3, 0)),
+          Filters: S.optional(__S(2401, __c150, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "CreateHostVulExportJob" }),
+        ),
+      ).annotate({ identifier: "CreateHostVulExportJobRequest" });
+  }
+}
+function __c906(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57589,7 +57804,7 @@ function __c902(j: number): any {
       ).annotate({ identifier: "StartOrModifyProcessDaemonResponse" });
   }
 }
-function __c903(j: number): any {
+function __c907(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57603,7 +57818,7 @@ function __c903(j: number): any {
       ).annotate({ identifier: "StopBaselineScanTaskRequest" });
   }
 }
-function __c904(j: number): any {
+function __c908(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57617,22 +57832,7 @@ function __c904(j: number): any {
       ).annotate({ identifier: "StopCSIPManualMalwareScanRequest" });
   }
 }
-function __c905(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          BusinessAction: S.String,
-          MemberId: S.optional(__S(48, __c3, 0)),
-          Filters: S.optional(__S(2401, __c150, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "CreateHostVulExportJob" }),
-        ),
-      ).annotate({ identifier: "CreateHostVulExportJobRequest" });
-  }
-}
-function __c906(j: number): any {
+function __c909(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57644,7 +57844,7 @@ function __c906(j: number): any {
       ).annotate({ identifier: "StopEDRScanTaskRequest" });
   }
 }
-function __c907(j: number): any {
+function __c910(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57659,7 +57859,7 @@ function __c907(j: number): any {
       ).annotate({ identifier: "StopImageRegistryScanTaskRequest" });
   }
 }
-function __c908(j: number): any {
+function __c911(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57674,7 +57874,7 @@ function __c908(j: number): any {
       ).annotate({ identifier: "StopPreventUninstallRequest" });
   }
 }
-function __c909(j: number): any {
+function __c912(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57687,7 +57887,7 @@ function __c909(j: number): any {
       ).annotate({ identifier: "StopProcessDaemonRequest" });
   }
 }
-function __c910(j: number): any {
+function __c913(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57699,7 +57899,7 @@ function __c910(j: number): any {
       ).annotate({ identifier: "StopRiskCenterTaskRequest" });
   }
 }
-function __c911(j: number): any {
+function __c914(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57712,7 +57912,7 @@ function __c911(j: number): any {
       ).annotate({ identifier: "StopVulScanTaskRequest" });
   }
 }
-function __c912(j: number): any {
+function __c915(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57721,50 +57921,6 @@ function __c912(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "SyncDspmAssets" })),
       ).annotate({ identifier: "SyncDspmAssetsRequest" });
-  }
-}
-function __c913(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "SyncDspmUsers" })),
-      ).annotate({ identifier: "SyncDspmUsersRequest" });
-  }
-}
-function __c914(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          MemberId: S.optional(__S(48, __c3, 0)),
-          All: S.optional(S.Boolean),
-          RegistryIds: S.optional(__S(9392, __c587, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "SyncImageRegistry" })),
-      ).annotate({ identifier: "SyncImageRegistryRequest" });
-  }
-}
-function __c915(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ID: S.Number,
-          Data: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "csip", version: "2022-11-21", action: "TestWebhookReceiver" }),
-        ),
-      ).annotate({ identifier: "TestWebhookReceiverRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RespData: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TestWebhookReceiverResponse" });
   }
 }
 function __c916(j: number): any {
@@ -57793,6 +57949,50 @@ function __c917(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "SyncDspmUsers" })),
+      ).annotate({ identifier: "SyncDspmUsersRequest" });
+  }
+}
+function __c918(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MemberId: S.optional(__S(48, __c3, 0)),
+          All: S.optional(S.Boolean),
+          RegistryIds: S.optional(__S(9392, __c587, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "csip", version: "2022-11-21", action: "SyncImageRegistry" })),
+      ).annotate({ identifier: "SyncImageRegistryRequest" });
+  }
+}
+function __c919(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ID: S.Number,
+          Data: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "csip", version: "2022-11-21", action: "TestWebhookReceiver" }),
+        ),
+      ).annotate({ identifier: "TestWebhookReceiverRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RespData: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TestWebhookReceiverResponse" });
+  }
+}
+function __c920(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ClusterCaMD5List: __S(48, __c3, 0),
           MemberId: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -57802,7 +58002,7 @@ function __c917(j: number): any {
       ).annotate({ identifier: "UninstallClusterAgentRequest" });
   }
 }
-function __c918(j: number): any {
+function __c921(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57816,7 +58016,7 @@ function __c918(j: number): any {
       ).annotate({ identifier: "UninstallKeySandboxSkillRequest" });
   }
 }
-function __c919(j: number): any {
+function __c922(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57836,7 +58036,7 @@ function __c919(j: number): any {
       ).annotate({ identifier: "UpdateAccessKeyAlarmStatusRequest" });
   }
 }
-function __c920(j: number): any {
+function __c923(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57854,7 +58054,7 @@ function __c920(j: number): any {
       ).annotate({ identifier: "UpdateAccessKeyRemarkRequest" });
   }
 }
-function __c921(j: number): any {
+function __c924(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57870,11 +58070,11 @@ function __c921(j: number): any {
         }),
       ).annotate({ identifier: "NewAlertKey" });
     case 1:
-      return S.Array(__S(14736, __c921, 0));
+      return S.Array(__S(14784, __c924, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ID: __S(14737, __c921, 1),
+          ID: __S(14785, __c924, 1),
           OperateType: S.Number,
           MemberId: S.optional(__S(48, __c3, 0)),
           OperatedMemberId: S.optional(__S(48, __c3, 0)),
@@ -57893,7 +58093,7 @@ function __c921(j: number): any {
       ).annotate({ identifier: "UpdateAlertStatusListResponse" });
   }
 }
-function __c922(j: number): any {
+function __c925(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57906,7 +58106,7 @@ function __c922(j: number): any {
       ).annotate({ identifier: "UpdateClusterOwnerRequest" });
   }
 }
-function __c923(j: number): any {
+function __c926(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57922,7 +58122,7 @@ function __c923(j: number): any {
       ).annotate({ identifier: "VerifyDspmAssetLoginCodeRequest" });
   }
 }
-function __c924(j: number): any {
+function __c927(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57936,7 +58136,7 @@ function __c924(j: number): any {
       ).annotate({ identifier: "CreateIaCFileExportJobRequest" });
   }
 }
-function __c925(j: number): any {
+function __c928(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57955,7 +58155,7 @@ function __c925(j: number): any {
       ).annotate({ identifier: "BatchModifyImageSensitiveWhitelistRequest" });
   }
 }
-function __c926(j: number): any {
+function __c929(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57969,7 +58169,7 @@ function __c926(j: number): any {
       ).annotate({ identifier: "CreateIaCFileReScanTaskRequest" });
   }
 }
-function __c927(j: number): any {
+function __c930(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57989,7 +58189,7 @@ function __c927(j: number): any {
       ).annotate({ identifier: "CreateImageAssetListExportJobRequest" });
   }
 }
-function __c928(j: number): any {
+function __c931(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58010,7 +58210,7 @@ function __c928(j: number): any {
       ).annotate({ identifier: "CreateImageAssociatedContainerListExportJobRequest" });
   }
 }
-function __c929(j: number): any {
+function __c932(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58031,7 +58231,7 @@ function __c929(j: number): any {
       ).annotate({ identifier: "CreateImageAssociatedHostListExportJobRequest" });
   }
 }
-function __c930(j: number): any {
+function __c933(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58052,7 +58252,7 @@ function __c930(j: number): any {
       ).annotate({ identifier: "CreateImageComponentListExportJobRequest" });
   }
 }
-function __c931(j: number): any {
+function __c934(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58073,7 +58273,7 @@ function __c931(j: number): any {
       ).annotate({ identifier: "CreateImageLayerVulListExportJobRequest" });
   }
 }
-function __c932(j: number): any {
+function __c935(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58084,7 +58284,7 @@ function __c932(j: number): any {
         }),
       ).annotate({ identifier: "ImageRegistryDetectionHostParam" });
     case 1:
-      return S.Array(__S(14912, __c932, 0));
+      return S.Array(__S(14960, __c935, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -58096,7 +58296,7 @@ function __c932(j: number): any {
           UserName: S.optional(S.String),
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           Url: S.optional(S.String),
-          Params: S.optional(__S(14913, __c932, 1)),
+          Params: S.optional(__S(14961, __c935, 1)),
           RegistryId: S.optional(S.Number),
           InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -58110,7 +58310,7 @@ function __c932(j: number): any {
       ).annotate({ identifier: "CreateImageRegistryConnectivityTaskRequest" });
   }
 }
-function __c933(j: number): any {
+function __c936(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58130,7 +58330,7 @@ function __c933(j: number): any {
       ).annotate({ identifier: "CreateImageRegistryListExportJobRequest" });
   }
 }
-function __c934(j: number): any {
+function __c937(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58139,8 +58339,8 @@ function __c934(j: number): any {
           ScanType: S.optional(__S(48, __c3, 0)),
           Timeout: S.optional(S.Number),
           Name: S.optional(S.String),
-          Target: S.optional(__S(14961, __c935, 1)),
-          Filter: S.optional(__S(14962, __c935, 2)),
+          Target: S.optional(__S(15009, __c938, 1)),
+          Filter: S.optional(__S(15010, __c938, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -58152,7 +58352,7 @@ function __c934(j: number): any {
       ).annotate({ identifier: "CreateImageRegistryScanTaskRequest" });
   }
 }
-function __c935(j: number): any {
+function __c938(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58167,7 +58367,7 @@ function __c935(j: number): any {
           Mode: S.optional(S.String),
           ExcludeImages: S.optional(__S(48, __c3, 0)),
           Images: S.optional(__S(48, __c3, 0)),
-          AutoMatch: S.optional(__S(14960, __c935, 0)),
+          AutoMatch: S.optional(__S(15008, __c938, 0)),
         }),
       ).annotate({ identifier: "ImageScanAssetTarget" });
     case 2:
@@ -58179,7 +58379,7 @@ function __c935(j: number): any {
       ).annotate({ identifier: "ImageScanRegistryFilter" });
   }
 }
-function __c936(j: number): any {
+function __c939(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58189,8 +58389,8 @@ function __c936(j: number): any {
           Enable: S.optional(S.Boolean),
           ScanType: S.optional(__S(48, __c3, 0)),
           Schedule: S.optional(__S(13184, __c824, 0)),
-          Target: S.optional(__S(14961, __c935, 1)),
-          Filter: S.optional(__S(14962, __c935, 2)),
+          Target: S.optional(__S(15009, __c938, 1)),
+          Filter: S.optional(__S(15010, __c938, 2)),
           Timeout: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -58203,7 +58403,7 @@ function __c936(j: number): any {
       ).annotate({ identifier: "CreateImageRegistryTimedScanTaskConfigRequest" });
   }
 }
-function __c937(j: number): any {
+function __c940(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58222,7 +58422,7 @@ function __c937(j: number): any {
       ).annotate({ identifier: "BatchModifyImageVirusWhitelistRequest" });
   }
 }
-function __c938(j: number): any {
+function __c941(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58242,7 +58442,7 @@ function __c938(j: number): any {
       ).annotate({ identifier: "CreateImageSensitiveInfoListExportJobRequest" });
   }
 }
-function __c939(j: number): any {
+function __c942(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58264,7 +58464,7 @@ function __c939(j: number): any {
       ).annotate({ identifier: "CreateImageSensitiveWhitelistRequest" });
   }
 }
-function __c940(j: number): any {
+function __c943(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58284,7 +58484,7 @@ function __c940(j: number): any {
       ).annotate({ identifier: "CreateImageVirusListExportJobRequest" });
   }
 }
-function __c941(j: number): any {
+function __c944(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58304,7 +58504,7 @@ function __c941(j: number): any {
       ).annotate({ identifier: "CreateImageVirusWhitelistRequest" });
   }
 }
-function __c942(j: number): any {
+function __c945(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58324,7 +58524,7 @@ function __c942(j: number): any {
       ).annotate({ identifier: "CreateImageVulListExportJobRequest" });
   }
 }
-function __c943(j: number): any {
+function __c946(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58344,7 +58544,7 @@ function __c943(j: number): any {
       ).annotate({ identifier: "CreateImageVulSummaryListExportJobRequest" });
   }
 }
-function __c944(j: number): any {
+function __c947(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58362,7 +58562,7 @@ function __c944(j: number): any {
       ).annotate({ identifier: "CreateImageVulWhitelistRequest" });
   }
 }
-function __c945(j: number): any {
+function __c948(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58383,7 +58583,7 @@ function __c945(j: number): any {
       ).annotate({ identifier: "CreatePodContainerListExportJobRequest" });
   }
 }
-function __c946(j: number): any {
+function __c949(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58404,7 +58604,7 @@ function __c946(j: number): any {
       ).annotate({ identifier: "CreatePodServiceListExportJobRequest" });
   }
 }
-function __c947(j: number): any {
+function __c950(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

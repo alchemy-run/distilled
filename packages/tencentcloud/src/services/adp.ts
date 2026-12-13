@@ -1902,6 +1902,7 @@ export interface DescribeCategoryListRequest {
   PageSize?: number | undefined;
   Query?: string | undefined;
   SummaryListSwitch?: SummaryListSwitch | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1997,6 +1998,7 @@ export interface DescribeConcurrencyLimitDetailListResponse {
 export interface DescribeConflictQARequest {
   ConflictGroupId: string;
   KbId: string;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2020,6 +2022,7 @@ export interface DescribeConflictQASummaryListRequest {
   FilterList?: FilterList | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2060,6 +2063,8 @@ export interface ConsumptionDetail {
   SpaceName?: string | undefined;
   Usage?: ConsumptionUsage | undefined;
   UserName?: string | undefined;
+  SpaceId?: string | undefined;
+  ResourceId?: string | undefined;
 }
 export type ConsumptionDetailList = Array<ConsumptionDetail>;
 export interface DescribeConsumptionDetailListResponse {
@@ -2348,6 +2353,7 @@ export interface DescribeDocRequest {
   DocId: string;
   KbId: string;
   ReadMask?: FieldMask | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2461,6 +2467,7 @@ export interface DescribeDocSummaryListRequest {
   PageSize?: number | undefined;
   Query?: DocQuery | undefined;
   SummaryListSwitch?: SummaryListSwitch | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2555,6 +2562,7 @@ export interface DescribeLabelRequest {
   LastTermId?: string | undefined;
   Limit?: number | undefined;
   Query?: string | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2577,6 +2585,7 @@ export interface DescribeLabelSummaryListRequest {
   PageSize?: number | undefined;
   Query?: string | undefined;
   SummaryListSwitch?: SummaryListSwitch | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3036,6 +3045,7 @@ export interface DescribePromptTemplateSummaryListResponse {
 export interface DescribeQARequest {
   KbId: string;
   QaId: string;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3105,6 +3115,7 @@ export interface DescribeQASummaryListRequest {
   PageSize?: number | undefined;
   Query?: DocQuery | undefined;
   SummaryListSwitch?: SummaryListSwitch | undefined;
+  SpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3136,6 +3147,7 @@ export interface ReleaseRecord {
   SuccessCount?: number | undefined;
   UpdateTime?: string | undefined;
   Updater?: string | undefined;
+  CompareMode?: number | undefined;
 }
 export type ReleaseRecordList = Array<ReleaseRecord>;
 export interface DescribeReleaseListResponse {
@@ -10732,6 +10744,7 @@ function __c143(j: number): any {
           PageSize: S.optional(S.Number),
           Query: S.optional(S.String),
           SummaryListSwitch: S.optional(__S(4608, __c144, 0)),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "adp", version: "2026-05-20", action: "DescribeCategoryList" }),
@@ -11137,6 +11150,7 @@ function __c154(j: number): any {
         S.Struct({
           ConflictGroupId: S.String,
           KbId: S.String,
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "adp", version: "2026-05-20", action: "DescribeConflictQA" })),
       ).annotate({ identifier: "DescribeConflictQARequest" });
@@ -11173,6 +11187,7 @@ function __c155(j: number): any {
           FilterList: S.optional(__S(3713, __c116, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -11246,6 +11261,8 @@ function __c156(j: number): any {
           SpaceName: S.optional(S.String),
           Usage: S.optional(__S(4994, __c156, 2)),
           UserName: S.optional(S.String),
+          SpaceId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsumptionDetail" });
     case 4:
@@ -11678,6 +11695,7 @@ function __c163(j: number): any {
           DocId: S.String,
           KbId: S.String,
           ReadMask: S.optional(__S(4096, __c128, 0)),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "adp", version: "2026-05-20", action: "DescribeDoc" })),
       ).annotate({ identifier: "DescribeDocRequest" });
@@ -11893,6 +11911,7 @@ function __c171(j: number): any {
           PageSize: S.optional(S.Number),
           Query: S.optional(__S(5504, __c172, 0)),
           SummaryListSwitch: S.optional(__S(4608, __c144, 0)),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "adp", version: "2026-05-20", action: "DescribeDocSummaryList" }),
@@ -12052,6 +12071,7 @@ function __c176(j: number): any {
           LastTermId: S.optional(S.String),
           Limit: S.optional(S.Number),
           Query: S.optional(S.String),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "adp", version: "2026-05-20", action: "DescribeLabel" })),
       ).annotate({ identifier: "DescribeLabelRequest" });
@@ -12090,6 +12110,7 @@ function __c178(j: number): any {
           PageSize: S.optional(S.Number),
           Query: S.optional(S.String),
           SummaryListSwitch: S.optional(__S(4608, __c144, 0)),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "adp", version: "2026-05-20", action: "DescribeLabelSummaryList" }),
@@ -13002,6 +13023,7 @@ function __c199(j: number): any {
         S.Struct({
           KbId: S.String,
           QaId: S.String,
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "adp", version: "2026-05-20", action: "DescribeQA" })),
       ).annotate({ identifier: "DescribeQARequest" });
@@ -13108,6 +13130,7 @@ function __c201(j: number): any {
           PageSize: S.optional(S.Number),
           Query: S.optional(__S(5504, __c172, 0)),
           SummaryListSwitch: S.optional(__S(4608, __c144, 0)),
+          SpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "adp", version: "2026-05-20", action: "DescribeQASummaryList" }),
@@ -13178,6 +13201,7 @@ function __c203(j: number): any {
           SuccessCount: S.optional(S.Number),
           UpdateTime: S.optional(S.String),
           Updater: S.optional(S.String),
+          CompareMode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ReleaseRecord" });
     case 2:

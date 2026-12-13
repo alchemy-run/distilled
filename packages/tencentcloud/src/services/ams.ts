@@ -252,6 +252,22 @@ export interface AIGCRecognitionResult {
   SubTagCode?: string | undefined;
 }
 export type AIGCRecognitionResultList = Array<AIGCRecognitionResult>;
+export type Duration = Position;
+export interface HitSnippetInfos {
+  Target?: string | undefined;
+  Snippet?: string | undefined;
+  Scene?: string | undefined;
+  AtomicCategory?: string | undefined;
+  AtomicName?: string | undefined;
+  AtomicId?: string | undefined;
+  UnitId?: string | undefined;
+  UnitName?: string | undefined;
+  ParticleId?: string | undefined;
+  Positions?: PositionList | undefined;
+  Duration?: Position | undefined;
+  Score?: number | undefined;
+}
+export type HitSnippetInfosList = Array<HitSnippetInfos>;
 export interface AudioResult {
   HitFlag?: number | undefined;
   Label?: string | undefined;
@@ -275,6 +291,7 @@ export interface AudioResult {
   Sentences?: SentenceList | undefined;
   RequestId?: string | undefined;
   AIGCRecognitionResults?: AIGCRecognitionResultList | undefined;
+  HitSnippetInfos?: HitSnippetInfosList | undefined;
 }
 export interface AudioSegments {
   OffsetTime?: string | undefined;
@@ -289,22 +306,6 @@ export interface MediaInfo {
   Height?: number | undefined;
   Thumbnail?: string | undefined;
 }
-export type Duration = Position;
-export interface HitSnippetInfos {
-  Target?: string | undefined;
-  Snippet?: string | undefined;
-  Scene?: string | undefined;
-  AtomicCategory?: string | undefined;
-  AtomicName?: string | undefined;
-  AtomicId?: string | undefined;
-  UnitId?: string | undefined;
-  UnitName?: string | undefined;
-  ParticleId?: string | undefined;
-  Positions?: PositionList | undefined;
-  Duration?: Position | undefined;
-  Score?: number | undefined;
-}
-export type HitSnippetInfosList = Array<HitSnippetInfos>;
 export interface DescribeTaskDetailResponse {
   TaskId?: string | undefined;
   DataId?: string | undefined;
@@ -776,6 +777,25 @@ function __c6(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          Target: S.optional(S.String),
+          Snippet: S.optional(S.String),
+          Scene: S.optional(S.String),
+          AtomicCategory: S.optional(S.String),
+          AtomicName: S.optional(S.String),
+          AtomicId: S.optional(S.String),
+          UnitId: S.optional(S.String),
+          UnitName: S.optional(S.String),
+          ParticleId: S.optional(S.String),
+          Positions: S.optional(__S(65, __c2, 1)),
+          Duration: S.optional(__S(64, __c2, 0)),
+          Score: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HitSnippetInfos" });
+    case 12:
+      return S.Array(__S(203, __c6, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
           HitFlag: S.optional(S.Number),
           Label: S.optional(S.String),
           Suggestion: S.optional(S.String),
@@ -798,35 +818,17 @@ function __c6(j: number): any {
           Sentences: S.optional(__S(200, __c6, 8)),
           RequestId: S.optional(S.String),
           AIGCRecognitionResults: S.optional(__S(202, __c6, 10)),
+          HitSnippetInfos: S.optional(__S(204, __c6, 12)),
         }),
       ).annotate({ identifier: "AudioResult" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          OffsetTime: S.optional(S.String),
-          Result: S.optional(__S(203, __c6, 11)),
-          CreatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AudioSegments" });
-    case 13:
-      return S.Array(__S(204, __c6, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          Target: S.optional(S.String),
-          Snippet: S.optional(S.String),
-          Scene: S.optional(S.String),
-          AtomicCategory: S.optional(S.String),
-          AtomicName: S.optional(S.String),
-          AtomicId: S.optional(S.String),
-          UnitId: S.optional(S.String),
-          UnitName: S.optional(S.String),
-          ParticleId: S.optional(S.String),
-          Positions: S.optional(__S(65, __c2, 1)),
-          Duration: S.optional(__S(64, __c2, 0)),
-          Score: S.optional(S.Number),
+          OffsetTime: S.optional(S.String),
+          Result: S.optional(__S(205, __c6, 13)),
+          CreatedAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HitSnippetInfos" });
+      ).annotate({ identifier: "AudioSegments" });
     case 15:
       return S.Array(__S(206, __c6, 14));
     case 16:
@@ -842,14 +844,14 @@ function __c6(j: number): any {
           Labels: S.optional(__S(225, __c7, 1)),
           InputInfo: S.optional(__S(226, __c7, 2)),
           AudioText: S.optional(S.String),
-          AudioSegments: S.optional(__S(205, __c6, 13)),
+          AudioSegments: S.optional(__S(207, __c6, 15)),
           ErrorType: S.optional(S.String),
           ErrorDescription: S.optional(S.String),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
           Label: S.optional(S.String),
           MediaInfo: S.optional(__S(227, __c7, 3)),
-          HitSnippetInfos: S.optional(__S(207, __c6, 15)),
+          HitSnippetInfos: S.optional(__S(204, __c6, 12)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });
