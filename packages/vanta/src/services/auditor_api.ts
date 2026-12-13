@@ -1768,6 +1768,7 @@ export type AuditIntegrationTag =
   | "VULNERABILITIES";
 export type ListIntegrationsRequestTagsMatchesAnyList = Array<AuditIntegrationTag | (string & {})>;
 export type AuditIntegrationCategory =
+  | "ARTIFICIAL_INTELLIGENCE"
   | "ATS_MERGE_ACCOUNT"
   | "BACKGROUND_CHECK_SERVICE"
   | "CLOUD_PROVIDER"
