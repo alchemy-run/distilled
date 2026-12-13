@@ -954,8 +954,8 @@ export const createMember: API.OperationMethod<
   CreateMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(82, __c10, 2) as any as S.Schema<CreateMemberRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<CreateMemberResponse>,
+  input: __S(162, __c10, 2) as any as S.Schema<CreateMemberRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<CreateMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -972,8 +972,8 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c14, 1) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(225, __c14, 1) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<CreateOrganizationResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -990,8 +990,8 @@ export const deleteMember: API.OperationMethod<
   DeleteMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteMemberRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<DeleteMemberResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteMemberRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeleteMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1008,8 +1008,8 @@ export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<DeleteOrganizationResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeleteOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1026,8 +1026,8 @@ export const getBillingUsage: API.OperationMethod<
   GetBillingUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetBillingUsageRequest>,
-  output: __S(173, __c21, 5) as any as S.Schema<GetBillingUsageResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetBillingUsageRequest>,
+  output: __S(341, __c21, 5) as any as S.Schema<GetBillingUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1044,8 +1044,8 @@ export const getMember: API.OperationMethod<
   GetMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<GetMemberResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetMemberRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<GetMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1062,8 +1062,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetOrganizationResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1080,8 +1080,8 @@ export const getOrganizationAccount: API.OperationMethod<
   GetOrganizationAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetOrganizationAccountRequest>,
-  output: __S(195, __c24, 3) as any as S.Schema<GetOrganizationAccountResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetOrganizationAccountRequest>,
+  output: __S(392, __c24, 8) as any as S.Schema<GetOrganizationAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1118,8 +1118,8 @@ export const listLogAudits: API.PaginatedOperationMethod<
   LogsAuditListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c1, 4) as any as S.Schema<ListLogAuditsRequest>,
-    output: __S(13, __c1, 5) as any as S.Schema<ListLogAuditsResponse>,
+    input: __S(20, __c1, 4) as any as S.Schema<ListLogAuditsRequest>,
+    output: __S(21, __c1, 5) as any as S.Schema<ListLogAuditsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1144,8 +1144,8 @@ export const listMembers: API.OperationMethod<
   ListMembersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListMembersRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<ListMembersResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListMembersRequest>,
+  output: __S(67, __c4, 3) as any as S.Schema<ListMembersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1164,8 +1164,8 @@ export const listOrganizations: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(50, __c6, 2) as any as S.Schema<ListOrganizationsRequest>,
-    output: __S(53, __c6, 5) as any as S.Schema<ListOrganizationsResponse>,
+    input: __S(98, __c6, 2) as any as S.Schema<ListOrganizationsRequest>,
+    output: __S(101, __c6, 5) as any as S.Schema<ListOrganizationsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1185,8 +1185,8 @@ export const logsAuditHistory: API.OperationMethod<
   LogsAuditHistoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<LogsAuditHistoryRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<LogsAuditHistoryResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<LogsAuditHistoryRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<LogsAuditHistoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1203,8 +1203,8 @@ export const putOrganizationProfile: API.OperationMethod<
   PutOrganizationProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<PutOrganizationProfileRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<PutOrganizationProfileResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<PutOrganizationProfileRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<PutOrganizationProfileResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1221,8 +1221,8 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<UpdateOrganizationResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1261,13 +1261,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(120, __c15, 0)),
+          not: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "LogsAuditListRequestId" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(16, __c2, 0)),
+          not: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "LogsAuditListRequestActionResult" });
     case 2:
@@ -1275,7 +1275,7 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(10, __c1, 2)),
+          not: S.optional(__S(18, __c1, 2)),
         }),
       ).annotate({ identifier: "LogsAuditListRequestRawStatusCode" });
     case 4:
@@ -1284,56 +1284,56 @@ function __c1(j: number): any {
           organizationId: S.String.pipe(T.Label("organization_id")),
           before: S.String.pipe(T.Query()),
           since: S.String.pipe(T.Query()),
-          id: S.optional(__S(8, __c1, 0).pipe(T.DeepQuery("id"))),
+          id: S.optional(__S(16, __c1, 0).pipe(T.DeepQuery("id"))),
           actionResult: S.optional(
-            __S(9, __c1, 1).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
+            __S(17, __c1, 1).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
           ),
           actionType: S.optional(
-            __S(9, __c1, 1).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
+            __S(17, __c1, 1).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
           ),
           actorContext: S.optional(
-            __S(9, __c1, 1).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
+            __S(17, __c1, 1).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
           ),
           actorEmail: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
+            __S(16, __c1, 0).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
           ),
-          actorId: S.optional(__S(8, __c1, 0).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
+          actorId: S.optional(__S(16, __c1, 0).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
           actorIpAddress: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
+            __S(16, __c1, 0).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
           ),
           actorTokenId: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
+            __S(16, __c1, 0).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
           ),
           actorTokenName: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
+            __S(16, __c1, 0).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
           ),
           actorType: S.optional(
-            __S(9, __c1, 1).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
+            __S(17, __c1, 1).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
           ),
           cursor: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           rawCfRayId: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
+            __S(16, __c1, 0).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
           ),
           rawMethod: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
+            __S(16, __c1, 0).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
           ),
           rawStatusCode: S.optional(
-            __S(11, __c1, 3).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
+            __S(19, __c1, 3).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
           ),
-          rawUri: S.optional(__S(8, __c1, 0).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
+          rawUri: S.optional(__S(16, __c1, 0).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
           resourceId: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
+            __S(16, __c1, 0).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
           ),
           resourceProduct: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
+            __S(16, __c1, 0).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
           ),
           resourceScope: S.optional(
-            __S(9, __c1, 1).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
+            __S(17, __c1, 1).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
           ),
           resourceType: S.optional(
-            __S(8, __c1, 0).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
+            __S(16, __c1, 0).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
           ),
         })
           .pipe(
@@ -1348,7 +1348,7 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(30, __c3, 6).pipe(T.EnvelopePayload()),
+          result: __S(54, __c3, 6).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLogAuditsResponse" });
@@ -1414,15 +1414,15 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(__S(24, __c3, 0))),
-          actor: S.optional(S.NullOr(__S(25, __c3, 1))),
-          organization: S.optional(S.NullOr(__S(26, __c3, 2))),
-          raw: S.optional(S.NullOr(__S(27, __c3, 3))),
-          resource: S.optional(S.NullOr(__S(28, __c3, 4))),
+          action: S.optional(S.NullOr(__S(48, __c3, 0))),
+          actor: S.optional(S.NullOr(__S(49, __c3, 1))),
+          organization: S.optional(S.NullOr(__S(50, __c3, 2))),
+          raw: S.optional(S.NullOr(__S(51, __c3, 3))),
+          resource: S.optional(S.NullOr(__S(52, __c3, 4))),
         }),
       ).annotate({ identifier: "LogsAuditListResultItem" });
     case 6:
-      return S.Array(__S(29, __c3, 5));
+      return S.Array(__S(53, __c3, 5));
   }
 }
 function __c4(j: number): any {
@@ -1433,8 +1433,8 @@ function __c4(j: number): any {
           organizationId: S.String.pipe(T.Label("organization_id")),
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
-          status: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          user: S.optional(__S(40, __c5, 0).pipe(T.DeepQuery("user"))),
+          status: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          user: S.optional(__S(80, __c5, 0).pipe(T.DeepQuery("user"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/organizations/{organization_id}/members", code: 200 }),
@@ -1446,18 +1446,18 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String,
           createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(104, __c13, 0),
+          meta: __S(208, __c13, 0),
           status: S.String,
           updateTime: S.String.pipe(T.Body("update_time")),
-          user: __S(105, __c13, 1),
-          policies: S.optional(S.NullOr(__S(111, __c13, 7))),
+          user: __S(209, __c13, 1),
+          policies: S.optional(S.NullOr(__S(215, __c13, 7))),
         }),
       ).annotate({ identifier: "ListMembersResultItem" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
       return S.suspend(() =>
-        __S(34, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(66, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListMembersResponse" });
   }
 }
@@ -1490,15 +1490,15 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(__S(120, __c15, 0).pipe(T.Query())),
-          containing: S.optional(__S(48, __c6, 0).pipe(T.DeepQuery("containing"))),
+          id: S.optional(__S(240, __c15, 0).pipe(T.Query())),
+          containing: S.optional(__S(96, __c6, 0).pipe(T.DeepQuery("containing"))),
           direction: S.optional(S.String.pipe(T.Query())),
-          member: S.optional(__S(40, __c5, 0).pipe(T.DeepQuery("member"))),
-          name: S.optional(__S(200, __c25, 0).pipe(T.DeepQuery("name"))),
+          member: S.optional(__S(80, __c5, 0).pipe(T.DeepQuery("member"))),
+          name: S.optional(__S(400, __c25, 0).pipe(T.DeepQuery("name"))),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
-          parent: S.optional(__S(49, __c6, 1).pipe(T.DeepQuery("parent"))),
+          parent: S.optional(__S(97, __c6, 1).pipe(T.DeepQuery("parent"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1508,18 +1508,18 @@ function __c6(j: number): any {
         S.Struct({
           id: S.String,
           createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(129, __c16, 1),
+          meta: __S(257, __c16, 1),
           name: S.String,
-          parent: S.optional(S.NullOr(__S(130, __c16, 2))),
-          profile: S.optional(S.NullOr(__S(131, __c16, 3))),
+          parent: S.optional(S.NullOr(__S(258, __c16, 2))),
+          profile: S.optional(S.NullOr(__S(259, __c16, 3))),
         }),
       ).annotate({ identifier: "ListResultItem" });
     case 4:
-      return S.Array(__S(51, __c6, 3));
+      return S.Array(__S(99, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(52, __c6, 4).pipe(T.EnvelopePayload()),
+          result: __S(100, __c6, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOrganizationsResponse" });
@@ -1550,7 +1550,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "LogsAuditHistoryRequest" });
     case 1:
       return S.suspend(() =>
-        __S(30, __c3, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(54, __c3, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsAuditHistoryResponse" });
   }
 }
@@ -1602,14 +1602,14 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user: __S(80, __c10, 0),
+          user: __S(160, __c10, 0),
         }),
       ).annotate({ identifier: "CreateMemberRequestMember" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
-          member: __S(81, __c10, 1),
+          member: __S(161, __c10, 1),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/organizations/{organization_id}/members", code: 200 }),
@@ -1635,11 +1635,11 @@ function __c12(j: number): any {
         S.Struct({
           id: S.String,
           createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(104, __c13, 0),
+          meta: __S(208, __c13, 0),
           status: S.String,
           updateTime: S.String.pipe(T.Body("update_time")),
-          user: __S(105, __c13, 1),
-          policies: S.optional(S.NullOr(__S(111, __c13, 7))),
+          user: __S(209, __c13, 1),
+          policies: S.optional(S.NullOr(__S(215, __c13, 7))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateMemberResponse" });
   }
@@ -1660,28 +1660,28 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateMemberResponseUser" });
     case 2:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(176, __c11, 0));
     case 3:
       return S.Array(S.Unknown);
     case 4:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          subsetOf: S.optional(S.NullOr(__S(107, __c13, 3)).pipe(T.Body("subset_of"))),
+          subsetOf: S.optional(S.NullOr(__S(211, __c13, 3)).pipe(T.Body("subset_of"))),
         }),
       ).annotate({ identifier: "CreateMemberResponsePoliciesItemScopesItem" });
     case 5:
-      return S.Array(__S(108, __c13, 4));
+      return S.Array(__S(212, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          roles: __S(106, __c13, 2),
-          scopes: __S(109, __c13, 5),
+          roles: __S(210, __c13, 2),
+          scopes: __S(213, __c13, 5),
           id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateMemberResponsePoliciesItem" });
     case 7:
-      return S.Array(__S(110, __c13, 6));
+      return S.Array(__S(214, __c13, 6));
   }
 }
 function __c14(j: number): any {
@@ -1700,8 +1700,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          parent: S.optional(__S(88, __c11, 0)),
-          profile: S.optional(__S(112, __c14, 0)),
+          parent: S.optional(__S(176, __c11, 0)),
+          profile: S.optional(__S(224, __c14, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/organizations", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1738,9 +1738,9 @@ function __c16(j: number): any {
           areChildAccountsAccessibleByOrgMembers: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("are_child_accounts_accessible_by_org_members")),
           ),
-          hierarchyTags: S.optional(S.NullOr(__S(120, __c15, 0)).pipe(T.Body("hierarchy_tags"))),
+          hierarchyTags: S.optional(S.NullOr(__S(240, __c15, 0)).pipe(T.Body("hierarchy_tags"))),
           managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
-          tenantFlags: S.optional(S.NullOr(__S(128, __c16, 0)).pipe(T.Body("tenant_flags"))),
+          tenantFlags: S.optional(S.NullOr(__S(256, __c16, 0)).pipe(T.Body("tenant_flags"))),
           tenantType: S.optional(S.NullOr(S.String).pipe(T.Body("tenant_type"))),
         }),
       ).annotate({ identifier: "CreateResponseMeta" });
@@ -1770,10 +1770,10 @@ function __c17(j: number): any {
         S.Struct({
           id: S.String,
           createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(129, __c16, 1),
+          meta: __S(257, __c16, 1),
           name: S.String,
-          parent: S.optional(S.NullOr(__S(130, __c16, 2))),
-          profile: S.optional(S.NullOr(__S(131, __c16, 3))),
+          parent: S.optional(S.NullOr(__S(258, __c16, 2))),
+          profile: S.optional(S.NullOr(__S(259, __c16, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrganizationResponse" });
   }
@@ -1838,9 +1838,9 @@ function __c21(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingUsageRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Union([S.String, S.Boolean]);
     case 2:
-      return S.Record(S.String, __S(169, __c21, 1));
+      return S.Record(S.String, __S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1873,7 +1873,7 @@ function __c21(j: number): any {
           regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
           subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
           subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(170, __c21, 2)).pipe(T.Body("Tags"))),
+          tags: S.optional(S.NullOr(__S(338, __c21, 2)).pipe(T.Body("Tags"))),
           xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
           xProductCategoryName: S.optional(
             S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
@@ -1885,10 +1885,10 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "BillingUsageGetResultItem" });
     case 4:
-      return S.Array(__S(171, __c21, 3));
+      return S.Array(__S(339, __c21, 3));
     case 5:
       return S.suspend(() =>
-        __S(172, __c21, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(340, __c21, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingUsageResponse" });
   }
 }
@@ -1930,12 +1930,12 @@ function __c24(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
           accountPubname: S.optional(
-            __S(200, __c25, 0).pipe(T.Body("account_pubname"), T.DeepQuery("account_pubname")),
+            __S(400, __c25, 0).pipe(T.Body("account_pubname"), T.DeepQuery("account_pubname")),
           ),
           direction: S.optional(S.String.pipe(T.Query())),
           includeTags: S.optional(S.Boolean.pipe(T.Query("include_tags"))),
           includeTotal: S.optional(S.Boolean.pipe(T.Query("include_total"))),
-          name: S.optional(__S(200, __c25, 0).pipe(T.DeepQuery("name"))),
+          name: S.optional(__S(400, __c25, 0).pipe(T.DeepQuery("name"))),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
@@ -1948,26 +1948,61 @@ function __c24(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOrganizationAccountRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "name",
-            "settings",
-            "type",
-            "enterpriseProvisioningStatus",
-            "provisioningMode",
-            "tags",
-          ],
-          ["accountPubname", "accountTag", "accountType", "createdOn", "settings"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          abuseContactEmail: S.String.pipe(T.Body("abuse_contact_email")),
+          accessApprovalExpiry: S.String.pipe(T.Body("access_approval_expiry")),
+          apiAccessEnabled: S.Boolean.pipe(T.Body("api_access_enabled")),
+          defaultNameservers: S.String.pipe(T.Body("default_nameservers")),
+          enforceTwofactor: S.Boolean.pipe(T.Body("enforce_twofactor")),
+          useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
+        }),
+      ).annotate({ identifier: "GetOrganizationAccountResultItemTenantAccountSettings" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Record(S.String, S.String);
     case 3:
       return S.suspend(() =>
-        __S(194, __c24, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          name: S.String,
+          settings: __S(385, __c24, 1),
+          type: S.String,
+          enterpriseProvisioningStatus: S.optional(
+            S.NullOr(S.String).pipe(T.Body("enterprise_provisioning_status")),
+          ),
+          provisioningMode: S.optional(S.NullOr(S.String).pipe(T.Body("provisioning_mode"))),
+          tags: S.optional(S.NullOr(__S(386, __c24, 2))),
+        }),
+      ).annotate({ identifier: "GetOrganizationAccountResultItemTenantAccount" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accessApprovalExpiry: S.String.pipe(T.Body("access_approval_expiry")),
+          apiAccessEnabled: S.Boolean.pipe(T.Body("api_access_enabled")),
+          enforceTwoFactor: S.Boolean.pipe(T.Body("enforce_two_factor")),
+          useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
+        }),
+      ).annotate({
+        identifier: "GetOrganizationAccountResultItemOrganizationsLegacyAccountSettings",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accountPubname: S.String.pipe(T.Body("account_pubname")),
+          accountTag: S.String.pipe(T.Body("account_tag")),
+          accountType: S.String.pipe(T.Body("account_type")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          settings: __S(388, __c24, 4),
+        }),
+      ).annotate({ identifier: "GetOrganizationAccountResultItemOrganizationsLegacyAccount" });
+    case 6:
+      return S.Union([__S(387, __c24, 3), __S(389, __c24, 5)]);
+    case 7:
+      return S.Array(__S(390, __c24, 6));
+    case 8:
+      return S.suspend(() =>
+        __S(391, __c24, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOrganizationAccountResponse" });
   }
 }

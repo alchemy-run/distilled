@@ -5194,8 +5194,8 @@ export const createThreatEventTag: API.OperationMethod<
   CreateThreatEventTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c29, 8) as any as S.Schema<CreateThreatEventTagRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<CreateThreatEventTagResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateThreatEventTagRequest>,
+  output: __S(487, __c30, 7) as any as S.Schema<CreateThreatEventTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5554,8 +5554,8 @@ export const editThreatEventsTag: API.OperationMethod<
   EditThreatEventsTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(968, __c60, 8) as any as S.Schema<EditThreatEventsTagRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<EditThreatEventsTagResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<EditThreatEventsTagRequest>,
+  output: __S(487, __c30, 7) as any as S.Schema<EditThreatEventsTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5938,7 +5938,7 @@ export const getThreatSignalsArticlesSkillOutput: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1424, __c89, 0) as any as S.Schema<GetThreatSignalsArticlesSkillOutputRequest>,
-  output: __S(1426, __c89, 2) as any as S.Schema<GetThreatSignalsArticlesSkillOutputResponse>,
+  output: __S(1428, __c89, 4) as any as S.Schema<GetThreatSignalsArticlesSkillOutputResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7657,47 +7657,31 @@ function __c28(j: number): any {
 function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 2:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 6:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 7:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           value: S.String,
-          activeDuration: S.optional(__S(464, __c29, 0)),
-          actorCategory: S.optional(__S(465, __c29, 1)),
-          aliases: S.optional(__S(481, __c30, 1)),
+          activeDuration: S.optional(__S(481, __c30, 1)),
+          actorCategory: S.optional(__S(481, __c30, 1)),
+          aliases: S.optional(__S(482, __c30, 2)),
           aliasGroupNames: S.optional(__S(32, __c2, 0)),
           aliasGroupNamesInternal: S.optional(__S(32, __c2, 0)),
-          attributionOrganization: S.optional(__S(466, __c29, 2)),
+          attributionOrganization: S.optional(__S(481, __c30, 1)),
           categoryUuid: S.optional(S.String),
           confidence: S.optional(S.Number),
           dateOfDiscovery: S.optional(S.String),
           description: S.optional(S.String),
           externalReferenceLinks: S.optional(__S(32, __c2, 0)),
-          externalReferences: S.optional(__S(483, __c30, 3)),
-          internalAliases: S.optional(__S(481, __c30, 1)),
+          externalReferences: S.optional(__S(484, __c30, 4)),
+          internalAliases: S.optional(__S(482, __c30, 2)),
           internalDescription: S.optional(S.String),
           lastSeen: S.optional(S.String),
-          motive: S.optional(__S(467, __c29, 3)),
-          opsecLevel: S.optional(__S(468, __c29, 4)),
-          originCountryISO: S.optional(__S(469, __c29, 5)),
-          priority: S.optional(__S(470, __c29, 6)),
+          motive: S.optional(__S(481, __c30, 1)),
+          opsecLevel: S.optional(__S(481, __c30, 1)),
+          originCountryISO: S.optional(__S(481, __c30, 1)),
+          priority: S.optional(__S(486, __c30, 6)),
           properties: S.optional(__S(64, __c4, 0)),
-          sophisticationLevel: S.optional(__S(471, __c29, 7)),
+          sophisticationLevel: S.optional(__S(481, __c30, 1)),
           tlp: S.optional(S.String),
         })
           .pipe(
@@ -7722,17 +7706,29 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ThreatEventsTagsCreateRequestActiveDurationCase1" });
     case 1:
-      return S.Array(__S(480, __c30, 0));
+      return S.Union([S.String, __S(480, __c30, 0)]);
     case 2:
+      return S.Array(__S(480, __c30, 0));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ThreatEventsTagsCreateRequestExternalReferencesItem" });
-    case 3:
-      return S.Array(__S(482, __c30, 2));
     case 4:
+      return S.Array(__S(483, __c30, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.Number,
+          confidence: S.optional(S.Number),
+          tlp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ThreatEventsTagsCreateRequestPriorityCase1" });
+    case 6:
+      return S.Union([S.Number, __S(485, __c30, 5)]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String,
@@ -8427,47 +8423,31 @@ function __c59(j: number): any {
 function __c60(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 2:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 6:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 7:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           tagUuid: S.String.pipe(T.Label("tag_uuid")),
-          activeDuration: S.optional(__S(960, __c60, 0)),
-          actorCategory: S.optional(__S(961, __c60, 1)),
-          aliases: S.optional(__S(481, __c30, 1)),
+          activeDuration: S.optional(__S(481, __c30, 1)),
+          actorCategory: S.optional(__S(481, __c30, 1)),
+          aliases: S.optional(__S(482, __c30, 2)),
           aliasGroupNames: S.optional(__S(32, __c2, 0)),
           aliasGroupNamesInternal: S.optional(__S(32, __c2, 0)),
-          attributionOrganization: S.optional(__S(962, __c60, 2)),
+          attributionOrganization: S.optional(__S(481, __c30, 1)),
           categoryUuid: S.optional(S.String),
           confidence: S.optional(S.Number),
           dateOfDiscovery: S.optional(S.String),
           description: S.optional(S.String),
           externalReferenceLinks: S.optional(__S(32, __c2, 0)),
-          externalReferences: S.optional(__S(483, __c30, 3)),
-          internalAliases: S.optional(__S(481, __c30, 1)),
+          externalReferences: S.optional(__S(484, __c30, 4)),
+          internalAliases: S.optional(__S(482, __c30, 2)),
           internalDescription: S.optional(S.String),
           lastSeen: S.optional(S.String),
-          motive: S.optional(__S(963, __c60, 3)),
-          opsecLevel: S.optional(__S(964, __c60, 4)),
-          originCountryISO: S.optional(__S(965, __c60, 5)),
-          priority: S.optional(__S(966, __c60, 6)),
+          motive: S.optional(__S(481, __c30, 1)),
+          opsecLevel: S.optional(__S(481, __c30, 1)),
+          originCountryISO: S.optional(__S(481, __c30, 1)),
+          priority: S.optional(__S(486, __c30, 6)),
           properties: S.optional(__S(64, __c4, 0)),
-          sophisticationLevel: S.optional(__S(967, __c60, 7)),
+          sophisticationLevel: S.optional(__S(481, __c30, 1)),
           tlp: S.optional(S.String),
           value: S.optional(S.String),
         })
@@ -9224,12 +9204,16 @@ function __c89(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetThreatSignalsArticlesSkillOutputRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], [], [], []]));
+      return S.Union([S.String, S.Number, S.Boolean, __S(64, __c4, 0)]);
     case 2:
+      return S.Array(__S(1425, __c89, 1));
+    case 3:
+      return S.Union([S.String, S.Number, S.Boolean, __S(64, __c4, 0), __S(1426, __c89, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           articleId: S.String.pipe(T.Body("article_id")),
-          customOutput: __S(1425, __c89, 1).pipe(T.Body("custom_output")),
+          customOutput: __S(1427, __c89, 3).pipe(T.Body("custom_output")),
           customOutputParseStatus: S.String.pipe(T.Body("custom_output_parse_status")),
           customOutputValidationStatus: S.String.pipe(T.Body("custom_output_validation_status")),
           customSkillVersion: S.String.pipe(T.Body("custom_skill_version")),

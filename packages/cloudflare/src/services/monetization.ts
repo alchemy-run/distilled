@@ -346,7 +346,7 @@ export const deleteRule: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<DeleteRuleResponse>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -363,8 +363,8 @@ export const editRule: API.OperationMethod<
   EditRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<EditRuleRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<EditRuleResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<EditRuleRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<EditRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -381,8 +381,8 @@ export const getRule: API.OperationMethod<
   GetRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<GetRuleResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<GetRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -399,8 +399,8 @@ export const rulesDeleteRule: API.OperationMethod<
   RulesDeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<RulesDeleteRuleRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<RulesDeleteRuleResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<RulesDeleteRuleRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<RulesDeleteRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -417,8 +417,8 @@ export const rulesGetRule: API.OperationMethod<
   RulesGetRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<RulesGetRuleRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<RulesGetRuleResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<RulesGetRuleRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<RulesGetRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -435,8 +435,8 @@ export const updateRule: API.OperationMethod<
   UpdateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c5, 2) as any as S.Schema<UpdateRuleRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<UpdateRuleResponse>,
+  input: __S(60, __c7, 4) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<UpdateRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -456,24 +456,55 @@ function __c0(j: number): any {
           T.Http({ method: "DELETE", uri: "/zones/{zone_id}/monetization/rules", code: 200 }),
         ),
       ).annotate({ identifier: "DeleteRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(2, __c0, 2),
+          address: S.String,
+          expression: S.String,
+          price: S.String,
+          scheme: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier: "DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          expression: S.String,
+          scheme: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({
+        identifier:
+          "DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled",
+      });
+    case 2:
+      return S.Union([__S(8, __c1, 0), __S(9, __c1, 1)]);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(10, __c1, 2));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          rules: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "DeleteRuleResponse" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -494,24 +525,9 @@ function __c1(j: number): any {
           }),
         ),
       ).annotate({ identifier: "EditRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(9, __c1, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rules: __S(10, __c1, 2),
-        }),
-      ).annotate({ identifier: "EditRuleResponse" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -519,24 +535,9 @@ function __c2(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
         }).pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/monetization/rules", code: 200 })),
       ).annotate({ identifier: "GetRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(17, __c2, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rules: __S(18, __c2, 2),
-        }),
-      ).annotate({ identifier: "GetRuleResponse" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -551,24 +552,9 @@ function __c3(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RulesDeleteRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(25, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rules: __S(26, __c3, 2),
-        }),
-      ).annotate({ identifier: "RulesDeleteRuleResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -584,51 +570,47 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "RulesGetRuleRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() => __S(33, __c4, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => __S(10, __c1, 2).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "RulesGetRuleResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          expression: S.String,
+          price: S.String,
+          scheme: S.String,
+          id: S.optional(S.String),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateRuleRequestRulesItemMonetizationRuleInputFixedPrice" });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          expression: S.String,
+          scheme: S.String,
+          id: S.optional(S.String),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateRuleRequestRulesItemMonetizationRuleInputOriginControlled" });
     case 2:
+      return S.Union([__S(56, __c7, 0), __S(57, __c7, 1)]);
+    case 3:
+      return S.Array(__S(58, __c7, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          rules: __S(41, __c5, 1),
+          rules: __S(59, __c7, 3),
         }).pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/monetization/rules", code: 200 })),
       ).annotate({ identifier: "UpdateRuleRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["address", "expression", "price", "scheme", "id", "description", "enabled"],
-          ["address", "expression", "scheme", "id", "description", "enabled"],
-        ]),
-      );
-    case 4:
-      return S.Array(__S(43, __c5, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          rules: __S(44, __c5, 4),
-        }),
-      ).annotate({ identifier: "UpdateRuleResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

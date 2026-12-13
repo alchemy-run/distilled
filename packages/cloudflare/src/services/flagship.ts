@@ -2842,8 +2842,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<CreateAppResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<CreateAppResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2863,8 +2863,8 @@ export const createAppFlag: API.OperationMethod<
   CreateAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(118, __c7, 6) as any as S.Schema<CreateAppFlagRequest>,
-  output: __S(125, __c7, 13) as any as S.Schema<CreateAppFlagResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateAppFlagRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<CreateAppFlagResponse>,
   errors: [FlagshipFlagAlreadyExists, FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2881,8 +2881,8 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<DeleteAppResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<DeleteAppResponse>,
   errors: [FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2899,8 +2899,8 @@ export const deleteAppFlag: API.OperationMethod<
   DeleteAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteAppFlagRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<DeleteAppFlagResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteAppFlagRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<DeleteAppFlagResponse>,
   errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2917,8 +2917,8 @@ export const getApp: API.OperationMethod<
   GetAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<GetAppResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GetAppResponse>,
   errors: [FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2935,8 +2935,8 @@ export const getAppEvaluate: API.OperationMethod<
   GetAppEvaluateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetAppEvaluateRequest>,
-  output: __S(212, __c13, 4) as any as S.Schema<GetAppEvaluateResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetAppEvaluateRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<GetAppEvaluateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2953,8 +2953,8 @@ export const getAppFlag: API.OperationMethod<
   GetAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetAppFlagRequest>,
-  output: __S(231, __c14, 7) as any as S.Schema<GetAppFlagResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetAppFlagRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GetAppFlagResponse>,
   errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2974,7 +2974,7 @@ export const listAppFlagChangelogs: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListAppFlagChangelogsRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<ListAppFlagChangelogsResponse>,
+    output: __S(7, __c0, 7) as any as S.Schema<ListAppFlagChangelogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3001,8 +3001,8 @@ export const listAppFlags: API.PaginatedOperationMethod<
   AppsFlagsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c1, 0) as any as S.Schema<ListAppFlagsRequest>,
-    output: __S(25, __c1, 9) as any as S.Schema<ListAppFlagsResponse>,
+    input: __S(64, __c2, 0) as any as S.Schema<ListAppFlagsRequest>,
+    output: __S(66, __c2, 2) as any as S.Schema<ListAppFlagsResponse>,
     errors: [FlagshipAppNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3029,8 +3029,8 @@ export const listApps: API.PaginatedOperationMethod<
   AppsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c2, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(35, __c2, 3) as any as S.Schema<ListAppsResponse>,
+    input: __S(96, __c3, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(99, __c3, 3) as any as S.Schema<ListAppsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3050,8 +3050,8 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<UpdateAppRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<UpdateAppResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3068,8 +3068,8 @@ export const updateAppFlag: API.OperationMethod<
   UpdateAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c4, 6) as any as S.Schema<UpdateAppFlagRequest>,
-  output: __S(77, __c4, 13) as any as S.Schema<UpdateAppFlagResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateAppFlagRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<UpdateAppFlagResponse>,
   errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3100,28 +3100,64 @@ function __c0(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagChangelogsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["after", "event", "flagKey"],
-            ["after", "event", "flagKey"],
-            ["after", "diff", "event", "flagKey"],
-          ],
-          { key: "event", values: ["create", "delete", "update"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2, __c0, 2).pipe(T.EnvelopePayload()),
+          after: __S(32, __c1, 0),
+          event: S.String,
+          flagKey: S.String.pipe(T.Body("flag_key")),
+        }),
+      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.NullOr(__S(322, __c10, 2))),
+          to: S.optional(S.NullOr(__S(322, __c10, 2))),
+        }),
+      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase2DiffValue" });
+    case 3:
+      return S.Record(S.String, __S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          after: __S(32, __c1, 0),
+          diff: __S(3, __c0, 3),
+          event: S.String,
+          flagKey: S.String.pipe(T.Body("flag_key")),
+        }),
+      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase2" });
+    case 5:
+      return S.Union([__S(1, __c0, 1), __S(1, __c0, 1), __S(4, __c0, 4)]);
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(6, __c0, 6).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagChangelogsResponse" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          enabled: S.Boolean,
+          key: S.String,
+          rules: __S(371, __c11, 19),
+          type: S.String,
+          variations: __S(320, __c10, 0),
+          description: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(__S(324, __c10, 4))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
+        }),
+      ).annotate({ identifier: "AppsFlagsChangelogListResultItemCase0After" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3141,56 +3177,17 @@ function __c1(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["attribute", "operator", "value"],
-          ["clauses", "logicalOperator"],
-        ]),
-      );
+      return S.Array(__S(32, __c1, 0));
     case 2:
-      return S.Array(__S(17, __c1, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(18, __c1, 2),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(S.NullOr(__S(145, __c9, 1))),
-        }),
-      ).annotate({ identifier: "AppsFlagsListResultItemRulesItem" });
-    case 4:
-      return S.Array(__S(19, __c1, 3));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 6:
-      return S.Record(S.String, __S(21, __c1, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          defaultVariation: S.String.pipe(T.Body("default_variation")),
-          enabled: S.Boolean,
-          key: S.String,
-          rules: __S(20, __c1, 4),
-          type: S.String,
-          variations: __S(144, __c9, 0),
-          description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(22, __c1, 6))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
-        }),
-      ).annotate({ identifier: "AppsFlagsListResultItem" });
-    case 8:
-      return S.Array(__S(23, __c1, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(24, __c1, 8).pipe(T.EnvelopePayload()),
+          result: __S(65, __c2, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppFlagsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3211,17 +3208,17 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AppsListResultItem" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(34, __c2, 2).pipe(T.EnvelopePayload()),
+          result: __S(98, __c3, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3241,33 +3238,9 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["attribute", "operator", "value"],
-          ["clauses", "logicalOperator"],
-        ]),
-      );
-    case 1:
-      return S.Array(__S(64, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(65, __c4, 1),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(__S(128, __c8, 0)),
-        }),
-      ).annotate({ identifier: "AppsFlagsUpdateRequestRulesItem" });
-    case 3:
-      return S.Array(__S(66, __c4, 2));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 5:
-      return S.Record(S.String, __S(68, __c4, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3276,10 +3249,10 @@ function __c4(j: number): any {
           defaultVariation: S.String.pipe(T.Body("default_variation")),
           enabled: S.Boolean,
           key: S.String,
-          rules: __S(67, __c4, 3),
-          variations: __S(144, __c9, 0),
+          rules: __S(290, __c9, 2),
+          variations: __S(320, __c10, 0),
           description: S.optional(S.String),
-          metadata: S.optional(__S(69, __c4, 5)),
+          metadata: S.optional(__S(324, __c10, 4)),
           type: S.optional(S.String),
         })
           .pipe(
@@ -3291,48 +3264,9 @@ function __c4(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAppFlagRequest" });
-    case 7:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["attribute", "operator", "value"],
-          ["clauses", "logicalOperator"],
-        ]),
-      );
-    case 8:
-      return S.Array(__S(71, __c4, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(72, __c4, 8),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(S.NullOr(__S(145, __c9, 1))),
-        }),
-      ).annotate({ identifier: "AppsFlagsUpdateResponseRulesItem" });
-    case 10:
-      return S.Array(__S(73, __c4, 9));
-    case 11:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 12:
-      return S.Record(S.String, __S(75, __c4, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          defaultVariation: S.String.pipe(T.Body("default_variation")),
-          enabled: S.Boolean,
-          key: S.String,
-          rules: __S(74, __c4, 10),
-          type: S.String,
-          variations: __S(144, __c9, 0),
-          description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(76, __c4, 12))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateAppFlagResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3345,7 +3279,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3359,33 +3293,9 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateAppResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["attribute", "operator", "value"],
-          ["clauses", "logicalOperator"],
-        ]),
-      );
-    case 1:
-      return S.Array(__S(112, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(113, __c7, 1),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(__S(128, __c8, 0)),
-        }),
-      ).annotate({ identifier: "AppsFlagsCreateRequestRulesItem" });
-    case 3:
-      return S.Array(__S(114, __c7, 2));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 5:
-      return S.Record(S.String, __S(116, __c7, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3393,10 +3303,10 @@ function __c7(j: number): any {
           defaultVariation: S.String.pipe(T.Body("default_variation")),
           enabled: S.Boolean,
           key: S.String,
-          rules: __S(115, __c7, 3),
-          variations: __S(144, __c9, 0),
+          rules: __S(290, __c9, 2),
+          variations: __S(320, __c10, 0),
           description: S.optional(S.String),
-          metadata: S.optional(__S(117, __c7, 5)),
+          metadata: S.optional(__S(324, __c10, 4)),
           type: S.optional(S.String),
         })
           .pipe(
@@ -3408,48 +3318,9 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppFlagRequest" });
-    case 7:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["attribute", "operator", "value"],
-          ["clauses", "logicalOperator"],
-        ]),
-      );
-    case 8:
-      return S.Array(__S(119, __c7, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(120, __c7, 8),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(S.NullOr(__S(145, __c9, 1))),
-        }),
-      ).annotate({ identifier: "AppsFlagsCreateResponseRulesItem" });
-    case 10:
-      return S.Array(__S(121, __c7, 9));
-    case 11:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 12:
-      return S.Record(S.String, __S(123, __c7, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          defaultVariation: S.String.pipe(T.Body("default_variation")),
-          enabled: S.Boolean,
-          key: S.String,
-          rules: __S(122, __c7, 10),
-          type: S.String,
-          variations: __S(144, __c9, 0),
-          description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(124, __c7, 12))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAppFlagResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3458,22 +3329,156 @@ function __c8(j: number): any {
           attribute: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppsFlagsCreateRequestRulesItemRollout" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(368, __c11, 16),
+          priority: S.Number,
+          serveVariation: S.String.pipe(T.Body("serve_variation")),
+          rollout: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "AppsFlagsCreateRequestRulesItem" });
+    case 2:
+      return S.Array(__S(289, __c9, 1));
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.Union([S.String, S.Number, S.Boolean, __S(320, __c10, 0), __S(321, __c10, 1)]);
+    case 3:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 4:
+      return S.Record(S.String, __S(323, __c10, 3));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attribute: S.String,
+          operator: S.String,
+          value: __S(322, __c10, 2),
+        }),
+      ).annotate({
+        identifier: "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipBaseCondition",
+      });
+    case 1:
+      return S.Array(__S(352, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(353, __c11, 1),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({
+        identifier:
+          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3ClausesItemFlagshipLogicalCondition4",
+      });
+    case 3:
+      return S.Union([__S(352, __c11, 0), __S(354, __c11, 2)]);
+    case 4:
+      return S.Array(__S(355, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(356, __c11, 4),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({
+        identifier:
+          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2ClausesItemFlagshipLogicalCondition3",
+      });
+    case 6:
+      return S.Union([__S(352, __c11, 0), __S(357, __c11, 5)]);
+    case 7:
+      return S.Array(__S(358, __c11, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(359, __c11, 7),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({
+        identifier:
+          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1ClausesItemFlagshipLogicalCondition2",
+      });
+    case 9:
+      return S.Union([__S(352, __c11, 0), __S(360, __c11, 8)]);
+    case 10:
+      return S.Array(__S(361, __c11, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(362, __c11, 10),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({
+        identifier:
+          "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalConditionClausesItemFlagshipLogicalCondition1",
+      });
+    case 12:
+      return S.Union([__S(352, __c11, 0), __S(363, __c11, 11)]);
+    case 13:
+      return S.Array(__S(364, __c11, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(365, __c11, 13),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({
+        identifier: "AppsFlagsCreateRequestRulesItemConditionsItemFlagshipLogicalCondition",
+      });
+    case 15:
+      return S.Union([__S(352, __c11, 0), __S(366, __c11, 14)]);
+    case 16:
+      return S.Array(__S(367, __c11, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           percentage: S.Number,
           attribute: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppsFlagsCreateResponseRulesItemRollout" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(368, __c11, 16),
+          priority: S.Number,
+          serveVariation: S.String.pipe(T.Body("serve_variation")),
+          rollout: S.optional(S.NullOr(__S(369, __c11, 17))),
+        }),
+      ).annotate({ identifier: "AppsFlagsCreateResponseRulesItem" });
+    case 19:
+      return S.Array(__S(370, __c11, 18));
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          enabled: S.Boolean,
+          key: S.String,
+          rules: __S(371, __c11, 19),
+          type: S.String,
+          variations: __S(320, __c10, 0),
+          description: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(__S(324, __c10, 4))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppFlagResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3498,7 +3503,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteAppResponse" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3524,7 +3529,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteAppFlagResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3543,7 +3548,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetAppRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3563,24 +3568,18 @@ function __c13(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAppEvaluateRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Record(S.String, __S(209, __c13, 1));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], [], [], []]));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           flagKey: S.String,
           reason: S.String,
           variant: S.String,
-          metadata: S.optional(S.NullOr(__S(210, __c13, 2))),
-          value: S.optional(S.NullOr(__S(211, __c13, 3))),
+          metadata: S.optional(S.NullOr(__S(324, __c10, 4))),
+          value: S.optional(S.NullOr(__S(322, __c10, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAppEvaluateResponse" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3598,45 +3597,6 @@ function __c14(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAppFlagRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["attribute", "operator", "value"],
-          ["clauses", "logicalOperator"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(225, __c14, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(226, __c14, 2),
-          priority: S.Number,
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-          rollout: S.optional(S.NullOr(__S(145, __c9, 1))),
-        }),
-      ).annotate({ identifier: "AppsFlagsGetResponseRulesItem" });
-    case 4:
-      return S.Array(__S(227, __c14, 3));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 6:
-      return S.Record(S.String, __S(229, __c14, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          defaultVariation: S.String.pipe(T.Body("default_variation")),
-          enabled: S.Boolean,
-          key: S.String,
-          rules: __S(228, __c14, 4),
-          type: S.String,
-          variations: __S(144, __c9, 0),
-          description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(230, __c14, 6))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAppFlagResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
