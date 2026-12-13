@@ -15,6 +15,7 @@
  * missing variable or a root domain that is not a host name is a
  * `ConfigError` at setup, and no call fails for it.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";

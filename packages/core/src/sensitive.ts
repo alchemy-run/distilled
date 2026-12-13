@@ -14,6 +14,7 @@
  * Imports only `effect/Redacted` and the AST helpers, so a protocol can use
  * it without loading the REST protocol.
  */
+
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
 import { getAnn, getProps, resolveNode } from "./annotations.ts";

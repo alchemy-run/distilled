@@ -12,6 +12,7 @@
  * Every Technitium server is self-hosted, so there is no default address. Operation paths start
  * with `/api`, so the address is an origin without a path, such as `https://dns.example.com:53443`.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

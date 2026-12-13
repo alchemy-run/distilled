@@ -17,6 +17,7 @@
  * `smithy.api#unstable`, so generate writes them to src/unstable-services
  * (`@distilled.cloud/circleci/unstable/circleci`).
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

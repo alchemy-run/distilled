@@ -15,6 +15,7 @@
  * collide or read poorly on a single service module — those are renamed
  * here via `operationNames` (lookup by `"METHOD path"`).
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

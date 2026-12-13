@@ -8,6 +8,7 @@
  * {@link verify} with the keys the secret may sign with, and maps
  * {@link StandardWebhookError} to its own signature error.
  */
+
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";

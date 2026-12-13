@@ -1,30 +1,3 @@
-import * as API from "@distilled.cloud/core/api";
-import { InternalServerError, type InvalidInput } from "@distilled.cloud/core/errors";
-import type {
-  DeclaredError,
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Operation,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  buildRequest,
-  mapKeys,
-  mapsVerbatim,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import {
-  checkSuccess,
-  declaredStatusClass,
-  unwrapRedactedDeep,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
-import * as Send from "@distilled.cloud/core/send";
-import * as Telemetry from "@distilled.cloud/core/telemetry";
 /**
  * StripeProtocol -- hand-written.
  *
@@ -56,6 +29,34 @@ import * as Telemetry from "@distilled.cloud/core/telemetry";
  *             ExternalDependencyFailed), then core's HTTP status map (with
  *             retryAfter hints), then UnknownStripeError.
  */
+
+import * as API from "@distilled.cloud/core/api";
+import { InternalServerError, type InvalidInput } from "@distilled.cloud/core/errors";
+import type {
+  DeclaredError,
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Operation,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  mapKeys,
+  mapsVerbatim,
+  matchTypedError,
+} from "@distilled.cloud/core/protocol-http";
+import {
+  checkSuccess,
+  declaredStatusClass,
+  unwrapRedactedDeep,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
+import * as Telemetry from "@distilled.cloud/core/telemetry";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

@@ -1,10 +1,11 @@
-import { type Policy, throttlingFactory, transientFactory } from "@distilled.cloud/core/retry";
 /**
  * Braintrust retry configuration.
  *
  * Defines the per-SDK `Retry` Context.Service tag that generated operations
  * wire into `API.make`.
  */
+
+import { type Policy, throttlingFactory, transientFactory } from "@distilled.cloud/core/retry";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

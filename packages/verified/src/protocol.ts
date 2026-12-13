@@ -1,10 +1,3 @@
-import type { DecodeArgs, EncodeArgs, ErrorOf, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorEnvelope,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * Verified protocols -- the shared bearer-REST protocol, once per API.
  *
@@ -25,6 +18,14 @@ import {
  *             `{ code, message }`, `{ err }` (eSign); its message becomes
  *             the error's `message`.
  */
+
+import type { DecodeArgs, EncodeArgs, ErrorOf, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorEnvelope,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

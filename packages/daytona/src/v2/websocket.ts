@@ -9,6 +9,7 @@
  * `SocketError` like every other, and it never re-dials: each socket here is
  * one connection, with its own cursor or ticket.
  */
+
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Socket from "effect/socket/Socket";

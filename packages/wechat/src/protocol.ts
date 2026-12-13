@@ -1,3 +1,33 @@
+/**
+ * WeChatProtocol -- hand-written.
+ *
+ * Speaks the Official Accounts Platform API's convention. The generic
+ * request/response machinery (trait-driven request building, wire-name
+ * mapping, typed-error matchers) lives in `@distilled.cloud/core/protocol-http`;
+ * this module supplies what is WeChat's own:
+ *
+ *   request:  the account's access token goes in the query,
+ *             `?access_token=...`, on every API whose reference lists it
+ *             (every API but the token APIs). It is an optional member of
+ *             those operations: the call's own value wins (the web
+ *             authorization APIs, `/sns/*`, take a user's token there), and
+ *             the protocol fills in the credentials' token when the call
+ *             leaves it out. Parameters go in the query, a JSON body, or a
+ *             multipart/form-data body for an upload.
+ *
+ *   response: the body is the payload. A failure is a non-zero `errcode`
+ *             with `errmsg`, with HTTP 200: per-operation matcher classes
+ *             first, then the global codes (see errors.ts) as core's shared
+ *             classes, then {@link WeChatError} with the code. A successful
+ *             body that is not JSON (a media file download) is returned as
+ *             its bytes.
+ *
+ * Because the token is in the URL, an `HttpClientError` (a transport
+ * failure, or a body read that breaks off) would name it in its request. The
+ * protocol replaces the token in that error's request URL with `<redacted>`
+ * before the error leaves the SDK.
+ */
+
 import {
   Forbidden,
   InternalServerError,
@@ -32,35 +62,6 @@ import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
 import { querySymbol } from "@distilled.cloud/core/trait";
 import * as Context from "effect/Context";
-/**
- * WeChatProtocol -- hand-written.
- *
- * Speaks the Official Accounts Platform API's convention. The generic
- * request/response machinery (trait-driven request building, wire-name
- * mapping, typed-error matchers) lives in `@distilled.cloud/core/protocol-http`;
- * this module supplies what is WeChat's own:
- *
- *   request:  the account's access token goes in the query,
- *             `?access_token=...`, on every API whose reference lists it
- *             (every API but the token APIs). It is an optional member of
- *             those operations: the call's own value wins (the web
- *             authorization APIs, `/sns/*`, take a user's token there), and
- *             the protocol fills in the credentials' token when the call
- *             leaves it out. Parameters go in the query, a JSON body, or a
- *             multipart/form-data body for an upload.
- *
- *   response: the body is the payload. A failure is a non-zero `errcode`
- *             with `errmsg`, with HTTP 200: per-operation matcher classes
- *             first, then the global codes (see errors.ts) as core's shared
- *             classes, then {@link WeChatError} with the code. A successful
- *             body that is not JSON (a media file download) is returned as
- *             its bytes.
- *
- * Because the token is in the URL, an `HttpClientError` (a transport
- * failure, or a body read that breaks off) would name it in its request. The
- * protocol replaces the token in that error's request URL with `<redacted>`
- * before the error leaves the SDK.
- */
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";

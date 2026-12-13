@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Metabase credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * on the calling fiber). Auth is an API key sent as `X-API-Key` (the
  * scheme the published OpenAPI document declares as `ApiKeyAuth`).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

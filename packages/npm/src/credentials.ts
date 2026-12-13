@@ -11,6 +11,7 @@
  * The token is optional: search and bulk audit need none, and the registry
  * answers `401` on an operation that does.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

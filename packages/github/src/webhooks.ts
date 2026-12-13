@@ -1,6 +1,3 @@
-import { Crypto, hex } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
-import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 /**
  * GitHub webhook verification -- hand-written.
  *
@@ -21,6 +18,10 @@ import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
  * });
  * ```
  */
+
+import { Crypto, hex } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,

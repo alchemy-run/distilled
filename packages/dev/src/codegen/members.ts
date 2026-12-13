@@ -5,6 +5,7 @@
  * names, AWS keeps them) — supplied as `nameFn`. Wire-name resolution from
  * the smithy HTTP binding traits is generic smithy semantics.
  */
+
 import { oneLine } from "./naming.ts";
 
 /**

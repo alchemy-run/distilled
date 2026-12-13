@@ -15,6 +15,7 @@
  * `smithy.api#unstable`, so generate writes it to `unstable/digitalocean`
  * and the other operations to the stable `digitalocean` module.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

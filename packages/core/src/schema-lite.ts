@@ -3,6 +3,7 @@
  * (see `schema-lite-impl.ts`): the same names and types as
  * `@distilled.cloud/core/schema`, without importing Effect Schema at runtime.
  */
+
 import type * as S from "effect/Schema";
 import * as L from "./schema-lite-impl.ts";
 

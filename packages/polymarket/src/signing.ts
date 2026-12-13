@@ -14,6 +14,7 @@
  * (./credentials.ts): a secret that is not base64 is a setup error
  * (`ConfigError`) there, so a call never meets one.
  */
+
 import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
 import * as Crypto from "@distilled.cloud/core/crypto";
 import { ConfigError } from "@distilled.cloud/core/errors";

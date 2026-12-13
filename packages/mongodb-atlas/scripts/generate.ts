@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the
  * MongoDB Atlas Effect SDK.
@@ -13,6 +12,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * wire dictionaries appear here (v0 parity — the distilled v0 Atlas SDK
  * kept the wire names on the TS surface).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";

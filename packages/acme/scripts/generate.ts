@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the ACME Smithy model into the Effect ACME SDK.
  *
@@ -7,6 +6,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *         RFC 8555 in the spec mirror (no vendor spec exists for a protocol).
  * Output: src/services/acme.ts  +  src/services/index.ts
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

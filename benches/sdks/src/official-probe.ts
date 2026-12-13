@@ -8,6 +8,7 @@
  *
  * Prints one JSON line.
  */
+
 import { generateKeyPairSync } from "node:crypto";
 import { registerHooks } from "node:module";
 import { Readable } from "node:stream";

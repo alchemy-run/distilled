@@ -6,6 +6,7 @@
  * against the operation's actual members (degrading to a plain op when it
  * can't work). Both behaviors live here.
  */
+
 import type { PaginatedTrait } from "@distilled.cloud/core/pagination";
 import * as Option from "effect/Option";
 import * as Rec from "effect/Record";

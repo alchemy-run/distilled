@@ -23,6 +23,7 @@
  * their own classes; error codes a caller acts on are patches in
  * `patches/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

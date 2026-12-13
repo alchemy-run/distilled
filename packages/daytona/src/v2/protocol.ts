@@ -1,3 +1,26 @@
+/**
+ * DaytonaProtocol -- the shared bearer-REST protocol instantiated for
+ * Daytona v2.
+ *
+ *   request:  credentials -> `Authorization: Bearer <token>`, resolved from
+ *             the calling fiber on every request. An operation marked
+ *             `T.Http({ server: "toolbox" })` (every toolbox operation) goes
+ *             to the toolbox URL of the call's `sandboxId` (never sent),
+ *             else of the credentials' sandbox, and fails with
+ *             `ConfigError` when neither names one; every
+ *             other operation goes to `apiBaseUrl`. An operation that takes
+ *             an `x-daytona-region` header gets the call's `region_id`
+ *             there, else the credentials' `region`, when the call sets none.
+ *
+ *   response: 2xx JSON is the payload; a 2xx `text/plain` body (an output
+ *             that is a `RawResponseRoot` string) is the text as sent. Explicit `null`s stay: the OpenAPI
+ *             3.1 documents declare every nullable member
+ *             (`type: [..., "null"]`), so the schemas accept them. Failures
+ *             carry `{ code, message, source, ... }`: the operation's and
+ *             the service's code classes match the `code`, then the status
+ *             classes, then {@link UnknownDaytonaError}.
+ */
+
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import type {
@@ -21,28 +44,6 @@ import {
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
-/**
- * DaytonaProtocol -- the shared bearer-REST protocol instantiated for
- * Daytona v2.
- *
- *   request:  credentials -> `Authorization: Bearer <token>`, resolved from
- *             the calling fiber on every request. An operation marked
- *             `T.Http({ server: "toolbox" })` (every toolbox operation) goes
- *             to the toolbox URL of the call's `sandboxId` (never sent),
- *             else of the credentials' sandbox, and fails with
- *             `ConfigError` when neither names one; every
- *             other operation goes to `apiBaseUrl`. An operation that takes
- *             an `x-daytona-region` header gets the call's `region_id`
- *             there, else the credentials' `region`, when the call sets none.
- *
- *   response: 2xx JSON is the payload; a 2xx `text/plain` body (an output
- *             that is a `RawResponseRoot` string) is the text as sent. Explicit `null`s stay: the OpenAPI
- *             3.1 documents declare every nullable member
- *             (`type: [..., "null"]`), so the schemas accept them. Failures
- *             carry `{ code, message, source, ... }`: the operation's and
- *             the service's code classes match the `code`, then the status
- *             classes, then {@link UnknownDaytonaError}.
- */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

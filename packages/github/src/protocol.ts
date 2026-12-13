@@ -1,14 +1,3 @@
-import { TooManyRequests } from "@distilled.cloud/core/errors";
-import type { ErrorOf, Operation, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { getAnn } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  type RestErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
-import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * GithubProtocol -- the shared bearer-REST protocol instantiated for GitHub.
  *
@@ -31,6 +20,18 @@ import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
  * - Under {@link paceWrites}, POST, PATCH, PUT and DELETE requests are spaced
  *   apart, as GitHub asks of clients that create content.
  */
+
+import { TooManyRequests } from "@distilled.cloud/core/errors";
+import type { ErrorOf, Operation, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { getAnn } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
+import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

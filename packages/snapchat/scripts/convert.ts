@@ -14,6 +14,7 @@
  * Each service is a subpath of the package (`@distilled.cloud/snapchat/ads`).
  * Patches for a service live in `patches/<service>/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

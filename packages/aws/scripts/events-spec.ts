@@ -8,6 +8,7 @@
  * detail-type to envelope, and `Event`, their union narrowed by
  * `detail-type` — what an EventBridge rule's target receives.
  */
+
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { assertIdentifier, assertModuleName } from "./spec.ts";
 

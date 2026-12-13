@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Plaid credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * on the calling fiber). Plaid authenticates with `PLAID-CLIENT-ID`,
  * `PLAID-SECRET`, and `Plaid-Version` headers.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -19,6 +19,7 @@
  * as a type, like packages/github's webhook payloads, and the module closes
  * with `CallbackEvents` (event → type) and `Callback` (any of them).
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {

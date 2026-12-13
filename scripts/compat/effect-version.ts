@@ -12,6 +12,7 @@
  * with it) to pnpm-workspace.yaml; then run `pnpm install
  * --no-frozen-lockfile`. Prints the version.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";

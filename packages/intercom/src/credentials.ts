@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Intercom credentials -- hand-written.
  *
@@ -8,6 +7,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * token as `Authorization: Bearer <token>` and versions the API with the
  * `Intercom-Version` header.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

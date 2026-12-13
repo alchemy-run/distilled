@@ -16,6 +16,7 @@
  * so helpers emit canonical token streams rather than matching historical
  * whitespace.
  */
+
 import { q } from "./naming.ts";
 
 /** PURE annotates calls, never property reads. Both @ and # forms are supported. */

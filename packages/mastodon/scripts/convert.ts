@@ -23,6 +23,7 @@
  * stamped with core's link pagination on `max_id`, with `limit` as the page
  * size.
  */
+
 import * as path from "node:path";
 import { readModel, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";

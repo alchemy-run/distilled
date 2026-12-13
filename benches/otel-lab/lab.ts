@@ -1,8 +1,3 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { relative } from "node:path";
-import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
 /**
  * Telemetry lab (brainstorm). Runs a few real distilled operations against a
  * mocked HttpClient under each telemetry level and records, per scenario:
@@ -13,6 +8,12 @@ import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
  *
  *   node --experimental-transform-types --conditions=bun lab.ts
  */
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { relative } from "node:path";
+import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
 import * as AwsCredentials from "@distilled.cloud/aws/Credentials";
 import * as DynamoDB from "@distilled.cloud/aws/dynamodb";
 import * as AwsEndpoint from "@distilled.cloud/aws/Endpoint";

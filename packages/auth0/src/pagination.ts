@@ -11,6 +11,7 @@
  *   `next` is the `from` of the following page and is absent on the last.
  *   Core's `paginateCursor` walks it.
  */
+
 import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";

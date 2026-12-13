@@ -20,6 +20,7 @@
  * is stamped from the OpenAPI operation, so an endpoint that stops paging
  * upstream stops being stamped.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

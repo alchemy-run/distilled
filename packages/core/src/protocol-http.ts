@@ -1,7 +1,3 @@
-import * as Effect from "effect/Effect";
-import * as Headers from "effect/http/Headers";
-import * as HttpBody from "effect/http/HttpBody";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 /**
  * Generic REST protocol machinery, shared by SDK protocols.
  *
@@ -12,6 +8,11 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
  * decode-side helpers ({@link getProps}/{@link mapKeys}/
  * {@link matchTypedError}).
  */
+
+import * as Effect from "effect/Effect";
+import * as Headers from "effect/http/Headers";
+import * as HttpBody from "effect/http/HttpBody";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
 import { getAnn, getProps, resolveNode } from "./annotations.ts";

@@ -7,6 +7,7 @@
  * ~162 operations across 30 tags; we emit one Smithy model — one service
  * module — per tag.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

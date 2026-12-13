@@ -7,6 +7,7 @@
  * The brand-mark sprite is emitted once as `/icons.svg` and referenced by
  * `<use href="/icons.svg#i-<dir>">` from every card.
  */
+
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { collectSiteData, invalidateSiteData } from "./site-data.ts";

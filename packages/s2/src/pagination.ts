@@ -1,9 +1,3 @@
-import {
-  getItems,
-  getPath,
-  missingPaginationConfig,
-  type PaginationStrategy,
-} from "@distilled.cloud/core/pagination";
 /**
  * S2 (s2.dev) pagination -- hand-written.
  *
@@ -16,6 +10,13 @@ import {
  * {@link paginateStartAfter} to `API.makePaginated`, with the trait's
  * `outputToken` repurposed as the item's cursor FIELD name.
  */
+
+import {
+  getItems,
+  getPath,
+  missingPaginationConfig,
+  type PaginationStrategy,
+} from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

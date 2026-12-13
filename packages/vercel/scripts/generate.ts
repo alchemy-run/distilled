@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Vercel
  * Effect SDK.
@@ -29,6 +28,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * two endpoints can drive and the rest can't, `limit`/`since`/`until` stay
  * plain input fields; callers advance them.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
