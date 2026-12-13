@@ -1,0 +1,257 @@
+{
+  "description": "Log streams and event streams. Observed live on the test tenant, 2026-12-11: GET /log-streams/{id} for a deleted stream answers 404 'The log stream does not exist.' (no errorCode); DELETE answers 204 and PATCH answers 500 for it, so only GetLogStream gets the tag. POST /log-streams past the plan's non-priority stream count answers 409 errorCode log_stream_conflict 'You have reached the maximum number of log streams for your account.' (LogStreamLimitExceeded). GET/PATCH /log-streams return the http sink's httpAuthorization in clear, so it, custom header values and the Segment write key are marked sensitive. GET/PATCH /event-streams/{id}, GET .../deliveries, GET .../deliveries/{event_id} and POST .../test for a missing stream (or event) answer 404 'The requested stream does not exist.'; POST .../redeliver/{event_id} answers 404 'The requested stream or event does not exist.' (EventStreamNotFound); DELETE answers 204. The webhook authorization request members are missing from the spec: POST /event-streams with {method: bearer} and no token answers 400 invalid_body, and accepts token / password / header_value for bearer / basic / custom_header; responses never return them, so they are added as optional sensitive members. POST /event-streams/{id}/test answers 202 with the accepted delivery {id, event_stream_id, event_type, status: 'pending', attempts: [], event}, not an empty body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#LogStreamNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The log stream does not exist: 404 with no `errorCode`, message \"The log stream does not exist.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "The log stream does not exist."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetLogStreamsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#LogStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#LogStreamLimitExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The tenant already holds as many log streams as its plan allows: 409 `log_stream_conflict` \"You have reached the maximum number of log streams for your account.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/errorCode": "log_stream_conflict"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostLogStreams/errors/-",
+      "value": {
+        "target": "com.auth0.api#LogStreamLimitExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#LogStreamHttpSink/members/httpAuthorization/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#HttpCustomHeader/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#LogStreamSegmentSinkWriteKey/members/segmentWriteKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#LogStreamSegmentSink/members/segmentWriteKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EventStreamNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The event stream (or, on the delivery and redelivery paths, the event) does not exist: 404 with no `errorCode`, message \"The requested stream does not exist.\" or \"The requested stream or event does not exist.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "The requested stream does not exist."
+            },
+            {
+              "status": 404,
+              "message": "The requested stream or event does not exist."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEventStreamsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchEventStreamsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEventDeliveries/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDeliveriesByEventId/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostRedeliver/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostRedeliverByEventId/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostTestEvent/errors/-",
+      "value": {
+        "target": "com.auth0.api#EventStreamNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EventStreamWebhookBearerAuth/members/token",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Bearer token Auth0 sends in the `Authorization` header. Write-only: required on create, never returned; a PATCH that leaves it out keeps the stored token.",
+          "smithy.api#sensitive": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EventStreamWebhookBasicAuth/members/password",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Password for Basic authorization. Write-only: required on create, never returned; a PATCH that leaves it out keeps the stored password.",
+          "smithy.api#sensitive": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EventStreamWebhookCustomHeaderAuth/members/header_value",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Value of the custom header. Write-only: required on create, never returned; a PATCH that leaves it out keeps the stored value.",
+          "smithy.api#sensitive": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostTestEventResponseContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier of the test event (`evt_\u2026`), also the ID of its delivery."
+            }
+          },
+          "event_stream_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the event stream."
+            }
+          },
+          "event_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Type of the test event."
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Delivery status: `pending` when the event is accepted."
+            }
+          },
+          "attempts": {
+            "target": "com.auth0.api#EventStreamDeliveryAttemptsList",
+            "traits": {
+              "smithy.api#documentation": "Delivery attempts so far (empty when accepted)."
+            }
+          },
+          "event": {
+            "target": "com.auth0.api#EventStreamCloudEvent"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The test event Auth0 accepted for delivery (202)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.auth0.api#PostTestEvent/output",
+      "value": {
+        "target": "com.auth0.api#PostTestEventResponseContent"
+      }
+    }
+  ]
+}

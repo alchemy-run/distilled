@@ -1,0 +1,128 @@
+{
+  "description": "W6 user bindings. Observed live on the test tenant, 2026-12-11. POST /jobs/users-imports with `users` sent as a plain multipart field answers 400 \"Payload validation error: 'Invalid multipart payload format'.\": Auth0 reads `users` only as a file part (the spec's `contentMediaType: application/octet-stream`, which the converter reads as a string), so it becomes a Blob the multipart encoder sends as a file. The operation answers 202 with the job (`CreateImportUsersResponseContent`), which the converter drops because it reads only 200/201/204 bodies, so the output is the job. GET /users/{id}/consent-signing-keys, GET and DELETE /users/{id}/consent-signing-keys/{kid} (Early Access) answer 403 \"This feature is not enabled for this tenant.\" on a tenant without the feature (ConsentSigningKeysNotEnabled).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.auth0.api#PostUsersImportsRequest/members/users/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostUsersImportsRequest/members/users/traits/smithy.api#documentation",
+      "value": "The users to import: a JSON array of user objects (see https://auth0.com/docs/manage-users/user-migration/bulk-user-import-database-schema-and-examples), sent as the `users` file part. At most 500 KB."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CreateImportUsersResponseContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Status of this job.",
+              "smithy.api#required": {}
+            }
+          },
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Type of job this is.",
+              "smithy.api#required": {}
+            }
+          },
+          "created_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "When this job was created."
+            }
+          },
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "ID of this job.",
+              "smithy.api#required": {}
+            }
+          },
+          "connection_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "connection_id of the connection to which users will be imported."
+            }
+          },
+          "connection": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of the connection to which users will be imported."
+            }
+          },
+          "external_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Customer-defined ID."
+            }
+          }
+        },
+        "traits": {
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.auth0.api#PostUsersImports/output",
+      "value": {
+        "target": "com.auth0.api#CreateImportUsersResponseContent"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ConsentSigningKeysNotEnabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "Consent signing keys (Early Access) are not enabled for the tenant: 403 \"This feature is not enabled for this tenant.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "This feature is not enabled for this tenant"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserConsentSigningKeys/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConsentSigningKeysNotEnabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserConsentSigningKeyByKid/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConsentSigningKeysNotEnabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteUserConsentSigningKeyByKid/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConsentSigningKeysNotEnabled"
+      }
+    }
+  ]
+}

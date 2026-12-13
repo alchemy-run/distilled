@@ -1,0 +1,876 @@
+{
+  "description": "The spec marks no Auth0 list operation as paginated, so callers read one page. Auth0 pages two ways (https://auth0.com/docs/api/management/v2#pagination, observed live on the test tenant 2026-12-11): offset lists take `page` (0-based) and `per_page` and answer a bare array (GET /clients?page=0&per_page=2 -> [ {...}, {...} ]), or `{ total, start, limit, <items> }` with `include_totals`; the six Actions lists answer `{ total, page, per_page, <items> }` always. Checkpoint lists take `from` and `take` and answer `{ next?, <items> }`, `next` being the next `from` (GET /connections?take=2 -> { connections: [...] } with no `next` on the last page). Mode `page` is walked by src/pagination.ts `paginateOffset`, mode `cursor` by core `paginateCursor`. GetCustomDomains (checkpoint over a bare array) is left out: its last page carries no `next` in the body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "actions",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "versions",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "modules",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModuleActions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "actions",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModuleVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "versions",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetBindings/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "bindings",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientGrants/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientGrantOrganizations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClients/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDeviceCredentials/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetFlows/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetFlowsVaultConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetFlowsExecutions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetForms/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetGrants/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetHooks/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEncryptionKeys/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetLogs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetNetworkAcls/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationClientGrants/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEnabledConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetInvitations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationMembers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationMemberRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetAllRendering/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetResourceServers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRolePermission/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRoleUser/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSelfServiceProfiles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUsers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetAuthenticationMethods/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetLogsByUser/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserOrganizations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetPermissions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "body",
+        "pageSize": "per_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetAgents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "agents",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientGrantsSearch/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "client_grants",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientProfiles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "client_profiles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientsSearch/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "clients",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "connections",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectionProfiles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "connection_profiles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectionsDirectoryProvisionings/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "directory_provisionings",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectionsScimConfigurations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "scim_configurations",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectionClients/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "clients",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSynchronizedGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "groups",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEventStreams/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "eventStreams",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEventDeliveries/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "deliveries",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetExperiments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "experiments",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetFeatureFlags/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "feature_flags",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSegments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "segments",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetGroupMembers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "members",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetGroupRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "roles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSearch/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "organizations",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationClients/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "clients",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDiscoveryDomains/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "domains",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationMemberEffectiveRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "roles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationMemberRoleSourceGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "groups",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationRoleMembers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "members",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "groups",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationGroupRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "roles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationRoleGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "groups",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRateLimitPolicies/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "rate_limit_policies",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRefreshTokens/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "refresh_tokens",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetResourceServersSearch/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "resource_servers",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRoleGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "groups",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetTokenExchangeProfiles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "token_exchange_profiles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserAttributeProfiles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "user_attribute_profiles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectedAccounts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "connected_accounts",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserEffectivePermissions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "permissions",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserEffectivePermissionRoleSources/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "roles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserEffectiveRoles/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "roles",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUserRoleSourceGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "groups",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRefreshTokensForUser/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "tokens",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSessionsForUser/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "sessions",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetVcTemplates/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "templates",
+        "pageSize": "take"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetWorkloadIdentityIssuers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "from",
+        "outputToken": "next",
+        "items": "workload_identity_issuers",
+        "pageSize": "take"
+      }
+    }
+  ]
+}
