@@ -167,11 +167,7 @@ const hasMatchingSignature = Effect.fnUntraced(function* (
 
   for (const signature of signatures) {
     const candidate = hexToBytes(signature) ?? new Uint8Array(0);
-    const same = yield* timingSafeEqual(expectedSignature, candidate).pipe(
-      Effect.mapError(
-        (cause) => new StripeWebhookSignatureError({ message: cause.message, cause }),
-      ),
-    );
+    const same = yield* timingSafeEqual(expectedSignature, candidate);
     matched = same || matched;
   }
 
@@ -207,7 +203,7 @@ export const verifySignature = ({
   signature,
   secret,
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
-}: VerifySignatureOptions): Effect.Effect<void, StripeWebhookSignatureError> =>
+}: VerifySignatureOptions): Effect.Effect<void, StripeWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
     const parsed = parseSignatureHeader(signature);
     if (parsed instanceof StripeWebhookSignatureError) {
@@ -240,7 +236,8 @@ export const constructEvent = ({
   toleranceSeconds,
 }: ConstructEventOptions): Effect.Effect<
   StripeEvent,
-  StripeWebhookSignatureError | StripeWebhookPayloadParseError
+  StripeWebhookSignatureError | StripeWebhookPayloadParseError,
+  TimingSafeEqual
 > =>
   verifySignature({ payload, signature, secret, toleranceSeconds }).pipe(
     Effect.flatMap(() =>

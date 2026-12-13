@@ -118,9 +118,7 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
       ),
     );
     for (const candidate of candidates) {
-      const same = yield* timingSafeEqual(expected, candidate).pipe(
-        Effect.mapError((cause) => new StandardWebhookError({ message: cause.message, cause })),
-      );
+      const same = yield* timingSafeEqual(expected, candidate);
       matched = same || matched;
     }
   }

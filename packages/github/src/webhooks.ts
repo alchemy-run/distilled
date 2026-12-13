@@ -67,11 +67,7 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("GitHub.Webhooks.verifySi
     );
     const expected = encoder.encode(`sha256=${hex(digest)}`);
     const timingSafeEqual = yield* TimingSafeEqual;
-    const same = yield* timingSafeEqual(expected, encoder.encode(signature.toLowerCase())).pipe(
-      Effect.mapError(
-        (cause) => new GithubWebhookSignatureError({ message: cause.message, cause }),
-      ),
-    );
+    const same = yield* timingSafeEqual(expected, encoder.encode(signature.toLowerCase()));
     if (!same) {
       return yield* fail("The signature doesn't match the webhook secret");
     }

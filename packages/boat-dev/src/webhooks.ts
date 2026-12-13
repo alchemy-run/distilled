@@ -106,9 +106,7 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
     ),
   );
   const timingSafeEqual = yield* TimingSafeEqual;
-  const same = yield* timingSafeEqual(encoder.encode(hex(digest)), encoder.encode(signature)).pipe(
-    Effect.mapError((cause) => new BoatWebhookSignatureError({ message: cause.message, cause })),
-  );
+  const same = yield* timingSafeEqual(encoder.encode(hex(digest)), encoder.encode(signature));
   if (!same) {
     return yield* fail("The signature doesn't match the webhook secret");
   }

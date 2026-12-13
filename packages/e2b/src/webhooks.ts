@@ -69,9 +69,7 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("E2B.Webhooks.verifySigna
   );
   const expected = encoder.encode(toBase64(digest).replace(/=+$/, ""));
   const timingSafeEqual = yield* TimingSafeEqual;
-  const same = yield* timingSafeEqual(expected, encoder.encode(options.signature)).pipe(
-    Effect.mapError((cause) => new E2BWebhookSignatureError({ message: cause.message, cause })),
-  );
+  const same = yield* timingSafeEqual(expected, encoder.encode(options.signature));
   if (!same) {
     return yield* fail("The signature doesn't match the webhook secret");
   }
