@@ -9542,7 +9542,7 @@ export const createOnRamp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<CreateOnRampRequest>,
-  output: __S(1333, __c41, 21) as any as S.Schema<CreateOnRampResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<CreateOnRampResponse>,
   errors: [FeatureNotEnabled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9563,8 +9563,8 @@ export const deleteCatalogSync: API.OperationMethod<
   DeleteCatalogSyncError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DeleteCatalogSyncRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<DeleteCatalogSyncResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteCatalogSyncRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<DeleteCatalogSyncResponse>,
   errors: [FeatureNotEnabled, Forbidden, CatalogSyncNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9586,7 +9586,7 @@ export const deleteCloudIntegration: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteCloudIntegrationRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<DeleteCloudIntegrationResponse>,
+  output: __S(1504, __c47, 0) as any as S.Schema<DeleteCloudIntegrationResponse>,
   errors: [FeatureNotEnabled, Forbidden, CloudIntegrationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9604,7 +9604,7 @@ export const deleteOnRamp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<DeleteOnRampRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<DeleteOnRampResponse>,
+  output: __S(1504, __c47, 0) as any as S.Schema<DeleteOnRampResponse>,
   errors: [FeatureNotEnabled, Forbidden, OnRampNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9738,7 +9738,7 @@ export const getOnRamp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetOnRampRequest>,
-  output: __S(309, __c9, 21) as any as S.Schema<GetOnRampResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<GetOnRampResponse>,
   errors: [FeatureNotEnabled, Forbidden, OnRampNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9756,7 +9756,7 @@ export const getResource: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetResourceRequest>,
-  output: __S(329, __c10, 9) as any as S.Schema<GetResourceResponse>,
+  output: __S(321, __c10, 1) as any as S.Schema<GetResourceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9774,7 +9774,7 @@ export const initialSetupCloudIntegration: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<InitialSetupCloudIntegrationRequest>,
-  output: __S(354, __c11, 2) as any as S.Schema<InitialSetupCloudIntegrationResponse>,
+  output: __S(357, __c11, 5) as any as S.Schema<InitialSetupCloudIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9884,7 +9884,7 @@ export const listOnRamps: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(544, __c17, 0) as any as S.Schema<ListOnRampsRequest>,
-    output: __S(567, __c17, 23) as any as S.Schema<ListOnRampsResponse>,
+    output: __S(547, __c17, 3) as any as S.Schema<ListOnRampsResponse>,
     errors: [FeatureNotEnabled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -9907,7 +9907,7 @@ export const listResources: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(576, __c18, 0) as any as S.Schema<ListResourcesRequest>,
-    output: __S(587, __c18, 11) as any as S.Schema<ListResourcesResponse>,
+    output: __S(578, __c18, 2) as any as S.Schema<ListResourcesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -9978,7 +9978,7 @@ export const patchOnRamp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<PatchOnRampRequest>,
-  output: __S(693, __c21, 21) as any as S.Schema<PatchOnRampResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<PatchOnRampResponse>,
   errors: [FeatureNotEnabled, Forbidden, OnRampNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10134,7 +10134,7 @@ export const updateOnRamp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<UpdateOnRampRequest>,
-  output: __S(981, __c30, 21) as any as S.Schema<UpdateOnRampResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<UpdateOnRampResponse>,
   errors: [FeatureNotEnabled, Forbidden, OnRampNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10334,220 +10334,6 @@ function __c9(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOnRampRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(289, __c9, 1))),
-        }),
-      ).annotate({
-        identifier: "OnRampsGetResponsePostApplyResourcesValueSectionsItemHiddenItemsItem",
-      });
-    case 3:
-      return S.Array(__S(290, __c9, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(292, __c9, 4))),
-        }),
-      ).annotate({
-        identifier: "OnRampsGetResponsePostApplyResourcesValueSectionsItemVisibleItemsItem",
-      });
-    case 6:
-      return S.Array(__S(293, __c9, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(291, __c9, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(294, __c9, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsGetResponsePostApplyResourcesValueSectionsItem" });
-    case 8:
-      return S.Array(__S(295, __c9, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(296, __c9, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsGetResponsePostApplyResourcesValue" });
-    case 10:
-      return S.Record(S.String, __S(297, __c9, 9));
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(299, __c9, 11))),
-        }),
-      ).annotate({ identifier: "OnRampsGetResponseVpcsByIdValueSectionsItemHiddenItemsItem" });
-    case 13:
-      return S.Array(__S(300, __c9, 12));
-    case 14:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(302, __c9, 14))),
-        }),
-      ).annotate({ identifier: "OnRampsGetResponseVpcsByIdValueSectionsItemVisibleItemsItem" });
-    case 16:
-      return S.Array(__S(303, __c9, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(301, __c9, 13).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(304, __c9, 16).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsGetResponseVpcsByIdValueSectionsItem" });
-    case 18:
-      return S.Array(__S(305, __c9, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(306, __c9, 18),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsGetResponseVpcsByIdValue" });
-    case 20:
-      return S.Record(S.String, __S(307, __c9, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          dynamicRouting: S.Boolean.pipe(T.Body("dynamic_routing")),
-          installRoutesInCloud: S.Boolean.pipe(T.Body("install_routes_in_cloud")),
-          installRoutesInMagicWan: S.Boolean.pipe(T.Body("install_routes_in_magic_wan")),
-          name: S.String,
-          type: S.String,
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          attachedHubs: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("attached_hubs"))),
-          attachedVpcs: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("attached_vpcs"))),
-          cloudAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("cloud_asn"))),
-          description: S.optional(S.NullOr(S.String)),
-          hub: S.optional(S.NullOr(S.String)),
-          lastAppliedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_applied_at"))),
-          lastExportedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_exported_at"))),
-          lastPlannedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_planned_at"))),
-          manageHubToHubAttachments: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("manage_hub_to_hub_attachments")),
-          ),
-          manageVpcToHubAttachments: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("manage_vpc_to_hub_attachments")),
-          ),
-          plannedMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
-          ),
-          plannedResources: S.optional(
-            S.NullOr(__S(1380, __c43, 4)).pipe(T.Body("planned_resources")),
-          ),
-          plannedResourcesUnavailable: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("planned_resources_unavailable")),
-          ),
-          postApplyMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1344, __c42, 0)).pipe(T.Body("post_apply_monthly_cost_estimate")),
-          ),
-          postApplyResources: S.optional(
-            S.NullOr(__S(298, __c9, 10)).pipe(T.Body("post_apply_resources")),
-          ),
-          postApplyResourcesUnavailable: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("post_apply_resources_unavailable")),
-          ),
-          region: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(__S(1382, __c43, 6))),
-          vpc: S.optional(S.NullOr(S.String)),
-          vpcsById: S.optional(S.NullOr(__S(308, __c9, 20)).pipe(T.Body("vpcs_by_id"))),
-          vpcsByIdUnavailable: S.optional(
-            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("vpcs_by_id_unavailable")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOnRampResponse" });
   }
 }
 function __c10(j: number): any {
@@ -10569,77 +10355,26 @@ function __c10(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetResourceRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(321, __c10, 1))),
-        }),
-      ).annotate({ identifier: "ResourcesGetResponseSectionsItemHiddenItemsItem" });
-    case 3:
-      return S.Array(__S(322, __c10, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(324, __c10, 4))),
-        }),
-      ).annotate({ identifier: "ResourcesGetResponseSectionsItemVisibleItemsItem" });
-    case 6:
-      return S.Array(__S(325, __c10, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(323, __c10, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(326, __c10, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "ResourcesGetResponseSectionsItem" });
-    case 8:
-      return S.Array(__S(327, __c10, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           accountId: S.String.pipe(T.Body("account_id")),
           cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
+          config: __S(1347, __c42, 3),
           deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
           managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
+          monthlyCostEstimate: __S(1346, __c42, 2).pipe(T.Body("monthly_cost_estimate")),
           name: S.String,
           nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
+          observations: __S(1349, __c42, 5),
           providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
+          providerNamesById: __S(1350, __c42, 6).pipe(T.Body("provider_names_by_id")),
           region: S.String,
           resourceGroup: S.String.pipe(T.Body("resource_group")),
           resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(328, __c10, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
+          sections: __S(1362, __c42, 18),
+          state: __S(1347, __c42, 3),
+          tags: __S(1350, __c42, 6),
           updatedAt: S.String.pipe(T.Body("updated_at")),
           url: S.String,
           managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
@@ -10665,16 +10400,34 @@ function __c11(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "InitialSetupCloudIntegrationRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["awsTrustPolicy", "itemType"],
-          ["azureConsentUrl", "integrationIdentityTag", "itemType", "tagCliCommand"],
-          ["integrationIdentityTag", "itemType", "tagCliCommand"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          awsTrustPolicy: S.String.pipe(T.Body("aws_trust_policy")),
+          itemType: S.String.pipe(T.Body("item_type")),
+        }),
+      ).annotate({ identifier: "CloudIntegrationsInitialSetupResultMcnAwsTrustPolicy" });
     case 2:
       return S.suspend(() =>
-        __S(353, __c11, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          azureConsentUrl: S.String.pipe(T.Body("azure_consent_url")),
+          integrationIdentityTag: S.String.pipe(T.Body("integration_identity_tag")),
+          itemType: S.String.pipe(T.Body("item_type")),
+          tagCliCommand: S.String.pipe(T.Body("tag_cli_command")),
+        }),
+      ).annotate({ identifier: "CloudIntegrationsInitialSetupResultMcnAzureSetup" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          integrationIdentityTag: S.String.pipe(T.Body("integration_identity_tag")),
+          itemType: S.String.pipe(T.Body("item_type")),
+          tagCliCommand: S.String.pipe(T.Body("tag_cli_command")),
+        }),
+      ).annotate({ identifier: "CloudIntegrationsInitialSetupResultMcnGcpSetup" });
+    case 4:
+      return S.Union([__S(353, __c11, 1), __S(354, __c11, 2), __S(355, __c11, 3)]);
+    case 5:
+      return S.suspend(() =>
+        __S(356, __c11, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "InitialSetupCloudIntegrationResponse" });
   }
 }
@@ -10862,168 +10615,6 @@ function __c17(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOnRampsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(545, __c17, 1))),
-        }),
-      ).annotate({
-        identifier: "OnRampsListResultItemPostApplyResourcesValueSectionsItemHiddenItemsItem",
-      });
-    case 3:
-      return S.Array(__S(546, __c17, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(548, __c17, 4))),
-        }),
-      ).annotate({
-        identifier: "OnRampsListResultItemPostApplyResourcesValueSectionsItemVisibleItemsItem",
-      });
-    case 6:
-      return S.Array(__S(549, __c17, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(547, __c17, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(550, __c17, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsListResultItemPostApplyResourcesValueSectionsItem" });
-    case 8:
-      return S.Array(__S(551, __c17, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(552, __c17, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsListResultItemPostApplyResourcesValue" });
-    case 10:
-      return S.Record(S.String, __S(553, __c17, 9));
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(555, __c17, 11))),
-        }),
-      ).annotate({ identifier: "OnRampsListResultItemVpcsByIdValueSectionsItemHiddenItemsItem" });
-    case 13:
-      return S.Array(__S(556, __c17, 12));
-    case 14:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(558, __c17, 14))),
-        }),
-      ).annotate({ identifier: "OnRampsListResultItemVpcsByIdValueSectionsItemVisibleItemsItem" });
-    case 16:
-      return S.Array(__S(559, __c17, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(557, __c17, 13).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(560, __c17, 16).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsListResultItemVpcsByIdValueSectionsItem" });
-    case 18:
-      return S.Array(__S(561, __c17, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(562, __c17, 18),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsListResultItemVpcsByIdValue" });
-    case 20:
-      return S.Record(S.String, __S(563, __c17, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -11049,38 +10640,38 @@ function __c17(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("manage_vpc_to_hub_attachments")),
           ),
           plannedMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
+            S.NullOr(__S(1408, __c44, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
           ),
           plannedResources: S.optional(
-            S.NullOr(__S(1380, __c43, 4)).pipe(T.Body("planned_resources")),
+            S.NullOr(__S(1410, __c44, 2)).pipe(T.Body("planned_resources")),
           ),
           plannedResourcesUnavailable: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("planned_resources_unavailable")),
           ),
           postApplyMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1344, __c42, 0)).pipe(T.Body("post_apply_monthly_cost_estimate")),
+            S.NullOr(__S(1346, __c42, 2)).pipe(T.Body("post_apply_monthly_cost_estimate")),
           ),
           postApplyResources: S.optional(
-            S.NullOr(__S(554, __c17, 10)).pipe(T.Body("post_apply_resources")),
+            S.NullOr(__S(1411, __c44, 3)).pipe(T.Body("post_apply_resources")),
           ),
           postApplyResourcesUnavailable: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("post_apply_resources_unavailable")),
           ),
           region: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(__S(1382, __c43, 6))),
+          status: S.optional(S.NullOr(__S(1413, __c44, 5))),
           vpc: S.optional(S.NullOr(S.String)),
-          vpcsById: S.optional(S.NullOr(__S(564, __c17, 20)).pipe(T.Body("vpcs_by_id"))),
+          vpcsById: S.optional(S.NullOr(__S(1411, __c44, 3)).pipe(T.Body("vpcs_by_id"))),
           vpcsByIdUnavailable: S.optional(
             S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("vpcs_by_id_unavailable")),
           ),
         }),
       ).annotate({ identifier: "OnRampsListResultItem" });
-    case 22:
-      return S.Array(__S(565, __c17, 21));
-    case 23:
+    case 2:
+      return S.Array(__S(545, __c17, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(566, __c17, 22).pipe(T.EnvelopePayload()),
+          result: __S(546, __c17, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOnRampsResponse" });
@@ -11116,88 +10707,11 @@ function __c18(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourcesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
+      return S.Array(__S(1376, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(577, __c18, 1))),
-        }),
-      ).annotate({ identifier: "ResourcesListResultItemSectionsItemHiddenItemsItem" });
-    case 3:
-      return S.Array(__S(578, __c18, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(580, __c18, 4))),
-        }),
-      ).annotate({ identifier: "ResourcesListResultItemSectionsItemVisibleItemsItem" });
-    case 6:
-      return S.Array(__S(581, __c18, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(579, __c18, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(582, __c18, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "ResourcesListResultItemSectionsItem" });
-    case 8:
-      return S.Array(__S(583, __c18, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(584, __c18, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "ResourcesListResultItem" });
-    case 10:
-      return S.Array(__S(585, __c18, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(586, __c18, 10).pipe(T.EnvelopePayload()),
+          result: __S(577, __c18, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourcesResponse" });
@@ -11284,220 +10798,6 @@ function __c21(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchOnRampRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(673, __c21, 1))),
-        }),
-      ).annotate({
-        identifier: "OnRampsEditResponsePostApplyResourcesValueSectionsItemHiddenItemsItem",
-      });
-    case 3:
-      return S.Array(__S(674, __c21, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(676, __c21, 4))),
-        }),
-      ).annotate({
-        identifier: "OnRampsEditResponsePostApplyResourcesValueSectionsItemVisibleItemsItem",
-      });
-    case 6:
-      return S.Array(__S(677, __c21, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(675, __c21, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(678, __c21, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsEditResponsePostApplyResourcesValueSectionsItem" });
-    case 8:
-      return S.Array(__S(679, __c21, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(680, __c21, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsEditResponsePostApplyResourcesValue" });
-    case 10:
-      return S.Record(S.String, __S(681, __c21, 9));
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(683, __c21, 11))),
-        }),
-      ).annotate({ identifier: "OnRampsEditResponseVpcsByIdValueSectionsItemHiddenItemsItem" });
-    case 13:
-      return S.Array(__S(684, __c21, 12));
-    case 14:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(686, __c21, 14))),
-        }),
-      ).annotate({ identifier: "OnRampsEditResponseVpcsByIdValueSectionsItemVisibleItemsItem" });
-    case 16:
-      return S.Array(__S(687, __c21, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(685, __c21, 13).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(688, __c21, 16).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsEditResponseVpcsByIdValueSectionsItem" });
-    case 18:
-      return S.Array(__S(689, __c21, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(690, __c21, 18),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsEditResponseVpcsByIdValue" });
-    case 20:
-      return S.Record(S.String, __S(691, __c21, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          dynamicRouting: S.Boolean.pipe(T.Body("dynamic_routing")),
-          installRoutesInCloud: S.Boolean.pipe(T.Body("install_routes_in_cloud")),
-          installRoutesInMagicWan: S.Boolean.pipe(T.Body("install_routes_in_magic_wan")),
-          name: S.String,
-          type: S.String,
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          attachedHubs: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("attached_hubs"))),
-          attachedVpcs: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("attached_vpcs"))),
-          cloudAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("cloud_asn"))),
-          description: S.optional(S.NullOr(S.String)),
-          hub: S.optional(S.NullOr(S.String)),
-          lastAppliedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_applied_at"))),
-          lastExportedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_exported_at"))),
-          lastPlannedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_planned_at"))),
-          manageHubToHubAttachments: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("manage_hub_to_hub_attachments")),
-          ),
-          manageVpcToHubAttachments: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("manage_vpc_to_hub_attachments")),
-          ),
-          plannedMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
-          ),
-          plannedResources: S.optional(
-            S.NullOr(__S(1380, __c43, 4)).pipe(T.Body("planned_resources")),
-          ),
-          plannedResourcesUnavailable: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("planned_resources_unavailable")),
-          ),
-          postApplyMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1344, __c42, 0)).pipe(T.Body("post_apply_monthly_cost_estimate")),
-          ),
-          postApplyResources: S.optional(
-            S.NullOr(__S(682, __c21, 10)).pipe(T.Body("post_apply_resources")),
-          ),
-          postApplyResourcesUnavailable: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("post_apply_resources_unavailable")),
-          ),
-          region: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(__S(1382, __c43, 6))),
-          vpc: S.optional(S.NullOr(S.String)),
-          vpcsById: S.optional(S.NullOr(__S(692, __c21, 20)).pipe(T.Body("vpcs_by_id"))),
-          vpcsByIdUnavailable: S.optional(
-            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("vpcs_by_id_unavailable")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchOnRampResponse" });
   }
 }
 function __c22(j: number): any {
@@ -11684,220 +10984,6 @@ function __c30(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateOnRampRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(961, __c30, 1))),
-        }),
-      ).annotate({
-        identifier: "OnRampsUpdateResponsePostApplyResourcesValueSectionsItemHiddenItemsItem",
-      });
-    case 3:
-      return S.Array(__S(962, __c30, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(964, __c30, 4))),
-        }),
-      ).annotate({
-        identifier: "OnRampsUpdateResponsePostApplyResourcesValueSectionsItemVisibleItemsItem",
-      });
-    case 6:
-      return S.Array(__S(965, __c30, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(963, __c30, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(966, __c30, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsUpdateResponsePostApplyResourcesValueSectionsItem" });
-    case 8:
-      return S.Array(__S(967, __c30, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(968, __c30, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsUpdateResponsePostApplyResourcesValue" });
-    case 10:
-      return S.Record(S.String, __S(969, __c30, 9));
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(971, __c30, 11))),
-        }),
-      ).annotate({ identifier: "OnRampsUpdateResponseVpcsByIdValueSectionsItemHiddenItemsItem" });
-    case 13:
-      return S.Array(__S(972, __c30, 12));
-    case 14:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(974, __c30, 14))),
-        }),
-      ).annotate({ identifier: "OnRampsUpdateResponseVpcsByIdValueSectionsItemVisibleItemsItem" });
-    case 16:
-      return S.Array(__S(975, __c30, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(973, __c30, 13).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(976, __c30, 16).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsUpdateResponseVpcsByIdValueSectionsItem" });
-    case 18:
-      return S.Array(__S(977, __c30, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
-          name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(978, __c30, 18),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "OnRampsUpdateResponseVpcsByIdValue" });
-    case 20:
-      return S.Record(S.String, __S(979, __c30, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          dynamicRouting: S.Boolean.pipe(T.Body("dynamic_routing")),
-          installRoutesInCloud: S.Boolean.pipe(T.Body("install_routes_in_cloud")),
-          installRoutesInMagicWan: S.Boolean.pipe(T.Body("install_routes_in_magic_wan")),
-          name: S.String,
-          type: S.String,
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          attachedHubs: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("attached_hubs"))),
-          attachedVpcs: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("attached_vpcs"))),
-          cloudAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("cloud_asn"))),
-          description: S.optional(S.NullOr(S.String)),
-          hub: S.optional(S.NullOr(S.String)),
-          lastAppliedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_applied_at"))),
-          lastExportedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_exported_at"))),
-          lastPlannedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_planned_at"))),
-          manageHubToHubAttachments: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("manage_hub_to_hub_attachments")),
-          ),
-          manageVpcToHubAttachments: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("manage_vpc_to_hub_attachments")),
-          ),
-          plannedMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
-          ),
-          plannedResources: S.optional(
-            S.NullOr(__S(1380, __c43, 4)).pipe(T.Body("planned_resources")),
-          ),
-          plannedResourcesUnavailable: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("planned_resources_unavailable")),
-          ),
-          postApplyMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1344, __c42, 0)).pipe(T.Body("post_apply_monthly_cost_estimate")),
-          ),
-          postApplyResources: S.optional(
-            S.NullOr(__S(970, __c30, 10)).pipe(T.Body("post_apply_resources")),
-          ),
-          postApplyResourcesUnavailable: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("post_apply_resources_unavailable")),
-          ),
-          region: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(__S(1382, __c43, 6))),
-          vpc: S.optional(S.NullOr(S.String)),
-          vpcsById: S.optional(S.NullOr(__S(980, __c30, 20)).pipe(T.Body("vpcs_by_id"))),
-          vpcsByIdUnavailable: S.optional(
-            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("vpcs_by_id_unavailable")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateOnRampResponse" });
   }
 }
 function __c31(j: number): any {
@@ -12162,169 +11248,220 @@ function __c41(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOnRampRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          diff: S.String,
+          leftDescription: S.String.pipe(T.Body("left_description")),
+          leftYaml: S.String.pipe(T.Body("left_yaml")),
+          rightDescription: S.String.pipe(T.Body("right_description")),
+          rightYaml: S.String.pipe(T.Body("right_yaml")),
+        }),
+      ).annotate({ identifier: "OnRampsCreateResponsePlannedResourcesItemDiff" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(1313, __c41, 1))),
-        }),
-      ).annotate({
-        identifier: "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItem",
-      });
-    case 3:
-      return S.Array(__S(1314, __c41, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(1316, __c41, 4))),
-        }),
-      ).annotate({
-        identifier: "OnRampsCreateResponsePostApplyResourcesValueSectionsItemVisibleItemsItem",
-      });
-    case 6:
-      return S.Array(__S(1317, __c41, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenItems: __S(1315, __c41, 3).pipe(T.Body("hidden_items")),
-          name: S.String,
-          visibleItems: __S(1318, __c41, 6).pipe(T.Body("visible_items")),
-          helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePostApplyResourcesValueSectionsItem" });
-    case 8:
-      return S.Array(__S(1319, __c41, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
           cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
-          deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
-          managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
+          detail: S.String,
           name: S.String,
-          nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
-          providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
-          region: S.String,
-          resourceGroup: S.String.pipe(T.Body("resource_group")),
           resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(1320, __c41, 8),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          url: S.String,
-          managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
+          title: S.String,
         }),
-      ).annotate({ identifier: "OnRampsCreateResponsePostApplyResourcesValue" });
-    case 10:
-      return S.Record(S.String, __S(1321, __c41, 9));
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
-    case 12:
+      ).annotate({ identifier: "OnRampsCreateResponsePlannedResourcesItemResource" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          helpText: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(1323, __c41, 11))),
+          currency: S.String,
+          monthlyCost: S.Number.pipe(T.Body("monthly_cost")),
         }),
-      ).annotate({ identifier: "OnRampsCreateResponseVpcsByIdValueSectionsItemHiddenItemsItem" });
+      ).annotate({ identifier: "OnRampsCreateResponsePostApplyMonthlyCostEstimate" });
+    case 3:
+      return S.Record(S.String, S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          firstObservedAt: S.String.pipe(T.Body("first_observed_at")),
+          lastObservedAt: S.String.pipe(T.Body("last_observed_at")),
+          providerId: S.String.pipe(T.Body("provider_id")),
+          resourceId: S.String.pipe(T.Body("resource_id")),
+        }),
+      ).annotate({ identifier: "OnRampsCreateResponsePostApplyResourcesValueObservationsValue" });
+    case 5:
+      return S.Record(S.String, __S(1348, __c42, 4));
+    case 6:
+      return S.Record(S.String, S.String);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          itemType: S.String.pipe(T.Body("item_type")),
+          string: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItemValueMcnStringItem",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          itemType: S.String.pipe(T.Body("item_type")),
+          yaml: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItemValueMcnYamlItem",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          itemType: S.String.pipe(T.Body("item_type")),
+          yamlDiff: __S(1344, __c42, 0).pipe(T.Body("yaml_diff")),
+        }),
+      ).annotate({
+        identifier:
+          "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItemValueMcnYamlDiffItem",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          itemType: S.String.pipe(T.Body("item_type")),
+          resourcePreview: __S(1345, __c42, 1).pipe(T.Body("resource_preview")),
+        }),
+      ).annotate({
+        identifier:
+          "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItemValueMcnResourcePreviewItem",
+      });
+    case 11:
+      return S.Union([__S(1351, __c42, 7), __S(1354, __c42, 10)]);
+    case 12:
+      return S.Array(__S(1355, __c42, 11));
     case 13:
-      return S.Array(__S(1324, __c41, 12));
+      return S.suspend(() =>
+        S.Struct({
+          itemType: S.String.pipe(T.Body("item_type")),
+          list: __S(1356, __c42, 12),
+        }),
+      ).annotate({
+        identifier:
+          "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItemValueMcnListItem",
+      });
     case 14:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["itemType", "string"],
-          ["itemType", "yaml"],
-          ["itemType", "yamlDiff"],
-          ["itemType", "resourcePreview"],
-          ["itemType", "list"],
-        ]),
-      );
+      return S.Union([
+        __S(1351, __c42, 7),
+        __S(1352, __c42, 8),
+        __S(1353, __c42, 9),
+        __S(1354, __c42, 10),
+        __S(1357, __c42, 13),
+      ]);
     case 15:
       return S.suspend(() =>
         S.Struct({
           helpText: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(1326, __c41, 14))),
+          value: S.optional(S.NullOr(__S(1358, __c42, 14))),
         }),
-      ).annotate({ identifier: "OnRampsCreateResponseVpcsByIdValueSectionsItemVisibleItemsItem" });
+      ).annotate({
+        identifier: "OnRampsCreateResponsePostApplyResourcesValueSectionsItemHiddenItemsItem",
+      });
     case 16:
-      return S.Array(__S(1327, __c41, 15));
+      return S.Array(__S(1359, __c42, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          hiddenItems: __S(1325, __c41, 13).pipe(T.Body("hidden_items")),
+          hiddenItems: __S(1360, __c42, 16).pipe(T.Body("hidden_items")),
           name: S.String,
-          visibleItems: __S(1328, __c41, 16).pipe(T.Body("visible_items")),
+          visibleItems: __S(1360, __c42, 16).pipe(T.Body("visible_items")),
           helpText: S.optional(S.NullOr(S.String).pipe(T.Body("help_text"))),
         }),
-      ).annotate({ identifier: "OnRampsCreateResponseVpcsByIdValueSectionsItem" });
+      ).annotate({ identifier: "OnRampsCreateResponsePostApplyResourcesValueSectionsItem" });
     case 18:
-      return S.Array(__S(1329, __c41, 17));
-    case 19:
+      return S.Array(__S(1361, __c42, 17));
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           accountId: S.String.pipe(T.Body("account_id")),
           cloudType: S.String.pipe(T.Body("cloud_type")),
-          config: __S(1345, __c42, 1),
+          config: __S(1347, __c42, 3),
           deploymentProvider: S.String.pipe(T.Body("deployment_provider")),
           managed: S.Boolean,
-          monthlyCostEstimate: __S(1344, __c42, 0).pipe(T.Body("monthly_cost_estimate")),
+          monthlyCostEstimate: __S(1346, __c42, 2).pipe(T.Body("monthly_cost_estimate")),
           name: S.String,
           nativeId: S.String.pipe(T.Body("native_id")),
-          observations: __S(1347, __c42, 3),
+          observations: __S(1349, __c42, 5),
           providerIds: __S(1248, __c39, 0).pipe(T.Body("provider_ids")),
-          providerNamesById: __S(1348, __c42, 4).pipe(T.Body("provider_names_by_id")),
+          providerNamesById: __S(1350, __c42, 6).pipe(T.Body("provider_names_by_id")),
           region: S.String,
           resourceGroup: S.String.pipe(T.Body("resource_group")),
           resourceType: S.String.pipe(T.Body("resource_type")),
-          sections: __S(1330, __c41, 18),
-          state: __S(1345, __c42, 1),
-          tags: __S(1348, __c42, 4),
+          sections: __S(1362, __c42, 18),
+          state: __S(1347, __c42, 3),
+          tags: __S(1350, __c42, 6),
           updatedAt: S.String.pipe(T.Body("updated_at")),
           url: S.String,
           managedBy: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("managed_by"))),
         }),
-      ).annotate({ identifier: "OnRampsCreateResponseVpcsByIdValue" });
-    case 20:
-      return S.Record(S.String, __S(1331, __c41, 19));
-    case 21:
+      ).annotate({ identifier: "OnRampsCreateResponsePostApplyResourcesValue" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.String,
+          currentMonthlyCost: S.Number.pipe(T.Body("current_monthly_cost")),
+          diff: S.Number,
+          proposedMonthlyCost: S.Number.pipe(T.Body("proposed_monthly_cost")),
+        }),
+      ).annotate({ identifier: "OnRampsCreateResponsePlannedMonthlyCostEstimate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          diff: __S(1344, __c42, 0),
+          keysRequireReplace: __S(1248, __c39, 0).pipe(T.Body("keys_require_replace")),
+          monthlyCostEstimateDiff: __S(1408, __c44, 0).pipe(T.Body("monthly_cost_estimate_diff")),
+          plannedAction: S.String.pipe(T.Body("planned_action")),
+          resource: __S(1345, __c42, 1),
+        }),
+      ).annotate({ identifier: "OnRampsCreateResponsePlannedResourcesItem" });
+    case 2:
+      return S.Array(__S(1409, __c44, 1));
+    case 3:
+      return S.Record(S.String, __S(1376, __c43, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          done: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "OnRampsCreateResponseStatusApplyProgress" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          applyProgress: __S(1412, __c44, 4).pipe(T.Body("apply_progress")),
+          lifecycleState: S.String.pipe(T.Body("lifecycle_state")),
+          planProgress: __S(1412, __c44, 4).pipe(T.Body("plan_progress")),
+          routes: __S(1248, __c39, 0),
+          tunnels: __S(1248, __c39, 0),
+          lifecycleErrors: S.optional(
+            S.NullOr(__S(1123, __c35, 3)).pipe(T.Body("lifecycle_errors")),
+          ),
+        }),
+      ).annotate({ identifier: "OnRampsCreateResponseStatus" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -12350,27 +11487,27 @@ function __c41(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("manage_vpc_to_hub_attachments")),
           ),
           plannedMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
+            S.NullOr(__S(1408, __c44, 0)).pipe(T.Body("planned_monthly_cost_estimate")),
           ),
           plannedResources: S.optional(
-            S.NullOr(__S(1380, __c43, 4)).pipe(T.Body("planned_resources")),
+            S.NullOr(__S(1410, __c44, 2)).pipe(T.Body("planned_resources")),
           ),
           plannedResourcesUnavailable: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("planned_resources_unavailable")),
           ),
           postApplyMonthlyCostEstimate: S.optional(
-            S.NullOr(__S(1344, __c42, 0)).pipe(T.Body("post_apply_monthly_cost_estimate")),
+            S.NullOr(__S(1346, __c42, 2)).pipe(T.Body("post_apply_monthly_cost_estimate")),
           ),
           postApplyResources: S.optional(
-            S.NullOr(__S(1322, __c41, 10)).pipe(T.Body("post_apply_resources")),
+            S.NullOr(__S(1411, __c44, 3)).pipe(T.Body("post_apply_resources")),
           ),
           postApplyResourcesUnavailable: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("post_apply_resources_unavailable")),
           ),
           region: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(__S(1382, __c43, 6))),
+          status: S.optional(S.NullOr(__S(1413, __c44, 5))),
           vpc: S.optional(S.NullOr(S.String)),
-          vpcsById: S.optional(S.NullOr(__S(1332, __c41, 20)).pipe(T.Body("vpcs_by_id"))),
+          vpcsById: S.optional(S.NullOr(__S(1411, __c44, 3)).pipe(T.Body("vpcs_by_id"))),
           vpcsByIdUnavailable: S.optional(
             S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("vpcs_by_id_unavailable")),
           ),
@@ -12378,99 +11515,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateOnRampResponse" });
   }
 }
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          currency: S.String,
-          monthlyCost: S.Number.pipe(T.Body("monthly_cost")),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePostApplyMonthlyCostEstimate" });
-    case 1:
-      return S.Record(S.String, S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          firstObservedAt: S.String.pipe(T.Body("first_observed_at")),
-          lastObservedAt: S.String.pipe(T.Body("last_observed_at")),
-          providerId: S.String.pipe(T.Body("provider_id")),
-          resourceId: S.String.pipe(T.Body("resource_id")),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePostApplyResourcesValueObservationsValue" });
-    case 3:
-      return S.Record(S.String, __S(1346, __c42, 2));
-    case 4:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          currency: S.String,
-          currentMonthlyCost: S.Number.pipe(T.Body("current_monthly_cost")),
-          diff: S.Number,
-          proposedMonthlyCost: S.Number.pipe(T.Body("proposed_monthly_cost")),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePlannedMonthlyCostEstimate" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          diff: S.String,
-          leftDescription: S.String.pipe(T.Body("left_description")),
-          leftYaml: S.String.pipe(T.Body("left_yaml")),
-          rightDescription: S.String.pipe(T.Body("right_description")),
-          rightYaml: S.String.pipe(T.Body("right_yaml")),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePlannedResourcesItemDiff" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cloudType: S.String.pipe(T.Body("cloud_type")),
-          detail: S.String,
-          name: S.String,
-          resourceType: S.String.pipe(T.Body("resource_type")),
-          title: S.String,
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePlannedResourcesItemResource" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          diff: __S(1377, __c43, 1),
-          keysRequireReplace: __S(1248, __c39, 0).pipe(T.Body("keys_require_replace")),
-          monthlyCostEstimateDiff: __S(1376, __c43, 0).pipe(T.Body("monthly_cost_estimate_diff")),
-          plannedAction: S.String.pipe(T.Body("planned_action")),
-          resource: __S(1378, __c43, 2),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponsePlannedResourcesItem" });
-    case 4:
-      return S.Array(__S(1379, __c43, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          done: S.Number,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponseStatusApplyProgress" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          applyProgress: __S(1381, __c43, 5).pipe(T.Body("apply_progress")),
-          lifecycleState: S.String.pipe(T.Body("lifecycle_state")),
-          planProgress: __S(1381, __c43, 5).pipe(T.Body("plan_progress")),
-          routes: __S(1248, __c39, 0),
-          tunnels: __S(1248, __c39, 0),
-          lifecycleErrors: S.optional(
-            S.NullOr(__S(1123, __c35, 3)).pipe(T.Body("lifecycle_errors")),
-          ),
-        }),
-      ).annotate({ identifier: "OnRampsCreateResponseStatus" });
-  }
-}
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12490,7 +11535,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteCatalogSyncRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

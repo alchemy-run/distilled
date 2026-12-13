@@ -1063,8 +1063,8 @@ export const createContainerApplicationRollout: API.OperationMethod<
   CreateContainerApplicationRolloutError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(121, __c7, 9) as any as S.Schema<CreateContainerApplicationRolloutRequest>,
-  output: __S(127, __c7, 15) as any as S.Schema<CreateContainerApplicationRolloutResponse>,
+  input: __S(99, __c6, 3) as any as S.Schema<CreateContainerApplicationRolloutRequest>,
+  output: __S(105, __c6, 9) as any as S.Schema<CreateContainerApplicationRolloutResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1081,8 +1081,8 @@ export const createContainerRegistry: API.OperationMethod<
   CreateContainerRegistryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(146, __c9, 2) as any as S.Schema<CreateContainerRegistryRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<CreateContainerRegistryResponse>,
+  input: __S(114, __c7, 2) as any as S.Schema<CreateContainerRegistryRequest>,
+  output: __S(115, __c7, 3) as any as S.Schema<CreateContainerRegistryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1099,8 +1099,8 @@ export const createContainerRegistryCredentials: API.OperationMethod<
   CreateContainerRegistryCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c10, 1) as any as S.Schema<CreateContainerRegistryCredentialsRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<CreateContainerRegistryCredentialsResponse>,
+  input: __S(129, __c8, 1) as any as S.Schema<CreateContainerRegistryCredentialsRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<CreateContainerRegistryCredentialsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1123,7 +1123,7 @@ export const createDurableObjectContainerApplication: API.OperationMethod<
   CreateDurableObjectContainerApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(179, __c11, 3) as any as S.Schema<CreateDurableObjectContainerApplicationRequest>,
+  input: __S(144, __c9, 0) as any as S.Schema<CreateDurableObjectContainerApplicationRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<CreateDurableObjectContainerApplicationResponse>,
   errors: [
     InvalidRoute,
@@ -1150,8 +1150,8 @@ export const deleteContainerApplication: API.OperationMethod<
   DeleteContainerApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteContainerApplicationRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<DeleteContainerApplicationResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteContainerApplicationRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<DeleteContainerApplicationResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1168,8 +1168,8 @@ export const deleteContainerRegistry: API.OperationMethod<
   DeleteContainerRegistryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteContainerRegistryRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<DeleteContainerRegistryResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteContainerRegistryRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<DeleteContainerRegistryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1189,7 +1189,7 @@ export const getContainerApplication: API.OperationMethod<
   GetContainerApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetContainerApplicationRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetContainerApplicationRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<GetContainerApplicationResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -1207,8 +1207,8 @@ export const getContainerApplicationInstance: API.OperationMethod<
   GetContainerApplicationInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetContainerApplicationInstanceRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<GetContainerApplicationInstanceResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetContainerApplicationInstanceRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<GetContainerApplicationInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1224,8 +1224,8 @@ export const getContainerIdentity: API.OperationMethod<
   GetContainerIdentityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetContainerIdentityRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetContainerIdentityResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetContainerIdentityRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<GetContainerIdentityResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1247,8 +1247,8 @@ export const listContainerApplicationInstances: API.PaginatedOperationMethod<
   ContainerInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListContainerApplicationInstancesRequest>,
-    output: __S(291, __c18, 3) as any as S.Schema<ListContainerApplicationInstancesResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListContainerApplicationInstancesRequest>,
+    output: __S(259, __c16, 3) as any as S.Schema<ListContainerApplicationInstancesResponse>,
     errors: [InvalidRoute, ContainerApplicationNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1274,8 +1274,8 @@ export const listContainerApplications: API.OperationMethod<
   ListContainerApplicationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ListContainerApplicationsRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<ListContainerApplicationsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListContainerApplicationsRequest>,
+  output: __S(274, __c17, 2) as any as S.Schema<ListContainerApplicationsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1295,8 +1295,8 @@ export const listContainerApplicationVersions: API.OperationMethod<
   ListContainerApplicationVersionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ListContainerApplicationVersionsRequest>,
-  output: __S(323, __c20, 3) as any as S.Schema<ListContainerApplicationVersionsResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListContainerApplicationVersionsRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<ListContainerApplicationVersionsResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1313,8 +1313,8 @@ export const listContainerRegistries: API.OperationMethod<
   ListContainerRegistriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<ListContainerRegistriesRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<ListContainerRegistriesResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListContainerRegistriesRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<ListContainerRegistriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1335,8 +1335,8 @@ export const prepareContainerImage: API.OperationMethod<
   PrepareContainerImageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<PrepareContainerImageRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<PrepareContainerImageResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<PrepareContainerImageRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<PrepareContainerImageResponse>,
   errors: [ContainerImagePreparationInvalidImage, BadRequest, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1356,7 +1356,7 @@ export const updateContainerApplication: API.OperationMethod<
   UpdateContainerApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<UpdateContainerApplicationRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<UpdateContainerApplicationRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<UpdateContainerApplicationResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -1374,8 +1374,8 @@ export const usage: API.OperationMethod<
   UsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<UsageRequest>,
-  output: __S(388, __c24, 4) as any as S.Schema<UsageResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<UsageRequest>,
+  output: __S(356, __c22, 4) as any as S.Schema<UsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1401,14 +1401,14 @@ function __c0(j: number): any {
           memory: S.optional(S.String),
           memoryMib: S.optional(S.Number.pipe(T.Body("memory_mib"))),
           disk: S.optional(S.Unknown),
-          secrets: S.optional(__S(32, __c2, 0)),
-          labels: S.optional(__S(32, __c2, 0)),
-          ports: S.optional(__S(32, __c2, 0)),
-          network: S.optional(__S(33, __c2, 1)),
-          checks: S.optional(__S(32, __c2, 0)),
+          secrets: S.optional(__S(23, __c1, 7)),
+          labels: S.optional(__S(23, __c1, 7)),
+          ports: S.optional(__S(23, __c1, 7)),
+          network: S.optional(__S(24, __c1, 8)),
+          checks: S.optional(__S(23, __c1, 7)),
           dns: S.optional(S.Unknown),
           sshPublicKeyIds: S.optional(__S(18, __c1, 2).pipe(T.Body("ssh_public_key_ids"))),
-          wranglerSsh: S.optional(__S(23, __c1, 7).pipe(T.Body("wrangler_ssh"))),
+          wranglerSsh: S.optional(__S(25, __c1, 9).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(__S(18, __c1, 2).pipe(T.Body("experimental_flags"))),
         }),
       ).annotate({ identifier: "ContainerConfiguration" });
@@ -1421,8 +1421,8 @@ function __c0(j: number): any {
           maxInstances: S.optional(S.Number.pipe(T.Body("max_instances"))),
           name: S.String,
           schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
-          constraints: S.optional(__S(96, __c6, 0)),
-          durableObjects: S.optional(__S(48, __c3, 0).pipe(T.Body("durable_objects"))),
+          constraints: S.optional(__S(64, __c4, 0)),
+          durableObjects: S.optional(__S(49, __c3, 1).pipe(T.Body("durable_objects"))),
           observability: S.optional(__S(22, __c1, 6)),
           rolloutActiveGracePeriod: S.optional(
             S.Number.pipe(T.Body("rollout_active_grace_period")),
@@ -1475,19 +1475,8 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "ContainerApplicationObservability" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          port: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "WranglerSSHConfiguration" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.Unknown);
-    case 1:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           assignIpv4: S.optional(S.NullOr(S.String).pipe(T.Body("assign_ipv4"))),
@@ -1495,80 +1484,47 @@ function __c2(j: number): any {
           mode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ContainerNetwork" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["namespaceId"], ["className", "scriptName"]]),
-      );
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "accountId",
-            "createdAt",
-            "durableObjects",
-            "name",
-            "schedulingPolicy",
-            "updatedAt",
-            "activeRolloutId",
-            "configuration",
-            "constraints",
-            "health",
-            "observability",
-            "version",
-          ],
-          [
-            "id",
-            "accountId",
-            "configuration",
-            "createdAt",
-            "instances",
-            "name",
-            "schedulingPolicy",
-            "updatedAt",
-            "version",
-            "activeRolloutId",
-            "constraints",
-            "durableObjects",
-            "health",
-            "maxInstances",
-            "observability",
-            "rolloutActiveGracePeriod",
-            "affinities",
-          ],
-        ]),
-      );
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(64, __c4, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerApplicationResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          regions: S.optional(S.NullOr(__S(18, __c1, 2))),
-          tier: S.optional(S.NullOr(S.Number)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ScheduledApplicationConstraints" });
+      ).annotate({ identifier: "WranglerSSHConfiguration" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          authorizedKeys: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("authorized_keys"))),
+          command: S.optional(S.NullOr(__S(18, __c1, 2))),
+          entrypoint: S.optional(S.NullOr(__S(18, __c1, 2))),
+          environmentVariables: S.optional(
+            S.NullOr(__S(20, __c1, 4)).pipe(T.Body("environment_variables")),
+          ),
+          image: S.optional(S.NullOr(S.String)),
+          instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
+          observability: S.optional(S.NullOr(__S(22, __c1, 6))),
+          vcpu: S.optional(S.NullOr(S.Number)),
+          memory: S.optional(S.NullOr(S.String)),
+          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
+          disk: S.optional(S.NullOr(S.Unknown)),
+          secrets: S.optional(S.NullOr(__S(23, __c1, 7))),
+          labels: S.optional(S.NullOr(__S(23, __c1, 7))),
+          ports: S.optional(S.NullOr(__S(23, __c1, 7))),
+          network: S.optional(S.NullOr(__S(24, __c1, 8))),
+          checks: S.optional(S.NullOr(__S(23, __c1, 7))),
+          dns: S.optional(S.NullOr(S.Unknown)),
+          sshPublicKeyIds: S.optional(
+            S.NullOr(__S(18, __c1, 2)).pipe(T.Body("ssh_public_key_ids")),
+          ),
+          wranglerSsh: S.optional(S.NullOr(__S(25, __c1, 9)).pipe(T.Body("wrangler_ssh"))),
+          experimentalFlags: S.optional(
+            S.NullOr(__S(18, __c1, 2)).pipe(T.Body("experimental_flags")),
+          ),
+        }),
+      ).annotate({ identifier: "ContainerApplicationConfiguration" });
   }
 }
-function __c7(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -1576,10 +1532,10 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          details: __S(112, __c7, 0),
+          details: __S(32, __c2, 0),
           message: S.String,
           name: S.String,
-          statusChange: __S(112, __c7, 0),
+          statusChange: __S(32, __c2, 0),
           time: S.String,
           type: S.String,
         }),
@@ -1587,12 +1543,12 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          event: __S(113, __c7, 1),
+          event: __S(33, __c2, 1),
           instanceId: S.String.pipe(T.Body("instance_id")),
         }),
       ).annotate({ identifier: "ContainerApplicationHealthError" });
     case 3:
-      return S.Array(__S(114, __c7, 2));
+      return S.Array(__S(34, __c2, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1603,38 +1559,174 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(115, __c7, 3),
-          instances: __S(116, __c7, 4),
+          errors: __S(35, __c2, 3),
+          instances: __S(36, __c2, 4),
           summary: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ScheduledApplicationHealth" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          scriptName: S.String.pipe(T.Body("script_name")),
+        }),
+      ).annotate({ identifier: "DurableObjectScriptAndClass" });
+    case 1:
+      return S.Union([__S(65, __c4, 1), __S(48, __c3, 0)]);
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          regions: S.optional(S.NullOr(__S(18, __c1, 2))),
+          tier: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ScheduledApplicationConstraints" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+        }),
+      ).annotate({ identifier: "DurableObjectsRef" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sizeMb: S.Number.pipe(T.Body("size_mb")),
+        }),
+      ).annotate({
+        identifier:
+          "ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestDisk",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          authorizedKeys: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("authorized_keys"))),
+          command: S.optional(S.NullOr(__S(18, __c1, 2))),
+          disk: S.optional(S.NullOr(__S(66, __c4, 2))),
+          entrypoint: S.optional(S.NullOr(__S(18, __c1, 2))),
+          environmentVariables: S.optional(
+            S.NullOr(__S(20, __c1, 4)).pipe(T.Body("environment_variables")),
+          ),
+          image: S.optional(S.NullOr(S.String)),
+          instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
+          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
+          vcpu: S.optional(S.NullOr(S.Number)),
+          wranglerSsh: S.optional(S.NullOr(__S(25, __c1, 9)).pipe(T.Body("wrangler_ssh"))),
+          experimentalFlags: S.optional(
+            S.NullOr(__S(18, __c1, 2)).pipe(T.Body("experimental_flags")),
+          ),
+        }),
+      ).annotate({ identifier: "DurableObjectContainerConfiguration" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          jurisdiction: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectApplicationConstraints" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Number,
+          starting: S.Number,
+        }),
+      ).annotate({ identifier: "DurableObjectApplicationHealthInstances" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          instances: __S(69, __c4, 5),
+          summary: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DurableObjectApplicationHealth" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          accountId: S.String.pipe(T.Body("account_id")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          durableObjects: __S(65, __c4, 1).pipe(T.Body("durable_objects")),
+          name: S.String,
+          schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+          activeRolloutId: S.optional(S.NullOr(S.String).pipe(T.Body("active_rollout_id"))),
+          configuration: S.optional(S.NullOr(__S(67, __c4, 3))),
+          constraints: S.optional(S.NullOr(__S(68, __c4, 4))),
+          health: S.optional(S.NullOr(__S(70, __c4, 6))),
+          observability: S.optional(S.NullOr(__S(22, __c1, 6))),
+          version: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "DurableObjectContainerApplication" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          accountId: S.String.pipe(T.Body("account_id")),
+          configuration: __S(26, __c1, 10),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          instances: S.Number,
+          name: S.String,
+          schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+          version: S.Number,
+          activeRolloutId: S.optional(S.NullOr(S.String).pipe(T.Body("active_rollout_id"))),
+          constraints: S.optional(S.NullOr(__S(64, __c4, 0))),
+          durableObjects: S.optional(S.NullOr(__S(65, __c4, 1)).pipe(T.Body("durable_objects"))),
+          health: S.optional(S.NullOr(__S(37, __c2, 5))),
+          maxInstances: S.optional(S.NullOr(S.Number).pipe(T.Body("max_instances"))),
+          observability: S.optional(S.NullOr(__S(22, __c1, 6))),
+          rolloutActiveGracePeriod: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("rollout_active_grace_period")),
+          ),
+          affinities: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "ScheduledContainerApplication" });
+    case 9:
+      return S.Union([__S(71, __c4, 7), __S(72, __c4, 8)]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(73, __c4, 9).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateContainerApplicationResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           percentage: S.Number,
         }),
       ).annotate({ identifier: "CreateContainerApplicationRolloutRequestStepsItemStepSize" });
-    case 7:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
-          stepSize: __S(118, __c7, 6).pipe(T.Body("step_size")),
+          stepSize: __S(96, __c6, 0).pipe(T.Body("step_size")),
         }),
       ).annotate({ identifier: "CreateContainerApplicationRolloutRequestStepsItem" });
-    case 8:
-      return S.Array(__S(119, __c7, 7));
-    case 9:
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           applicationId: S.String.pipe(T.Label("application_id")),
           description: S.String,
           strategy: S.String,
-          targetConfiguration: __S(128, __c8, 0).pipe(T.Body("target_configuration")),
+          targetConfiguration: __S(26, __c1, 10).pipe(T.Body("target_configuration")),
           kind: S.optional(S.String),
           percentage: S.optional(S.Number),
           stepPercentage: S.optional(S.Number.pipe(T.Body("step_percentage"))),
-          steps: S.optional(__S(120, __c7, 8)),
+          steps: S.optional(__S(98, __c6, 2)),
         })
           .pipe(
             T.Http({
@@ -1645,7 +1737,7 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateContainerApplicationRolloutRequest" });
-    case 10:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           currentVersionInstances: S.optional(
@@ -1664,7 +1756,7 @@ function __c7(j: number): any {
       ).annotate({
         identifier: "CreateContainerApplicationRolloutResponseProgressVersionDistribution",
       });
-    case 11:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           currentStep: S.Number.pipe(T.Body("current_step")),
@@ -1672,93 +1764,58 @@ function __c7(j: number): any {
           totalSteps: S.Number.pipe(T.Body("total_steps")),
           updatedInstances: S.Number.pipe(T.Body("updated_instances")),
           versionDistribution: S.optional(
-            S.NullOr(__S(122, __c7, 10)).pipe(T.Body("version_distribution")),
+            S.NullOr(__S(100, __c6, 4)).pipe(T.Body("version_distribution")),
           ),
         }),
       ).annotate({ identifier: "CreateContainerApplicationRolloutResponseProgress" });
-    case 12:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
           description: S.String,
           status: S.String,
-          stepSize: __S(118, __c7, 6).pipe(T.Body("step_size")),
+          stepSize: __S(96, __c6, 0).pipe(T.Body("step_size")),
           completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
           reason: S.optional(S.NullOr(S.String)),
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
         }),
       ).annotate({ identifier: "CreateContainerApplicationRolloutResponseStepsItem" });
-    case 13:
-      return S.Array(__S(124, __c7, 12));
-    case 14:
+    case 7:
+      return S.Array(__S(102, __c6, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           currentVersionPercentage: S.Number.pipe(T.Body("current_version_percentage")),
           targetVersionPercentage: S.Number.pipe(T.Body("target_version_percentage")),
         }),
       ).annotate({ identifier: "CreateContainerApplicationRolloutResponseVersionDistribution" });
-    case 15:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          currentConfiguration: __S(128, __c8, 0).pipe(T.Body("current_configuration")),
+          currentConfiguration: __S(26, __c1, 10).pipe(T.Body("current_configuration")),
           currentVersion: S.Number.pipe(T.Body("current_version")),
           description: S.String,
-          health: __S(117, __c7, 5),
+          health: __S(37, __c2, 5),
           kind: S.String,
           lastUpdatedAt: S.String.pipe(T.Body("last_updated_at")),
           status: S.String,
           strategy: S.String,
-          targetConfiguration: __S(128, __c8, 0).pipe(T.Body("target_configuration")),
+          targetConfiguration: __S(26, __c1, 10).pipe(T.Body("target_configuration")),
           targetVersion: S.Number.pipe(T.Body("target_version")),
           percentage: S.optional(S.NullOr(S.Number)),
-          progress: S.optional(S.NullOr(__S(123, __c7, 11))),
+          progress: S.optional(S.NullOr(__S(101, __c6, 5))),
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
-          steps: S.optional(S.NullOr(__S(125, __c7, 13))),
+          steps: S.optional(S.NullOr(__S(103, __c6, 7))),
           versionDistribution: S.optional(
-            S.NullOr(__S(126, __c7, 14)).pipe(T.Body("version_distribution")),
+            S.NullOr(__S(104, __c6, 8)).pipe(T.Body("version_distribution")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateContainerApplicationRolloutResponse" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authorizedKeys: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("authorized_keys"))),
-          command: S.optional(S.NullOr(__S(18, __c1, 2))),
-          entrypoint: S.optional(S.NullOr(__S(18, __c1, 2))),
-          environmentVariables: S.optional(
-            S.NullOr(__S(20, __c1, 4)).pipe(T.Body("environment_variables")),
-          ),
-          image: S.optional(S.NullOr(S.String)),
-          instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
-          observability: S.optional(S.NullOr(__S(22, __c1, 6))),
-          vcpu: S.optional(S.NullOr(S.Number)),
-          memory: S.optional(S.NullOr(S.String)),
-          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
-          disk: S.optional(S.NullOr(S.Unknown)),
-          secrets: S.optional(S.NullOr(__S(32, __c2, 0))),
-          labels: S.optional(S.NullOr(__S(32, __c2, 0))),
-          ports: S.optional(S.NullOr(__S(32, __c2, 0))),
-          network: S.optional(S.NullOr(__S(33, __c2, 1))),
-          checks: S.optional(S.NullOr(__S(32, __c2, 0))),
-          dns: S.optional(S.NullOr(S.Unknown)),
-          sshPublicKeyIds: S.optional(
-            S.NullOr(__S(18, __c1, 2)).pipe(T.Body("ssh_public_key_ids")),
-          ),
-          wranglerSsh: S.optional(S.NullOr(__S(23, __c1, 7)).pipe(T.Body("wrangler_ssh"))),
-          experimentalFlags: S.optional(
-            S.NullOr(__S(18, __c1, 2)).pipe(T.Body("experimental_flags")),
-          ),
-        }),
-      ).annotate({ identifier: "ContainerApplicationConfiguration" });
-  }
-}
-function __c9(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1770,7 +1827,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          privateCredential: __S(144, __c9, 0).pipe(T.Body("private_credential")),
+          privateCredential: __S(112, __c7, 0).pipe(T.Body("private_credential")),
           publicCredential: S.String.pipe(T.Body("public_credential")),
         }),
       ).annotate({ identifier: "CreateContainerRegistryRequestAuth" });
@@ -1778,7 +1835,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          auth: __S(145, __c9, 1),
+          auth: __S(113, __c7, 1),
           domain: S.String,
           kind: S.String,
           isPublic: S.optional(S.Boolean.pipe(T.Body("is_public"))),
@@ -1803,7 +1860,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateContainerRegistryResponse" });
   }
 }
-function __c10(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1813,7 +1870,7 @@ function __c10(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           domain: S.String.pipe(T.Label()),
           expirationMinutes: S.optional(S.Number.pipe(T.Body("expiration_minutes"))),
-          permissions: S.optional(__S(160, __c10, 0)),
+          permissions: S.optional(__S(128, __c8, 0)),
         })
           .pipe(
             T.Http({
@@ -1835,52 +1892,17 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateContainerRegistryCredentialsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sizeMb: S.Number.pipe(T.Body("size_mb")),
-        }),
-      ).annotate({
-        identifier:
-          "ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestDisk",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          authorizedKeys: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("authorized_keys"))),
-          command: S.optional(S.NullOr(__S(18, __c1, 2))),
-          disk: S.optional(S.NullOr(__S(176, __c11, 0))),
-          entrypoint: S.optional(S.NullOr(__S(18, __c1, 2))),
-          environmentVariables: S.optional(
-            S.NullOr(__S(20, __c1, 4)).pipe(T.Body("environment_variables")),
-          ),
-          image: S.optional(S.NullOr(S.String)),
-          instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
-          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
-          vcpu: S.optional(S.NullOr(S.Number)),
-          wranglerSsh: S.optional(S.NullOr(__S(23, __c1, 7)).pipe(T.Body("wrangler_ssh"))),
-          experimentalFlags: S.optional(
-            S.NullOr(__S(18, __c1, 2)).pipe(T.Body("experimental_flags")),
-          ),
-        }),
-      ).annotate({ identifier: "DurableObjectContainerConfiguration" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          jurisdiction: S.String,
-        }),
-      ).annotate({ identifier: "DurableObjectApplicationConstraints" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
           schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
-          durableObjects: __S(48, __c3, 0).pipe(T.Body("durable_objects")),
-          configuration: S.optional(__S(177, __c11, 1)),
-          constraints: S.optional(__S(178, __c11, 2)),
+          durableObjects: __S(49, __c3, 1).pipe(T.Body("durable_objects")),
+          configuration: S.optional(__S(67, __c4, 3)),
+          constraints: S.optional(__S(68, __c4, 4)),
           observability: S.optional(__S(22, __c1, 6)),
         })
           .pipe(
@@ -1894,7 +1916,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateDurableObjectContainerApplicationRequest" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1919,7 +1941,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteContainerApplicationResponse" });
   }
 }
-function __c13(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1944,7 +1966,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteContainerRegistryResponse" });
   }
 }
-function __c14(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1963,7 +1985,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetContainerApplicationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1987,16 +2009,16 @@ function __c15(j: number): any {
           id: S.String,
           applicationId: S.String.pipe(T.Body("application_id")),
           image: S.String,
-          status: __S(256, __c16, 0),
-          configuration: S.optional(S.NullOr(__S(257, __c16, 1))),
-          location: S.optional(S.NullOr(__S(258, __c16, 2))),
+          status: __S(224, __c14, 0),
+          configuration: S.optional(S.NullOr(__S(225, __c14, 1))),
+          location: S.optional(S.NullOr(__S(226, __c14, 2))),
           name: S.optional(S.NullOr(S.String)),
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetContainerApplicationInstanceResponse" });
   }
 }
-function __c16(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2023,7 +2045,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ContainerInstanceLocation" });
   }
 }
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2039,7 +2061,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetContainerIdentityResponse" });
   }
 }
-function __c18(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2066,25 +2088,25 @@ function __c18(j: number): any {
           id: S.String,
           applicationId: S.String.pipe(T.Body("application_id")),
           image: S.String,
-          status: __S(256, __c16, 0),
-          configuration: S.optional(S.NullOr(__S(257, __c16, 1))),
-          location: S.optional(S.NullOr(__S(258, __c16, 2))),
+          status: __S(224, __c14, 0),
+          configuration: S.optional(S.NullOr(__S(225, __c14, 1))),
+          location: S.optional(S.NullOr(__S(226, __c14, 2))),
           name: S.optional(S.NullOr(S.String)),
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
         }),
       ).annotate({ identifier: "ContainerInstance" });
     case 2:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(290, __c18, 2).pipe(T.EnvelopePayload()),
+          result: __S(258, __c16, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListContainerApplicationInstancesResponse" });
   }
 }
-function __c19(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2105,14 +2127,14 @@ function __c19(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListContainerApplicationsRequest" });
     case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(73, __c4, 9));
     case 2:
       return S.suspend(() =>
-        __S(305, __c19, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(273, __c17, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListContainerApplicationsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2132,20 +2154,20 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configuration: __S(128, __c8, 0),
+          configuration: __S(26, __c1, 10),
           percentage: S.Number,
           version: S.Number,
         }),
       ).annotate({ identifier: "ContainerApplicationVersion" });
     case 2:
-      return S.Array(__S(321, __c20, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
-        __S(322, __c20, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(290, __c18, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListContainerApplicationVersionsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2171,14 +2193,14 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ContainerRegistry" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(305, __c19, 1));
     case 3:
       return S.suspend(() =>
-        __S(338, __c21, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(306, __c19, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListContainerRegistriesResponse" });
   }
 }
-function __c22(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2206,15 +2228,15 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PrepareContainerImageResponse" });
   }
 }
-function __c23(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           applicationId: S.String.pipe(T.Label("application_id")),
-          configuration: S.optional(__S(128, __c8, 0)),
-          constraints: S.optional(__S(96, __c6, 0)),
+          configuration: S.optional(__S(26, __c1, 10)),
+          constraints: S.optional(__S(64, __c4, 0)),
           maxInstances: S.optional(S.Number.pipe(T.Body("max_instances"))),
           observability: S.optional(__S(22, __c1, 6)),
           rolloutActiveGracePeriod: S.optional(
@@ -2235,7 +2257,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateContainerApplicationRequest" });
   }
 }
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2275,9 +2297,9 @@ function __c24(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          maximum: __S(385, __c24, 1),
-          usage: __S(386, __c24, 2),
-          utilization: __S(387, __c24, 3),
+          maximum: __S(353, __c22, 1),
+          usage: __S(354, __c22, 2),
+          utilization: __S(355, __c22, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageResponse" });
   }

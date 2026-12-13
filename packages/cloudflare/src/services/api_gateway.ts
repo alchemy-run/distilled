@@ -2110,8 +2110,8 @@ export const bulkCreateLabelUsers: API.PaginatedOperationMethod<
   LabelsUserBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(442, __c55, 2) as any as S.Schema<BulkCreateLabelUsersRequest>,
-    output: __S(456, __c57, 0) as any as S.Schema<BulkCreateLabelUsersResponse>,
+    input: __S(962, __c60, 2) as any as S.Schema<BulkCreateLabelUsersRequest>,
+    output: __S(992, __c62, 0) as any as S.Schema<BulkCreateLabelUsersResponse>,
     errors: [LabelAlreadyExists, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2134,7 +2134,7 @@ export const bulkCreateOperationLabels: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1, __c0, 1) as any as S.Schema<BulkCreateOperationLabelsRequest>,
-    output: __S(10, __c1, 2) as any as S.Schema<BulkCreateOperationLabelsResponse>,
+    output: __S(18, __c1, 2) as any as S.Schema<BulkCreateOperationLabelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2156,8 +2156,8 @@ export const bulkCreateOperations: API.PaginatedOperationMethod<
   OperationsBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(34, __c4, 2) as any as S.Schema<BulkCreateOperationsRequest>,
-    output: __S(38, __c4, 6) as any as S.Schema<BulkCreateOperationsResponse>,
+    input: __S(65, __c4, 1) as any as S.Schema<BulkCreateOperationsRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<BulkCreateOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2179,8 +2179,8 @@ export const bulkDeleteLabelUsers: API.PaginatedOperationMethod<
   LabelsUserBulkDeleteResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<BulkDeleteLabelUsersRequest>,
-    output: __S(456, __c57, 0) as any as S.Schema<BulkDeleteLabelUsersResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<BulkDeleteLabelUsersRequest>,
+    output: __S(992, __c62, 0) as any as S.Schema<BulkDeleteLabelUsersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2202,8 +2202,8 @@ export const bulkDeleteOperationLabels: API.PaginatedOperationMethod<
   OperationsLabelsBulkDeleteResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<BulkDeleteOperationLabelsRequest>,
-    output: __S(10, __c1, 2) as any as S.Schema<BulkDeleteOperationLabelsResponse>,
+    input: __S(176, __c11, 0) as any as S.Schema<BulkDeleteOperationLabelsRequest>,
+    output: __S(18, __c1, 2) as any as S.Schema<BulkDeleteOperationLabelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2223,8 +2223,8 @@ export const bulkDeleteOperations: API.OperationMethod<
   BulkDeleteOperationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<BulkDeleteOperationsRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<BulkDeleteOperationsResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<BulkDeleteOperationsRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<BulkDeleteOperationsResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2244,8 +2244,8 @@ export const bulkPatchDiscoveryOperations: API.OperationMethod<
   BulkPatchDiscoveryOperationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(74, __c9, 2) as any as S.Schema<BulkPatchDiscoveryOperationsRequest>,
-  output: __S(77, __c9, 5) as any as S.Schema<BulkPatchDiscoveryOperationsResponse>,
+  input: __S(226, __c14, 2) as any as S.Schema<BulkPatchDiscoveryOperationsRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<BulkPatchDiscoveryOperationsResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2264,8 +2264,8 @@ export const bulkUpdateOperationLabels: API.PaginatedOperationMethod<
   OperationsLabelsBulkUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c10, 1) as any as S.Schema<BulkUpdateOperationLabelsRequest>,
-    output: __S(10, __c1, 2) as any as S.Schema<BulkUpdateOperationLabelsResponse>,
+    input: __S(241, __c15, 1) as any as S.Schema<BulkUpdateOperationLabelsRequest>,
+    output: __S(18, __c1, 2) as any as S.Schema<BulkUpdateOperationLabelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2285,8 +2285,8 @@ export const createExpressionTemplateFallthrough: API.OperationMethod<
   CreateExpressionTemplateFallthroughError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateExpressionTemplateFallthroughRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<CreateExpressionTemplateFallthroughResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<CreateExpressionTemplateFallthroughRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<CreateExpressionTemplateFallthroughResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2303,8 +2303,8 @@ export const createOperation: API.OperationMethod<
   CreateOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateOperationRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<CreateOperationResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateOperationRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<CreateOperationResponse>,
   errors: [InvalidObjectIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2321,8 +2321,8 @@ export const createOperationLabel: API.OperationMethod<
   CreateOperationLabelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateOperationLabelRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<CreateOperationLabelResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateOperationLabelRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<CreateOperationLabelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2339,8 +2339,8 @@ export const createUserSchema: API.OperationMethod<
   CreateUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateUserSchemaRequest>,
-  output: __S(132, __c16, 4) as any as S.Schema<CreateUserSchemaResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateUserSchemaRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<CreateUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2357,8 +2357,8 @@ export const deleteLabelUser: API.OperationMethod<
   DeleteLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteLabelUserRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<DeleteLabelUserResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteLabelUserRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteLabelUserResponse>,
   errors: [LabelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2379,8 +2379,8 @@ export const deleteOperation: API.OperationMethod<
   DeleteOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteOperationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<DeleteOperationResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteOperationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<DeleteOperationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2397,8 +2397,8 @@ export const deleteOperationLabel: API.OperationMethod<
   DeleteOperationLabelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DeleteOperationLabelRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<DeleteOperationLabelResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteOperationLabelRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteOperationLabelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2419,8 +2419,8 @@ export const deleteUserSchema: API.OperationMethod<
   DeleteUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteUserSchemaRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<DeleteUserSchemaResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteUserSchemaRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<DeleteUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2437,8 +2437,8 @@ export const editDiscoveryOperation: API.OperationMethod<
   EditDiscoveryOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<EditDiscoveryOperationRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<EditDiscoveryOperationResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<EditDiscoveryOperationRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<EditDiscoveryOperationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2459,8 +2459,8 @@ export const getConfiguration: API.OperationMethod<
   GetConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetConfigurationRequest>,
-  output: __S(195, __c24, 3) as any as S.Schema<GetConfigurationResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetConfigurationRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<GetConfigurationResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2477,8 +2477,8 @@ export const getDiscovery: API.OperationMethod<
   GetDiscoveryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetDiscoveryRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<GetDiscoveryResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetDiscoveryRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<GetDiscoveryResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2495,8 +2495,8 @@ export const getLabelManaged: API.OperationMethod<
   GetLabelManagedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetLabelManagedRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<GetLabelManagedResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetLabelManagedRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetLabelManagedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2513,8 +2513,8 @@ export const getLabelUser: API.OperationMethod<
   GetLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetLabelUserRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<GetLabelUserResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetLabelUserRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetLabelUserResponse>,
   errors: [LabelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2535,8 +2535,8 @@ export const getOperation: API.OperationMethod<
   GetOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetOperationRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<GetOperationResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetOperationRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<GetOperationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2556,8 +2556,8 @@ export const getOperationSchemaValidation: API.OperationMethod<
   GetOperationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetOperationSchemaValidationRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<GetOperationSchemaValidationResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetOperationSchemaValidationRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<GetOperationSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2574,8 +2574,8 @@ export const getSettingSchemaValidation: API.OperationMethod<
   GetSettingSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetSettingSchemaValidationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetSettingSchemaValidationResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetSettingSchemaValidationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<GetSettingSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2596,8 +2596,8 @@ export const getUserSchema: API.OperationMethod<
   GetUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetUserSchemaRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<GetUserSchemaResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetUserSchemaRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<GetUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2616,8 +2616,8 @@ export const listDiscoveryOperations: API.PaginatedOperationMethod<
   DiscoveryOperationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(296, __c37, 0) as any as S.Schema<ListDiscoveryOperationsRequest>,
-    output: __S(301, __c37, 5) as any as S.Schema<ListDiscoveryOperationsResponse>,
+    input: __S(672, __c42, 0) as any as S.Schema<ListDiscoveryOperationsRequest>,
+    output: __S(677, __c42, 5) as any as S.Schema<ListDiscoveryOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2645,8 +2645,8 @@ export const listLabels: API.PaginatedOperationMethod<
   LabelsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<ListLabelsRequest>,
-    output: __S(307, __c38, 3) as any as S.Schema<ListLabelsResponse>,
+    input: __S(688, __c43, 0) as any as S.Schema<ListLabelsRequest>,
+    output: __S(691, __c43, 3) as any as S.Schema<ListLabelsResponse>,
     errors: [ZonePurged, Forbidden, NotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2674,8 +2674,8 @@ export const listOperations: API.PaginatedOperationMethod<
   OperationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(312, __c39, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(316, __c39, 4) as any as S.Schema<ListOperationsResponse>,
+    input: __S(704, __c44, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<ListOperationsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2701,8 +2701,8 @@ export const listSchemas: API.OperationMethod<
   ListSchemasError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListSchemasRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<ListSchemasResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ListSchemasRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<ListSchemasResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2721,8 +2721,8 @@ export const listUserSchemaHosts: API.PaginatedOperationMethod<
   UserSchemasHostsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<ListUserSchemaHostsRequest>,
-    output: __S(331, __c41, 3) as any as S.Schema<ListUserSchemaHostsResponse>,
+    input: __S(736, __c46, 0) as any as S.Schema<ListUserSchemaHostsRequest>,
+    output: __S(739, __c46, 3) as any as S.Schema<ListUserSchemaHostsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2750,8 +2750,8 @@ export const listUserSchemaOperations: API.PaginatedOperationMethod<
   UserSchemasOperationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c42, 0) as any as S.Schema<ListUserSchemaOperationsRequest>,
-    output: __S(339, __c42, 3) as any as S.Schema<ListUserSchemaOperationsResponse>,
+    input: __S(752, __c47, 0) as any as S.Schema<ListUserSchemaOperationsRequest>,
+    output: __S(755, __c47, 3) as any as S.Schema<ListUserSchemaOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2779,8 +2779,8 @@ export const listUserSchemas: API.PaginatedOperationMethod<
   UserSchemasListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(344, __c43, 0) as any as S.Schema<ListUserSchemasRequest>,
-    output: __S(346, __c43, 2) as any as S.Schema<ListUserSchemasResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListUserSchemasRequest>,
+    output: __S(770, __c48, 2) as any as S.Schema<ListUserSchemasResponse>,
     errors: [ZonePurged, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2806,8 +2806,8 @@ export const patchLabelUser: API.OperationMethod<
   PatchLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<PatchLabelUserRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<PatchLabelUserResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<PatchLabelUserRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<PatchLabelUserResponse>,
   errors: [LabelNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2824,8 +2824,8 @@ export const patchOperationSchemaValidation: API.OperationMethod<
   PatchOperationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(361, __c45, 1) as any as S.Schema<PatchOperationSchemaValidationRequest>,
-  output: __S(362, __c45, 2) as any as S.Schema<PatchOperationSchemaValidationResponse>,
+  input: __S(801, __c50, 1) as any as S.Schema<PatchOperationSchemaValidationRequest>,
+  output: __S(802, __c50, 2) as any as S.Schema<PatchOperationSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2842,8 +2842,8 @@ export const patchSettingSchemaValidation: API.OperationMethod<
   PatchSettingSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<PatchSettingSchemaValidationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<PatchSettingSchemaValidationResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<PatchSettingSchemaValidationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<PatchSettingSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2864,8 +2864,8 @@ export const patchUserSchema: API.OperationMethod<
   PatchUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<PatchUserSchemaRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<PatchUserSchemaResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<PatchUserSchemaRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<PatchUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2886,8 +2886,8 @@ export const putConfiguration: API.OperationMethod<
   PutConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c48, 2) as any as S.Schema<PutConfigurationRequest>,
-  output: __S(389, __c48, 5) as any as S.Schema<PutConfigurationResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<PutConfigurationRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<PutConfigurationResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2904,8 +2904,8 @@ export const putLabelManagedResourceOperation: API.OperationMethod<
   PutLabelManagedResourceOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<PutLabelManagedResourceOperationRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<PutLabelManagedResourceOperationResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<PutLabelManagedResourceOperationRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<PutLabelManagedResourceOperationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2922,8 +2922,8 @@ export const putLabelUser: API.OperationMethod<
   PutLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<PutLabelUserRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<PutLabelUserResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<PutLabelUserRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<PutLabelUserResponse>,
   errors: [LabelNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2940,8 +2940,8 @@ export const putLabelUserResourceOperation: API.OperationMethod<
   PutLabelUserResourceOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<PutLabelUserResourceOperationRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<PutLabelUserResourceOperationResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<PutLabelUserResourceOperationRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<PutLabelUserResourceOperationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2961,8 +2961,8 @@ export const putOperationSchemaValidation: API.OperationMethod<
   PutOperationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<PutOperationSchemaValidationRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<PutOperationSchemaValidationResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<PutOperationSchemaValidationRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<PutOperationSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2979,8 +2979,8 @@ export const putSettingSchemaValidation: API.OperationMethod<
   PutSettingSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<PutSettingSchemaValidationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<PutSettingSchemaValidationResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<PutSettingSchemaValidationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<PutSettingSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2997,8 +2997,8 @@ export const updateOperationLabel: API.OperationMethod<
   UpdateOperationLabelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<UpdateOperationLabelRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<UpdateOperationLabelResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<UpdateOperationLabelRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<UpdateOperationLabelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3013,14 +3013,14 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(16, __c2, 0)),
+          labels: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "OperationsLabelsBulkCreateRequestManaged" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          selector: __S(25, __c3, 1),
+          selector: __S(49, __c3, 1),
           managed: S.optional(__S(0, __c0, 0)),
           user: S.optional(__S(0, __c0, 0)),
         })
@@ -3045,15 +3045,15 @@ function __c1(j: number): any {
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           method: S.String,
           operationId: S.String.pipe(T.Body("operation_id")),
-          labels: S.optional(S.NullOr(__S(449, __c56, 1))),
+          labels: S.optional(S.NullOr(__S(977, __c61, 1))),
         }),
       ).annotate({ identifier: "OperationsLabelsBulkCreateResultItem" });
     case 1:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(9, __c1, 1).pipe(T.EnvelopePayload()),
+          result: __S(17, __c1, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateOperationLabelsResponse" });
@@ -3070,18 +3070,240 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: __S(16, __c2, 0).pipe(T.Body("operation_ids")),
+          operationIds: __S(32, __c2, 0).pipe(T.Body("operation_ids")),
         }),
       ).annotate({ identifier: "OperationsLabelsBulkCreateRequestSelectorInclude" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          include: __S(24, __c3, 0),
+          include: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "OperationsLabelsBulkCreateRequestSelector" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(144, __c9, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          body: __S(64, __c4, 0).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/zones/{zone_id}/api_gateway/operations", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateOperationsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authIdTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("auth_id_tokens"))),
+          dataPoints: S.optional(S.NullOr(S.Number).pipe(T.Body("data_points"))),
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          p50: S.optional(S.NullOr(S.Number)),
+          p90: S.optional(S.NullOr(S.Number)),
+          p99: S.optional(S.NullOr(S.Number)),
+          periodSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("period_seconds"))),
+          requests: S.optional(S.NullOr(S.Number)),
+          suggestedThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("suggested_threshold"))),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          thresholds: S.optional(S.NullOr(__S(96, __c6, 0))),
+        }),
+      ).annotate({
+        identifier: "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(S.NullOr(__S(80, __c5, 0))),
+          responses: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          parameterSchemas: S.optional(
+            S.NullOr(__S(98, __c6, 2)).pipe(T.Body("parameter_schemas")),
+          ),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          parameterSchemas: __S(99, __c6, 3).pipe(T.Body("parameter_schemas")),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemas",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          route: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          apiRouting: S.optional(S.NullOr(__S(101, __c6, 5)).pipe(T.Body("api_routing"))),
+        }),
+      ).annotate({
+        identifier: "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          lower: S.optional(S.NullOr(S.Number)),
+          upper: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          p90: S.optional(S.NullOr(__S(103, __c6, 7))),
+          p95: S.optional(S.NullOr(__S(103, __c6, 7))),
+          p99: S.optional(S.NullOr(__S(103, __c6, 7))),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          confidenceIntervals: S.optional(
+            S.NullOr(__S(104, __c6, 8)).pipe(T.Body("confidence_intervals")),
+          ),
+          mean: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
+          suggestedThreshold: S.optional(
+            S.NullOr(__S(105, __c6, 9)).pipe(T.Body("suggested_threshold")),
+          ),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          confidenceIntervals: S.optional(
+            S.NullOr(__S(106, __c6, 10)).pipe(T.Body("confidence_intervals")),
+          ),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          activeSchema: S.optional(S.NullOr(__S(108, __c6, 12)).pipe(T.Body("active_schema"))),
+          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
+        }),
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          schemaInfo: S.optional(S.NullOr(__S(109, __c6, 13)).pipe(T.Body("schema_info"))),
+        }),
+      ).annotate({
+        identifier: "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfo",
+      });
+    case 15:
+      return S.Union([
+        __S(97, __c6, 1),
+        __S(100, __c6, 4),
+        __S(102, __c6, 6),
+        __S(107, __c6, 11),
+        __S(110, __c6, 14),
+      ]);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(128, __c8, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(112, __c7, 0).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateOperationsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          host: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          method: S.String,
+          operationId: S.String.pipe(T.Body("operation_id")),
+          features: S.optional(S.NullOr(__S(111, __c6, 15))),
+        }),
+      ).annotate({ identifier: "OperationsBulkCreateResultItem" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3091,52 +3313,9 @@ function __c4(j: number): any {
           method: S.String,
         }),
       ).annotate({ identifier: "OperationsBulkCreateRequestBodyItem" });
-    case 1:
-      return S.Array(__S(32, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(33, __c4, 1).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/zones/{zone_id}/api_gateway/operations", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkCreateOperationsRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["thresholds"],
-          ["parameterSchemas"],
-          ["apiRouting"],
-          ["confidenceIntervals"],
-          ["schemaInfo"],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          endpoint: S.String,
-          host: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          method: S.String,
-          operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(35, __c4, 3))),
-        }),
-      ).annotate({ identifier: "OperationsBulkCreateResultItem" });
-    case 5:
-      return S.Array(__S(36, __c4, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(37, __c4, 5).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkCreateOperationsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3154,7 +3333,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "BulkDeleteLabelUsersRequest" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3172,7 +3351,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "BulkDeleteOperationLabelsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3186,7 +3365,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "BulkDeleteOperationsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -3194,7 +3373,7 @@ function __c8(j: number): any {
       });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3203,12 +3382,12 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "DiscoveryOperationsBulkEditRequestBodyValue" });
     case 1:
-      return S.Record(S.String, __S(72, __c9, 0));
+      return S.Record(S.String, __S(224, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(73, __c9, 1).pipe(T.HttpBody()),
+          body: __S(225, __c14, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -3226,28 +3405,28 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "DiscoveryOperationsBulkEditResultValue" });
     case 4:
-      return S.Record(S.String, __S(75, __c9, 3));
+      return S.Record(S.String, __S(227, __c14, 3));
     case 5:
       return S.suspend(() =>
-        __S(76, __c9, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(228, __c14, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPatchDiscoveryOperationsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(16, __c2, 0),
+          labels: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "OperationsLabelsBulkUpdateRequestManaged" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          managed: __S(80, __c10, 0),
-          selector: __S(25, __c3, 1),
-          user: __S(80, __c10, 0),
+          managed: __S(240, __c15, 0),
+          selector: __S(49, __c3, 1),
+          user: __S(240, __c15, 0),
         })
           .pipe(
             T.Http({
@@ -3260,13 +3439,13 @@ function __c10(j: number): any {
       ).annotate({ identifier: "BulkUpdateOperationLabelsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          hosts: __S(16, __c2, 0),
+          hosts: __S(32, __c2, 0),
         })
           .pipe(
             T.Http({
@@ -3286,7 +3465,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateExpressionTemplateFallthroughResponse" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3305,17 +3484,29 @@ function __c12(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOperationRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["thresholds"],
-          ["parameterSchemas"],
-          ["apiRouting"],
-          ["confidenceIntervals"],
-          ["schemaInfo"],
-        ]),
-      );
+      return S.Array(__S(288, __c18, 0));
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(S.NullOr(__S(289, __c18, 1))),
+          requestBody: S.optional(S.NullOr(__S(288, __c18, 0))),
+        }),
+      ).annotate({ identifier: "OperationsCreateResponseSchemasLearned" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          learned: S.optional(S.NullOr(__S(290, __c18, 2))),
+          uploaded: S.optional(S.NullOr(__S(290, __c18, 2))),
+        }),
+      ).annotate({ identifier: "OperationsCreateResponseSchemas" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
@@ -3323,43 +3514,21 @@ function __c12(j: number): any {
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           method: S.String,
           operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(97, __c12, 1))),
-          schemas: S.optional(S.NullOr(__S(107, __c13, 3))),
+          features: S.optional(S.NullOr(__S(111, __c6, 15))),
+          schemas: S.optional(S.NullOr(__S(291, __c18, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOperationResponse" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.Array(__S(104, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(S.NullOr(__S(105, __c13, 1))),
-          requestBody: S.optional(S.NullOr(__S(104, __c13, 0))),
-        }),
-      ).annotate({ identifier: "OperationsCreateResponseSchemasLearned" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          learned: S.optional(S.NullOr(__S(106, __c13, 2))),
-          uploaded: S.optional(S.NullOr(__S(106, __c13, 2))),
-        }),
-      ).annotate({ identifier: "OperationsCreateResponseSchemas" });
-  }
-}
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          managed: S.optional(__S(16, __c2, 0)),
-          user: S.optional(__S(16, __c2, 0)),
+          managed: S.optional(__S(32, __c2, 0)),
+          user: S.optional(__S(32, __c2, 0)),
         })
           .pipe(
             T.Http({
@@ -3372,7 +3541,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateOperationLabelRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3382,12 +3551,12 @@ function __c15(j: number): any {
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           method: S.String,
           operationId: S.String.pipe(T.Body("operation_id")),
-          labels: S.optional(S.NullOr(__S(449, __c56, 1))),
+          labels: S.optional(S.NullOr(__S(977, __c61, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOperationLabelResponse" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3414,28 +3583,28 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
-          locations: S.optional(S.NullOr(__S(16, __c2, 0))),
+          locations: S.optional(S.NullOr(__S(32, __c2, 0))),
           message: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UserSchemasCreateResponseUploadDetailsWarningsItem" });
     case 2:
-      return S.Array(__S(129, __c16, 1));
+      return S.Array(__S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(S.NullOr(__S(130, __c16, 2))),
+          warnings: S.optional(S.NullOr(__S(338, __c21, 2))),
         }),
       ).annotate({ identifier: "UserSchemasCreateResponseUploadDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          schema: __S(136, __c17, 0),
-          uploadDetails: S.optional(S.NullOr(__S(131, __c16, 3)).pipe(T.Body("upload_details"))),
+          schema: __S(352, __c22, 0),
+          uploadDetails: S.optional(S.NullOr(__S(339, __c21, 3)).pipe(T.Body("upload_details"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateUserSchemaResponse" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3450,7 +3619,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UserSchemasCreateResponseSchema" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3469,7 +3638,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteLabelUserRequest" });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3484,7 +3653,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteLabelUserResponse" });
   }
 }
-function __c20(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3503,7 +3672,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteOperationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3522,7 +3691,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteOperationLabelRequest" });
   }
 }
-function __c22(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,7 +3710,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteUserSchemaRequest" });
   }
 }
-function __c23(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3567,7 +3736,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "EditDiscoveryOperationResponse" });
   }
 }
-function __c24(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3580,24 +3749,33 @@ function __c24(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConfigurationRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic",
+      });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["name", "type"],
-          ["name", "type"],
-        ]),
-      );
+      return S.Union([__S(480, __c30, 0), __S(480, __c30, 0)]);
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(481, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authIdCharacteristics: __S(194, __c24, 2).pipe(T.Body("auth_id_characteristics")),
+          authIdCharacteristics: __S(482, __c30, 2).pipe(T.Body("auth_id_characteristics")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConfigurationResponse" });
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3610,19 +3788,13 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schemas: __S(208, __c26, 0),
+          schemas: __S(80, __c5, 0),
           timestamp: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDiscoveryResponse" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c27(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3644,7 +3816,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetLabelManagedRequest" });
   }
 }
-function __c28(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3660,7 +3832,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetLabelManagedResponse" });
   }
 }
-function __c29(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3682,14 +3854,14 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetLabelUserRequest" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          feature: S.optional(__S(248, __c31, 0).pipe(T.Query())),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
           withSchemas: S.optional(S.Boolean.pipe(T.Query("with_schemas"))),
         })
           .pipe(
@@ -3701,37 +3873,15 @@ function __c30(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOperationRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["thresholds"],
-          ["parameterSchemas"],
-          ["apiRouting"],
-          ["confidenceIntervals"],
-          ["schemaInfo"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          endpoint: S.String,
-          host: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          method: S.String,
-          operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(241, __c30, 1))),
-          schemas: S.optional(S.NullOr(__S(107, __c13, 3))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOperationResponse" });
   }
 }
-function __c31(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c32(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3750,7 +3900,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetOperationSchemaValidationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3761,7 +3911,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetOperationSchemaValidationResponse" });
   }
 }
-function __c34(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3779,7 +3929,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetSettingSchemaValidationRequest" });
   }
 }
-function __c35(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3799,7 +3949,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetUserSchemaRequest" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3814,7 +3964,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetUserSchemaResponse" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3823,8 +3973,8 @@ function __c37(j: number): any {
           diff: S.optional(S.Boolean.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           endpoint: S.optional(S.String.pipe(T.Query())),
-          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          method: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(32, __c2, 0).pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           origin: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -3851,7 +4001,7 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trafficStats: S.optional(S.NullOr(__S(297, __c37, 1)).pipe(T.Body("traffic_stats"))),
+          trafficStats: S.optional(S.NullOr(__S(673, __c42, 1)).pipe(T.Body("traffic_stats"))),
         }),
       ).annotate({ identifier: "DiscoveryOperationsListResultItemFeatures" });
     case 3:
@@ -3862,23 +4012,23 @@ function __c37(j: number): any {
           host: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           method: S.String,
-          origin: __S(248, __c31, 0),
+          origin: __S(576, __c36, 0),
           state: S.String,
-          features: S.optional(S.NullOr(__S(298, __c37, 2))),
+          features: S.optional(S.NullOr(__S(674, __c42, 2))),
         }),
       ).annotate({ identifier: "DiscoveryOperationsListResultItem" });
     case 4:
-      return S.Array(__S(299, __c37, 3));
+      return S.Array(__S(675, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(300, __c37, 4).pipe(T.EnvelopePayload()),
+          result: __S(676, __c42, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDiscoveryOperationsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3910,17 +4060,17 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "LabelsListResultItem" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(306, __c38, 2).pipe(T.EnvelopePayload()),
+          result: __S(690, __c43, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLabelsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3928,9 +4078,9 @@ function __c39(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           direction: S.optional(S.String.pipe(T.Query())),
           endpoint: S.optional(S.String.pipe(T.Query())),
-          feature: S.optional(__S(248, __c31, 0).pipe(T.Query())),
-          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          method: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(32, __c2, 0).pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
@@ -3940,47 +4090,17 @@ function __c39(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOperationsRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["thresholds"],
-          ["parameterSchemas"],
-          ["apiRouting"],
-          ["confidenceIntervals"],
-          ["schemaInfo"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          endpoint: S.String,
-          host: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          method: S.String,
-          operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(313, __c39, 1))),
-        }),
-      ).annotate({ identifier: "OperationsListResultItem" });
-    case 3:
-      return S.Array(__S(314, __c39, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(315, __c39, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          feature: S.optional(__S(248, __c31, 0).pipe(T.Query())),
-          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          includeSchemaKind: S.optional(__S(248, __c31, 0).pipe(T.Query("include_schema_kind"))),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          includeSchemaKind: S.optional(__S(576, __c36, 0).pipe(T.Query("include_schema_kind"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/api_gateway/schemas", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3988,13 +4108,13 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schemas: S.optional(S.NullOr(__S(208, __c26, 0))),
+          schemas: S.optional(S.NullOr(__S(80, __c5, 0))),
           timestamp: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemasResponse" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4016,23 +4136,23 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
-          hosts: __S(16, __c2, 0),
+          hosts: __S(32, __c2, 0),
           name: S.String,
           schemaId: S.String.pipe(T.Body("schema_id")),
         }),
       ).annotate({ identifier: "UserSchemasHostsListResultItem" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(737, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(330, __c41, 2).pipe(T.EnvelopePayload()),
+          result: __S(738, __c46, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemaHostsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4040,9 +4160,9 @@ function __c42(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           schemaId: S.String.pipe(T.Label("schema_id")),
           endpoint: S.optional(S.String.pipe(T.Query())),
-          feature: S.optional(__S(248, __c31, 0).pipe(T.Query())),
-          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          method: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(32, __c2, 0).pipe(T.Query())),
           operationStatus: S.optional(S.String.pipe(T.Query("operation_status"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
@@ -4057,24 +4177,19 @@ function __c42(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemaOperationsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["endpoint", "host", "lastUpdated", "method", "operationId", "features"],
-          ["endpoint", "host", "method"],
-        ]),
-      );
+      return S.Union([__S(128, __c8, 0), __S(144, __c9, 0)]);
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(753, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(338, __c42, 2).pipe(T.EnvelopePayload()),
+          result: __S(754, __c47, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemaOperationsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4091,17 +4206,17 @@ function __c43(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemasRequest" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(345, __c43, 1).pipe(T.EnvelopePayload()),
+          result: __S(769, __c48, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemasResponse" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4122,7 +4237,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "PatchLabelUserRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4134,7 +4249,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          settingsMultipleRequest: __S(360, __c45, 0).pipe(T.Body("settings_multiple_request")),
+          settingsMultipleRequest: __S(800, __c50, 0).pipe(T.Body("settings_multiple_request")),
         })
           .pipe(
             T.Http({
@@ -4153,7 +4268,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "PatchOperationSchemaValidationResponse" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4177,7 +4292,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "PatchSettingSchemaValidationRequest" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4197,54 +4312,30 @@ function __c47(j: number): any {
       ).annotate({ identifier: "PatchUserSchemaRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["name", "type"],
-          ["name", "type"],
-        ]),
-      );
-    case 1:
-      return S.Array(__S(384, __c48, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           normalize: S.optional(S.Boolean.pipe(T.Query())),
-          authIdCharacteristics: __S(385, __c48, 1).pipe(T.Body("auth_id_characteristics")),
+          authIdCharacteristics: __S(482, __c30, 2).pipe(T.Body("auth_id_characteristics")),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/api_gateway/configuration", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutConfigurationRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["name", "type"],
-          ["name", "type"],
-        ]),
-      );
-    case 4:
-      return S.Array(__S(387, __c48, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          authIdCharacteristics: __S(388, __c48, 4).pipe(T.Body("auth_id_characteristics")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutConfigurationResponse" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           name: S.String.pipe(T.Label()),
-          selector: __S(25, __c3, 1),
+          selector: __S(49, __c3, 1),
         })
           .pipe(
             T.Http({
@@ -4257,7 +4348,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "PutLabelManagedResourceOperationRequest" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4278,14 +4369,14 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PutLabelUserRequest" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           name: S.String.pipe(T.Label()),
-          selector: __S(25, __c3, 1),
+          selector: __S(49, __c3, 1),
         })
           .pipe(
             T.Http({
@@ -4298,7 +4389,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "PutLabelUserResourceOperationRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4318,7 +4409,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "PutOperationSchemaValidationRequest" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4342,15 +4433,15 @@ function __c53(j: number): any {
       ).annotate({ identifier: "PutSettingSchemaValidationRequest" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          managed: S.optional(__S(16, __c2, 0)),
-          user: S.optional(__S(16, __c2, 0)),
+          managed: S.optional(__S(32, __c2, 0)),
+          user: S.optional(__S(32, __c2, 0)),
         })
           .pipe(
             T.Http({
@@ -4363,7 +4454,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateOperationLabelRequest" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4374,12 +4465,12 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "LabelsUserBulkCreateRequestBodyItem" });
     case 1:
-      return S.Array(__S(440, __c55, 0));
+      return S.Array(__S(960, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(441, __c55, 1).pipe(T.HttpBody()),
+          body: __S(961, __c60, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/api_gateway/labels/user", code: 200 }),
@@ -4388,7 +4479,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "BulkCreateLabelUsersRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4402,15 +4493,15 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "LabelsUserBulkCreateResultItem" });
     case 1:
-      return S.Array(__S(448, __c56, 0));
+      return S.Array(__S(976, __c61, 0));
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(449, __c56, 1).pipe(T.EnvelopePayload()),
+          result: __S(977, __c61, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateLabelUsersResponse" });

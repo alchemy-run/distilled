@@ -445,8 +445,8 @@ export const createDirectoryService: API.OperationMethod<
   CreateDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<CreateDirectoryServiceRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<CreateDirectoryServiceResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateDirectoryServiceRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateDirectoryServiceResponse>,
   errors: [VpcServiceNameAlreadyExists, VpcTunnelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -463,8 +463,8 @@ export const deleteDirectoryService: API.OperationMethod<
   DeleteDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteDirectoryServiceRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteDirectoryServiceResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DeleteDirectoryServiceRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<DeleteDirectoryServiceResponse>,
   errors: [VpcServiceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -481,8 +481,8 @@ export const getDirectoryService: API.OperationMethod<
   GetDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetDirectoryServiceRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<GetDirectoryServiceResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetDirectoryServiceRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetDirectoryServiceResponse>,
   errors: [VpcServiceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -501,8 +501,8 @@ export const listDirectoryServices: API.PaginatedOperationMethod<
   DirectoryServicesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListDirectoryServicesRequest>,
-    output: __S(44, __c5, 4) as any as S.Schema<ListDirectoryServicesResponse>,
+    input: __S(96, __c6, 0) as any as S.Schema<ListDirectoryServicesRequest>,
+    output: __S(98, __c6, 2) as any as S.Schema<ListDirectoryServicesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -533,8 +533,8 @@ export const updateDirectoryService: API.OperationMethod<
   UpdateDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c6, 1) as any as S.Schema<UpdateDirectoryServiceRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<UpdateDirectoryServiceResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<UpdateDirectoryServiceRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<UpdateDirectoryServiceResponse>,
   errors: [VpcServiceNotFound, VpcServiceNameAlreadyExists, VpcTunnelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -547,26 +547,17 @@ export const updateDirectoryService: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4", "network"],
-          ["ipv6", "network"],
-          ["ipv4", "ipv6", "network"],
-          ["hostname", "resolverNetwork"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          host: __S(0, __c0, 0),
+          host: __S(50, __c3, 2),
           name: S.String,
           type: S.String,
           createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
           httpPort: S.optional(S.Number.pipe(T.Body("http_port"))),
           httpsPort: S.optional(S.Number.pipe(T.Body("https_port"))),
           serviceId: S.optional(S.String.pipe(T.Body("service_id"))),
-          tlsSettings: S.optional(__S(16, __c2, 0).pipe(T.Body("tls_settings"))),
+          tlsSettings: S.optional(__S(51, __c3, 3).pipe(T.Body("tls_settings"))),
           updatedAt: S.optional(S.String.pipe(T.Body("updated_at"))),
           appProtocol: S.optional(S.String.pipe(T.Body("app_protocol"))),
           tcpPort: S.optional(S.Number.pipe(T.Body("tcp_port"))),
@@ -580,40 +571,62 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDirectoryServiceRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4", "network"],
-          ["ipv6", "network"],
-          ["ipv4", "ipv6", "network"],
-          ["hostname", "resolverNetwork"],
-        ]),
-      );
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          host: __S(2, __c0, 2),
-          name: S.String,
-          type: S.String,
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
-          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
-          serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
-          tlsSettings: S.optional(S.NullOr(__S(8, __c1, 0)).pipe(T.Body("tls_settings"))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
-          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
-        }),
-      ).annotate({ identifier: "DirectoryServicesCreateResult" });
-    case 4:
-      return S.suspend(() =>
-        __S(3, __c0, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDirectoryServiceResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tunnelId: S.String.pipe(T.Body("tunnel_id")),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraIPv4HostNetwork" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: S.String,
+          network: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraIPv4Host" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ipv6: S.String,
+          network: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraIPv6Host" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: S.String,
+          ipv6: S.String,
+          network: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraDualStackHost" });
+    case 4:
+      return S.Array(S.String);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          tunnelId: S.String.pipe(T.Body("tunnel_id")),
+          resolverIps: S.optional(S.NullOr(__S(20, __c1, 4)).pipe(T.Body("resolver_ips"))),
+        }),
+      ).annotate({
+        identifier:
+          "DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          resolverNetwork: __S(21, __c1, 5).pipe(T.Body("resolver_network")),
+        }),
+      ).annotate({
+        identifier: "DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHost",
+      });
+    case 7:
+      return S.Union([__S(17, __c1, 1), __S(18, __c1, 2), __S(19, __c1, 3), __S(22, __c1, 6)]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           certVerificationMode: S.String.pipe(T.Body("cert_verification_mode")),
@@ -623,11 +636,53 @@ function __c1(j: number): any {
           clientCertificate: S.optional(S.NullOr(S.String).pipe(T.Body("client_certificate"))),
         }),
       ).annotate({ identifier: "DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          host: __S(23, __c1, 7),
+          name: S.String,
+          type: S.String,
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
+          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
+          serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
+          tlsSettings: S.optional(S.NullOr(__S(24, __c1, 8)).pipe(T.Body("tls_settings"))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
+          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateResult" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        __S(25, __c1, 9).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDirectoryServiceResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tunnelId: S.String.pipe(T.Body("tunnel_id")),
+          resolverIps: S.optional(__S(20, __c1, 4).pipe(T.Body("resolver_ips"))),
+        }),
+      ).annotate({
+        identifier: "DirectoryServicesCreateRequestHostInfraHostnameHostResolverNetwork",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          resolverNetwork: __S(48, __c3, 0).pipe(T.Body("resolver_network")),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraHostnameHost" });
+    case 2:
+      return S.Union([__S(17, __c1, 1), __S(18, __c1, 2), __S(19, __c1, 3), __S(49, __c3, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           certVerificationMode: S.String.pipe(T.Body("cert_verification_mode")),
@@ -637,7 +692,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DirectoryServicesCreateRequestTlsSettings" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -660,7 +715,7 @@ function __c3(j: number): any {
       });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -677,38 +732,9 @@ function __c4(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDirectoryServiceRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4", "network"],
-          ["ipv6", "network"],
-          ["ipv4", "ipv6", "network"],
-          ["hostname", "resolverNetwork"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          host: __S(33, __c4, 1),
-          name: S.String,
-          type: S.String,
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
-          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
-          serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
-          tlsSettings: S.optional(S.NullOr(__S(8, __c1, 0)).pipe(T.Body("tls_settings"))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
-          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
-        }),
-      ).annotate({ identifier: "DirectoryServicesGetResult" });
-    case 3:
-      return S.suspend(() =>
-        __S(34, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDirectoryServiceResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -728,64 +754,30 @@ function __c5(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDirectoryServicesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4", "network"],
-          ["ipv6", "network"],
-          ["ipv4", "ipv6", "network"],
-          ["hostname", "resolverNetwork"],
-        ]),
-      );
+      return S.Array(__S(25, __c1, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          host: __S(41, __c5, 1),
-          name: S.String,
-          type: S.String,
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
-          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
-          serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
-          tlsSettings: S.optional(S.NullOr(__S(8, __c1, 0)).pipe(T.Body("tls_settings"))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
-          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
-        }),
-      ).annotate({ identifier: "DirectoryServicesListResultItem" });
-    case 3:
-      return S.Array(__S(42, __c5, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(43, __c5, 3).pipe(T.EnvelopePayload()),
+          result: __S(97, __c6, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDirectoryServicesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4", "network"],
-          ["ipv6", "network"],
-          ["ipv4", "ipv6", "network"],
-          ["hostname", "resolverNetwork"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           serviceId: S.String.pipe(T.Label("service_id")),
-          host: __S(48, __c6, 0),
+          host: __S(50, __c3, 2),
           name: S.String,
           type: S.String,
           createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
           httpPort: S.optional(S.Number.pipe(T.Body("http_port"))),
           httpsPort: S.optional(S.Number.pipe(T.Body("https_port"))),
-          tlsSettings: S.optional(__S(16, __c2, 0).pipe(T.Body("tls_settings"))),
+          tlsSettings: S.optional(__S(51, __c3, 3).pipe(T.Body("tls_settings"))),
           updatedAt: S.optional(S.String.pipe(T.Body("updated_at"))),
           appProtocol: S.optional(S.String.pipe(T.Body("app_protocol"))),
           tcpPort: S.optional(S.Number.pipe(T.Body("tcp_port"))),
@@ -799,35 +791,6 @@ function __c6(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateDirectoryServiceRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ipv4", "network"],
-          ["ipv6", "network"],
-          ["ipv4", "ipv6", "network"],
-          ["hostname", "resolverNetwork"],
-        ]),
-      );
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          host: __S(50, __c6, 2),
-          name: S.String,
-          type: S.String,
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
-          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
-          serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
-          tlsSettings: S.optional(S.NullOr(__S(8, __c1, 0)).pipe(T.Body("tls_settings"))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
-          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
-        }),
-      ).annotate({ identifier: "DirectoryServicesUpdateResult" });
-    case 4:
-      return S.suspend(() =>
-        __S(51, __c6, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateDirectoryServiceResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

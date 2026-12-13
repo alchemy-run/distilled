@@ -2180,7 +2180,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "GetBuildsLogRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Union([S.String, S.Number]);
     case 2:
       return S.Array(__S(89, __c11, 1));
     case 3:

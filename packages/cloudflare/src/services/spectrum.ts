@@ -1074,8 +1074,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<CreateAppRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<CreateAppResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<CreateAppResponse>,
   errors: [SpectrumProtocolNotAvailable, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1092,8 +1092,8 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<DeleteAppResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DeleteAppResponse>,
   errors: [SpectrumAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1110,8 +1110,8 @@ export const getAnalyticAggregateCurrent: API.OperationMethod<
   GetAnalyticAggregateCurrentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetAnalyticAggregateCurrentRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<GetAnalyticAggregateCurrentResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetAnalyticAggregateCurrentRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<GetAnalyticAggregateCurrentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1128,8 +1128,8 @@ export const getAnalyticEventBytime: API.OperationMethod<
   GetAnalyticEventBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetAnalyticEventBytimeRequest>,
-  output: __S(60, __c7, 4) as any as S.Schema<GetAnalyticEventBytimeResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetAnalyticEventBytimeRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<GetAnalyticEventBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1146,8 +1146,8 @@ export const getAnalyticEventSummary: API.OperationMethod<
   GetAnalyticEventSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetAnalyticEventSummaryRequest>,
-  output: __S(76, __c9, 4) as any as S.Schema<GetAnalyticEventSummaryResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetAnalyticEventSummaryRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<GetAnalyticEventSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1164,8 +1164,8 @@ export const getApp: API.OperationMethod<
   GetAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<GetAppResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<GetAppResponse>,
   errors: [SpectrumAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1183,8 +1183,8 @@ export const listApps: API.PaginatedOperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c11, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<ListAppsResponse>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(228, __c14, 4) as any as S.Schema<ListAppsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1210,8 +1210,8 @@ export const listProtocols: API.OperationMethod<
   ListProtocolsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<ListProtocolsRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<ListProtocolsResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListProtocolsRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<ListProtocolsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1232,8 +1232,8 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10, __c1, 2) as any as S.Schema<UpdateAppRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<UpdateAppResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<UpdateAppResponse>,
   errors: [SpectrumAppNotFound, SpectrumProtocolNotAvailable, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1246,8 +1246,6 @@ export const updateApp: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -1255,52 +1253,40 @@ function __c0(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/spectrum/protocols", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListProtocolsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           name: S.String,
-          ports: __S(0, __c0, 0),
+          ports: __S(176, __c11, 0),
           transport: S.String,
         }),
       ).annotate({ identifier: "ListProtocolsResultItem" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
     case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
       return S.suspend(() =>
-        __S(3, __c0, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2, __c0, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListProtocolsResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["connectivity", "type"],
-            ["ips", "type"],
-          ],
-          { key: "type", values: ["dynamic", "static"] },
-        ),
-      );
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           appId: S.String.pipe(T.Label("app_id")),
-          dns: __S(24, __c3, 0),
+          dns: __S(48, __c3, 0),
           protocol: S.String,
           trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           argoSmartRouting: S.optional(S.Boolean.pipe(T.Body("argo_smart_routing"))),
-          edgeAlpnProtocols: S.optional(__S(32, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
-          edgeIps: S.optional(__S(8, __c1, 0).pipe(T.Body("edge_ips"))),
+          edgeAlpnProtocols: S.optional(__S(64, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
+          edgeIps: S.optional(__S(51, __c3, 3).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.Boolean.pipe(T.Body("ip_firewall"))),
-          originDirect: S.optional(__S(32, __c4, 0).pipe(T.Body("origin_direct"))),
-          originDns: S.optional(__S(25, __c3, 1).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(__S(9, __c1, 1).pipe(T.Body("origin_port"))),
+          originDirect: S.optional(__S(64, __c4, 0).pipe(T.Body("origin_direct"))),
+          originDns: S.optional(__S(52, __c3, 4).pipe(T.Body("origin_dns"))),
+          originPort: S.optional(__S(96, __c6, 0).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.String.pipe(T.Body("origin_worker_id"))),
           originWorkerName: S.optional(S.String.pipe(T.Body("origin_worker_name"))),
           originWorkerStatus: S.optional(S.String.pipe(T.Body("origin_worker_status"))),
@@ -1313,78 +1299,24 @@ function __c1(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAppRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "dns",
-            "modifiedOn",
-            "protocol",
-            "trafficType",
-            "argoSmartRouting",
-            "edgeAlpnProtocols",
-            "edgeIps",
-            "ipFirewall",
-            "originDirect",
-            "originDns",
-            "originPort",
-            "originWorkerId",
-            "originWorkerName",
-            "originWorkerStatus",
-            "proxyProtocol",
-            "tls",
-            "virtualNetworkId",
-          ],
-          [
-            "id",
-            "createdOn",
-            "dns",
-            "modifiedOn",
-            "protocol",
-            "originDirect",
-            "originWorkerId",
-            "originWorkerName",
-            "originWorkerStatus",
-            "trafficType",
-          ],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        __S(11, __c1, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateAppResponse" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["connectivity", "type"],
-            ["ips", "type"],
-          ],
-          { key: "type", values: ["dynamic", "static"] },
-        ),
-      );
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          dns: __S(24, __c3, 0),
+          dns: __S(48, __c3, 0),
           protocol: S.String,
           trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           argoSmartRouting: S.optional(S.Boolean.pipe(T.Body("argo_smart_routing"))),
-          edgeAlpnProtocols: S.optional(__S(32, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
-          edgeIps: S.optional(__S(16, __c2, 0).pipe(T.Body("edge_ips"))),
+          edgeAlpnProtocols: S.optional(__S(64, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
+          edgeIps: S.optional(__S(51, __c3, 3).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.Boolean.pipe(T.Body("ip_firewall"))),
-          originDirect: S.optional(__S(32, __c4, 0).pipe(T.Body("origin_direct"))),
-          originDns: S.optional(__S(25, __c3, 1).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(__S(17, __c2, 1).pipe(T.Body("origin_port"))),
+          originDirect: S.optional(__S(64, __c4, 0).pipe(T.Body("origin_direct"))),
+          originDns: S.optional(__S(52, __c3, 4).pipe(T.Body("origin_dns"))),
+          originPort: S.optional(__S(96, __c6, 0).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.String.pipe(T.Body("origin_worker_id"))),
           originWorkerName: S.optional(S.String.pipe(T.Body("origin_worker_name"))),
           originWorkerStatus: S.optional(S.String.pipe(T.Body("origin_worker_status"))),
@@ -1395,48 +1327,6 @@ function __c2(j: number): any {
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/spectrum/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "dns",
-            "modifiedOn",
-            "protocol",
-            "trafficType",
-            "argoSmartRouting",
-            "edgeAlpnProtocols",
-            "edgeIps",
-            "ipFirewall",
-            "originDirect",
-            "originDns",
-            "originPort",
-            "originWorkerId",
-            "originWorkerName",
-            "originWorkerStatus",
-            "proxyProtocol",
-            "tls",
-            "virtualNetworkId",
-          ],
-          [
-            "id",
-            "createdOn",
-            "dns",
-            "modifiedOn",
-            "protocol",
-            "originDirect",
-            "originWorkerId",
-            "originWorkerName",
-            "originWorkerStatus",
-            "trafficType",
-          ],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        __S(19, __c2, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAppResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1449,6 +1339,22 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "AppsCreateRequestDns" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          connectivity: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppsCreateRequestEdgeIpsDynamic" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ips: S.optional(__S(64, __c4, 0)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppsCreateRequestEdgeIpsStatic" });
+    case 3:
+      return S.Union([__S(49, __c3, 1), __S(50, __c3, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -1465,6 +1371,94 @@ function __c4(j: number): any {
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(102, __c6, 6), __S(103, __c6, 7)]);
+    case 1:
+      return S.suspend(() =>
+        __S(80, __c5, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigDns" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          connectivity: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamic" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ips: S.optional(S.NullOr(__S(64, __c4, 0))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigEdgeIpsStatic" });
+    case 4:
+      return S.Union([__S(98, __c6, 2), __S(99, __c6, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          ttl: S.optional(S.NullOr(S.Number)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigOriginDns" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          dns: __S(97, __c6, 1),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          protocol: S.String,
+          trafficType: S.String.pipe(T.Body("traffic_type")),
+          argoSmartRouting: S.optional(S.NullOr(S.Boolean).pipe(T.Body("argo_smart_routing"))),
+          edgeAlpnProtocols: S.optional(
+            S.NullOr(__S(64, __c4, 0)).pipe(T.Body("edge_alpn_protocols")),
+          ),
+          edgeIps: S.optional(S.NullOr(__S(100, __c6, 4)).pipe(T.Body("edge_ips"))),
+          ipFirewall: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ip_firewall"))),
+          originDirect: S.optional(S.NullOr(__S(64, __c4, 0)).pipe(T.Body("origin_direct"))),
+          originDns: S.optional(S.NullOr(__S(101, __c6, 5)).pipe(T.Body("origin_dns"))),
+          originPort: S.optional(S.NullOr(__S(96, __c6, 0)).pipe(T.Body("origin_port"))),
+          originWorkerId: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_id"))),
+          originWorkerName: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_name"))),
+          originWorkerStatus: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_status"))),
+          proxyProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("proxy_protocol"))),
+          tls: S.optional(S.NullOr(S.String)),
+          virtualNetworkId: S.optional(S.NullOr(S.String).pipe(T.Body("virtual_network_id"))),
+        }),
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          dns: __S(97, __c6, 1),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          protocol: S.String,
+          originDirect: S.optional(S.NullOr(__S(64, __c4, 0)).pipe(T.Body("origin_direct"))),
+          originWorkerId: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_id"))),
+          originWorkerName: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_name"))),
+          originWorkerStatus: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_status"))),
+          trafficType: S.optional(S.NullOr(S.String).pipe(T.Body("traffic_type"))),
+        }),
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigPaygoAppConfig" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1485,7 +1479,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteAppResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1514,25 +1508,25 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsAggregatesCurrentsGetResultItem" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
-        __S(50, __c6, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(130, __c8, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticAggregateCurrentResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           timeDelta: S.String.pipe(T.Query("time_delta")),
-          dimensions: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          dimensions: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
-          metrics: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          metrics: S.optional(__S(160, __c10, 0).pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          sort: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -1544,65 +1538,73 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticEventBytimeRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          dimensions: S.optional(S.NullOr(__S(32, __c4, 0))),
-          metrics: S.optional(S.NullOr(__S(57, __c7, 1))),
-        }),
-      ).annotate({ identifier: "AnalyticsEventsBytimesGetResponseDataItem" });
-    case 3:
-      return S.Array(__S(58, __c7, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(59, __c7, 3),
-          dataLag: S.Number.pipe(T.Body("data_lag")),
-          max: __S(65, __c8, 1),
-          min: __S(65, __c8, 1),
-          query: __S(66, __c8, 2),
-          rows: S.Number,
-          totals: __S(65, __c8, 1),
-          timeIntervals: S.optional(S.NullOr(__S(67, __c8, 3)).pipe(T.Body("time_intervals"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnalyticEventBytimeResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Record(S.String, S.Number);
+      return S.Array(__S(176, __c11, 0));
     case 2:
+      return S.Union([__S(176, __c11, 0), __S(161, __c10, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(S.NullOr(__S(64, __c8, 0))),
+          dimensions: S.optional(S.NullOr(__S(64, __c4, 0))),
+          metrics: S.optional(S.NullOr(__S(162, __c10, 2))),
+        }),
+      ).annotate({ identifier: "AnalyticsEventsBytimesGetResponseDataItem" });
+    case 4:
+      return S.Array(__S(163, __c10, 3));
+    case 5:
+      return S.Record(S.String, S.Number);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.optional(S.NullOr(__S(160, __c10, 0))),
           filters: S.optional(S.NullOr(S.String)),
           limit: S.optional(S.NullOr(S.Number)),
-          metrics: S.optional(S.NullOr(__S(64, __c8, 0))),
+          metrics: S.optional(S.NullOr(__S(160, __c10, 0))),
           since: S.optional(S.NullOr(S.String)),
-          sort: S.optional(S.NullOr(__S(32, __c4, 0))),
+          sort: S.optional(S.NullOr(__S(64, __c4, 0))),
           until: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnalyticsEventsBytimesGetResponseQuery" });
-    case 3:
-      return S.Array(__S(32, __c4, 0));
+    case 7:
+      return S.Array(__S(64, __c4, 0));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(164, __c10, 4),
+          dataLag: S.Number.pipe(T.Body("data_lag")),
+          max: __S(165, __c10, 5),
+          min: __S(165, __c10, 5),
+          query: __S(166, __c10, 6),
+          rows: S.Number,
+          totals: __S(165, __c10, 5),
+          timeIntervals: S.optional(S.NullOr(__S(167, __c10, 7)).pipe(T.Body("time_intervals"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAnalyticEventBytimeResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          dimensions: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          dimensions: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
-          metrics: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          metrics: S.optional(__S(160, __c10, 0).pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          sort: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -1614,33 +1616,9 @@ function __c9(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticEventSummaryRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          dimensions: S.optional(S.NullOr(__S(32, __c4, 0))),
-          metrics: S.optional(S.NullOr(__S(73, __c9, 1))),
-        }),
-      ).annotate({ identifier: "AnalyticsEventsSummariesGetResponseDataItem" });
-    case 3:
-      return S.Array(__S(74, __c9, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(75, __c9, 3),
-          dataLag: S.Number.pipe(T.Body("data_lag")),
-          max: __S(65, __c8, 1),
-          min: __S(65, __c8, 1),
-          query: __S(66, __c8, 2),
-          rows: S.Number,
-          totals: __S(65, __c8, 1),
-          timeIntervals: S.optional(S.NullOr(__S(67, __c8, 3)).pipe(T.Body("time_intervals"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnalyticEventSummaryResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1653,51 +1631,9 @@ function __c10(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAppRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "id",
-            "createdOn",
-            "dns",
-            "modifiedOn",
-            "protocol",
-            "trafficType",
-            "argoSmartRouting",
-            "edgeAlpnProtocols",
-            "edgeIps",
-            "ipFirewall",
-            "originDirect",
-            "originDns",
-            "originPort",
-            "originWorkerId",
-            "originWorkerName",
-            "originWorkerStatus",
-            "proxyProtocol",
-            "tls",
-            "virtualNetworkId",
-          ],
-          [
-            "id",
-            "createdOn",
-            "dns",
-            "modifiedOn",
-            "protocol",
-            "originDirect",
-            "originWorkerId",
-            "originWorkerName",
-            "originWorkerStatus",
-            "trafficType",
-          ],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(81, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAppResponse" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1712,11 +1648,15 @@ function __c11(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Array(__S(102, __c6, 6));
     case 2:
+      return S.Array(__S(103, __c6, 7));
+    case 3:
+      return S.Union([__S(225, __c14, 1), __S(226, __c14, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(89, __c11, 1).pipe(T.EnvelopePayload()),
+          result: __S(227, __c14, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsResponse" });

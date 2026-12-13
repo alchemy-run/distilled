@@ -681,7 +681,7 @@ export const getV2Query: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<GetV2QueryRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<GetV2QueryResponse>,
+  output: __S(71, __c8, 7) as any as S.Schema<GetV2QueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -995,15 +995,39 @@ function __c8(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetV2QueryRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [],
-          ["created", "parameters", "queryId", "queryTag", "scan", "updated"],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
-        __S(65, __c8, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          pattern: S.String,
+        }),
+      ).annotate({ identifier: "V2QueriesGetResultCase0ItemParametersStringMatchesItem" });
+    case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          stringMatches: __S(66, __c8, 2).pipe(T.Body("string_matches")),
+          maxTime: S.optional(S.NullOr(S.String).pipe(T.Body("max_time"))),
+          minTime: S.optional(S.NullOr(S.String).pipe(T.Body("min_time"))),
+        }),
+      ).annotate({ identifier: "V2QueriesGetResultCase0ItemParameters" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.String,
+          parameters: __S(67, __c8, 3),
+          queryId: S.Number.pipe(T.Body("query_id")),
+          queryTag: S.String.pipe(T.Body("query_tag")),
+          scan: S.Boolean,
+          updated: S.String,
+        }),
+      ).annotate({ identifier: "V2QueriesGetResultCase0Item" });
+    case 5:
+      return S.Array(__S(68, __c8, 4));
+    case 6:
+      return S.Union([__S(69, __c8, 5), __S(68, __c8, 4)]);
+    case 7:
+      return S.suspend(() =>
+        __S(70, __c8, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetV2QueryResponse" });
   }
 }

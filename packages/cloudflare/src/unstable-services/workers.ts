@@ -6312,8 +6312,8 @@ export const createBetaWorker: API.OperationMethod<
   CreateBetaWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c7, 2) as any as S.Schema<CreateBetaWorkerRequest>,
-  output: __S(229, __c7, 5) as any as S.Schema<CreateBetaWorkerResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateBetaWorkerRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<CreateBetaWorkerResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6333,8 +6333,8 @@ export const createBetaWorkerVersion: API.OperationMethod<
   CreateBetaWorkerVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(396, __c12, 12) as any as S.Schema<CreateBetaWorkerVersionRequest>,
-  output: __S(406, __c12, 22) as any as S.Schema<CreateBetaWorkerVersionResponse>,
+  input: __S(452, __c14, 4) as any as S.Schema<CreateBetaWorkerVersionRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateBetaWorkerVersionResponse>,
   errors: [WorkerNotFound, UnknownWorkerEntrypoint],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6351,7 +6351,7 @@ export const deleteBetaWorker: API.OperationMethod<
   DeleteBetaWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteBetaWorkerRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteBetaWorkerRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<DeleteBetaWorkerResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -6372,7 +6372,7 @@ export const deleteBetaWorkerVersion: API.OperationMethod<
   DeleteBetaWorkerVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteBetaWorkerVersionRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteBetaWorkerVersionRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<DeleteBetaWorkerVersionResponse>,
   errors: [WorkerNotFound, WorkerVersionNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -6390,8 +6390,8 @@ export const getBetaWorker: API.OperationMethod<
   GetBetaWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetBetaWorkerRequest>,
-  output: __S(515, __c16, 3) as any as S.Schema<GetBetaWorkerResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetBetaWorkerRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GetBetaWorkerResponse>,
   errors: [WorkerNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6409,7 +6409,7 @@ export const getBetaWorkerVersion: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetBetaWorkerVersionRequest>,
-  output: __S(10, __c0, 10) as any as S.Schema<GetBetaWorkerVersionResponse>,
+  output: __S(480, __c15, 0) as any as S.Schema<GetBetaWorkerVersionResponse>,
   errors: [WorkerNotFound, WorkerVersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6429,7 +6429,7 @@ export const listBetaWorkers: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(32, __c1, 0) as any as S.Schema<ListBetaWorkersRequest>,
-    output: __S(37, __c1, 5) as any as S.Schema<ListBetaWorkersResponse>,
+    output: __S(35, __c1, 3) as any as S.Schema<ListBetaWorkersResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6458,7 +6458,7 @@ export const listBetaWorkerVersions: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c2, 0) as any as S.Schema<ListBetaWorkerVersionsRequest>,
-    output: __S(76, __c2, 12) as any as S.Schema<ListBetaWorkerVersionsResponse>,
+    output: __S(67, __c2, 3) as any as S.Schema<ListBetaWorkerVersionsResponse>,
     errors: [WorkerNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6484,8 +6484,8 @@ export const patchBetaWorker: API.OperationMethod<
   PatchBetaWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<PatchBetaWorkerRequest>,
-  output: __S(101, __c3, 5) as any as S.Schema<PatchBetaWorkerResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<PatchBetaWorkerRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<PatchBetaWorkerResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6502,8 +6502,8 @@ export const updateBetaWorker: API.OperationMethod<
   UpdateBetaWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c4, 2) as any as S.Schema<UpdateBetaWorkerRequest>,
-  output: __S(133, __c4, 5) as any as S.Schema<UpdateBetaWorkerResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<UpdateBetaWorkerRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<UpdateBetaWorkerResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6532,249 +6532,6 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBetaWorkerVersionRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
-          htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
-          notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("run_worker_first"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersVersionsGetResponseAssetsConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.NullOr(__S(2, __c0, 2))),
-          jwt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BetaWorkersVersionsGetResponseAssets" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["name", "type"],
-            ["instanceName", "name", "type", "namespace"],
-            ["name", "namespace", "type"],
-            ["name", "namespace", "type"],
-            ["dataset", "name", "type"],
-            ["name", "namespace", "type"],
-            ["name", "type"],
-            ["name", "type"],
-            ["databaseId", "name", "type", "id"],
-            ["name", "part", "type"],
-            ["name", "namespace", "type", "outbound"],
-            [
-              "name",
-              "type",
-              "className",
-              "dispatchNamespace",
-              "environment",
-              "namespaceId",
-              "scriptName",
-            ],
-            ["id", "name", "type"],
-            ["name", "type", "oldName", "versionId"],
-            ["name", "type"],
-            ["json", "name", "type"],
-            ["name", "namespaceId", "type"],
-            ["name", "type"],
-            ["certificateId", "name", "type"],
-            ["name", "text", "type"],
-            ["name", "pipeline", "type"],
-            ["name", "stream", "type"],
-            ["name", "queueName", "type"],
-            ["name", "namespaceId", "simple", "type"],
-            ["bucketName", "name", "type", "jurisdiction"],
-            ["name", "text", "type"],
-            [
-              "name",
-              "type",
-              "allowedDestinationAddresses",
-              "allowedSenderAddresses",
-              "destinationAddress",
-            ],
-            ["name", "service", "type", "entrypoint", "environment", "props"],
-            ["name", "part", "type"],
-            ["indexName", "name", "type"],
-            ["name", "type"],
-            ["name", "secretName", "storeId", "type"],
-            ["appId", "name", "type"],
-            ["algorithm", "format", "name", "type", "usages", "keyBase64", "keyJwk"],
-            ["name", "type", "workflowName", "className", "scriptName"],
-            ["name", "part", "type"],
-            ["name", "serviceId", "type"],
-            ["name", "type", "identity", "networkId", "tunnelId"],
-            ["name", "type"],
-          ],
-          {
-            key: "type",
-            values: [
-              "ai",
-              "ai_search",
-              "ai_search_namespace",
-              "messaging",
-              "analytics_engine",
-              "artifacts",
-              "assets",
-              "browser",
-              "d1",
-              "data_blob",
-              "dispatch_namespace",
-              "durable_object_namespace",
-              "hyperdrive",
-              "inherit",
-              "images",
-              "json",
-              "kv_namespace",
-              "media",
-              "mtls_certificate",
-              "plain_text",
-              "pipelines",
-              "k2",
-              "queue",
-              "ratelimit",
-              "r2_bucket",
-              "secret_text",
-              "send_email",
-              "service",
-              "text_blob",
-              "vectorize",
-              "version_metadata",
-              "secrets_store_secret",
-              "flagship",
-              "secret_key",
-              "workflow",
-              "wasm_module",
-              "vpc_service",
-              "vpc_network",
-              "worker_loader",
-            ],
-          },
-          [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { json: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { props: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-          ],
-        ),
-      );
-    case 5:
-      return S.Array(__S(4, __c0, 4));
-    case 6:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["type", "cache", "state"],
-          ["storage", "type", "container", "state"],
-          ["state", "type"],
-          ["renamedTo", "state", "type"],
-          ["state", "transferredTo", "type"],
-          ["state", "storage", "transferFrom", "type", "container"],
-        ]),
-      );
-    case 7:
-      return S.Record(S.String, __S(6, __c0, 6));
-    case 8:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "deletedClasses",
-            "newClasses",
-            "newSqliteClasses",
-            "newTag",
-            "oldTag",
-            "renamedClasses",
-            "transferredClasses",
-          ],
-          ["newTag", "oldTag", "steps"],
-        ]),
-      );
-    case 9:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          number: S.Number,
-          urls: __S(320, __c10, 0),
-          annotations: S.optional(S.NullOr(__S(421, __c13, 5))),
-          assets: S.optional(S.NullOr(__S(3, __c0, 3))),
-          authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
-          authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(5, __c0, 5))),
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          containers: S.optional(S.NullOr(__S(423, __c13, 7))),
-          env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          exports: S.optional(S.NullOr(__S(7, __c0, 7))),
-          exportsReconciliation: S.optional(
-            S.NullOr(__S(434, __c13, 18)).pipe(T.Body("exports_reconciliation")),
-          ),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
-          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(8, __c0, 8))),
-          modules: S.optional(S.NullOr(__S(418, __c13, 2))),
-          packageDependencies: S.optional(
-            S.NullOr(__S(420, __c13, 4)).pipe(T.Body("package_dependencies")),
-          ),
-          placement: S.optional(S.NullOr(__S(9, __c0, 9))),
-          source: S.optional(S.NullOr(S.String)),
-          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBetaWorkerVersionResponse" });
   }
 }
 function __c1(j: number): any {
@@ -6792,55 +6549,30 @@ function __c1(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBetaWorkersRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(358, __c11, 6))),
-          placement: S.optional(S.NullOr(__S(33, __c1, 1))),
-          tailConsumers: S.optional(S.NullOr(__S(353, __c11, 1)).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersListResultItemPreviewsBaseConfig" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(358, __c11, 6),
-          references: __S(367, __c11, 15),
-          subdomain: __S(368, __c11, 16),
+          observability: __S(356, __c11, 4),
+          references: __S(365, __c11, 13),
+          subdomain: __S(366, __c11, 14),
           tags: __S(320, __c10, 0),
-          tailConsumers: __S(353, __c11, 1).pipe(T.Body("tail_consumers")),
+          tailConsumers: __S(335, __c10, 15).pipe(T.Body("tail_consumers")),
           updatedOn: S.String.pipe(T.Body("updated_on")),
           deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
           previewsBaseConfig: S.optional(
-            S.NullOr(__S(34, __c1, 2)).pipe(T.Body("previews_base_config")),
+            S.NullOr(__S(367, __c11, 15)).pipe(T.Body("previews_base_config")),
           ),
         }),
       ).annotate({ identifier: "BetaWorkersListResultItem" });
-    case 4:
-      return S.Array(__S(35, __c1, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(36, __c1, 4).pipe(T.EnvelopePayload()),
+          result: __S(34, __c1, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBetaWorkersResponse" });
@@ -6866,254 +6598,48 @@ function __c2(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBetaWorkerVersionsRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
-          htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
-          notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(S.NullOr(__S(65, __c2, 1)).pipe(T.Body("run_worker_first"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersVersionsListResultItemAssetsConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.NullOr(__S(66, __c2, 2))),
-          jwt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BetaWorkersVersionsListResultItemAssets" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["name", "type"],
-            ["instanceName", "name", "type", "namespace"],
-            ["name", "namespace", "type"],
-            ["name", "namespace", "type"],
-            ["dataset", "name", "type"],
-            ["name", "namespace", "type"],
-            ["name", "type"],
-            ["name", "type"],
-            ["databaseId", "name", "type", "id"],
-            ["name", "part", "type"],
-            ["name", "namespace", "type", "outbound"],
-            [
-              "name",
-              "type",
-              "className",
-              "dispatchNamespace",
-              "environment",
-              "namespaceId",
-              "scriptName",
-            ],
-            ["id", "name", "type"],
-            ["name", "type", "oldName", "versionId"],
-            ["name", "type"],
-            ["json", "name", "type"],
-            ["name", "namespaceId", "type"],
-            ["name", "type"],
-            ["certificateId", "name", "type"],
-            ["name", "text", "type"],
-            ["name", "pipeline", "type"],
-            ["name", "stream", "type"],
-            ["name", "queueName", "type"],
-            ["name", "namespaceId", "simple", "type"],
-            ["bucketName", "name", "type", "jurisdiction"],
-            ["name", "text", "type"],
-            [
-              "name",
-              "type",
-              "allowedDestinationAddresses",
-              "allowedSenderAddresses",
-              "destinationAddress",
-            ],
-            ["name", "service", "type", "entrypoint", "environment", "props"],
-            ["name", "part", "type"],
-            ["indexName", "name", "type"],
-            ["name", "type"],
-            ["name", "secretName", "storeId", "type"],
-            ["appId", "name", "type"],
-            ["algorithm", "format", "name", "type", "usages", "keyBase64", "keyJwk"],
-            ["name", "type", "workflowName", "className", "scriptName"],
-            ["name", "part", "type"],
-            ["name", "serviceId", "type"],
-            ["name", "type", "identity", "networkId", "tunnelId"],
-            ["name", "type"],
-          ],
-          {
-            key: "type",
-            values: [
-              "ai",
-              "ai_search",
-              "ai_search_namespace",
-              "messaging",
-              "analytics_engine",
-              "artifacts",
-              "assets",
-              "browser",
-              "d1",
-              "data_blob",
-              "dispatch_namespace",
-              "durable_object_namespace",
-              "hyperdrive",
-              "inherit",
-              "images",
-              "json",
-              "kv_namespace",
-              "media",
-              "mtls_certificate",
-              "plain_text",
-              "pipelines",
-              "k2",
-              "queue",
-              "ratelimit",
-              "r2_bucket",
-              "secret_text",
-              "send_email",
-              "service",
-              "text_blob",
-              "vectorize",
-              "version_metadata",
-              "secrets_store_secret",
-              "flagship",
-              "secret_key",
-              "workflow",
-              "wasm_module",
-              "vpc_service",
-              "vpc_network",
-              "worker_loader",
-            ],
-          },
-          [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { json: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { props: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-          ],
-        ),
-      );
-    case 5:
-      return S.Array(__S(68, __c2, 4));
-    case 6:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["type", "cache", "state"],
-          ["storage", "type", "container", "state"],
-          ["state", "type"],
-          ["renamedTo", "state", "type"],
-          ["state", "transferredTo", "type"],
-          ["state", "storage", "transferFrom", "type", "container"],
-        ]),
-      );
-    case 7:
-      return S.Record(S.String, __S(70, __c2, 6));
-    case 8:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "deletedClasses",
-            "newClasses",
-            "newSqliteClasses",
-            "newTag",
-            "oldTag",
-            "renamedClasses",
-            "transferredClasses",
-          ],
-          ["newTag", "oldTag", "steps"],
-        ]),
-      );
-    case 9:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           number: S.Number,
           urls: __S(320, __c10, 0),
-          annotations: S.optional(S.NullOr(__S(421, __c13, 5))),
-          assets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          annotations: S.optional(S.NullOr(__S(539, __c16, 27))),
+          assets: S.optional(S.NullOr(__S(541, __c16, 29))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(69, __c2, 5))),
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(558, __c17, 14))),
+          cacheOptions: S.optional(S.NullOr(__S(336, __c10, 16)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(320, __c10, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(423, __c13, 7))),
+          containers: S.optional(S.NullOr(__S(560, __c17, 16))),
           env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          exports: S.optional(S.NullOr(__S(71, __c2, 7))),
+          exports: S.optional(S.NullOr(__S(565, __c17, 21))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(434, __c13, 18)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
+          limits: S.optional(S.NullOr(__S(337, __c10, 17))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(72, __c2, 8))),
-          modules: S.optional(S.NullOr(__S(418, __c13, 2))),
+          migrations: S.optional(S.NullOr(__S(585, __c18, 9))),
+          modules: S.optional(S.NullOr(__S(536, __c16, 24))),
           packageDependencies: S.optional(
-            S.NullOr(__S(420, __c13, 4)).pipe(T.Body("package_dependencies")),
+            S.NullOr(__S(538, __c16, 26)).pipe(T.Body("package_dependencies")),
           ),
-          placement: S.optional(S.NullOr(__S(73, __c2, 9))),
+          placement: S.optional(S.NullOr(__S(333, __c10, 13))),
           source: S.optional(S.NullOr(S.String)),
           startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsListResultItem" });
-    case 11:
-      return S.Array(__S(74, __c2, 10));
-    case 12:
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(75, __c2, 11).pipe(T.EnvelopePayload()),
+          result: __S(66, __c2, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBetaWorkerVersionsResponse" });
@@ -7122,31 +6648,6 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("cache_options"))),
-          env: S.optional(__S(322, __c10, 2)),
-          limits: S.optional(__S(289, __c9, 1)),
-          logpush: S.optional(S.Boolean),
-          observability: S.optional(__S(260, __c8, 4)),
-          placement: S.optional(__S(96, __c3, 0)),
-          tailConsumers: S.optional(__S(353, __c11, 1).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersEditRequestPreviewsBaseConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -7154,10 +6655,10 @@ function __c3(j: number): any {
           logpush: S.Boolean,
           name: S.String,
           observability: __S(260, __c8, 4),
-          subdomain: __S(261, __c8, 5),
+          subdomain: __S(262, __c8, 6),
           tags: __S(320, __c10, 0),
-          tailConsumers: __S(353, __c11, 1).pipe(T.Body("tail_consumers")),
-          previewsBaseConfig: S.optional(__S(97, __c3, 1).pipe(T.Body("previews_base_config"))),
+          tailConsumers: __S(335, __c10, 15).pipe(T.Body("tail_consumers")),
+          previewsBaseConfig: S.optional(__S(261, __c8, 5).pipe(T.Body("previews_base_config"))),
         })
           .pipe(
             T.Http({
@@ -7168,80 +6669,11 @@ function __c3(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchBetaWorkerRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(358, __c11, 6))),
-          placement: S.optional(S.NullOr(__S(99, __c3, 3))),
-          tailConsumers: S.optional(S.NullOr(__S(353, __c11, 1)).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersEditResponsePreviewsBaseConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(358, __c11, 6),
-          references: __S(367, __c11, 15),
-          subdomain: __S(368, __c11, 16),
-          tags: __S(320, __c10, 0),
-          tailConsumers: __S(353, __c11, 1).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          previewsBaseConfig: S.optional(
-            S.NullOr(__S(100, __c3, 4)).pipe(T.Body("previews_base_config")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchBetaWorkerResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("cache_options"))),
-          env: S.optional(__S(322, __c10, 2)),
-          limits: S.optional(__S(289, __c9, 1)),
-          logpush: S.optional(S.Boolean),
-          observability: S.optional(__S(260, __c8, 4)),
-          placement: S.optional(__S(128, __c4, 0)),
-          tailConsumers: S.optional(__S(353, __c11, 1).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersUpdateRequestPreviewsBaseConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -7249,10 +6681,10 @@ function __c4(j: number): any {
           name: S.String,
           logpush: S.optional(S.Boolean),
           observability: S.optional(__S(260, __c8, 4)),
-          previewsBaseConfig: S.optional(__S(129, __c4, 1).pipe(T.Body("previews_base_config"))),
-          subdomain: S.optional(__S(261, __c8, 5)),
+          previewsBaseConfig: S.optional(__S(261, __c8, 5).pipe(T.Body("previews_base_config"))),
+          subdomain: S.optional(__S(262, __c8, 6)),
           tags: S.optional(__S(320, __c10, 0)),
-          tailConsumers: S.optional(__S(353, __c11, 1).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(__S(335, __c10, 15).pipe(T.Body("tail_consumers"))),
         })
           .pipe(
             T.Http({
@@ -7263,50 +6695,6 @@ function __c4(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateBetaWorkerRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(358, __c11, 6))),
-          placement: S.optional(S.NullOr(__S(131, __c4, 3))),
-          tailConsumers: S.optional(S.NullOr(__S(353, __c11, 1)).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersUpdateResponsePreviewsBaseConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(358, __c11, 6),
-          references: __S(367, __c11, 15),
-          subdomain: __S(368, __c11, 16),
-          tags: __S(320, __c10, 0),
-          tailConsumers: __S(353, __c11, 1).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          previewsBaseConfig: S.optional(
-            S.NullOr(__S(132, __c4, 4)).pipe(T.Body("previews_base_config")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateBetaWorkerResponse" });
   }
 }
 function __c5(j: number): any {
@@ -7344,91 +6732,22 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("cache_options"))),
-          env: S.optional(__S(322, __c10, 2)),
-          limits: S.optional(__S(289, __c9, 1)),
-          logpush: S.optional(S.Boolean),
-          observability: S.optional(__S(260, __c8, 4)),
-          placement: S.optional(__S(224, __c7, 0)),
-          tailConsumers: S.optional(__S(353, __c11, 1).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
           logpush: S.optional(S.Boolean),
           observability: S.optional(__S(260, __c8, 4)),
-          previewsBaseConfig: S.optional(__S(225, __c7, 1).pipe(T.Body("previews_base_config"))),
-          subdomain: S.optional(__S(261, __c8, 5)),
+          previewsBaseConfig: S.optional(__S(261, __c8, 5).pipe(T.Body("previews_base_config"))),
+          subdomain: S.optional(__S(262, __c8, 6)),
           tags: S.optional(__S(320, __c10, 0)),
-          tailConsumers: S.optional(__S(353, __c11, 1).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(__S(335, __c10, 15).pipe(T.Body("tail_consumers"))),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/workers/workers", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBetaWorkerRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(358, __c11, 6))),
-          placement: S.optional(S.NullOr(__S(227, __c7, 3))),
-          tailConsumers: S.optional(S.NullOr(__S(353, __c11, 1)).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersCreateResponsePreviewsBaseConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(358, __c11, 6),
-          references: __S(367, __c11, 15),
-          subdomain: __S(368, __c11, 16),
-          tags: __S(320, __c10, 0),
-          tailConsumers: __S(353, __c11, 1).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          previewsBaseConfig: S.optional(
-            S.NullOr(__S(228, __c7, 4)).pipe(T.Body("previews_base_config")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBetaWorkerResponse" });
   }
 }
 function __c8(j: number): any {
@@ -7482,6 +6801,18 @@ function __c8(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          cacheOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("cache_options"))),
+          env: S.optional(__S(322, __c10, 2)),
+          limits: S.optional(__S(289, __c9, 1)),
+          logpush: S.optional(S.Boolean),
+          observability: S.optional(__S(260, __c8, 4)),
+          placement: S.optional(__S(333, __c10, 13)),
+          tailConsumers: S.optional(__S(335, __c10, 15).pipe(T.Body("tail_consumers"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.optional(S.Boolean),
           previewUrlSuffix: S.optional(S.String.pipe(T.Body("preview_url_suffix"))),
           previewsEnabled: S.optional(S.Boolean.pipe(T.Body("previews_enabled"))),
@@ -7523,11 +6854,86 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementMode" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementRegion" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementHostname" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementHost" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          region: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementCase4" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementCase5" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementCase6" });
+    case 10:
+      return S.Union([__S(324, __c10, 4), __S(325, __c10, 5), __S(326, __c10, 6)]);
+    case 11:
+      return S.Array(__S(330, __c10, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          target: __S(331, __c10, 11),
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigPlacementCase7" });
+    case 13:
+      return S.Union([
+        __S(323, __c10, 3),
+        __S(324, __c10, 4),
+        __S(325, __c10, 5),
+        __S(326, __c10, 6),
+        __S(327, __c10, 7),
+        __S(328, __c10, 8),
+        __S(329, __c10, 9),
+        __S(332, __c10, 12),
+      ]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigTailConsumersItem" });
+    case 15:
+      return S.Array(__S(334, __c10, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.Boolean,
           crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponsePreviewsBaseConfigCacheOptions" });
-    case 4:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
@@ -7541,26 +6947,18 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "BetaWorkersCreateRequestPreviewsBaseConfigTailConsumersItem" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseObservabilityAgents" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseObservabilityIssues" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           destinations: S.optional(S.NullOr(__S(320, __c10, 0))),
@@ -7570,7 +6968,7 @@ function __c11(j: number): any {
           persist: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseObservabilityLogs" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           destinations: S.optional(S.NullOr(__S(320, __c10, 0))),
@@ -7580,19 +6978,19 @@ function __c11(j: number): any {
           propagationPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("propagation_policy"))),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseObservabilityTraces" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          agents: S.optional(S.NullOr(__S(354, __c11, 2))),
+          agents: S.optional(S.NullOr(__S(352, __c11, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(355, __c11, 3))),
-          logs: S.optional(S.NullOr(__S(356, __c11, 4))),
+          issues: S.optional(S.NullOr(__S(353, __c11, 1))),
+          logs: S.optional(S.NullOr(__S(354, __c11, 2))),
           redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(357, __c11, 5))),
+          traces: S.optional(S.NullOr(__S(355, __c11, 3))),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseObservability" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           namespaceId: S.String.pipe(T.Body("namespace_id")),
@@ -7603,9 +7001,9 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "BetaWorkersCreateResponseReferencesDispatchNamespaceOutboundsItem",
       });
-    case 8:
-      return S.Array(__S(359, __c11, 7));
-    case 9:
+    case 6:
+      return S.Array(__S(357, __c11, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7615,9 +7013,9 @@ function __c11(j: number): any {
           zoneName: S.String.pipe(T.Body("zone_name")),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseReferencesDomainsItem" });
-    case 10:
-      return S.Array(__S(361, __c11, 9));
-    case 11:
+    case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           queueConsumerId: S.String.pipe(T.Body("queue_consumer_id")),
@@ -7625,30 +7023,30 @@ function __c11(j: number): any {
           queueName: S.String.pipe(T.Body("queue_name")),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseReferencesQueuesItem" });
-    case 12:
-      return S.Array(__S(363, __c11, 11));
-    case 13:
+    case 10:
+      return S.Array(__S(361, __c11, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseReferencesWorkersItem" });
-    case 14:
-      return S.Array(__S(365, __c11, 13));
-    case 15:
+    case 12:
+      return S.Array(__S(363, __c11, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          dispatchNamespaceOutbounds: __S(360, __c11, 8).pipe(
+          dispatchNamespaceOutbounds: __S(358, __c11, 6).pipe(
             T.Body("dispatch_namespace_outbounds"),
           ),
-          domains: __S(362, __c11, 10),
-          durableObjects: __S(360, __c11, 8).pipe(T.Body("durable_objects")),
-          queues: __S(364, __c11, 12),
-          workers: __S(366, __c11, 14),
+          domains: __S(360, __c11, 8),
+          durableObjects: __S(358, __c11, 6).pipe(T.Body("durable_objects")),
+          queues: __S(362, __c11, 10),
+          workers: __S(364, __c11, 12),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseReferences" });
-    case 16:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
@@ -7657,9 +7055,44 @@ function __c11(j: number): any {
           url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaWorkersCreateResponseSubdomain" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cacheOptions: S.optional(S.NullOr(__S(336, __c10, 16)).pipe(T.Body("cache_options"))),
+          env: S.optional(S.NullOr(__S(322, __c10, 2))),
+          limits: S.optional(S.NullOr(__S(337, __c10, 17))),
+          logpush: S.optional(S.NullOr(S.Boolean)),
+          observability: S.optional(S.NullOr(__S(356, __c11, 4))),
+          placement: S.optional(S.NullOr(__S(333, __c10, 13))),
+          tailConsumers: S.optional(S.NullOr(__S(335, __c10, 15)).pipe(T.Body("tail_consumers"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersCreateResponsePreviewsBaseConfig" });
   }
 }
 function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          logpush: S.Boolean,
+          name: S.String,
+          observability: __S(356, __c11, 4),
+          references: __S(365, __c11, 13),
+          subdomain: __S(366, __c11, 14),
+          tags: __S(320, __c10, 0),
+          tailConsumers: __S(335, __c10, 15).pipe(T.Body("tail_consumers")),
+          updatedOn: S.String.pipe(T.Body("updated_on")),
+          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
+          previewsBaseConfig: S.optional(
+            S.NullOr(__S(367, __c11, 15)).pipe(T.Body("previews_base_config")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBetaWorkerResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7670,242 +7103,359 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateRequestAnnotations" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           basePath: S.optional(S.String.pipe(T.Body("base_path"))),
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(385, __c12, 1).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(512, __c16, 0).pipe(T.Body("run_worker_first"))),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateRequestAssetsConfig" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(386, __c12, 2)),
+          config: S.optional(__S(417, __c13, 1)),
           jwt: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateRequestAssets" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          instanceName: S.String.pipe(T.Body("instance_name")),
+          name: S.String,
+          type: S.String,
+          namespace: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemAISearch" });
     case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["name", "type"],
-            ["instanceName", "name", "type", "namespace"],
-            ["name", "namespace", "type"],
-            ["name", "namespace", "type"],
-            ["dataset", "name", "type"],
-            ["name", "namespace", "type"],
-            ["name", "type"],
-            ["name", "type"],
-            ["databaseId", "name", "type", "id"],
-            ["name", "part", "type"],
-            ["name", "namespace", "type", "outbound"],
-            [
-              "name",
-              "type",
-              "className",
-              "dispatchNamespace",
-              "environment",
-              "namespaceId",
-              "scriptName",
-            ],
-            ["id", "name", "type"],
-            ["name", "type", "oldName", "versionId"],
-            ["name", "type"],
-            ["json", "name", "type"],
-            ["name", "namespaceId", "type"],
-            ["name", "type"],
-            ["certificateId", "name", "type"],
-            ["name", "text", "type"],
-            ["name", "pipeline", "type"],
-            ["name", "stream", "type"],
-            ["name", "queueName", "type"],
-            ["name", "namespaceId", "simple", "type"],
-            ["bucketName", "name", "type", "jurisdiction"],
-            ["name", "text", "type"],
-            [
-              "name",
-              "type",
-              "allowedDestinationAddresses",
-              "allowedSenderAddresses",
-              "destinationAddress",
-            ],
-            ["name", "service", "type", "entrypoint", "environment", "props"],
-            ["name", "part", "type"],
-            ["indexName", "name", "type"],
-            ["name", "type"],
-            ["name", "secretName", "storeId", "type"],
-            ["appId", "name", "type"],
-            ["algorithm", "format", "name", "type", "usages", "keyBase64", "keyJwk"],
-            ["name", "type", "workflowName", "className", "scriptName"],
-            ["name", "part", "type"],
-            ["name", "serviceId", "type"],
-            ["name", "type", "identity", "networkId", "tunnelId"],
-            ["name", "type"],
-          ],
-          {
-            key: "type",
-            values: [
-              "ai",
-              "ai_search",
-              "ai_search_namespace",
-              "messaging",
-              "analytics_engine",
-              "artifacts",
-              "assets",
-              "browser",
-              "d1",
-              "data_blob",
-              "dispatch_namespace",
-              "durable_object_namespace",
-              "hyperdrive",
-              "inherit",
-              "images",
-              "json",
-              "kv_namespace",
-              "media",
-              "mtls_certificate",
-              "plain_text",
-              "pipelines",
-              "k2",
-              "queue",
-              "ratelimit",
-              "r2_bucket",
-              "secret_text",
-              "send_email",
-              "service",
-              "text_blob",
-              "vectorize",
-              "version_metadata",
-              "secrets_store_secret",
-              "flagship",
-              "secret_key",
-              "workflow",
-              "wasm_module",
-              "vpc_service",
-              "vpc_network",
-              "worker_loader",
-            ],
-          },
-          [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { json: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { props: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-          ],
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          databaseId: S.String.pipe(T.Body("database_id")),
+          name: S.String,
+          type: S.String,
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemD1" });
     case 5:
-      return S.Array(__S(388, __c12, 4));
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.String),
+          environment: S.optional(S.String),
+          service: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestBindingsItemDispatchNamespaceOutboundWorker",
+      });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(__S(335, __c10, 15)),
+          worker: S.optional(__S(421, __c13, 5)),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestBindingsItemDispatchNamespaceOutbound",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          type: S.String,
+          outbound: S.optional(__S(422, __c13, 6)),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemDispatchNamespace" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          className: S.optional(S.String.pipe(T.Body("class_name"))),
+          dispatchNamespace: S.optional(S.String.pipe(T.Body("dispatch_namespace"))),
+          environment: S.optional(S.String),
+          namespaceId: S.optional(S.String.pipe(T.Body("namespace_id"))),
+          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestBindingsItemDurableObjectNamespace",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          oldName: S.optional(S.String.pipe(T.Body("old_name"))),
+          versionId: S.optional(S.String.pipe(T.Body("version_id"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemInherit" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          period: S.Number,
+          mitigationTimeout: S.optional(S.Number.pipe(T.Body("mitigation_timeout"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemRatelimitSimple" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          simple: __S(426, __c13, 10),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemRatelimit" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.String.pipe(T.Body("bucket_name")),
+          name: S.String,
+          type: S.String,
+          jurisdiction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemR2Bucket" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          allowedDestinationAddresses: S.optional(
+            __S(320, __c10, 0).pipe(T.Body("allowed_destination_addresses")),
+          ),
+          allowedSenderAddresses: S.optional(
+            __S(320, __c10, 0).pipe(T.Body("allowed_sender_addresses")),
+          ),
+          destinationAddress: S.optional(S.String.pipe(T.Body("destination_address"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemSendEmail" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          service: S.String,
+          type: S.String,
+          entrypoint: S.optional(S.String),
+          environment: S.optional(S.String),
+          props: S.optional(S.Unknown.pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemService" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          name: S.String,
+          type: S.String,
+          usages: __S(528, __c16, 16),
+          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemSecretKey" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
+          className: S.optional(S.String.pipe(T.Body("class_name"))),
+          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemWorkflow" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          identity: S.optional(S.String),
+          networkId: S.optional(S.String.pipe(T.Body("network_id"))),
+          tunnelId: S.optional(S.String.pipe(T.Body("tunnel_id"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemVPCNetwork" });
+    case 18:
+      return S.Union([
+        __S(513, __c16, 1),
+        __S(419, __c13, 3),
+        __S(514, __c16, 2),
+        __S(514, __c16, 2),
+        __S(515, __c16, 3),
+        __S(514, __c16, 2),
+        __S(513, __c16, 1),
+        __S(513, __c16, 1),
+        __S(420, __c13, 4),
+        __S(516, __c16, 4),
+        __S(423, __c13, 7),
+        __S(424, __c13, 8),
+        __S(517, __c16, 5),
+        __S(425, __c13, 9),
+        __S(513, __c16, 1),
+        __S(518, __c16, 6),
+        __S(519, __c16, 7),
+        __S(513, __c16, 1),
+        __S(520, __c16, 8),
+        __S(521, __c16, 9),
+        __S(522, __c16, 10),
+        __S(523, __c16, 11),
+        __S(524, __c16, 12),
+        __S(427, __c13, 11),
+        __S(428, __c13, 12),
+        __S(521, __c16, 9),
+        __S(429, __c13, 13),
+        __S(430, __c13, 14),
+        __S(516, __c16, 4),
+        __S(525, __c16, 13),
+        __S(513, __c16, 1),
+        __S(526, __c16, 14),
+        __S(527, __c16, 15),
+        __S(431, __c13, 15),
+        __S(432, __c13, 16),
+        __S(516, __c16, 4),
+        __S(529, __c16, 17),
+        __S(433, __c13, 17),
+        __S(513, __c16, 1),
+      ]);
+    case 19:
+      return S.Array(__S(434, __c13, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.String),
-          images: S.optional(__S(416, __c13, 0).pipe(T.KeyDictionary({}))),
+          images: S.optional(__S(530, __c16, 18).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateRequestContainersItem" });
-    case 7:
-      return S.Array(__S(390, __c12, 6));
-    case 8:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["type", "cache", "state"],
-          ["storage", "type", "container", "state"],
-          ["state", "type"],
-          ["renamedTo", "state", "type"],
-          ["state", "transferredTo", "type"],
-          ["state", "storage", "transferFrom", "type", "container"],
-        ]),
-      );
-    case 9:
-      return S.Record(S.String, __S(392, __c12, 8));
-    case 10:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "deletedClasses",
-            "newClasses",
-            "newSqliteClasses",
-            "newTag",
-            "oldTag",
-            "renamedClasses",
-            "transferredClasses",
-          ],
-          ["newTag", "oldTag", "steps"],
-        ]),
-      );
-    case 11:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 12:
+    case 21:
+      return S.Array(__S(436, __c13, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          cache: S.optional(__S(531, __c16, 19)),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestExportsValueWorker" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          storage: S.String,
+          type: S.String,
+          container: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestExportsValueWorkersDurableObjectExport",
+      });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          storage: S.String,
+          transferFrom: S.String.pipe(T.Body("transfer_from")),
+          type: S.String,
+          container: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateRequestExportsValueWorkersDurableObjectExpectingTransferExport",
+      });
+    case 25:
+      return S.Union([
+        __S(438, __c13, 22),
+        __S(439, __c13, 23),
+        __S(532, __c16, 20),
+        __S(533, __c16, 21),
+        __S(534, __c16, 22),
+        __S(440, __c13, 24),
+      ]);
+    case 26:
+      return S.Record(S.String, __S(441, __c13, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          to: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateRequestMigrationsSingleStepMigrationRenamedClassesItem",
+      });
+    case 28:
+      return S.Array(__S(443, __c13, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
+          to: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateRequestMigrationsSingleStepMigrationTransferredClassesItem",
+      });
+    case 30:
+      return S.Array(__S(445, __c13, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_sqlite_classes"))),
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          renamedClasses: S.optional(__S(444, __c13, 28).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(446, __c13, 30).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestMigrationsSingleStepMigration" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(444, __c13, 28).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(446, __c13, 30).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateRequestMigrationsWorkersMultipleStepMigrationsStepsItem",
+      });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          steps: S.optional(__S(449, __c14, 1)),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestMigrationsWorkersMultipleStepMigrations",
+      });
+    case 3:
+      return S.Union([__S(447, __c13, 31), __S(450, __c14, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           deploy: S.optional(S.Boolean.pipe(T.Query())),
-          annotations: S.optional(__S(384, __c12, 0)),
-          assets: S.optional(__S(387, __c12, 3)),
-          bindings: S.optional(__S(389, __c12, 5)),
+          annotations: S.optional(__S(416, __c13, 0)),
+          assets: S.optional(__S(418, __c13, 2)),
+          bindings: S.optional(__S(435, __c13, 19)),
           cacheOptions: S.optional(__S(288, __c9, 0).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(320, __c10, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(391, __c12, 7)),
+          containers: S.optional(__S(437, __c13, 21)),
           env: S.optional(__S(322, __c10, 2)),
-          exports: S.optional(__S(393, __c12, 9)),
+          exports: S.optional(__S(442, __c13, 26)),
           limits: S.optional(__S(289, __c9, 1)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(394, __c12, 10)),
-          modules: S.optional(__S(418, __c13, 2)),
-          packageDependencies: S.optional(__S(420, __c13, 4).pipe(T.Body("package_dependencies"))),
-          placement: S.optional(__S(395, __c12, 11)),
+          migrations: S.optional(__S(451, __c14, 3)),
+          modules: S.optional(__S(536, __c16, 24)),
+          packageDependencies: S.optional(__S(538, __c16, 26).pipe(T.Body("package_dependencies"))),
+          placement: S.optional(__S(333, __c10, 13)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         })
           .pipe(
@@ -7917,246 +7467,42 @@ function __c12(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBetaWorkerVersionRequest" });
-    case 13:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
-          htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
-          notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(
-            S.NullOr(__S(397, __c12, 13)).pipe(T.Body("run_worker_first")),
-          ),
-        }),
-      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseAssetsConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.NullOr(__S(398, __c12, 14))),
-          jwt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseAssets" });
-    case 16:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["name", "type"],
-            ["instanceName", "name", "type", "namespace"],
-            ["name", "namespace", "type"],
-            ["name", "namespace", "type"],
-            ["dataset", "name", "type"],
-            ["name", "namespace", "type"],
-            ["name", "type"],
-            ["name", "type"],
-            ["databaseId", "name", "type", "id"],
-            ["name", "part", "type"],
-            ["name", "namespace", "type", "outbound"],
-            [
-              "name",
-              "type",
-              "className",
-              "dispatchNamespace",
-              "environment",
-              "namespaceId",
-              "scriptName",
-            ],
-            ["id", "name", "type"],
-            ["name", "type", "oldName", "versionId"],
-            ["name", "type"],
-            ["json", "name", "type"],
-            ["name", "namespaceId", "type"],
-            ["name", "type"],
-            ["certificateId", "name", "type"],
-            ["name", "text", "type"],
-            ["name", "pipeline", "type"],
-            ["name", "stream", "type"],
-            ["name", "queueName", "type"],
-            ["name", "namespaceId", "simple", "type"],
-            ["bucketName", "name", "type", "jurisdiction"],
-            ["name", "text", "type"],
-            [
-              "name",
-              "type",
-              "allowedDestinationAddresses",
-              "allowedSenderAddresses",
-              "destinationAddress",
-            ],
-            ["name", "service", "type", "entrypoint", "environment", "props"],
-            ["name", "part", "type"],
-            ["indexName", "name", "type"],
-            ["name", "type"],
-            ["name", "secretName", "storeId", "type"],
-            ["appId", "name", "type"],
-            ["algorithm", "format", "name", "type", "usages", "keyBase64", "keyJwk"],
-            ["name", "type", "workflowName", "className", "scriptName"],
-            ["name", "part", "type"],
-            ["name", "serviceId", "type"],
-            ["name", "type", "identity", "networkId", "tunnelId"],
-            ["name", "type"],
-          ],
-          {
-            key: "type",
-            values: [
-              "ai",
-              "ai_search",
-              "ai_search_namespace",
-              "messaging",
-              "analytics_engine",
-              "artifacts",
-              "assets",
-              "browser",
-              "d1",
-              "data_blob",
-              "dispatch_namespace",
-              "durable_object_namespace",
-              "hyperdrive",
-              "inherit",
-              "images",
-              "json",
-              "kv_namespace",
-              "media",
-              "mtls_certificate",
-              "plain_text",
-              "pipelines",
-              "k2",
-              "queue",
-              "ratelimit",
-              "r2_bucket",
-              "secret_text",
-              "send_email",
-              "service",
-              "text_blob",
-              "vectorize",
-              "version_metadata",
-              "secrets_store_secret",
-              "flagship",
-              "secret_key",
-              "workflow",
-              "wasm_module",
-              "vpc_service",
-              "vpc_network",
-              "worker_loader",
-            ],
-          },
-          [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { json: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            { props: {} },
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-          ],
-        ),
-      );
-    case 17:
-      return S.Array(__S(400, __c12, 16));
-    case 18:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["type", "cache", "state"],
-          ["storage", "type", "container", "state"],
-          ["state", "type"],
-          ["renamedTo", "state", "type"],
-          ["state", "transferredTo", "type"],
-          ["state", "storage", "transferFrom", "type", "container"],
-        ]),
-      );
-    case 19:
-      return S.Record(S.String, __S(402, __c12, 18));
-    case 20:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "deletedClasses",
-            "newClasses",
-            "newSqliteClasses",
-            "newTag",
-            "oldTag",
-            "renamedClasses",
-            "transferredClasses",
-          ],
-          ["newTag", "oldTag", "steps"],
-        ]),
-      );
-    case 21:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 22:
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           number: S.Number,
           urls: __S(320, __c10, 0),
-          annotations: S.optional(S.NullOr(__S(421, __c13, 5))),
-          assets: S.optional(S.NullOr(__S(399, __c12, 15))),
+          annotations: S.optional(S.NullOr(__S(539, __c16, 27))),
+          assets: S.optional(S.NullOr(__S(541, __c16, 29))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(401, __c12, 17))),
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(558, __c17, 14))),
+          cacheOptions: S.optional(S.NullOr(__S(336, __c10, 16)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(320, __c10, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(423, __c13, 7))),
+          containers: S.optional(S.NullOr(__S(560, __c17, 16))),
           env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          exports: S.optional(S.NullOr(__S(403, __c12, 19))),
+          exports: S.optional(S.NullOr(__S(565, __c17, 21))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(434, __c13, 18)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
+          limits: S.optional(S.NullOr(__S(337, __c10, 17))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(404, __c12, 20))),
-          modules: S.optional(S.NullOr(__S(418, __c13, 2))),
+          migrations: S.optional(S.NullOr(__S(585, __c18, 9))),
+          modules: S.optional(S.NullOr(__S(536, __c16, 24))),
           packageDependencies: S.optional(
-            S.NullOr(__S(420, __c13, 4)).pipe(T.Body("package_dependencies")),
+            S.NullOr(__S(538, __c16, 26)).pipe(T.Body("package_dependencies")),
           ),
-          placement: S.optional(S.NullOr(__S(405, __c12, 21))),
+          placement: S.optional(S.NullOr(__S(333, __c10, 13))),
           source: S.optional(S.NullOr(S.String)),
           startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
@@ -8164,11 +7510,179 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateBetaWorkerVersionResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Union([S.Boolean, __S(320, __c10, 0)]);
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemAI" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemAISearchNamespace" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          dataset: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemAnalyticsEngine" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          part: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemDataBlob" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemHyperdrive" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          json: S.Unknown.pipe(T.KeyDictionary({})),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemJson" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemKVNamespace" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          certificateId: S.String.pipe(T.Body("certificate_id")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemMTLSCertificate" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemPlainText" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          pipeline: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemPipelines" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          stream: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemK2" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          queueName: S.String.pipe(T.Body("queue_name")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemQueue" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          indexName: S.String.pipe(T.Body("index_name")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemVectorize" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secretName: S.String.pipe(T.Body("secret_name")),
+          storeId: S.String.pipe(T.Body("store_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemSecretsStoreSecret" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Body("app_id")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemFlagship" });
+    case 16:
+      return S.Array(S.String);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          serviceId: S.String.pipe(T.Body("service_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestBindingsItemVPCService" });
+    case 18:
+      return S.Record(S.String, S.String);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateRequestExportsValueWorkerCache" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestExportsValueWorkersDurableObjectDeletedExport",
+      });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          renamedTo: S.String.pipe(T.Body("renamed_to")),
+          state: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateRequestExportsValueWorkersDurableObjectRenamedExport",
+      });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          transferredTo: S.String.pipe(T.Body("transferred_to")),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateRequestExportsValueWorkersDurableObjectTransferredExport",
+      });
+    case 23:
       return S.suspend(() =>
         S.Struct({
           contentBase64: S.String.pipe(T.Body("content_base64")),
@@ -8176,9 +7690,9 @@ function __c13(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateRequestModulesItem" });
-    case 2:
-      return S.Array(__S(417, __c13, 1));
-    case 3:
+    case 24:
+      return S.Array(__S(535, __c16, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           installedVersion: S.String,
@@ -8186,9 +7700,9 @@ function __c13(j: number): any {
           packageJsonVersion: S.String,
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateRequestPackageDependenciesItem" });
-    case 4:
-      return S.Array(__S(419, __c13, 3));
-    case 5:
+    case 26:
+      return S.Array(__S(537, __c16, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           workersMessage: S.optional(S.NullOr(S.String).pipe(T.Body("workers/message"))),
@@ -8196,17 +7710,276 @@ function __c13(j: number): any {
           workersTriggeredBy: S.optional(S.NullOr(S.String).pipe(T.Body("workers/triggered_by"))),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateResponseAnnotations" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
+          htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
+          notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
+          runWorkerFirst: S.optional(S.NullOr(__S(512, __c16, 0)).pipe(T.Body("run_worker_first"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseAssetsConfig" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(540, __c16, 28))),
+          jwt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseAssets" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          instanceName: S.String.pipe(T.Body("instance_name")),
+          name: S.String,
+          type: S.String,
+          namespace: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemAISearch" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          databaseId: S.String.pipe(T.Body("database_id")),
+          name: S.String,
+          type: S.String,
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemD1" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+          service: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateResponseBindingsItemDispatchNamespaceOutboundWorker",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(S.NullOr(__S(335, __c10, 15))),
+          worker: S.optional(S.NullOr(__S(544, __c17, 0))),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateResponseBindingsItemDispatchNamespaceOutbound",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          type: S.String,
+          outbound: S.optional(S.NullOr(__S(545, __c17, 1))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemDispatchNamespace" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
+          dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
+          environment: S.optional(S.NullOr(S.String)),
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateResponseBindingsItemDurableObjectNamespace",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          oldName: S.optional(S.NullOr(S.String).pipe(T.Body("old_name"))),
+          versionId: S.optional(S.NullOr(S.String).pipe(T.Body("version_id"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemInherit" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          period: S.Number,
+          mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemRatelimitSimple" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          simple: __S(549, __c17, 5),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemRatelimit" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.String.pipe(T.Body("bucket_name")),
+          name: S.String,
+          type: S.String,
+          jurisdiction: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemR2Bucket" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          allowedDestinationAddresses: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("allowed_destination_addresses")),
+          ),
+          allowedSenderAddresses: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("allowed_sender_addresses")),
+          ),
+          destinationAddress: S.optional(S.NullOr(S.String).pipe(T.Body("destination_address"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemSendEmail" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          service: S.String,
+          type: S.String,
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+          props: S.optional(S.NullOr(S.Unknown).pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemService" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          name: S.String,
+          type: S.String,
+          usages: __S(528, __c16, 16),
+          keyBase64: S.optional(S.NullOr(S.String).pipe(T.Body("key_base64"))),
+          keyJwk: S.optional(S.NullOr(S.Unknown).pipe(T.Body("key_jwk"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemSecretKey" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
+          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemWorkflow" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          identity: S.optional(S.NullOr(S.String)),
+          networkId: S.optional(S.NullOr(S.String).pipe(T.Body("network_id"))),
+          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseBindingsItemVPCNetwork" });
+    case 13:
+      return S.Union([
+        __S(513, __c16, 1),
+        __S(542, __c16, 30),
+        __S(514, __c16, 2),
+        __S(514, __c16, 2),
+        __S(515, __c16, 3),
+        __S(514, __c16, 2),
+        __S(513, __c16, 1),
+        __S(513, __c16, 1),
+        __S(543, __c16, 31),
+        __S(516, __c16, 4),
+        __S(546, __c17, 2),
+        __S(547, __c17, 3),
+        __S(517, __c16, 5),
+        __S(548, __c17, 4),
+        __S(513, __c16, 1),
+        __S(518, __c16, 6),
+        __S(519, __c16, 7),
+        __S(513, __c16, 1),
+        __S(520, __c16, 8),
+        __S(521, __c16, 9),
+        __S(522, __c16, 10),
+        __S(523, __c16, 11),
+        __S(524, __c16, 12),
+        __S(550, __c17, 6),
+        __S(551, __c17, 7),
+        __S(521, __c16, 9),
+        __S(552, __c17, 8),
+        __S(553, __c17, 9),
+        __S(516, __c16, 4),
+        __S(525, __c16, 13),
+        __S(513, __c16, 1),
+        __S(526, __c16, 14),
+        __S(527, __c16, 15),
+        __S(554, __c17, 10),
+        __S(555, __c17, 11),
+        __S(516, __c16, 4),
+        __S(529, __c16, 17),
+        __S(556, __c17, 12),
+        __S(513, __c16, 1),
+      ]);
+    case 14:
+      return S.Array(__S(557, __c17, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.NullOr(S.String)),
-          images: S.optional(S.NullOr(__S(416, __c13, 0)).pipe(T.KeyDictionary({}))),
+          images: S.optional(S.NullOr(__S(530, __c16, 18)).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateResponseContainersItem" });
-    case 7:
-      return S.Array(__S(422, __c13, 6));
-    case 8:
+    case 16:
+      return S.Array(__S(559, __c17, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          cache: S.optional(S.NullOr(__S(531, __c16, 19))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseExportsValueWorker" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          storage: S.String,
+          type: S.String,
+          container: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateResponseExportsValueWorkersDurableObjectExport",
+      });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          storage: S.String,
+          transferFrom: S.String.pipe(T.Body("transfer_from")),
+          type: S.String,
+          container: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateResponseExportsValueWorkersDurableObjectExpectingTransferExport",
+      });
+    case 20:
+      return S.Union([
+        __S(561, __c17, 17),
+        __S(562, __c17, 18),
+        __S(532, __c16, 20),
+        __S(533, __c16, 21),
+        __S(534, __c16, 22),
+        __S(563, __c17, 19),
+      ]);
+    case 21:
+      return S.Record(S.String, __S(564, __c17, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -8218,9 +7991,9 @@ function __c13(j: number): any {
           ),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateResponseExportsReconciliationInfoItem" });
-    case 9:
-      return S.Array(__S(424, __c13, 8));
-    case 10:
+    case 23:
+      return S.Array(__S(566, __c17, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
@@ -8229,9 +8002,9 @@ function __c13(j: number): any {
       ).annotate({
         identifier: "BetaWorkersVersionsCreateResponseExportsReconciliationRenamedItem",
       });
-    case 11:
-      return S.Array(__S(426, __c13, 10));
-    case 12:
+    case 25:
+      return S.Array(__S(568, __c17, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -8240,9 +8013,9 @@ function __c13(j: number): any {
       ).annotate({
         identifier: "BetaWorkersVersionsCreateResponseExportsReconciliationTransferPendingItem",
       });
-    case 13:
-      return S.Array(__S(428, __c13, 12));
-    case 14:
+    case 27:
+      return S.Array(__S(570, __c17, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -8252,9 +8025,9 @@ function __c13(j: number): any {
       ).annotate({
         identifier: "BetaWorkersVersionsCreateResponseExportsReconciliationTransferredItem",
       });
-    case 15:
-      return S.Array(__S(430, __c13, 14));
-    case 16:
+    case 29:
+      return S.Array(__S(572, __c17, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -8265,25 +8038,101 @@ function __c13(j: number): any {
       ).annotate({
         identifier: "BetaWorkersVersionsCreateResponseExportsReconciliationWarningsItem",
       });
-    case 17:
-      return S.Array(__S(432, __c13, 16));
-    case 18:
+    case 31:
+      return S.Array(__S(574, __c17, 30));
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           created: __S(320, __c10, 0),
           deleted: __S(320, __c10, 0),
-          info: __S(425, __c13, 9),
+          info: __S(567, __c17, 23),
           removableEntries: __S(320, __c10, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(427, __c13, 11),
-          transferPending: __S(429, __c13, 13).pipe(T.Body("transfer_pending")),
-          transferred: __S(431, __c13, 15),
+          renamed: __S(569, __c17, 25),
+          transferPending: __S(571, __c17, 27).pipe(T.Body("transfer_pending")),
+          transferred: __S(573, __c17, 29),
           updated: __S(320, __c10, 0),
-          warnings: __S(433, __c13, 17),
+          warnings: __S(575, __c17, 31),
         }),
       ).annotate({ identifier: "BetaWorkersVersionsCreateResponseExportsReconciliation" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.NullOr(S.String)),
+          to: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateResponseMigrationsSingleStepMigrationRenamedClassesItem",
+      });
+    case 2:
+      return S.Array(__S(577, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.NullOr(S.String)),
+          fromScript: S.optional(S.NullOr(S.String).pipe(T.Body("from_script"))),
+          to: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateResponseMigrationsSingleStepMigrationTransferredClassesItem",
+      });
+    case 4:
+      return S.Array(__S(579, __c18, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(S.NullOr(__S(320, __c10, 0)).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(S.NullOr(__S(320, __c10, 0)).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("new_sqlite_classes")),
+          ),
+          newTag: S.optional(S.NullOr(S.String).pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.NullOr(S.String).pipe(T.Body("old_tag"))),
+          renamedClasses: S.optional(S.NullOr(__S(578, __c18, 2)).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(
+            S.NullOr(__S(580, __c18, 4)).pipe(T.Body("transferred_classes")),
+          ),
+        }),
+      ).annotate({ identifier: "BetaWorkersVersionsCreateResponseMigrationsSingleStepMigration" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(S.NullOr(__S(320, __c10, 0)).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(S.NullOr(__S(320, __c10, 0)).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("new_sqlite_classes")),
+          ),
+          renamedClasses: S.optional(S.NullOr(__S(578, __c18, 2)).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(
+            S.NullOr(__S(580, __c18, 4)).pipe(T.Body("transferred_classes")),
+          ),
+        }),
+      ).annotate({
+        identifier:
+          "BetaWorkersVersionsCreateResponseMigrationsWorkersMultipleStepMigrationsStepsItem",
+      });
+    case 7:
+      return S.Array(__S(582, __c18, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.NullOr(S.String).pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.NullOr(S.String).pipe(T.Body("old_tag"))),
+          steps: S.optional(S.NullOr(__S(583, __c18, 7))),
+        }),
+      ).annotate({
+        identifier: "BetaWorkersVersionsCreateResponseMigrationsWorkersMultipleStepMigrations",
+      });
+    case 9:
+      return S.Union([__S(581, __c18, 5), __S(584, __c18, 8)]);
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8303,7 +8152,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteBetaWorkerRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8323,7 +8172,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteBetaWorkerVersionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8340,50 +8189,6 @@ function __c16(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBetaWorkerRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["mode"],
-          ["region"],
-          ["hostname"],
-          ["host"],
-          ["mode", "region"],
-          ["hostname", "mode"],
-          ["host", "mode"],
-          ["mode", "target"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(323, __c10, 3)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(322, __c10, 2))),
-          limits: S.optional(S.NullOr(__S(324, __c10, 4))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(358, __c11, 6))),
-          placement: S.optional(S.NullOr(__S(513, __c16, 1))),
-          tailConsumers: S.optional(S.NullOr(__S(353, __c11, 1)).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "BetaWorkersGetResponsePreviewsBaseConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(358, __c11, 6),
-          references: __S(367, __c11, 15),
-          subdomain: __S(368, __c11, 16),
-          tags: __S(320, __c10, 0),
-          tailConsumers: __S(353, __c11, 1).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          previewsBaseConfig: S.optional(
-            S.NullOr(__S(514, __c16, 2)).pipe(T.Body("previews_base_config")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBetaWorkerResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

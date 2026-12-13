@@ -822,8 +822,8 @@ export const checkRegistrar: API.OperationMethod<
   CheckRegistrarError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CheckRegistrarRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<CheckRegistrarResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<CheckRegistrarRequest>,
+  output: __S(164, __c10, 4) as any as S.Schema<CheckRegistrarResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -840,8 +840,8 @@ export const createRegistration: API.OperationMethod<
   CreateRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateRegistrationRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<CreateRegistrationResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateRegistrationRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<CreateRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -858,8 +858,8 @@ export const createTransferIn: API.OperationMethod<
   CreateTransferInError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateTransferInRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<CreateTransferInResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<CreateTransferInRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<CreateTransferInResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -876,8 +876,8 @@ export const editRegistration: API.OperationMethod<
   EditRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<EditRegistrationRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<EditRegistrationResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<EditRegistrationRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<EditRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -894,8 +894,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetDomainResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetDomainResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -912,8 +912,8 @@ export const getExtension: API.OperationMethod<
   GetExtensionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetExtensionRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<GetExtensionResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetExtensionRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<GetExtensionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -930,8 +930,8 @@ export const getRegistration: API.OperationMethod<
   GetRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetRegistrationRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<GetRegistrationResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetRegistrationRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<GetRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -949,7 +949,7 @@ export const getRegistrationStatus: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetRegistrationStatusRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<GetRegistrationStatusResponse>,
+  output: __S(211, __c13, 3) as any as S.Schema<GetRegistrationStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -966,8 +966,8 @@ export const getTransferInStatus: API.OperationMethod<
   GetTransferInStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetTransferInStatusRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<GetTransferInStatusResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetTransferInStatusRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<GetTransferInStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -984,8 +984,8 @@ export const getUpdateStatus: API.OperationMethod<
   GetUpdateStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetUpdateStatusRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<GetUpdateStatusResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetUpdateStatusRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<GetUpdateStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1004,8 +1004,8 @@ export const listDomains: API.PaginatedOperationMethod<
   DomainsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListDomainsRequest>,
-    output: __S(29, __c3, 5) as any as S.Schema<ListDomainsResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(53, __c3, 5) as any as S.Schema<ListDomainsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1025,8 +1025,8 @@ export const listExtensions: API.OperationMethod<
   ListExtensionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListExtensionsRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<ListExtensionsResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListExtensionsRequest>,
+  output: __S(67, __c4, 3) as any as S.Schema<ListExtensionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1043,8 +1043,8 @@ export const listRegistrations: API.OperationMethod<
   ListRegistrationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListRegistrationsRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<ListRegistrationsResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<ListRegistrationsRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<ListRegistrationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1065,8 +1065,8 @@ export const putDomain: API.OperationMethod<
   PutDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<PutDomainRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<PutDomainResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<PutDomainRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<PutDomainResponse>,
   errors: [RegistrarDomainNotOwned, RegistrarUpdateNotAllowed, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1083,8 +1083,8 @@ export const searchRegistrar: API.OperationMethod<
   SearchRegistrarError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<SearchRegistrarRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<SearchRegistrarResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<SearchRegistrarRequest>,
+  output: __S(164, __c10, 4) as any as S.Schema<SearchRegistrarResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1101,8 +1101,8 @@ export const transferCheck: API.OperationMethod<
   TransferCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c8, 2) as any as S.Schema<TransferCheckRequest>,
-  output: __S(69, __c8, 5) as any as S.Schema<TransferCheckResponse>,
+  input: __S(130, __c8, 2) as any as S.Schema<TransferCheckRequest>,
+  output: __S(138, __c8, 10) as any as S.Schema<TransferCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1221,11 +1221,11 @@ function __c3(j: number): any {
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           locked: S.optional(S.NullOr(S.Boolean)),
           registrantContact: S.optional(
-            S.NullOr(__S(25, __c3, 1)).pipe(T.Body("registrant_contact")),
+            S.NullOr(__S(49, __c3, 1)).pipe(T.Body("registrant_contact")),
           ),
           registryStatuses: S.optional(S.NullOr(S.String).pipe(T.Body("registry_statuses"))),
           supportedTld: S.optional(S.NullOr(S.Boolean).pipe(T.Body("supported_tld"))),
-          transferIn: S.optional(S.NullOr(__S(26, __c3, 2)).pipe(T.Body("transfer_in"))),
+          transferIn: S.optional(S.NullOr(__S(50, __c3, 2)).pipe(T.Body("transfer_in"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           name: S.optional(S.NullOr(S.String)),
           autoRenew: S.optional(S.NullOr(S.Boolean).pipe(T.Body("auto_renew"))),
@@ -1233,11 +1233,11 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "DomainsListResultItem" });
     case 4:
-      return S.Array(__S(27, __c3, 3));
+      return S.Array(__S(51, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(28, __c3, 4).pipe(T.EnvelopePayload()),
+          result: __S(52, __c3, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDomainsResponse" });
@@ -1267,16 +1267,16 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(152, __c19, 0),
+          metadata: __S(304, __c19, 0),
           registrationSchema: S.Unknown.pipe(T.Body("registration_schema")),
           transferSchema: S.Unknown.pipe(T.Body("transfer_schema")),
         }),
       ).annotate({ identifier: "ListExtensionsResultItem" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
       return S.suspend(() =>
-        __S(34, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(66, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListExtensionsResponse" });
   }
 }
@@ -1313,10 +1313,10 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ListRegistrationsResultItem" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(81, __c5, 1));
     case 3:
       return S.suspend(() =>
-        __S(42, __c5, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(82, __c5, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRegistrationsResponse" });
   }
 }
@@ -1349,7 +1349,7 @@ function __c7(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           q: S.String.pipe(T.Query()),
-          extensions: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          extensions: S.optional(__S(160, __c10, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
@@ -1373,12 +1373,12 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "TransferCheckRequestDomainsItem" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          domains: __S(65, __c8, 1),
+          domains: __S(129, __c8, 1),
         })
           .pipe(
             T.Http({
@@ -1390,18 +1390,47 @@ function __c8(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TransferCheckRequest" });
     case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["pricing", "transferable", "name", "reasons"],
-          ["transferable", "name", "pricing", "reasons"],
-        ]),
-      );
-    case 4:
-      return S.Record(S.String, __S(67, __c8, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(68, __c8, 4),
+          currency: S.String,
+          renewalCost: S.String.pipe(T.Body("renewal_cost")),
+          transferCost: S.String.pipe(T.Body("transfer_cost")),
+        }),
+      ).annotate({ identifier: "TransferCheckResponseDomainsValueTransferableResultPricing" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+        }),
+      ).annotate({ identifier: "TransferCheckResponseDomainsValueTransferableResultReasonsItem" });
+    case 5:
+      return S.Array(__S(132, __c8, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          pricing: __S(131, __c8, 3),
+          transferable: S.Boolean,
+          name: S.optional(S.NullOr(S.String)),
+          reasons: S.optional(S.NullOr(__S(133, __c8, 5))),
+        }),
+      ).annotate({ identifier: "TransferCheckResponseDomainsValueTransferableResult" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          transferable: S.Boolean,
+          name: S.optional(S.NullOr(S.String)),
+          pricing: S.optional(S.NullOr(__S(131, __c8, 3))),
+          reasons: S.optional(S.NullOr(__S(133, __c8, 5))),
+        }),
+      ).annotate({ identifier: "TransferCheckResponseDomainsValueNonTransferableResult" });
+    case 8:
+      return S.Union([__S(134, __c8, 6), __S(135, __c8, 7)]);
+    case 9:
+      return S.Record(S.String, __S(136, __c8, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          domains: __S(137, __c8, 9),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TransferCheckResponse" });
   }
@@ -1412,7 +1441,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          domains: __S(80, __c10, 0),
+          domains: __S(160, __c10, 0),
         })
           .pipe(
             T.Http({
@@ -1442,17 +1471,17 @@ function __c10(j: number): any {
         S.Struct({
           name: S.String,
           registrable: S.Boolean,
-          pricing: S.optional(S.NullOr(__S(81, __c10, 1))),
+          pricing: S.optional(S.NullOr(__S(161, __c10, 1))),
           reason: S.optional(S.NullOr(S.String)),
           tier: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CheckResponseDomainsItem" });
     case 3:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(83, __c10, 3),
+          domains: __S(163, __c10, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CheckRegistrarResponse" });
   }
@@ -1465,10 +1494,10 @@ function __c11(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           prefer: S.optional(S.String.pipe(T.Header("Prefer"))),
           domainName: S.String.pipe(T.Body("domain_name")),
-          acknowledgements: S.optional(__S(104, __c13, 0)),
+          acknowledgements: S.optional(__S(208, __c13, 0)),
           autoRenew: S.optional(S.Boolean.pipe(T.Body("auto_renew"))),
-          contactExtensions: S.optional(__S(104, __c13, 0).pipe(T.Body("contact_extensions"))),
-          contacts: S.optional(__S(99, __c12, 3)),
+          contactExtensions: S.optional(__S(208, __c13, 0).pipe(T.Body("contact_extensions"))),
+          contacts: S.optional(__S(195, __c12, 3)),
           privacyMode: S.optional(S.String.pipe(T.Body("privacy_mode"))),
           years: S.optional(S.Number),
         })
@@ -1498,7 +1527,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          address: __S(96, __c12, 0),
+          address: __S(192, __c12, 0),
           name: S.String,
           organization: S.optional(S.String),
         }),
@@ -1508,17 +1537,17 @@ function __c12(j: number): any {
         S.Struct({
           email: S.String,
           phone: S.String,
-          postalInfo: __S(97, __c12, 1).pipe(T.Body("postal_info")),
+          postalInfo: __S(193, __c12, 1).pipe(T.Body("postal_info")),
           fax: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRegistrationRequestContactsAdministrator" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          administrator: S.optional(__S(98, __c12, 2)),
-          billing: S.optional(__S(98, __c12, 2)),
-          registrant: S.optional(__S(98, __c12, 2)),
-          technical: S.optional(__S(98, __c12, 2)),
+          administrator: S.optional(__S(194, __c12, 2)),
+          billing: S.optional(__S(194, __c12, 2)),
+          registrant: S.optional(__S(194, __c12, 2)),
+          technical: S.optional(__S(194, __c12, 2)),
         }),
       ).annotate({ identifier: "CreateRegistrationRequestContacts" });
   }
@@ -1546,11 +1575,11 @@ function __c13(j: number): any {
         S.Struct({
           completed: S.Boolean,
           createdAt: S.String.pipe(T.Body("created_at")),
-          links: __S(105, __c13, 1),
+          links: __S(209, __c13, 1),
           state: S.String,
           updatedAt: S.String.pipe(T.Body("updated_at")),
-          context: S.optional(S.NullOr(__S(104, __c13, 0))),
-          error: S.optional(S.NullOr(__S(106, __c13, 2))),
+          context: S.optional(S.NullOr(__S(208, __c13, 0))),
+          error: S.optional(S.NullOr(__S(210, __c13, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRegistrationResponse" });
   }
@@ -1565,8 +1594,8 @@ function __c14(j: number): any {
           prefer: S.optional(S.String.pipe(T.Header("Prefer"))),
           authCode: S.optional(S.String.pipe(T.Body("auth_code"))),
           autoRenew: S.optional(S.Boolean.pipe(T.Body("auto_renew"))),
-          contactExtensions: S.optional(__S(104, __c13, 0).pipe(T.Body("contact_extensions"))),
-          contacts: S.optional(__S(99, __c12, 3)),
+          contactExtensions: S.optional(__S(208, __c13, 0).pipe(T.Body("contact_extensions"))),
+          contacts: S.optional(__S(195, __c12, 3)),
           privacyMode: S.optional(S.String.pipe(T.Body("privacy_mode"))),
         })
           .pipe(
@@ -1648,7 +1677,7 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(152, __c19, 0),
+          metadata: __S(304, __c19, 0),
           registrationSchema: S.Unknown.pipe(T.Body("registration_schema")),
           transferSchema: S.Unknown.pipe(T.Body("transfer_schema")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),

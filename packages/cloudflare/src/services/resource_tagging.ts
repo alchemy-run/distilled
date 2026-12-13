@@ -4375,8 +4375,8 @@ export const deleteAccountTag: API.OperationMethod<
   DeleteAccountTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteAccountTagRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteAccountTagResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteAccountTagRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteAccountTagResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4393,8 +4393,8 @@ export const deleteZoneTag: API.OperationMethod<
   DeleteZoneTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteZoneTagRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteZoneTagResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteZoneTagRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteZoneTagResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4411,8 +4411,8 @@ export const getAccountTag: API.OperationMethod<
   GetAccountTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetAccountTagRequest>,
-  output: __S(58, __c7, 2) as any as S.Schema<GetAccountTagResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetAccountTagRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<GetAccountTagResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4429,8 +4429,8 @@ export const getSummary: API.OperationMethod<
   GetSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetSummaryRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<GetSummaryResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetSummaryRequest>,
+  output: __S(75, __c9, 3) as any as S.Schema<GetSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4447,8 +4447,8 @@ export const getZoneTag: API.OperationMethod<
   GetZoneTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetZoneTagRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<GetZoneTagResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetZoneTagRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<GetZoneTagResponse>,
   errors: [ZoneTagResourceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4467,8 +4467,8 @@ export const listKeys: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c11, 0) as any as S.Schema<ListKeysRequest>,
-    output: __S(96, __c12, 0) as any as S.Schema<ListKeysResponse>,
+    input: __S(96, __c12, 0) as any as S.Schema<ListKeysRequest>,
+    output: __S(104, __c13, 0) as any as S.Schema<ListKeysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4495,8 +4495,8 @@ export const listResourceTaggings: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(105, __c13, 1) as any as S.Schema<ListResourceTaggingsRequest>,
-    output: __S(108, __c13, 4) as any as S.Schema<ListResourceTaggingsResponse>,
+    input: __S(113, __c14, 1) as any as S.Schema<ListResourceTaggingsRequest>,
+    output: __S(115, __c14, 3) as any as S.Schema<ListResourceTaggingsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4524,7 +4524,7 @@ export const listValues: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListValuesRequest>,
-    output: __S(96, __c12, 0) as any as S.Schema<ListValuesResponse>,
+    output: __S(104, __c13, 0) as any as S.Schema<ListValuesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4550,7 +4550,7 @@ export const putAccountTag: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<PutAccountTagRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<PutAccountTagResponse>,
+  output: __S(56, __c7, 0) as any as S.Schema<PutAccountTagResponse>,
   errors: [Forbidden, TagPreconditionFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4571,8 +4571,8 @@ export const putZoneTag: API.OperationMethod<
   PutZoneTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<PutZoneTagRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<PutZoneTagResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<PutZoneTagRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<PutZoneTagResponse>,
   errors: [ZoneTagResourceNotFound, Forbidden, TagPreconditionFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4612,140 +4612,15 @@ function __c1(j: number): any {
           resourceId: S.String.pipe(T.Body("resource_id")),
           resourceType: S.String.pipe(T.Body("resource_type")),
           workerId: S.optional(S.String.pipe(T.Body("worker_id"))),
-          tags: S.optional(__S(16, __c2, 0)),
+          tags: S.optional(__S(64, __c8, 0)),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/tags", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutAccountTagRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            [
-              "id",
-              "accessApplicationId",
-              "etag",
-              "name",
-              "tags",
-              "type",
-              "zoneId",
-              "tagsUpdatedAt",
-            ],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "navigation", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "workerId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-          ],
-          {
-            key: "type",
-            values: [
-              "access_application",
-              "access_application_policy",
-              "access_group",
-              "access_service_token",
-              "account",
-              "account_ruleset",
-              "ai_gateway",
-              "ai_search_instance",
-              "ai_search_namespace",
-              "alerting_policy",
-              "alerting_webhook",
-              "api_gateway_operation",
-              "app_library_application",
-              "cloudflared_tunnel",
-              "custom_certificate",
-              "custom_hostname",
-              "cws_deployment",
-              "cws_policy",
-              "cws_policy_set",
-              "cws_workload",
-              "d1_database",
-              "device",
-              "dns_record",
-              "durable_object_namespace",
-              "gateway_list",
-              "gateway_rule",
-              "healthcheck",
-              "image",
-              "infrastructure_target",
-              "kv_namespace",
-              "load_balancer",
-              "load_balancer_monitor",
-              "load_balancer_pool",
-              "managed_client_certificate",
-              "namespace_worker",
-              "pages_project",
-              "queue",
-              "r2_bucket",
-              "resource_share",
-              "stream_live_input",
-              "stream_video",
-              "vectorize_index",
-              "worker",
-              "worker_route",
-              "worker_version",
-              "zone",
-              "zone_ruleset",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(9, __c1, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutAccountTagResponse" });
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4753,135 +4628,16 @@ function __c3(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           resourceId: S.String.pipe(T.Body("resource_id")),
           resourceType: S.String.pipe(T.Body("resource_type")),
-          tags: S.optional(__S(16, __c2, 0)),
+          tags: S.optional(__S(64, __c8, 0)),
           accessApplicationId: S.optional(S.String.pipe(T.Body("access_application_id"))),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/tags", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutZoneTagRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            [
-              "id",
-              "accessApplicationId",
-              "etag",
-              "name",
-              "tags",
-              "type",
-              "zoneId",
-              "tagsUpdatedAt",
-            ],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "navigation", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "workerId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-          ],
-          {
-            key: "type",
-            values: [
-              "access_application",
-              "access_application_policy",
-              "access_group",
-              "access_service_token",
-              "account",
-              "account_ruleset",
-              "ai_gateway",
-              "ai_search_instance",
-              "ai_search_namespace",
-              "alerting_policy",
-              "alerting_webhook",
-              "api_gateway_operation",
-              "app_library_application",
-              "cloudflared_tunnel",
-              "custom_certificate",
-              "custom_hostname",
-              "cws_deployment",
-              "cws_policy",
-              "cws_policy_set",
-              "cws_workload",
-              "d1_database",
-              "device",
-              "dns_record",
-              "durable_object_namespace",
-              "gateway_list",
-              "gateway_rule",
-              "healthcheck",
-              "image",
-              "infrastructure_target",
-              "kv_namespace",
-              "load_balancer",
-              "load_balancer_monitor",
-              "load_balancer_pool",
-              "managed_client_certificate",
-              "namespace_worker",
-              "pages_project",
-              "queue",
-              "r2_bucket",
-              "resource_share",
-              "stream_live_input",
-              "stream_video",
-              "vectorize_index",
-              "worker",
-              "worker_route",
-              "worker_version",
-              "zone",
-              "zone_ruleset",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(25, __c3, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutZoneTagResponse" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4897,7 +4653,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteAccountTagRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -4905,7 +4661,7 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4921,7 +4677,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteZoneTagRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4934,128 +4690,141 @@ function __c7(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/tags", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAccountTagRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            [
-              "id",
-              "accessApplicationId",
-              "etag",
-              "name",
-              "tags",
-              "type",
-              "zoneId",
-              "tagsUpdatedAt",
-            ],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "navigation", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "workerId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-          ],
-          {
-            key: "type",
-            values: [
-              "access_application",
-              "access_application_policy",
-              "access_group",
-              "access_service_token",
-              "account",
-              "account_ruleset",
-              "ai_gateway",
-              "ai_search_instance",
-              "ai_search_namespace",
-              "alerting_policy",
-              "alerting_webhook",
-              "api_gateway_operation",
-              "app_library_application",
-              "cloudflared_tunnel",
-              "custom_certificate",
-              "custom_hostname",
-              "cws_deployment",
-              "cws_policy",
-              "cws_policy_set",
-              "cws_workload",
-              "d1_database",
-              "device",
-              "dns_record",
-              "durable_object_namespace",
-              "gateway_list",
-              "gateway_rule",
-              "healthcheck",
-              "image",
-              "infrastructure_target",
-              "kv_namespace",
-              "load_balancer",
-              "load_balancer_monitor",
-              "load_balancer_pool",
-              "managed_client_certificate",
-              "namespace_worker",
-              "pages_project",
-              "queue",
-              "r2_bucket",
-              "resource_share",
-              "stream_live_input",
-              "stream_video",
-              "vectorize_index",
-              "worker",
-              "worker_route",
-              "worker_version",
-              "zone",
-              "zone_ruleset",
-            ],
-          },
-        ),
-      );
-    case 2:
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
-        __S(57, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(71, __c8, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAccountTagResponse" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          etag: S.String,
+          name: S.String,
+          tags: __S(64, __c8, 0),
+          type: S.String,
+          tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+        }),
+      ).annotate({ identifier: "AccountTagsGetResultAccessApplication" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          accessApplicationId: S.String.pipe(T.Body("access_application_id")),
+          etag: S.String,
+          name: S.String,
+          tags: __S(64, __c8, 0),
+          type: S.String,
+          zoneId: S.String.pipe(T.Body("zone_id")),
+          tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+        }),
+      ).annotate({ identifier: "AccountTagsGetResultAccessApplicationPolicy" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          etag: S.String,
+          name: S.String,
+          tags: __S(64, __c8, 0),
+          type: S.String,
+          zoneId: S.String.pipe(T.Body("zone_id")),
+          tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+        }),
+      ).annotate({ identifier: "AccountTagsGetResultAPIGatewayOperation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          namespaceName: S.String.pipe(T.Body("namespace_name")),
+          scriptName: S.String.pipe(T.Body("script_name")),
+        }),
+      ).annotate({ identifier: "AccountTagsGetResultNamespaceWorkerNavigation" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          etag: S.String,
+          name: S.String,
+          tags: __S(64, __c8, 0),
+          type: S.String,
+          navigation: S.optional(S.NullOr(__S(68, __c8, 4))),
+          tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+        }),
+      ).annotate({ identifier: "AccountTagsGetResultNamespaceWorker" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          etag: S.String,
+          name: S.String,
+          tags: __S(64, __c8, 0),
+          type: S.String,
+          workerId: S.String.pipe(T.Body("worker_id")),
+          tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
+        }),
+      ).annotate({ identifier: "AccountTagsGetResultWorkerVersion" });
+    case 7:
+      return S.Union([
+        __S(65, __c8, 1),
+        __S(66, __c8, 2),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(67, __c8, 3),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(69, __c8, 5),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(65, __c8, 1),
+        __S(67, __c8, 3),
+        __S(70, __c8, 6),
+        __S(67, __c8, 3),
+        __S(67, __c8, 3),
+      ]);
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5070,24 +4839,24 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          values: __S(72, __c9, 0),
+          values: __S(80, __c10, 0),
         }),
       ).annotate({ identifier: "GetSummaryResultItem" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
-        __S(66, __c8, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(74, __c9, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSummaryResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5100,128 +4869,9 @@ function __c10(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/tags", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetZoneTagRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            [
-              "id",
-              "accessApplicationId",
-              "etag",
-              "name",
-              "tags",
-              "type",
-              "zoneId",
-              "tagsUpdatedAt",
-            ],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "navigation", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "workerId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-          ],
-          {
-            key: "type",
-            values: [
-              "access_application",
-              "access_application_policy",
-              "access_group",
-              "access_service_token",
-              "account",
-              "account_ruleset",
-              "ai_gateway",
-              "ai_search_instance",
-              "ai_search_namespace",
-              "alerting_policy",
-              "alerting_webhook",
-              "api_gateway_operation",
-              "app_library_application",
-              "cloudflared_tunnel",
-              "custom_certificate",
-              "custom_hostname",
-              "cws_deployment",
-              "cws_policy",
-              "cws_policy_set",
-              "cws_workload",
-              "d1_database",
-              "device",
-              "dns_record",
-              "durable_object_namespace",
-              "gateway_list",
-              "gateway_rule",
-              "healthcheck",
-              "image",
-              "infrastructure_target",
-              "kv_namespace",
-              "load_balancer",
-              "load_balancer_monitor",
-              "load_balancer_pool",
-              "managed_client_certificate",
-              "namespace_worker",
-              "pages_project",
-              "queue",
-              "r2_bucket",
-              "resource_share",
-              "stream_live_input",
-              "stream_video",
-              "vectorize_index",
-              "worker",
-              "worker_route",
-              "worker_version",
-              "zone",
-              "zone_ruleset",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(81, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetZoneTagResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5234,18 +4884,18 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ListKeysRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(72, __c9, 0).pipe(T.EnvelopePayload()),
+          result: __S(80, __c10, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListKeysResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -5253,138 +4903,23 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          id: S.optional(__S(80, __c10, 0).pipe(T.Query())),
           caseInsensitive: S.optional(S.Boolean.pipe(T.Query("case_insensitive"))),
           cursor: S.optional(S.String.pipe(T.Query())),
           includeNavigation: S.optional(S.Boolean.pipe(T.Query("include_navigation"))),
           name: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          type: S.optional(__S(104, __c13, 0).pipe(T.Query())),
+          tag: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          type: S.optional(__S(112, __c14, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/tags/resources", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourceTaggingsRequest" });
     case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            [
-              "id",
-              "accessApplicationId",
-              "etag",
-              "name",
-              "tags",
-              "type",
-              "zoneId",
-              "tagsUpdatedAt",
-            ],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "navigation", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "workerId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-            ["id", "etag", "name", "tags", "type", "zoneId", "tagsUpdatedAt"],
-          ],
-          {
-            key: "type",
-            values: [
-              "access_application",
-              "access_application_policy",
-              "access_group",
-              "access_service_token",
-              "account",
-              "account_ruleset",
-              "ai_gateway",
-              "ai_search_instance",
-              "ai_search_namespace",
-              "alerting_policy",
-              "alerting_webhook",
-              "api_gateway_operation",
-              "app_library_application",
-              "cloudflared_tunnel",
-              "custom_certificate",
-              "custom_hostname",
-              "cws_deployment",
-              "cws_policy",
-              "cws_policy_set",
-              "cws_workload",
-              "d1_database",
-              "device",
-              "dns_record",
-              "durable_object_namespace",
-              "gateway_list",
-              "gateway_rule",
-              "healthcheck",
-              "image",
-              "infrastructure_target",
-              "kv_namespace",
-              "load_balancer",
-              "load_balancer_monitor",
-              "load_balancer_pool",
-              "managed_client_certificate",
-              "namespace_worker",
-              "pages_project",
-              "queue",
-              "r2_bucket",
-              "resource_share",
-              "stream_live_input",
-              "stream_video",
-              "vectorize_index",
-              "worker",
-              "worker_route",
-              "worker_version",
-              "zone",
-              "zone_ruleset",
-            ],
-          },
-        ),
-      );
+      return S.Array(__S(71, __c8, 7));
     case 3:
-      return S.Array(__S(106, __c13, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(107, __c13, 3).pipe(T.EnvelopePayload()),
+          result: __S(114, __c14, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourceTaggingsResponse" });
