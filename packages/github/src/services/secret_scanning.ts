@@ -162,6 +162,54 @@ export interface BulkDeleteRepoCustomPatternsRequest {
     | undefined;
 }
 export interface BulkDeleteRepoCustomPatternsResponse {}
+/** A custom pattern to dry run in a bulk operation. */
+export interface SecretScanningCustomPatternToDryRun {
+  /** The ID of the custom pattern to dry run. */
+  pattern_id: number;
+  custom_pattern_version: string | null;
+}
+/** The list of custom patterns to dry run (maximum 100). */
+export type BulkDryRunOrgCustomPatternsRequestPatternsList =
+  Array<SecretScanningCustomPatternToDryRun>;
+/** The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10). If omitted, the dry run covers all repositories in the organization. */
+export type BulkDryRunOrgCustomPatternsRequestSelectedRepositoryIdsList = Array<number>;
+export interface BulkDryRunOrgCustomPatternsRequest {
+  /** The organization name. The name is not case sensitive. */
+  org: string;
+  /** The list of custom patterns to dry run (maximum 100). */
+  patterns: BulkDryRunOrgCustomPatternsRequestPatternsList;
+  /** The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10). If omitted, the dry run covers all repositories in the organization. */
+  selected_repository_ids?: BulkDryRunOrgCustomPatternsRequestSelectedRepositoryIdsList | undefined;
+}
+export interface BulkDryRunOrgCustomPatternsResponse {}
+/** The list of custom patterns to dry run (maximum 100). */
+export type BulkDryRunRepoCustomPatternsRequestPatternsList =
+  Array<SecretScanningCustomPatternToDryRun>;
+export interface BulkDryRunRepoCustomPatternsRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The list of custom patterns to dry run (maximum 100). */
+  patterns: BulkDryRunRepoCustomPatternsRequestPatternsList;
+}
+export interface BulkDryRunRepoCustomPatternsResponse {}
+export interface CancelBulkDryRunOrgCustomPatternsRequest {
+  /** The organization name. The name is not case sensitive. */
+  org: string;
+  /** The ID of the dry run, as returned when the dry run was started. */
+  dry_run_id: number;
+}
+export interface CancelBulkDryRunOrgCustomPatternsResponse {}
+export interface CancelBulkDryRunRepoCustomPatternsRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The ID of the dry run, as returned when the dry run was started. */
+  dry_run_id: number;
+}
+export interface CancelBulkDryRunRepoCustomPatternsResponse {}
 /** The reason for bypassing push protection. */
 export type SecretScanningPushProtectionBypassReason =
   | "false_positive"
@@ -442,6 +490,66 @@ export interface SecretScanningAlertWithMetadata {
   closure_request_reviewer_comment?: string | null | undefined;
   closure_request_reviewer?: NullableSimpleUser | null | undefined;
   metadata?: SecretScanningAlertMetadata | undefined;
+}
+export interface GetBulkDryRunOrgCustomPatternsRequest {
+  /** The organization name. The name is not case sensitive. */
+  org: string;
+  /** The ID of the dry run, as returned when the dry run was started. */
+  dry_run_id: number;
+}
+/** The overall status of the dry run. */
+export type SecretScanningCustomPatternBulkDryRunStatusStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The status of the dry run for this pattern. */
+export type SecretScanningCustomPatternDryRunResultStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The result of a dry run for a single secret scanning custom pattern. */
+export interface SecretScanningCustomPatternDryRunResult {
+  /** The ID of the custom pattern. */
+  id: number;
+  /** The current name of the custom pattern. */
+  name: string;
+  custom_pattern_version: string | null;
+  /** The status of the dry run for this pattern. */
+  status: SecretScanningCustomPatternDryRunResultStatus;
+  /** The number of matches found so far. */
+  match_count: number;
+  /** Why the dry run for this pattern finished early. `result_cap_reached` means the match count reached the maximum that is recorded. `null` otherwise. */
+  reason: string | null;
+}
+/** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+export type SecretScanningCustomPatternBulkDryRunStatusPatternsList =
+  Array<SecretScanningCustomPatternDryRunResult>;
+/** The status of a bulk dry run, including the dry run result for each custom pattern in the run. */
+export interface SecretScanningCustomPatternBulkDryRunStatus {
+  /** The ID of the dry run. */
+  dry_run_id: number;
+  /** The overall status of the dry run. */
+  status: SecretScanningCustomPatternBulkDryRunStatusStatus;
+  /** The number of repositories being scanned by the dry run. */
+  total_repos: number;
+  /** The date and time the dry run started in ISO 8601 format. `null` if it has not started. */
+  started_at: string | null;
+  /** The date and time the dry run finished in ISO 8601 format. `null` if it has not finished. */
+  finished_at: string | null;
+  /** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+  patterns: SecretScanningCustomPatternBulkDryRunStatusPatternsList;
+}
+export interface GetBulkDryRunRepoCustomPatternsRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The ID of the dry run, as returned when the dry run was started. */
+  dry_run_id: number;
 }
 export interface GetScanHistoryRequest {
   /** The account owner of the repository. The name is not case sensitive. */
@@ -855,6 +963,12 @@ export type ListLocationsForAlertResponseBodyList = Array<SecretScanningLocation
 export type ListLocationsForAlertResponse = ListLocationsForAlertResponseBodyList;
 export type ListOrgCustomPatternsRequestState = "published" | "unpublished";
 export type ListOrgCustomPatternsRequestPushProtection = "enabled" | "disabled";
+export type ListOrgCustomPatternsRequestDryRunStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
 export type ListOrgCustomPatternsRequestSort = "created" | "updated" | "name";
 export type ListOrgCustomPatternsRequestDirection = "asc" | "desc";
 export interface ListOrgCustomPatternsRequest {
@@ -864,6 +978,8 @@ export interface ListOrgCustomPatternsRequest {
   state?: ListOrgCustomPatternsRequestState | (string & {}) | undefined;
   /** Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status. */
   push_protection?: ListOrgCustomPatternsRequestPushProtection | (string & {}) | undefined;
+  /** Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status. */
+  dry_run_status?: ListOrgCustomPatternsRequestDryRunStatus | (string & {}) | undefined;
   /** The property to sort the results by. */
   sort?: ListOrgCustomPatternsRequestSort | (string & {}) | undefined;
   /** The direction to sort the results by. */
@@ -879,6 +995,26 @@ export type SecretScanningCustomPatternWithDryRunState = "published" | "unpublis
 export type SecretScanningCustomPatternWithDryRunMustMatchList = Array<string>;
 /** List of regexes that the secret must not match. */
 export type SecretScanningCustomPatternWithDryRunMustNotMatchList = Array<string>;
+/** The status of the dry run. */
+export type SecretScanningCustomPatternWithDryRunDryRunStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The most recent dry run of the custom pattern. `null` if the custom pattern has no dry run. */
+export interface SecretScanningCustomPatternWithDryRunDryRun {
+  /** The ID of the bulk dry run this dry run belongs to. `null` if it was not part of a bulk dry run. */
+  dry_run_id: number | null;
+  /** The status of the dry run. */
+  status: SecretScanningCustomPatternWithDryRunDryRunStatus;
+  /** The number of matches the dry run found. */
+  match_count: number;
+  /** The date and time the dry run started in ISO 8601 format. `null` if it has not started. */
+  started_at: string | null;
+  /** The date and time the dry run finished in ISO 8601 format. `null` if it has not finished. */
+  finished_at: string | null;
+}
 /** A custom pattern for secret scanning. */
 export interface SecretScanningCustomPatternWithDryRun {
   /** The ID of the custom pattern. */
@@ -906,6 +1042,8 @@ export interface SecretScanningCustomPatternWithDryRun {
   created_at?: string | undefined;
   /** The date and time the custom pattern was last updated in ISO 8601 format. */
   updated_at?: string | undefined;
+  /** The most recent dry run of the custom pattern. `null` if the custom pattern has no dry run. */
+  dry_run?: SecretScanningCustomPatternWithDryRunDryRun | null | undefined;
 }
 export type ListOrgCustomPatternsResponseBodyList = Array<SecretScanningCustomPatternWithDryRun>;
 export type ListOrgCustomPatternsResponse = ListOrgCustomPatternsResponseBodyList;
@@ -965,6 +1103,12 @@ export interface SecretScanningPatternConfiguration {
 }
 export type ListRepoCustomPatternsRequestState = "published" | "unpublished";
 export type ListRepoCustomPatternsRequestPushProtection = "enabled" | "disabled";
+export type ListRepoCustomPatternsRequestDryRunStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
 export type ListRepoCustomPatternsRequestSort = "created" | "updated" | "name";
 export type ListRepoCustomPatternsRequestDirection = "asc" | "desc";
 export interface ListRepoCustomPatternsRequest {
@@ -976,6 +1120,8 @@ export interface ListRepoCustomPatternsRequest {
   state?: ListRepoCustomPatternsRequestState | (string & {}) | undefined;
   /** Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status. */
   push_protection?: ListRepoCustomPatternsRequestPushProtection | (string & {}) | undefined;
+  /** Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status. */
+  dry_run_status?: ListRepoCustomPatternsRequestDryRunStatus | (string & {}) | undefined;
   /** The property to sort the results by. */
   sort?: ListRepoCustomPatternsRequestSort | (string & {}) | undefined;
   /** The direction to sort the results by. */
@@ -1103,7 +1249,7 @@ export const bulkCreateOrgCustomPatterns: API.OperationMethod<
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<BulkCreateOrgCustomPatternsRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<BulkCreateOrgCustomPatternsResponse>,
+  output: __S(11, __c1, 3) as any as S.Schema<BulkCreateOrgCustomPatternsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1121,7 +1267,7 @@ export const bulkCreateRepoCustomPatterns: API.OperationMethod<
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<BulkCreateRepoCustomPatternsRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<BulkCreateRepoCustomPatternsResponse>,
+  output: __S(11, __c1, 3) as any as S.Schema<BulkCreateRepoCustomPatternsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1138,8 +1284,8 @@ export const bulkDeleteOrgCustomPatterns: API.OperationMethod<
   BulkDeleteOrgCustomPatternsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<BulkDeleteOrgCustomPatternsRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<BulkDeleteOrgCustomPatternsResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<BulkDeleteOrgCustomPatternsRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<BulkDeleteOrgCustomPatternsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1156,14 +1302,86 @@ export const bulkDeleteRepoCustomPatterns: API.OperationMethod<
   BulkDeleteRepoCustomPatternsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<BulkDeleteRepoCustomPatternsRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<BulkDeleteRepoCustomPatternsResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<BulkDeleteRepoCustomPatternsRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<BulkDeleteRepoCustomPatternsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BulkDeleteRepoCustomPatterns",
+}));
+
+export type BulkDryRunOrgCustomPatternsError = GithubOpError;
+/** Bulk dry run organization custom patterns Starts a dry run for several unpublished secret scanning custom patterns in an organization. The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started. If `selected_repository_ids` is omitted, the dry run covers all repositories in the organization. Repositories that do not belong to the organization, or that do not have secret scanning enabled, are ignored. Personal access tokens (classic) need the `write:org` scope to use this endpoint. */
+export const bulkDryRunOrgCustomPatterns: API.OperationMethod<
+  BulkDryRunOrgCustomPatternsRequest,
+  BulkDryRunOrgCustomPatternsResponse,
+  BulkDryRunOrgCustomPatternsError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(193, __c24, 1) as any as S.Schema<BulkDryRunOrgCustomPatternsRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<BulkDryRunOrgCustomPatternsResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDryRunOrgCustomPatterns",
+}));
+
+export type BulkDryRunRepoCustomPatternsError = GithubOpError;
+/** Bulk dry run repository custom patterns Starts a dry run for several unpublished secret scanning custom patterns in a repository. The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository permission. */
+export const bulkDryRunRepoCustomPatterns: API.OperationMethod<
+  BulkDryRunRepoCustomPatternsRequest,
+  BulkDryRunRepoCustomPatternsResponse,
+  BulkDryRunRepoCustomPatternsError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<BulkDryRunRepoCustomPatternsRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<BulkDryRunRepoCustomPatternsResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDryRunRepoCustomPatterns",
+}));
+
+export type CancelBulkDryRunOrgCustomPatternsError = GithubOpError;
+/** Cancel bulk dry run for organization custom patterns Cancels a bulk dry run of secret scanning custom patterns in an organization. Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped. A dry run that has already completed or been cancelled cannot be cancelled. Personal access tokens (classic) need the `write:org` scope to use this endpoint. */
+export const cancelBulkDryRunOrgCustomPatterns: API.OperationMethod<
+  CancelBulkDryRunOrgCustomPatternsRequest,
+  CancelBulkDryRunOrgCustomPatternsResponse,
+  CancelBulkDryRunOrgCustomPatternsError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(216, __c27, 0) as any as S.Schema<CancelBulkDryRunOrgCustomPatternsRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<CancelBulkDryRunOrgCustomPatternsResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelBulkDryRunOrgCustomPatterns",
+}));
+
+export type CancelBulkDryRunRepoCustomPatternsError = GithubOpError;
+/** Cancel bulk dry run for repository custom patterns Cancels a bulk dry run of secret scanning custom patterns in a repository. Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped. A dry run that has already completed or been cancelled cannot be cancelled. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository permission. */
+export const cancelBulkDryRunRepoCustomPatterns: API.OperationMethod<
+  CancelBulkDryRunRepoCustomPatternsRequest,
+  CancelBulkDryRunRepoCustomPatternsResponse,
+  CancelBulkDryRunRepoCustomPatternsError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c28, 0) as any as S.Schema<CancelBulkDryRunRepoCustomPatternsRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<CancelBulkDryRunRepoCustomPatternsResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelBulkDryRunRepoCustomPatterns",
 }));
 
 export type CreatePushProtectionBypassError = GithubOpError;
@@ -1174,8 +1392,8 @@ export const createPushProtectionBypass: API.OperationMethod<
   CreatePushProtectionBypassError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreatePushProtectionBypassRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<SecretScanningPushProtectionBypass>,
+  input: __S(232, __c29, 0) as any as S.Schema<CreatePushProtectionBypassRequest>,
+  output: __S(233, __c29, 1) as any as S.Schema<SecretScanningPushProtectionBypass>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1192,14 +1410,50 @@ export const getAlert: API.OperationMethod<
   GetAlertError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetAlertRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<SecretScanningAlertWithMetadata>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetAlertRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<SecretScanningAlertWithMetadata>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAlert",
+}));
+
+export type GetBulkDryRunOrgCustomPatternsError = GithubOpError;
+/** Get bulk dry run status for organization custom patterns Gets the status of a bulk dry run of secret scanning custom patterns in an organization, as well as the dry run result for each custom pattern in the run. Personal access tokens (classic) need the `read:org` scope to use this endpoint. */
+export const getBulkDryRunOrgCustomPatterns: API.OperationMethod<
+  GetBulkDryRunOrgCustomPatternsRequest,
+  SecretScanningCustomPatternBulkDryRunStatus,
+  GetBulkDryRunOrgCustomPatternsError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<GetBulkDryRunOrgCustomPatternsRequest>,
+  output: __S(50, __c6, 2) as any as S.Schema<SecretScanningCustomPatternBulkDryRunStatus>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBulkDryRunOrgCustomPatterns",
+}));
+
+export type GetBulkDryRunRepoCustomPatternsError = GithubOpError;
+/** Get bulk dry run status for repository custom patterns Gets the status of a bulk dry run of secret scanning custom patterns in a repository, as well as the dry run result for each custom pattern in the run. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository permission. */
+export const getBulkDryRunRepoCustomPatterns: API.OperationMethod<
+  GetBulkDryRunRepoCustomPatternsRequest,
+  SecretScanningCustomPatternBulkDryRunStatus,
+  GetBulkDryRunRepoCustomPatternsError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<GetBulkDryRunRepoCustomPatternsRequest>,
+  output: __S(50, __c6, 2) as any as S.Schema<SecretScanningCustomPatternBulkDryRunStatus>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBulkDryRunRepoCustomPatterns",
 }));
 
 export type GetScanHistoryError = GithubOpError;
@@ -1210,8 +1464,8 @@ export const getScanHistory: API.OperationMethod<
   GetScanHistoryError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetScanHistoryRequest>,
-  output: __S(165, __c20, 5) as any as S.Schema<SecretScanningScanHistory>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetScanHistoryRequest>,
+  output: __S(69, __c8, 5) as any as S.Schema<SecretScanningScanHistory>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1230,8 +1484,8 @@ export const listAlertsForOrg: API.PaginatedOperationMethod<
   OrganizationSecretScanningAlert
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(168, __c21, 0) as any as S.Schema<ListAlertsForOrgRequest>,
-    output: __S(172, __c21, 4) as any as S.Schema<ListAlertsForOrgResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListAlertsForOrgRequest>,
+    output: __S(76, __c9, 4) as any as S.Schema<ListAlertsForOrgResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1253,8 +1507,8 @@ export const listAlertsForRepo: API.PaginatedOperationMethod<
   SecretScanningAlert
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c22, 0) as any as S.Schema<ListAlertsForRepoRequest>,
-    output: __S(179, __c22, 3) as any as S.Schema<ListAlertsForRepoResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListAlertsForRepoRequest>,
+    output: __S(83, __c10, 3) as any as S.Schema<ListAlertsForRepoResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1276,8 +1530,8 @@ export const listLocationsForAlert: API.PaginatedOperationMethod<
   SecretScanningLocation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(184, __c23, 0) as any as S.Schema<ListLocationsForAlertRequest>,
-    output: __S(187, __c23, 3) as any as S.Schema<ListLocationsForAlertResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListLocationsForAlertRequest>,
+    output: __S(91, __c11, 3) as any as S.Schema<ListLocationsForAlertResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1297,8 +1551,8 @@ export const listOrgCustomPatterns: API.OperationMethod<
   ListOrgCustomPatternsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListOrgCustomPatternsRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<ListOrgCustomPatternsResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<ListOrgCustomPatternsRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<ListOrgCustomPatternsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1315,8 +1569,8 @@ export const listOrgPatternConfigs: API.OperationMethod<
   ListOrgPatternConfigsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListOrgPatternConfigsRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<SecretScanningPatternConfiguration>,
+  input: __S(112, __c14, 0) as any as S.Schema<ListOrgPatternConfigsRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<SecretScanningPatternConfiguration>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1333,8 +1587,8 @@ export const listRepoCustomPatterns: API.OperationMethod<
   ListRepoCustomPatternsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ListRepoCustomPatternsRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<ListRepoCustomPatternsResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<ListRepoCustomPatternsRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<ListRepoCustomPatternsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1351,8 +1605,8 @@ export const updateAlert: API.OperationMethod<
   UpdateAlertError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateAlertRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<SecretScanningAlertWithMetadata>,
+  input: __S(128, __c16, 0) as any as S.Schema<UpdateAlertRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<SecretScanningAlertWithMetadata>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1369,8 +1623,8 @@ export const updateOrgCustomPattern: API.OperationMethod<
   UpdateOrgCustomPatternError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<UpdateOrgCustomPatternRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<SecretScanningCustomPattern>,
+  input: __S(160, __c20, 0) as any as S.Schema<UpdateOrgCustomPatternRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<SecretScanningCustomPattern>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1387,8 +1641,8 @@ export const updateOrgPatternConfigs: API.OperationMethod<
   UpdateOrgPatternConfigsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c11, 4) as any as S.Schema<UpdateOrgPatternConfigsRequest>,
-  output: __S(93, __c11, 5) as any as S.Schema<UpdateOrgPatternConfigsResponse>,
+  input: __S(172, __c21, 4) as any as S.Schema<UpdateOrgPatternConfigsRequest>,
+  output: __S(173, __c21, 5) as any as S.Schema<UpdateOrgPatternConfigsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1405,8 +1659,8 @@ export const updateRepoCustomPattern: API.OperationMethod<
   UpdateRepoCustomPatternError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateRepoCustomPatternRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<SecretScanningCustomPattern>,
+  input: __S(176, __c22, 0) as any as S.Schema<UpdateRepoCustomPatternRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<SecretScanningCustomPattern>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1438,16 +1692,18 @@ function __c1(j: number): any {
           pattern: S.String,
           start_delimiter: S.optional(S.String),
           end_delimiter: S.optional(S.String),
-          must_match: S.optional(__S(24, __c3, 0)),
-          must_not_match: S.optional(__S(24, __c3, 0)),
+          must_match: S.optional(__S(16, __c2, 0)),
+          must_not_match: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "SecretScanningCustomPatternToCreate" });
     case 1:
       return S.Array(__S(8, __c1, 0));
     case 2:
+      return S.Array(__S(24, __c3, 0));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          created_patterns: S.optional(__S(16, __c2, 0)),
+          created_patterns: S.optional(__S(10, __c1, 2)),
         }),
       ).annotate({ identifier: "BulkCreateOrgCustomPatternsResponse" });
   }
@@ -1455,14 +1711,12 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(25, __c3, 1));
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -1473,8 +1727,8 @@ function __c3(j: number): any {
           push_protection_enabled: S.Boolean,
           start_delimiter: S.optional(S.NullOr(S.String)),
           end_delimiter: S.optional(S.NullOr(S.String)),
-          must_match: S.optional(S.NullOr(__S(24, __c3, 0))),
-          must_not_match: S.optional(S.NullOr(__S(24, __c3, 0))),
+          must_match: S.optional(S.NullOr(__S(16, __c2, 0))),
+          must_not_match: S.optional(S.NullOr(__S(16, __c2, 0))),
           custom_pattern_version: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
@@ -1506,24 +1760,43 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
-          state: S.optional(S.String.pipe(T.Query())),
-          push_protection: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
+          dry_run_id: S.Number.pipe(T.Label()),
         }).pipe(
-          T.Http({ method: "GET", uri: "/orgs/{org}/secret-scanning/custom-patterns", code: 200 }),
+          T.Http({
+            method: "GET",
+            uri: "/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "ListOrgCustomPatternsRequest" });
+      ).annotate({ identifier: "GetBulkDryRunOrgCustomPatternsRequest" });
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(16, __c2, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListOrgCustomPatternsResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+          custom_pattern_version: S.NullOr(S.String),
+          status: S.String,
+          match_count: S.Number,
+          reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SecretScanningCustomPatternDryRunResult" });
+    case 1:
+      return S.Array(__S(48, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          dry_run_id: S.Number,
+          status: S.String,
+          total_repos: S.Number,
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+          patterns: __S(49, __c6, 1),
+        }),
+      ).annotate({ identifier: "SecretScanningCustomPatternBulkDryRunStatus" });
   }
 }
 function __c7(j: number): any {
@@ -1531,365 +1804,20 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          org: S.String.pipe(T.Label()),
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          dry_run_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/orgs/{org}/secret-scanning/pattern-configurations",
+            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListOrgPatternConfigsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          token_type: S.optional(S.String),
-          custom_pattern_version: S.optional(S.NullOr(S.String)),
-          slug: S.optional(S.String),
-          display_name: S.optional(S.String),
-          alert_total: S.optional(S.Number),
-          alert_total_percentage: S.optional(S.Number),
-          false_positives: S.optional(S.Number),
-          false_positive_rate: S.optional(S.Number),
-          bypass_rate: S.optional(S.Number),
-          default_setting: S.optional(S.String),
-          enterprise_setting: S.optional(S.NullOr(S.String)),
-          setting: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecretScanningPatternOverride" });
-    case 2:
-      return S.Array(__S(57, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          pattern_config_version: S.optional(S.NullOr(S.String)),
-          provider_pattern_overrides: S.optional(__S(58, __c7, 2)),
-          custom_pattern_overrides: S.optional(__S(58, __c7, 2)),
-        }),
-      ).annotate({ identifier: "SecretScanningPatternConfiguration" });
+      ).annotate({ identifier: "GetBulkDryRunRepoCustomPatternsRequest" });
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          state: S.optional(S.String.pipe(T.Query())),
-          push_protection: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListRepoCustomPatternsRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          alert_number: S.Number.pipe(T.Label()),
-          state: S.optional(S.String),
-          resolution: S.optional(S.NullOr(S.String)),
-          resolution_comment: S.optional(S.NullOr(S.String)),
-          assignee: S.optional(S.NullOr(S.String)),
-          validity: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAlertRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          pattern_id: S.Number.pipe(T.Label()),
-          pattern: S.optional(S.String),
-          start_delimiter: S.optional(S.String),
-          end_delimiter: S.optional(S.String),
-          must_match: S.optional(__S(24, __c3, 0)),
-          must_not_match: S.optional(__S(24, __c3, 0)),
-          custom_pattern_version: S.NullOr(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/orgs/{org}/secret-scanning/custom-patterns/{pattern_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateOrgCustomPatternRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          token_type: S.optional(S.String),
-          push_protection_setting: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateOrgPatternConfigsRequestProviderPatternSettingsItem" });
-    case 1:
-      return S.Array(__S(88, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          token_type: S.optional(S.String),
-          custom_pattern_version: S.optional(S.NullOr(S.String)),
-          push_protection_setting: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateOrgPatternConfigsRequestCustomPatternSettingsItem" });
-    case 3:
-      return S.Array(__S(90, __c11, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          pattern_config_version: S.optional(S.NullOr(S.String)),
-          provider_pattern_settings: S.optional(__S(89, __c11, 1)),
-          custom_pattern_settings: S.optional(__S(91, __c11, 3)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/orgs/{org}/secret-scanning/pattern-configurations",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateOrgPatternConfigsRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          pattern_config_version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateOrgPatternConfigsResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          pattern_id: S.Number.pipe(T.Label()),
-          pattern: S.optional(S.String),
-          start_delimiter: S.optional(S.String),
-          end_delimiter: S.optional(S.String),
-          must_match: S.optional(__S(24, __c3, 0)),
-          must_not_match: S.optional(__S(24, __c3, 0)),
-          custom_pattern_version: S.NullOr(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateRepoCustomPatternRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          patterns: __S(113, __c14, 1),
-          post_delete_action: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/orgs/{org}/secret-scanning/custom-patterns",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BulkDeleteOrgCustomPatternsRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pattern_id: S.Number,
-          custom_pattern_version: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SecretScanningCustomPatternToDelete" });
-    case 1:
-      return S.Array(__S(112, __c14, 0));
-    case 2:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "BulkDeleteOrgCustomPatternsResponse",
-      });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          patterns: __S(113, __c14, 1),
-          post_delete_action: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BulkDeleteRepoCustomPatternsRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          reason: S.String,
-          placeholder_id: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/repos/{owner}/{repo}/secret-scanning/push-protection-bypasses",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreatePushProtectionBypassRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.String),
-          expire_at: S.optional(S.NullOr(S.String)),
-          token_type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecretScanningPushProtectionBypass" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          alert_number: S.Number.pipe(T.Label()),
-          hide_secret: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAlertRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "SecretScanningAlertMetadataItem" });
-    case 1:
-      return S.Array(__S(144, __c18, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          number: S.optional(S.Number),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.String),
-          html_url: S.optional(S.String),
-          locations_url: S.optional(S.String),
-          state: S.optional(S.String),
-          resolution: S.optional(S.NullOr(S.String)),
-          resolved_at: S.optional(S.NullOr(S.String)),
-          resolved_by: S.optional(S.NullOr(__S(152, __c19, 0))),
-          resolution_comment: S.optional(S.NullOr(S.String)),
-          secret_type: S.optional(S.String),
-          secret_type_display_name: S.optional(S.String),
-          provider: S.optional(S.NullOr(S.String)),
-          provider_slug: S.optional(S.NullOr(S.String)),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          push_protection_bypassed: S.optional(S.NullOr(S.Boolean)),
-          push_protection_bypassed_by: S.optional(S.NullOr(__S(152, __c19, 0))),
-          push_protection_bypassed_at: S.optional(S.NullOr(S.String)),
-          push_protection_bypass_request_reviewer: S.optional(S.NullOr(__S(152, __c19, 0))),
-          push_protection_bypass_request_reviewer_comment: S.optional(S.NullOr(S.String)),
-          push_protection_bypass_request_comment: S.optional(S.NullOr(S.String)),
-          push_protection_bypass_request_html_url: S.optional(S.NullOr(S.String)),
-          validity: S.optional(S.String),
-          publicly_leaked: S.optional(S.NullOr(S.Boolean)),
-          multi_repo: S.optional(S.NullOr(S.Boolean)),
-          is_base64_encoded: S.optional(S.NullOr(S.Boolean)),
-          first_location_detected: S.optional(S.NullOr(S.Unknown)),
-          has_more_locations: S.optional(S.Boolean),
-          assigned_to: S.optional(S.NullOr(__S(152, __c19, 0))),
-          closure_request_comment: S.optional(S.NullOr(S.String)),
-          closure_request_reviewer_comment: S.optional(S.NullOr(S.String)),
-          closure_request_reviewer: S.optional(S.NullOr(__S(152, __c19, 0))),
-          metadata: S.optional(__S(145, __c18, 1)),
-        }),
-      ).annotate({ identifier: "SecretScanningAlertWithMetadata" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          email: S.optional(S.NullOr(S.String)),
-          login: S.String,
-          id: S.Number,
-          node_id: S.String,
-          avatar_url: S.String,
-          gravatar_id: S.NullOr(S.String),
-          url: S.String,
-          html_url: S.String,
-          followers_url: S.String,
-          following_url: S.String,
-          gists_url: S.String,
-          starred_url: S.String,
-          subscriptions_url: S.String,
-          organizations_url: S.String,
-          repos_url: S.String,
-          events_url: S.String,
-          received_events_url: S.String,
-          type: S.String,
-          site_admin: S.Boolean,
-          starred_at: S.optional(S.String),
-          user_view_type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NullableSimpleUser" });
-  }
-}
-function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1914,7 +1842,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "SecretScanningScan" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1927,20 +1855,20 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "SecretScanningScanHistoryCustomPatternBackfillScansItem" });
     case 4:
-      return S.Array(__S(163, __c20, 3));
+      return S.Array(__S(67, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          incremental_scans: S.optional(__S(162, __c20, 2)),
-          pattern_update_scans: S.optional(__S(162, __c20, 2)),
-          backfill_scans: S.optional(__S(162, __c20, 2)),
-          custom_pattern_backfill_scans: S.optional(__S(164, __c20, 4)),
-          generic_secrets_backfill_scans: S.optional(__S(162, __c20, 2)),
+          incremental_scans: S.optional(__S(66, __c8, 2)),
+          pattern_update_scans: S.optional(__S(66, __c8, 2)),
+          backfill_scans: S.optional(__S(66, __c8, 2)),
+          custom_pattern_backfill_scans: S.optional(__S(68, __c8, 4)),
+          generic_secrets_backfill_scans: S.optional(__S(66, __c8, 2)),
         }),
       ).annotate({ identifier: "SecretScanningScanHistory" });
   }
 }
-function __c21(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1975,7 +1903,7 @@ function __c21(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          owner: __S(152, __c19, 0),
+          owner: __S(248, __c31, 0),
           private: S.Boolean,
           html_url: S.String,
           description: S.NullOr(S.String),
@@ -2031,17 +1959,17 @@ function __c21(j: number): any {
           state: S.optional(S.String),
           resolution: S.optional(S.NullOr(S.String)),
           resolved_at: S.optional(S.NullOr(S.String)),
-          resolved_by: S.optional(S.NullOr(__S(152, __c19, 0))),
+          resolved_by: S.optional(S.NullOr(__S(248, __c31, 0))),
           secret_type: S.optional(S.String),
           secret_type_display_name: S.optional(S.String),
           provider: S.optional(S.NullOr(S.String)),
           provider_slug: S.optional(S.NullOr(S.String)),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          repository: S.optional(__S(169, __c21, 1)),
+          repository: S.optional(__S(73, __c9, 1)),
           push_protection_bypassed: S.optional(S.NullOr(S.Boolean)),
-          push_protection_bypassed_by: S.optional(S.NullOr(__S(152, __c19, 0))),
+          push_protection_bypassed_by: S.optional(S.NullOr(__S(248, __c31, 0))),
           push_protection_bypassed_at: S.optional(S.NullOr(S.String)),
-          push_protection_bypass_request_reviewer: S.optional(S.NullOr(__S(152, __c19, 0))),
+          push_protection_bypass_request_reviewer: S.optional(S.NullOr(__S(248, __c31, 0))),
           push_protection_bypass_request_reviewer_comment: S.optional(S.NullOr(S.String)),
           push_protection_bypass_request_comment: S.optional(S.NullOr(S.String)),
           push_protection_bypass_request_html_url: S.optional(S.NullOr(S.String)),
@@ -2052,21 +1980,21 @@ function __c21(j: number): any {
           is_base64_encoded: S.optional(S.NullOr(S.Boolean)),
           first_location_detected: S.optional(S.NullOr(S.Unknown)),
           has_more_locations: S.optional(S.Boolean),
-          assigned_to: S.optional(S.NullOr(__S(152, __c19, 0))),
+          assigned_to: S.optional(S.NullOr(__S(248, __c31, 0))),
           closure_request_comment: S.optional(S.NullOr(S.String)),
           closure_request_reviewer_comment: S.optional(S.NullOr(S.String)),
-          closure_request_reviewer: S.optional(S.NullOr(__S(152, __c19, 0))),
+          closure_request_reviewer: S.optional(S.NullOr(__S(248, __c31, 0))),
         }),
       ).annotate({ identifier: "OrganizationSecretScanningAlert" });
     case 3:
-      return S.Array(__S(170, __c21, 2));
+      return S.Array(__S(74, __c9, 2));
     case 4:
-      return S.suspend(() => __S(171, __c21, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(75, __c9, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertsForOrgResponse",
       });
   }
 }
-function __c22(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2109,7 +2037,7 @@ function __c22(j: number): any {
           state: S.optional(S.String),
           resolution: S.optional(S.NullOr(S.String)),
           resolved_at: S.optional(S.NullOr(S.String)),
-          resolved_by: S.optional(S.NullOr(__S(152, __c19, 0))),
+          resolved_by: S.optional(S.NullOr(__S(248, __c31, 0))),
           resolution_comment: S.optional(S.NullOr(S.String)),
           secret_type: S.optional(S.String),
           secret_type_display_name: S.optional(S.String),
@@ -2117,9 +2045,9 @@ function __c22(j: number): any {
           provider_slug: S.optional(S.NullOr(S.String)),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           push_protection_bypassed: S.optional(S.NullOr(S.Boolean)),
-          push_protection_bypassed_by: S.optional(S.NullOr(__S(152, __c19, 0))),
+          push_protection_bypassed_by: S.optional(S.NullOr(__S(248, __c31, 0))),
           push_protection_bypassed_at: S.optional(S.NullOr(S.String)),
-          push_protection_bypass_request_reviewer: S.optional(S.NullOr(__S(152, __c19, 0))),
+          push_protection_bypass_request_reviewer: S.optional(S.NullOr(__S(248, __c31, 0))),
           push_protection_bypass_request_reviewer_comment: S.optional(S.NullOr(S.String)),
           push_protection_bypass_request_comment: S.optional(S.NullOr(S.String)),
           push_protection_bypass_request_html_url: S.optional(S.NullOr(S.String)),
@@ -2129,21 +2057,21 @@ function __c22(j: number): any {
           is_base64_encoded: S.optional(S.NullOr(S.Boolean)),
           first_location_detected: S.optional(S.NullOr(S.Unknown)),
           has_more_locations: S.optional(S.Boolean),
-          assigned_to: S.optional(S.NullOr(__S(152, __c19, 0))),
+          assigned_to: S.optional(S.NullOr(__S(248, __c31, 0))),
           closure_request_comment: S.optional(S.NullOr(S.String)),
           closure_request_reviewer_comment: S.optional(S.NullOr(S.String)),
-          closure_request_reviewer: S.optional(S.NullOr(__S(152, __c19, 0))),
+          closure_request_reviewer: S.optional(S.NullOr(__S(248, __c31, 0))),
         }),
       ).annotate({ identifier: "SecretScanningAlert" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
-      return S.suspend(() => __S(178, __c22, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(82, __c10, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertsForRepoResponse",
       });
   }
 }
-function __c23(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2169,11 +2097,523 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "SecretScanningLocation" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
-      return S.suspend(() => __S(186, __c23, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(90, __c11, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLocationsForAlertResponse",
       });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          state: S.optional(S.String.pipe(T.Query())),
+          push_protection: S.optional(S.String.pipe(T.Query())),
+          dry_run_status: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/orgs/{org}/secret-scanning/custom-patterns", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListOrgCustomPatternsRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dry_run_id: S.NullOr(S.Number),
+          status: S.String,
+          match_count: S.Number,
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SecretScanningCustomPatternWithDryRunDryRun" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+          pattern: S.String,
+          slug: S.String,
+          state: S.String,
+          push_protection_enabled: S.Boolean,
+          start_delimiter: S.optional(S.NullOr(S.String)),
+          end_delimiter: S.optional(S.NullOr(S.String)),
+          must_match: S.optional(S.NullOr(__S(16, __c2, 0))),
+          must_not_match: S.optional(S.NullOr(__S(16, __c2, 0))),
+          custom_pattern_version: S.optional(S.NullOr(S.String)),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          dry_run: S.optional(S.NullOr(__S(104, __c13, 0))),
+        }),
+      ).annotate({ identifier: "SecretScanningCustomPatternWithDryRun" });
+    case 2:
+      return S.Array(__S(105, __c13, 1));
+    case 3:
+      return S.suspend(() => __S(106, __c13, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListOrgCustomPatternsResponse",
+      });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/orgs/{org}/secret-scanning/pattern-configurations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOrgPatternConfigsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          token_type: S.optional(S.String),
+          custom_pattern_version: S.optional(S.NullOr(S.String)),
+          slug: S.optional(S.String),
+          display_name: S.optional(S.String),
+          alert_total: S.optional(S.Number),
+          alert_total_percentage: S.optional(S.Number),
+          false_positives: S.optional(S.Number),
+          false_positive_rate: S.optional(S.Number),
+          bypass_rate: S.optional(S.Number),
+          default_setting: S.optional(S.String),
+          enterprise_setting: S.optional(S.NullOr(S.String)),
+          setting: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretScanningPatternOverride" });
+    case 2:
+      return S.Array(__S(113, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pattern_config_version: S.optional(S.NullOr(S.String)),
+          provider_pattern_overrides: S.optional(__S(114, __c14, 2)),
+          custom_pattern_overrides: S.optional(__S(114, __c14, 2)),
+        }),
+      ).annotate({ identifier: "SecretScanningPatternConfiguration" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          state: S.optional(S.String.pipe(T.Query())),
+          push_protection: S.optional(S.String.pipe(T.Query())),
+          dry_run_status: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListRepoCustomPatternsRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          alert_number: S.Number.pipe(T.Label()),
+          state: S.optional(S.String),
+          resolution: S.optional(S.NullOr(S.String)),
+          resolution_comment: S.optional(S.NullOr(S.String)),
+          assignee: S.optional(S.NullOr(S.String)),
+          validity: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAlertRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          patterns: __S(145, __c18, 1),
+          post_delete_action: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/orgs/{org}/secret-scanning/custom-patterns",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BulkDeleteOrgCustomPatternsRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pattern_id: S.Number,
+          custom_pattern_version: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SecretScanningCustomPatternToDelete" });
+    case 1:
+      return S.Array(__S(144, __c18, 0));
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "BulkDeleteOrgCustomPatternsResponse",
+      });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          pattern_id: S.Number.pipe(T.Label()),
+          pattern: S.optional(S.String),
+          start_delimiter: S.optional(S.String),
+          end_delimiter: S.optional(S.String),
+          must_match: S.optional(__S(16, __c2, 0)),
+          must_not_match: S.optional(__S(16, __c2, 0)),
+          custom_pattern_version: S.NullOr(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/orgs/{org}/secret-scanning/custom-patterns/{pattern_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOrgCustomPatternRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          token_type: S.optional(S.String),
+          push_protection_setting: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateOrgPatternConfigsRequestProviderPatternSettingsItem" });
+    case 1:
+      return S.Array(__S(168, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          token_type: S.optional(S.String),
+          custom_pattern_version: S.optional(S.NullOr(S.String)),
+          push_protection_setting: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateOrgPatternConfigsRequestCustomPatternSettingsItem" });
+    case 3:
+      return S.Array(__S(170, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          pattern_config_version: S.optional(S.NullOr(S.String)),
+          provider_pattern_settings: S.optional(__S(169, __c21, 1)),
+          custom_pattern_settings: S.optional(__S(171, __c21, 3)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/orgs/{org}/secret-scanning/pattern-configurations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOrgPatternConfigsRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          pattern_config_version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateOrgPatternConfigsResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pattern_id: S.Number.pipe(T.Label()),
+          pattern: S.optional(S.String),
+          start_delimiter: S.optional(S.String),
+          end_delimiter: S.optional(S.String),
+          must_match: S.optional(__S(16, __c2, 0)),
+          must_not_match: S.optional(__S(16, __c2, 0)),
+          custom_pattern_version: S.NullOr(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateRepoCustomPatternRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          patterns: __S(145, __c18, 1),
+          post_delete_action: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BulkDeleteRepoCustomPatternsRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          patterns: __S(201, __c25, 1),
+          selected_repository_ids: S.optional(__S(192, __c24, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/orgs/{org}/secret-scanning/custom-patterns/dry-runs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BulkDryRunOrgCustomPatternsRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pattern_id: S.Number,
+          custom_pattern_version: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SecretScanningCustomPatternToDryRun" });
+    case 1:
+      return S.Array(__S(200, __c25, 0));
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          patterns: __S(201, __c25, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BulkDryRunRepoCustomPatternsRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          dry_run_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelBulkDryRunOrgCustomPatternsRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          dry_run_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelBulkDryRunRepoCustomPatternsRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          reason: S.String,
+          placeholder_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/repos/{owner}/{repo}/secret-scanning/push-protection-bypasses",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePushProtectionBypassRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+          expire_at: S.optional(S.NullOr(S.String)),
+          token_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretScanningPushProtectionBypass" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          alert_number: S.Number.pipe(T.Label()),
+          hide_secret: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAlertRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          login: S.String,
+          id: S.Number,
+          node_id: S.String,
+          avatar_url: S.String,
+          gravatar_id: S.NullOr(S.String),
+          url: S.String,
+          html_url: S.String,
+          followers_url: S.String,
+          following_url: S.String,
+          gists_url: S.String,
+          starred_url: S.String,
+          subscriptions_url: S.String,
+          organizations_url: S.String,
+          repos_url: S.String,
+          events_url: S.String,
+          received_events_url: S.String,
+          type: S.String,
+          site_admin: S.Boolean,
+          starred_at: S.optional(S.String),
+          user_view_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NullableSimpleUser" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "SecretScanningAlertMetadataItem" });
+    case 1:
+      return S.Array(__S(256, __c32, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          number: S.optional(S.Number),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.String),
+          html_url: S.optional(S.String),
+          locations_url: S.optional(S.String),
+          state: S.optional(S.String),
+          resolution: S.optional(S.NullOr(S.String)),
+          resolved_at: S.optional(S.NullOr(S.String)),
+          resolved_by: S.optional(S.NullOr(__S(248, __c31, 0))),
+          resolution_comment: S.optional(S.NullOr(S.String)),
+          secret_type: S.optional(S.String),
+          secret_type_display_name: S.optional(S.String),
+          provider: S.optional(S.NullOr(S.String)),
+          provider_slug: S.optional(S.NullOr(S.String)),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          push_protection_bypassed: S.optional(S.NullOr(S.Boolean)),
+          push_protection_bypassed_by: S.optional(S.NullOr(__S(248, __c31, 0))),
+          push_protection_bypassed_at: S.optional(S.NullOr(S.String)),
+          push_protection_bypass_request_reviewer: S.optional(S.NullOr(__S(248, __c31, 0))),
+          push_protection_bypass_request_reviewer_comment: S.optional(S.NullOr(S.String)),
+          push_protection_bypass_request_comment: S.optional(S.NullOr(S.String)),
+          push_protection_bypass_request_html_url: S.optional(S.NullOr(S.String)),
+          validity: S.optional(S.String),
+          publicly_leaked: S.optional(S.NullOr(S.Boolean)),
+          multi_repo: S.optional(S.NullOr(S.Boolean)),
+          is_base64_encoded: S.optional(S.NullOr(S.Boolean)),
+          first_location_detected: S.optional(S.NullOr(S.Unknown)),
+          has_more_locations: S.optional(S.Boolean),
+          assigned_to: S.optional(S.NullOr(__S(248, __c31, 0))),
+          closure_request_comment: S.optional(S.NullOr(S.String)),
+          closure_request_reviewer_comment: S.optional(S.NullOr(S.String)),
+          closure_request_reviewer: S.optional(S.NullOr(__S(248, __c31, 0))),
+          metadata: S.optional(__S(257, __c32, 1)),
+        }),
+      ).annotate({ identifier: "SecretScanningAlertWithMetadata" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
