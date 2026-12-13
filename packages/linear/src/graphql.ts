@@ -1537,6 +1537,7 @@ export interface DocumentFilter {
   readonly release?: ReleaseFilter | null | undefined;
   readonly parentDocument?: NullableDocumentFilter | null | undefined;
   readonly personalUser?: NullableUserFilter | null | undefined;
+  readonly sharedWith?: UserCollectionFilter | null | undefined;
   readonly isWorkspaceLevel?: BooleanComparator | null | undefined;
   readonly and?: ReadonlyArray<DocumentFilter> | null | undefined;
   readonly or?: ReadonlyArray<DocumentFilter> | null | undefined;
@@ -2358,6 +2359,8 @@ export interface IssueCreateInput {
   readonly displayIconUrl?: string | null | undefined;
   readonly preserveSortOrderOnCreate?: boolean | null | undefined;
   readonly createdAt?: string | null | undefined;
+  readonly slaBreachesAt?: string | null | undefined;
+  readonly slaStartedAt?: string | null | undefined;
   readonly templateId?: string | null | undefined;
   readonly completedAt?: string | null | undefined;
   readonly slaType?: "all" | "onlyBusinessDays" | null | undefined;
@@ -2636,6 +2639,8 @@ export interface IssueUpdateInput {
   readonly dueDate?: string | null | undefined;
   readonly inheritsSharedAccess?: boolean | null | undefined;
   readonly trashed?: boolean | null | undefined;
+  readonly slaBreachesAt?: string | null | undefined;
+  readonly slaStartedAt?: string | null | undefined;
   readonly snoozedUntilAt?: string | null | undefined;
   readonly snoozedById?: string | null | undefined;
   readonly slaType?: "all" | "onlyBusinessDays" | null | undefined;
@@ -3017,6 +3022,7 @@ export interface NullableDocumentFilter {
   readonly release?: ReleaseFilter | null | undefined;
   readonly parentDocument?: NullableDocumentFilter | null | undefined;
   readonly personalUser?: NullableUserFilter | null | undefined;
+  readonly sharedWith?: UserCollectionFilter | null | undefined;
   readonly isWorkspaceLevel?: BooleanComparator | null | undefined;
   readonly null?: boolean | null | undefined;
   readonly and?: ReadonlyArray<NullableDocumentFilter> | null | undefined;
@@ -4347,7 +4353,7 @@ export interface ReleaseSortInput {
   readonly stage?: ReleaseStageSort | null | undefined;
 }
 
-/** The stage name, display color, type, and position within a pipeline. Custom stages use the started type. Other types use the pipeline's standard names and colors; only started stages can be frozen. */
+/** The stage name, display color, type, and position within a pipeline. Custom stages use the started type. Other types use the pipeline's standard names and colors; only started stages can be frozen. Continuous pipelines accept only the completed stage. */
 export interface ReleaseStageCreateInput {
   readonly id?: string | null | undefined;
   readonly name: string;
@@ -6490,6 +6496,7 @@ export interface Document {
   readonly personalUser: User | null;
   readonly project: Project | null;
   readonly release: Release | null;
+  readonly sharedWith: ReadonlyArray<DocumentSharedUser>;
   readonly slugId: string;
   readonly sortOrder: number;
   readonly subDocumentSortOrder: number | null;
@@ -6663,6 +6670,7 @@ export interface DocumentSearchResult {
   readonly personalUser: User | null;
   readonly project: Project | null;
   readonly release: Release | null;
+  readonly sharedWith: ReadonlyArray<DocumentSharedUser>;
   readonly slugId: string;
   readonly sortOrder: number;
   readonly subDocumentSortOrder: number | null;
@@ -6681,6 +6689,12 @@ export interface DocumentSearchResult {
 export interface DocumentSearchResultEdge {
   readonly cursor: string;
   readonly node: DocumentSearchResult;
+}
+
+/** A user a document is shared with, and their role on it. */
+export interface DocumentSharedUser {
+  readonly role: "edit" | "comment" | "view";
+  readonly user: User;
 }
 
 /** Unpublished content owned by a user and linked to one parent. Drafts are private to their owner and are removed when the corresponding content is published. */
@@ -11160,6 +11174,7 @@ export interface ViewPreferencesValues {
   readonly releasePipelineGrouping: string | null;
   readonly releasePipelinesViewOrdering: string | null;
   readonly reviewFieldAgentActivity: boolean | null;
+  readonly reviewFieldAutopilot: boolean | null;
   readonly reviewFieldAvatar: boolean | null;
   readonly reviewFieldChecks: boolean | null;
   readonly reviewFieldGithubTeam: boolean | null;
@@ -12216,6 +12231,12 @@ export const DocumentSearchResultEdge: TypeMeta = {
   name: "DocumentSearchResultEdge",
   get fields() {
     return DocumentSearchResultEdgeFields;
+  },
+};
+export const DocumentSharedUser: TypeMeta = {
+  name: "DocumentSharedUser",
+  get fields() {
+    return DocumentSharedUserFields;
   },
 };
 export const Draft: TypeMeta = {
@@ -15449,6 +15470,7 @@ const DocumentFields: TypeMeta["fields"] = {
   personalUser: objectField("personalUser", User),
   project: objectField("project", Project),
   release: objectField("release", Release),
+  sharedWith: listField("sharedWith", DocumentSharedUser),
   slugId: scalarField("slugId"),
   sortOrder: scalarField("sortOrder"),
   subDocumentSortOrder: scalarField("subDocumentSortOrder"),
@@ -15610,6 +15632,7 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
   personalUser: objectField("personalUser", User),
   project: objectField("project", Project),
   release: objectField("release", Release),
+  sharedWith: listField("sharedWith", DocumentSharedUser),
   slugId: scalarField("slugId"),
   sortOrder: scalarField("sortOrder"),
   subDocumentSortOrder: scalarField("subDocumentSortOrder"),
@@ -15636,6 +15659,11 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
 const DocumentSearchResultEdgeFields: TypeMeta["fields"] = {
   cursor: scalarField("cursor"),
   node: objectField("node", DocumentSearchResult),
+};
+
+const DocumentSharedUserFields: TypeMeta["fields"] = {
+  role: scalarField("role"),
+  user: objectField("user", User),
 };
 
 const DraftFields: TypeMeta["fields"] = {
@@ -20241,6 +20269,7 @@ const ViewPreferencesValuesFields: TypeMeta["fields"] = {
   releasePipelineGrouping: scalarField("releasePipelineGrouping"),
   releasePipelinesViewOrdering: scalarField("releasePipelinesViewOrdering"),
   reviewFieldAgentActivity: scalarField("reviewFieldAgentActivity"),
+  reviewFieldAutopilot: scalarField("reviewFieldAutopilot"),
   reviewFieldAvatar: scalarField("reviewFieldAvatar"),
   reviewFieldChecks: scalarField("reviewFieldChecks"),
   reviewFieldGithubTeam: scalarField("reviewFieldGithubTeam"),
