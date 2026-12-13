@@ -694,10 +694,17 @@ interface FlatObject {
  * `oneOf`/`anyOf` encountered INSIDE an `allOf` merges its branches'
  * properties as OPTIONAL members — the loosest satisfiable reading of the
  * intersection — rather than dropping them; a top-level union is left to
- * the union conversion path. A property declared by several branches gets
- * their merge (`mergePropertySchemas`); `merge: false` keeps the first.
+ * the union conversion path, unless `baseUnion` is set (see below). A
+ * property declared by several branches gets their merge
+ * (`mergePropertySchemas`); `merge: false` keeps the first.
  */
-const flattenObject = (ctx: Ctx, def: any, depth = 0, merge = true): FlatObject => {
+const flattenObject = (
+  ctx: Ctx,
+  def: any,
+  depth = 0,
+  merge = true,
+  baseUnion = false,
+): FlatObject => {
   const out: FlatObject = {
     properties: {},
     required: new Set(),
@@ -761,6 +768,27 @@ const flattenObject = (ctx: Ctx, def: any, depth = 0, merge = true): FlatObject 
     }
     if (!inUnion && Array.isArray(r.required)) {
       for (const k of r.required) out.required.add(k);
+    }
+    // `baseUnion`: a top-level union beside its own base `properties`
+    // (MongoDB Atlas's `CloudProviderAccessRoleRequestUpdate`: `providerName`
+    // plus a `oneOf` of the AWS/Azure/GCP roles) adds the members only its
+    // branches declare, as optional members. The base members stay as the
+    // base declares them. Without it the branch-only members are dropped.
+    if (baseUnion && dep === depth && r.properties && typeof r.properties === "object") {
+      const branches = r.oneOf ?? r.anyOf;
+      if (!Array.isArray(branches)) return;
+      const base = new Set(Object.keys(out.properties));
+      for (const b of branches) {
+        if (isNullBranch(ctx, b)) continue;
+        const fb = flattenObject(ctx, b, dep + 1, merge);
+        for (const [k, v] of Object.entries(fb.properties)) {
+          if (base.has(k)) continue;
+          out.properties[k] =
+            k in out.properties && merge
+              ? mergePropertySchemas(ctx, out.properties[k], v, true, true)
+              : (out.properties[k] ?? v);
+        }
+      }
     }
   };
   visit(def, depth, false, false);
@@ -2228,7 +2256,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         }
       }
       if (bodySchema !== undefined) {
-        const flat = flattenObject(ctx, bodySchema);
+        const flat = flattenObject(ctx, bodySchema, 0, true, true);
         if (Object.keys(flat.properties).length > 0) {
           const bodyMembers = buildMembers(
             ctx,
