@@ -59,6 +59,7 @@ import * as Stream from "effect/Stream";
 import type { Operation } from "./client/operation.ts";
 import { type PresignSettings, Presigning } from "./client/presigning.ts";
 import {
+  ErrorDocument,
   loadHandler,
   serializeFailure,
   type LazyHandler,
@@ -631,7 +632,7 @@ interface Plan {
     input: unknown,
   ) => Request | Effect.Effect<Request, ParseError | InvalidInput | SdkError>;
   readonly decodeText:
-    | ((context: Context.Context<any>, response: Response, text: string) => Decoded)
+    | ((context: Context.Context<any>, response: Response, text: string) => Decoded | ErrorDocument)
     | undefined;
 }
 
@@ -650,16 +651,15 @@ const planOf = (prepared: Prepared): Effect.Effect<Plan, SdkError> => {
       protocol,
       build: makeRequestBuilder(prepared.op, protocol),
       decodeText: prepared.textBody
-        ? (context, response, text) =>
-            decodeSuccess(
-              context,
-              protocol.deserializeText({
-                status: response.status,
-                statusText: "OK",
-                headers: response.headers as Record<string, string>,
-                body: text,
-              }),
-            )
+        ? (context, response, text) => {
+            const read = protocol.deserializeText({
+              status: response.status,
+              statusText: "OK",
+              headers: response.headers as Record<string, string>,
+              body: text,
+            });
+            return read instanceof ErrorDocument ? read : decodeSuccess(context, read);
+          }
         : undefined,
     };
     return ((prepared as { plan?: Plan }).plan = plan);
@@ -785,6 +785,8 @@ const decodeWith = (
       return parse(text);
     }
     const decoded = plan.decodeText(context, response as unknown as Response, text);
+    // A 2xx error body fails like the error response it is.
+    if (decoded instanceof ErrorDocument) return parse(text);
     return decoded.ok ? Effect.succeed(decoded.value) : Effect.fail(stampRetryAfter(decoded.error));
   };
   const decoded = prepared.textBody
