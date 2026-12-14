@@ -1445,6 +1445,8 @@ export interface CreateDirectOffboardingRequest {
   additional_notes?: string | undefined;
   /** The unique identifier (UUID) of the Global Payroll employment to offboard. */
   employment_id: string;
+  /** Whether the termination is confidential: hidden from the employee, and from other company users, until the day after `termination_date`. Only a `termination` can be confidential: `true` with another type answers 422. One you mark confidential through the API is also visible to the company's owners and Super Admins, not only to the user the API acts as. No other role sees it, whatever its permissions. So when the API acts as a user who is none of these and didn't start the termination, marking it confidential answers 200, and after that the API answers 404 for it until the day after `termination_date`. One marked confidential in Remote stays visible only to the user who started it, so the API answers 404 for it unless the API acts as that user. */
+  is_confidential_termination?: boolean | undefined;
   /** The employee's last working day. Today or later. */
   last_working_day: string;
   /** The date the employee was told about the offboarding. */
@@ -1483,7 +1485,7 @@ export type DirectOffboardingType =
   | "end_of_contract";
 /** A Global Payroll employment's offboarding record. */
 export interface DirectOffboarding {
-  /** The payroll cut-off date: the last day the offboarding can still be changed, while its payroll run is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed any more. A change that moves the dates into another payroll run must also be before that run's cut-off. `null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past preparation, or no payroll cut-off limits its changes. A confidential offboarding can only be changed in Remote until this date, not through the API yet. */
+  /** The payroll cut-off date: the last day the offboarding can still be changed, while its payroll run is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed any more. A change that moves the dates into another payroll run must also be before that run's cut-off. `null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past preparation, or no payroll cut-off limits its changes. */
   changeable_until?: string | null | undefined;
   /** The unique identifier (UUID) of the employment being offboarded. */
   employment_id: string;
@@ -3824,15 +3826,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "remote_plan_invoice"
+  | "eor_reserve_invoice"
   | "credit_note"
   | "payroll_service_invoice"
+  | "peo_payroll_invoice"
   | "contractor_management_invoice"
   | "cor_service_invoice"
-  | "eor_reserve_invoice"
   | "eor_reserve_credit_note"
-  | "peo_service_invoice"
-  | "peo_payroll_invoice";
+  | "remote_plan_invoice"
+  | "peo_service_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4703,21 +4705,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
-  | "reconciliation_invoice"
-  | "reconciliation_credit_note"
-  | "remote_plan_invoice"
-  | "prefunding_invoice"
+  | "eor_reserve_invoice"
   | "credit_note"
   | "payroll_service_invoice"
+  | "peo_payroll_invoice"
   | "contractor_management_invoice"
   | "prefunding_credit_note"
-  | "cor_service_invoice"
   | "supplemental_service_invoice"
-  | "eor_reserve_invoice"
-  | "eor_reserve_credit_note"
   | "supplemental_service_credit_note"
-  | "peo_service_invoice"
-  | "peo_payroll_invoice";
+  | "reconciliation_invoice"
+  | "prefunding_invoice"
+  | "reconciliation_credit_note"
+  | "cor_service_invoice"
+  | "eor_reserve_credit_note"
+  | "remote_plan_invoice"
+  | "peo_service_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4729,21 +4731,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
-  | "reconciliation_invoice"
-  | "reconciliation_credit_note"
-  | "remote_plan_invoice"
-  | "prefunding_invoice"
+  | "eor_reserve_invoice"
   | "credit_note"
   | "payroll_service_invoice"
+  | "peo_payroll_invoice"
   | "contractor_management_invoice"
   | "prefunding_credit_note"
-  | "cor_service_invoice"
   | "supplemental_service_invoice"
-  | "eor_reserve_invoice"
-  | "eor_reserve_credit_note"
   | "supplemental_service_credit_note"
-  | "peo_service_invoice"
-  | "peo_payroll_invoice";
+  | "reconciliation_invoice"
+  | "prefunding_invoice"
+  | "reconciliation_credit_note"
+  | "cor_service_invoice"
+  | "eor_reserve_credit_note"
+  | "remote_plan_invoice"
+  | "peo_service_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -10594,6 +10596,8 @@ export interface PatchV1DirectOffboardingsIdRequest {
   id: string;
   /** Anything else Remote's payroll team should know. */
   additional_notes?: string | undefined;
+  /** Whether the termination is confidential: hidden from the employee, and from other company users, until the day after `termination_date`. Only a `termination` can be confidential: `true` with another type answers 422. One you mark confidential through the API is also visible to the company's owners and Super Admins, not only to the user the API acts as. No other role sees it, whatever its permissions. So when the API acts as a user who is none of these and didn't start the termination, marking it confidential answers 200, and after that the API answers 404 for it until the day after `termination_date`. One marked confidential in Remote stays visible only to the user who started it, so the API answers 404 for it unless the API acts as that user. */
+  is_confidential_termination?: boolean | undefined;
   /** The employee's last working day. */
   last_working_day: string;
   /** The date the employee was told about the offboarding. */
@@ -10683,6 +10687,8 @@ export interface PatchV1DirectOffboardingsId2Request {
   id: string;
   /** Anything else Remote's payroll team should know. */
   additional_notes?: string | undefined;
+  /** Whether the termination is confidential: hidden from the employee, and from other company users, until the day after `termination_date`. Only a `termination` can be confidential: `true` with another type answers 422. One you mark confidential through the API is also visible to the company's owners and Super Admins, not only to the user the API acts as. No other role sees it, whatever its permissions. So when the API acts as a user who is none of these and didn't start the termination, marking it confidential answers 200, and after that the API answers 404 for it until the day after `termination_date`. One marked confidential in Remote stays visible only to the user who started it, so the API answers 404 for it unless the API acts as that user. */
+  is_confidential_termination?: boolean | undefined;
   /** The employee's last working day. */
   last_working_day: string;
   /** The date the employee was told about the offboarding. */
@@ -25006,6 +25012,7 @@ function __c242(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           additional_notes: S.optional(S.String),
+          is_confidential_termination: S.optional(S.Boolean),
           last_working_day: S.String,
           notification_date: S.String,
           pay_through_date: S.String,
@@ -25025,6 +25032,7 @@ function __c243(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           additional_notes: S.optional(S.String),
+          is_confidential_termination: S.optional(S.Boolean),
           last_working_day: S.String,
           notification_date: S.String,
           pay_through_date: S.String,
@@ -25931,6 +25939,7 @@ function __c297(j: number): any {
         S.Struct({
           additional_notes: S.optional(S.String),
           employment_id: S.String,
+          is_confidential_termination: S.optional(S.Boolean),
           last_working_day: S.String,
           notification_date: S.String,
           pay_through_date: S.String,
