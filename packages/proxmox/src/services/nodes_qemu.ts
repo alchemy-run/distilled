@@ -733,7 +733,7 @@ export type GetNodesByNodeQemuByVmidMigrateResponse = GetNodesByNodeQemuByVmidMi
 export interface GetNodesByNodeQemuByVmidMtunnelwebsocketRequest {
   node: string;
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   vmid: number;
 }
 export interface GetNodesByNodeQemuByVmidMtunnelwebsocketResult {
@@ -876,7 +876,7 @@ export interface GetNodesByNodeQemuByVmidVncwebsocketRequest {
   node: string;
   port: number;
   vmid: number;
-  vncticket: string | Redacted.Redacted<string>;
+  vncticket: Redacted.Redacted<string>;
 }
 export interface GetNodesByNodeQemuByVmidVncwebsocketResult {
   port: string;
@@ -964,7 +964,7 @@ export interface PostNodesByNodeQemuRequest {
   bwlimit?: number | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: PostNodesByNodeQemuRequestCitype | (string & {}) | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;
@@ -1136,7 +1136,7 @@ export type PostNodesByNodeQemuByVmidAgentPingResponse = PostNodesByNodeQemuByVm
 export interface PostNodesByNodeQemuByVmidAgentSetUserPasswordRequest {
   crypted?: boolean | 0 | 1 | undefined;
   node: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
   vmid: number;
 }
@@ -1275,7 +1275,7 @@ export interface PostNodesByNodeQemuByVmidConfigRequest {
   bootdisk?: string | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: PostNodesByNodeQemuByVmidConfigRequestCitype | (string & {}) | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;
@@ -2387,7 +2387,7 @@ export interface PutNodesByNodeQemuByVmidConfigRequest {
   bootdisk?: string | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: PutNodesByNodeQemuByVmidConfigRequestCitype | (string & {}) | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;

@@ -2150,7 +2150,7 @@ export type DatadogNotificationTypeName = "DATADOG";
 /** Datadog notification configuration for MongoDB Cloud to send information when an event triggers an alert condition. */
 export interface DatadogNotification {
   /** Datadog API Key that MongoDB Cloud needs to send alert notifications to Datadog. You can find this API key in the Datadog dashboard. The resource requires this parameter when `"notifications.[n].typeName" : "DATADOG"`. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  datadogApiKey?: string | Redacted.Redacted<string> | undefined;
+  datadogApiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region that indicates which API Uniform Resource Locator (URL) to use. The resource requires this parameter when `"notifications.[n].typeName" : "DATADOG"`. */
   datadogRegion?: DatadogNotificationDatadogRegion | (string & {}) | undefined;
   /** Number of minutes that MongoDB Cloud waits after detecting an alert condition before it sends out the first notification. */
@@ -2211,7 +2211,7 @@ export interface HipChatNotification {
   /** Number of minutes to wait between successive notifications. MongoDB Cloud sends notifications until someone acknowledges the unacknowledged alert. PagerDuty, VictorOps, and OpsGenie notifications don't return this element. Configure and manage the notification interval within each of those services. */
   intervalMin?: number | undefined;
   /** HipChat API token that MongoDB Cloud needs to send alert notifications to HipChat. The resource requires this parameter when `"notifications.[n].typeName" : "HIP_CHAT"`". If the token later becomes invalid, MongoDB Cloud sends an email to the project owners. If the token remains invalid, MongoDB Cloud removes it. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  notificationToken?: string | Redacted.Redacted<string> | undefined;
+  notificationToken?: Redacted.Redacted<string> | undefined;
   /** The `notifierId` is a system-generated unique identifier assigned to each notification method. This is needed when updating third-party notifications without requiring explicit authentication credentials. */
   notifierId?: string | undefined;
   /** HipChat API room name to which MongoDB Cloud sends alert notifications. The resource requires this parameter when `"notifications.[n].typeName" : "HIP_CHAT"`". */
@@ -2264,7 +2264,7 @@ export interface OpsGenieNotification {
   /** The `notifierId` is a system-generated unique identifier assigned to each notification method. This is needed when updating third-party notifications without requiring explicit authentication credentials. */
   notifierId?: string | undefined;
   /** API Key that MongoDB Cloud needs to send this notification via OpsGenie. The resource requires this parameter when `"notifications.[n].typeName" : "OPS_GENIE"`. If the key later becomes invalid, MongoDB Cloud sends an email to the project owners. If the key remains invalid, MongoDB Cloud removes it. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  opsGenieApiKey?: string | Redacted.Redacted<string> | undefined;
+  opsGenieApiKey?: Redacted.Redacted<string> | undefined;
   /** OpsGenie region that indicates which API Uniform Resource Locator (URL) to use. */
   opsGenieRegion?: OpsGenieNotificationOpsGenieRegion | (string & {}) | undefined;
   /** Human-readable label that displays the alert notification type. */
@@ -2325,7 +2325,7 @@ export type SlackNotificationTypeName = "SLACK";
 /** Slack notification configuration for MongoDB Cloud to send information when an event triggers an alert condition. */
 export interface SlackNotification {
   /** Slack API token or Bot token that MongoDB Cloud needs to send alert notifications via Slack. The resource requires this parameter when `"notifications.[n].typeName" : "SLACK"`. If the token later becomes invalid, MongoDB Cloud sends an email to the project owners. If the token remains invalid, MongoDB Cloud removes the token. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   /** Name of the Slack channel to which MongoDB Cloud sends alert notifications. The resource requires this parameter when `"notifications.[n].typeName" : "SLACK"`. */
   channelName?: string | undefined;
   /** Number of minutes that MongoDB Cloud waits after detecting an alert condition before it sends out the first notification. */
@@ -2409,7 +2409,7 @@ export interface VictorOpsNotification {
   /** Human-readable label that displays the alert notification type. */
   typeName: VictorOpsNotificationTypeName;
   /** API key that MongoDB Cloud needs to send alert notifications to Splunk On-Call. The resource requires this parameter when `"notifications.[n].typeName" : "VICTOR_OPS"`. If the key later becomes invalid, MongoDB Cloud sends an email to the project owners. If the key remains invalid, MongoDB Cloud removes it. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  victorOpsApiKey?: string | Redacted.Redacted<string> | undefined;
+  victorOpsApiKey?: Redacted.Redacted<string> | undefined;
   /** Routing key that MongoDB Cloud needs to send alert notifications to Splunk On-Call. The resource requires this parameter when `"notifications.[n].typeName" : "VICTOR_OPS"`. If the key later becomes invalid, MongoDB Cloud sends an email to the project owners. If the key remains invalid, MongoDB Cloud removes it. */
   victorOpsRoutingKey?: string | undefined;
 }
@@ -2428,11 +2428,11 @@ export interface WebhookNotification {
   /** Human-readable label that displays the alert notification type. */
   typeName: WebhookNotificationTypeName;
   /** Template, using ${field} interpolation, that renders the HTTP body MongoDB Cloud sends with each webhook notification. Must render valid JSON. When unset, MongoDB Cloud sends its default JSON payload. */
-  webhookBodyTemplate?: string | Redacted.Redacted<string> | undefined;
+  webhookBodyTemplate?: Redacted.Redacted<string> | undefined;
   /** Template, using ${field} interpolation, that renders the HTTP headers MongoDB Cloud sends with each webhook notification. Must render a JSON object mapping header name to header value. The webhook secret and the signature header are NOT exposed to templates. */
-  webhookHeadersTemplate?: string | Redacted.Redacted<string> | undefined;
+  webhookHeadersTemplate?: Redacted.Redacted<string> | undefined;
   /** Authentication secret for a webhook-based alert. Atlas returns this value if you set `notifications.[n].typeName` :`WEBHOOK` and either: * You set `notification.[n].webhookSecret` to a non-empty string * You set a default webhook secret either on the Integrations page, or with the Integrations API **NOTE**: When you view or edit the alert for a webhook notification, the secret appears completely redacted. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Target URL for a webhook-based alert. Atlas returns this value if you set `"notifications.[n].typeName" :"WEBHOOK"` and either: * You set `notification.[n].webhookURL` to a non-empty string * You set a default webhook URL either on the Integrations page, or with the Integrations API **NOTE**: When you view or edit the alert for a Webhook URL notification, the URL appears partially redacted. */
   webhookUrl?: string | undefined;
 }
@@ -13639,7 +13639,7 @@ export interface CreateGroupDatabaseUserRequest {
   /** Human-readable label that indicates whether the new database user or group authenticates with OIDC federated authentication. To create a federated authentication user, specify the value of USER in this field. To create a federated authentication group, specify the value of `IDP_GROUP` in this field. */
   oidcAuthType?: CreateGroupDatabaseUserRequestOidcAuthType | (string & {}) | undefined;
   /** Alphanumeric string that authenticates this database user against the database specified in `databaseName`. To authenticate with SCRAM-SHA, you must specify this parameter. This parameter doesn't appear in this response. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** List that provides the pairings of one role with one applicable database. */
   roles: CreateGroupDatabaseUserRequestRolesList;
   /** List that contains clusters, MongoDB Atlas Data Lakes, and MongoDB Atlas Streams Workspaces that this database user can access. If omitted, MongoDB Cloud grants the database user access to all the clusters, MongoDB Atlas Data Lakes, and MongoDB Atlas Streams Workspaces in the project. */
@@ -15656,13 +15656,13 @@ export interface CreateGroupIntegrationRequest {
   /** Service key associated with your PagerDuty account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
   serviceKey?: string | undefined;
   /** Key that allows MongoDB Cloud to access your Slack account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. **IMPORTANT**: Slack integrations now use the OAuth2 verification method and must be initially configured, or updated from a legacy integration, through the Atlas third-party service integrations page. Legacy tokens will soon no longer be supported. */
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   /** Name of the Slack channel to which MongoDB Cloud sends alert notifications. */
   channelName?: string | null | undefined;
   /** Human-readable label that identifies your Slack team. Set this parameter when you configure a legacy Slack integration. */
   teamName?: string | undefined;
   /** Key that allows MongoDB Cloud to access your Datadog account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Toggle sending collection latency metrics that includes database names and collection names and latency metrics on reads, writes, commands, and transactions. */
   sendCollectionLatencyMetrics?: boolean | undefined;
   /** Toggle sending database metrics that includes database names and metrics on the number of collections, storage size, and index size. */
@@ -15676,25 +15676,25 @@ export interface CreateGroupIntegrationRequest {
   /** Unique 40-hexadecimal digit string that identifies your New Relic account. */
   accountId?: string | undefined;
   /** Unique 40-hexadecimal digit string that identifies your New Relic license. **IMPORTANT**: Effective Wednesday, June 16th, 2021, New Relic no longer supports the plugin-based integration with MongoDB. We do not recommend that you sign up for the plugin-based integration. Consider configuring an alternative monitoring integration before June 16th to maintain visibility into your MongoDB deployments. */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Query key used to access your New Relic account. */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** Insert key associated with your New Relic account. */
-  writeToken?: string | Redacted.Redacted<string> | undefined;
+  writeToken?: Redacted.Redacted<string> | undefined;
   /** Routing key associated with your Splunk On-Call account. */
   routingKey?: string | undefined;
   /** HTTP body template for a webhook-based alert. The rendered output MUST be valid JSON -- MongoDB Cloud sends the rendered body with `Content-Type: application/json`. If the template fails to render, exceeds the 16 KB limit, or renders non-JSON output, MongoDB Cloud sends the webhook with its default JSON payload instead. */
-  bodyTemplate?: string | Redacted.Redacted<string> | undefined;
+  bodyTemplate?: Redacted.Redacted<string> | undefined;
   /** HTTP headers template for a webhook-based alert. The rendered output MUST be a JSON object mapping header name to header value (e.g. `{"X-Custom-Header": "static-value", "X-Alert-Id": "${id}"}`). Placeholders may reference any alert-view field plus `${eventType}`; the webhook secret and the signature header are NOT exposed to templates. If the template fails to render, exceeds the 4 KB limit, or renders output that is not a valid JSON name->value object, MongoDB Cloud sends the webhook with its default set of headers instead. */
-  headersTemplate?: string | Redacted.Redacted<string> | undefined;
+  headersTemplate?: Redacted.Redacted<string> | undefined;
   /** An optional field returned if your webhook is configured with a secret. **NOTE**: When you view or edit the alert for a webhook notification, the secret appears completely redacted. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Endpoint web address to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a webhook notification, the URL appears partially redacted. */
   url?: string | undefined;
   /** Flag that indicates whether someone has activated the Prometheus integration. */
   enabled?: boolean | undefined;
   /** Password needed to allow MongoDB Cloud to access your Prometheus account. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Toggle sending user provided group and cluster resource tags with the Prometheus metrics. */
   sendUserProvidedResourceTagsEnabled?: boolean | undefined;
   /** Desired method to discover the Prometheus service. */
@@ -15925,7 +15925,7 @@ export interface Source {
   /** Flag that indicates whether MongoDB Automation manages authentication to the source cluster. If true, do not provide values for username and password. */
   managedAuthentication: boolean;
   /** Password that authenticates the username to the source cluster. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Flag that indicates whether you have SSL enabled. */
   ssl: boolean;
   /** Label that identifies the SCRAM-SHA user that connects to the source cluster. */
@@ -15999,7 +15999,7 @@ export interface Header {
   /** Header name. */
   name: string;
   /** Header value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
 export type CreateGroupLogIntegrationRequestOtelSuppliedHeadersList = Array<Header>;
@@ -16015,7 +16015,7 @@ export interface CreateGroupLogIntegrationRequest {
   /** Type of log integration. Identifies which service will receive the exported logs. This value cannot be modified after the integration is created. */
   type: CreateGroupLogIntegrationRequestType | (string & {});
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Requests a one-time backfill of historical events to this integration's sink. */
   eventBackfill?: EventBackfillRequest | null | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
@@ -16031,7 +16031,7 @@ export interface CreateGroupLogIntegrationRequest {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: CreateGroupLogIntegrationRequestOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -16521,7 +16521,7 @@ export interface OAuthConfigRequest {
   /** OAuth 2.0 client identifier registered with the token endpoint. */
   clientId: string;
   /** Shared client secret. Required when `clientAuthMethod` is `CLIENT_SECRET`, and rejected for `PRIVATE_KEY_JWT`. Encrypted at rest and never returned. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional OAuth 2.0 scopes requested on the token, sent as a space delimited `scope` parameter. Applies to both client authentication methods. */
   scopes?: OAuthConfigRequestScopesList | undefined;
   /** OAuth 2.0 token endpoint URL. Must use HTTPS. */
@@ -17224,13 +17224,13 @@ export interface StreamsKafkaAuthenticationInput {
   /** OIDC client identifier for authentication to the Kafka cluster. */
   clientId?: string | undefined;
   /** OIDC client secret for authentication to the Kafka cluster. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER. */
   mechanism?: string | undefined;
   /** SASL OAUTHBEARER authentication method. Currently, only OIDC is supported. */
   method?: string | undefined;
   /** Password of the account to connect to the Kafka cluster. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration. */
   saslOauthbearerExtensions?: string | undefined;
   /** OIDC scope parameter defining the access permissions requested. */
@@ -17238,9 +17238,9 @@ export interface StreamsKafkaAuthenticationInput {
   /** SSL certificate for client authentication to Kafka. */
   sslCertificate?: string | undefined;
   /** SSL key for client authentication to Kafka. */
-  sslKey?: string | Redacted.Redacted<string> | undefined;
+  sslKey?: Redacted.Redacted<string> | undefined;
   /** Password for the SSL key, if it is password protected. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  sslKeyPassword?: Redacted.Redacted<string> | undefined;
   /** OIDC token endpoint URL for obtaining access tokens. */
   tokenEndpointUrl?: string | undefined;
   /** Username of the account to connect to the Kafka cluster. */
@@ -17300,7 +17300,7 @@ export interface ConfluentUserInfoAuthentication {
   /** Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. */
   type: ConfluentUserInfoAuthenticationType | (string & {});
   /** Password or Private Key for authentication. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Username or Public Key for authentication. */
   username: string;
 }
@@ -17329,7 +17329,7 @@ export interface StreamsDatabricksAuthentication {
   /** OAuth client ID of the Databricks service principal. */
   clientId: string;
   /** OAuth client secret of the Databricks service principal. Never returned in responses; omit or leave blank on update to keep the stored secret. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 /** Databricks settings for a connection. */
 export interface StreamsDatabricksConnectionConfig {
@@ -17340,7 +17340,7 @@ export interface StreamsSnowflakeAuthentication {
   /** Snowflake account identifier. */
   account: string;
   /** Private key of the service user's key pair. Never returned in responses; omit or leave blank on update to keep the stored key. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** Snowflake role the service user assumes. */
   role: string;
   /** Snowflake service user. */
@@ -19230,7 +19230,7 @@ export interface OrgLogIntegrationHeader {
   /** Header name. */
   name: string;
   /** Header value. Redacted in responses. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
 export type CreateOrgLogIntegrationRequestOtelSuppliedHeadersList = Array<OrgLogIntegrationHeader>;
@@ -32530,7 +32530,7 @@ export interface MigrateGroupRequest {
   /** Unique 24-hexadecimal digit string that identifies the organization to move the specified project to. */
   destinationOrgId?: string | undefined;
   /** Unique string that identifies the private part of the API Key used to verify access to the destination organization. This parameter is required only when you authenticate with Programmatic API Keys. */
-  destinationOrgPrivateApiKey?: string | Redacted.Redacted<string> | undefined;
+  destinationOrgPrivateApiKey?: Redacted.Redacted<string> | undefined;
   /** Unique string that identifies the public part of the API Key used to verify access to the destination organization. This parameter is required only when you authenticate with Programmatic API Keys. */
   destinationOrgPublicApiKey?: string | undefined;
 }
@@ -34345,7 +34345,7 @@ export interface UpdateGroupDatabaseUserRequest {
   /** Human-readable label that indicates whether the new database user or group authenticates with OIDC federated authentication. To create a federated authentication user, specify the value of USER in this field. To create a federated authentication group, specify the value of `IDP_GROUP` in this field. */
   oidcAuthType?: UpdateGroupDatabaseUserRequestOidcAuthType | (string & {}) | undefined;
   /** Alphanumeric string that authenticates this database user against the database specified in `databaseName`. To authenticate with SCRAM-SHA, you must specify this parameter. This parameter doesn't appear in this response. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** List that provides the pairings of one role with one applicable database. */
   roles: UpdateGroupDatabaseUserRequestRolesList;
   /** List that contains clusters, MongoDB Atlas Data Lakes, and MongoDB Atlas Streams Workspaces that this database user can access. If omitted, MongoDB Cloud grants the database user access to all the clusters, MongoDB Atlas Data Lakes, and MongoDB Atlas Streams Workspaces in the project. */
@@ -34414,7 +34414,7 @@ export type AWSKMSConfigurationInputRegion =
 /** Amazon Web Services (AWS) KMS configuration details and encryption at rest configuration set for the specified project. */
 export interface AWSKMSConfigurationInput {
   /** Unique alphanumeric string that identifies an Identity and Access Management (IAM) access key with permissions required to access your Amazon Web Services (AWS) Customer Master Key (CMK). */
-  accessKeyID?: string | Redacted.Redacted<string> | undefined;
+  accessKeyID?: Redacted.Redacted<string> | undefined;
   /** Unique alphanumeric string that identifies the Amazon Web Services (AWS) Customer Master Key (CMK) you used to encrypt and decrypt the MongoDB master keys. */
   customerMasterKeyID?: string | undefined;
   /** Flag that indicates whether someone enabled encryption at rest for the specified project through Amazon Web Services (AWS) Key Management Service (KMS). To disable encryption at rest using customer key management and remove the configuration details, pass only this parameter with a value of `false`. */
@@ -34426,7 +34426,7 @@ export interface AWSKMSConfigurationInput {
   /** Unique 24-hexadecimal digit string that identifies an Amazon Web Services (AWS) Identity and Access Management (IAM) role. This IAM role has the permissions required to manage your AWS customer master key. */
   roleId?: string | undefined;
   /** Human-readable label of the Identity and Access Management (IAM) secret access key with permissions required to access your Amazon Web Services (AWS) customer master key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 /** Azure environment in which your account credentials reside. */
 export type AzureKeyVaultInputAzureEnvironment = "AZURE" | "AZURE_CHINA" | "AZURE_US_GOVERNMENT";
@@ -34449,7 +34449,7 @@ export interface AzureKeyVaultInput {
   /** Unique 24-hexadecimal digit string that identifies the Azure Service Principal that MongoDB Cloud uses to access the Azure Key Vault. */
   roleId?: string | undefined;
   /** Private data that you need secured and that belongs to the specified Azure Key Vault (AKV) tenant (`azureKeyVault.tenantID`). This data can include any type of sensitive data such as passwords, database connection strings, API keys, and the like. AKV stores this information as encrypted binary data. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Unique 36-hexadecimal character string that identifies your Azure subscription. This field cannot be modified when you enable and set up private endpoint connections to your Azure Key Vault. */
   subscriptionID?: string | undefined;
   /** Unique 36-hexadecimal character string that identifies the Azure Active Directory tenant within your Azure subscription. */
@@ -34464,7 +34464,7 @@ export interface GoogleCloudKMSInput {
   /** Unique 24-hexadecimal digit string that identifies the Google Cloud Provider Access Role that MongoDB Cloud uses to access the Google Cloud KMS. */
   roleId?: string | undefined;
   /** JavaScript Object Notation (JSON) object that contains the Google Cloud Key Management Service (KMS). Format the JSON as a string and not as an object. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateGroupEncryptionAtRestRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
@@ -34550,13 +34550,13 @@ export interface UpdateGroupIntegrationRequest {
   /** Service key associated with your PagerDuty account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
   serviceKey?: string | undefined;
   /** Key that allows MongoDB Cloud to access your Slack account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. **IMPORTANT**: Slack integrations now use the OAuth2 verification method and must be initially configured, or updated from a legacy integration, through the Atlas third-party service integrations page. Legacy tokens will soon no longer be supported. */
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   /** Name of the Slack channel to which MongoDB Cloud sends alert notifications. */
   channelName?: string | null | undefined;
   /** Human-readable label that identifies your Slack team. Set this parameter when you configure a legacy Slack integration. */
   teamName?: string | undefined;
   /** Key that allows MongoDB Cloud to access your Datadog account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Toggle sending collection latency metrics that includes database names and collection names and latency metrics on reads, writes, commands, and transactions. */
   sendCollectionLatencyMetrics?: boolean | undefined;
   /** Toggle sending database metrics that includes database names and metrics on the number of collections, storage size, and index size. */
@@ -34570,25 +34570,25 @@ export interface UpdateGroupIntegrationRequest {
   /** Unique 40-hexadecimal digit string that identifies your New Relic account. */
   accountId?: string | undefined;
   /** Unique 40-hexadecimal digit string that identifies your New Relic license. **IMPORTANT**: Effective Wednesday, June 16th, 2021, New Relic no longer supports the plugin-based integration with MongoDB. We do not recommend that you sign up for the plugin-based integration. Consider configuring an alternative monitoring integration before June 16th to maintain visibility into your MongoDB deployments. */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Query key used to access your New Relic account. */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** Insert key associated with your New Relic account. */
-  writeToken?: string | Redacted.Redacted<string> | undefined;
+  writeToken?: Redacted.Redacted<string> | undefined;
   /** Routing key associated with your Splunk On-Call account. */
   routingKey?: string | undefined;
   /** HTTP body template for a webhook-based alert. The rendered output MUST be valid JSON -- MongoDB Cloud sends the rendered body with `Content-Type: application/json`. If the template fails to render, exceeds the 16 KB limit, or renders non-JSON output, MongoDB Cloud sends the webhook with its default JSON payload instead. */
-  bodyTemplate?: string | Redacted.Redacted<string> | undefined;
+  bodyTemplate?: Redacted.Redacted<string> | undefined;
   /** HTTP headers template for a webhook-based alert. The rendered output MUST be a JSON object mapping header name to header value (e.g. `{"X-Custom-Header": "static-value", "X-Alert-Id": "${id}"}`). Placeholders may reference any alert-view field plus `${eventType}`; the webhook secret and the signature header are NOT exposed to templates. If the template fails to render, exceeds the 4 KB limit, or renders output that is not a valid JSON name->value object, MongoDB Cloud sends the webhook with its default set of headers instead. */
-  headersTemplate?: string | Redacted.Redacted<string> | undefined;
+  headersTemplate?: Redacted.Redacted<string> | undefined;
   /** An optional field returned if your webhook is configured with a secret. **NOTE**: When you view or edit the alert for a webhook notification, the secret appears completely redacted. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Endpoint web address to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a webhook notification, the URL appears partially redacted. */
   url?: string | undefined;
   /** Flag that indicates whether someone has activated the Prometheus integration. */
   enabled?: boolean | undefined;
   /** Password needed to allow MongoDB Cloud to access your Prometheus account. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Toggle sending user provided group and cluster resource tags with the Prometheus metrics. */
   sendUserProvidedResourceTagsEnabled?: boolean | undefined;
   /** Desired method to discover the Prometheus service. */
@@ -34641,7 +34641,7 @@ export interface UpdateGroupLogIntegrationRequest {
   /** Type of log integration. Identifies which service will receive the exported logs. This value cannot be modified after the integration is created. */
   type: UpdateGroupLogIntegrationRequestType | (string & {});
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Requests a one-time backfill of historical events to this integration's sink. */
   eventBackfill?: EventBackfillRequest | null | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
@@ -34657,7 +34657,7 @@ export interface UpdateGroupLogIntegrationRequest {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: UpdateGroupLogIntegrationRequestOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -35097,7 +35097,7 @@ export interface LDAPSecuritySettingsInput {
   /** Lightweight Directory Access Protocol (LDAP) query template that MongoDB Cloud runs to obtain the LDAP groups associated with the authenticated user. MongoDB Cloud uses this parameter only for user authorization. Use the `{USER}` placeholder in the Uniform Resource Locator (URL) to substitute the authenticated username. The query relates to the host specified with the hostname. Format this query according to [RFC 4515](https://datatracker.ietf.org/doc/html/rfc4515) and [RFC 4516](https://datatracker.ietf.org/doc/html/rfc4516). */
   authzQueryTemplate?: string | undefined;
   /** Password that MongoDB Cloud uses to authenticate the `bindUsername`. */
-  bindPassword?: string | Redacted.Redacted<string> | undefined;
+  bindPassword?: Redacted.Redacted<string> | undefined;
   /** Full Distinguished Name (DN) of the Lightweight Directory Access Protocol (LDAP) user that MongoDB Cloud uses to connect to the LDAP host. LDAP distinguished names must be formatted according to RFC 2253. */
   bindUsername?: string | undefined;
   /** Certificate Authority (CA) certificate that MongoDB Cloud uses to verify the identity of the Lightweight Directory Access Protocol (LDAP) host. MongoDB Cloud allows self-signed certificates. To delete an assigned value, pass an empty string: `"caCertificate": ""`. */
@@ -37708,7 +37708,7 @@ export interface VerifyGroupUserSecurityLdapRequest {
   /** Lightweight Directory Access Protocol (LDAP) query template that MongoDB Cloud applies to create an LDAP query to return the LDAP groups associated with the authenticated MongoDB user. MongoDB Cloud uses this parameter only for user authorization. Use the `{USER}` placeholder in the Uniform Resource Locator (URL) to substitute the authenticated username. The query relates to the host specified with the hostname. Format this query per [RFC 4515](https://datatracker.ietf.org/doc/html/rfc4515) and [RFC 4516](https://datatracker.ietf.org/doc/html/rfc4516). */
   authzQueryTemplate?: string | undefined;
   /** Password that MongoDB Cloud uses to authenticate the `bindUsername`. */
-  bindPassword: string | Redacted.Redacted<string>;
+  bindPassword: Redacted.Redacted<string>;
   /** Full Distinguished Name (DN) of the Lightweight Directory Access Protocol (LDAP) user that MongoDB Cloud uses to connect to the LDAP host. LDAP distinguished names must be formatted according to RFC 2253. */
   bindUsername: string;
   /** Certificate Authority (CA) certificate that MongoDB Cloud uses to verify the identity of the Lightweight Directory Access Protocol (LDAP) host. MongoDB Cloud allows self-signed certificates. To delete an assigned value, pass an empty string: `"caCertificate": ""`. */

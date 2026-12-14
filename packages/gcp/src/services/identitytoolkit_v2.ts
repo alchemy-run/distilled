@@ -122,7 +122,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2CodeFlowConfig {
   /** Apple Developer Team ID. */
   teamId?: string | undefined;
   /** Private key used for signing the client secret JWT. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Key ID for the private key. */
   keyId?: string | undefined;
 }
@@ -136,7 +136,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2AppleSignInConfig {
 /** Configurations options for authenticating with a the standard set of Identity Toolkit-trusted IDPs. */
 export interface GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig {
   /** OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** True if allows the user to sign in with the provider. */
   enabled?: boolean | undefined;
   /** OAuth client ID. */
@@ -227,7 +227,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig {
   /** The config's display name set by developers. */
   displayName?: string | undefined;
   /** The client secret of the OAuth client, to enable OIDC code flow. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The response type to request for in the OAuth authorization flow. You can set either `id_token` or `code` to true, but not both. Setting both types to be simultaneously true (`{code: true, id_token: true}`) is not yet supported. */
   responseType?: GoogleCloudIdentitytoolkitAdminV2OAuthResponseType | undefined;
   /** The name of the OAuthIdpConfig resource, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. Ignored during create requests. */
@@ -644,7 +644,7 @@ export interface GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest {
     | GoogleCloudIdentitytoolkitV2FinalizeMfaTotpEnrollmentRequestInfo
     | undefined;
   /** Required. ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export interface FinalizeAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -682,7 +682,7 @@ export interface GoogleCloudIdentitytoolkitV2FinalizeMfaSignInRequest {
   /** The MFA enrollment ID from the user's list of current MFA enrollments. */
   mfaEnrollmentId?: string | undefined;
   /** Required. Pending credential from first factor sign-in. */
-  mfaPendingCredential?: string | Redacted.Redacted<string> | undefined;
+  mfaPendingCredential?: Redacted.Redacted<string> | undefined;
   /** Proof of completion of the SMS based MFA challenge. */
   phoneVerificationInfo?: GoogleCloudIdentitytoolkitV2FinalizeMfaPhoneRequestInfo | undefined;
   /** Proof of completion of the TOTP based MFA challenge. */
@@ -775,7 +775,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2Smtp {
   /** SMTP security mode. */
   securityMode?: GoogleCloudIdentitytoolkitAdminV2SmtpSecurityModeEnum | (string & {}) | undefined;
   /** SMTP relay password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SMTP relay port */
   port?: number | undefined;
   /** SMTP relay username */
@@ -915,7 +915,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2ClientConfig {
   /** Output only. Firebase subdomain. */
   firebaseSubdomain?: string | undefined;
   /** Output only. API key that can be used when making requests for this project. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Represents an Identity Toolkit project. */
 export interface GoogleCloudIdentitytoolkitAdminV2Config {
@@ -1384,7 +1384,7 @@ export type GoogleCloudIdentitytoolkitV2RevokeTokenRequestTokenTypeEnum =
 /** Request message for RevokeToken. */
 export interface GoogleCloudIdentitytoolkitV2RevokeTokenRequest {
   /** Required. A valid Identity Platform ID token to link the account. If there was a successful token revocation request on the account and no tokens are generated after the revocation, the duplicate requests will be ignored and returned immediately. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Required. The idp provider for the token. Currently only supports Apple Idp. The format should be "apple.com". */
   providerId?: string | undefined;
   /** The ID of the Identity Platform tenant the user is signing in to. If not set, the user will sign in to the default Identity Platform project. */
@@ -1397,7 +1397,7 @@ export interface GoogleCloudIdentitytoolkitV2RevokeTokenRequest {
     | (string & {})
     | undefined;
   /** Required. The token to be revoked. If an authorization_code is passed in, the API will first exchange the code for access token and then revoke the token exchanged. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RevokeTokenAccountsRequest extends GoogleCloudIdentitytoolkitV2RevokeTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1434,11 +1434,11 @@ export type GoogleCloudIdentitytoolkitV2StartMfaPhoneRequestInfoRecaptchaVersion
 /** App Verification info for a StartMfa request. */
 export interface GoogleCloudIdentitytoolkitV2StartMfaPhoneRequestInfo {
   /** Web only. Recaptcha solution. */
-  recaptchaToken?: string | Redacted.Redacted<string> | undefined;
+  recaptchaToken?: Redacted.Redacted<string> | undefined;
   /** Android only. Used to assert application identity in place of a recaptcha token. A SafetyNet Token can be generated via the [SafetyNet Android Attestation API](https://developer.android.com/training/safetynet/attestation.html), with the Base64 encoding of the `phone_number` field as the nonce. */
-  safetyNetToken?: string | Redacted.Redacted<string> | undefined;
+  safetyNetToken?: Redacted.Redacted<string> | undefined;
   /** Android only. Used to assert application identity in place of a recaptcha token (or safety net token). A Play Integrity Token can be generated via the [PlayIntegrity API] (https://developer.android.com/google/play/integrity) with applying SHA256 to the `phone_number` field as the nonce. */
-  playIntegrityToken?: string | Redacted.Redacted<string> | undefined;
+  playIntegrityToken?: Redacted.Redacted<string> | undefined;
   /** The client type, web, android or ios. Required when reCAPTCHA Enterprise is enabled. */
   clientType?:
     | GoogleCloudIdentitytoolkitV2StartMfaPhoneRequestInfoClientTypeEnum
@@ -1449,7 +1449,7 @@ export interface GoogleCloudIdentitytoolkitV2StartMfaPhoneRequestInfo {
   /** Required for enrollment. Phone number to be enrolled as MFA. */
   phoneNumber?: string | undefined;
   /** iOS only. Secret delivered to iOS app via APNS. */
-  iosSecret?: string | Redacted.Redacted<string> | undefined;
+  iosSecret?: Redacted.Redacted<string> | undefined;
   /** Android only. Used by Google Play Services to identify the app for auto-retrieval. */
   autoRetrievalInfo?: GoogleCloudIdentitytoolkitV2AutoRetrievalInfo | undefined;
   /** The reCAPTCHA version of the reCAPTCHA token in the captcha_response. Required when reCAPTCHA Enterprise is enabled. */
@@ -1474,7 +1474,7 @@ export interface GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest {
   /** The ID of the Identity Platform tenant that the user enrolling MFA belongs to. If not set, the user belongs to the default Identity Platform project. */
   tenantId?: string | undefined;
   /** Required. User's ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export interface StartAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1512,7 +1512,7 @@ export interface GoogleCloudIdentitytoolkitV2StartMfaSignInRequest {
   /** Required. MFA enrollment id from the user's list of current MFA enrollments. */
   mfaEnrollmentId?: string | undefined;
   /** Required. Pending credential from first factor sign-in. */
-  mfaPendingCredential?: string | Redacted.Redacted<string> | undefined;
+  mfaPendingCredential?: Redacted.Redacted<string> | undefined;
   /** The ID of the Identity Platform tenant the user is signing in to. If not set, the user will sign in to the default Identity Platform project. */
   tenantId?: string | undefined;
   /** Verification info to authorize sending an SMS for phone verification. */
@@ -1561,7 +1561,7 @@ export interface GoogleCloudIdentitytoolkitV2WithdrawMfaRequest {
   /** The ID of the Identity Platform tenant that the user unenrolling MFA belongs to. If not set, the user belongs to the default Identity Platform project. */
   tenantId?: string | undefined;
   /** Required. User's ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export interface WithdrawAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2WithdrawMfaRequest {
   /** Selector specifying which fields to include in a partial response. */

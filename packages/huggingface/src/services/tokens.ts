@@ -29,8 +29,8 @@ const TELEMETRY = {
 } as const;
 
 export interface RevokeLeakedTokensRequestCredentialsItemCase1 {
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export type RevokeLeakedTokensRequestCredentialsItem =
   | string

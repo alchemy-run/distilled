@@ -142,7 +142,7 @@ export interface ProductProperties {
   ModelName?: string | undefined;
   ProductKey?: string | undefined;
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   OriginProductId?: string | undefined;
   PrivateCAName?: string | undefined;

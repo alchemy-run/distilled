@@ -216,7 +216,7 @@ export interface RedisCommonPropertiesRedisConfigurationInput {
   /** Specifies the maximum number of snapshots for rdb backup */
   rdb_backup_max_snapshot_count?: string | undefined;
   /** The storage account connection string for storing rdb file */
-  rdb_storage_connection_string?: string | Redacted.Redacted<string> | undefined;
+  rdb_storage_connection_string?: Redacted.Redacted<string> | undefined;
   /** Specifies whether the aof backup is enabled */
   aof_backup_enabled?: string | undefined;
   /** First storage account connection string */

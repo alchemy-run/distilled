@@ -208,9 +208,9 @@ export interface IdentityServiceGroupConfig {
 /** The structure holds the LDAP simple binding credential. */
 export interface IdentityServiceSimpleBindCredentials {
   /** Output only. The encrypted password of the service account object/user. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Input only. The password of the service account object/user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. The distinguished name(DN) of the service account object/user. */
   dn?: string | undefined;
 }
@@ -240,7 +240,7 @@ export interface IdentityServiceAzureADConfig {
   /** Optional. Format of the AzureAD groups that the client wants for auth. */
   groupFormat?: string | undefined;
   /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** ID for the registered client application that makes authentication requests to the Azure AD identity provider. */
   clientId?: string | undefined;
   /** Optional. Claim in the AzureAD ID Token that holds the user details. */
@@ -248,14 +248,14 @@ export interface IdentityServiceAzureADConfig {
   /** Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant. */
   tenant?: string | undefined;
   /** Output only. Encrypted AzureAD client secret. */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** The redirect URL that kubectl uses for authorization. */
   kubectlRedirectUri?: string | undefined;
 }
 /** Configuration for OIDC Auth flow. */
 export interface IdentityServiceOidcConfig {
   /** Output only. Encrypted OIDC Client secret */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** Comma-separated list of identifiers. */
   scopes?: string | undefined;
   /** URI for the OIDC provider. This should point to the level below .well-known/openid-configuration. */
@@ -277,7 +277,7 @@ export interface IdentityServiceOidcConfig {
   /** Registered redirect uri to redirect users going through OAuth flow using kubectl plugin. */
   kubectlRedirectUri?: string | undefined;
   /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** ID for OIDC client application. */
   clientId?: string | undefined;
   /** Claim in OIDC ID token that holds username. */

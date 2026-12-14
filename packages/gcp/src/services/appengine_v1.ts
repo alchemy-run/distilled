@@ -190,7 +190,7 @@ export interface IdentityAwareProxy {
   /** Output only. Hex-encoded SHA-256 hash of the client secret.@OutputOnly */
   oauth2ClientSecretSha256?: string | undefined;
   /** OAuth2 client secret to use for the authentication flow.For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2_client_secret_sha256 field.@InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
   /** Whether the serving infrastructure will authenticate and authorize all incoming requests.If true, the oauth2_client_id and oauth2_client_secret fields must be non-empty. */
   enabled?: boolean | undefined;
 }
@@ -289,7 +289,7 @@ export interface CertificateRawData {
   /** PEM encoded x.509 public key certificate. This field is set once on certificate creation. Must include the header and footer. Example: -----BEGIN CERTIFICATE----- -----END CERTIFICATE----- */
   publicCertificate?: string | undefined;
   /** Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** An SSL certificate that a user has been authorized to administer. A user is authorized to administer any certificate that applies to one of their authorized domains. */
 export interface AuthorizedCertificate {

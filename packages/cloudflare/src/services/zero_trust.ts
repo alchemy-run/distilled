@@ -2628,7 +2628,7 @@ export interface AzureADConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AzureADConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2649,7 +2649,7 @@ export interface AccessCentrifyConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AccessCentrifyConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2663,7 +2663,7 @@ export interface GenericOauthConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Custom claims */
 export type AccessGoogleConfigClaims = Array<string>;
@@ -2672,7 +2672,7 @@ export interface AccessGoogleConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AccessGoogleConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2687,7 +2687,7 @@ export interface GoogleAppsConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: GoogleAppsConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2708,7 +2708,7 @@ export interface AccessOidcConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AccessOidcConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2729,7 +2729,7 @@ export interface AccessDuoConfig {
   /** The client ID from the Duo Generic OIDC Relying Party metadata. */
   clientId?: string | null | undefined;
   /** The client secret from the Duo Generic OIDC Relying Party metadata. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** The issuer URL from the Duo Generic OIDC Relying Party metadata. */
   issuerUrl?: string | null | undefined;
 }
@@ -2740,7 +2740,7 @@ export interface AccessOktaConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AccessOktaConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2757,7 +2757,7 @@ export interface AccessOneloginConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AccessOneloginConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -2772,7 +2772,7 @@ export interface AccessPingoneConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Custom claims */
   claims?: AccessPingoneConfigClaims | null | undefined;
   /** The claim name for email in the id_token response. */
@@ -4700,7 +4700,7 @@ export interface WebhookHeaderInput {
   /** Header key name. */
   key: string;
   /** Header value. Required on Create and Evaluate. On Update, omit or set to null to keep existing value. */
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
 }
 /** List of custom headers to include in webhook requests. */
 export type CreateCasbWebhookRequestHeaders = Array<WebhookHeaderInput>;
@@ -4718,7 +4718,7 @@ export interface CreateCasbWebhookRequest {
   /** Account-specified display label for the webhook configuration. */
   label: string;
   /** Secret key used for HMAC signing when authentication_type is "HMAC-Signing". */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Status of the webhook configuration. Defaults to enabled when omitted. */
   status?: CreateCasbWebhookRequestStatus | (string & {}) | undefined;
 }
@@ -8443,7 +8443,7 @@ export interface EvaluateCasbWebhookRequest {
   /** List of custom headers to include in the test webhook request. */
   headers?: EvaluateCasbWebhookRequestHeaders | undefined;
   /** Secret key used for HMAC signing when authentication_type is "HMAC-Signing". */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface EvaluateCasbWebhookResponse {
   /** Human-readable message describing the test result. */
@@ -9456,14 +9456,7 @@ export interface AccessOidcOutput {
   type: AccessOidcOutputType;
 }
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
-export interface AccessDuoConfig2 {
-  /** The client ID from the Duo Generic OIDC Relying Party metadata. */
-  clientId?: string | null | undefined;
-  /** The client secret from the Duo Generic OIDC Relying Party metadata. */
-  clientSecret?: Redacted.Redacted<string> | null | undefined;
-  /** The issuer URL from the Duo Generic OIDC Relying Party metadata. */
-  issuerUrl?: string | null | undefined;
-}
+export type AccessDuoConfig2 = AccessDuoConfig;
 /** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. */
 export type AccessDuoIdentityUpdateBehavior = "automatic" | "reauth" | "no_action";
 /** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. */
@@ -9501,7 +9494,7 @@ export type AccessDuoType2 =
   | "cloudflare";
 export interface AccessDuo2 {
   /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
-  config: AccessDuoConfig2;
+  config: AccessDuoConfig;
   /** UUID. */
   id?: string | null | undefined;
   /** The name of the identity provider, shown to users on the login page. */
@@ -18254,7 +18247,7 @@ export interface UpdateCasbWebhookRequest {
   /** Account-specified display label for the webhook configuration. */
   label: string;
   /** Secret key used for HMAC signing when authentication_type is "HMAC-Signing". */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Status of the webhook configuration. */
   status: UpdateCasbWebhookRequestStatus | (string & {});
 }

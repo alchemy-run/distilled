@@ -146,7 +146,7 @@ export type FunctionRuntime =
 export type FunctionPrivacy = "unknown_privacy" | "public" | "private";
 export interface Secret {
   key?: string | undefined;
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
 }
 export type CreateFunctionRequestSecretEnvironmentVariablesList = Array<Secret>;
 export type FunctionHttpOption = "unknown_http_option" | "enabled" | "redirected";

@@ -181,7 +181,7 @@ export interface IoTBrokerMessage {
 }
 export interface TelegramMessage {
   /** input only, always empty in output. Required on Create; on Update, changing it re-registers the webhook. */
-  botToken?: string | Redacted.Redacted<string> | undefined;
+  botToken?: Redacted.Redacted<string> | undefined;
   /** Types of Telegram updates to receive. Optional, default is ["message"]. */
   allowedUpdates?: StringList | undefined;
   /** input only. Overwrite a webhook the bot already has set to a different URL, instead of failing with "webhook already in use". If the webhook already points to this trigger, force does nothing - the existing webhook is kept. */
@@ -189,7 +189,7 @@ export interface TelegramMessage {
 }
 export interface YandexMessenger {
   /** OAuth token of the Yandex Messenger bot. input only, always empty in output. Required on Create; on Update, changing it re-registers the webhook. */
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
   /** input only. Overwrite a webhook the bot already has set to a different URL, instead of failing with "webhook already in use". If the webhook already points to this trigger, force does nothing - the existing webhook is kept. */
   force?: boolean | undefined;
   /** ID of the bot the token belongs to. output only. */
@@ -201,7 +201,7 @@ export interface YandexMessenger {
 }
 export interface MaxMessage {
   /** Input only, always empty in output. Required on Create; on Update, changing it re-registers the subscription. */
-  botToken?: string | Redacted.Redacted<string> | undefined;
+  botToken?: Redacted.Redacted<string> | undefined;
   /** Types of MAX updates to receive. Optional, default is ["message_created"]. */
   updateTypes?: StringList | undefined;
   /** Input only. Delete all existing webhook subscriptions before registering this trigger. Without force, registration fails if any subscription uses a different URL. */
@@ -212,7 +212,7 @@ export interface YandexForms {
   /** ID of the Yandex Form to receive submitted responses from. */
   surveyId?: string | undefined;
   /** OAuth token of a user with permission to modify the form's integration settings. Input only, always empty in output. Required on Create; on Update, changing it replaces the token used to manage the HTTP integration. */
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
   /** ID of the Yandex 360 for Business organization. */
   organizationId?: string | undefined;
   /** ID of the Yandex Identity Hub organization. */

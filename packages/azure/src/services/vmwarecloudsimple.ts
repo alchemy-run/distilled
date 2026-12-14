@@ -667,7 +667,7 @@ export interface GuestOSCustomization {
   /** Virtual Machine hostname */
   hostName?: string | undefined;
   /** Password for login */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** id of customization policy */
   policyId?: string | undefined;
   /** Username for login */
@@ -1272,7 +1272,7 @@ export interface VirtualMachinePropertiesInput {
   /** The number of CPU cores */
   numberOfCores: number;
   /** Password for login. Deprecated - use customization property */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private Cloud Id */
   privateCloudId: string;
   /** Virtual Machines Resource Pool */

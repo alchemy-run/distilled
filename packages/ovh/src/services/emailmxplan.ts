@@ -106,7 +106,7 @@ export interface CreateEmailMxplanAccountChangePasswordRequest {
   /** Default email for this mailbox */
   email: string;
   /** new password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailMxplanAccountDiagnosticRequest {
   /** The internal name of your mxplan organization */
@@ -114,7 +114,7 @@ export interface CreateEmailMxplanAccountDiagnosticRequest {
   /** Default email for this mailbox */
   email: string;
   /** Account password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailMxplanAccountFullAccessRequest {
   /** The internal name of your mxplan organization */

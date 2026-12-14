@@ -145,11 +145,11 @@ export type AddWebhookRequestAuthenticationType = "None" | "Bearer" | "Basic";
 export interface AddWebhookRequestAuthentication {
   type?: AddWebhookRequestAuthenticationType | (string & {}) | undefined;
   /** Used when type = Bearer */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Used when type = Basic */
   username?: string | undefined;
   /** Used when type = Basic */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Config slugs that the webhook should be enabled for */
 export type AddWebhookRequestEnableConfigsList = Array<string>;
@@ -159,7 +159,7 @@ export interface AddWebhookRequest {
   /** The webhook URL. Must be https */
   url: string;
   /** See: https://docs.doppler.com/docs/webhooks#verify-webhook-with-request-signing */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   authentication?: AddWebhookRequestAuthentication | undefined;
   /** See: https://docs.doppler.com/docs/webhooks#default-payload */
   payload?: string | undefined;
@@ -215,7 +215,7 @@ export interface AuthMeResponse {
 }
 export interface AuthOidcRequest {
   /** the OIDC token string from your OIDC provider (likely CI) */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Identity ID from the Doppler Dashboard */
   identity: string;
 }
@@ -224,7 +224,7 @@ export interface AuthOidcResponse {
   expires_at: string;
 }
 export interface AuthorizeCliAuthRequest {
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface AuthorizeCliAuthResponse {
   token: Redacted.Redacted<string>;
@@ -893,7 +893,7 @@ export interface DynamicSecretsIssueLeaseRequest {
   /** The config where the dynamic secret is located */
   config: string;
   /** The name of the dynamic secret for which to issue this lease */
-  dynamic_secret: string | Redacted.Redacted<string>;
+  dynamic_secret: Redacted.Redacted<string>;
   /** The number of seconds until this lease is automatically revoked */
   ttl_sec: number;
 }
@@ -909,7 +909,7 @@ export interface DynamicSecretsRevokeLeaseRequest {
   /** The config where the dynamic secret is located */
   config: string;
   /** The name of the dynamic secret from which this lease was issued */
-  dynamic_secret: string | Redacted.Redacted<string>;
+  dynamic_secret: Redacted.Redacted<string>;
   /** The slug of the lease to revoke */
   slug: string;
 }
@@ -2782,11 +2782,11 @@ export interface RenameEnvironmentResponse {
   environment?: CreateEnvironmentResponseEnvironment | undefined;
 }
 export interface RevokeAuthRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeAuthResponse {}
 export interface RevokeCliAuthRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type RevokeCliAuthResponse = unknown;
 export interface SecretsNamesRequest {
@@ -2807,7 +2807,7 @@ export interface SecretsUpdateNoteRequest {
   /** Unique identifier for the project object. */
   project?: string | undefined;
   /** The name of the secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The note you want to set on the secret. This note will be applied to the specified secret in all environments. */
   note: string;
 }
@@ -3024,7 +3024,7 @@ export interface ServiceTokensDeleteRequest {
   /** The slug of the service token. */
   slug?: string | undefined;
   /** The token value. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ServiceTokensDeleteResponse {
   success?: boolean | undefined;
@@ -3050,7 +3050,7 @@ export interface ServiceTokensListResponse {
 }
 export interface ShareSecretRequest {
   /** Plain text secret to share. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Number of views before the link expires. Valid ranges: 1 to 50. -1 for unlimited. */
   expire_views?: number | undefined;
   /** Number of days before the link expires. Valid range: 1 to 90. */
@@ -3064,9 +3064,9 @@ export interface ShareSecretResponse {
 }
 export interface ShareSecretEncryptedRequest {
   /** Ecrypted secret using AES-GCM with a symmetric key derived from a cryptographically random 64 character passphrase using PBKDF2. 1,000,000 salt rounds required. Then base64 encode the encrypted secret. */
-  encrypted_secret: string | Redacted.Redacted<string>;
+  encrypted_secret: Redacted.Redacted<string>;
   /** SHA256 hash of the password. This is NOT the hash of the derived encryption key. */
-  hashed_password: string | Redacted.Redacted<string>;
+  hashed_password: Redacted.Redacted<string>;
   /** Number of views before the link expires. Valid ranges: 1 to 50. -1 for unlimited. */
   expire_views?: number | undefined;
   /** Number of days before the link expires. Valid range: 1 to 90. */
@@ -3313,9 +3313,9 @@ export interface UpdateSecretRequestChangeRequestsItem {
   /** The original name of the secret. Use `null` (an actual `null`, not the string `null`) or omit this parameter for new secrets. If it differs from `name` then a rename is inferred. */
   originalName?: string | null | undefined;
   /** The value the secret should have. Use `null` (an actual `null`, not the string `null`) to leave the existing secret value unchanged. */
-  value: string | Redacted.Redacted<string> | null;
+  value: Redacted.Redacted<string> | null;
   /** The value you expect the secret to have before `name` is applied. If specified, the request will only be processed if the provided value matches what's found in Doppler. */
-  originalValue?: string | Redacted.Redacted<string> | undefined;
+  originalValue?: Redacted.Redacted<string> | undefined;
   /** Must be set to either `masked`, `unmasked`, or `restricted`. */
   visibility?: string | undefined;
   /** Must be set to either `masked`, `unmasked`, or `restricted`. The visibility you expect the secret to have before `visibility` is applied. If specified, the request will only be processed if the provided visibility matches what's found in Doppler. */
@@ -3418,11 +3418,11 @@ export type UpdateWebhookRequestAuthenticationType = "None" | "Bearer" | "Basic"
 export interface UpdateWebhookRequestAuthentication {
   type?: UpdateWebhookRequestAuthenticationType | (string & {}) | undefined;
   /** Used when type = Bearer */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Used when type = Basic */
   username?: string | undefined;
   /** Used when type = Basic */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Config slugs that the webhook should be enabled for */
 export type UpdateWebhookRequestEnableConfigsList = Array<string>;
@@ -3436,7 +3436,7 @@ export interface UpdateWebhookRequest {
   /** The webhook URL. Must be https */
   url?: string | undefined;
   /** See: https://docs.doppler.com/docs/webhooks#verify-webhook-with-request-signing */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   authentication?: UpdateWebhookRequestAuthentication | undefined;
   /** See: https://docs.doppler.com/docs/webhooks#default-payload */
   payload?: string | undefined;

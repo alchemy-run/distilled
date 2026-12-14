@@ -123,7 +123,7 @@ export interface ConnectionInfo {
   /** Required. Output only. The expiration time of the runtime proxy token. */
   expireTime?: string | undefined;
   /** Required. Output only. The runtime proxy token. This is a short-lived credential used to authenticate to the runtime. Clients should set this token as the value of the `X-Colab-Runtime-Proxy-Token` HTTP header when connecting to the runtime, and call the GetRuntime API to refresh this token when approaching `expire_time`. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type KeyShapeEnum = "SHAPE_UNSPECIFIED" | "SHAPE_STANDARD" | "SHAPE_HIGHMEM";
 export type KeyVariantEnum = "VARIANT_UNSPECIFIED" | "VARIANT_CPU" | "VARIANT_GPU" | "VARIANT_TPU";

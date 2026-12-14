@@ -83,11 +83,11 @@ export interface CreateUsersCredentialsReviewCompleteRequest {
 export interface CreateUsersCredentialsReviewCompleteResponse {}
 export interface UserCodexAuthTokens {
   /** The ChatGPT access token (a JWT) from the `tokens` object of the Codex `auth.json`. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The single-use ChatGPT refresh token from the same `tokens` object. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The OpenID id token from the same `tokens` object, when present. Used to read the account email. */
-  id_token?: string | Redacted.Redacted<string> | null | undefined;
+  id_token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateUsersIntegrationsCodexRequest {
   uuid: string;
@@ -1030,7 +1030,7 @@ export type UserPushTokenPlatformEnum = "ios" | "android" | "web";
 export interface CreateUsersPushTokenRequest {
   uuid: string;
   /** Opaque push token issued by the device's platform push service (e.g. an Expo push token). */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Device platform the token was issued for. One of `ios`, `android`, or `web`. * `ios` - iOS * `android` - Android * `web` - Web */
   platform: UserPushTokenPlatformEnum | (string & {});
 }
@@ -1067,9 +1067,9 @@ export interface CreateUsersRequestEmailVerificationRequest {
   toolbar_mode?: CreateUsersRequestEmailVerificationRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersRequestEmailVerificationRequestThemeMode | null | undefined;
@@ -1107,9 +1107,9 @@ export interface CreateUsersScenePersonalisationRequest {
   toolbar_mode?: CreateUsersScenePersonalisationRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersScenePersonalisationRequestThemeMode | null | undefined;
@@ -1199,9 +1199,9 @@ export interface CreateUsersTwoFactorBackupCodeRequest {
   toolbar_mode?: CreateUsersTwoFactorBackupCodeRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersTwoFactorBackupCodeRequestThemeMode | null | undefined;
@@ -1237,9 +1237,9 @@ export interface CreateUsersValidate2faRequest {
   toolbar_mode?: CreateUsersValidate2faRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersValidate2faRequestThemeMode | null | undefined;
@@ -1521,9 +1521,9 @@ export interface UpdateUserRequest {
   toolbar_mode?: UpdateUserRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UpdateUserRequestThemeMode | null | undefined;
@@ -1562,9 +1562,9 @@ export interface UpdateUsersHedgehogConfigPartialRequest {
   toolbar_mode?: UpdateUsersHedgehogConfigPartialRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UpdateUsersHedgehogConfigPartialRequestThemeMode | null | undefined;
@@ -1600,9 +1600,9 @@ export interface UpdateUsersPartialRequest {
   toolbar_mode?: UpdateUsersPartialRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UpdateUsersPartialRequestThemeMode | null | undefined;
@@ -1654,9 +1654,9 @@ export interface UsersCancelEmailChangeRequestPartialUpdateRequest {
   toolbar_mode?: UsersCancelEmailChangeRequestPartialUpdateRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UsersCancelEmailChangeRequestPartialUpdateRequestThemeMode | null | undefined;
@@ -1774,7 +1774,7 @@ export interface RevokeOtherSessionsResponse {
 export interface UsersPushTokensUnregisterCreateRequest {
   uuid: string;
   /** The opaque push token to remove for the authenticated user. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface UsersPushTokensUnregisterCreateResponse {}
 /** Map of notification preferences. Keys include `plugin_disabled`, `all_weekly_report_disabled`, `project_weekly_digest_disabled`, `error_tracking_weekly_digest_project_enabled`, `web_analytics_weekly_digest_project_enabled`, `organization_member_join_email_disabled`, `data_pipeline_error_threshold` (number between 0.0 and 1.0), and other per-topic switches. Values are either booleans, or (for per-project/per-resource keys) a map of IDs to booleans. Only the keys you send are updated -- other preferences stay as-is. */
@@ -1797,9 +1797,9 @@ export interface UsersTwoFactorDisableCreateRequest {
   toolbar_mode?: UsersTwoFactorDisableCreateRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UsersTwoFactorDisableCreateRequestThemeMode | null | undefined;
@@ -1839,9 +1839,9 @@ export interface UsersTwoFactorValidateCreateRequest {
   toolbar_mode?: UsersTwoFactorValidateCreateRequestToolbarMode | null | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UsersTwoFactorValidateCreateRequestThemeMode | null | undefined;

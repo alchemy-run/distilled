@@ -100,7 +100,7 @@ export interface CreateDbaasLogEncryptionKeyRequest {
   /** Service name */
   serviceName: string;
   /** Encryption Key content */
-  content: string | Redacted.Redacted<string>;
+  content: Redacted.Redacted<string>;
   /** Encryption Key fingerprint */
   fingerprint: string;
   /** Encryption Key title */
@@ -474,7 +474,7 @@ export interface CreateDbaasLogUserChangePasswordRequest {
   /** Service name */
   serviceName: string;
   /** Password must be at least 12 characters long contain a number, an uppercase, a lowercase and a special letter */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface DeleteDbaasLogEncryptionKeyRequest {
   /** Service name */

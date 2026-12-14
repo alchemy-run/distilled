@@ -3505,7 +3505,7 @@ export interface PostClusterConfigJoinRequest {
   hostname: string;
   "link[n]"?: string | undefined;
   nodeid?: number | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   votes?: number | undefined;
 }
 export type PostClusterConfigJoinResponse = string;
@@ -3753,7 +3753,7 @@ export interface PostClusterMetricsServerByIdRequest {
   proto?: PostClusterMetricsServerByIdRequestProto | (string & {}) | undefined;
   server: string;
   timeout?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   type: PostClusterMetricsServerByIdRequestType | (string & {});
   "verify-certificate"?: boolean | 0 | 1 | undefined;
 }
@@ -3772,7 +3772,7 @@ export interface PostClusterNotificationsEndpointsGotifyRequest {
   disable?: boolean | 0 | 1 | undefined;
   name: string;
   server: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type PostClusterNotificationsEndpointsGotifyResponse = null;
 export type PostClusterNotificationsEndpointsSendmailRequestMailto = Array<string>;
@@ -3799,7 +3799,7 @@ export interface PostClusterNotificationsEndpointsSmtpRequest {
   "mailto-user"?: PostClusterNotificationsEndpointsSmtpRequestMailtoUser | undefined;
   mode?: PostClusterNotificationsEndpointsSmtpRequestMode | (string & {}) | undefined;
   name: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port?: number | undefined;
   server: string;
   username?: string | undefined;
@@ -4084,7 +4084,7 @@ export interface PostClusterSdnIpamsRequest {
   ipam: string;
   "lock-token"?: string | undefined;
   section?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   type: PostClusterSdnIpamsRequestType | (string & {});
   url?: string | undefined;
 }
@@ -4746,7 +4746,7 @@ export interface PutClusterMetricsServerByIdRequest {
   proto?: PutClusterMetricsServerByIdRequestProto | (string & {}) | undefined;
   server: string;
   timeout?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   "verify-certificate"?: boolean | 0 | 1 | undefined;
 }
 export type PutClusterMetricsServerByIdResponse = null;
@@ -4773,7 +4773,7 @@ export interface PutClusterNotificationsEndpointsGotifyByNameRequest {
   disable?: boolean | 0 | 1 | undefined;
   name: string;
   server?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type PutClusterNotificationsEndpointsGotifyByNameResponse = null;
 export type PutClusterNotificationsEndpointsSendmailByNameRequestDelete = Array<string>;
@@ -4806,7 +4806,7 @@ export interface PutClusterNotificationsEndpointsSmtpByNameRequest {
   "mailto-user"?: PutClusterNotificationsEndpointsSmtpByNameRequestMailtoUser | undefined;
   mode?: PutClusterNotificationsEndpointsSmtpByNameRequestMode | (string & {}) | undefined;
   name: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port?: number | undefined;
   server?: string | undefined;
   username?: string | undefined;
@@ -5191,7 +5191,7 @@ export interface PutClusterSdnIpamsByIpamRequest {
   ipam: string;
   "lock-token"?: string | undefined;
   section?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
 }
 export type PutClusterSdnIpamsByIpamResponse = null;

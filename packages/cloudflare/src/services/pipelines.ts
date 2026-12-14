@@ -396,11 +396,11 @@ export interface CreatePipelineLegacyRequestDestinationCompression {
 }
 export interface CreatePipelineLegacyRequestDestinationCredentials {
   /** Specifies the R2 Bucket Access Key Id. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Specifies the R2 Endpoint. */
   endpoint: string;
   /** Specifies the R2 Bucket Secret Access Key. */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 /** Specifies the format of data to deliver. */
 export type CreatePipelineLegacyRequestDestinationFormat = "json";
@@ -518,9 +518,9 @@ export interface CreatePipelineLegacyResponse {
 }
 export interface R2TableCredentials {
   /** Cloudflare Account ID for the bucket */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Cloudflare Account ID for the bucket */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 /** Filename generation strategy. */
 export type R2TableFileNamingStrategy = "serial" | "uuid" | "uuid_v7" | "ulid";
@@ -577,7 +577,7 @@ export interface R2DataCatalogTable {
   /** Table name */
   tableName: string;
   /** Authentication token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Defines the configuration of the R2 Sink. */
 export type CreateSinkRequestConfig = R2Table | R2DataCatalogTable;
@@ -1379,9 +1379,9 @@ export interface UpdatePipelineTablesResponse {
 /** R2 credentials to change. Omitted fields keep their current values. */
 export interface R2TableUpdateCredentials {
   /** R2 Access Key ID */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** R2 Secret Access Key */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 /** Mutable configuration of an R2 Sink. Omitted fields keep their current values. */
 export interface R2TableUpdate {
@@ -1395,7 +1395,7 @@ export interface BasinCatalogTableUpdate {
   /** Rolling policy for file sinks (when & why to close a file and open a new one). */
   rollingPolicy?: SinkRollingPolicy | undefined;
   /** Authentication token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Defines the Sink configuration fields to change. At least one field is required; omitted fields keep their current values. */
 export type UpdateSinkRequestConfig = R2TableUpdate | BasinCatalogTableUpdate;

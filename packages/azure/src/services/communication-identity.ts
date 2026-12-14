@@ -217,7 +217,7 @@ export interface TeamsUserOperationsExchangeTeamsUserAccessTokenRequest {
   /** The communication resource, for example https://my-resource.communication.azure.com */
   endpoint: string;
   /** Entra ID access token of a Teams User to acquire a new Communication Identity access token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Client ID of an Entra ID application to be verified against the appid claim in the Entra ID access token. */
   appId: string;
   /** Object ID of an Entra ID user (Teams User) to be verified against the oid claim in the Entra ID access token. */

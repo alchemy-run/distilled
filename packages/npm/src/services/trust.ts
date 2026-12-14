@@ -217,7 +217,7 @@ export interface ConfigureTrustedPublisherRequest {
   /** Name of the npm package, url-encoded */
   package: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
   body: OidcConfigsCreate;
 }
 /** Type of the trusted publisher */
@@ -325,14 +325,14 @@ export interface DeleteTrustedPublisherRequest {
   /** UUID of the trusted publisher configuration to delete */
   config_uuid: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
 }
 export interface DeleteTrustedPublisherResponse {}
 export interface GetTrustedPublishersRequest {
   /** Name of the npm package, url-encoded */
   package: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
 }
 export type GetTrustedPublishersResponse = OidcConfigs;
 export interface Error403Body {

@@ -102,7 +102,7 @@ export interface ClusterResourcePropertiesInput {
   /** Which authentication method Cassandra should use to authenticate clients. 'None' turns off authentication, so should not be used except in emergencies. 'Cassandra' is the default password based authentication. The default is 'Cassandra'. */
   authenticationMethod?: AuthenticationMethod | (string & {}) | undefined;
   /** Initial password for clients connecting as admin to the cluster. Should be changed after cluster creation. Returns null on GET. This field only applies when the authenticationMethod field is 'Cassandra'. */
-  initialCassandraAdminPassword?: string | Redacted.Redacted<string> | undefined;
+  initialCassandraAdminPassword?: Redacted.Redacted<string> | undefined;
   /** Hostname or IP address where the Prometheus endpoint containing data about the managed Cassandra nodes can be reached. */
   prometheusEndpoint?: SeedNode | undefined;
   /** Should automatic repairs run on this cluster? If omitted, this is true, and should stay true unless you are running a hybrid cluster where you are already doing your own repairs. */
@@ -417,7 +417,7 @@ export interface AuthenticationMethodLdapProperties {
   /** Distinguished name of the look up user account, who can look up user details on authentication. */
   serviceUserDistinguishedName?: string | undefined;
   /** Password of the look up user. */
-  serviceUserPassword?: string | Redacted.Redacted<string> | undefined;
+  serviceUserPassword?: Redacted.Redacted<string> | undefined;
   /** Distinguished name of the object to start the recursive search of users from. */
   searchBaseDistinguishedName?: string | undefined;
   /** Template to use for searching. Defaults to (cn=%s) where %s will be replaced by the username used to login. */
@@ -3587,7 +3587,7 @@ export interface MongoUserDefinitionResource {
   /** The user name for User Definition. */
   userName?: string | undefined;
   /** The password for User Definition. Response does not contain user password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The database name for which access is being granted for this User Definition. */
   databaseName?: string | undefined;
   /** A custom definition for the USer Definition. */
@@ -8393,7 +8393,7 @@ export interface ClientEncryptionKeyResource {
   /** Encryption algorithm that will be used along with this client encryption key to encrypt/decrypt data. */
   encryptionAlgorithm?: string | undefined;
   /** Wrapped (encrypted) form of the key represented as a byte array. */
-  wrappedDataEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  wrappedDataEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** Metadata for the wrapping provider that can be used to unwrap the wrapped client encryption key. */
   keyWrapMetadata?: KeyWrapMetadata | undefined;
 }

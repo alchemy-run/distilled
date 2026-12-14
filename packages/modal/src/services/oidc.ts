@@ -29,7 +29,7 @@ export interface OIDCTokenExchangeRequest {
   /** OIDC trust the workload identity token is verified against. */
   oidcTrustId?: string | undefined;
   /** JWT issued to the workload by the trust's OIDC issuer. */
-  identityToken?: string | Redacted.Redacted<string> | undefined;
+  identityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface OIDCTokenExchangeResponse {
   /** Modal access token that acts as the trust's service user. */

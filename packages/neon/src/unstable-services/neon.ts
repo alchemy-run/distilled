@@ -132,7 +132,7 @@ export interface AddBranchNeonAuthOauthProviderRequest {
   /** The client ID issued by the OAuth provider for your application. Used to identify the application during the OAuth flow. */
   client_id?: string | undefined;
   /** OAuth client secret for the provider. For `apple`, the contents of the Sign in with Apple `.p8` private key. For `microsoft`, the client secret value from Microsoft Entra ID. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Tenant ID for the Microsoft OAuth provider. Only relevant when the OAuth provider is Microsoft; omit or leave blank for other providers. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Only relevant when the OAuth provider is Apple; omit for other providers. */
@@ -346,7 +346,7 @@ export interface CreateProjectBranchFunctionDeploymentRequest {
   /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
   runtime?: CreateProjectBranchFunctionDeploymentRequestRuntime | (string & {}) | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty value upserts, an empty string deletes, and names absent from the patch are inherited from the latest successful deployment. Carried as a JSON-encoded string because multipart form data does not support typed object parts. Secret values are write-only: they are encrypted at rest, and responses carry only their names (the `secrets` array and the `environment` union), never the values. Setting a value here for a name that is currently config moves it to the secret set. A name given in both `environment` and `config` is rejected (400). */
-  environment?: string | Redacted.Redacted<string> | undefined;
+  environment?: Redacted.Redacted<string> | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's CONFIG variables, with the same patch semantics as `environment`. Config values are encrypted at rest but ARE returned by the API (the `config` map), so use it only for values that may be read back. Setting a value for a name that is currently a secret is rejected (409, `secret_reclassified`): a secret never becomes readable. Delete the secret first, then set the config variable in a later deployment. While config variables are not yet available for the project, a deployment that supplies `config` is rejected (400, `function_config_variables_unavailable`). */
   config?: string | undefined;
 }
@@ -1774,7 +1774,7 @@ export interface UpdateBranchNeonAuthOauthProviderRequest {
   /** The OAuth client ID registered with the provider. Omit to keep the currently configured value. */
   client_id?: string | undefined;
   /** OAuth client secret for the provider. Omit to leave the existing secret unchanged. For `apple`, a new `.p8` private key must be sent together with its `apple_key_id` in the same request; omit both to keep the stored key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The tenant ID scoping the Microsoft OAuth provider. Supply this field when the provider type is microsoft; it has no effect for other provider types. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Supply this field when the provider is apple; it has no effect for other providers. */

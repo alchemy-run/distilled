@@ -689,7 +689,7 @@ export interface OidcRpConfig {
   /** OAuth2 client ID for OIDC. */
   clientId?: string | undefined;
   /** Input only. OAuth2 client secret for OIDC. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Output only. The URL(s) that this client may use in authentication requests. */
   redirectUris?: StringList | undefined;
 }

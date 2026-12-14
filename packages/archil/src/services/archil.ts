@@ -535,11 +535,11 @@ export interface S3Mount {
   /** S3 bucket name */
   bucketName: string;
   /** AWS access key ID (optional for public buckets or IAM role auth) */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** AWS secret access key */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** Session token for temporary credentials */
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   /** Prefix within the bucket */
   bucketPrefix?: string | undefined;
 }
@@ -552,9 +552,9 @@ export interface GCSMount {
   /** GCS bucket name */
   bucketName: string;
   /** HMAC access key ID */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** HMAC secret access key */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   /** Prefix within the bucket (optional) */
   bucketPrefix?: string | undefined;
 }
@@ -569,9 +569,9 @@ export interface R2Mount {
   /** R2 endpoint URL */
   bucketEndpoint: string;
   /** R2 access key ID */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** R2 secret access key */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   /** Prefix within the bucket (optional) */
   bucketPrefix?: string | undefined;
 }
@@ -586,9 +586,9 @@ export interface S3CompatibleMount {
   /** S3-compatible endpoint URL */
   bucketEndpoint: string;
   /** Access key ID */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Secret access key */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   /** Prefix within the bucket (optional) */
   bucketPrefix?: string | undefined;
 }
@@ -609,7 +609,7 @@ export interface AzureBlobMount {
   /** Azure AD application client ID */
   clientId: string;
   /** Azure AD application client secret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Prefix within the container */
   bucketPrefix?: string | undefined;
 }
@@ -640,7 +640,7 @@ export interface RegistryAuth {
   /** Registry username. */
   username: string;
   /** Password or access token with pull access to the image. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateImageRequest {
   /** Linux OCI image reference. Docker shorthand and tags are accepted. */

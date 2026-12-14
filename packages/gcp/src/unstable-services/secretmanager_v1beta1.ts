@@ -125,7 +125,7 @@ export interface AccessProjectsSecretsVersionsRequest {
 /** A secret payload resource in the Secret Manager API. This contains the sensitive secret data that is associated with a SecretVersion. */
 export interface SecretPayload {
   /** The secret data. Must be no larger than 64KiB. */
-  data?: string | Redacted.Redacted<string> | undefined;
+  data?: Redacted.Redacted<string> | undefined;
 }
 /** Response message for SecretManagerService.AccessSecretVersion. */
 export interface AccessSecretVersionResponse {

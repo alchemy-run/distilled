@@ -111,9 +111,9 @@ export interface OsSettings {
   /** ID of the user SSH key to use for the server. Input only field. To get the user SSH key ID, use a [yandex.cloud.organizationmanager.v1.UserSshKeyService.List] request. */
   userSshId?: string | undefined;
   /** Raw password. Input only field. */
-  passwordPlainText?: string | Redacted.Redacted<string> | undefined;
+  passwordPlainText?: Redacted.Redacted<string> | undefined;
   /** Reference to the Lockbox secret used to obtain the password. Input only field. */
-  passwordLockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordLockboxSecret?: LockboxSecret | undefined;
   /** List of storages. If not specified, the default value based on the selected configuration will be used as the field value. */
   storages?: StorageList | undefined;
 }

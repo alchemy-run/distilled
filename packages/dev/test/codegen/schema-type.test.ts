@@ -21,7 +21,7 @@ import { parseAst } from "rolldown/parseAst";
 import { describe, expect, test } from "vitest";
 import { applyEdits, type Edit } from "../../src/codegen/edits.ts";
 import { SPREAD_TRAIT } from "../../src/codegen/flatten-payload.ts";
-import { generateService, type EmittedMember, type SdkSpec } from "../../src/codegen/generator.ts";
+import { generateService, type SdkSpec } from "../../src/codegen/generator.ts";
 import { ADDITIONAL_PROPERTIES_TRAIT, DEFAULT_TRAIT } from "../../src/codegen/members.ts";
 
 const repoRoot = path.resolve(import.meta.dirname, "../../../..");
@@ -205,12 +205,6 @@ const fixture = (options: { readonly structureUnion: boolean }) => ({
   },
 });
 
-/** Sensitive members the way most specs write them: plain schema, `string | Redacted` type. */
-const sensitiveType = (m: EmittedMember) =>
-  SENSITIVE in m.traits
-    ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-    : undefined;
-
 const camel = (name: string) => name.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
 
 /** The spec options every variant shares: types and schemas only, no operations. */
@@ -244,7 +238,6 @@ const variants: ReadonlyArray<{
     spec: {
       unionStyle: "untagged",
       memberTraitPipes: { [SENSITIVE]: "P.SensitiveValue" },
-      memberTsType: sensitiveType,
     },
   },
   {
@@ -262,7 +255,6 @@ const variants: ReadonlyArray<{
         SENSITIVE in m.traits
           ? `S.Union([${ref(m.target)}, S.Redacted(${ref(m.target)})])`
           : undefined,
-      memberTsType: sensitiveType,
       extraBindings: [
         {
           trait: RAW_RESPONSE,

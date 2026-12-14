@@ -44,7 +44,7 @@ export class BadRequest
 
 export interface RevokeLeakedKeyCreateRequest {
   /** The leaked PostHog personal API key, project secret API key, legacy feature flags secure API key, or OAuth access/refresh token to revoke. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** * `personal_api_key` - Personal API key * `project_secret_api_key` - Project secret API key * `oauth_access_token` - OAuth access token * `oauth_refresh_token` - OAuth refresh token */
 export type LeakedKeyTypeEnum =

@@ -207,7 +207,7 @@ export interface CreateSharedEnvVariableRequestEvsItem {
   /** The name of the Shared Environment Variable */
   key: string;
   /** The value of the Shared Environment Variable */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** A comment to add context on what this Shared Environment Variable is for */
   comment?: string | undefined;
 }
@@ -992,7 +992,7 @@ export interface UpdateSharedEnvVariableRequestUpdatesValue {
   /** The name of the Shared Environment Variable */
   key?: string | undefined;
   /** The value of the Shared Environment Variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The target environment of the Shared Environment Variable */
   target?: UpdateSharedEnvVariableRequestUpdatesValueTargetList | undefined;
   /** Associate a Shared Environment Variable to projects. */

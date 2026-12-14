@@ -712,9 +712,9 @@ export interface WebSocketParameters {
 }
 export interface AuthenticationParameters {
   AuthType?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   Timeout?: number | undefined;
-  BackupSecretKey?: string | Redacted.Redacted<string> | undefined;
+  BackupSecretKey?: Redacted.Redacted<string> | undefined;
   AuthParam?: string | undefined;
   TimeParam?: string | undefined;
   TimeFormat?: string | undefined;
@@ -788,8 +788,8 @@ export interface TLSConfigParameters {
   CipherSuite?: string | undefined;
 }
 export interface OriginPrivateParameters {
-  AccessKeyId: string | Redacted.Redacted<string>;
-  SecretAccessKey: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
+  SecretAccessKey: Redacted.Redacted<string>;
   SignatureVersion: string;
   Region?: string | undefined;
 }
@@ -1058,7 +1058,7 @@ export interface CreateMultiPathGatewayLineResponse {
 }
 export interface CreateMultiPathGatewaySecretKeyRequest {
   ZoneId: string;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1350,7 +1350,7 @@ export interface TCRCEOption {
 }
 export interface TCCaptchaOption {
   CaptchaAppId: string;
-  AppSecretKey: string | Redacted.Redacted<string>;
+  AppSecretKey: Redacted.Redacted<string>;
 }
 export interface TCEOCaptchaOption {
   CaptchaMode?: string | undefined;
@@ -5137,7 +5137,7 @@ export interface ModifyMultiPathGatewayLineResponse {
 }
 export interface ModifyMultiPathGatewaySecretKeyRequest {
   ZoneId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

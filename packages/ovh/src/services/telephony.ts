@@ -871,7 +871,7 @@ export interface CreateTelephonyFaxSettingsChangePasswordRequest {
   billingAccount: string;
   serviceName: string;
   /** The password, if not specified, a random password will be generated */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type CreateTelephonyFaxSettingsChangePasswordResponse = string;
 export interface CreateTelephonyHistoryRepaymentConsumptionRequest {
@@ -1008,7 +1008,7 @@ export interface CreateTelephonyLineChangePasswordRequest {
   billingAccount: string;
   serviceName: string;
   /** The password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateTelephonyLineChangePasswordResponse {}
 export interface CreateTelephonyLineClick2CallRequest {
@@ -1028,7 +1028,7 @@ export interface CreateTelephonyLineClick2CallUserRequest {
   /** Name of the contact */
   login: string;
   /** The user password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateTelephonyLineClick2CallUserResponse = number;
 export interface CreateTelephonyLineClick2CallUserChangePasswordRequest {
@@ -1038,7 +1038,7 @@ export interface CreateTelephonyLineClick2CallUserChangePasswordRequest {
   /** Id of the object */
   id: number;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateTelephonyLineClick2CallUserChangePasswordResponse {}
 export interface CreateTelephonyLineClick2CallUserClick2CallRequest {
@@ -2017,7 +2017,7 @@ export interface CreateTelephonyVoicemailSettingsChangePasswordRequest {
   billingAccount: string;
   serviceName: string;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateTelephonyVoicemailSettingsChangePasswordResponse {}
 /** All existing type of routing for a voicemail */
@@ -7000,7 +7000,7 @@ export interface PutTelephonyConferenceRoomRequest {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | (string & {}) | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -7026,7 +7026,7 @@ export interface PutTelephonyConferenceSettingsRequest {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | (string & {}) | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -7360,7 +7360,7 @@ export interface PutTelephonyLineOptionsRequest {
   /** Disallow outgoing calls */
   lockOutCall?: boolean | undefined;
   /** Disallow outgoing calls password */
-  lockOutCallPassword?: string | Redacted.Redacted<string> | null | undefined;
+  lockOutCallPassword?: Redacted.Redacted<string> | null | undefined;
   /** Enable or disable record of outgoing calls */
   recordOutgoingCallsBeta?: boolean | undefined;
   /** Sound ID of on-call-waiting tone */

@@ -1934,9 +1934,9 @@ export interface CreateAssetFolderResponse {
 }
 export interface CreateCollectionSourceRequestBodyCase0Credentials {
   /** The access key ID of an AWS user that can list and read the bucket. */
-  access_key_id: string | Redacted.Redacted<string>;
+  access_key_id: Redacted.Redacted<string>;
   /** The secret access key that goes with `access_key_id`. */
-  secret_access_key: string | Redacted.Redacted<string>;
+  secret_access_key: Redacted.Redacted<string>;
 }
 export type CreateCollectionSourceRequestBodyCase0Provider = "s3";
 export interface CreateCollectionSourceRequestBodyCase0 {
@@ -1953,7 +1953,7 @@ export interface CreateCollectionSourceRequestBodyCase0 {
 }
 export interface CreateCollectionSourceRequestBodyCase1Credentials {
   /** The JSON key file that Google issues for a service account, as a string. The key's `token_uri` must be Google's own token endpoint. */
-  service_account_key: string | Redacted.Redacted<string>;
+  service_account_key: Redacted.Redacted<string>;
 }
 export type CreateCollectionSourceRequestBodyCase1Provider = "gcs";
 export interface CreateCollectionSourceRequestBodyCase1 {
@@ -12381,7 +12381,7 @@ export interface SendPushRequestCustomDevice {
   /** The device/messaging platform. Use `web` for a browser that subscribed to web push, and set its `webpush_p256dh` and `webpush_auth` attributes. Customer.io accepts `web` only after you [generate web push keys](/messaging/channels/web-push/set-up/#generate-keys) for the workspace. */
   platform: SendPushRequestCustomDevicePlatform | (string & {});
   /** The device token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Attributes that you can reference to segment your audience--like a person's attributes, but specific to a device. These can be either the attributes defined below or custom key-value attributes. */
   attributes?: SendPushRequestCustomDeviceAttributes | undefined;
   /** The `timestamp` when you last identified this device. If you don't pass a timestamp when you add or update a device, we use the time of the request itself. Our SDKs identify a device when a person launches their app. */
@@ -12789,7 +12789,7 @@ export interface SendWebPushRequestCustomDevice {
   /** The device platform. A browser's platform is `web`. */
   platform: SendWebPushRequestCustomDevicePlatform | (string & {});
   /** The browser's push subscription endpoint, an absolute `https://` URL. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The `timestamp` when the person last used this browser. If you leave it out, Customer.io uses the time of the request. */
   last_used?: number | undefined;
 }

@@ -808,7 +808,7 @@ export interface GoogleCloudRecaptchaenterpriseV1Event {
   /** Optional. Data describing a payment transaction to be assessed. Sending this data enables reCAPTCHA Enterprise Fraud Prevention and the FraudPreventionAssessment component in the response. */
   transactionData?: GoogleCloudRecaptchaenterpriseV1TransactionData | undefined;
   /** Optional. The user response token provided by the reCAPTCHA Enterprise client-side integration on your site. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Optional. Flag for running Web Application Firewall (WAF) token assessment. If enabled, the token must be specified, and have been created by a WAF-enabled key. */
   wafTokenAssessment?: boolean | undefined;
   /** Optional. Flag for enabling firewall policy config assessment. If this flag is enabled, the firewall policy is evaluated and a suggested firewall action is returned in the response. */
@@ -974,7 +974,7 @@ export interface GoogleCloudRecaptchaenterpriseV1AppleDeveloperId {
   /** Required. The Apple team ID (10-character string) owning the provisioning profile used to build your application. */
   teamId?: string | undefined;
   /** Required. Input only. A private key (downloaded as a text file with a .p8 file extension) generated for your Apple Developer account. Ensure that Apple DeviceCheck is enabled for the private key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Settings specific to keys that can be used by iOS apps. */
 export interface GoogleCloudRecaptchaenterpriseV1IOSKeySettings {

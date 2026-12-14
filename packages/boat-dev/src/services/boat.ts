@@ -2101,7 +2101,7 @@ export interface DownloadSandboxArtifactRequest {
 export interface DownloadSandboxArtifactResponse {}
 export interface EnableCustomerKeyRequestProof {
   /** From POST /account/key/challenge. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The decrypted challenge, base64. */
   answer: string;
 }

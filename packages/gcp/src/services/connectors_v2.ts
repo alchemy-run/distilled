@@ -276,7 +276,7 @@ export interface OAuth2Config {
   /** Authorization Server URL/Token Endpoint for Authorization Code Flow */
   authUri?: string | undefined;
   /** Client secret for the OAuth2 flow. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface ExecutionConfig {
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
@@ -1228,7 +1228,7 @@ export interface PatchProjectsLocationsConnectionsEntityTypesEntitiesRequest ext
 /** RefreshAccessTokenRequest includes the refresh token. */
 export interface RefreshAccessTokenRequest {
   /** Optional. Refresh Token String. If the Refresh Token is not provided, the runtime will read the data from the secret manager. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** ExecutionConfig contains the configuration for the execution of the request. */
   executionConfig?: ExecutionConfig | undefined;
   /** OAuth2Config contains the OAuth2 config for the connection. */

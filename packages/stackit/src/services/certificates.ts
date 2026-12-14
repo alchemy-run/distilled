@@ -87,7 +87,7 @@ export interface CreateCertificateRequest {
   /** TLS certificate name */
   name?: string | undefined;
   /** The PEM encoded private key part */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** The PEM encoded public key part */
   publicKey?: string | undefined;
 }

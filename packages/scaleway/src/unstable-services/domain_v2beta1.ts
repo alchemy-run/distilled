@@ -264,7 +264,7 @@ export interface GetSSLCertificateRequest {
   dns_zone: string;
 }
 export interface ImportProviderDNSZoneRequestOnlineV1 {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ImportProviderDNSZoneRequest {
   dns_zone: string;

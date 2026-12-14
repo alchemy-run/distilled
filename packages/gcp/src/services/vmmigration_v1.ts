@@ -486,11 +486,11 @@ export interface CreateProjectsLocationsImageImportsRequest extends ImageImport 
 /** Message describing AWS Credentials using access key id and secret. */
 export interface AccessKeyCredentials {
   /** AWS access key ID. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Input only. AWS secret access key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** Input only. AWS session token. Used only when AWS security token service (STS) is responsible for creating the temporary credentials. */
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
 }
 export type AwsSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAILED" | "ACTIVE";
 /** Tag is an AWS tag representation. */
@@ -524,7 +524,7 @@ export type AzureSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAI
 /** Message describing Azure Credentials using tenant ID, client ID and secret. */
 export interface ClientSecretCredentials {
   /** Input only. Azure client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Azure tenant ID. */
   tenantId?: string | undefined;
   /** Azure client ID. */
@@ -552,7 +552,7 @@ export interface VmwareSourceDetails {
   /** The thumbprint representing the certificate for the vcenter. */
   thumbprint?: string | undefined;
   /** Input only. The credentials password. This is write only and can not be read in a GET operation. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The ip address of the vcenter this Source represents. */
   vcenterIp?: string | undefined;
   /** The hostname of the vcenter. */

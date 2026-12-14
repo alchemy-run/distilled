@@ -64,7 +64,7 @@ export interface CreateDeploymentRequest {
   /** Username for the deployment user. */
   user_name?: string | null | undefined;
   /** Password for the deployment user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Volume for storing data. */
   volume?: Volume | undefined;
   /** Endpoints to access the deployment. */
@@ -164,7 +164,7 @@ export interface CreateUserRequest {
   /** Username of the deployment user. */
   username?: string | undefined;
   /** Password of the deployment user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface User {
   /** Username of the deployment user. */
@@ -401,7 +401,7 @@ export interface UpdateUserRequest {
   /** Username of the deployment user. */
   username: string;
   /** Password of the deployment user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpgradeDeploymentRequestRegion = "fr-par";
 export interface UpgradeDeploymentRequest {

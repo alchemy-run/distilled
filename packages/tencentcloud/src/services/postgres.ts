@@ -85,7 +85,7 @@ export interface CloneDBInstanceResponse {
 export interface CloseAccountCAMRequest {
   DBInstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   PasswordEncrypt?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -146,7 +146,7 @@ export interface CreateAccountRequest {
   DBInstanceId: string;
   UserName: string;
   Type: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   OpenCam?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -288,7 +288,7 @@ export interface CreateInstancesRequest {
   Period: number;
   Charset: string;
   AdminName: string;
-  AdminPassword: string | Redacted.Redacted<string>;
+  AdminPassword: Redacted.Redacted<string>;
   Zone: string;
   DBMajorVersion?: string | undefined;
   DBVersion?: string | undefined;
@@ -2137,7 +2137,7 @@ export interface OpenMem0ServiceRequest {
   DBInstanceId: string;
   AgenticBaseId: string;
   LLMModel: string;
-  EmbeddingApiKey: string | Redacted.Redacted<string>;
+  EmbeddingApiKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2211,7 +2211,7 @@ export interface RenewInstanceResponse {
 export interface ResetAccountPasswordRequest {
   DBInstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

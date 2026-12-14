@@ -745,7 +745,7 @@ export interface PlatformDomainIntentResponse {
 }
 export interface ClaimAccountlessApplicationRequest {
   /** The single-use claim token for the accountless application. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The name to assign to the claimed application. */
   name: string;
 }
@@ -957,7 +957,7 @@ export type CreateInstanceUserRequestPhoneNumberIdentificationStatusList = Array
 /** Web3 wallets to add to the user. Must be unique across your instance. The first wallet will be set as the user's primary wallet. */
 export type CreateInstanceUserRequestWeb3WalletList = Array<string>;
 /** Backup codes for the user. Provide plaintext codes or their corresponding bcrypt digests. */
-export type CreateInstanceUserRequestBackupCodesList = Array<string | Redacted.Redacted<string>>;
+export type CreateInstanceUserRequestBackupCodesList = Array<Redacted.Redacted<string>>;
 /** Metadata saved on the user that is visible to both the Frontend and Backend APIs. */
 export type CreateInstanceUserRequestPublicMetadataMap = { [key: string]: unknown | undefined };
 /** Metadata saved on the user that is only visible to the Backend API. */
@@ -994,16 +994,16 @@ export interface CreateInstanceUserRequest {
   /** The username to give to the user. It must be unique across your instance. */
   username?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | null | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | null | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** When set to `true` all password checks are skipped. It is recommended to use this method only when migrating plaintext passwords to Clerk. Upon migration the user base should be prompted to pick a stronger password. */
   skip_password_checks?: boolean | null | undefined;
   /** When set to `true`, `password` is not required anymore when creating the user and can be omitted. This is useful when you need to create a user without a password in an instance that is using passwords. You cannot use this flag if password is the only way to sign in to your instance. */
   skip_password_requirement?: boolean | null | undefined;
   /** If TOTP is configured on the instance, provides the secret to enable it for the newly created user. Supported options are a 30-second period, 6-digit codes, and SHA1. */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** Backup codes for the user. Provide plaintext codes or their corresponding bcrypt digests. */
   backup_codes?: CreateInstanceUserRequestBackupCodesList | undefined;
   /** Metadata saved on the user that is visible to both the Frontend and Backend APIs. */
@@ -1082,7 +1082,7 @@ export interface CreateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type JWTTemplateObject = "jwt_template";
 export interface JWTTemplate {
@@ -2378,7 +2378,7 @@ export interface UpdateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateNativeSettingsRequest {
   /** Application ID. */

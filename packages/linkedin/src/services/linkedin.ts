@@ -2083,11 +2083,11 @@ export type CompleteMultiPartUploadAssetResponseBodyMap = { [key: string]: unkno
 export type CompleteMultiPartUploadAssetResponse = CompleteMultiPartUploadAssetResponseBodyMap;
 export interface CreateAccessTokenRequest {
   grant_type?: string | undefined;
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   redirect_uri?: string | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateAccessTokenResponse {
   access_token?: Redacted.Redacted<string> | undefined;
@@ -3898,7 +3898,7 @@ export interface EndLiveAssetActionResponse {
 export type FinalizeUploadVideoRequestFinalizeUploadRequestUploadedPartIdsList = Array<string>;
 export interface FinalizeUploadVideoRequestFinalizeUploadRequest {
   video?: string | undefined;
-  uploadToken?: string | Redacted.Redacted<string> | undefined;
+  uploadToken?: Redacted.Redacted<string> | undefined;
   uploadedPartIds?: FinalizeUploadVideoRequestFinalizeUploadRequestUploadedPartIdsList | undefined;
 }
 export interface FinalizeUploadVideoRequest {

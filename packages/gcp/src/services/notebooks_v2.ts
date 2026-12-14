@@ -538,7 +538,7 @@ export interface DiagnoseProjectsLocationsInstancesRequest extends DiagnoseInsta
 /** Request message for generating an EUC for the instance owner. */
 export interface GenerateAccessTokenRequest {
   /** Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity */
-  vmToken?: string | Redacted.Redacted<string> | undefined;
+  vmToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateAccessTokenProjectsLocationsInstancesRequest extends GenerateAccessTokenRequest {
   /** Selector specifying which fields to include in a partial response. */

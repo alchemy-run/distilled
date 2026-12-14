@@ -90,7 +90,7 @@ export type SearchIndexerDataSourceType =
 /** Represents credentials that can be used to connect to a datasource. */
 export interface DataSourceCredentials {
   /** The connection string for the datasource. Set to `<unchanged>` (with brackets) if you don't want the connection string updated. Set to `<redacted>` if you want to remove the connection string value from the datasource. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 /** Represents information about the entity (such as Azure SQL table or CosmosDB collection) that will be indexed. */
 export interface SearchIndexerDataContainer {
@@ -179,7 +179,7 @@ export interface AzureActiveDirectoryApplicationCredentials {
   /** An AAD Application ID that was granted the required access permissions to the Azure Key Vault that is to be used when encrypting your data at rest. The Application ID should not be confused with the Object ID for your AAD Application. */
   applicationId: string;
   /** The authentication key of the specified AAD application. */
-  applicationSecret?: string | Redacted.Redacted<string> | undefined;
+  applicationSecret?: Redacted.Redacted<string> | undefined;
 }
 /** A customer-managed encryption key in Azure Key Vault. Keys that you create and manage can be used to encrypt or decrypt data-at-rest, such as indexes and synonym maps. */
 export interface SearchResourceEncryptionKey {
@@ -1244,7 +1244,7 @@ export interface ShingleTokenFilter {
   /** The string to use when joining adjacent tokens to form a shingle. Default is a single space (" "). */
   tokenSeparator?: string | undefined;
   /** The string to insert for each position at which there is no token. Default is an underscore ("_"). */
-  filterToken?: string | Redacted.Redacted<string> | undefined;
+  filterToken?: Redacted.Redacted<string> | undefined;
 }
 /** The discriminator for derived types. */
 export type SnowballTokenFilterOdataType = "#Microsoft.Azure.Search.SnowballTokenFilter";
@@ -1702,7 +1702,7 @@ export interface AzureOpenAIVectorizerParameters {
   /** ID of the Azure OpenAI model deployment on the designated resource. */
   deploymentId?: string | undefined;
   /** API key of the designated Azure OpenAI resource. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The user-assigned managed identity used for outbound connections. */
   authIdentity?: SearchIndexerDataIdentity | undefined;
   /** The name of the embedding model that is deployed at the provided deploymentId path. */
@@ -2239,7 +2239,7 @@ export interface AIServices {
   /** The URI of the AI Services endpoint. */
   uri: string;
   /** The API key for accessing AI Services. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Optional network access mode for ingestion. Set to 'private' to run ingestion in a private execution environment that can reach data sources and dependencies over a private network. Default is 'public'. This is a create-time setting and cannot be changed after the knowledge source is created. */
 export type KnowledgeSourceIngestionParametersNetworkAccessMode = "public" | "private";
@@ -2279,7 +2279,7 @@ export type CreatedResources = { [key: string]: string | undefined };
 /** Parameters for Azure Blob Storage knowledge source. */
 export interface AzureBlobKnowledgeSourceParameters {
   /** Key-based connection string or the ResourceId format if using a managed identity. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** The name of the blob storage container. */
   containerName: string;
   /** Optional folder path within the container. */
@@ -2375,7 +2375,7 @@ export type IndexedSharePointContainerName =
 /** Parameters for SharePoint knowledge source. */
 export interface IndexedSharePointKnowledgeSourceParameters {
   /** SharePoint connection string with format: SharePointOnlineEndpoint=[SharePoint site url];ApplicationId=[Azure AD App ID];ApplicationSecret=[Azure AD App client secret];TenantId=[SharePoint site tenant id] */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Specifies which SharePoint libraries to access. */
   containerName: IndexedSharePointContainerName | (string & {});
   /** Optional query to filter SharePoint content. */
@@ -2425,7 +2425,7 @@ export type IndexedSqlKnowledgeSourceParametersEmbeddingColumnsList = Array<Embe
 /** Parameters for indexed SQL knowledge source. */
 export interface IndexedSqlKnowledgeSourceParameters {
   /** The connection string for the Azure SQL Database or SQL Managed Instance. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** The name of the table or view to index. Can be schema-qualified (e.g., 'dbo.MyTable'). */
   tableOrView: string;
   /** Optional column name for high water mark change detection. If provided, uses HighWaterMarkChangeDetectionPolicy. */
@@ -2604,7 +2604,7 @@ export interface AzureOpenAIEmbeddingSkill {
   /** ID of the Azure OpenAI model deployment on the designated resource. */
   deploymentId?: string | undefined;
   /** API key of the designated Azure OpenAI resource. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The user-assigned managed identity used for outbound connections. */
   authIdentity?: SearchIndexerDataIdentity | undefined;
   /** The name of the embedding model that is deployed at the provided deploymentId path. */
@@ -2693,7 +2693,7 @@ export interface ChatCompletionSkill {
   /** The user-assigned managed identity used for outbound connections. If an authResourceId is provided and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. */
   authIdentity?: SearchIndexerDataIdentity | null | undefined;
   /** API key for authenticating to the model. Both apiKey and authIdentity cannot be specified at the same time. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Common language model parameters that customers can tweak. If omitted, reasonable defaults will be applied. */
   commonModelParameters?: ChatCompletionCommonModelParameters | undefined;
   /** Open-type dictionary for model-specific parameters that should be appended to the chat completions call. Follows Azure AI Foundry's extensibility pattern. */
@@ -3887,7 +3887,7 @@ export type SearchIndexerKnowledgeStoreProjectionsList =
 /** Definition of additional projections to azure blob, table, or files, of enriched data. */
 export interface SearchIndexerKnowledgeStore {
   /** The connection string to the storage account projections will be stored in. */
-  storageConnectionString: string | Redacted.Redacted<string>;
+  storageConnectionString: Redacted.Redacted<string>;
   /** A list of additional projections to perform during indexing. */
   projections: SearchIndexerKnowledgeStoreProjectionsList;
   /** The user-assigned managed identity used for connections to Azure Storage when writing knowledge store projections. If the connection string indicates an identity (ResourceId) and it's not specified, the system-assigned managed identity is used. On updates to the indexer, if the identity is unspecified, the value remains unchanged. If set to "none", the value of this property is cleared. */
@@ -4248,7 +4248,7 @@ export interface DocumentsSearchGetRequest {
   /** An opaque, globally-unique, client-generated string identifier for the request. */
   xMsClientRequestId?: string | undefined;
   /** Token identifying the user for which the query is being executed. This token is used to enforce security restrictions on documents. */
-  xMsQuerySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsQuerySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** A value that enables elevated read that bypass document level permission checks for the query operation. */
   xMsEnableElevatedRead?: boolean | undefined;
 }
@@ -4517,7 +4517,7 @@ export interface DocumentsSearchPostRequest {
   /** An opaque, globally-unique, client-generated string identifier for the request. */
   xMsClientRequestId?: string | undefined;
   /** Token identifying the user for which the query is being executed. This token is used to enforce security restrictions on documents. */
-  xMsQuerySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsQuerySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** A value that enables elevated read that bypass document level permission checks for the query operation. */
   xMsEnableElevatedRead?: boolean | undefined;
   /** A value that specifies whether to fetch the total count of results. Default is false. Setting this value to true may have a performance impact. Note that the count returned is an approximation. */
@@ -4608,7 +4608,7 @@ export interface GetDocumentRequest {
   /** An opaque, globally-unique, client-generated string identifier for the request. */
   xMsClientRequestId?: string | undefined;
   /** Token identifying the user for which the query is being executed. This token is used to enforce security restrictions on documents. */
-  xMsQuerySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsQuerySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** A value that enables elevated read that bypass document level permission checks for the query operation. */
   xMsEnableElevatedRead?: boolean | undefined;
 }
@@ -5115,7 +5115,7 @@ export interface GetKnowledgeRetrievalRequest {
   /** The name of the knowledge base. */
   knowledgeBaseName: string;
   /** Token identifying the user for which the query is being executed. This token is used to enforce security restrictions on documents. */
-  xMsQuerySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsQuerySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** An opaque, globally-unique, client-generated string identifier for the request. */
   xMsClientRequestId?: string | undefined;
   /** A list of chat message style input. */
@@ -5713,7 +5713,7 @@ export interface GetKnowledgeRetrievalStreamRequest {
   /** The name of the knowledge base. */
   knowledgeBaseName: string;
   /** Token identifying the user for which the query is being executed. This token is used to enforce security restrictions on documents. */
-  xMsQuerySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsQuerySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** An opaque, globally-unique, client-generated string identifier for the request. */
   xMsClientRequestId?: string | undefined;
   /** A list of chat message style input. */

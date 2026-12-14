@@ -93,7 +93,7 @@ export interface RunpagespeedPagespeedapiRequest {
   /** Required. The URL to fetch and analyze */
   url: string;
   /** The captcha token passed when filling out a captcha. */
-  captchaToken?: string | Redacted.Redacted<string> | undefined;
+  captchaToken?: Redacted.Redacted<string> | undefined;
   /** The locale used to localize formatted results */
   locale?: string | undefined;
   /** A Lighthouse category to run; if none are given, only Performance category will be run */

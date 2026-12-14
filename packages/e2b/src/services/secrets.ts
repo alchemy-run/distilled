@@ -32,7 +32,7 @@ export interface CreateSecretRequest {
   /** Name of the secret, unique within the project. Names are lower-cased before storage and returned in that canonical form; the sec_ prefix is reserved for secret identifiers. */
   name: string;
   /** Runtime marker stored as the secret's first version. The runtime resolves it to a value at sandbox egress. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   metadata?: SecretMetadata | undefined;
   /** Give the secret a randomized placeholder instead of its name reference. The secret keeps it until it is deleted, and updates cannot change it. Omitted or false keeps the name reference. */
   randomizedPlaceholder?: boolean | undefined;
@@ -78,7 +78,7 @@ export interface ListSecretsResponse {
 export interface UpdateSecretRequest {
   secretID: string;
   /** Runtime marker stored as the secret's new version. The runtime resolves it to a value at sandbox egress. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   metadata?: SecretMetadata | undefined;
 }
 export type CreateSecretError = E2BOpError;

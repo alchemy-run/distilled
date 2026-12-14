@@ -541,7 +541,7 @@ export interface User {
   /** Output only. Indicates if the user's Google mailbox is created. This property is only applicable if the user has been assigned a Gmail license. */
   isMailboxSetup?: boolean | undefined;
   /** User's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The list of the user's keywords. The maximum allowed data size for this field is 1KB. */
   keywords?: unknown | undefined;
   /** Output only. Has the reason a user account is suspended either by the administrator or by Google at the time of suspension. The property is returned only if the `suspended` property is `true`. */
@@ -2668,7 +2668,7 @@ export interface Channel {
   /** Identifies this as a notification channel used to watch for changes to a resource, which is `api#channel`. */
   kind?: string | undefined;
   /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A Boolean value to indicate whether payload is wanted. Optional. */
   payload?: boolean | undefined;
   /** The type of delivery mechanism used for this channel. */

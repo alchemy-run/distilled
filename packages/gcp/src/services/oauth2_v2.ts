@@ -150,7 +150,7 @@ export interface GetUserinfoV2MeRequest {
 export interface TokeninfoRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  id_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
 }
 export interface Tokeninfo {
   /** Who is the intended audience for this token. In general the same as issued_to. */

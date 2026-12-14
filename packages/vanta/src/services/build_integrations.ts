@@ -1175,7 +1175,7 @@ export interface PutUserAccountRequestResourcesItem {
   /** The time at which the user last logged in. */
   lastLoginTimestamp?: string | null | undefined;
   /** The time at which the user last reset their password. Helps with future Vanta functionality. */
-  lastPasswordResetTimestamp?: string | Redacted.Redacted<string> | null | undefined;
+  lastPasswordResetTimestamp?: Redacted.Redacted<string> | null | undefined;
   /** If the user belongs to any groups/teams in the product, those corresponding group IDs. We'll map these to groups in our product in the future. */
   groupIds?: PutUserAccountRequestResourcesItemGroupIdsList | null | undefined;
 }

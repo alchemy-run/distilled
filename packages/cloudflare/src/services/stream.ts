@@ -607,9 +607,9 @@ export interface CreateLiveInputOutputRequest {
   /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | undefined;
   /** The streamKey used to authenticate against an output's target. */
-  streamKey: string | Redacted.Redacted<string>;
+  streamKey: Redacted.Redacted<string>;
   /** The URL an output uses to restream. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface CreateLiveInputOutputResponse {
   /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
@@ -754,7 +754,7 @@ export interface CreateVideosTokenRequest {
   /** The optional unix epoch timestamp that specifies the time before a the token is not accepted. If this field is not set, the default is one hour before issuing. */
   nbf?: number | undefined;
   /** The optional base64 encoded private key in PEM format associated with a Stream signing key. If present, the `id` field is also required. */
-  pem?: string | Redacted.Redacted<string> | undefined;
+  pem?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateVideosTokenResponse {
   /** The signed token used with the signed URLs feature. */

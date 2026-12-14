@@ -99,7 +99,7 @@ export interface AddDeviceResponse {
 export interface AddGatewayRequest {
   ClusterId: string;
   Username: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   GatewayIp: string;
   RegionId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

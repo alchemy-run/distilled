@@ -364,7 +364,7 @@ export interface DescribeAppDimensionMetricsResponse {
 }
 export interface DescribeApplicationExitReportDetailRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   ClientIdentify?: string | undefined;
   StartEventTime?: number | undefined;
   EndEventTime?: number | undefined;
@@ -381,7 +381,7 @@ export interface DescribeApplicationExitReportDetailResponse {
 }
 export interface DescribeApplicationExitReportListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1431,7 +1431,7 @@ export interface DescribeExceptionDetailResponse {
 export interface DescribeExceptionReportListRequest {
   ProductId?: string | undefined;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   IssueType?: number | undefined;
   SortField?: string | undefined;
   SortType?: string | undefined;
@@ -1518,7 +1518,7 @@ export interface DescribeFOOMMallocProblemDetailResponse {
 }
 export interface DescribeFOOMMallocProblemListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1538,7 +1538,7 @@ export interface DescribeFOOMMallocProblemListResponse {
 export interface DescribeFOOMMallocReportListRequest {
   ProductId: string;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   Feature?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1574,7 +1574,7 @@ export interface DescribeFOOMProblemDetailResponse {
 }
 export interface DescribeFOOMProblemListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1594,7 +1594,7 @@ export interface DescribeFOOMProblemListResponse {
 export interface DescribeFOOMReportListRequest {
   ProductId: string;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   Feature?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1729,7 +1729,7 @@ export interface DescribeIssuesDistributionRequest {
   DimType?: string | undefined;
   Dimension?: string | undefined;
   Intervals?: LongList | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   IssueId?: string | undefined;
   IssueType?: number | undefined;
   ParamLimit?: number | undefined;
@@ -1755,7 +1755,7 @@ export interface DescribeIssuesListRequest {
   FormList?: string | undefined;
   FormListA?: string | undefined;
   FormListB?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   IssueType?: number | undefined;
   SortField?: string | undefined;
   SortType?: string | undefined;
@@ -1777,7 +1777,7 @@ export interface DescribeIssuesListResponse {
 }
 export interface DescribeIssuesStatisticsTrendRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormList?: string | undefined;
   IssueId?: string | undefined;
   IssueType?: number | undefined;
@@ -1834,7 +1834,7 @@ export interface DescribeLagANRProblemAccountDetailResponse {
 export interface DescribeLagANRProblemFeatureAccountsRequest {
   ProductId: string;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   Feature?: string | undefined;
   SortField?: string | undefined;
   SortType?: string | undefined;
@@ -1853,7 +1853,7 @@ export interface DescribeLagANRProblemFeatureAccountsResponse {
 }
 export interface DescribeLagANRProblemListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -3653,7 +3653,7 @@ export interface ModifyProjectRequest {
   KafkaTopic?: string | undefined;
   KafkaVersion?: string | undefined;
   SaslUserName?: string | undefined;
-  SaslPassword?: string | Redacted.Redacted<string> | undefined;
+  SaslPassword?: Redacted.Redacted<string> | undefined;
   SaslMechanism?: string | undefined;
   SinkId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

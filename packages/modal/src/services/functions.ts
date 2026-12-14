@@ -741,7 +741,7 @@ export interface FunctionBindParamsRequest {
   functionOptions?: FunctionOptions | undefined;
   environmentName?: string | undefined;
   /** Only used for the input plane. */
-  authSecret?: string | Redacted.Redacted<string> | undefined;
+  authSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface FunctionBindParamsResponse {
   boundFunctionId: string;

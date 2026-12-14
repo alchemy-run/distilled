@@ -346,7 +346,7 @@ export interface CreatePackXdslEmailProServiceRequest {
   /** The email address */
   email: string;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreatePackXdslHostedEmailServiceRequest {
   /** The internal name of your pack */
@@ -354,14 +354,14 @@ export interface CreatePackXdslHostedEmailServiceRequest {
   /** Email address */
   email: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreatePackXdslHostedEmailServiceChangePasswordRequest {
   /** The internal name of your pack */
   packName: string;
   domain: string;
   /** New password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreatePackXdslHostedEmailServiceChangePasswordResponse {}
 export interface CreatePackXdslMigrationOfferRequest {

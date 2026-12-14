@@ -184,7 +184,7 @@ export interface ActiveDirectory {
   /** Output only. The state of the AD. */
   state?: ActiveDirectoryStateEnum | (string & {}) | undefined;
   /** Required. Password of the Active Directory domain administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateProjectsLocationsActiveDirectoriesRequest extends ActiveDirectory {
   /** Selector specifying which fields to include in a partial response. */
@@ -736,7 +736,7 @@ export interface CacheParameters {
   /** Output only. Copy-paste-able commands to be used on user's ONTAP to accept peering requests. */
   command?: string | undefined;
   /** Output only. Temporary passphrase generated to accept cluster peering command. */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
 }
 export type VolumeEncryptionTypeEnum =
   | "ENCRYPTION_TYPE_UNSPECIFIED"
@@ -1117,7 +1117,7 @@ export interface TransferStats {
 /** HybridPeeringDetails contains details about the hybrid peering. */
 export interface HybridPeeringDetails {
   /** Output only. Temporary passphrase generated to accept cluster peering command. */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** Output only. Name of the user's local source cluster to be peered with the destination cluster. */
   peerClusterName?: string | undefined;
   /** Output only. Expiration time for the peering command to be executed on user's ONTAP. */

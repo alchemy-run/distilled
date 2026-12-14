@@ -81,7 +81,7 @@ export interface CreateMessagingProviderImportRequest {
   /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
   steps: CreateMessagingProviderImportRequestStepsList;
   /** The provider's API key. For Customer.io, an App API key: leave it out to reuse the stored key. For Resend, a full access key. For Postmark, a server token or the account token. For SendGrid, a key with read access to the selected steps. For Mailgun, an account key that can read suppressions. For Mailchimp, a Marketing API key ending in its data center, such as -us21. For Loops, an API key. PostHog deletes a Resend, Postmark, SendGrid, Mailgun, Mailchimp or Loops key when the run ends, so send it every time. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Values for the provider's `settings`, by setting key, from the `providers` endpoint. A setting with a null `default` is required, such as Mailgun's `region`. */
   settings?: CreateMessagingProviderImportRequestSettingsMap | undefined;
 }
@@ -179,7 +179,7 @@ export interface CreateMessagingProviderImportsDomainSetupCheckRequest {
   /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops */
   provider: ImportProviderKeyEnum | (string & {});
   /** The provider's API key, the same one you'd start the import with. It isn't stored. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The same `settings` you'd start the import with, such as Mailgun's `region`. */
   settings?: CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap | undefined;
 }

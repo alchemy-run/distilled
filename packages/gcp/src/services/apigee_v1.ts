@@ -1399,7 +1399,7 @@ export interface GoogleCloudApigeeV1Credential {
   /** Time the credential will expire in milliseconds since epoch. */
   expiresAt?: string | undefined;
   /** Secret key. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
+  consumerSecret?: Redacted.Redacted<string> | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
   status?: string | undefined;
 }
@@ -1455,7 +1455,7 @@ export interface GoogleCloudApigeeV1AppGroupAppKey {
   /** List of attributes associated with the credential. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
   /** Secret key. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
+  consumerSecret?: Redacted.Redacted<string> | undefined;
   /** Scopes to apply to the app. The specified scope names must already be defined for the API product that you associate with the app. */
   scopes?: StringList | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
@@ -1603,7 +1603,7 @@ export interface GoogleCloudApigeeV1DeveloperAppKey {
   /** Input only. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
   expiresInSeconds?: string | undefined;
   /** Secret key. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
+  consumerSecret?: Redacted.Redacted<string> | undefined;
   /** Time the developer app expires in milliseconds since epoch. */
   expiresAt?: string | undefined;
   /** List of attributes associated with the credential. */
@@ -1978,7 +1978,7 @@ export interface CreateOrganizationsEnvironmentsKeystoresAliasesRequest extends 
   /** Flag that specifies whether to ignore newline validation. If set to `true`, no error is thrown when the file contains a certificate chain with no newline between each certificate. Defaults to `false`. */
   ignoreNewlineValidation?: boolean | undefined;
   /** DEPRECATED: For improved security, specify the password in the request body instead of using the query parameter. To specify the password in the request body, set `Content-type: multipart/form-data` part with name `password`. Password for the private key file, if required. */
-  _password?: string | Redacted.Redacted<string> | undefined;
+  _password?: Redacted.Redacted<string> | undefined;
   /** Required. Name of the keystore. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}`. */
   parent: string;
   /** Flag that specifies whether to ignore expiry validation. If set to `true`, no expiry validation will be performed. */

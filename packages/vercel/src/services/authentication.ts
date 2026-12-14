@@ -347,7 +347,7 @@ export interface ExchangeSsoTokenRequestBodyCase0 {
   /** The integration client id */
   client_id: string;
   /** The integration client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The integration redirect URI */
   redirect_uri?: string | undefined;
   /** The grant type, when using x-www-form-urlencoded content type */
@@ -357,11 +357,11 @@ export interface ExchangeSsoTokenRequestBodyCase0 {
 export type ExchangeSsoTokenRequestBodyCase1GrantType = "refresh_token";
 export interface ExchangeSsoTokenRequestBodyCase1 {
   /** The refresh token received from previous token exchange */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The integration client id */
   client_id: string;
   /** The integration client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The grant type, when using x-www-form-urlencoded content type */
   grant_type: ExchangeSsoTokenRequestBodyCase1GrantType;
 }

@@ -47,7 +47,7 @@ export interface CustomLocationPropertiesAuthentication {
   /** The type of the Custom Locations authentication */
   type?: string | undefined;
   /** The kubeconfig value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Contains the reference to the add-on that contains charts to deploy CRDs and operators. */
 export type CustomLocationPropertiesClusterExtensionIdsList = Array<string>;

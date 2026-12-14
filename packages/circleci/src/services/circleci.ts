@@ -1432,7 +1432,7 @@ export interface CreateProjectEnvironmentVariableRequest {
   /** The id. */
   id: string;
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateProjectEnvironmentVariableResponseDataAttributes {
   name: string;
@@ -1597,8 +1597,8 @@ export interface CreateSidecarSnapshotResponse {
   data: CreateSidecarSnapshotResponseData;
 }
 export interface CreateSigningCertificateRequestDataAttributes {
-  cert_blob: string | Redacted.Redacted<string>;
-  cert_password: string | Redacted.Redacted<string>;
+  cert_blob: Redacted.Redacted<string>;
+  cert_password: Redacted.Redacted<string>;
   file_name: string;
 }
 export type CreateSigningCertificateRequestDataReferencesOrg = AddGroupMembersRequestUsersItem;
@@ -1668,7 +1668,7 @@ export type CreateTriggerRequestDataAttributesEventVcs =
   CreatePipelineRequestDataAttributesCheckoutVcs;
 export interface CreateTriggerRequestDataAttributesEventWebhook {
   name?: string | null | undefined;
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   source?: string | null | undefined;
 }
 export interface CreateTriggerRequestDataAttributesEvent {
@@ -1721,17 +1721,14 @@ export interface CreateTriggerResponseDataAttributesEventSchedule {
 }
 export type CreateTriggerResponseDataAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
-export interface CreateTriggerResponseDataAttributesEventWebhook {
-  name?: string | null | undefined;
-  secret?: Redacted.Redacted<string> | null | undefined;
-  source?: string | null | undefined;
-}
+export type CreateTriggerResponseDataAttributesEventWebhook =
+  CreateTriggerRequestDataAttributesEventWebhook;
 export interface CreateTriggerResponseDataAttributesEvent {
   filter?: CreateTriggerResponseDataAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
 }
 export type CreateTriggerResponseDataAttributesParametersMap = {
   [key: string]: unknown | undefined;
@@ -1789,7 +1786,7 @@ export interface CreateWebhookEndpointRequestDataAttributes {
   name: string;
   scope: string;
   should_verify_tls?: boolean | null | undefined;
-  signing_secret?: string | Redacted.Redacted<string> | null | undefined;
+  signing_secret?: Redacted.Redacted<string> | null | undefined;
   url: string;
 }
 export type CreateWebhookEndpointRequestDataReferencesProject =
@@ -3482,13 +3479,13 @@ export type GetTriggerResponseDataAttributesEventSchedule =
 export type GetTriggerResponseDataAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
 export type GetTriggerResponseDataAttributesEventWebhook =
-  CreateTriggerResponseDataAttributesEventWebhook;
+  CreateTriggerRequestDataAttributesEventWebhook;
 export interface GetTriggerResponseDataAttributesEvent {
   filter?: GetTriggerResponseDataAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
 }
 export type GetTriggerResponseDataAttributesParametersMap = { [key: string]: unknown | undefined };
 export interface GetTriggerResponseDataAttributes {
@@ -3635,7 +3632,7 @@ export interface HeartbeatFactoryTaskRequest {
   /** The id. */
   id: string;
   plan: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface HeartbeatFactoryTaskResponse {}
 export interface ImportNamespaceRequest {
@@ -4976,13 +4973,13 @@ export type ListTriggersResponseDataItemAttributesEventSchedule =
 export type ListTriggersResponseDataItemAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
 export type ListTriggersResponseDataItemAttributesEventWebhook =
-  CreateTriggerResponseDataAttributesEventWebhook;
+  CreateTriggerRequestDataAttributesEventWebhook;
 export interface ListTriggersResponseDataItemAttributesEvent {
   filter?: ListTriggersResponseDataItemAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
 }
 export type ListTriggersResponseDataItemAttributesParametersMap = {
   [key: string]: unknown | undefined;
@@ -6258,7 +6255,7 @@ export interface SetContextEnvVarsRequest {
   /** The id. */
   id: string;
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type SetContextEnvVarsResponseDataAttributes = CreateFactoryBlueprintResponseDataAttributes;
 export type SetContextEnvVarsResponseDataReferencesContext =
@@ -6494,7 +6491,7 @@ export interface SubmitFactoryTaskRequest {
   id: string;
   plan: string;
   result: SubmitFactoryTaskRequestResult;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface SubmitFactoryTaskResponse {}
 export type UnblockFactoryPlanRequestFactoryPlanIdsList = Array<string>;
@@ -6753,13 +6750,13 @@ export type UpdateTriggerResponseDataAttributesEventSchedule =
 export type UpdateTriggerResponseDataAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
 export type UpdateTriggerResponseDataAttributesEventWebhook =
-  CreateTriggerResponseDataAttributesEventWebhook;
+  CreateTriggerRequestDataAttributesEventWebhook;
 export interface UpdateTriggerResponseDataAttributesEvent {
   filter?: UpdateTriggerResponseDataAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
 }
 export type UpdateTriggerResponseDataAttributesParametersMap = {
   [key: string]: unknown | undefined;
@@ -6821,7 +6818,7 @@ export interface UpdateWebhookEndpointRequest {
   events?: UpdateWebhookEndpointRequestEventsList | null | undefined;
   name?: string | null | undefined;
   should_verify_tls?: boolean | null | undefined;
-  signing_secret?: string | Redacted.Redacted<string> | null | undefined;
+  signing_secret?: Redacted.Redacted<string> | null | undefined;
   url?: string | null | undefined;
 }
 export type UpdateWebhookEndpointResponseDataAttributesEventsList = Array<string>;

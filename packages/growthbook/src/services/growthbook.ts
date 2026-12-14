@@ -10342,7 +10342,7 @@ export interface PostgresConnection {
   port: number;
   database: string;
   user: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   defaultSchema?: string | null | undefined;
   ssl?: boolean | null | undefined;
   caCert?: string | null | undefined;
@@ -10357,7 +10357,7 @@ export interface MysqlConnection {
   port: number;
   database: string;
   user: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   ssl?: boolean | null | undefined;
   caCert?: string | null | undefined;
   clientCert?: string | null | undefined;
@@ -10373,7 +10373,7 @@ export interface MssqlConnection {
   port: number;
   database: string;
   user: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   defaultSchema?: string | null | undefined;
   requestTimeout?: number | null | undefined;
   options?: MssqlConnectionOptions | null | undefined;
@@ -10386,14 +10386,14 @@ export interface SnowflakeConnection {
   accessUrl?: string | null | undefined;
   username: string;
   /** For `password` auth */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   database: string;
   schema: string;
   role?: string | null | undefined;
   warehouse?: string | null | undefined;
   authMethod?: SnowflakeConnectionAuthMethod | (string & {}) | null | undefined;
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
-  privateKeyPassword?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
+  privateKeyPassword?: Redacted.Redacted<string> | null | undefined;
   workloadIdentityProvider?:
     | SnowflakeConnectionWorkloadIdentityProvider
     | (string & {})
@@ -10407,7 +10407,7 @@ export interface BigQueryConnection {
   authType?: BigQueryConnectionAuthType | (string & {}) | null | undefined;
   projectId?: string | null | undefined;
   clientEmail?: string | null | undefined;
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
   apiEndpoint?: string | null | undefined;
   reservation?: string | null | undefined;
   defaultProject: string;
@@ -10418,8 +10418,8 @@ export interface AthenaConnection {
   type: string;
   /** `auto` uses the server's own credentials: self-hosted only */
   authType?: AthenaConnectionAuthType | (string & {}) | null | undefined;
-  accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
-  secretAccessKey?: string | Redacted.Redacted<string> | null | undefined;
+  accessKeyId?: Redacted.Redacted<string> | null | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | null | undefined;
   assumeRoleARN?: string | null | undefined;
   roleSessionName?: string | null | undefined;
   durationSeconds?: number | null | undefined;
@@ -10446,7 +10446,7 @@ export interface PrestoConnection {
   /** For basicAuth */
   username?: string | null | undefined;
   /** For basicAuth */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   customAuth?: string | null | undefined;
   kerberosServicePrincipal?: string | null | undefined;
   kerberosClientPrincipal?: string | null | undefined;
@@ -10465,11 +10465,11 @@ export interface DatabricksConnection {
   type: string;
   authType: DatabricksConnectionAuthType | (string & {});
   /** For pat */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** For oauth-m2m */
   oauthClientId?: string | null | undefined;
   /** For oauth-m2m */
-  oauthClientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  oauthClientSecret?: Redacted.Redacted<string> | null | undefined;
   host: string;
   port: number;
   path: string;
@@ -10480,7 +10480,7 @@ export interface ClickHouseConnection {
   url: string;
   port: number;
   username?: string | null | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   database: string;
   maxExecutionTime?: number | null | undefined;
   ssl?: boolean | null | undefined;
@@ -10497,7 +10497,7 @@ export type MixpanelConnectionServer = "standard" | "eu";
 export interface MixpanelConnection {
   type: string;
   username: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   projectId: string;
   server?: MixpanelConnectionServer | (string & {}) | null | undefined;
 }
@@ -10508,7 +10508,7 @@ export interface AdobeExperiencePlatformQueryServiceConnection {
   database: string;
   username: string;
   technicalAccountId: string;
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
 }
 /** Credentials are stored encrypted and never returned */
 export type CreateDataSourceRequestConnection =

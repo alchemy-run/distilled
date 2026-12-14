@@ -59,14 +59,11 @@ const base: SdkSpec = {
   ],
 
   // Sensitive strings (the signup key, webhook secrets, registry passwords):
-  // Redacted on the way out, `string | Redacted` accepted on the way in.
+  // Redacted both ways: decoded values arrive Redacted, and a caller sends
+  // Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // `oneOf` unions (a turn's stream events, an instance's network) get a
   // schema per arm, validated as written.

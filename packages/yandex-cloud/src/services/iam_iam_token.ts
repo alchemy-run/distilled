@@ -39,7 +39,7 @@ export interface CreateForServiceAccountResponse {
 }
 export interface CreateIamTokenRequest {
   /** OAuth token for a Yandex account. For more information, see [OAuth token](/docs/iam/concepts/authorization/oauth-token). */
-  yandexPassportOauthToken?: string | Redacted.Redacted<string> | undefined;
+  yandexPassportOauthToken?: Redacted.Redacted<string> | undefined;
   /** JSON Web Token (JWT) for a service account. For more information, see [Get IAM token for a service account](/docs/iam/operations/iam-token/create-for-sa). */
   jwt?: string | undefined;
 }
@@ -50,7 +50,7 @@ export interface CreateIamTokenResponse {
   expiresAt?: string | undefined;
 }
 export interface RevokeIamTokenRequest {
-  iamToken?: string | Redacted.Redacted<string> | undefined;
+  iamToken?: Redacted.Redacted<string> | undefined;
 }
 export interface RevokeIamTokenResponse {
   subjectId: string;

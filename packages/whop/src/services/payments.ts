@@ -2007,7 +2007,7 @@ export interface CreatePaymentRequest {
   /** Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`. With a `card_present` `payment_method`, false holds the sale so its line items can change after the tap with `PATCH /payments/{id}`. Capture it for its total, or Whop captures it after `auto_capture_after_minutes` (10 by default). */
   capture?: boolean | null | undefined;
   /** A confirmation token describing a payment method the buyer just supplied. Provide this instead of `member_id` and `payment_method_id`; the buyer is resolved from the token's billing email, or from `email`. The buyer may still have a step to complete -- poll the payment's status for what to do next. */
-  confirmation_token?: string | Redacted.Redacted<string> | null | undefined;
+  confirmation_token?: Redacted.Redacted<string> | null | undefined;
   /** A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts. */
   discount?: PaymentRegisterDiscount | null | undefined;
   /** The buyer's email, resolving or creating the user the payment belongs to. With `confirmation_token` it overrides the email the token carries, and is ignored when the token was created by a signed-in buyer; with a `card_present` `payment_method` it names a buyer the point of sale already knows, otherwise the sale belongs to a guest until a buyer is attached; with a `paypal` `payment_method` it names the buyer, and when it and `member_id` are both omitted the buyer is the PayPal account that approves the payment. Ignored with `member_id`. */
@@ -2492,7 +2492,7 @@ export interface GetStatusPaymentRequest {
   /** The unique identifier of the payment. */
   payment_id: string;
   /** The payment's own `client_secret`, for a caller without a secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface ListPaymentFeesRequest {
   /** The payment whose fees to list, prefixed `pay_`. */
@@ -2985,7 +2985,7 @@ export interface ResumePaymentRequest {
   /** The unique identifier of the payment. */
   payment_id: string;
   /** The payment's own `client_secret`, for a buyer without a token. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Where the buyer continues after completing an off-site step. Must be an absolute https URL without credentials (http is allowed for localhost), at most 2,048 characters. Defaults to Whop's hosted verification page. Ignored when the payment is not waiting on authentication. */
   return_url?: string | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
@@ -3015,7 +3015,7 @@ export interface UpdateReturnUrlPaymentRequest {
   /** The unique identifier of the payment. */
   payment_id: string;
   /** The payment's own `client_secret`, for a caller without a secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Where the buyer continues after completing an off-site step. Must be an absolute https URL without credentials (http is allowed for localhost), at most 2,048 characters. */
   return_url: string;
 }

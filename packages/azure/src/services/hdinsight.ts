@@ -125,7 +125,7 @@ export interface LinuxOperatingSystemProfile {
   /** The username. */
   username?: string | undefined;
   /** The password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH profile. */
   sshProfile?: SshProfile | undefined;
 }
@@ -648,7 +648,7 @@ export interface SecurityProfile {
   /** The domain user account that will have admin privileges on the cluster. */
   domainUsername?: string | undefined;
   /** The domain admin password. */
-  domainUserPassword?: string | Redacted.Redacted<string> | undefined;
+  domainUserPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The Distinguished Names for cluster user groups */
   clusterUsersGroupDNs?: SecurityProfileClusterUsersGroupDNsList | undefined;
   /** The resource ID of the user's Azure Active Directory Domain Service. */
@@ -2720,7 +2720,7 @@ export interface UpdateClusterGatewaySettingsRequest {
   /** The gateway settings user name. */
   restAuthCredential_username?: string | undefined;
   /** The gateway settings user password. */
-  restAuthCredential_password?: string | Redacted.Redacted<string> | undefined;
+  restAuthCredential_password?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateClusterGatewaySettingsResponse {}
 export interface UpdateClusterIdentityCertificateRequest {
@@ -2735,7 +2735,7 @@ export interface UpdateClusterIdentityCertificateRequest {
   /** The certificate in base64 encoded format. */
   certificate?: string | undefined;
   /** The password of the certificate. */
-  certificatePassword?: string | Redacted.Redacted<string> | undefined;
+  certificatePassword?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateClusterIdentityCertificateResponse {}
 export type CheckLocationNameAvailabilityError = AzureOpError;

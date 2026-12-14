@@ -117,7 +117,7 @@ export interface GetLockResponse {
 }
 export interface LockEnsureRequest {
   /** Signed JWT token which contains information about subscription. */
-  instanceToken?: string | Redacted.Redacted<string> | undefined;
+  instanceToken?: Redacted.Redacted<string> | undefined;
   /** ID of the resource to which the subscription will be locked. */
   resourceId?: string | undefined;
 }

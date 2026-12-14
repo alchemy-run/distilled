@@ -189,7 +189,7 @@ export interface CreateAudioModerationSyncResponse {
 export interface ModerationSupplierParam {
   AppID?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   AudioBizType?: string | undefined;
   ImageBizType?: string | undefined;
 }
@@ -215,7 +215,7 @@ export interface CloudModerationStorage {
   Region: string;
   Bucket: string;
   AccessKey: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   FileNamePrefix?: StringList | undefined;
 }
 export interface ModerationStorageParams {
@@ -469,7 +469,7 @@ export interface AgoraParam {
   AppId?: string | undefined;
   Channel?: string | undefined;
   ChannelProfile?: number | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Uid?: number | undefined;
   TrustedUserIdList?: LongList | undefined;
   UntrustedUserIdList?: LongList | undefined;
@@ -477,13 +477,13 @@ export interface AgoraParam {
 export interface NeteaseParam {
   AppKey?: string | undefined;
   Channel?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Uid?: number | undefined;
 }
 export interface VolcParam {
   AppId?: string | undefined;
   RoomId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   UserId?: string | undefined;
   TrustedUserIdList?: string | undefined;
   UntrustedUserIdList?: string | undefined;
@@ -597,7 +597,7 @@ export interface VoiceConversationLLMConfig {
   LLMType: string;
   Model: string;
   APIUrl?: string | undefined;
-  APIKey?: string | Redacted.Redacted<string> | undefined;
+  APIKey?: Redacted.Redacted<string> | undefined;
   SystemPrompt?: string | undefined;
   FailureMessage?: string | undefined;
   MaxTokens?: number | undefined;

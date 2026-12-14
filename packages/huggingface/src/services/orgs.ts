@@ -824,7 +824,7 @@ export interface RevokeMemberTokenRequest {
 export interface RevokeMemberTokenResponse {}
 /** OIDC client secret */
 export interface RotateSsoCredentialsRequestBodyCase0 {
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 /** SAML IdP x509 certificate */
 export interface RotateSsoCredentialsRequestBodyCase1 {

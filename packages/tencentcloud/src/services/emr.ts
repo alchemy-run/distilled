@@ -208,7 +208,7 @@ export interface PreExecuteFileSettings {
   CosFileName?: string | undefined;
   CosFileURI?: string | undefined;
   CosSecretId?: string | undefined;
-  CosSecretKey?: string | Redacted.Redacted<string> | undefined;
+  CosSecretKey?: Redacted.Redacted<string> | undefined;
   AppId?: string | undefined;
   Remark?: string | undefined;
 }
@@ -229,7 +229,7 @@ export interface AddShellScriptTaskResponse {
 export interface UserInfoForUserManager {
   UserName: string;
   UserGroup: string;
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   ReMark?: string | undefined;
   Groups?: StringList | undefined;
 }
@@ -392,7 +392,7 @@ export interface ImageInfoV2 {
   RepoName?: string | undefined;
   Tag?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ImagePullSecret?: ImagePullSecret | undefined;
   ImagePullPolicy?: string | undefined;
 }
@@ -428,7 +428,7 @@ export interface CFSVolume {
 export type CFSVolumeList = Array<CFSVolume>;
 export interface COSVolume {
   VolumeName?: string | undefined;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
   Region?: string | undefined;
   Bucket?: string | undefined;
   SubPath?: string | undefined;
@@ -551,7 +551,7 @@ export interface CustomMetaDBInfo {
   LinkInstanceId?: string | undefined;
 }
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   PublicKeyId?: string | undefined;
 }
 export type CustomServiceDefine = TkeLabel;
@@ -589,7 +589,7 @@ export interface AirflowDagSourceInput {
 }
 export interface AirflowGitCredentialInput {
   Username?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCloudInstanceRequest {
   InstanceName: string;
@@ -781,7 +781,7 @@ export interface NewResourceSpec {
 }
 export interface COSSettings {
   CosSecretId: string;
-  CosSecretKey: string | Redacted.Redacted<string>;
+  CosSecretKey: Redacted.Redacted<string>;
   LogOnCosPath?: string | undefined;
 }
 export interface CustomMetaInfo {
@@ -1077,7 +1077,7 @@ export interface PreExecuteFileSetting {
   CosFileName?: string | undefined;
   CosFileURI?: string | undefined;
   CosSecretId?: string | undefined;
-  CosSecretKey?: string | Redacted.Redacted<string> | undefined;
+  CosSecretKey?: Redacted.Redacted<string> | undefined;
   AppId?: string | undefined;
   Remark?: string | undefined;
 }
@@ -3309,7 +3309,7 @@ export interface ModifyUserGroupResponse {
 export interface ModifyUserManagerPwdRequest {
   InstanceId: string;
   UserName: string;
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   SyncPwd?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

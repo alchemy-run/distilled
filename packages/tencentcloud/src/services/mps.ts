@@ -66,7 +66,7 @@ export interface S3InputInfo {
   S3Region: string | null;
   S3Object: string | null;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface VODInputInfo {
   Bucket?: string | undefined;
@@ -92,7 +92,7 @@ export interface S3OutputStorage {
   S3Bucket: string | null;
   S3Region: string | null;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface VODOutputStorage {
   Bucket?: string | undefined;
@@ -148,7 +148,7 @@ export interface AwsSQS {
   SQSRegion: string | null;
   SQSQueueName: string | null;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface TaskNotifyConfig {
   NotifyType?: string | undefined;
@@ -1263,7 +1263,7 @@ export interface AwsS3FileUploadTrigger {
   Dir?: string | undefined;
   Formats?: StringList | undefined;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
   AwsSQS?: AwsSQS | null | undefined;
 }
 export interface WorkflowTrigger {
@@ -1860,7 +1860,7 @@ export interface CreateInputSRTSettings {
   RecvLatency?: number | undefined;
   PeerLatency?: number | undefined;
   PeerIdleTimeout?: number | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | undefined;
+  Passphrase?: Redacted.Redacted<string> | undefined;
   PbKeyLen?: number | undefined;
   SourceAddresses?: SRTSourceAddressReqList | undefined;
   FEC?: SRTFECSimpleOptions | undefined;
@@ -1934,7 +1934,7 @@ export interface CreateOutputSRTSettings {
   RecvLatency?: number | undefined;
   PeerLatency?: number | undefined;
   PeerIdleTimeout?: number | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | undefined;
+  Passphrase?: Redacted.Redacted<string> | undefined;
   PbKeyLen?: number | undefined;
   Mode?: string | undefined;
   FEC?: SRTFECFullOptions | undefined;

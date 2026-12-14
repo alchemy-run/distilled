@@ -681,7 +681,7 @@ export interface RestorePackageForAuthenticatedUserRequest {
   /** The name of the package. */
   package_name: string;
   /** package token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RestorePackageForAuthenticatedUserResponse {}
 export type RestorePackageForOrgRequestPackageType =
@@ -699,7 +699,7 @@ export interface RestorePackageForOrgRequest {
   /** The name of the package. */
   package_name: string;
   /** package token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RestorePackageForOrgResponse {}
 export type RestorePackageForUserRequestPackageType =
@@ -717,7 +717,7 @@ export interface RestorePackageForUserRequest {
   /** The name of the package. */
   package_name: string;
   /** package token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RestorePackageForUserResponse {}
 export type RestorePackageVersionForAuthenticatedUserRequestPackageType =

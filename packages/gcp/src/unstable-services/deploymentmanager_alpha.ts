@@ -674,7 +674,7 @@ export interface ServiceAccount {
 /** Basic Auth used as a credential. */
 export interface BasicAuth {
   user?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The credential used by Deployment Manager and TypeProvider. Only one of the options is permitted. */
 export interface Credential {

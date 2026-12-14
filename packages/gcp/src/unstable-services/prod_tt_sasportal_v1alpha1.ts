@@ -1125,9 +1125,9 @@ export interface UpdateSignedNodesDevicesRequest extends SasPortalUpdateSignedDe
 /** Request for ValidateInstaller. */
 export interface SasPortalValidateInstallerRequest {
   /** Required. Secret returned by the GenerateSecret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Required. JSON Web Token signed using a CPI private key. Payload must include a "secret" claim whose value is the secret. */
-  encodedSecret?: string | Redacted.Redacted<string> | undefined;
+  encodedSecret?: Redacted.Redacted<string> | undefined;
   /** Required. Unique installer id (CPI ID) from the Certified Professional Installers database. */
   installerId?: string | undefined;
 }

@@ -415,7 +415,7 @@ export interface UserSpec {
   /** Name of the Kafka user. */
   name?: string | undefined;
   /** Password of the Kafka user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user. */
   permissions?: PermissionList | undefined;
 }

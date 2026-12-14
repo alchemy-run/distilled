@@ -74,7 +74,7 @@ const runFlip = <A, E>(
   );
 
 const createProject = v1CreateAProject({
-  db_pass: "pw",
+  db_pass: Redacted.make("pw"),
   name: "demo",
   organization_slug: "acme",
 });

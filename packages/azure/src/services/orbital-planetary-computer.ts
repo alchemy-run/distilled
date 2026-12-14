@@ -204,7 +204,7 @@ export interface SharedAccessSignatureTokenConnectionInput {
   /** Azure Blob Storage container URL */
   containerUrl: string;
   /** SAS token */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
 }
 /** SAS Token ingestion source */
 export interface SharedAccessSignatureTokenIngestionSourceInput {
@@ -1072,7 +1072,7 @@ export interface CreateStacSearchRequest {
   /** Filter language to use for the filter expression. */
   filter_lang?: CreateStacSearchRequestFilterLang | (string & {}) | undefined;
   /** Pagination token for fetching the next set of results. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Discriminator property for StacItemOrStacItemCollection. */
 export type CreateStacSearchResponseType = "FeatureCollection";
@@ -20661,7 +20661,7 @@ export interface GetStacItemFeaturesRequest {
   /** URL signature duration in minutes. */
   duration?: number | undefined;
   /** Pagination token for fetching the next set of results. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Discriminator property for StacItemOrStacItemCollection. */
 export type GetStacItemFeaturesResponseType = "FeatureCollection";
@@ -20780,7 +20780,7 @@ export interface GetStacSearchRequest {
   /** The CQL filter encoding that the 'filter' value uses. */
   filter_lang?: GetStacSearchRequestFilterLang | (string & {}) | undefined;
   /** Pagination token for fetching the next set of results. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Discriminator property for StacItemOrStacItemCollection. */
 export type GetStacSearchResponseType = "FeatureCollection";

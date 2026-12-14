@@ -494,17 +494,17 @@ export interface VmwareSourceDetails {
   /** The ip address of the vcenter this Source represents. */
   vcenterIp?: string | undefined;
   /** Input only. The credentials password. This is write only and can not be read in a GET operation. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type AwsSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAILED" | "ACTIVE";
 /** Message describing AWS Credentials using access key id and secret. */
 export interface AccessKeyCredentials {
   /** AWS access key ID. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Input only. AWS secret access key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** Input only. AWS session token. Used only when AWS security token service (STS) is responsible for creating the temporary credentials. */
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
 }
 /** Tag is an AWS tag representation. */
 export interface Tag {
@@ -539,7 +539,7 @@ export interface ClientSecretCredentials {
   /** Azure tenant ID. */
   tenantId?: string | undefined;
   /** Input only. Azure client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Azure client ID. */
   clientId?: string | undefined;
 }

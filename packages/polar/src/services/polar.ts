@@ -6066,7 +6066,7 @@ export interface CustomerSeatsAssignSeatRequest {
 }
 export interface CustomerSeatsClaimSeatRequest {
   /** Invitation token to claim the seat */
-  invitation_token: string | Redacted.Redacted<string>;
+  invitation_token: Redacted.Redacted<string>;
 }
 /** Response after successfully claiming a seat. */
 export interface CustomerSeatClaimResponse {
@@ -11178,10 +11178,10 @@ export interface Oauth2ClientsOauth2UpdateClientRequest {
 export type Oauth2ClientsOauth2UpdateClientResponse = unknown;
 export type Oauth2IntrospectTokenRequestTokenTypeHint = "access_token" | "refresh_token";
 export interface Oauth2IntrospectTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   token_type_hint?: Oauth2IntrospectTokenRequestTokenTypeHint | (string & {}) | null | undefined;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type IntrospectTokenResponseTokenType = "access_token" | "refresh_token";
 export type IntrospectTokenResponseOrganizationsList = Array<string>;
@@ -11201,22 +11201,22 @@ export interface IntrospectTokenResponse {
 export interface AuthorizationCodeTokenRequest {
   grant_type: string;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   code: string;
   redirect_uri: string;
 }
 export interface RefreshTokenRequest {
   grant_type: string;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
-  refresh_token: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export type WebTokenRequestSubType = "user" | "organization";
 export interface WebTokenRequest {
   grant_type: string;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
-  session_token: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
+  session_token: Redacted.Redacted<string>;
   sub_type?: WebTokenRequestSubType | (string & {}) | undefined;
   sub?: string | null | undefined;
   scope?: string | null | undefined;
@@ -11238,10 +11238,10 @@ export interface TokenResponse {
 }
 export type Oauth2RevokeTokenRequestTokenTypeHint = "access_token" | "refresh_token";
 export interface Oauth2RevokeTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   token_type_hint?: Oauth2RevokeTokenRequestTokenTypeHint | (string & {}) | null | undefined;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type Oauth2RevokeTokenResponse = unknown;
 export interface Oauth2UserinfoRequest {}
@@ -13936,7 +13936,7 @@ export interface UpdateCheckoutsClientRequest {
   allow_trial?: boolean | undefined;
 }
 export interface UpdateCustomerPortalCustomersCheckEmailRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface UpdateCustomerPortalCustomersCheckEmailResponse {}
 export interface UpdateCustomerPortalCustomersRequestEmailRequest {
@@ -13944,7 +13944,7 @@ export interface UpdateCustomerPortalCustomersRequestEmailRequest {
 }
 export interface UpdateCustomerPortalCustomersRequestEmailResponse {}
 export interface UpdateCustomerPortalCustomersVerifyEmailRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CustomerEmailUpdateVerifyResponse {
   token: Redacted.Redacted<string>;

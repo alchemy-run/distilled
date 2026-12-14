@@ -353,7 +353,7 @@ export interface ProfessionalServiceResourcePropertiesInput {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the Professional Service subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */
@@ -414,7 +414,7 @@ export interface ProfessionalServiceResourceUpdateProperties {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the Professional Service subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */
@@ -547,7 +547,7 @@ export interface ProfessionalServicePurchaseValidationPropertiesInput {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the Professional Service subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */

@@ -50,22 +50,13 @@ const makePlanetScaleSpec = (): SdkSpec => {
     ],
 
     // Sensitive strings (a password's `plain_text`, a service token's
-    // `token`, …): the schema member carries T.SensitiveValue; the REST
-    // protocol delivers Redacted values and accepts string | Redacted on
-    // input. The TS surface is strict `Redacted<string>` — v0 parity: every
-    // sensitive PlanetScale member but one sits on a response
-    // (SensitiveOutputString in v0), and alchemy assigns them to
-    // `Redacted.Redacted<string>` directly. (The one input-side member,
-    // createOauthToken's `client_secret`, was `string | Redacted` in v0 —
-    // the runtime still accepts a plain string there, only the type asks
-    // for Redacted.)
+    // `token`, createOauthToken's `client_secret`): the schema member carries
+    // T.SensitiveValue. A secret is Redacted both ways: the protocol wraps
+    // decoded values in Redacted and unwraps the Redacted values a caller
+    // sends.
     memberTraitPipes: {
       [SENSITIVE_TRAIT]: "T.SensitiveValue",
     },
-    memberTsType: (m) =>
-      SENSITIVE_TRAIT in m.traits
-        ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-        : undefined,
 
     // Unions surface as TS type unions over an opaque schema — the REST
     // protocol passes union content through verbatim (wire names ARE the TS

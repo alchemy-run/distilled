@@ -484,7 +484,7 @@ export interface UnsubscribeMemberRequest {
   /** The member to unsubscribe, prefixed `mber_`. */
   id: string;
   /** The token from the member's unsubscribe link. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }

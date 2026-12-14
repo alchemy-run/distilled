@@ -125,9 +125,9 @@ export class UnprocessableEntity
 
 export interface AcceptUsersInviteRequest {
   /** The invite token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The password the user wants to set. Must be at least 8 characters long and contain at least one uppercase letter, one digit, and one special character (any character that is not a letter or digit, including spaces). */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Response after accepting an invite */
 export interface UserInviteAcceptResponse {
@@ -262,7 +262,7 @@ export interface CreateAgentNetworkCatalogProviderModelRequest {
   /** The upstream being configured. Used to reach vendors that serve their listing from the same host as inference, and to read back the region for those whose host embeds one. Sent alongside provider_id, it overrides the stored upstream, so an edit can be listed against the URL on the form before it is saved. */
   upstream_url?: string | undefined;
   /** Credential to query the vendor with, for a provider that has not been saved yet. Mutually exclusive with provider_id. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Existing Agent Network provider record to query with. Its stored credential is used, and its upstream unless upstream_url overrides it, so the form can refresh the list without the client holding the key. */
   provider_id?: string | undefined;
 }
@@ -401,7 +401,7 @@ export interface CreateAgentNetworkProviderRequest {
   /** Full upstream URL (with scheme) that NetBird forwards traffic to. */
   upstream_url: string;
   /** Upstream provider API key. Sealed at rest on the management server and never returned in responses. Required on create; optional on update (omit to keep the existing key). */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Models exposed through this endpoint, with the operator's per-1k input/output prices. Empty means all catalog models are allowed at catalog prices. */
   models?: CreateAgentNetworkProviderRequestModelsList | undefined;
   /** Operator-typed values for catalog-declared extra headers (see AgentNetworkProvider.extra_values). The request's map replaces the stored values; empty strings drop the corresponding key. */
@@ -498,7 +498,7 @@ export interface CreateAzureIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Azure AD client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Azure AD application (client) ID */
   client_id: string;
   /** Azure AD tenant ID */
@@ -671,7 +671,7 @@ export interface CreateEDRIntegrationRequest {
   /** The Azure tenant id */
   tenant_id: string;
   /** The Azure application client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: CreateEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours. */
@@ -748,7 +748,7 @@ export interface CreateFalconEDRIntegrationRequest {
   /** CrowdStrike API client ID */
   client_id: string;
   /** CrowdStrike API client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** CrowdStrike cloud identifier (e.g., "us-1", "us-2", "eu-1") */
   cloud_id: string;
   /** The Groups this integration applies to */
@@ -808,7 +808,7 @@ export interface CreateFleetDMEDRIntegrationRequest {
   /** FleetDM server URL */
   api_url: string;
   /** FleetDM API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: CreateFleetDMEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -859,7 +859,7 @@ export interface CreateGoogleIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Google service account key */
-  service_account_key: string | Redacted.Redacted<string>;
+  service_account_key: Redacted.Redacted<string>;
   /** Customer ID from Google Workspace Account Settings */
   customer_id: string;
   /** Sync interval in seconds (minimum 300). Defaults to 300 if not specified. */
@@ -932,9 +932,9 @@ export interface HuntressMatchAttributes {
 }
 export interface CreateHuntressEDRIntegrationRequest {
   /** Huntress API key */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Huntress API secret */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: CreateHuntressEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -990,7 +990,7 @@ export interface CreateIdentityProviderRequest {
   /** OAuth2 client ID */
   client_id: string;
   /** OAuth2 client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface IdentityProvider {
   /** Identity provider ID */
@@ -1626,7 +1626,7 @@ export interface PasswordAuthConfig {
   /** Whether password auth is enabled */
   enabled: boolean;
   /** Auth password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface PINAuthConfig {
   /** Whether PIN auth is enabled */
@@ -1924,7 +1924,7 @@ export interface SentinelOneMatchAttributes {
 }
 export interface CreateSentinelOneEDRIntegrationRequest {
   /** SentinelOne API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Base URL of SentinelOne API */
   api_url: string;
   /** The Groups this integrations applies to */
@@ -1969,7 +1969,7 @@ export interface CreateSetupRequest {
   /** Email address for the admin user */
   email: string;
   /** Password for the admin user (minimum 8 characters) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Display name for the admin user (defaults to email if not provided) */
   name: string;
   /** If true and the server has setup-time PAT issuance enabled (NB_SETUP_PAT_ENABLED=true), create a Personal Access Token for the new owner user and return it in the response. Ignored when the server feature is disabled. */
@@ -3404,7 +3404,7 @@ export interface GetSetupKeyResponse {
 export interface GetUserCurrentRequest {}
 export interface GetUserInviteRequest {
   /** The invite token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Public information about an invite */
 export interface UserInviteInfo {
@@ -4492,7 +4492,7 @@ export interface PutAgentNetworkProviderRequest {
   /** Full upstream URL (with scheme) that NetBird forwards traffic to. */
   upstream_url: string;
   /** Upstream provider API key. Sealed at rest on the management server and never returned in responses. Required on create; optional on update (omit to keep the existing key). */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Models exposed through this endpoint, with the operator's per-1k input/output prices. Empty means all catalog models are allowed at catalog prices. */
   models?: PutAgentNetworkProviderRequestModelsList | undefined;
   /** Operator-typed values for catalog-declared extra headers (see AgentNetworkProvider.extra_values). The request's map replaces the stored values; empty strings drop the corresponding key. */
@@ -4689,7 +4689,7 @@ export interface PutIdentityProviderRequest {
   /** OAuth2 client ID */
   client_id: string;
   /** OAuth2 client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface PutIntegrationBillingSubscriptionRequest {
   /** The Price ID to change the subscription to. */
@@ -5112,9 +5112,9 @@ export interface PutUserPasswordRequest {
   /** The unique identifier of a user */
   userId: string;
   /** The current password */
-  old_password: string | Redacted.Redacted<string>;
+  old_password: Redacted.Redacted<string>;
   /** The new password to set */
-  new_password: string | Redacted.Redacted<string>;
+  new_password: Redacted.Redacted<string>;
 }
 export interface PutUserPasswordResponse {}
 export interface RegenerateOktaScimTokenRequest {
@@ -5183,7 +5183,7 @@ export interface UpdateAzureIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Azure AD client secret */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Azure AD application (client) ID */
   client_id?: string | undefined;
   /** Azure AD tenant ID */
@@ -5225,7 +5225,7 @@ export interface UpdateEDRIntegrationRequest {
   /** The Azure tenant id */
   tenant_id: string;
   /** The Azure application client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: UpdateEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours. */
@@ -5241,7 +5241,7 @@ export interface UpdateFalconEDRIntegrationRequest {
   /** CrowdStrike API client ID */
   client_id: string;
   /** CrowdStrike API client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** CrowdStrike cloud identifier (e.g., "us-1", "us-2", "eu-1") */
   cloud_id: string;
   /** The Groups this integration applies to */
@@ -5259,7 +5259,7 @@ export interface UpdateFleetDMEDRIntegrationRequest {
   /** FleetDM server URL */
   api_url: string;
   /** FleetDM API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: UpdateFleetDMEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -5286,7 +5286,7 @@ export interface UpdateGoogleIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Google service account key */
-  service_account_key?: string | Redacted.Redacted<string> | undefined;
+  service_account_key?: Redacted.Redacted<string> | undefined;
   /** Customer ID from Google Workspace Account Settings */
   customer_id?: string | undefined;
   /** Sync interval in seconds (minimum 300) */
@@ -5318,9 +5318,9 @@ export interface UpdateGoogleIntegrationResponse {
 export type UpdateHuntressEDRIntegrationRequestGroupsList = Array<string>;
 export interface UpdateHuntressEDRIntegrationRequest {
   /** Huntress API key */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Huntress API secret */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: UpdateHuntressEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -5442,7 +5442,7 @@ export interface UpdateSCIMIntegrationResponse {
 export type UpdateSentinelOneEDRIntegrationRequestGroupsList = Array<string>;
 export interface UpdateSentinelOneEDRIntegrationRequest {
   /** SentinelOne API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Base URL of SentinelOne API */
   api_url: string;
   /** The Groups this integrations applies to */

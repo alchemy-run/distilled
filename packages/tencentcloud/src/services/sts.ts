@@ -75,7 +75,7 @@ export interface AssumeRoleWithSAMLResponse {
 }
 export interface AssumeRoleWithWebIdentityRequest {
   ProviderId: string;
-  WebIdentityToken: string | Redacted.Redacted<string>;
+  WebIdentityToken: Redacted.Redacted<string>;
   RoleArn: string;
   RoleSessionName: string;
   DurationSeconds?: number | undefined;

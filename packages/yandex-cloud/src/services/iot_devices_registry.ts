@@ -70,7 +70,7 @@ export interface AddPasswordRequest {
   /** ID of the registry to add a password for. To get a registry ID make a [RegistryService.List] request. */
   registryId: string;
   /** Passwords for the registry. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AddPasswordResponse {
   /** ID of the operation. */
@@ -130,7 +130,7 @@ export interface CreateRegistryRequest {
   /** Registry certificates. */
   certificates?: CreateRegistryRequestCertificateList | undefined;
   /** Registry passwords. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Options for logging registry events */
   logOptions?: LogOptions | undefined;
 }
@@ -184,7 +184,7 @@ export interface DeletePasswordRequest {
   /** ID of the registry to delete a password for. To get a registry ID make a [DeviceService.List] request. */
   registryId: string;
   /** ID of the password to delete. To get a password ID make a [RegistryService.ListPasswords] request. */
-  passwordId: string | Redacted.Redacted<string>;
+  passwordId: Redacted.Redacted<string>;
 }
 export interface DeletePasswordResponse {
   /** ID of the operation. */
@@ -427,7 +427,7 @@ export interface RegistryPassword {
 export type RegistryPasswordList = Array<RegistryPassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified registry. */
-  passwords: Redacted.Redacted<RegistryPasswordList>;
+  passwords: RegistryPasswordList;
 }
 export interface ListRegistriesRequest {
   /** ID of the folder to list registries in. To get a folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */

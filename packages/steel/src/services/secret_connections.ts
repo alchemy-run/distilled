@@ -111,9 +111,9 @@ export interface CreateSecretConnectionRequestAuth {
   /** Write-only; never returned by the API. */
   secretId?: string | undefined;
   /** Write-only; never returned by the API. */
-  serviceAccountToken?: string | Redacted.Redacted<string> | undefined;
+  serviceAccountToken?: Redacted.Redacted<string> | undefined;
   /** Write-only; never returned by the API. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   type?: CreateSecretConnectionRequestAuthType | (string & {}) | undefined;
 }
 export interface CreateSecretConnectionRequestConfig {
@@ -210,9 +210,9 @@ export interface UpdateSecretConnectionRequestAuth {
   /** Write-only; never returned by the API. */
   secretId?: string | undefined;
   /** Write-only; never returned by the API. */
-  serviceAccountToken?: string | Redacted.Redacted<string> | undefined;
+  serviceAccountToken?: Redacted.Redacted<string> | undefined;
   /** Write-only; never returned by the API. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   type?: UpdateSecretConnectionRequestAuthType | (string & {}) | undefined;
 }
 export type UpdateSecretConnectionRequestConfig = CreateSecretConnectionRequestConfig;

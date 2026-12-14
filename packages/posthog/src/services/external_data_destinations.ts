@@ -159,7 +159,7 @@ export interface ExternalDataDestinationsConnectLinkCompleteCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The connect token from the connect link URL. */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
   /** Id of the integration the user saved on the connect page. */
   integration_id: number;
 }
@@ -218,7 +218,7 @@ export interface ExternalDataDestinationsConnectLinkStatusRetrieveRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The connect_token that the connect link returned. */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
 }
 export interface ExternalDataDestinationsDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

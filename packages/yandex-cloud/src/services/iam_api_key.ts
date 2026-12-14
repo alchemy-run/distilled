@@ -66,7 +66,7 @@ export interface ApiKey {
 }
 export interface CreateApiKeyResponse {
   /** ApiKey resource. */
-  apiKey?: Redacted.Redacted<ApiKey> | undefined;
+  apiKey?: ApiKey | undefined;
   /** Secret part of the API key. This secret key you may use in the requests for authentication. */
   secret: Redacted.Redacted<string>;
 }

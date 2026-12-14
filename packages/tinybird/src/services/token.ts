@@ -73,12 +73,12 @@ export interface Token {
 }
 export type CreateTokenResponse = Token;
 export interface DeleteTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type DeleteTokenResponseBodyMap = { [key: string]: unknown | undefined };
 export type DeleteTokenResponse = DeleteTokenResponseBodyMap;
 export interface GetTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetTokenResponse = Token;
 export interface ListTokensRequest {}
@@ -88,13 +88,13 @@ export interface Tokens {
 }
 export type ListTokensResponse = Tokens;
 export interface RefreshTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Token. Ensure it has the `TOKENS` scope on it */
-  auth_token?: string | Redacted.Redacted<string> | undefined;
+  auth_token?: Redacted.Redacted<string> | undefined;
 }
 export type RefreshTokenResponse = Token;
 export interface UpdateTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Optional. Name of the token. */
   name?: string | undefined;
   /** Optional. Markdown text with a description of the token. */

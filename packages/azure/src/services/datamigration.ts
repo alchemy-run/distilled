@@ -340,11 +340,11 @@ export interface MongoConnectionInformation {
   /** User name to connect to Mongo. */
   userName?: string | undefined;
   /** Password to connect to Mongo. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Whether to UseSsl or UseTls to connect to Mongo. Default is true. */
   useSsl?: boolean | undefined;
   /** ConnectionString to connect to Mongo. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 /** Mongo source and target database and collection details. */
 export interface MongoMigrationCollectionInput {
@@ -511,7 +511,7 @@ export interface SqlConnectionInformation {
   /** User name to connect to source SQL. */
   userName?: string | undefined;
   /** Password to connect to source SQL. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Whether to encrypt connection or not. */
   encryptConnection?: boolean | undefined;
   /** Whether to trust server certificate or not. */
@@ -654,7 +654,7 @@ export interface SqlFileShare {
   /** Username to access the file share location for backups. */
   username?: string | undefined;
   /** Password for username to access file share location. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Authentication type used for accessing Azure Blob Storage. */
 export type AzureBlobInputAuthType = "AccountKey" | "ManagedIdentity";
@@ -685,7 +685,7 @@ export interface AzureBlobInput {
   /** Resource Id of the storage account where backups are stored. */
   storageAccountResourceId?: string | undefined;
   /** Storage Account Key. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** Blob container name where backups are stored. */
   blobContainerName?: string | undefined;
 }
@@ -701,7 +701,7 @@ export interface TargetLocation {
   /** Resource Id of the storage account copying backups. */
   storageAccountResourceId?: string | undefined;
   /** Storage Account Key. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
 }
 /** Backup Configuration */
 export interface BackupConfigurationInput {
@@ -2376,16 +2376,9 @@ export type ProjectsCreateOrUpdateRequestTagsMap = { [key: string]: string | und
 export type ProjectPropertiesInputAzureAuthenticationInfo =
   ProjectPropertiesAzureAuthenticationInfo;
 /** Defines the connection properties of a server */
-export interface ProjectPropertiesInputSourceConnectionInfo {
-  /** Type of connection info */
-  type: string;
-  /** User name */
-  userName?: string | undefined;
-  /** Password credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
-}
+export type ProjectPropertiesInputSourceConnectionInfo = ProjectPropertiesSourceConnectionInfo;
 /** Defines the connection properties of a server */
-export type ProjectPropertiesInputTargetConnectionInfo = ProjectPropertiesInputSourceConnectionInfo;
+export type ProjectPropertiesInputTargetConnectionInfo = ProjectPropertiesSourceConnectionInfo;
 /** List of DatabaseInfo */
 export type ProjectPropertiesInputDatabasesInfoList = Array<DatabaseInfo>;
 /** Project-specific properties */
@@ -2397,9 +2390,9 @@ export interface ProjectPropertiesInput {
   /** Target platform for the project */
   targetPlatform: ProjectTargetPlatform | (string & {});
   /** Defines the connection properties of a server */
-  sourceConnectionInfo?: ProjectPropertiesInputSourceConnectionInfo | undefined;
+  sourceConnectionInfo?: ProjectPropertiesSourceConnectionInfo | undefined;
   /** Defines the connection properties of a server */
-  targetConnectionInfo?: ProjectPropertiesInputSourceConnectionInfo | undefined;
+  targetConnectionInfo?: ProjectPropertiesSourceConnectionInfo | undefined;
   /** List of DatabaseInfo */
   databasesInfo?: ProjectPropertiesInputDatabasesInfoList | undefined;
 }
@@ -2487,9 +2480,9 @@ export interface RegenerateSqlMigrationServiceAuthKeysRequest {
   /** The name of authentication key to generate. */
   keyName?: string | undefined;
   /** The first authentication key. */
-  authKey1?: string | Redacted.Redacted<string> | undefined;
+  authKey1?: Redacted.Redacted<string> | undefined;
   /** The second authentication key. */
-  authKey2?: string | Redacted.Redacted<string> | undefined;
+  authKey2?: Redacted.Redacted<string> | undefined;
 }
 /** An authentication key to regenerate. */
 export interface RegenAuthKeys {

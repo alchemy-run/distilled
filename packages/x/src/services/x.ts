@@ -2436,7 +2436,7 @@ export interface CreateChatGroupJoinRequestRequest {
   /** Signatures for this action, forwarded in the order they are sent. */
   action_signatures?: CreateChatGroupJoinRequestRequestActionSignaturesList | undefined;
   /** The 10-character invite token from the group's invite link. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateChatGroupJoinRequestResponseData {
   /** Whether the join request was created. */
@@ -3947,7 +3947,7 @@ export type DownloadComplianceJobResultsRequestComplianceJobFieldsList = Array<
 export interface DownloadComplianceJobResultsRequest {
   id: string;
   /** Signed download token from the job's download_url. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A comma separated list of ComplianceJob fields to display. */
   compliance_job_fields?: DownloadComplianceJobResultsRequestComplianceJobFieldsList | undefined;
 }
@@ -13557,7 +13557,7 @@ export interface SendChatMessageRequest {
   /** Unencrypted fallback: use only when the recipient's `receives_your_chat` is `unencrypted`. */
   content?: SendChatMessageContent | undefined;
   /** Optional conversation token. */
-  conversation_token?: string | Redacted.Redacted<string> | undefined;
+  conversation_token?: Redacted.Redacted<string> | undefined;
   /** Default. The end-to-end encrypted message: a base64 Thrift MessageCreateEvent from the Chat XDK. */
   encoded_message_create_event?: string | undefined;
   /** Base64-encoded Thrift MessageEventSignature for message verification. */
@@ -16311,7 +16311,7 @@ export type UploadComplianceJobSubmissionRequestComplianceJobFieldsList = Array<
 export interface UploadComplianceJobSubmissionRequest {
   id: string;
   /** Signed upload token from the job's upload_url. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A comma separated list of ComplianceJob fields to display. */
   compliance_job_fields?: UploadComplianceJobSubmissionRequestComplianceJobFieldsList | undefined;
 }

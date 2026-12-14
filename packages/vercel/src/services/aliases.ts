@@ -530,7 +530,7 @@ export interface ListDeploymentAliasesResponse {
 /** Optional instructions for revoking and regenerating a shareable link */
 export interface PatchUrlProtectionBypassRequestBodyCase0Revoke {
   /** Sharebale link to revoked */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Whether or not a new shareable link should be created after the provided secret is revoked */
   regenerate: boolean;
 }

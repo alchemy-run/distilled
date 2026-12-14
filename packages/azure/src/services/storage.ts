@@ -671,9 +671,9 @@ export interface BlobAccessPointAccessKeyAuthProperties {
   /** The authentication type. This value determines the remaining shape of the authentication object. */
   authType: BlobAccessPointAccessKeyAuthPropertiesAuthType | (string & {});
   /** The access key ID. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** The secret access key. This value is never returned by read or list operations. */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   /** The region used by the request-signing algorithm. Defaults to 'us-east-1' when not specified. */
   signingRegion?: string | undefined;
   /** The host used when computing request signatures. The endpoint host is used by default. */
@@ -6091,9 +6091,9 @@ export interface BlobAccessPointAccessKeyAuthPropertiesUpdate {
   /** The authentication type. This value determines the remaining shape of the authentication object. */
   authType: BlobAccessPointAccessKeyAuthPropertiesUpdateAuthType | (string & {});
   /** The access key ID. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The secret access key. This value is never returned by read or list operations. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** The region used by the request-signing algorithm. Defaults to 'us-east-1' when not specified. */
   signingRegion?: string | undefined;
   /** The host used when computing request signatures. The endpoint host is used by default. */

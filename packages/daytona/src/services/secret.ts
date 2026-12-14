@@ -67,7 +67,7 @@ export interface CreateSecretRequest {
   /** Secret name (alphanumeric, hyphens, underscores) */
   name: string;
   /** Secret value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Optional description of the secret */
   description?: string | undefined;
   /** Allowed hosts this secret may be sent to */
@@ -138,7 +138,7 @@ export interface UpdateSecretRequest {
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
   /** New secret value */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Optional description of the secret */
   description?: string | undefined;
   /** Allowed hosts this secret may be sent to */

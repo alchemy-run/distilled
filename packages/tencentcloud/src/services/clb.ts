@@ -30,7 +30,7 @@ const TELEMETRY = {
 } as const;
 
 export interface KeyItem {
-  ApiKey: string | Redacted.Redacted<string>;
+  ApiKey: Redacted.Redacted<string>;
   Name?: string | null | undefined;
 }
 export type KeyItemList = Array<KeyItem>;
@@ -231,7 +231,7 @@ export interface MultiModalityAttachments {
 }
 export type MultiModalityAttachmentsList = Array<MultiModalityAttachments>;
 export interface ChatCompletionsRequest {
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Attachments?: MultiModalityAttachmentsList | undefined;
   ChatContent?: string | undefined;
   Model?: string | undefined;
@@ -2623,7 +2623,7 @@ export interface DescribeTaskStatusResponse {
 export interface DescribeUpperModelsRequest {
   AccessType?: string | undefined;
   ApiBase?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   HostHeader?: string | undefined;
   KeyId?: string | undefined;
   ModelPath?: string | undefined;

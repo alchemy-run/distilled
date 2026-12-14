@@ -84,7 +84,7 @@ export interface SandboxEgressProxyConfig {
   /** Optional SOCKS5 username (RFC 1929), max 255 bytes. */
   username?: string | undefined;
   /** Optional SOCKS5 password (RFC 1929), max 255 bytes. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   tls?: SandboxEgressProxyTLSConfig | null | undefined;
 }
 /** Sandbox ports that serve HTTPS rather than plaintext HTTP. Affects how the proxy reaches the service inside the sandbox; the public URL is HTTPS either way. Certificates are not verified, so self-signed ones work. The envd port (49983) cannot be listed. */

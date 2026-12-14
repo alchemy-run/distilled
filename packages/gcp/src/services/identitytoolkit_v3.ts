@@ -182,7 +182,7 @@ export interface IdentitytoolkitRelyingpartyDeleteAccountRequest {
   /** The local ID of the user. */
   localId?: string | undefined;
   /** The GITKit token or STS id token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
 }
@@ -236,11 +236,11 @@ export interface UserInfo {
   /** User's screen name at Twitter or login name at Github. */
   screenName?: string | undefined;
   /** The user's hashed password. */
-  passwordHash?: string | Redacted.Redacted<string> | undefined;
+  passwordHash?: Redacted.Redacted<string> | undefined;
   /** User creation timestamp. */
   createdAt?: string | undefined;
   /** The user's plain text password. */
-  rawPassword?: string | Redacted.Redacted<string> | undefined;
+  rawPassword?: Redacted.Redacted<string> | undefined;
   /** Timestamp in seconds for valid login token. */
   validSince?: string | undefined;
   /** The local ID of the user. */
@@ -287,7 +287,7 @@ export interface IdentitytoolkitRelyingpartyEmailLinkSigninRequest {
   /** The email address of the user. */
   email?: string | undefined;
   /** Token for linking flow. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export interface EmailLinkSigninRelyingpartyRequest extends IdentitytoolkitRelyingpartyEmailLinkSigninRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -317,7 +317,7 @@ export interface IdentitytoolkitRelyingpartyGetAccountInfoRequest {
   /** The list of emails of the users to inquiry. */
   email?: StringList | undefined;
   /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The list of local ID's of the users to inquiry. */
   localId?: StringList | undefined;
   /** Privileged caller can query users by specified phone number. */
@@ -353,7 +353,7 @@ export interface Relyingparty {
   /** android package name of the android app to handle the action code */
   androidPackageName?: string | undefined;
   /** The user's Gitkit login token for email change. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The fixed string "identitytoolkit#relyingparty". */
   kind?: string | undefined;
   /** minimum version of the app. if the version on the device is lower than this version then the user is taken to the play store to upgrade the app */
@@ -412,7 +412,7 @@ export interface IdpConfig {
   /** OAuth2 client ID. */
   clientId?: string | undefined;
   /** OAuth2 client secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whether this IDP is enabled. */
   enabled?: boolean | undefined;
   /** Percent of users who will be prompted/redirected federated login for this IDP. */
@@ -471,11 +471,11 @@ export interface IdentitytoolkitRelyingpartyResetPasswordRequest {
   /** The confirmation code. */
   oobCode?: string | undefined;
   /** The new password inputted by the user. */
-  newPassword?: string | Redacted.Redacted<string> | undefined;
+  newPassword?: Redacted.Redacted<string> | undefined;
   /** The email address of the user. */
   email?: string | undefined;
   /** The old password inputted by the user. */
-  oldPassword?: string | Redacted.Redacted<string> | undefined;
+  oldPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyResetPasswordRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -495,13 +495,13 @@ export interface ResetPasswordResponse {
 /** Request for Identitytoolkit-SendVerificationCode */
 export interface IdentitytoolkitRelyingpartySendVerificationCodeRequest {
   /** Secret delivered to iOS app via APNS. */
-  iosSecret?: string | Redacted.Redacted<string> | undefined;
+  iosSecret?: Redacted.Redacted<string> | undefined;
   /** Receipt of successful app token validation with APNS. */
   iosReceipt?: string | undefined;
   /** The phone number to send the verification code to in E.164 format. */
   phoneNumber?: string | undefined;
   /** Recaptcha solution. */
-  recaptchaToken?: string | Redacted.Redacted<string> | undefined;
+  recaptchaToken?: Redacted.Redacted<string> | undefined;
 }
 export interface SendVerificationCodeRelyingpartyRequest extends IdentitytoolkitRelyingpartySendVerificationCodeRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -535,7 +535,7 @@ export interface IdentitytoolkitRelyingpartySetAccountInfoRequest {
   /** The name of the user. */
   displayName?: string | undefined;
   /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Timestamp in seconds for valid login token. */
   validSince?: string | undefined;
   /** The captcha challenge. */
@@ -549,7 +549,7 @@ export interface IdentitytoolkitRelyingpartySetAccountInfoRequest {
   /** Whether return sts id token and refresh token instead of gitkit token. */
   returnSecureToken?: boolean | undefined;
   /** The new password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The attributes users request to delete. */
   deleteAttribute?: StringList | undefined;
   /** The email of the user. */
@@ -627,7 +627,7 @@ export interface IdentitytoolkitRelyingpartySetProjectConfigRequest {
   /** Authorized domains for widget redirect. */
   authorizedDomains?: StringList | undefined;
   /** Browser API key, needed when making http request to Apiary. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 export interface SetProjectConfigRelyingpartyRequest extends IdentitytoolkitRelyingpartySetProjectConfigRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -661,7 +661,7 @@ export interface IdentitytoolkitRelyingpartySignupNewUserRequest {
   /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
   tenantId?: string | undefined;
   /** The new password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Response to the captcha. */
   captchaResponse?: string | undefined;
   /** The photo url of the user. */
@@ -681,7 +681,7 @@ export interface IdentitytoolkitRelyingpartySignupNewUserRequest {
   /** Privileged caller can create user with specified user id. */
   localId?: string | undefined;
   /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Whether to disable the user. Only can be used by service account. */
   disabled?: boolean | undefined;
 }
@@ -759,7 +759,7 @@ export interface IdentitytoolkitRelyingpartyVerifyAssertionRequest {
   /** Tenant project number to be used for idp discovery. */
   tenantProjectNumber?: string | undefined;
   /** The GITKit token for the non-trusted IDP pending to be confirmed by the user. */
-  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
+  pendingIdToken?: Redacted.Redacted<string> | undefined;
   /** When it's true, automatically creates a new account if the user doesn't exist. When it's false, allows existing user to sign in normally and throws exception if the user doesn't exist. */
   autoCreate?: boolean | undefined;
   /** Whether return 200 and IDP credential rather than throw exception when federated id is already linked. */
@@ -767,7 +767,7 @@ export interface IdentitytoolkitRelyingpartyVerifyAssertionRequest {
   /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
   tenantId?: string | undefined;
   /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The post body if the request is a HTTP POST. */
   postBody?: string | undefined;
   /** Whether to return refresh tokens. */
@@ -873,7 +873,7 @@ export interface IdentitytoolkitRelyingpartyVerifyCustomTokenRequest {
   /** Whether return sts id token and refresh token instead of gitkit token. */
   returnSecureToken?: boolean | undefined;
   /** The custom token to verify */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
 }
@@ -897,7 +897,7 @@ export interface VerifyCustomTokenResponse {
 /** Request to verify the password. */
 export interface IdentitytoolkitRelyingpartyVerifyPasswordRequest {
   /** The GITKit token for the non-trusted IDP, which is to be confirmed by the user. */
-  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
+  pendingIdToken?: Redacted.Redacted<string> | undefined;
   /** Tenant project number to be used for idp discovery. */
   tenantProjectNumber?: string | undefined;
   /** Whether return sts id token and refresh token instead of gitkit token. */
@@ -905,7 +905,7 @@ export interface IdentitytoolkitRelyingpartyVerifyPasswordRequest {
   /** Instance id token of the app. */
   instanceId?: string | undefined;
   /** The password inputed by the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Response to the captcha. */
   captchaResponse?: string | undefined;
   /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
@@ -913,7 +913,7 @@ export interface IdentitytoolkitRelyingpartyVerifyPasswordRequest {
   /** The captcha challenge. */
   captchaChallenge?: string | undefined;
   /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
   /** The email of the user. */
@@ -959,7 +959,7 @@ export interface IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {
   sessionInfo?: string | undefined;
   verificationProof?: string | undefined;
   temporaryProof?: string | undefined;
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export interface VerifyPhoneNumberRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {
   /** Selector specifying which fields to include in a partial response. */

@@ -209,7 +209,7 @@ export interface RoleItem {
   PermRead: boolean;
   PermWrite: boolean;
   AccessKey?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   CreatedTime?: number | undefined;
   ModifiedTime?: number | undefined;
@@ -241,7 +241,7 @@ export interface CreateRoleRequest {
   DetailedPerms?: DetailedRolePermList | undefined;
   RoleGenerateMode?: string | undefined;
   AccessKey?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

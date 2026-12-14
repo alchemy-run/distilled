@@ -126,7 +126,7 @@ export interface ThreeLeggedOAuth {
   /** Output only. The redirect URL this auth provider uses for the OAuth exchange. This is deterministic based on the name of the auth provider. */
   redirectUrl?: string | undefined;
   /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in the RetrieveCredentials request. */
   defaultContinueUri?: string | undefined;
   /** Optional. Enables Proof Key for Code Exchange (PKCE) for the OAuth flow to prevent authorization code interception attacks. */
@@ -166,7 +166,7 @@ export interface ClientSecretAuth {
   /** Required. The client identifier. */
   clientId?: string | undefined;
   /** Required. Input only. The client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for Google Account usage as the issuer. */
 export type GoogleAccount = GeminiEnterpriseAuthProviderParams;
@@ -201,7 +201,7 @@ export interface ApiKeyParams {
   /** Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If both are provided, the request will fail. */
   apiKeySecretVersion?: string | undefined;
   /** Optional. Input only. The API key for this auth provider. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 export type DocumentMapList = Array<DocumentMap>;
 /** Provides configuration parameters for the Connector Reference auth provider. */
@@ -218,7 +218,7 @@ export interface TwoLeggedOAuth {
   /** Optional. The token endpoint of the OAuth client. */
   tokenUrl?: string | undefined;
   /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The client ID of the OAuth client. */
   clientId?: string | undefined;
 }

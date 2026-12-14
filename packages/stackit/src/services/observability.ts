@@ -93,7 +93,7 @@ export interface CreateAlertConfigReceiverRequestEmailConfigsItem {
   /** SMTP authentication information. `Additional Validators:` * must be a syntactically valid email address */
   authIdentity?: string | undefined;
   /** SMTP authentication information. */
-  authPassword?: string | Redacted.Redacted<string> | undefined;
+  authPassword?: Redacted.Redacted<string> | undefined;
   /** SMTP authentication information. */
   authUsername?: string | undefined;
   /** The sender address. `Additional Validators:` * must be a syntactically valid email address */
@@ -110,7 +110,7 @@ export type CreateAlertConfigReceiverRequestEmailConfigsList =
   Array<CreateAlertConfigReceiverRequestEmailConfigsItem>;
 export interface CreateAlertConfigReceiverRequestOpsgenieConfigsItem {
   /** The API key to use when talking to the OpsGenie API. `Additional Validators:` * should only include the characters: a-zA-Z0-9- */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The host to send OpsGenie API requests to. `Additional Validators:` * must be a syntactically valid url address */
   apiUrl?: string | undefined;
   /** Priority level of alert. Possible values are P1, P2, P3, P4, and P5. */
@@ -450,7 +450,7 @@ export interface CreateElasticsearchCheckRequest {
   projectId: string;
   instanceId: string;
   /** password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** url to check */
   server: string;
   /** username */
@@ -603,7 +603,7 @@ export interface CreateRabbitmqCheckRequest {
   projectId: string;
   instanceId: string;
   /** password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** url to check */
   url: string;
   /** username */
@@ -625,7 +625,7 @@ export interface CreateRedisCheckRequest {
   projectId: string;
   instanceId: string;
   /** password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** url to check */
   server: string;
   /** username */
@@ -641,7 +641,7 @@ export interface RedisCheckResponse {
 /** Sets the 'Authorization' header on every scrape request with the configured username and password. `Additional Validators:` * if basicAuth is in the body no other authentication method should be in the body */
 export interface CreateScrapeConfigRequestBasicAuth {
   /** password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** username */
   username?: string | undefined;
 }
@@ -660,7 +660,7 @@ export interface CreateScrapeConfigRequestHttpSdConfigsItemOauth2 {
   /** clientId */
   clientId: string;
   /** clientSecret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The URL to fetch the token from. */
   scopes?: CreateScrapeConfigRequestHttpSdConfigsItemOauth2ScopesList | undefined;
   /** Configures the scrape request's TLS settings. */
@@ -726,7 +726,7 @@ export interface CreateScrapeConfigRequestOauth2 {
   /** clientId */
   clientId: string;
   /** clientSecret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The URL to fetch the token from. */
   scopes?: CreateScrapeConfigRequestOauth2ScopesList | undefined;
   /** Configures the scrape request's TLS settings. */
@@ -756,7 +756,7 @@ export interface CreateScrapeConfigRequest {
   /** Sets the 'Authorization' header on every scrape request with the configured username and password. `Additional Validators:` * if basicAuth is in the body no other authentication method should be in the body */
   basicAuth?: CreateScrapeConfigRequestBasicAuth | undefined;
   /** Sets the 'Authorization' header on every scrape request with the configured bearer token. It is mutually exclusive with 'bearer_token_file'. `Additional Validators:` * needs to be a valid bearer token * if bearerToken is in the body no other authentication method should be in the body */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Note that any globally configured 'external_labels' are unaffected by this setting. In communication with external systems, they are always applied only when a time series does not have a given label yet and are ignored otherwise. */
   honorLabels?: boolean | undefined;
   /** honor_timestamps controls whether Prometheus respects the timestamps present in scraped data. If honor_timestamps is set to 'true', the timestamps of the metrics exposed by the target will be used. */
@@ -1575,7 +1575,7 @@ export interface PartialUpdateScrapeConfigsRequestBodyItemHttpSdConfigsItemOauth
   /** clientId */
   clientId: string;
   /** clientSecret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The URL to fetch the token from. */
   scopes?: PartialUpdateScrapeConfigsRequestBodyItemHttpSdConfigsItemOauth2ScopesList | undefined;
   /** Configures the scrape request's TLS settings. */
@@ -1647,7 +1647,7 @@ export interface PartialUpdateScrapeConfigsRequestBodyItemOauth2 {
   /** clientId */
   clientId: string;
   /** clientSecret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The URL to fetch the token from. */
   scopes?: PartialUpdateScrapeConfigsRequestBodyItemOauth2ScopesList | undefined;
   /** Configures the scrape request's TLS settings. */
@@ -1675,7 +1675,7 @@ export interface PartialUpdateScrapeConfigsRequestBodyItem {
   /** Sets the 'Authorization' header on every scrape request with the configured username and password. `Additional Validators:` * if basicAuth is in the body no other authentication method should be in the body */
   basicAuth?: CreateScrapeConfigRequestBasicAuth | undefined;
   /** Sets the 'Authorization' header on every scrape request with the configured bearer token. It is mutually exclusive with 'bearer_token_file'. `Additional Validators:` * needs to be a valid bearer token * if bearerToken is in the body no other authentication method should be in the body */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Note that any globally configured 'external_labels' are unaffected by this setting. In communication with external systems, they are always applied only when a time series does not have a given label yet and are ignored otherwise. */
   honorLabels?: boolean | undefined;
   /** honor_timestamps controls whether Prometheus respects the timestamps present in scraped data. If honor_timestamps is set to 'true', the timestamps of the metrics exposed by the target will be used. */
@@ -1821,7 +1821,7 @@ export interface UpdateAlertConfigRouteRequest {
 /** Global config. If nothing passed the default argus config will be used. It is only possible to update the entire global part, not individual attributes. */
 export interface UpdateAlertConfigsRequestGlobal {
   /** Opsgenie api key `Additional Validators:` * should only include the characters: a-zA-Z0-9- */
-  opsgenieApiKey?: string | Redacted.Redacted<string> | undefined;
+  opsgenieApiKey?: Redacted.Redacted<string> | undefined;
   /** Opsgenie api url `Additional Validators:` * must be a syntactically valid url address */
   opsgenieApiUrl?: string | undefined;
   /** ResolveTimeout is the default value used by alertmanager if the alert does not include EndsAt, after this time passes it can declare the alert as resolved if it has not been updated. This has no impact on alerts from Prometheus, as they always include EndsAt. `Additional Validators:` * must be a valid time format */
@@ -1829,7 +1829,7 @@ export interface UpdateAlertConfigsRequestGlobal {
   /** Auth identity. `Additional Validators:` * must be a syntactically valid email address */
   smtpAuthIdentity?: string | undefined;
   /** SMTP Auth using LOGIN and PLAIN. */
-  smtpAuthPassword?: string | Redacted.Redacted<string> | undefined;
+  smtpAuthPassword?: Redacted.Redacted<string> | undefined;
   /** SMTP Auth using CRAM-MD5, LOGIN and PLAIN. If empty, Alertmanager doesn't authenticate to the SMTP server. */
   smtpAuthUsername?: string | undefined;
   /** The default SMTP From header field. `Additional Validators:` * must be a syntactically valid email address */
@@ -2025,7 +2025,7 @@ export interface UpdateGrafanaConfigsRequestGenericOauth {
   /** Oauth client id for auth endpoint. */
   oauthClientId: string;
   /** Oauth client secret for auth endpoint. */
-  oauthClientSecret: string | Redacted.Redacted<string>;
+  oauthClientSecret: Redacted.Redacted<string>;
   /** Grafana checks for the presence of a role using the JMESPath specified via the role_attribute_path configuration option. The JMESPath is applied to the id_token first. If there is no match, then the UserInfo endpoint specified via the api_url configuration option is tried next. The result after evaluation of the role_attribute_path JMESPath expression should be a valid Grafana role, for example, Viewer, Editor or Admin For example: contains(roles[\*], 'grafana-admin') && 'Admin' || contains(roles[\*], 'grafana-editor') && 'Editor' || contains(roles[\*], 'grafana-viewer') && 'Viewer' */
   roleAttributePath: string;
   /** If the role_attribute_path property does not return a role, then the user is assigned the Viewer role by default. You can disable the role assignment by setting role_attribute_strict = true. It denies user access if no role or an invalid role is returned. */
@@ -2142,7 +2142,7 @@ export interface UpdateScrapeConfigRequest {
   /** Sets the 'Authorization' header on every scrape request with the configured username and password. `Additional Validators:` * if basicAuth is in the body no other authentication method should be in the body */
   basicAuth?: CreateScrapeConfigRequestBasicAuth | undefined;
   /** Sets the 'Authorization' header on every scrape request with the configured bearer token. It is mutually exclusive with 'bearer_token_file'. `Additional Validators:` * needs to be a valid bearer token * if bearerToken is in the body no other authentication method should be in the body */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Note that any globally configured 'external_labels' are unaffected by this setting. In communication with external systems, they are always applied only when a time series does not have a given label yet and are ignored otherwise. */
   honorLabels?: boolean | undefined;
   /** honor_timestamps controls whether Prometheus respects the timestamps present in scraped data. If honor_timestamps is set to 'true', the timestamps of the metrics exposed by the target will be used. */

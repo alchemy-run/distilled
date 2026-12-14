@@ -560,7 +560,7 @@ export interface CreateCustomProviderRequest {
   description?: string | undefined;
   enable?: boolean | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | undefined;
+  headers?: Redacted.Redacted<string> | undefined;
   jsExample?: string | undefined;
   link?: string | undefined;
   name: string;
@@ -1198,7 +1198,7 @@ export interface CreateGatewayProviderRequest {
   rateLimit?: number | undefined;
   rateLimitPeriod?: number | undefined;
   /** Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   secretId?: string | undefined;
 }
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
@@ -3189,7 +3189,7 @@ export interface UpdateCustomProviderRequest {
   description?: string | undefined;
   enable?: boolean | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | undefined;
+  headers?: Redacted.Redacted<string> | undefined;
   jsExample?: string | undefined;
   link?: string | undefined;
   logo?: string | undefined;
@@ -3708,7 +3708,7 @@ export interface UpdateGatewayProviderRequest {
   gatewayId: string;
   id: string;
   /** Provider API key to store in the Secrets Store configured on the gateway. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
 export type UpdateGatewayProviderResponseAwsRole = CreateGatewayProviderResponseAwsRole;

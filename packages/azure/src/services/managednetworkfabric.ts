@@ -2528,7 +2528,7 @@ export interface TerminalServerConfigurationInput {
   /** Username for the terminal server connection. */
   username: string;
   /** Password for the terminal server connection. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Serial Number of Terminal server. */
   serialNumber?: string | undefined;
   /** IPv4 Address Prefix. */
@@ -2914,7 +2914,7 @@ export interface ExpressRouteConnectionInformation {
   /** The express route circuit Azure resource ID, must be of type Microsoft.Network/expressRouteCircuits/circuitName. The ExpressRoute Circuit is a mandatory attribute. */
   expressRouteCircuitId: string;
   /** Authorization key for the circuit, must be of type Microsoft.Network/expressRouteCircuits/authorizations. The Auth Key is a mandatory attribute. */
-  expressRouteAuthorizationKey: string | Redacted.Redacted<string>;
+  expressRouteAuthorizationKey: Redacted.Redacted<string>;
 }
 /** As part of an update, the Infrastructure ExpressRoute CircuitID should be provided to create and Provision a NFC. This Express route is dedicated for Infrastructure services. (This is a Mandatory attribute) */
 export type NetworkFabricControllerPropertiesInputInfrastructureExpressRouteConnectionsList =
@@ -10050,7 +10050,7 @@ export interface TerminalServerPatchConfiguration {
   /** Username for the terminal server connection. */
   username?: string | undefined;
   /** Password for the terminal server connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Serial Number of Terminal server. */
   serialNumber?: string | undefined;
   /** IPv4 Address Prefix. */

@@ -1569,13 +1569,13 @@ export interface V1alpha1TLSClientConfig {
 export interface V1alpha1ClusterConfig {
   awsAuthConfig?: V1alpha1AWSAuthConfig | undefined;
   /** Server requires Bearer authentication. This client will not attempt to use refresh tokens for an OAuth2 flow. TODO: demonstrate an OAuth2 compatible client. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Burst allows extra queries to accumulate for a rapid burst of requests to this cluster. */
   burst?: number | undefined;
   /** DisableCompression bypasses automatic GZip compression requests to the server. */
   disableCompression?: boolean | undefined;
   execProviderConfig?: V1alpha1ExecProviderConfig | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   proxyUrl?: string | undefined;
   /** QPS controls the number of queries per second allowed for this cluster. */
   qps?: number | undefined;
@@ -1854,22 +1854,22 @@ export interface CreateRepoCredsServiceRepositoryCredentialsRequest {
   upsert?: boolean | undefined;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** InsecureOCIForceHttp specifies whether the connection to the repository uses TLS at _all_. If true, no TLS. This flag is applicable for OCI repos only. */
   insecureOCIForceHttp?: boolean | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   proxy?: string | undefined;
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repoCreds. Can be either "git", "helm" or "oci". "git" is assumed if empty or absent. */
@@ -1910,22 +1910,22 @@ export interface CreateRepoCredsServiceWriteRepositoryCredentialsRequest {
   upsert?: boolean | undefined;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** InsecureOCIForceHttp specifies whether the connection to the repository uses TLS at _all_. If true, no TLS. This flag is applicable for OCI repos only. */
   insecureOCIForceHttp?: boolean | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   proxy?: string | undefined;
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repoCreds. Can be either "git", "helm" or "oci". "git" is assumed if empty or absent. */
@@ -1943,9 +1943,9 @@ export interface CreateRepositoryServiceRepositoryRequest {
   credsOnly?: boolean | undefined;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   connectionState?: V1alpha1ConnectionState | undefined;
   /** Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone. */
   depth?: number | undefined;
@@ -1953,11 +1953,11 @@ export interface CreateRepositoryServiceRepositoryRequest {
   enableLfs?: boolean | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   inheritedCreds?: boolean | undefined;
   insecure?: boolean | undefined;
   insecureIgnoreHostKey?: boolean | undefined;
@@ -1965,14 +1965,14 @@ export interface CreateRepositoryServiceRepositoryRequest {
   insecureOCIForceHttp?: boolean | undefined;
   name?: string | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
   /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
   sparsePaths?: CreateRepositoryServiceRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repo. Can be either "git" or "helm. "git" is assumed if empty or absent. */
@@ -2035,9 +2035,9 @@ export interface CreateRepositoryServiceWriteRepositoryRequest {
   credsOnly?: boolean | undefined;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   connectionState?: V1alpha1ConnectionState | undefined;
   /** Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone. */
   depth?: number | undefined;
@@ -2045,11 +2045,11 @@ export interface CreateRepositoryServiceWriteRepositoryRequest {
   enableLfs?: boolean | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   inheritedCreds?: boolean | undefined;
   insecure?: boolean | undefined;
   insecureIgnoreHostKey?: boolean | undefined;
@@ -2057,14 +2057,14 @@ export interface CreateRepositoryServiceWriteRepositoryRequest {
   insecureOCIForceHttp?: boolean | undefined;
   name?: string | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
   /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
   sparsePaths?: CreateRepositoryServiceWriteRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repo. Can be either "git" or "helm. "git" is assumed if empty or absent. */
@@ -2075,8 +2075,8 @@ export interface CreateRepositoryServiceWriteRepositoryRequest {
   webhookManifestCacheWarmDisabled?: boolean | undefined;
 }
 export interface CreateSessionServiceRequest {
-  password?: string | Redacted.Redacted<string> | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   username?: string | undefined;
 }
 /** SessionResponse wraps the created token or returns an empty string if deleted. */
@@ -3023,9 +3023,9 @@ export interface TerminateApplicationServiceOperationRequest {
 }
 export type TerminateApplicationServiceOperationResponse = unknown;
 export interface UpdateAccountServicePasswordRequest {
-  currentPassword?: string | Redacted.Redacted<string> | undefined;
+  currentPassword?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
-  newPassword?: string | Redacted.Redacted<string> | undefined;
+  newPassword?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateAccountServicePasswordResponse = unknown;
 export interface UpdateApplicationServiceRequest {
@@ -3096,22 +3096,22 @@ export interface UpdateRepoCredsServiceRepositoryCredentialsRequest {
   creds_url: string;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** InsecureOCIForceHttp specifies whether the connection to the repository uses TLS at _all_. If true, no TLS. This flag is applicable for OCI repos only. */
   insecureOCIForceHttp?: boolean | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   proxy?: string | undefined;
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repoCreds. Can be either "git", "helm" or "oci". "git" is assumed if empty or absent. */
@@ -3125,22 +3125,22 @@ export interface UpdateRepoCredsServiceWriteRepositoryCredentialsRequest {
   creds_url: string;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** InsecureOCIForceHttp specifies whether the connection to the repository uses TLS at _all_. If true, no TLS. This flag is applicable for OCI repos only. */
   insecureOCIForceHttp?: boolean | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   proxy?: string | undefined;
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repoCreds. Can be either "git", "helm" or "oci". "git" is assumed if empty or absent. */
@@ -3156,9 +3156,9 @@ export interface UpdateRepositoryServiceRepositoryRequest {
   repo_repo: string;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   connectionState?: V1alpha1ConnectionState | undefined;
   /** Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone. */
   depth?: number | undefined;
@@ -3166,11 +3166,11 @@ export interface UpdateRepositoryServiceRepositoryRequest {
   enableLfs?: boolean | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   inheritedCreds?: boolean | undefined;
   insecure?: boolean | undefined;
   insecureIgnoreHostKey?: boolean | undefined;
@@ -3178,14 +3178,14 @@ export interface UpdateRepositoryServiceRepositoryRequest {
   insecureOCIForceHttp?: boolean | undefined;
   name?: string | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
   /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
   sparsePaths?: UpdateRepositoryServiceRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repo. Can be either "git" or "helm. "git" is assumed if empty or absent. */
@@ -3202,9 +3202,9 @@ export interface UpdateRepositoryServiceWriteRepositoryRequest {
   repo_repo: string;
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   connectionState?: V1alpha1ConnectionState | undefined;
   /** Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone. */
   depth?: number | undefined;
@@ -3212,11 +3212,11 @@ export interface UpdateRepositoryServiceWriteRepositoryRequest {
   enableLfs?: boolean | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   inheritedCreds?: boolean | undefined;
   insecure?: boolean | undefined;
   insecureIgnoreHostKey?: boolean | undefined;
@@ -3224,14 +3224,14 @@ export interface UpdateRepositoryServiceWriteRepositoryRequest {
   insecureOCIForceHttp?: boolean | undefined;
   name?: string | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
   /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
   sparsePaths?: UpdateRepositoryServiceWriteRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repo. Can be either "git" or "helm. "git" is assumed if empty or absent. */
@@ -3247,9 +3247,9 @@ export interface ValidateRepositoryServiceAccessRequest {
   /** Username for accessing repo. */
   username?: string | undefined;
   /** Password for accessing repo. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private key data for accessing SSH repository. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   /** Whether to skip certificate or host key validation. */
   insecure?: boolean | undefined;
   /** TLS client cert data for accessing HTTPS repository. */
@@ -3263,7 +3263,7 @@ export interface ValidateRepositoryServiceAccessRequest {
   /** Whether helm-oci support should be enabled for this repo. */
   enableOci?: boolean | undefined;
   /** Github App Private Key PEM data. */
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** Github App ID of the app used to access the repo. */
   githubAppID?: string | undefined;
   /** Github App Installation ID of the installed GitHub App. */
@@ -3275,19 +3275,19 @@ export interface ValidateRepositoryServiceAccessRequest {
   /** Reference between project and repository that allow you automatically to be added as item inside SourceRepos project entity. */
   project?: string | undefined;
   /** Google Cloud Platform service account key. */
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   /** Whether to force HTTP basic auth. */
   forceHttpBasicAuth?: boolean | undefined;
   /** Whether to use azure workload identity for authentication. */
   useAzureWorkloadIdentity?: boolean | undefined;
   /** BearerToken contains the bearer token used for Git auth at the repo server. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Whether https should be disabled for an OCI repo. */
   insecureOciForceHttp?: boolean | undefined;
   /** Azure Service Principal Client ID. */
   azureServicePrincipalClientId?: string | undefined;
   /** Azure Service Principal Client Secret. */
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   /** Azure Service Principal Tenant ID. */
   azureServicePrincipalTenantId?: string | undefined;
   /** Azure Active Directory Endpoint. */
@@ -3301,9 +3301,9 @@ export interface ValidateRepositoryServiceWriteAccessRequest {
   /** Username for accessing repo. */
   username?: string | undefined;
   /** Password for accessing repo. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private key data for accessing SSH repository. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   /** Whether to skip certificate or host key validation. */
   insecure?: boolean | undefined;
   /** TLS client cert data for accessing HTTPS repository. */
@@ -3317,7 +3317,7 @@ export interface ValidateRepositoryServiceWriteAccessRequest {
   /** Whether helm-oci support should be enabled for this repo. */
   enableOci?: boolean | undefined;
   /** Github App Private Key PEM data. */
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** Github App ID of the app used to access the repo. */
   githubAppID?: string | undefined;
   /** Github App Installation ID of the installed GitHub App. */
@@ -3329,19 +3329,19 @@ export interface ValidateRepositoryServiceWriteAccessRequest {
   /** Reference between project and repository that allow you automatically to be added as item inside SourceRepos project entity. */
   project?: string | undefined;
   /** Google Cloud Platform service account key. */
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   /** Whether to force HTTP basic auth. */
   forceHttpBasicAuth?: boolean | undefined;
   /** Whether to use azure workload identity for authentication. */
   useAzureWorkloadIdentity?: boolean | undefined;
   /** BearerToken contains the bearer token used for Git auth at the repo server. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Whether https should be disabled for an OCI repo. */
   insecureOciForceHttp?: boolean | undefined;
   /** Azure Service Principal Client ID. */
   azureServicePrincipalClientId?: string | undefined;
   /** Azure Service Principal Client Secret. */
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   /** Azure Service Principal Tenant ID. */
   azureServicePrincipalTenantId?: string | undefined;
   /** Azure Active Directory Endpoint. */

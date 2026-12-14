@@ -95,7 +95,7 @@ export interface AddBankAccountRequest {
   alias: string;
   type: BankAccountType | (string & {});
   routingNumber: string;
-  plaidAccessToken?: string | Redacted.Redacted<string> | undefined;
+  plaidAccessToken?: Redacted.Redacted<string> | undefined;
   lastName: string;
   address1: string;
   address2?: string | undefined;
@@ -130,11 +130,11 @@ export interface AddIbanRequest {
   merchantId: string;
   data: IbanData;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface AddIbanResponse {}
 export interface CustomerPlaidCheckPostRequestBodyContentApplicationJsonSchemaAccountsItems {
-  bankAccountToken?: string | Redacted.Redacted<string> | undefined;
+  bankAccountToken?: Redacted.Redacted<string> | undefined;
   customerId: string;
 }
 export type CheckPlaidRequestAccountsList =
@@ -169,7 +169,7 @@ export type CheckPlaidResponseBodyList = Array<MultiPlaidAccountStatusResponse>;
 export type CheckPlaidResponse = CheckPlaidResponseBodyList;
 export interface CardData {
   /** This is the card token received from the `CoinflowCardNumberInput` */
-  cardToken: string | Redacted.Redacted<string>;
+  cardToken: Redacted.Redacted<string>;
   /** The Cards Expiration Year ex: 2026 => 26 */
   expYear: string;
   /** The Cards Expiration Month ex: January => 01 December => 12 */
@@ -2638,44 +2638,44 @@ export interface CreateCustomerRequest {
 export interface DeleteBankAccountRequest {
   token: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteBankAccountResponse {}
 export interface DeleteCardRequest {
   /** - Token of the card to delete */
   cardToken: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteCardResponse {}
 export interface DeleteIbanRequest {
   token: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteIbanResponse {}
 export interface DeleteInteracRequest {
   token: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteInteracResponse {}
 export interface DeletePaypalRequest {
   token: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeletePaypalResponse {}
 export interface DeleteVenmoRequest {
   token: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteVenmoResponse {}
 export interface GetCheckoutBalancesRequest {
   merchantIdOrCreditSeed: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CustomerBalances {
   credits: Cents;
@@ -2683,13 +2683,13 @@ export interface CustomerBalances {
 }
 export interface GetCustomerRequest {
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface GetCustomerPaymentByIdRequest {
   /** - Payment id to filter the request by */
   paymentId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CurrencyCents {
   cents: number;
@@ -2766,7 +2766,7 @@ export interface GetHistoryRequest {
   /** - Optional payment id to filter the request by */
   paymentId?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type CustomersGetHistoryResponse200HistoryList = Array<PaymentHistory>;
 export interface CustomersGetHistoryResponse200 {

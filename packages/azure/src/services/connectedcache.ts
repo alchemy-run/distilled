@@ -774,7 +774,7 @@ export interface CustomerEntityInput {
   /** Customer resource flag for requiring verification of signup code as boolean. */
   verifySignupCode?: boolean | undefined;
   /** Customer resource phrase for verifying signup. */
-  verifySignupPhrase?: string | Redacted.Redacted<string> | undefined;
+  verifySignupPhrase?: Redacted.Redacted<string> | undefined;
 }
 /** Customer resource transit states */
 export type CustomerTransitState = "NoTransit" | "CombinedTransit" | "TransitOnly";

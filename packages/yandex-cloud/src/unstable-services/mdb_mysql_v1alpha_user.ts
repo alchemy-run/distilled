@@ -62,7 +62,7 @@ export interface UserSpec {
   /** Name of the MySQL user. */
   name?: string | undefined;
   /** Password of the MySQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: PermissionList | undefined;
 }
@@ -230,7 +230,7 @@ export interface UpdateUserRequest {
   /** Field mask that specifies which settings of the MySQL user should be updated. */
   updateMask?: string | undefined;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** New set of permissions for the user. */
   permissions?: PermissionList | undefined;
 }

@@ -489,7 +489,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -912,7 +912,7 @@ export interface DecentRedeem {
   /** ID of the destination chain you will be using Find your chain ID here: https://chainlist.org/ */
   dstChainId: number;
   /** Address on that chain of the token you will be receiving */
-  dstToken: string | Redacted.Redacted<string>;
+  dstToken: Redacted.Redacted<string>;
   /** The contract address which will be called on the destination chain */
   contractAddress: string;
   contractData: string;
@@ -945,7 +945,7 @@ export interface AchCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Cents;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -956,16 +956,16 @@ export interface AchCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Token for the bankAccount to be used for the checkout. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   orderType?: OrderType | (string & {}) | undefined;
   /** If this debit is a subsequent charge (recurring/top-up/limit-order/ fair-market-value fill) under a previously submitted ACH authorization, pass that authorization's founding `paymentId` here so this debit is traceable back to the same authorization record. */
   achAuthorizationId?: string | undefined;
   /** Shown on the customer's bank statement. Up to 10 letters, digits and spaces; other characters are stripped and longer values are cut, never rejected. Only used when Coinflow has enabled custom statement descriptors for the merchant and the value comes from the checkout JWT or an API-key request; otherwise the merchant's default descriptor is used. */
   statementDescriptor?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CheckoutResponse {
   /** The ID of the payment that was created. */
@@ -1014,7 +1014,7 @@ export interface ApaCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1024,14 +1024,14 @@ export interface ApaCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   credentialType: ExcludeApaCredentialTypeApaCredentialTypePAN;
   /** Lowercased email or E.164-formatted phone number, matching credentialType. */
-  credentialValue: string | Redacted.Redacted<string>;
+  credentialValue: Redacted.Redacted<string>;
   /** Email for new customers paying with a phone APA credential. Not needed when credentialType is EMAIL (credentialValue is used as the email). */
   email?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CheckoutApaCheckoutResponse200 {
   paymentId: string;
@@ -1169,7 +1169,7 @@ export interface ApplePayRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1184,10 +1184,10 @@ export interface ApplePayRequest {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   applePayPayment: ApplePayPayment;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface L2L3Level2 {
   invoiceReference?: string | undefined;
@@ -1271,7 +1271,7 @@ export interface ConcludeChallenge {
 export type Authentication3DS = Device3DSInfo | External3DSInfo | ConcludeChallenge;
 export interface CardData {
   /** This is the card token received from the `CoinflowCardNumberInput` */
-  cardToken: string | Redacted.Redacted<string>;
+  cardToken: Redacted.Redacted<string>;
   /** The Cards Expiration Year ex: 2026 => 26 */
   expYear: string;
   /** The Cards Expiration Month ex: January => 01 December => 12 */
@@ -1290,7 +1290,7 @@ export interface CardData {
 }
 export interface CardDataWithoutAddress {
   /** This is the card token received from the `CoinflowCardNumberInput` */
-  cardToken: string | Redacted.Redacted<string>;
+  cardToken: Redacted.Redacted<string>;
   /** The Cards Expiration Year ex: 2026 => 26 */
   expYear: string;
   /** The Cards Expiration Month ex: January => 01 December => 12 */
@@ -1323,10 +1323,10 @@ export interface CardCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -1345,7 +1345,7 @@ export interface CardCheckoutRequest {
   saveCard?: boolean | undefined;
   l2l3Data?: L2L3Data | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CardCheckoutResponse {
   /** The ID of the payment that was created. */
@@ -1356,7 +1356,7 @@ export interface CardCheckoutResponse {
 export interface CardOnFileAuthorizedRequest {
   xDeviceId?: string | undefined;
   xCoinflowClientIp?: string | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authUserId: string;
 }
@@ -1376,7 +1376,7 @@ export interface CardOnFileCheckoutArgsWithOriginalPaymentId {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1392,7 +1392,7 @@ export interface CardOnFileCheckoutArgsWithOriginalPaymentId {
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
   /** The payment ID of the original authorization. */
   originalPaymentId: string;
@@ -1411,7 +1411,7 @@ export interface CardOnFileCheckoutArgsWithExternalNetworkTransactionId {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1427,10 +1427,10 @@ export interface CardOnFileCheckoutArgsWithExternalNetworkTransactionId {
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
   /** Token for the saved card. Must belong to this customer. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Network transaction ID from the customer-initiated charge at the other processor: Visa or Amex Transaction ID, Mastercard Trace ID, or Discover Network Reference ID. */
   networkTransactionId: string;
   cardBrand: CardType | (string & {});
@@ -1450,7 +1450,7 @@ export interface CardOnFileCheckoutArgsWithToken {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1466,10 +1466,10 @@ export interface CardOnFileCheckoutArgsWithToken {
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
   /** Token for the card to be used for the card on file purchase. Must have been previously authorized with a CVV. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CardOnFileCheckoutArgs =
   | CardOnFileCheckoutArgsWithOriginalPaymentId
@@ -1495,7 +1495,7 @@ export interface CashAppCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1504,10 +1504,10 @@ export interface CashAppCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   email?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CheckoutCashAppCheckoutResponse200 {
   expiresAt: string;
@@ -1525,9 +1525,9 @@ export interface CreateAchAuthorizationRequest {
   /** Required when authenticating as merchant-admin/admin (no customer session to resolve one from); ignored for customer session-key calls, where the customer is resolved from the session instead. */
   customerId?: string | undefined;
   /** Purse token for the bank account being authorized. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type AuthorizationEventType =
   | "archived"
@@ -1574,7 +1574,7 @@ export interface CreatePixPaymentRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -1585,12 +1585,12 @@ export interface CreatePixPaymentRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   email: string;
   /** Merchant Identifier */
   merchantId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface PixCheckoutResponse {
   /** The ID of the payment that was created. */
@@ -1612,7 +1612,7 @@ export interface CryptoHeadlessFixedCheckoutArgs {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
@@ -1620,7 +1620,7 @@ export interface CryptoHeadlessFixedCheckoutArgs {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** The name of the chain to perform the crypto payin on. */
   chain: string;
   /** The symbol of the token to execute the payin with. */
@@ -1641,7 +1641,7 @@ export interface CryptoHeadlessFlexibleCheckoutArgs {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
@@ -1649,7 +1649,7 @@ export interface CryptoHeadlessFlexibleCheckoutArgs {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** The name of the chain to perform the crypto payin on. */
   chain: string;
   /** The symbol of the token to execute the payin with. */
@@ -1768,7 +1768,7 @@ export interface ZeroAuthSavedPaymentMethods {
 }
 /** Configuration for zero authorization flow - verify existing card mode. Shows the "Verify Card" flow for a specific saved card. The card token will be validated to ensure it belongs to the current user's wallet. If the card doesn't belong to the user, falls back to "Add New Card" view. */
 export interface ZeroAuthVerifyCard {
-  cardToken: string | Redacted.Redacted<string>;
+  cardToken: Redacted.Redacted<string>;
 }
 /** Configuration for zero authorization flow. The presence of this object indicates the checkout is in zero auth mode. Two mutually exclusive modes: - Saved payment methods: `{ disableSavedPaymentMethods: boolean }` - show or hide saved methods - Verify card: `{ cardToken: "token" }` - verify a specific saved card */
 export type ZeroAuthorizationConfig = ZeroAuthSavedPaymentMethods | ZeroAuthVerifyCard;
@@ -1846,7 +1846,7 @@ export interface GetCheckoutJwtTokenRequest {
   transactionData?: EvmTransactionData | undefined;
   authentication3DS?: Authentication3DS | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destination which is the address to send the USDC to. */
   destination?: string | undefined;
   /** (Optional) Idemptotency Key to pass to prevent multiple purchases with the same checkout link. If not passed, a random one will be generated for you automatically. */
@@ -1920,7 +1920,7 @@ export interface GetCheckoutLinkRequest {
   transactionData?: EvmTransactionData | undefined;
   authentication3DS?: Authentication3DS | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destination which is the address to send the USDC to. */
   destination?: string | undefined;
   /** (Optional) Idemptotency Key to pass to prevent multiple purchases with the same checkout link. If not passed, a random one will be generated for you automatically. */
@@ -1985,7 +1985,7 @@ export interface GetFeesRequest {
   /** The Bin of the card (for exact fees) */
   bin?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface FeeOption {
   description: string;
@@ -2161,14 +2161,14 @@ export interface SupportedChainTokenCombos {
 export interface GetTotalsRequest {
   merchantId: string;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   doNotReviewChargebackProtection?: boolean | undefined;
   settlementType?: SettlementType | (string & {}) | undefined;
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Optional subscription plan code. Totals are priced from the plan's amount and a requested subtotal is ignored. A different subtotal signed into the checkout JWT returns a 400. */
   planCode?: string | undefined;
   /** The bin of the card to get the exact fees */
@@ -2178,7 +2178,7 @@ export interface GetTotalsRequest {
   presentment?: Currency | (string & {}) | undefined;
   customPayInFees?: CustomPayInFeesConfig | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface TotalsResponse {
   subtotal: CurrencyCents;
@@ -2254,7 +2254,7 @@ export interface GetUsdcAuthorizationMessageRequest {
   /** Optional payment ID for generating unique nonce */
   paymentId?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 /** Structured message data for transparency */
 export interface GetUsdcAuthorizationResponseMessageData {
@@ -2330,7 +2330,7 @@ export type GooglePaymentsApiPaymentMethodTokenizationType = "PAYMENT_GATEWAY" |
 export interface GooglePaymentsApiPaymentMethodTokenizationData {
   type: GooglePaymentsApiPaymentMethodTokenizationType | (string & {});
   /** The generated payment method token. The contents of this token and how it should be used will depend on the selected [[PaymentMethodTokenizationSpecification.type|`PaymentMethodTokenizationSpecification.type`]]. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Data for a payment method. */
 export interface GooglePaymentsApiPaymentMethodData {
@@ -2384,10 +2384,10 @@ export interface GooglePayRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -2402,7 +2402,7 @@ export interface GooglePayRequest {
   statementDescriptor?: string | undefined;
   paymentData: GooglePayCheckoutArgsPaymentData;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface IbanData {
   /** The IBAN number or in the case of the UK the 8-digit account number */
@@ -2429,7 +2429,7 @@ export interface IbanCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -2440,12 +2440,12 @@ export interface IbanCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Merchant Identifier */
   merchantId: string;
   data: IbanData;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PickAddressExcludeKeyofAddressState {
@@ -2474,7 +2474,7 @@ export interface IbanTokenCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -2485,13 +2485,13 @@ export interface IbanTokenCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Merchant Identifier */
   merchantId: string;
   /** Token for the account to be used for checkout */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface InteracCheckoutRequest {
   userLocation?: IUserLocation | undefined;
@@ -2502,7 +2502,7 @@ export interface InteracCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -2513,7 +2513,7 @@ export interface InteracCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Merchant Identifier */
   merchantId: string;
   /** Consumer email address. Optional -- used to create the Coinflow customer record. Also used as the Interac payin handle when `phone` is not provided. */
@@ -2525,7 +2525,7 @@ export interface InteracCheckoutRequest {
   /** Consumer last name. Required */
   lastName: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface InteracCheckoutResponse {
   /** The ID of the payment that was created. */
@@ -2544,7 +2544,7 @@ export interface InteracTokenCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -2555,13 +2555,13 @@ export interface InteracTokenCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Merchant Identifier */
   merchantId: string;
   /** Token for the account to be used for checkout */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface MerchantInitiatedStandardTransactionArgs {
   userLocation?: IUserLocation | undefined;
@@ -2587,7 +2587,7 @@ export interface MerchantInitiatedStandardTransactionArgs {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** (Optional) Unique key to safely retry this request. A request reusing the key of a successful payment within 24 hours returns 409 with the original paymentId instead of charging again. A declined or failed request does not consume the key, so it can be retried with the same key. After 24 hours the key is forgotten and a request reusing it creates a new charge. */
   idempotencyKey?: string | undefined;
 }
@@ -2635,9 +2635,9 @@ export interface MerchantInitiatedExternalNetworkTransactionArgs {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Token for the saved card. Must belong to this customer. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Network transaction ID from the customer-initiated charge at the other processor: Visa or Amex Transaction ID, Mastercard Trace ID, or Discover Network Reference ID. */
   networkTransactionId: string;
   cardBrand: CardType | (string & {});
@@ -2686,10 +2686,10 @@ export interface NewPayPalCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -2717,7 +2717,7 @@ export interface NewPayPalCheckoutRequest {
   /** The email or phone number tied to the PayPal account */
   paypal: NewPayPalCheckoutArgsPaypal;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface PayPalCheckoutResponse {
   /** The ID of the payment that was created. */
@@ -2747,10 +2747,10 @@ export interface NewVenmoCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -2778,7 +2778,7 @@ export interface NewVenmoCheckoutRequest {
   /** The email or phone number tied to the Venmo account */
   venmo: NewVenmoCheckoutArgsVenmo;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface VenmoCheckoutResponse {
   /** The ID of the payment that was created. */
@@ -2814,10 +2814,10 @@ export interface SavedPayPalCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -2841,9 +2841,9 @@ export interface SavedPayPalCheckoutRequest {
   /** Request that PayPal vault the customer's account on successful payment so later checkouts can charge it with one click. Requires vaulting to be enabled on your Coinflow account, and requires returnUrl and cancelUrl -- PayPal rejects vaulting orders without redirect URLs. */
   vault?: boolean | undefined;
   /** The saved token of the PayPal account */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface SavedVenmoCheckoutRequest {
   merchantId: string;
@@ -2863,10 +2863,10 @@ export interface SavedVenmoCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -2890,9 +2890,9 @@ export interface SavedVenmoCheckoutRequest {
   /** Request that Venmo vault the customer's account on successful payment so later checkouts can charge it with one click. Requires vaulting to be enabled on your Coinflow account, and requires returnUrl and cancelUrl -- PayPal rejects vaulting orders without redirect URLs. */
   vault?: boolean | undefined;
   /** The saved token of the Venmo account */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface SetAchAuthorizationStatusRequest {
   authorizationId: string;
@@ -2927,10 +2927,10 @@ export interface TokenCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -2944,12 +2944,12 @@ export interface TokenCheckoutRequest {
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
   statementDescriptor?: string | undefined;
   /** Token for the card to be used for the checkout. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   l2l3Data?: L2L3Data | undefined;
   /** The address field is not needed here unless explicitly given instructions to do so. */
   address?: TokenCheckoutArgsAddress | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface ValidateMerchantRequest {
   /** - Top level domain that the Apple Pay Button is associated with */
@@ -2976,10 +2976,10 @@ export interface VaultedPayPalCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -3001,9 +3001,9 @@ export interface VaultedPayPalCheckoutRequest {
   /** Sandbox Only. Will force the refund of the payment to fail. */
   simulateRefundFailure?: boolean | undefined;
   /** The saved token of the PayPal account */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface VaultedVenmoCheckoutRequest {
   merchantId: string;
@@ -3023,10 +3023,10 @@ export interface VaultedVenmoCheckoutRequest {
   feePercentage?: number | undefined;
   fixedFee?: Cents | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
   userLocation?: IUserLocation | undefined;
@@ -3048,9 +3048,9 @@ export interface VaultedVenmoCheckoutRequest {
   /** Sandbox Only. Will force the refund of the payment to fail. */
   simulateRefundFailure?: boolean | undefined;
   /** The saved token of the Venmo account */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface VoidPaymentRequest {
   paymentId: string;
@@ -3071,7 +3071,7 @@ export interface AddUSWireBankAccountData {
   country?: string | undefined;
   businessName?: string | undefined;
   plaidAccountId?: string | undefined;
-  plaidAccessToken?: string | Redacted.Redacted<string> | undefined;
+  plaidAccessToken?: Redacted.Redacted<string> | undefined;
   plaidItemId?: string | undefined;
   plaidAccountType?: string | undefined;
   plaidAccountSubtype?: string | undefined;
@@ -3087,7 +3087,7 @@ export interface WireCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -3098,12 +3098,12 @@ export interface WireCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Merchant Identifier */
   merchantId: string;
   data: AddUSWireBankAccountData;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface Address {
   address1: string;
@@ -3134,7 +3134,7 @@ export interface WireTokenCheckoutRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   subtotal: Subtotal;
   overrideChargebackProtectionDecision?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
@@ -3145,15 +3145,15 @@ export interface WireTokenCheckoutRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
-  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Merchant Identifier */
   merchantId: string;
   /** Token for the account to be used for checkout */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   wireRoutingNumber?: string | undefined;
   accountNumber?: string | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type ZeroAuthorizationCheckoutArgsNewCardWithoutReasonCard =
   | CardData
@@ -3173,7 +3173,7 @@ export interface ZeroAuthorizationCheckoutArgsNewCardWithoutReason {
   authentication3DS?: Authentication3DS | undefined;
 }
 export interface ZeroAuthorizationCheckoutArgsSavedCardWithoutReason {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   userLocation?: IUserLocation | undefined;
   customPayInFees?: CustomPayInFeesConfig | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
@@ -3195,7 +3195,7 @@ export interface ZeroAuthorizationRequest {
   xCoinflowClientIp?: string | undefined;
   body?: ZeroAuthorizationCheckoutArgsWithoutReason | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface MerchantInitiatedTransactionRequestConflictError {
   paymentId?: string | undefined;

@@ -26,7 +26,7 @@ const TELEMETRY = {
 
 export interface AssociateCvvRequest {
   /** The token to associate the CVV with. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The value of the CVV you wish to associate with the token. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
   cvv?: string | undefined;
 }

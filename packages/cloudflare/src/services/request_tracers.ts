@@ -53,7 +53,7 @@ export interface CreateTraceRequestBody {
   /** Arbitrary json as request body */
   json?: unknown | undefined;
   /** Request body as plain text */
-  plainText?: string | Redacted.Redacted<string> | undefined;
+  plainText?: Redacted.Redacted<string> | undefined;
 }
 /** Geodata for tracing request */
 export interface CreateTraceRequestContextGeoloc {

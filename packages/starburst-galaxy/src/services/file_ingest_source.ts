@@ -98,7 +98,7 @@ export interface CloudStorageCredentialsBasicAwsCredentials {
   /** AWS access key ID */
   accessKeyId: string;
   /** AWS secret access key */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export type CloudStorageCredentialsExternalIamRoleCredentialsType = "externalIamRole";
 /** External IAM role credentials */
@@ -172,7 +172,7 @@ export interface CloudStorageCredentialsPatchBasicAwsCredentialsPatch {
   /** AWS access key ID */
   accessKeyId?: string | undefined;
   /** AWS secret access key */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export type CloudStorageCredentialsPatchExternalIamRolePatchCredentialsType = "externalIamRole";
 /** External IAM role credentials */

@@ -129,7 +129,7 @@ export interface CreateUserApiKeyRequest {
 export type CreateUserApiKeyResponse = unknown;
 export interface CreateUserWithCredentialsRequest {
   email: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   role: string;
 }
 export type CreateUserWithCredentialsResponse = unknown;
@@ -162,12 +162,12 @@ export type GetUserBackupsResponse = unknown;
 export interface GetUserBookmarkedTemplatesRequest {}
 export type GetUserBookmarkedTemplatesResponse = unknown;
 export interface GetUserByTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetUserByTokenResponse = unknown;
 export interface GetUserContainerMetricsRequest {
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   appName: string;
   dataPoints: string;
 }
@@ -197,7 +197,7 @@ export type ListUsersResponse = unknown;
 export interface ListUserSessionsRequest {}
 export type ListUserSessionsResponse = unknown;
 export interface RequestUserAccountDeletionCodeRequest {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type RequestUserAccountDeletionCodeResponse = unknown;
 export interface RevokeUserSessionRequest {
@@ -217,8 +217,8 @@ export interface UpdateUserRequest {
   image?: string | null | undefined;
   allowImpersonation?: boolean | undefined;
   email?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
-  currentPassword?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  currentPassword?: Redacted.Redacted<string> | undefined;
   firstName?: string | undefined;
   lastName?: string | undefined;
 }

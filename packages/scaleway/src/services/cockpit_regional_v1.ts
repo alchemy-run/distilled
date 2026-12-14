@@ -116,7 +116,7 @@ export interface DataSource {
 }
 export type CreateExporterRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-mil";
 export interface ExporterDatadogDestination {
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   endpoint?: string | null | undefined;
 }
 export type ExporterOTLPDestinationHeadersMap = { [key: string]: string | undefined };

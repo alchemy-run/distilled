@@ -226,7 +226,7 @@ export interface AddDebitCardRequest {
   /** Optional non-PCI passthrough fields merged into the stored card vendorData. Base type is empty; tokenization providers extend it with their own fields. */
   additionalVendorData?: unknown | undefined;
   /** This is the card token received from the `CoinflowCardOnlyInput` */
-  cardToken: string | Redacted.Redacted<string>;
+  cardToken: Redacted.Redacted<string>;
   address?: IAccountAddress | undefined;
   merchantId?: string | undefined;
   /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
@@ -3071,7 +3071,7 @@ export interface WithdrawCreateKycDocumentResponse200 {
 export type KycSumbsubShareTokenRequestBodyVendor = "sumsub" | "sumsub_docv";
 export interface KycSumbsubShareTokenRequestBody {
   vendor: KycSumbsubShareTokenRequestBodyVendor | (string & {});
-  shareToken: string | Redacted.Redacted<string>;
+  shareToken: Redacted.Redacted<string>;
   /** Country of the user (ISO 3166-1 alpha-2) */
   country: string;
   /** (optional): The URL to which the user will be redirected after successfully completing verification via verificationLink. This applies when the API responds with a 451 status code, instructing the caller to direct the user to verificationLink first. */
@@ -3081,7 +3081,7 @@ export interface KycSumbsubShareTokenRequestBody {
 export type KycPersonaShareTokenRequestBodyVendor = "persona";
 export interface KycPersonaShareTokenRequestBody {
   vendor: KycPersonaShareTokenRequestBodyVendor;
-  shareToken: string | Redacted.Redacted<string>;
+  shareToken: Redacted.Redacted<string>;
   email: string;
 }
 export type KycShareTokenBody = KycSumbsubShareTokenRequestBody | KycPersonaShareTokenRequestBody;
@@ -3265,7 +3265,7 @@ export interface GetExactOutQuoteRequest {
   /** - [EVM only] whether the user's wallet supports signing permit messages. */
   usePermit?: boolean | undefined;
   /** - The token of the account to use */
-  accountToken?: string | Redacted.Redacted<string> | undefined;
+  accountToken?: Redacted.Redacted<string> | undefined;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authWallet: string;
   /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
@@ -3345,7 +3345,7 @@ export interface GetQuoteRequest {
   /** - [EVM only] whether the user's wallet supports signing permit messages. */
   usePermit?: boolean | undefined;
   /** - The token of the account to use */
-  accountToken?: string | Redacted.Redacted<string> | undefined;
+  accountToken?: Redacted.Redacted<string> | undefined;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authWallet: string;
   /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */

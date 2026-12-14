@@ -165,9 +165,9 @@ export interface OsSettingsSpec {
   /** ID of the user SSH key to use for the server. To get the user SSH key ID, use a [yandex.cloud.organizationmanager.v1.UserSshKeyService.List] request. */
   userSshId?: string | undefined;
   /** Raw password. */
-  passwordPlainText?: string | Redacted.Redacted<string> | undefined;
+  passwordPlainText?: Redacted.Redacted<string> | undefined;
   /** Reference to the Lockbox secret used to obtain the password. */
-  passwordLockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordLockboxSecret?: LockboxSecret | undefined;
   /** ID of the image that the server was created from. */
   imageId?: string | undefined;
   /** List of storages to be created on the server. If not specified, the default value based on the selected configuration will be used as the field value. */

@@ -32,7 +32,7 @@ const TELEMETRY = {
 export interface AccessAIAnalysisSMTPRequest {
   AccountName?: string | undefined;
   Type?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -58,7 +58,7 @@ export interface AddImageRegistryRequest {
   Name: string;
   MemberId?: StringList | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   RegistryType?: string | undefined;
   NetType?: string | undefined;
@@ -1342,7 +1342,7 @@ export interface CreateImageRegistryConnectivityTaskRequest {
   RegistryType?: string | undefined;
   ApiVersion?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   Params?: ImageRegistryDetectionHostParamList | undefined;
   RegistryId?: number | undefined;
@@ -2880,7 +2880,7 @@ export interface DescribeAIAnalysisRecommendQuestionsResponse {
 export interface DescribeAIAnalysisRobotInfoRequest {
   AccessType?: number | undefined;
   AccountId?: string | undefined;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
   BotName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -13887,7 +13887,7 @@ export interface DescribeTaskPredictCostQuotaResponse {
 }
 export interface DescribeTCRInstanceListRequest {
   AccessKey?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   MemberId?: StringList | undefined;
   RegistryRegion?: StringList | undefined;
   RegistryId?: string | undefined;
@@ -15647,7 +15647,7 @@ export interface ModifyDspmCkafkaSaveRequest {
   InstanceName: string;
   RouteInfo: RouteInfo;
   Username: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   LogDeliveryInfo: LogDeliveryInfoList;
   IsOverwrite?: boolean | undefined;
   MemberId?: StringList | undefined;
@@ -16043,7 +16043,7 @@ export interface ModifyImageRegistryRequest {
   MemberId?: StringList | undefined;
   Name?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   RegistryType?: string | undefined;
   NetType?: string | undefined;
@@ -16968,7 +16968,7 @@ export interface SendDspmCkafkaTestRequest {
   Domain?: string | undefined;
   DomainPort?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

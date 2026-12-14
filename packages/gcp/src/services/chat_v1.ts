@@ -942,7 +942,7 @@ export type StreamContentChunkList = Array<StreamContentChunk>;
 /** Request message for appending content to a stream message. */
 export interface AppendStreamMessageContentRequest {
   /** Required. Token for appending the next chunk of content, obtained from the `next_chunk_token` field of the previous stream response. */
-  chunkToken?: string | Redacted.Redacted<string> | undefined;
+  chunkToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Updated plain-text progress status for the stream message. Maximum length is 250 characters. If omitted or empty, the existing `progress_text` is preserved. */
   progressText?: string | undefined;
   /** Required. A list of chunks to append to the message. */
@@ -965,7 +965,7 @@ export interface StreamMessage {
   /** Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` */
   name?: string | undefined;
   /** Optional. Token returned by the server for sequencing subsequent stream requests. Pass this token as `chunk_token` when appending or committing content, or populate `next_chunk_token` when updating the stream message. */
-  nextChunkToken?: string | Redacted.Redacted<string> | undefined;
+  nextChunkToken?: Redacted.Redacted<string> | undefined;
   /** Resource name of the message that the stream message is referencing, such as the user message that invoked the Chat app. Must belong to the same space and be accessible to the Chat app. The space must have threading enabled. Format: `spaces/{space}/messages/{message}` */
   referencedMessage?: string | undefined;
   /** Optional. Input only. A list of chunks that define the content of the stream message. */
@@ -978,7 +978,7 @@ export interface CommitStreamMessageRequest {
   /** Optional. Any final chunks to append before finalizing the message. */
   streamContentChunks?: StreamContentChunkList | undefined;
   /** Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the previous stream response. */
-  chunkToken?: string | Redacted.Redacted<string> | undefined;
+  chunkToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CommitSpacesStreamMessagesRequest extends CommitStreamMessageRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1365,7 +1365,7 @@ export interface AttachmentDataRef {
   /** Optional. The resource name of the attachment data. This field is used with the media API to download the attachment data. */
   resourceName?: string | undefined;
   /** Optional. Opaque token containing a reference to an uploaded attachment. Treated by clients as an opaque string and used to create or update Chat messages with attachments. */
-  attachmentUploadToken?: string | Redacted.Redacted<string> | undefined;
+  attachmentUploadToken?: Redacted.Redacted<string> | undefined;
 }
 export type AttachmentSourceEnum = "SOURCE_UNSPECIFIED" | "DRIVE_FILE" | "UPLOADED_CONTENT";
 /** A reference to the data of a drive attachment. */

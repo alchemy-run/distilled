@@ -329,7 +329,7 @@ export interface CreateLlmAnalyticsProviderKeyRequest {
   project_id: string;
   provider?: LLMProviderEnum | (string & {}) | undefined;
   name?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Public HTTPS base URL of an OpenAI-compatible or System One API. For System One, end before /systemone. */
   base_url?: string | undefined;
   /** Model ID served by the System One endpoint. */
@@ -1300,7 +1300,7 @@ export interface LlmAnalyticsProviderKeysValidateCreateRequest {
   id: string;
   provider?: LLMProviderEnum | (string & {}) | undefined;
   name?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Public HTTPS base URL of an OpenAI-compatible or System One API. For System One, end before /systemone. */
   base_url?: string | undefined;
   /** Model ID served by the System One endpoint. */
@@ -1485,7 +1485,7 @@ export interface UpdateLlmAnalyticsProviderKeyRequest {
   id: string;
   provider?: LLMProviderEnum | (string & {}) | undefined;
   name?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Public HTTPS base URL of an OpenAI-compatible or System One API. For System One, end before /systemone. */
   base_url?: string | undefined;
   /** Model ID served by the System One endpoint. */
@@ -1503,7 +1503,7 @@ export interface UpdateLlmAnalyticsProviderKeysPartialRequest {
   id: string;
   provider?: LLMProviderEnum | (string & {}) | undefined;
   name?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Public HTTPS base URL of an OpenAI-compatible or System One API. For System One, end before /systemone. */
   base_url?: string | undefined;
   /** Model ID served by the System One endpoint. */

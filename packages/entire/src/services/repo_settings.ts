@@ -73,7 +73,7 @@ export interface SetRepoSecretRequest {
   repo_id: string;
   secretKey: string;
   /** The secret value to store (e.g. an Anthropic or OpenAI API key). Stored encrypted; never returned by any endpoint. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SetRepoSecretResponse {}
 export interface UpdateRepoPublicSharingRequest {

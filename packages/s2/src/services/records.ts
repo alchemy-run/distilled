@@ -45,10 +45,10 @@ export interface AppendRequest {
   /** Defines the interpretation of record data (header name, header value, and body) with the JSON content type. Use `raw` (default) for efficient transmission and storage of Unicode data -- storage will be in UTF-8. Use `base64` for safe transmission with efficient storage of binary data. */
   s2Format?: Format | (string & {}) | undefined;
   /** Encryption key material for append and read operations. Provide base64-encoded key when stream encryption is enabled. */
-  s2EncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  s2EncryptionKey?: Redacted.Redacted<string> | undefined;
   /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
   s2StreamConfig?: string | undefined;
-  fencing_token?: string | Redacted.Redacted<string> | null | undefined;
+  fencing_token?: Redacted.Redacted<string> | null | undefined;
   match_seq_num?: number | null | undefined;
   /** Batch of records to append atomically, which must contain at least one record, and no more than 1000. The total size of a batch of records may not exceed 1 MiB of metered bytes. */
   records: AppendRequestRecordsList;
@@ -101,7 +101,7 @@ export interface ReadRequest {
   /** Defines the interpretation of record data (header name, header value, and body) with the JSON content type. Use `raw` (default) for efficient transmission and storage of Unicode data -- storage will be in UTF-8. Use `base64` for safe transmission with efficient storage of binary data. */
   s2Format?: Format | (string & {}) | undefined;
   /** Encryption key material for append and read operations. Provide base64-encoded key when stream encryption is enabled. */
-  s2EncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  s2EncryptionKey?: Redacted.Redacted<string> | undefined;
   /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
   s2StreamConfig?: string | undefined;
   /** Resume an SSE read session from the `id` of the last delivered `batch` event (`seq_num,count,bytes`), continuing at `seq_num + 1` with remaining `count` and `bytes` bounds. Ignored for non-SSE reads. */

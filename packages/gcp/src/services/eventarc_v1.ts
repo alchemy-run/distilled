@@ -138,7 +138,7 @@ export interface ChannelConnection {
   /** Output only. The last-modified time. */
   updateTime?: string | undefined;
   /** Input only. Activation token for the channel. The token will be used during the creation of ChannelConnection to bind the channel with the provider project. This field will not be stored in the provider resource. */
-  activationToken?: string | Redacted.Redacted<string> | undefined;
+  activationToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Resource labels. */
   labels?: StringMap | undefined;
   /** Required. The name of the connected subscriber Channel. This is a weak reference to avoid cross project and cross accounts references. This must be in `projects/{project}/location/{location}/channels/{channel_id}` format. */
@@ -182,7 +182,7 @@ export type ChannelStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "ACTIVE" | "INA
 /** Represents a subscriber's intent to receive events from an event provider. Published events are delivered using the transport associated with the Channel resource. A channel is associated with exactly one event provider. */
 export interface Channel {
   /** Output only. The activation token for the channel. The token must be used by the provider to register the channel for publishing. */
-  activationToken?: string | Redacted.Redacted<string> | undefined;
+  activationToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Resource labels. */
   labels?: StringMap | undefined;
   /** Required. The resource name of the channel. Must be unique within the location on the project and must be in `projects/{project}/locations/{location}/channels/{channel_id}` format. */

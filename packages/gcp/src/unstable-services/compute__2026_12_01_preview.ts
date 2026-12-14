@@ -2520,7 +2520,7 @@ export interface AWSV4Signature {
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
   accessKey?: string | undefined;
   /** The identifier of an access key used for s3 bucket authentication. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The name of the cloud region of your origin. This is a free-form field with the name of the region your cloud uses to host your origin. For example, "us-east-1" for AWS or "us-ashburn-1" for OCI. */
   originRegion?: string | undefined;
 }
@@ -2747,7 +2747,7 @@ export interface BackendServiceIAP {
   /** OAuth2 client ID to use for the authentication flow. */
   oauth2ClientId?: string | undefined;
   /** OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** The information about the HTTP Cookie on which the hash function is based for load balancing policies that use a consistent hash. */
 export interface ConsistentHashLoadBalancerSettingsHttpCookie {
@@ -12314,9 +12314,9 @@ export interface SslCertificateAggregatedListWarning {
 /** Configuration and status of a self-managed SSL certificate. */
 export interface SslCertificateSelfManagedSslCertificate {
   /** A write-only private key in PEM format. Only insert requests will include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** A value read into memory from a write-only private key file whose contents have been encrypted using the appropriate HPKE key distributed by Google. The underlying plaintext MUST be a PEM format private key. For security, only insert requests include this field. Exactly one of privateKey or encryptedPemPrivateKey MUST be specified when creating a self-managed certificate. */
-  encryptedPemPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  encryptedPemPrivateKey?: Redacted.Redacted<string> | undefined;
   /** A local certificate file. The certificate must be in PEM format. The certificate chain must be no greater than 5 certs long. The chain must include at least one intermediate cert. */
   certificate?: string | undefined;
 }
@@ -12370,7 +12370,7 @@ export interface SslCertificate {
   /** [Output Only] Creation timestamp inRFC3339 text format. */
   creationTimestamp?: string | undefined;
   /** A value read into memory from a write-only private key file. The private key file must be in PEM format. For security, only insert requests include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** (Optional) Specifies the type of SSL certificate, either "SELF_MANAGED" or "MANAGED". If not specified, the certificate is self-managed and the fieldscertificate and private_key are used. */
   type?: SslCertificateTypeEnum | (string & {}) | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#sslCertificate for SSL certificates. */
@@ -15199,7 +15199,7 @@ export interface VpnTunnel {
   /** User specified list of PQC key exchange mechanisms (KEMs) to use for the phase 2 of the IKE protocol. */
   pqcPhase2?: VpnTunnelPqc | undefined;
   /** Shared secret used to set the secure session between the Cloud VPN gateway and the peer VPN gateway. */
-  sharedSecret?: string | Redacted.Redacted<string> | undefined;
+  sharedSecret?: Redacted.Redacted<string> | undefined;
 }
 export type VpnTunnelList_ = Array<VpnTunnel>;
 export type VpnTunnelsScopedListWarningCodeEnum =

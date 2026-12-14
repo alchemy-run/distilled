@@ -146,7 +146,7 @@ export interface ActiveDirectory {
   /** Required. Comma separated list of DNS server IP addresses for the Active Directory domain. */
   dns?: string | undefined;
   /** Required. Password of the Active Directory domain administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Labels for the active directory. */
   labels?: StringMap | undefined;
   /** Output only. The state of the AD. */
@@ -889,7 +889,7 @@ export interface CacheParameters {
   /** Optional. Indicates whether the cache volume has global file lock enabled. */
   enableGlobalFileLock?: boolean | undefined;
   /** Output only. Temporary passphrase generated to accept cluster peering command. */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** Output only. Copy-paste-able commands to be used on user's ONTAP to accept peering requests. */
   command?: string | undefined;
   /** Required. List of IC LIF addresses of the origin volume's ONTAP cluster. */
@@ -1084,7 +1084,7 @@ export interface TransferStats {
 /** HybridPeeringDetails contains details about the hybrid peering. */
 export interface HybridPeeringDetails {
   /** Output only. Temporary passphrase generated to accept cluster peering command. */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** Output only. Expiration time for the peering command to be executed on user's ONTAP. */
   commandExpiryTime?: string | undefined;
   /** Output only. Name of the user's local source vserver svm to be peered with the destination vserver svm. */

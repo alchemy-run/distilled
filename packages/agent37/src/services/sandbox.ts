@@ -93,9 +93,7 @@ export interface InstanceResourcesRequest {
 /** Your own key/value pairs. Stored, never interpreted. */
 export type CreateInstanceRequestMetadataMap = { [key: string]: string | undefined };
 /** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See Environment variables. */
-export type CreateInstanceRequestEnvMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type CreateInstanceRequestEnvMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export interface InstancePublicPortSpec {
   port: number;
   prefix?: string | undefined;
@@ -329,7 +327,7 @@ export interface SshKey {
 /** The login for the image's registry when it is private: `{ "username": "...", "password": "..." }` (on GHCR, a personal access token with `read:packages` as the password). The platform uses it once for the copy into private storage and does not store it, so a later `PATCH` that changes `image_ref` sends it again. Not accepted for `ghcr.io/agent37-platform/` images, which are public. */
 export interface TemplateRegistryAuth {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The command the instance runs, replacing the image's own `ENTRYPOINT` and `CMD`. Exactly what `docker run --entrypoint` does. An array of arguments, not a shell line: `["/bin/sh", "-c", "node server.js"]`. Omitted, the image decides, which is what you want for an image you built. Set it to run a stock image you did not build, like `node:24-slim`, whose own command opens a REPL and exits. Changing it publishes a new revision, so a pin freezes the command along with the image. */
 export type CreateTemplateRequestEntrypointList = Array<string>;
@@ -501,7 +499,7 @@ export interface DeleteWebhookResponse {
 /** Your key/value pairs, up to 4 KB serialized. The keys you send are merged into the stored object: a key it already has takes the new value, and the rest stay. `null` or `{}` clears the whole object. */
 export type EditInstanceRequestMetadataMap = { [key: string]: string | null | undefined };
 export type EditInstanceRequestEnvMap = {
-  [key: string]: string | Redacted.Redacted<string> | null | undefined;
+  [key: string]: Redacted.Redacted<string> | null | undefined;
 };
 export interface EditInstanceRequest {
   /** The instance id, returned when you create an instance. */
@@ -1121,7 +1119,7 @@ export interface StartInstanceRequest {
 }
 /** Build secrets, `{ "<id>": "<value>" }`. Each id (1 to 64 letters, digits, `_`, `.` or `-`, starting with a letter or `_`) is mounted for `RUN --mount=type=secret,id=<id>` steps at `/run/secrets/<id>` during that step only and never written into the image. Up to 32 entries, 256 KB in total. */
 export type StartTemplateBuildRequestSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type TemplateBuildRegistryAuth = TemplateRegistryAuth;
 /** Registry logins for `FROM`, keyed by host: `{ "registry.acme.com": { "username": "...", "password": "..." } }`. Up to 8 registries. */

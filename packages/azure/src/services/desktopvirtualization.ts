@@ -1083,7 +1083,7 @@ export interface RegistrationInfo {
   /** Expiration time of registration token. */
   expirationTime?: string | undefined;
   /** The registration token base64 encoded string. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The type of resetting the token. */
   registrationTokenOperation?: RegistrationTokenOperation | (string & {}) | undefined;
 }
@@ -1737,7 +1737,7 @@ export interface HostPoolPropertiesInput {
   /** ClientId for the registered Relying Party used to issue WVD SSO certificates. */
   ssoClientId?: string | undefined;
   /** Path to Azure KeyVault storing the secret used for communication to ADFS. */
-  ssoClientSecretKeyVaultPath?: string | Redacted.Redacted<string> | undefined;
+  ssoClientSecretKeyVaultPath?: Redacted.Redacted<string> | undefined;
   /** The type of single sign on Secret Type. */
   ssoSecretType?: SSOSecretType | (string & {}) | undefined;
   /** The type of preferred application group type, default to Desktop Application Group */
@@ -3078,7 +3078,7 @@ export interface HostPoolPatchProperties {
   /** ClientId for the registered Relying Party used to issue WVD SSO certificates. */
   ssoClientId?: string | undefined;
   /** Path to Azure KeyVault storing the secret used for communication to ADFS. */
-  ssoClientSecretKeyVaultPath?: string | Redacted.Redacted<string> | undefined;
+  ssoClientSecretKeyVaultPath?: Redacted.Redacted<string> | undefined;
   /** The type of single sign on Secret Type. */
   ssoSecretType?: SSOSecretType | (string & {}) | undefined;
   /** The type of preferred application group type, default to Desktop Application Group */

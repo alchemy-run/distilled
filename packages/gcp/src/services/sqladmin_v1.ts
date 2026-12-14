@@ -221,7 +221,7 @@ export interface ImportContextTdeImportOptions {
   /** Required. Certificate name. Applicable only for SQL Server instances. */
   name?: string | undefined;
   /** Required. Password that encrypts the private key. */
-  privateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
   certificatePath?: string | undefined;
   /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
@@ -247,7 +247,7 @@ export interface ImportContextBakImportOptionsEncryptionOptions {
   /** Optional. Whether the imported file remains encrypted. */
   keepEncrypted?: boolean | undefined;
   /** Password that encrypts the private key */
-  pvkPassword?: string | Redacted.Redacted<string> | undefined;
+  pvkPassword?: Redacted.Redacted<string> | undefined;
   /** Path to the Certificate Private Key (.pvk) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
   pvkPath?: string | undefined;
 }
@@ -498,7 +498,7 @@ export interface ExportContextSqlExportOptions {
 export type ExportContextFileTypeEnum = "SQL_FILE_TYPE_UNSPECIFIED" | "SQL" | "CSV" | "BAK" | "TDE";
 export interface ExportContextTdeExportOptions {
   /** Required. Password that encrypts the private key. */
-  privateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Certificate name. Applicable only for SQL Server instances. */
   name?: string | undefined;
   /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have write access to the bucket. Applicable only for SQL Server instances. */
@@ -1018,7 +1018,7 @@ export interface MySqlReplicaConfiguration {
   /** This is always `sql#mysqlReplicaConfiguration`. */
   kind?: string | undefined;
   /** The password for the replication connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path to a SQL dump file in Google Cloud Storage from which the replica instance is to be created. The URI is in the form gs://bucketName/fileName. Compressed gzip files (.gz) are also supported. Dumps have the binlog co-ordinates from which replication begins. This can be accomplished by setting --master-data to 1 when using mysqldump. */
   dumpFilePath?: string | undefined;
   /** Interval in milliseconds between replication heartbeats. */
@@ -1755,7 +1755,7 @@ export interface OnPremisesConfiguration {
   /** The host and port of the on-premises instance in host:port format */
   hostPort?: string | undefined;
   /** The password for connecting to on-premises instance. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface DatabaseInstanceFailoverReplica {
   /** The name of the failover replica. If specified at instance creation, a failover replica is created for the instance. The name doesn't include the project ID. */
@@ -1836,7 +1836,7 @@ export interface DatabaseInstance {
   /** Output only. The link to service attachment of PSC instance. */
   pscServiceAttachmentLink?: string | undefined;
   /** Initial root password. Use only on creation. You must set root passwords before you can connect to PostgreSQL instances. */
-  rootPassword?: string | Redacted.Redacted<string> | undefined;
+  rootPassword?: Redacted.Redacted<string> | undefined;
   /** The current software version on the instance. */
   maintenanceVersion?: string | undefined;
   /** The number of read pool nodes in a read pool. */
@@ -2108,7 +2108,7 @@ export interface SslCertsCreateEphemeralRequest {
   /** PEM encoded public key to include in the signed certificate. */
   public_key?: string | undefined;
   /** Access token to include in the signed certificate. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateEphemeralSslCertsRequest extends SslCertsCreateEphemeralRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2225,7 +2225,7 @@ export interface DemoteMasterMySqlReplicaConfiguration {
   /** This is always `sql#demoteMasterMysqlReplicaConfiguration`. */
   kind?: string | undefined;
   /** The password for the replication connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. The format of the replica's private key can be either PKCS #1 or PKCS #8. */
   clientKey?: string | undefined;
   /** PEM representation of the trusted CA's x509 certificate. */
@@ -2417,7 +2417,7 @@ export interface GenerateEphemeralCertRequest {
   /** Optional. If set, it will contain the cert valid duration. */
   validDuration?: string | undefined;
   /** Optional. Access token to include in the signed certificate. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Optional. Optional snapshot read timestamp to trade freshness for performance. */
   readTime?: string | undefined;
 }
@@ -2767,7 +2767,7 @@ export interface User {
   /** Optional. The server roles for the SQL Server login. */
   serverRoles?: StringList | undefined;
   /** The password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The full email for an IAM user. For normal database users, this will not be filled. Only applicable to MySQL database users. */
   iamEmail?: string | undefined;
   /** Indicates if a group is active or inactive for IAM database authentication. */

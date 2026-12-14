@@ -45,7 +45,7 @@ export interface CreatePipeNodeRequest {
   /** Use it to store a more detailed explanation of the node. */
   description?: string | undefined;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Optional. Available options are {`standard` (default), `materialized`, `endpoint`}. Use `materialized` to create a Materialized View from your new node. */
   type?: string | undefined;
   /** Required with `type=materialized`. Specifies the name of the destination Data Source where the Materialized View schema is defined. */
@@ -86,7 +86,7 @@ export type DeletePipeNodeResponse = DeletePipeNodeResponseBodyMap;
 export interface ExplainPipeRequest {
   pipe: string;
   /** Auth token. Ensure it has the `PIPE:READ` and the proper `DATASOURCE:READ` scopes on it. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The name or id of the pipe. */
   pipe_name?: string | undefined;
   /** Optional. The name or id of the node to explain. If not provided, the most relevant node of the pipe will be used. */
@@ -100,7 +100,7 @@ export interface ExplainPipeNodeRequest {
   pipe: string;
   node: string;
   /** Auth token. Ensure it has the `PIPE:READ` and the proper `DATASOURCE:READ` scopes on it. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The name or id of the pipe. */
   pipe_name?: string | undefined;
   /** Optional. The name or id of the node to explain. If not provided, the most relevant node of the pipe will be used. */
@@ -167,7 +167,7 @@ export interface UpdatePipeRequest {
   /** new Markdown description for the pipe */
   description?: string | undefined;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type UpdatePipeResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdatePipeResponse = UpdatePipeResponseBodyMap;
@@ -178,7 +178,7 @@ export interface UpdatePipeByFileNameRequest {
   /** new Markdown description for the pipe */
   description?: string | undefined;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type UpdatePipeByFileNameResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdatePipeByFileNameResponse = UpdatePipeByFileNameResponseBodyMap;
@@ -190,7 +190,7 @@ export interface UpdatePipeNodeRequest {
   /** new description for the node */
   description?: string | undefined;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type UpdatePipeNodeResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdatePipeNodeResponse = UpdatePipeNodeResponseBodyMap;

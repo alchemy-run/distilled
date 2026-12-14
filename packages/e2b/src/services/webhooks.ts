@@ -32,7 +32,7 @@ export interface CreateWebhookRequest {
   events: CreateWebhookRequestEventsList;
   enabled?: boolean | undefined;
   /** Secret used to sign the webhook payloads */
-  signatureSecret: string | Redacted.Redacted<string>;
+  signatureSecret: Redacted.Redacted<string>;
 }
 export type WebhookCreationEventsList = Array<string>;
 /** Webhook creation response */
@@ -194,7 +194,7 @@ export interface UpdateWebhookRequest {
   url?: string | undefined;
   events?: UpdateWebhookRequestEventsList | undefined;
   /** Secret used to sign the webhook payloads */
-  signatureSecret?: string | Redacted.Redacted<string> | undefined;
+  signatureSecret?: Redacted.Redacted<string> | undefined;
 }
 export type CreateWebhookError = E2BOpError;
 /** Register events webhook. */

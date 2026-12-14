@@ -434,7 +434,7 @@ export interface SmtpMsa {
   /** The port of the SMTP service. Required. */
   port?: number | undefined;
   /** The password that will be used for authentication with the SMTP service. This is a write-only field that can be specified in requests to create or update SendAs settings; it is never populated in responses. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The protocol that will be used to secure communication with the SMTP service. Required. */
   securityMode?: SmtpMsaSecurityModeEnum | (string & {}) | undefined;
   /** The username that will be used for authentication with the SMTP service. This is a write-only field that can be specified in requests to create or update SendAs settings; it is never populated in responses. */
@@ -791,7 +791,7 @@ export interface SmimeInfo {
   /** PEM formatted X509 concatenated certificate string (standard base64 encoding). Format used for returning key, which includes public key as well as certificate chain (not private key). */
   pem?: string | undefined;
   /** Encrypted key password, when key is encrypted. */
-  encryptedKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Whether this SmimeInfo is the default one for this user's send-as address. */
   isDefault?: boolean | undefined;
   /** The S/MIME certificate issuer's common name. */

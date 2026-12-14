@@ -106,7 +106,7 @@ export type StringList = Array<string>;
 export interface CreateRabbitMQServerlessUserRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   MaxConnections?: number | undefined;
@@ -732,7 +732,7 @@ export interface ModifyRabbitMQServerlessQueueResponse {
 export interface ModifyRabbitMQServerlessUserRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   MaxConnections?: number | undefined;

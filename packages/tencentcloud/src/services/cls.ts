@@ -140,7 +140,7 @@ export interface KafkaProtocolInfo {
   Protocol?: string | undefined;
   Mechanism?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EnableClientCertificate?: number | undefined;
   EnableServerCertificate?: number | undefined;
   CACertificateId?: string | undefined;
@@ -628,22 +628,22 @@ export interface CreateConfigExtraResponse {
 }
 export interface ConsoleAccount {
   UserName: string | null;
-  Password: string | Redacted.Redacted<string> | null;
+  Password: Redacted.Redacted<string> | null;
   SecretId?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   Email?: string | null | undefined;
   RoleArn?: string | undefined;
 }
 export type ConsoleAccountList = Array<ConsoleAccount>;
 export interface AnonymousLoginInfo {
   SecretId?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   RoleArn?: string | undefined;
 }
 export interface AuthRoleInfo {
   RoleName: string;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   RoleArn?: string | undefined;
 }
 export type AuthRoleInfoList = Array<AuthRoleInfo>;
@@ -830,7 +830,7 @@ export interface DataTransformSqlDataSource {
   InstanceId: string;
   User: string;
   AliasName: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export type DataTransformSqlDataSourceList = Array<DataTransformSqlDataSource>;
 export interface EnvInfo {
@@ -943,7 +943,7 @@ export interface EsInfo {
   Port?: number | undefined;
   VpcId?: string | undefined;
   VirtualGatewayType?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export interface EsImportInfo {
   Type: number;
@@ -1310,8 +1310,8 @@ export interface CreateRecordingRuleYamlTaskResponse {
 }
 export interface RemoteWriteAuthInfo {
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateRemoteWriteTaskRequest {
   TopicId: string;
@@ -1391,8 +1391,8 @@ export interface CreateS3RechargeRequest {
   Name: string;
   Bucket: string;
   S3Region: string;
-  AccessKeyId: string | Redacted.Redacted<string>;
-  SecretAccessKey: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
+  SecretAccessKey: Redacted.Redacted<string>;
   LogType: string;
   Endpoint?: string | undefined;
   Prefix?: string | undefined;
@@ -1528,7 +1528,7 @@ export interface CreateShipperResponse {
 export interface NetInfo {
   Host: string;
   Port: number;
-  Token: string | Redacted.Redacted<string>;
+  Token: Redacted.Redacted<string>;
   NetType: number;
   VpcId?: string | undefined;
   VirtualGatewayType?: number | undefined;
@@ -4602,8 +4602,8 @@ export interface ModifyS3RechargeRequest {
   Enable?: number | undefined;
   Bucket?: string | undefined;
   S3Region?: string | undefined;
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
-  SecretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
+  SecretAccessKey?: Redacted.Redacted<string> | undefined;
   Endpoint?: string | undefined;
   LogType?: string | undefined;
   Prefix?: string | undefined;
@@ -4937,8 +4937,8 @@ export interface SearchS3RechargeInfoRequest {
   Name: string;
   Bucket: string;
   S3Region: string;
-  AccessKeyId: string | Redacted.Redacted<string>;
-  SecretAccessKey: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
+  SecretAccessKey: Redacted.Redacted<string>;
   Endpoint?: string | undefined;
   Prefix?: string | undefined;
   Compress?: string | undefined;

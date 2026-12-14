@@ -2225,7 +2225,7 @@ export interface ResumeVmResponse {
   resumeUs: string;
 }
 export interface RevokeOrgInviteRequest {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RevokeOrgInviteResponse {}
 export interface RevokeTokenRequest {
@@ -2478,7 +2478,7 @@ export interface SetVarRequest {
   org?: string | undefined;
   kind?: string | undefined;
   name?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   domains?: StringList | undefined;
   replaceIn?: StringList | undefined;

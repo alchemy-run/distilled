@@ -81,7 +81,7 @@ export interface BotPropertiesInput {
   /** The Application Insights key */
   developerAppInsightKey?: string | undefined;
   /** The Application Insights Api Key */
-  developerAppInsightsApiKey?: string | Redacted.Redacted<string> | undefined;
+  developerAppInsightsApiKey?: Redacted.Redacted<string> | undefined;
   /** The Application Insights App Id */
   developerAppInsightsApplicationId?: string | undefined;
   /** Collection of LUIS App Ids */
@@ -107,9 +107,9 @@ export interface BotPropertiesInput {
   /** The hint to browser (e.g. protocol handler) on how to open the bot for authoring */
   openWithHint?: string | undefined;
   /** The hint (e.g. keyVault secret resourceId) on how to fetch the app secret */
-  appPasswordHint?: string | Redacted.Redacted<string> | undefined;
+  appPasswordHint?: Redacted.Redacted<string> | undefined;
   /** Publishing credentials of the resource */
-  publishingCredentials?: string | Redacted.Redacted<string> | undefined;
+  publishingCredentials?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateBotRequest {
   /** Azure Subscription ID. */
@@ -322,7 +322,7 @@ export interface ConnectionSettingPropertiesInput {
   /** Client Id associated with the Connection Setting. */
   clientId?: string | undefined;
   /** Client Secret associated with the Connection Setting */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Scopes associated with the Connection Setting */
   scopes?: string | undefined;
   /** Service Provider Id associated with the Connection Setting */
@@ -456,7 +456,7 @@ export interface FacebookPage {
   /** Page id */
   id: string;
   /** Facebook application access token. Value only returned through POST to the action Channel List API, otherwise empty. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The list of Facebook pages */
 export type FacebookChannelPropertiesInputPagesList = Array<FacebookPage>;
@@ -467,7 +467,7 @@ export interface FacebookChannelPropertiesInput {
   /** Facebook application id */
   appId: string;
   /** Facebook application secret. Value only returned through POST to the action Channel List API, otherwise empty. */
-  appSecret?: string | Redacted.Redacted<string> | undefined;
+  appSecret?: Redacted.Redacted<string> | undefined;
   /** Whether this channel is enabled for the bot */
   isEnabled: boolean;
 }
@@ -493,7 +493,7 @@ export interface EmailChannelProperties {
   /** Email channel auth method. 0 Password (Default); 1 Graph. */
   authMethod?: EmailChannelAuthMethod | (number & {}) | undefined;
   /** The password for the email address. Value only returned through POST to the action Channel List API, otherwise empty. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The magic code for setting up the modern authentication. */
   magicCode?: string | undefined;
   /** Whether this channel is enabled for the bot */
@@ -592,7 +592,7 @@ export interface KikChannelProperties {
   /** The Kik user name */
   userName: string;
   /** Kik API key. Value only returned through POST to the action Channel List API, otherwise empty. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Whether this channel is validated for the bot */
   isValidated?: boolean | undefined;
   /** Whether this channel is enabled for the bot */
@@ -695,7 +695,7 @@ export type TelegramChannelInputChannelName = "TelegramChannel";
 /** The parameters to provide for the Telegram channel. */
 export interface TelegramChannelProperties {
   /** The Telegram access token. Value only returned through POST to the action Channel List API, otherwise empty. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** Whether this channel is validated for the bot */
   isValidated?: boolean | undefined;
   /** Whether this channel is enabled for the bot */
@@ -721,7 +721,7 @@ export interface SmsChannelProperties {
   /** The Sms account SID. Value only returned through POST to the action Channel List API, otherwise empty. */
   accountSID: string;
   /** The Sms auth token. Value only returned through POST to the action Channel List API, otherwise empty. */
-  authToken?: string | Redacted.Redacted<string> | undefined;
+  authToken?: Redacted.Redacted<string> | undefined;
   /** Whether this channel is validated for the bot */
   isValidated?: boolean | undefined;
   /** Whether this channel is enabled for the bot */
@@ -745,9 +745,9 @@ export interface SlackChannelPropertiesInput {
   /** The Slack client id */
   clientId?: string | undefined;
   /** The Slack client secret. Value only returned through POST to the action Channel List API, otherwise empty. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The Slack verification token. Value only returned through POST to the action Channel List API, otherwise empty. */
-  verificationToken?: string | Redacted.Redacted<string> | undefined;
+  verificationToken?: Redacted.Redacted<string> | undefined;
   /** The Slack permission scopes. */
   scopes?: string | undefined;
   /** The Slack landing page Url */
@@ -755,7 +755,7 @@ export interface SlackChannelPropertiesInput {
   /** Whether to register the settings before OAuth validation is performed. Recommended to True. */
   registerBeforeOAuthFlow?: boolean | undefined;
   /** The Slack signing secret. */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Whether this channel is enabled for the bot */
   isEnabled: boolean;
 }
@@ -775,9 +775,9 @@ export type LineChannelInputChannelName = "LineChannel";
 /** The properties corresponding to a line channel registration */
 export interface LineRegistrationInput {
   /** Secret for the line channel registration */
-  channelSecret?: string | Redacted.Redacted<string> | undefined;
+  channelSecret?: Redacted.Redacted<string> | undefined;
   /** Access token for the line channel registration */
-  channelAccessToken?: string | Redacted.Redacted<string> | undefined;
+  channelAccessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The list of line channel registrations */
 export type LineChannelPropertiesInputLineRegistrationsList = Array<LineRegistrationInput>;
@@ -806,7 +806,7 @@ export interface DirectLineSpeechChannelProperties {
   /** The cognitive service region with this channel registration. */
   cognitiveServiceRegion?: string | null | undefined;
   /** The cognitive service subscription key to use with this channel registration. */
-  cognitiveServiceSubscriptionKey?: string | Redacted.Redacted<string> | null | undefined;
+  cognitiveServiceSubscriptionKey?: Redacted.Redacted<string> | null | undefined;
   /** Whether this channel is enabled or not. */
   isEnabled?: boolean | undefined;
   /** Custom speech model id (optional). */
@@ -849,7 +849,7 @@ export interface TelephonyPhoneNumbers {
   /** The endpoint of ACS. */
   acsEndpoint?: string | null | undefined;
   /** The secret of ACS. */
-  acsSecret?: string | Redacted.Redacted<string> | null | undefined;
+  acsSecret?: Redacted.Redacted<string> | null | undefined;
   /** The resource id of ACS. */
   acsResourceId?: string | null | undefined;
   /** The subscription key of cognitive service. */

@@ -200,7 +200,7 @@ export interface RefreshTokenParams {
   /** The Authorization flow */
   grant_type: RefreshTokenParamsGrantType;
   /** The refresh token generated in the Authorization Code flow */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 /** The Assertion flow grant type */
 export type AssertionTokenParamsGrantType = "urn:ietf:params:oauth:grant-type:jwt-bearer";

@@ -48,8 +48,8 @@ export interface COSOptions {
 export interface S3Options {
   EndPoint: string;
   Bucket: string;
-  AccessKeyId: string | Redacted.Redacted<string>;
-  SecretAccessKey: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
+  SecretAccessKey: Redacted.Redacted<string>;
 }
 export interface BackUpAndroidInstanceToStorageRequest {
   AndroidInstanceId: string;
@@ -939,7 +939,7 @@ export interface RenewAndroidInstanceMCPTokenResponse {
   RequestId?: string | undefined;
 }
 export interface RenewAndroidInstancesAccessTokenRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   ExpirationDuration?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

@@ -278,7 +278,7 @@ export interface UserPassword {
   /** The database username. */
   user?: string | undefined;
   /** The initial password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface GoogleTypeTimeOfDay {
@@ -1046,7 +1046,7 @@ export interface User {
   /** Input only. If the user already exists and it has additional roles, keep them granted. */
   keepExtraRoles?: boolean | undefined;
   /** Input only. Password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Type of this user. */
   userType?: UserUserTypeEnum | (string & {}) | undefined;
   /** Output only. Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}. */
@@ -1151,7 +1151,7 @@ export interface ExecuteSqlRequest {
   /** Database user to execute the SQL as, as `SELECT current_user` reports it. */
   user?: string | undefined;
   /** Optional. The database native user's password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. SQL to execute. Any valid statement is permitted, including DDL, DML, and DQL. */
   sqlStatement?: string | undefined;
   /** Optional. Validate the statement's syntax and semantics without executing it. */

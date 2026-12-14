@@ -83,7 +83,7 @@ export interface EnvironmentVariable {
   /** The value of the environment variable. */
   value?: string | undefined;
   /** The value of the secure environment variable. */
-  secureValue?: string | Redacted.Redacted<string> | undefined;
+  secureValue?: Redacted.Redacted<string> | undefined;
   /** The reference of the secure environment variable. */
   secureValueReference?: string | undefined;
 }
@@ -302,9 +302,9 @@ export interface ImageRegistryCredential {
   /** The username for the private registry. */
   username?: string | undefined;
   /** The password for the private registry. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The reference for the private registry password. */
-  passwordReference?: string | Redacted.Redacted<string> | undefined;
+  passwordReference?: Redacted.Redacted<string> | undefined;
   /** The identity for the private registry. */
   identity?: string | undefined;
   /** The identity URL for the private registry. */
@@ -362,14 +362,14 @@ export interface AzureFileVolume {
   /** The name of the storage account that contains the Azure File share. */
   storageAccountName: string;
   /** The storage account access key used to access the Azure File share. */
-  storageAccountKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountKey?: Redacted.Redacted<string> | undefined;
   /** The reference to the storage account access key used to access the Azure File share. */
   storageAccountKeyReference?: string | undefined;
   /** The client id of the user-assigned managed identity that has access to the Azure File share. */
   userManagedIdentityClientId?: string | undefined;
 }
 /** Defines files for a secret volume. Dictionary keys are file names and values are Base64-encoded secret data used as file contents. The values are sensitive, and the service does not return the contents of this property in GET responses. */
-export type VolumeSecretMap = { [key: string]: string | Redacted.Redacted<string> | undefined };
+export type VolumeSecretMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Defines files for a secret reference volume. Dictionary keys are file names and values identify entries in the container group's secretReferences collection. This property contains reference names rather than secret values. */
 export type VolumeSecretReferenceMap = { [key: string]: string | undefined };
 /** Represents a volume that is populated with the contents of a git repository */
@@ -407,13 +407,13 @@ export interface LogAnalytics {
   /** The workspace id for log analytics */
   workspaceId: string;
   /** The workspace key for log analytics */
-  workspaceKey: string | Redacted.Redacted<string>;
+  workspaceKey: Redacted.Redacted<string>;
   /** The log type to be used. */
   logType?: LogAnalyticsLogType | (string & {}) | undefined;
   /** Metadata for log analytics. */
   metadata?: LogAnalyticsMetadataMap | undefined;
   /** The workspace resource id for log analytics */
-  workspaceResourceId?: string | Redacted.Redacted<string> | undefined;
+  workspaceResourceId?: Redacted.Redacted<string> | undefined;
 }
 /** Container group diagnostic information. */
 export interface ContainerGroupDiagnostics {

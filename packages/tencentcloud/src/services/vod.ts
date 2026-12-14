@@ -597,7 +597,7 @@ export interface CreateAigcQuotaRequest {
   SubAppId: number;
   QuotaType: string;
   QuotaLimit: number;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   QuotaPeriod?: string | undefined;
   ResetDay?: number | undefined;
   ModelQuotaSwitch?: string | undefined;
@@ -2005,7 +2005,7 @@ export interface DeleteAigcAdvancedCustomElementResponse {
 }
 export interface DeleteAigcApiTokenRequest {
   SubAppId: number;
-  ApiToken: string | Redacted.Redacted<string>;
+  ApiToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2015,7 +2015,7 @@ export interface DeleteAigcApiTokenResponse {
 export interface DeleteAigcQuotaRequest {
   SubAppId: number;
   QuotaType: string;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2428,7 +2428,7 @@ export interface DescribeAigcFaceInfoAsyncResponse {
 export interface DescribeAigcQuotasRequest {
   SubAppId: number;
   QuotaType: string;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   Limit?: number | undefined;
   Offset?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -2462,7 +2462,7 @@ export interface DescribeAigcUsageDataRequest {
   EndTime: string;
   AigcType: string;
   SubAppId?: number | undefined;
-  APIKey?: string | Redacted.Redacted<string> | undefined;
+  APIKey?: Redacted.Redacted<string> | undefined;
   APIKeys?: StringList | undefined;
   ScrollToken?: string | undefined;
   PageSize?: number | undefined;
@@ -2892,7 +2892,7 @@ export interface DescribeDrmKeyProviderInfoRequest {
 export interface SDMCDrmKeyProviderInfo {
   Uid: string;
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   FairPlayCertificateUrl: string;
 }
 export interface DescribeDrmKeyProviderInfoResponse {
@@ -6392,7 +6392,7 @@ export interface ModifyAigcQuotaRequest {
   SubAppId: number;
   QuotaType: string;
   QuotaLimit: number;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   QuotaPeriod?: string | undefined;
   ResetDay?: number | undefined;
   ModelQuotaSwitch?: string | undefined;
@@ -7730,7 +7730,7 @@ export interface TextToSpeechSyncResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateAigcApiTokenRequest {
-  ApiToken: string | Redacted.Redacted<string>;
+  ApiToken: Redacted.Redacted<string>;
   SubAppId: number;
   ActionType?: string | undefined;
   ExtInfo?: string | undefined;

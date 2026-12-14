@@ -428,11 +428,6 @@ export interface EmittedMember {
   readonly traits: Record<string, any>;
   /** A binary upload's body: see {@link rawUploadBody}. */
   readonly rawUpload?: boolean;
-  /**
-   * The member's shape is reachable from a request. `false` only for shapes
-   * that responses and errors alone reach.
-   */
-  readonly requestSide?: boolean;
 }
 
 /**
@@ -1086,7 +1081,6 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             )) ||
           (DEFAULT_TRAIT in traits && ownerId !== undefined && !requestReachable.has(ownerId)),
         binding,
-        requestSide: ownerId === undefined || requestReachable.has(ownerId),
         rawUpload:
           binding === "rawBody" &&
           base.target === "smithy.api#Blob" &&
@@ -1201,24 +1195,33 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     tsRefFn: (target: string) => string,
   ): string | undefined =>
     (binaryBody(info) ? "BinaryStream" : rawUploadBody(info) ? "RawBody" : undefined) ??
-    responseSecretTsType(info, tsRefFn) ??
+    secretTsType(info, tsRefFn) ??
     spec.memberTsType?.(info, tsRefFn) ??
     (spec.extraBindings ?? []).find((b) => b.binding === info.binding && b.tsType !== undefined)
       ?.tsType;
 
   /**
-   * A secret only a response carries is always `Redacted`: the protocol wraps
-   * it while decoding (core `sensitive.ts`), so it never arrives as a plain
-   * string. A request may still pass a plain string; the SDK's own
-   * `memberTsType` types those.
+   * A secret is `Redacted`, in a request and in a response alike: the caller
+   * wraps what it sends (the protocol unwraps it for the wire), and the
+   * protocol wraps what it decodes (core `sensitive.ts`). That covers the
+   * values core redacts: strings, enums and untyped values. A secret whose
+   * shape is a structure, a list or a number keeps its own type.
    */
-  const responseSecretTsType = (
+  const secretTsType = (
     info: EmittedMember,
     tsRefFn: (target: string) => string,
   ): string | undefined =>
-    SENSITIVE_TRAIT in info.traits && info.requestSide === false
+    SENSITIVE_TRAIT in info.traits && redactable(info.target)
       ? `Redacted.Redacted<${tsRefFn(info.target)}>${info.nullable ? " | null" : ""}`
       : undefined;
+
+  /** A value core's `sensitive.ts` wraps in `Redacted`. */
+  const redactable = (rawTarget: string): boolean => {
+    const target = canon(rawTarget);
+    if (target === "smithy.api#String" || target === "smithy.api#Document") return true;
+    const type = (shapes[target] as { type?: string } | undefined)?.type;
+    return type === "string" || type === "enum" || type === "document";
+  };
 
   const memberExpr = (info: EmittedMember, selfIdx: number): string => {
     const binary = binaryBody(info);
@@ -1583,7 +1586,6 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         nullable: spec.nullableTrait !== undefined && spec.nullableTrait in traits,
         doc: undefined,
         traits,
-        requestSide: requestReachable.has(id),
       };
       const elemType =
         memberTsTypeOf(member, tsRef) ??
@@ -2257,8 +2259,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
 };
 
 /**
- * A module that names `Redacted` (a response secret, see
- * `responseSecretTsType`) imports it, whether or not the SDK's own
+ * A module that names `Redacted` (a secret, see `secretTsType`) imports it, whether or not the SDK's own
  * `postProcess` adds the import.
  */
 const withRedactedImport = (code: string): string => {

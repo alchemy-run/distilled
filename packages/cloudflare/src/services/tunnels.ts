@@ -686,7 +686,7 @@ export interface CreateTunnelRequest {
   /** A user-friendly name for a tunnel. */
   name: string;
   /** Sets the password required to run a locally-managed tunnel. Must be at least 32 bytes and encoded as a base64 string. */
-  tunnelSecret?: string | Redacted.Redacted<string> | undefined;
+  tunnelSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel on the Zero Trust dashboard. */
 export type ConfigSrc = "local" | "cloudflare";
@@ -883,7 +883,7 @@ export interface EditTunnelRequest {
   /** A user-friendly name for a tunnel. */
   name?: string | undefined;
   /** Sets the password required to run a locally-managed tunnel. Must be at least 32 bytes and encoded as a base64 string. */
-  tunnelSecret?: string | Redacted.Redacted<string> | undefined;
+  tunnelSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface EditTunnelResponse {
   /** Cloudflare account ID */

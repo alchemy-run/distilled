@@ -296,11 +296,11 @@ export type SqlImageSku = "Developer" | "Express" | "Standard" | "Enterprise" | 
 /** Domain credentials for setting up Windows Server Failover Cluster for SQL availability group. */
 export interface WsfcDomainCredentials {
   /** Cluster bootstrap account password. */
-  clusterBootstrapAccountPassword?: string | Redacted.Redacted<string> | undefined;
+  clusterBootstrapAccountPassword?: Redacted.Redacted<string> | undefined;
   /** Cluster operator account password. */
-  clusterOperatorAccountPassword?: string | Redacted.Redacted<string> | undefined;
+  clusterOperatorAccountPassword?: Redacted.Redacted<string> | undefined;
   /** SQL service account password. */
-  sqlServiceAccountPassword?: string | Redacted.Redacted<string> | undefined;
+  sqlServiceAccountPassword?: Redacted.Redacted<string> | undefined;
 }
 /** Day of week to apply the patch on. */
 export type DayOfWeek =
@@ -354,9 +354,9 @@ export interface AutoBackupSettings {
   /** Storage container name where backup will be taken to. */
   storageContainerName?: string | undefined;
   /** Storage account key where backup will be taken to. */
-  storageAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccessKey?: Redacted.Redacted<string> | undefined;
   /** Password for encryption on backup. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Include or exclude system databases from auto backup. */
   backupSystemDbs?: boolean | undefined;
   /** Backup schedule type. */
@@ -383,7 +383,7 @@ export interface KeyVaultCredentialSettings {
   /** Service principal name to access key vault. */
   servicePrincipalName?: string | undefined;
   /** Service principal name secret to access key vault. */
-  servicePrincipalSecret?: string | Redacted.Redacted<string> | undefined;
+  servicePrincipalSecret?: Redacted.Redacted<string> | undefined;
 }
 /** SQL Server connectivity option. */
 export type ConnectivityType = "LOCAL" | "PRIVATE" | "PUBLIC";
@@ -396,7 +396,7 @@ export interface SqlConnectivityUpdateSettings {
   /** SQL Server sysadmin login to create. */
   sqlAuthUpdateUserName?: string | undefined;
   /** SQL Server sysadmin login password. */
-  sqlAuthUpdatePassword?: string | Redacted.Redacted<string> | undefined;
+  sqlAuthUpdatePassword?: Redacted.Redacted<string> | undefined;
 }
 /** SQL Server workload type. */
 export type SqlWorkloadType = "GENERAL" | "OLTP" | "DW";

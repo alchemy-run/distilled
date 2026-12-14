@@ -750,7 +750,7 @@ export interface GoogleChromeManagementVersionsV1CrowdStrikeXdrConfig {
   /** Required. Host to identify the customer specific server to receive the events. Must be at most 256 characters. */
   host?: string | undefined;
   /** Required. Input only. API key to use on the ingestion API. Must be at most 256 characters. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Required. The XDR settings for the CrowdStrike XDR config. */
   xdrSettings?: GoogleChromeManagementVersionsV1XdrSettings | undefined;
 }
@@ -843,7 +843,7 @@ export interface GoogleChromeManagementVersionsV1GoogleSecOpsConfig {
   /** Required. The reporting settings for the Google SecOps config. */
   reportingSettings?: GoogleChromeManagementVersionsV1ReportingSettings | undefined;
   /** Required. Input only. API key to use on the ingestion API. Must be 39 characters. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Required. Host of ingestion API endpoint. Allows customer to upload events to servers in specific geographical regions. Existing configs that don't have this setting default to US. Must be at most 256 characters. */
   host?: string | undefined;
 }
@@ -854,14 +854,14 @@ export interface GoogleChromeManagementVersionsV1CrowdStrikeConfig {
   /** Required. The reporting settings for the CrowdStrike config. */
   reportingSettings?: GoogleChromeManagementVersionsV1ReportingSettings | undefined;
   /** Required. Input only. API key to use on the ingestion API. Must be at most 50 characters. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Palo Alto Networks connector config. */
 export interface GoogleChromeManagementVersionsV1PaloAltoNetworksConfig {
   /** Required. Host to identify the customer specific server to receive the events. Must be at most 256 characters. */
   host?: string | undefined;
   /** Required. Input only. API key to use on the ingestion API. Must be at most 256 characters. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Required. The reporting settings for the Palo Alto Networks config. */
   reportingSettings?: GoogleChromeManagementVersionsV1ReportingSettings | undefined;
 }
@@ -898,7 +898,7 @@ export interface GoogleChromeManagementVersionsV1PubSubXdrConfig {
 /** CrowdStrike Falcon Next Gen connector config. */
 export interface GoogleChromeManagementVersionsV1CrowdStrikeFalconNextGenConfig {
   /** Required. Input only. API key to use on the ingestion API. Must be at most 50 characters. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Required. Host to identify the customer specific server to receive the events. Must be at most 256 characters. */
   host?: string | undefined;
   /** Required. The reporting settings for the CrowdStrike Falcon Next Gen config. */
@@ -924,7 +924,7 @@ export interface GoogleChromeManagementVersionsV1SplunkConfig {
   /** Required. Host to identify the customer specific server to receive the events. Must be at most 256 characters. */
   host?: string | undefined;
   /** Required. Input only. The data input's HTTP Event Collector token to use as an Authorization header. Must be at most 50 characters. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
 }
 /** The details of the connector config. */
 export interface GoogleChromeManagementVersionsV1ConnectorConfigDetails {
@@ -999,7 +999,7 @@ export interface GoogleChromeManagementVersionsV1EnrollmentToken {
   /** Output only. The obfuscated ID of the customer to whom this token is associated. */
   customerId?: string | undefined;
   /** Output only. The value of the token stored on the device and used to identify it to the management service handling the enrollment request. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Output only. The revocation time of the token, null if the token is not revoked. */
   revokeTime?: string | undefined;
   /** Output only. The id of the user who created the token. */

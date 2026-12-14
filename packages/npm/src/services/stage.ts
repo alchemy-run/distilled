@@ -107,7 +107,7 @@ export interface ApproveStagePackageVersionRequest {
   /** Unique identifier for the staged package version. */
   stage_id: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
 }
 export interface ApproveStagePackageVersionResponse {
   message?: string | undefined;
@@ -116,7 +116,7 @@ export interface DeleteStagePackageVersionRequest {
   /** Unique identifier for the staged package version. */
   stage_id: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
 }
 export interface DeleteStagePackageVersionResponse {}
 export interface GetStageItemsRequest {

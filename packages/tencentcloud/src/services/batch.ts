@@ -31,7 +31,7 @@ const TELEMETRY = {
 
 export type StringList = Array<string>;
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
   KeepImageLogin?: string | undefined;
 }
@@ -140,7 +140,7 @@ export type MountDataDiskList = Array<MountDataDisk>;
 export interface Authentication {
   Scene: string;
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
 }
 export type AuthenticationList = Array<Authentication>;
 export interface InputMapping {
@@ -214,7 +214,7 @@ export interface CreateComputeEnvResponse {
 export interface Docker {
   Image: string;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Server?: string | undefined;
   MaxRetryCount?: number | undefined;
   DelayOnRetry?: number | undefined;

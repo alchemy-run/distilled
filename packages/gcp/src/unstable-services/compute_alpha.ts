@@ -3006,7 +3006,7 @@ export interface AWSV4Signature {
   /** The name of the cloud region of your origin. This is a free-form field with the name of the region your cloud uses to host your origin. For example, "us-east-1" for AWS or "us-ashburn-1" for OCI. */
   originRegion?: string | undefined;
   /** The identifier of an access key used for s3 bucket authentication. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
   accessKey?: string | undefined;
 }
@@ -3067,7 +3067,7 @@ export interface BackendServiceIAP {
   /** OAuth2 client ID to use for the authentication flow. */
   oauth2ClientId?: string | undefined;
   /** OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
   /** [Input Only] OAuth client info required to generate client id to be used for IAP. */
   oauth2ClientInfo?: BackendServiceIAPOAuth2ClientInfo | undefined;
   /** Output only. [Output Only] SHA256 hash value for the field oauth2_client_secret above. */
@@ -14133,7 +14133,7 @@ export interface SslCertificatesScopedListWarning {
 /** Configuration and status of a self-managed SSL certificate. */
 export interface SslCertificateSelfManagedSslCertificate {
   /** A write-only private key in PEM format. Only insert requests will include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** A local certificate file. The certificate must be in PEM format. The certificate chain must be no greater than 5 certs long. The chain must include at least one intermediate cert. */
   certificate?: string | undefined;
 }
@@ -14199,7 +14199,7 @@ export interface SslCertificate {
   /** [Output Only] Creation timestamp inRFC3339 text format. */
   creationTimestamp?: string | undefined;
   /** A value read into memory from a write-only private key file. The private key file must be in PEM format. For security, only insert requests include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 export type SslCertificateList_ = Array<SslCertificate>;
 export interface SslCertificatesScopedList {
@@ -17094,7 +17094,7 @@ export interface VpnTunnel {
   /** An optional description of this resource. Provide this property when you create the resource. */
   description?: string | undefined;
   /** Shared secret used to set the secure session between the Cloud VPN gateway and the peer VPN gateway. */
-  sharedSecret?: string | Redacted.Redacted<string> | undefined;
+  sharedSecret?: Redacted.Redacted<string> | undefined;
   /** URL of the peer side HA VPN gateway to which this VPN tunnel is connected. Provided by the client when the VPN tunnel is created. This field can be used when creating highly available VPN from VPC network to VPC network, the field is exclusive with the field peerExternalGateway. If provided, the VPN tunnel will automatically use the same vpnGatewayInterface ID in the peer Google Cloud VPN gateway. */
   peerGcpGateway?: string | undefined;
   /** IP address of the peer VPN gateway. Only IPv4 is supported. This field can be set only for Classic VPN tunnels. */

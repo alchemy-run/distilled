@@ -378,7 +378,7 @@ export interface TdeCertificateProperties {
   /** The base64 encoded certificate private blob. */
   privateBlob: string;
   /** The certificate password. */
-  certPassword?: string | Redacted.Redacted<string> | undefined;
+  certPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateManagedInstanceTdeCertificateRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -521,7 +521,7 @@ export interface DatabaseBlobAuditingPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the auditing storage account. If state is Enabled and storageEndpoint is specified, not specifying the storageAccountAccessKey will use SQL server system-assigned managed identity to access the storage. Prerequisites for using managed identity authentication: 1. Assign SQL Server a system-assigned managed identity in Azure Active Directory (AAD). 2. Grant SQL Server identity access to the storage account by adding 'Storage Blob Data Contributor' RBAC role to the server identity. For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355) */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Universally Unique Identifier */
   storageAccountSubscriptionId?: string | undefined;
 }
@@ -618,13 +618,13 @@ export interface DatabaseExtensionsProperties {
   /** Storage key type: StorageAccessKey, SharedAccessKey or ManagedIdentity. */
   storageKeyType: DatabaseExtensionsPropertiesStorageKeyType | (string & {});
   /** Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
-  storageKey: string | Redacted.Redacted<string>;
+  storageKey: Redacted.Redacted<string>;
   /** Storage Uri for the storage account. */
   storageUri: string;
   /** Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
   administratorLogin?: string | undefined;
   /** Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Authentication type used to access the SQL: Sql, ADPassword or ManagedIdentity. */
   authenticationType?: string | undefined;
   /** Database edition for the newly created database in the case of an import operation. */
@@ -1171,7 +1171,7 @@ export interface DatabaseSecurityAlertPoliciesCreateOrUpdateRequestProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
 }
@@ -1490,7 +1490,7 @@ export interface DatabaseVulnerabilityAssessmentProperties {
   /** A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall */
   storageContainerSasKey?: string | undefined;
   /** Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** The recurring scans settings */
   recurringScans?: VulnerabilityAssessmentRecurringScansProperties | undefined;
 }
@@ -3335,13 +3335,13 @@ export interface ExportDatabaseRequest {
   /** Storage key type: StorageAccessKey, SharedAccessKey or ManagedIdentity. */
   storageKeyType: ExportDatabaseRequestStorageKeyType | (string & {});
   /** Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
-  storageKey: string | Redacted.Redacted<string>;
+  storageKey: Redacted.Redacted<string>;
   /** Storage Uri. */
   storageUri: string;
   /** Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
   administratorLogin: string;
   /** Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Type of credentials provided for access to the target SQL server: SQL, ADPassword or ManagedIdentity. */
   authenticationType?: string | undefined;
   /** Contains the ARM resources for which to create private endpoint connection. */
@@ -3487,7 +3487,7 @@ export interface ExtendedDatabaseBlobAuditingPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the auditing storage account. If state is Enabled and storageEndpoint is specified, not specifying the storageAccountAccessKey will use SQL server system-assigned managed identity to access the storage. Prerequisites for using managed identity authentication: 1. Assign SQL Server a system-assigned managed identity in Azure Active Directory (AAD). 2. Grant SQL Server identity access to the storage account by adding 'Storage Blob Data Contributor' RBAC role to the server identity. For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355) */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Universally Unique Identifier */
   storageAccountSubscriptionId?: string | undefined;
 }
@@ -3550,7 +3550,7 @@ export interface ExtendedServerBlobAuditingPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the auditing storage account. If state is Enabled and storageEndpoint is specified, not specifying the storageAccountAccessKey will use SQL server system-assigned managed identity to access the storage. Prerequisites for using managed identity authentication: 1. Assign SQL Server a system-assigned managed identity in Azure Active Directory (AAD). 2. Grant SQL Server identity access to the storage account by adding 'Storage Blob Data Contributor' RBAC role to the server identity. For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355) */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Universally Unique Identifier */
   storageAccountSubscriptionId?: string | undefined;
 }
@@ -5641,7 +5641,7 @@ export interface JobCredentialProperties {
   /** The credential user name. */
   username: string;
   /** The credential password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface GetJobCredentialsResponse {
   /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
@@ -5758,7 +5758,7 @@ export interface JobStepOutput {
   /** The output destination table. */
   tableName: string;
   /** The resource ID of the credential to use to connect to the output destination. */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
 }
 /** The execution options of a job step. */
 export interface JobStepExecutionOptions {
@@ -5780,7 +5780,7 @@ export interface JobStepProperties {
   /** The resource ID of the target group that the job step will be executed on. */
   targetGroup: string;
   /** The resource ID of the job credential that will be used to connect to the targets. */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
   /** The action payload of the job step. */
   action: JobStepAction;
   /** Output destination properties of the job step. */
@@ -5915,7 +5915,7 @@ export interface JobTarget {
   /** The target shard map. */
   shardMapName?: string | undefined;
   /** The resource ID of the credential that is used during job execution to connect to the target and determine the list of databases inside the target. */
-  refreshCredential?: string | Redacted.Redacted<string> | undefined;
+  refreshCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Members of the target group. */
 export type JobTargetGroupPropertiesMembersList = Array<JobTarget>;
@@ -7751,7 +7751,7 @@ export interface ManagedInstanceVulnerabilityAssessmentProperties {
   /** A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall */
   storageContainerSasKey?: string | undefined;
   /** Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Properties of a Vulnerability Assessment recurring scans. */
   recurringScans?: ManagedInstanceVulnerabilityAssessmentPropertiesRecurringScans | undefined;
 }
@@ -8746,7 +8746,7 @@ export interface ServerBlobAuditingPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the auditing storage account. If state is Enabled and storageEndpoint is specified, not specifying the storageAccountAccessKey will use SQL server system-assigned managed identity to access the storage. Prerequisites for using managed identity authentication: 1. Assign SQL Server a system-assigned managed identity in Azure Active Directory (AAD). 2. Grant SQL Server identity access to the storage account by adding 'Storage Blob Data Contributor' RBAC role to the server identity. For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355) */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Universally Unique Identifier */
   storageAccountSubscriptionId?: string | undefined;
 }
@@ -8864,7 +8864,7 @@ export interface ServerDevOpsAuditSettingsProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the auditing storage account. If state is Enabled and storageEndpoint is specified, not specifying the storageAccountAccessKey will use SQL server system-assigned managed identity to access the storage. Prerequisites for using managed identity authentication: 1. Assign SQL Server a system-assigned managed identity in Azure Active Directory (AAD). 2. Grant SQL Server identity access to the storage account by adding 'Storage Blob Data Contributor' RBAC role to the server identity. For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355) */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Universally Unique Identifier */
   storageAccountSubscriptionId?: string | undefined;
 }
@@ -9103,7 +9103,7 @@ export interface ServerVulnerabilityAssessmentProperties {
   /** A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall */
   storageContainerSasKey?: string | undefined;
   /** Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Properties of a Vulnerability Assessment recurring scans. */
   recurringScans?: ServerVulnerabilityAssessmentPropertiesRecurringScans | undefined;
 }
@@ -9856,13 +9856,13 @@ export interface ImportDatabaseRequest {
   /** Storage key type: StorageAccessKey, SharedAccessKey or ManagedIdentity. */
   storageKeyType: ImportDatabaseRequestStorageKeyType | (string & {});
   /** Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
-  storageKey: string | Redacted.Redacted<string>;
+  storageKey: Redacted.Redacted<string>;
   /** Storage Uri. */
   storageUri: string;
   /** Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
   administratorLogin: string;
   /** Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Type of credentials provided for access to the target SQL server: SQL, ADPassword or ManagedIdentity. */
   authenticationType?: string | undefined;
   /** Contains the ARM resources for which to create private endpoint connection. */
@@ -9910,13 +9910,13 @@ export interface ImportServerDatabaseRequest {
   /** Storage key type: StorageAccessKey, SharedAccessKey or ManagedIdentity. */
   storageKeyType: ImportServerDatabaseRequestStorageKeyType | (string & {});
   /** Storage key for the storage account. If StorageKeyType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
-  storageKey: string | Redacted.Redacted<string>;
+  storageKey: Redacted.Redacted<string>;
   /** Storage Uri. */
   storageUri: string;
   /** Administrator login name. If AuthenticationType is ManagedIdentity, this field should specify the Managed Identity's resource ID. */
   administratorLogin: string;
   /** Administrator login password. If AuthenticationType is ManagedIdentity, this field should not be specified. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Type of credentials provided for access to the target SQL server: SQL, ADPassword or ManagedIdentity. */
   authenticationType?: string | undefined;
   /** Contains the ARM resources for which to create private endpoint connection. */
@@ -17151,7 +17151,7 @@ export interface ManagedDatabasePropertiesInput {
   /** Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. */
   storageContainerIdentity?: string | undefined;
   /** Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. */
-  storageContainerSasToken?: string | Redacted.Redacted<string> | undefined;
+  storageContainerSasToken?: Redacted.Redacted<string> | undefined;
   /** The resource identifier of the recoverable database associated with create operation of this database. */
   recoverableDatabaseId?: string | undefined;
   /** The name of the Long Term Retention backup to be used for restore of this managed database. */
@@ -17224,7 +17224,7 @@ export interface SecurityAlertPolicyPropertiesInput {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
 }
@@ -17889,7 +17889,7 @@ export interface ManagedInstancePropertiesInput {
   /** Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). */
   administratorLogin?: string | undefined;
   /** The administrator login password (required for managed instance creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Subnet resource ID for the managed instance. */
   subnetId?: string | undefined;
   /** The license type. Possible values are 'LicenseIncluded' (regular price inclusive of a new SQL license) and 'BasePrice' (discounted AHB price for bringing your own SQL licenses). */
@@ -18255,7 +18255,7 @@ export interface ManagedServerSecurityAlertPoliciesCreateOrUpdateRequestProperti
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
 }
@@ -19338,7 +19338,7 @@ export interface ServerPropertiesInput {
   /** Administrator username for the server. Once created it cannot be changed. */
   administratorLogin?: string | undefined;
   /** The administrator login password (required for server creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** The version of the server. */
   version?: string | undefined;
   /** Minimal TLS version. Allowed values: 'None', 1.0', '1.1', '1.2', '1.3' */
@@ -19468,7 +19468,7 @@ export interface ServerSecurityAlertPoliciesCreateOrUpdateRequestProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
 }
@@ -20063,7 +20063,7 @@ export interface SyncGroupPropertiesInput {
   /** User name for the sync group hub database credential. */
   hubDatabaseUserName?: string | undefined;
   /** Password for the sync group hub database credential. */
-  hubDatabasePassword?: string | Redacted.Redacted<string> | undefined;
+  hubDatabasePassword?: Redacted.Redacted<string> | undefined;
   /** Sync state of the sync group. */
   syncState?: SyncGroupPropertiesInputSyncState | (string & {}) | undefined;
   /** Sync schema of the sync group. */
@@ -20159,7 +20159,7 @@ export interface SyncMemberPropertiesInput {
   /** User name of the member database in the sync member. */
   userName?: string | undefined;
   /** Password of the member database in the sync member. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Sync direction of the sync member. */
   syncDirection?: SyncMemberPropertiesInputSyncDirection | (string & {}) | undefined;
   /** Sync state of the sync member. */

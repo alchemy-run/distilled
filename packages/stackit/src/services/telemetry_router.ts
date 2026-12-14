@@ -131,20 +131,20 @@ export interface ConfigFilter {
 }
 /** Basic auth to authenticate at the OpenTelemetry URI */
 export interface DestinationConfigOpenTelemetryBasicAuth {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export interface DestinationConfigOpenTelemetry {
   basicAuth?: DestinationConfigOpenTelemetryBasicAuth | undefined;
   /** A bearer token to authenticate at the OpenTelemetry URI. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** The URI for reaching the resource. */
   uri: string;
 }
 /** The S3 access key */
 export interface DestinationConfigS3AccessKey {
   id: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DestinationConfigS3 {
   accessKey?: DestinationConfigS3AccessKey | undefined;
@@ -409,20 +409,20 @@ export interface ConfigFilterPatch {
 }
 /** Basic auth to authenticate at the OpenTelemetry URI */
 export interface DestinationConfigPatchOpenTelemetryBasicAuth {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   username?: string | undefined;
 }
 export interface DestinationConfigPatchOpenTelemetry {
   basicAuth?: DestinationConfigPatchOpenTelemetryBasicAuth | undefined;
   /** A bearer token to authenticate at the OpenTelemetry URI. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** The URI for reaching the resource. */
   uri?: string | undefined;
 }
 /** The S3 access key */
 export interface DestinationConfigPatchS3AccessKey {
   id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface DestinationConfigPatchS3 {
   accessKey?: DestinationConfigPatchS3AccessKey | undefined;

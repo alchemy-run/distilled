@@ -196,7 +196,7 @@ export interface OAuth2WebhookClientCredential {
   /** ClientId for Contoso Authorization server. */
   clientId?: string | undefined;
   /** Client secret for Contoso Authorization server. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** A rule providing a binding to an external web server. */
 export interface WebhookRouterRule {

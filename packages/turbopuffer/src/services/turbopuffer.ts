@@ -51,7 +51,7 @@ export interface CreateNamespaceAsyncRequest {
   /** The namespace to copy documents from. */
   source_namespace: string;
   /** (Optional) An API key for the organization containing the source namespace */
-  source_api_key?: string | Redacted.Redacted<string> | undefined;
+  source_api_key?: Redacted.Redacted<string> | undefined;
   /** (Optional) The region of the source namespace. */
   source_region?: string | undefined;
   /** (Optional) The encryption configuration for the destination namespace. */
@@ -685,7 +685,7 @@ export interface CopyFromNamespaceConfig {
   /** The namespace to copy documents from. */
   source_namespace: string;
   /** (Optional) An API key for the organization containing the source namespace */
-  source_api_key?: string | Redacted.Redacted<string> | undefined;
+  source_api_key?: Redacted.Redacted<string> | undefined;
   /** (Optional) The region of the source namespace. */
   source_region?: string | undefined;
 }
@@ -744,7 +744,7 @@ export interface UpdateNamespaceByNamespaceRequest2 {
   /** The namespace to copy documents from. */
   source_namespace: string;
   /** (Optional) An API key for the organization containing the source namespace */
-  source_api_key?: string | Redacted.Redacted<string> | undefined;
+  source_api_key?: Redacted.Redacted<string> | undefined;
   /** (Optional) The region of the source namespace. */
   source_region?: string | undefined;
   /** (Optional) The encryption configuration for the destination namespace. */

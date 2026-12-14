@@ -877,7 +877,7 @@ export interface GoogleFirestoreAdminV1UserCreds {
   /** Resource Identity descriptor. */
   resourceIdentity?: GoogleFirestoreAdminV1ResourceIdentity | undefined;
   /** Output only. The plaintext server-generated password for the user creds. Only populated in responses for CreateUserCreds and ResetUserPassword. */
-  securePassword?: string | Redacted.Redacted<string> | undefined;
+  securePassword?: Redacted.Redacted<string> | undefined;
   /** Output only. The time the user creds were created. */
   createTime?: string | undefined;
 }

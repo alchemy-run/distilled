@@ -326,7 +326,7 @@ export type SecretType = "AKV_SECRET_URI" | "SECRET_VALUE";
 /** Secret */
 export interface Secret {
   /** The value of the secret for the respective type */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Type of secret */
   type?: SecretType | (string & {}) | undefined;
 }

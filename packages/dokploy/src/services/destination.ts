@@ -90,11 +90,11 @@ export interface CreateDestinationRequest {
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   additionalFlags: CreateDestinationRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type CreateDestinationResponse = unknown;
 export interface DeleteDestinationRequest {
@@ -115,11 +115,11 @@ export interface TestDestinationConnectionRequest {
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   additionalFlags: TestDestinationConnectionRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type TestDestinationConnectionResponse = unknown;
 export type UpdateDestinationRequestAdditionalFlagsList = Array<string>;
@@ -129,13 +129,13 @@ export interface UpdateDestinationRequest {
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   destinationId: string;
   provider: string | null;
   additionalFlags: UpdateDestinationRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateDestinationResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {

@@ -54,15 +54,11 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings (OAuth access/refresh tokens, `client_secret`): the
-  // schema member carries T.SensitiveValue; the protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // schema member carries T.SensitiveValue; the protocol wraps decoded values
+  // in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // One pagination profile: Slack's cursor convention. The converter models
   // `response_metadata.next_cursor` on every cursor op's output and stamps

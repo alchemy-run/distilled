@@ -1036,7 +1036,7 @@ export interface BitbucketServerConfig {
   /** Username of the account Cloud Build will use on Bitbucket Server. */
   username?: string | undefined;
   /** Required. Immutable. API Key that will be attached to webhook. Once this field has been set, it cannot be changed. If you need to change it, please create another BitbucketServerConfig. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Required. Immutable. The URI of the Bitbucket Server host. Once this field has been set, it cannot be changed. If you need to change it, please create another BitbucketServerConfig. */
   hostUri?: string | undefined;
   /** Immutable. IP range within the peered network. This is specified in CIDR notation with a slash and the subnet prefix size. You can optionally specify an IP address before the subnet prefix value. e.g. `192.168.0.0/29` would specify an IP range starting at 192.168.0.0 with a 29 bit prefix size. `/16` would specify a prefix size of 16 bits, with an automatically determined IP within the peered VPC. If unspecified, a value of `/24` will be used. The field only has an effect if peered_network is set. */
@@ -1886,7 +1886,7 @@ export interface WebhookProjectsLocationsTriggersRequest extends HttpBody {
   /** Name of the trigger to run the payload against */
   trigger?: string | undefined;
   /** Secret token used for authorization if an OAuth token isn't provided. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The name of the `ReceiveTriggerWebhook` to retrieve. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name: string;
 }
@@ -1900,7 +1900,7 @@ export interface WebhookProjectsTriggersRequest extends HttpBody {
   /** Name of the trigger to run the payload against */
   trigger: string;
   /** Secret token used for authorization if an OAuth token isn't provided. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The name of the `ReceiveTriggerWebhook` to retrieve. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name?: string | undefined;
 }

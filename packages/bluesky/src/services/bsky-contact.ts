@@ -622,7 +622,7 @@ export interface ImportContactsRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   /** JWT to authenticate the call. Use the JWT received as a response to the call to `app.bsky.contact.verifyPhone`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** List of phone numbers in global E.164 format (e.g., '+12125550123'). Phone numbers that cannot be normalized into a valid phone number will be discarded. Should not repeat the 'phone' input used in `app.bsky.contact.verifyPhone`. */
   contacts: ImportContactsRequestContactsList;
 }

@@ -247,7 +247,7 @@ export interface GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig {
   /** Optional. ID of the installation of the GitHub App. */
   appInstallationId?: string | undefined;
   /** Required. API Key used for authentication of webhook events. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Optional. Id of the GitHub App created from the manifest. */
   appId?: string | undefined;
   /** Output only. GitHub Enterprise version installed at the host_uri. */

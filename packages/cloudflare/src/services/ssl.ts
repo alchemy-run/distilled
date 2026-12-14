@@ -786,7 +786,7 @@ export interface CreateCustomCertificateRequest {
   /** Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected. Note: The API accepts this field as either "policy" or "policy_restrictions" in requests. Responses return this field as "policy_restrictions". */
   policy?: string | undefined;
   /** The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** The type 'legacy_custom' enables support for legacy clients which do not include SNI in the TLS handshake. */
   type?: TlsCertificatesAndHostnamesType2 | (string & {}) | undefined;
 }
@@ -911,7 +911,7 @@ export interface CreateMtlsCertificateRequest {
   /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | undefined;
   /** The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** The type of the certificate, indicating how it was created and who manages it. */
 export type TlsCertificatesAndHostnamesType = "custom" | "gateway_managed" | "access_managed";
@@ -990,7 +990,7 @@ export interface CreateOriginTlsClientAuthHostnameCertificateRequest {
   /** The hostname certificate. */
   certificate: string;
   /** The hostname certificate's private key. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 /** Status of the certificate or the association. */
 export type TlsCertificatesAndHostnamesStatus9 =
@@ -1025,7 +1025,7 @@ export interface CreateOriginTlsClientAuthZoneCertificateRequest {
   /** The zone's leaf certificate. */
   certificate: string;
   /** The zone's private key. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export interface CreateOriginTlsClientAuthZoneCertificateResponse {
   /** The zone's leaf certificate. */
@@ -1396,7 +1396,7 @@ export interface EditCustomCertificateRequest {
   /** Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected. Note: The API accepts this field as either "policy" or "policy_restrictions" in requests. Responses return this field as "policy_restrictions". */
   policy?: string | undefined;
   /** The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 export interface EditCustomCertificateResponse {
   /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */

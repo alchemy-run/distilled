@@ -128,7 +128,7 @@ export interface CreateAuthenticationRequest {
   /** The IDP client id to use. */
   client_id: string;
   /** The IDP client secret to use. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The name of the JWT claim used to identify group memberships. Must be set together with groups. */
   group_claim_name?: string | undefined;
   /** Group definitions mapping IdP groups to STACKIT Git teams. */
@@ -297,7 +297,7 @@ export interface CreateUserRequest {
   /** Name of the user. */
   name: string;
   /** A user password to allow user/pass instance login. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** A user chosen username to distinguish multiple STACKIT Git instance Users. */
   username: string;
 }
@@ -578,7 +578,7 @@ export interface PatchAuthenticationRequest {
   /** The IDP client id to use. */
   client_id?: string | undefined;
   /** The IDP client secret to use. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The name of the JWT claim used to identify group memberships. Must be set together with groups. */
   group_claim_name?: string | undefined;
   /** Group definitions mapping IdP groups to STACKIT Git teams. */
@@ -625,7 +625,7 @@ export interface UpdateUserRequest {
   /** Name of the user. */
   name?: string | undefined;
   /** A user password to allow user/pass instance login. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** 400 Error Response. */
 export interface BadErrorResponse {

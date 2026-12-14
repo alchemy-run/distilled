@@ -30,7 +30,7 @@ const TELEMETRY = {
 } as const;
 
 export interface CallbackWorkflowToolNodeRequest {
-  CallbackToken: string | Redacted.Redacted<string>;
+  CallbackToken: Redacted.Redacted<string>;
   Result: string;
   LoginUin?: string | undefined;
   LoginSubAccountUin?: string | undefined;
@@ -207,7 +207,7 @@ export interface ESConfig {
   InstanceName?: string | undefined;
   InstanceId?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CanModify?: boolean | undefined;
 }
 export interface CreateSharedKnowledgeRequest {

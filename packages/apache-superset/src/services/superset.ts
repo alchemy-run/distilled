@@ -1006,9 +1006,9 @@ export type CreateDatabaseRequestParametersMap = { [key: string]: unknown | unde
 export interface DatabaseSSHTunnel {
   /** SSH Tunnel ID (for updates) */
   id?: number | null | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
-  private_key_password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
+  private_key_password?: Redacted.Redacted<string> | undefined;
   server_address?: string | undefined;
   /** Expected SSH server host key in authorized-key form (e.g. 'ssh-ed25519 AAAA...'). When set, the server's host key is verified against it before the tunnel is opened. */
   server_host_key?: string | null | undefined;
@@ -6429,13 +6429,13 @@ export interface ImportAssetRequest {
   /** overwrite existing assets? Defaults to ``true`` for backwards compatibility. When ``false``, the import fails if any of the assets already exist. */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: Redacted.Redacted<string> | undefined;
   /** allow sparse update of resources */
   sparse?: boolean | undefined;
   /** JSON map of passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  ssh_tunnel_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_key_passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key_password"}`. */
-  ssh_tunnel_private_key_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_private_key_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
@@ -6456,11 +6456,11 @@ export interface ImportChartRequest {
   /** overwrite existing charts? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  ssh_tunnel_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_key_passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key_password"}`. */
-  ssh_tunnel_private_key_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_private_key_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
@@ -6492,11 +6492,11 @@ export interface ImportDashboardRequest {
   /** overwrite all existing assets within the dashboard? */
   overwrite_all?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  ssh_tunnel_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_key_passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key_password"}`. */
-  ssh_tunnel_private_key_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_private_key_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
@@ -6517,11 +6517,11 @@ export interface ImportDatabaseRequest {
   /** overwrite existing databases? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  ssh_tunnel_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_key_passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key_password"}`. */
-  ssh_tunnel_private_key_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_private_key_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
@@ -6542,11 +6542,11 @@ export interface ImportDatasetRequest {
   /** overwrite existing datasets? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  ssh_tunnel_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_key_passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key_password"}`. */
-  ssh_tunnel_private_key_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_private_key_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
   /** sync columns? */
@@ -6571,11 +6571,11 @@ export interface ImportSavedQueryRequest {
   /** overwrite existing saved queries? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
-  ssh_tunnel_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_key_passwords for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key_password"}`. */
-  ssh_tunnel_private_key_passwords?: string | Redacted.Redacted<string> | undefined;
+  ssh_tunnel_private_key_passwords?: Redacted.Redacted<string> | undefined;
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
@@ -7984,7 +7984,7 @@ export interface ListWidgetTypesResponse {
 export type LoginSecurityRequestProvider = "db" | "ldap";
 export interface LoginSecurityRequest {
   /** The password for authentication */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Choose an authentication provider */
   provider?: LoginSecurityRequestProvider | (string & {}) | undefined;
   /** If true a refresh token is provided also */
@@ -8817,13 +8817,13 @@ export interface PutExploreFormDataResponse {
 }
 export interface PutMeRequest {
   /** The current user's existing password; required when the account has one */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   /** The current user's first name */
   first_name?: string | undefined;
   /** The current user's last name */
   last_name?: string | undefined;
   /** The current user's new password; requires current_password when the account already has one */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface PutMeResponse {
   result?: UserResponseSchema | undefined;
@@ -10450,8 +10450,8 @@ export interface RefreshSecurityResponse {
   access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetSecurityPasswordRecoveryRequest {
-  password: string | Redacted.Redacted<string>;
-  token: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ResetSecurityPasswordRecoveryResponse {
   message?: string | undefined;
@@ -11376,9 +11376,9 @@ export type ValidateDatabaseParametersRequestParametersMap = {
 export interface DatabaseSSHTunnelValidation {
   /** SSH Tunnel ID (for updates) */
   id?: number | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
-  private_key?: string | Redacted.Redacted<string> | null | undefined;
-  private_key_password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
+  private_key?: Redacted.Redacted<string> | null | undefined;
+  private_key_password?: Redacted.Redacted<string> | null | undefined;
   server_address?: string | null | undefined;
   server_host_key?: string | null | undefined;
   server_port?: number | null | undefined;

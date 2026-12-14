@@ -152,7 +152,7 @@ export interface CreateKlaviyoExternalAccount {
   /** The account ID, prefixed `biz_`. For an account-scoped API key, omit this field to use its account. */
   account_id?: string | undefined;
   /** A private Klaviyo API key with read access to Accounts. Whop checks the key with Klaviyo before connecting and never returns it. Connecting again replaces the saved key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The platform to create the external account on. */
   platform: CreateKlaviyoExternalAccountPlatform;
 }
@@ -163,7 +163,7 @@ export interface CreateAimerceExternalAccount {
   /** The account ID, prefixed `biz_`. For an account-scoped API key, omit this field to use its account. */
   account_id?: string | undefined;
   /** The account's Aimerce API key. Whop checks the key with Aimerce before connecting and never returns it. Connecting again replaces the saved key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The platform to create the external account on. */
   platform: CreateAimerceExternalAccountPlatform;
 }
@@ -176,7 +176,7 @@ export interface CreateShopifyExternalAccount {
   /** The client ID of the merchant's Shopify app. */
   client_id: string;
   /** The client secret of the merchant's Shopify app. Whop checks it with Shopify before connecting and never returns it. Connecting again replaces the saved secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The platform to create the external account on. */
   platform: CreateShopifyExternalAccountPlatform;
   /** The store's URL, admin URL or myshopify.com handle. */

@@ -967,7 +967,7 @@ export interface OAuthToken {
   /** Optional. The scopes associated with the OAuth 2.0 access token. See https://developers.google.com/identity/protocols/oauth2/scopes for more information. */
   scopes?: string | undefined;
   /** Required. The OAuth 2.0 access token value. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The time the OAuth access token will expire. This should be the time the access token was generated plus the expires_in offset returned from the Access Token Response. Only one of `expire_time` or `expires_in` should be specified. */
   expireTime?: string | undefined;
   /** Optional. The email address associated with the OAuth 2.0 access token. */

@@ -399,7 +399,7 @@ export interface AppTriggerWebhookConfig {
   WebhookConfigExt?: AppTriggerWebhookConfigExt | null | undefined;
   WebhookKey?: string | undefined;
   WebhookProvider?: number | undefined;
-  WebhookToken?: string | Redacted.Redacted<string> | undefined;
+  WebhookToken?: Redacted.Redacted<string> | undefined;
   WebhookUrl?: string | undefined;
 }
 export interface TriggerConfig {
@@ -438,19 +438,19 @@ export interface CreateCategoryResponse {
 }
 export interface DingTalkChannelConfig {
   AppKey?: string | undefined;
-  AppSecret?: string | Redacted.Redacted<string> | undefined;
+  AppSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface LarkChannelConfig {
   AppId?: string | undefined;
-  AppSecret?: string | Redacted.Redacted<string> | undefined;
+  AppSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface LineChannelConfig {
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   CallbackUrl?: string | undefined;
-  ChannelSecret?: string | Redacted.Redacted<string> | undefined;
+  ChannelSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface TelegramChannelConfig {
-  BotToken?: string | Redacted.Redacted<string> | undefined;
+  BotToken?: Redacted.Redacted<string> | undefined;
 }
 export interface UserAgentReference {
   AgentId?: string | undefined;
@@ -459,22 +459,22 @@ export interface UserAgentReference {
 export interface WechatChannelConfig {
   QrcodeUrl?: string | undefined;
   WechatAppId?: string | undefined;
-  WechatRefreshToken?: string | Redacted.Redacted<string> | undefined;
+  WechatRefreshToken?: Redacted.Redacted<string> | undefined;
 }
 export interface WechatClawBotChannelConfig {
   BotId?: string | undefined;
-  BotToken?: string | Redacted.Redacted<string> | undefined;
+  BotToken?: Redacted.Redacted<string> | undefined;
   QrcodeStatus?: string | undefined;
   QrcodeUrl?: string | undefined;
   WechatUserId?: string | undefined;
 }
 export interface CallbackConfig {
   CallbackAesKey?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   CallbackUrl?: string | undefined;
 }
 export interface WechatCustomerServiceChannelConfig {
-  AgentSecret?: string | Redacted.Redacted<string> | undefined;
+  AgentSecret?: Redacted.Redacted<string> | undefined;
   Avatar?: string | undefined;
   Callback?: CallbackConfig | undefined;
   CustomerServiceId?: string | undefined;
@@ -487,7 +487,7 @@ export interface WecomAppChannelConfig {
   ThirdChannelCorpId?: string | undefined;
   ThirdChannelId?: string | undefined;
   WecomAgentId?: string | undefined;
-  WecomAgentSecret?: string | Redacted.Redacted<string> | undefined;
+  WecomAgentSecret?: Redacted.Redacted<string> | undefined;
   WecomCorpId?: string | undefined;
 }
 export interface WecomRobotCallbackAccess {
@@ -499,7 +499,7 @@ export interface WecomRobotCallbackAccess {
 export interface WecomRobotWebsocketAccess {
   BindType?: number | undefined;
   BotId?: string | undefined;
-  BotSecret?: string | Redacted.Redacted<string> | undefined;
+  BotSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface WecomRobotChannelConfig {
   Callback?: WecomRobotCallbackAccess | null | undefined;
@@ -552,7 +552,7 @@ export interface CreateConversationResponse {
 }
 export interface ESConfig {
   CanModify?: boolean | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
   InstanceId?: string | undefined;
   StorageType?: number | undefined;
   UserName?: string | undefined;
@@ -636,14 +636,14 @@ export interface CamAuthConfig {
   RoleName: string;
   KeyLocation?: number | undefined;
   SecretIdName?: string | undefined;
-  SecretKeyName?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyName?: Redacted.Redacted<string> | undefined;
   ParamList?: AccessKeyParamConfigList | undefined;
   SupportRoleAuth?: boolean | undefined;
 }
 export interface OAuthConfig {
   AuthorizationUrl?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   ScopeList?: StringList | undefined;
   TokenUrl?: string | undefined;
 }
@@ -1575,7 +1575,7 @@ export interface AppModelConfig {
   HeaderExtractModel?: AIOptimizeModel | null | undefined;
 }
 export interface AppWebSearchConfig {
-  ApiKey: string | Redacted.Redacted<string>;
+  ApiKey: Redacted.Redacted<string>;
   Enabled: boolean;
   Provider: string;
   TopN: number;
@@ -4096,7 +4096,7 @@ export interface SaveWorkflowDebugContextResponse {
   RequestId?: string | undefined;
 }
 export interface SaveWorkflowToolNodeOutputRequest {
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   Result?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

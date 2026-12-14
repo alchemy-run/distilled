@@ -1370,7 +1370,7 @@ export interface CreateSandboxesV2RequestSourceCase0 {
   /** Username for Git authentication. Required together with password for private repositories. */
   username?: string | undefined;
   /** Password or personal access token for Git authentication. Required together with username for private repositories. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Create a shallow clone with history truncated to the specified number of commits. Useful for faster cloning of large repositories. */
   depth?: number | undefined;
   /** The specific commit SHA, branch name, or tag to checkout after cloning. */

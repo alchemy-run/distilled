@@ -55,7 +55,7 @@ export interface SearchContextRequest {
   /** User prompt or search query */
   query: string;
   /** Send `action_token` as received in a message event. */
-  action_token?: string | Redacted.Redacted<string> | undefined;
+  action_token?: Redacted.Redacted<string> | undefined;
   /** Mix and match channel types by providing a comma-separated list of any combination of `public_channel`, `private_channel`, `mpim`, `im`. */
   channel_types?: SearchContextRequestChannelTypesList | undefined;
   /** Content types to include, a comma-separated list of any combination of `messages`, `files`, `channels`, `users`. */

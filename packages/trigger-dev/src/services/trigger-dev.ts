@@ -2865,7 +2865,7 @@ export interface SetWebhookEndpointSecretV1Request {
   /** The endpoint's declared id (the `id` passed to `webhooks.endpoint.define`) or its `wh_` id. A value starting with `wh_` is always a generated id, since declared ids can't start with `wh_`. A declared id names the endpoint's declared instance in the key's environment. */
   endpointId: string;
   /** The signing secret or public key. Leading and trailing whitespace is trimmed. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   previousSecretTtlSeconds?: number | undefined;
 }
 export interface SetWebhookEndpointSecretResponse {

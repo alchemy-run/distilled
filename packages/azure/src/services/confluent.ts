@@ -234,7 +234,7 @@ export interface AzureBlobStorageSinkConnectorServiceInfo {
   /** Azure Blob Storage Account Name */
   storageAccountName?: string | undefined;
   /** Azure Blob Storage Account Key */
-  storageAccountKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountKey?: Redacted.Redacted<string> | undefined;
   /** Azure Blob Storage Account Container Name */
   storageContainerName?: string | undefined;
 }
@@ -248,7 +248,7 @@ export interface AzureBlobStorageSourceConnectorServiceInfo {
   /** Azure Blob Storage Account Name */
   storageAccountName?: string | undefined;
   /** Azure Blob Storage Account Key */
-  storageAccountKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountKey?: Redacted.Redacted<string> | undefined;
   /** Azure Blob Storage Account Container Name */
   storageContainerName?: string | undefined;
 }
@@ -262,7 +262,7 @@ export interface AzureCosmosDBSinkConnectorServiceInfo {
   /** Azure Cosmos Database Name */
   cosmosDatabaseName?: string | undefined;
   /** Azure Cosmos Database Master Key */
-  cosmosMasterKey?: string | Redacted.Redacted<string> | undefined;
+  cosmosMasterKey?: Redacted.Redacted<string> | undefined;
   /** Azure Cosmos Database Connection Endpoint */
   cosmosConnectionEndpoint?: string | undefined;
   /** Azure Cosmos Database Containers Topic Mapping */
@@ -280,7 +280,7 @@ export interface AzureCosmosDBSourceConnectorServiceInfo {
   /** Azure Cosmos Database Name */
   cosmosDatabaseName?: string | undefined;
   /** Azure Cosmos Database Master Key */
-  cosmosMasterKey?: string | Redacted.Redacted<string> | undefined;
+  cosmosMasterKey?: Redacted.Redacted<string> | undefined;
   /** Azure Cosmos Database Connection Endpoint */
   cosmosConnectionEndpoint?: string | undefined;
   /** Azure Cosmos Database Containers Topic Mapping */
@@ -302,7 +302,7 @@ export interface AzureSynapseAnalyticsSinkConnectorServiceInfo {
   /** Azure Synapse SQL login details */
   synapseSqlUser?: string | undefined;
   /** Azure Synapse SQL login details */
-  synapseSqlPassword?: string | Redacted.Redacted<string> | undefined;
+  synapseSqlPassword?: Redacted.Redacted<string> | undefined;
   /** Azure Synapse Dedicated SQL Pool Database Name */
   synapseSqlDatabaseName?: string | undefined;
 }
@@ -333,9 +333,9 @@ export interface KafkaAzureBlobStorageSinkConnectorInfo {
   /** Kafka Output Data Format Type */
   outputFormat?: DataFormatType | (string & {}) | undefined;
   /** Kafka API Key */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Kafka API Key Secret */
-  apiSecret?: string | Redacted.Redacted<string> | undefined;
+  apiSecret?: Redacted.Redacted<string> | undefined;
   /** Kafka Service Account Id */
   serviceAccountId?: string | undefined;
   /** Kafka topics list */
@@ -363,9 +363,9 @@ export interface KafkaAzureBlobStorageSourceConnectorInfo {
   /** Kafka Output Data Format Type */
   outputFormat?: DataFormatType | (string & {}) | undefined;
   /** Kafka API Key */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Kafka API Secret */
-  apiSecret?: string | Redacted.Redacted<string> | undefined;
+  apiSecret?: Redacted.Redacted<string> | undefined;
   /** Kafka Service Account Id */
   serviceAccountId?: string | undefined;
   /** Kafka topics Regex pattern */
@@ -390,9 +390,9 @@ export interface KafkaAzureCosmosDBSinkConnectorInfo {
   /** Kafka Output Data Format Type */
   outputFormat?: DataFormatType | (string & {}) | undefined;
   /** Kafka API Key */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Kafka API Key Secret */
-  apiSecret?: string | Redacted.Redacted<string> | undefined;
+  apiSecret?: Redacted.Redacted<string> | undefined;
   /** Kafka Service Account Id */
   serviceAccountId?: string | undefined;
   /** Kafka topics list */
@@ -419,9 +419,9 @@ export interface KafkaAzureCosmosDBSourceConnectorInfo {
   /** Kafka Output Data Format Type */
   outputFormat?: DataFormatType | (string & {}) | undefined;
   /** Kafka API Key */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Kafka API Secret */
-  apiSecret?: string | Redacted.Redacted<string> | undefined;
+  apiSecret?: Redacted.Redacted<string> | undefined;
   /** Kafka Service Account Id */
   serviceAccountId?: string | undefined;
   /** Kafka topics Regex pattern */
@@ -447,9 +447,9 @@ export interface KafkaAzureSynapseAnalyticsSinkConnectorInfo {
   /** Kafka Output Data Format Type */
   outputFormat?: DataFormatType | (string & {}) | undefined;
   /** Kafka API Key */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Kafka API Key Secret */
-  apiSecret?: string | Redacted.Redacted<string> | undefined;
+  apiSecret?: Redacted.Redacted<string> | undefined;
   /** Kafka Service Account Id */
   serviceAccountId?: string | undefined;
   /** Kafka topics list */
@@ -653,7 +653,7 @@ export interface UserDetail {
 /** Link an existing Confluent organization */
 export interface LinkOrganization {
   /** User auth token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Organization resource property */
 export interface OrganizationResourcePropertiesInput {

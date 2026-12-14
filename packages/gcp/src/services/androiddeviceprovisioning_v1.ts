@@ -209,7 +209,7 @@ export interface PartnerClaim {
   /** Required. The section type of the device's provisioning record. */
   sectionType?: PartnerClaimSectionTypeEnum | (string & {}) | undefined;
   /** Optional. Must and can only be set for Chrome OS devices. */
-  preProvisioningToken?: string | Redacted.Redacted<string> | undefined;
+  preProvisioningToken?: Redacted.Redacted<string> | undefined;
   /** The ID of the customer for whom the device is being claimed. */
   customerId?: string | undefined;
   /** Optional. The ID of the configuration applied to the device section. */
@@ -266,7 +266,7 @@ export interface ClaimDeviceRequest {
   /** Required. The section type of the device's provisioning record. */
   sectionType?: ClaimDeviceRequestSectionTypeEnum | (string & {}) | undefined;
   /** Optional. Must and can only be set for Chrome OS devices. */
-  preProvisioningToken?: string | Redacted.Redacted<string> | undefined;
+  preProvisioningToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The metadata to attach to the device. */
   deviceMetadata?: DeviceMetadata | undefined;
   /** Required. Required. The device identifier of the device to claim. */

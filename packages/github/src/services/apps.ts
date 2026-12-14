@@ -59,7 +59,7 @@ export interface CheckTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The access_token of the OAuth or GitHub application. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 /** A list of scopes that this authorization is in. */
 export type AuthorizationScopesList = Array<string>;
@@ -654,7 +654,7 @@ export interface DeleteAuthorizationRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The OAuth access token used to authenticate to the GitHub API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface DeleteAuthorizationResponse {}
 export interface DeleteInstallationRequest {
@@ -666,7 +666,7 @@ export interface DeleteTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The OAuth access token used to authenticate to the GitHub API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface DeleteTokenResponse {}
 export interface GetAuthenticatedRequest {}
@@ -1435,7 +1435,7 @@ export interface ResetTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The access_token of the OAuth or GitHub application. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface RevokeInstallationAccessTokenRequest {}
 export interface RevokeInstallationAccessTokenResponse {}
@@ -1447,7 +1447,7 @@ export interface ScopeTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The access token used to authenticate to the GitHub API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The name of the user or organization to scope the user access token to. **Required** unless `target_id` is specified. */
   target?: string | undefined;
   /** The ID of the user or organization to scope the user access token to. **Required** unless `target` is specified. */
@@ -1471,7 +1471,7 @@ export interface UnsuspendInstallationResponse {}
 export interface UpdateWebhookConfigForAppRequest {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export type AddRepoToInstallationForAuthenticatedUserError = GithubOpError;

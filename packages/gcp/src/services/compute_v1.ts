@@ -2455,7 +2455,7 @@ export interface AWSV4Signature {
   /** The name of the cloud region of your origin. This is a free-form field with the name of the region your cloud uses to host your origin. For example, "us-east-1" for AWS or "us-ashburn-1" for OCI. */
   originRegion?: string | undefined;
   /** The identifier of an access key used for s3 bucket authentication. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
   accessKey?: string | undefined;
 }
@@ -2677,7 +2677,7 @@ export interface BackendServiceIAP {
   /** OAuth2 client ID to use for the authentication flow. */
   oauth2ClientId?: string | undefined;
   /** OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
 }
 export type BackendServiceExternalManagedMigrationStateEnum =
   | "PREPARE"
@@ -11564,7 +11564,7 @@ export interface SslCertificateSelfManagedSslCertificate {
   /** A local certificate file. The certificate must be in PEM format. The certificate chain must be no greater than 5 certs long. The chain must include at least one intermediate cert. */
   certificate?: string | undefined;
   /** A write-only private key in PEM format. Only insert requests will include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 export type SslCertificateManagedSslCertificateStatusEnum =
   | "ACTIVE"
@@ -11613,7 +11613,7 @@ export interface SslCertificate {
   /** [Output Only] The unique identifier for the resource. This identifier is defined by the server. */
   id?: string | undefined;
   /** A value read into memory from a write-only private key file. The private key file must be in PEM format. For security, only insert requests include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Configuration and status of a self-managed SSL certificate. */
   selfManaged?: SslCertificateSelfManagedSslCertificate | undefined;
   /** [Output only] Server-defined URL for the resource. */
@@ -14248,7 +14248,7 @@ export type VpnTunnelStatusEnum =
 /** Represents a Cloud VPN Tunnel resource. For more information about VPN, read the the Cloud VPN Overview. */
 export interface VpnTunnel {
   /** Shared secret used to set the secure session between the Cloud VPN gateway and the peer VPN gateway. */
-  sharedSecret?: string | Redacted.Redacted<string> | undefined;
+  sharedSecret?: Redacted.Redacted<string> | undefined;
   /** Labels for this resource. These can only be added or modified by thesetLabels method. Each label key/value pair must comply withRFC1035. Label values may be empty. */
   labels?: StringMap | undefined;
   /** An optional description of this resource. Provide this property when you create the resource. */

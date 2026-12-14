@@ -55,7 +55,7 @@ export interface EmbedSessionToken {
 }
 export interface GetEmbedSessionRequest {
   /** The embed session token minted by the parent merchant for an embedded onboarding iframe */
-  embedSession: string | Redacted.Redacted<string>;
+  embedSession: Redacted.Redacted<string>;
 }
 /** Make all properties in T optional */
 export interface PartialRecordBrandPaletteSlotString {
@@ -86,7 +86,7 @@ export interface EmbedSessionInfo {
 }
 export interface RefreshEmbedSessionRequest {
   /** The embed session token minted by the parent merchant for an embedded onboarding iframe */
-  embedSession: string | Redacted.Redacted<string>;
+  embedSession: Redacted.Redacted<string>;
 }
 export interface CreateEmbedSessionRequestBadRequestError {
   msg: string;

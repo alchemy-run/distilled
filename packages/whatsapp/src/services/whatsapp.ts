@@ -2644,7 +2644,7 @@ export type RegisterWhatsAppBusinessPhoneNumberRequestMessagingProduct = "whatsa
 /** Backup data for migrating existing WhatsApp Business accounts */
 export interface WhatsAppBusinessAccountBackup {
   /** Backup password for account migration */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Encrypted backup data for account migration */
   data?: string | undefined;
 }
@@ -3461,7 +3461,7 @@ export interface SubscribeToWabaWebhooksRequest {
   /** Custom webhook callback URL to override app default */
   override_callback_uri?: string | undefined;
   /** Verification token for webhook security */
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 /** Array containing subscription details */
 export type SubscriptionResponseDataList = Array<SubscribedApp>;
@@ -3670,7 +3670,7 @@ export interface WebhookConfiguration {
   /** Override callback URI for webhook notifications (can be empty string) */
   override_callback_uri: string;
   /** Token used to verify webhook requests */
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdatePhoneNumberRequest {
   /** Your WhatsApp Business Account phone number ID (CSID). This ID is provided when you register the phone number and can be found in your WhatsApp Business Manager. */
@@ -3741,7 +3741,7 @@ export interface PayloadEncryptionSettings {
   /** Enable or disable payload encryption */
   status: PayloadEncryptionSettingsStatus | (string & {});
   /** Base64-encoded public key for payload encryption (required when enabling encryption) */
-  client_encryption_key?: string | Redacted.Redacted<string> | undefined;
+  client_encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export interface PayloadEncryptionSettingsRequest {
   payload_encryption: PayloadEncryptionSettings;

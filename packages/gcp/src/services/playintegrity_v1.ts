@@ -119,7 +119,7 @@ export class NotFound
 /** Request to decode the integrity token. */
 export interface DecodeIntegrityTokenRequest {
   /** Encoded integrity token. */
-  integrityToken?: string | Redacted.Redacted<string> | undefined;
+  integrityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DecodeIntegrityTokenV1Request extends DecodeIntegrityTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -386,7 +386,7 @@ export interface WriteDeviceRecallRequest {
   /** Required. The new values for the device recall bits to be written. */
   newValues?: Values | undefined;
   /** Required. Integrity token obtained from calling Play Integrity API. */
-  integrityToken?: string | Redacted.Redacted<string> | undefined;
+  integrityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface WriteDeviceRecallRequest_ extends WriteDeviceRecallRequest {
   /** Selector specifying which fields to include in a partial response. */

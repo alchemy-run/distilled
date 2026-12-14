@@ -85,7 +85,7 @@ export class NotFound
 export interface CreateSshKeyRequest {
   name: string;
   description?: string | null | undefined;
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   publicKey: string;
   organizationId: string;
 }

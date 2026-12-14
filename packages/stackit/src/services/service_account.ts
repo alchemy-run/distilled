@@ -226,7 +226,7 @@ export interface CreateShortLivedAccessTokenRequest {
   /** Always use URL encoded values. E.g. urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer */
   grant_type: CreateShortLivedAccessTokenRequestGrantType | (string & {});
   /** Refresh token provided by a previous call with a self signed token. Must be given when grant_type is refresh_token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateShortLivedAccessTokenResponseTokenType = "Bearer";
 export interface CreateShortLivedAccessTokenResponse {

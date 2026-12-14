@@ -1335,7 +1335,7 @@ export interface CreateErrorTrackingSentryMigrationPreviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
   /** Slug of the Sentry organization. */
@@ -1405,7 +1405,7 @@ export interface CreateErrorTrackingSentryMigrationProjectRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
 }
@@ -1823,7 +1823,7 @@ export interface ErrorTrackingSentryMigrationApplyCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
   /** Slug of the Sentry organization. */

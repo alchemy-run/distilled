@@ -31,7 +31,7 @@ export interface ConnectTokenRequest {
   /** Issued when you created your application. */
   client_id?: string | undefined;
   /** Issued when you created your application. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** This must match the originally submitted URI (if one was sent). */
@@ -39,7 +39,7 @@ export interface ConnectTokenRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: ConnectTokenRequestGrantType | (string & {}) | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** PKCE code verifier (RFC 7636). Required when the authorization request included a `code_challenge`. */
   code_verifier?: string | undefined;
 }

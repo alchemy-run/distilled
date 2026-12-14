@@ -31,7 +31,7 @@ const TELEMETRY = {
 
 export interface CommonHeader {
   HospitalId: string;
-  Token: string | Redacted.Redacted<string>;
+  Token: Redacted.Redacted<string>;
 }
 export interface IndicationsDrug {
   DrugName: string;
@@ -108,7 +108,7 @@ export interface LoginOutHeader {
   PlatformId?: string | undefined;
 }
 export interface LoginOutData {
-  Token: string | Redacted.Redacted<string>;
+  Token: Redacted.Redacted<string>;
 }
 export interface LoginOutHisToolRequest {
   Header?: LoginOutHeader | undefined;

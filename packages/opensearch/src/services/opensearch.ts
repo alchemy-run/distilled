@@ -7891,7 +7891,7 @@ export type CommonAnalysisShingleTokenFilterType = "shingle";
 export interface CommonAnalysisShingleTokenFilter {
   version?: string | undefined;
   type: CommonAnalysisShingleTokenFilterType;
-  filler_token?: string | Redacted.Redacted<string> | undefined;
+  filler_token?: Redacted.Redacted<string> | undefined;
   max_shingle_size?: CommonStringifiedInteger | undefined;
   min_shingle_size?: CommonStringifiedInteger | undefined;
   output_unigrams?: boolean | undefined;
@@ -19132,7 +19132,7 @@ export interface IsmCommonErrorNotificationCustomWebhook {
   /** The username for the custom webhook. */
   username?: string | null | undefined;
   /** The password for the custom webhook. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 /** The notification destination. Requires exactly one of `chime`, `slack` or `custom_webhook`. */
 export interface IsmCommonErrorNotificationDestination {
@@ -22194,8 +22194,8 @@ export interface MlAddAgenticMemoryResponse {
 export type MlCommonConnectorProtocol = "aws_sigv4" | "http";
 export interface MlCommonCredential {
   access_key?: string | undefined;
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  session_token?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  session_token?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 export interface MlCommonMessages {
@@ -26662,7 +26662,7 @@ export interface NodesReloadSecureSettingsRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 export type NodesReloadSecureSettingsNodeReloadResponse = IndicesCommonDataStreamTimestampField;
 export interface NodesReloadSecureSettingsNodeReloadError {
@@ -26696,7 +26696,7 @@ export interface NodesReloadSecureSettingsByNodeIdRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 export type NodesReloadSecureSettingsByNodeIdResponseNodesMap = {
   [key: string]: NodesReloadSecureSettingsNodeReloadResult | undefined;
@@ -28859,7 +28859,7 @@ export interface QueryCommonCredentials {
   /** The username for authentication. */
   username: string;
   /** The username for authentication. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface QueryCommonDataSourceConfiguration {
   /** The connection endpoint for the data source. */
@@ -32524,9 +32524,9 @@ export interface SecurityChangePasswordRequest {
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
   /** The current password. */
-  current_password: string | Redacted.Redacted<string>;
+  current_password: Redacted.Redacted<string>;
   /** The new password to set. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface SecurityConfigUpgradeCheckRequest {
   /** Whether to pretty-format the returned JSON response. */
@@ -32857,7 +32857,7 @@ export interface SecurityCreateUserRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   hash?: string | undefined;
   /** Whether the user is reserved. Only accepted from a super admin (admin certificate) or a REST API admin; otherwise rejected as an invalid key. */
   reserved?: boolean | undefined;
@@ -32883,7 +32883,7 @@ export interface SecurityCreateUserLegacyRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   hash?: string | undefined;
   /** Whether the user is reserved. Only accepted from a super admin (admin certificate) or a REST API admin; otherwise rejected as an invalid key. */
   reserved?: boolean | undefined;

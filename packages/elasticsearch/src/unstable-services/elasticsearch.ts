@@ -2106,7 +2106,7 @@ export interface TypesAnalysisShingleTokenFilter {
   version?: string | undefined;
   type: TypesAnalysisShingleTokenFilterType;
   /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
-  filler_token?: string | Redacted.Redacted<string> | undefined;
+  filler_token?: Redacted.Redacted<string> | undefined;
   /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
   max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
   /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
@@ -9499,7 +9499,7 @@ export interface SecurityCloneApiKeyRequest {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The credentials of the API key to clone. This is the secret value returned when the key was originally created. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A name for the cloned API key. If not provided, the name of the source key is used. */
   name?: string | undefined;
   /** The expiration time for the cloned API key. By default, API keys never expire. Set to `null` to explicitly create a key with no expiration. */
@@ -9523,7 +9523,7 @@ export interface SecurityCloneApiKey1Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The credentials of the API key to clone. This is the secret value returned when the key was originally created. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A name for the cloned API key. If not provided, the name of the source key is used. */
   name?: string | undefined;
   /** The expiration time for the cloned API key. By default, API keys never expire. Set to `null` to explicitly create a key with no expiration. */

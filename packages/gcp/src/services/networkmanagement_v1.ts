@@ -1703,7 +1703,7 @@ export interface DownloadInstallScriptProjectsLocationsNetworkMonitoringProvider
   /** IANA Time Zone Database time zone. For example "America/New_York". */
   "timeZone.id"?: string | undefined;
   /** Optional. Password for logging into the MonitoringPoint. */
-  _password?: string | Redacted.Redacted<string> | undefined;
+  _password?: Redacted.Redacted<string> | undefined;
   /** Optional. Domain name of the MonitoringPoint. */
   "staticIpAddress.domain"?: string | undefined;
   /** Optional. Second NTP server. */
@@ -1770,7 +1770,7 @@ export interface GenerateProviderAccessTokenProjectsLocationsNetworkMonitoringPr
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Google access token. */
-  gcpAccessToken?: string | Redacted.Redacted<string> | undefined;
+  gcpAccessToken?: Redacted.Redacted<string> | undefined;
   /** Required. Name of the resource. Format: projects/{project}/locations/{location}/networkMonitoringProviders/{network_monitoring_provider} */
   name: string;
 }

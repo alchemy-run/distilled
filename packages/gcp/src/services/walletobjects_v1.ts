@@ -2353,7 +2353,7 @@ export type TransitObjectTripTypeEnum =
 /** Device context associated with the object. */
 export interface DeviceContext {
   /** If set, redemption information will only be returned to the given device upon activation of the object. This should not be used as a stable identifier to trace a user's device. It can change across different passes for the same device or even across different activations for the same device. When setting this, callers must also set has_linked_device on the object being activated. */
-  deviceToken?: string | Redacted.Redacted<string> | undefined;
+  deviceToken?: Redacted.Redacted<string> | undefined;
 }
 export interface TicketRestrictions {
   /** More details about the above `routeRestrictions`. */
@@ -2593,7 +2593,7 @@ export interface ObjectId {
 /** Information to read/write to blobstore2. */
 export interface Blobstore2Info {
   /** The blob read token. Needed to read blobs that have not been replicated. Might not be available until the final call. */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** Metadata passed from Blobstore -> Scotty for a new GCS upload. This is a signed, serialized blobstore2.BlobMetadataContainer proto which must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   uploadMetadataContainer?: string | undefined;
   /** The blob generation id. */
@@ -2603,7 +2603,7 @@ export interface Blobstore2Info {
   /** Read handle passed from Bigstore -> Scotty for a GCS download. This is a signed, serialized blobstore2.ReadHandle proto which must never be set outside of Bigstore, and is not applicable to non-GCS media downloads. */
   downloadReadHandle?: string | undefined;
   /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
+  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
   /** A serialized Object Fragment List Creation Info passed from Bigstore -> Scotty for a GCS upload. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   uploadFragmentListCreationInfo?: string | undefined;
 }

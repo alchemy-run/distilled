@@ -2676,15 +2676,15 @@ export interface ObtainTokenRequest {
   /** Set equal to `authorization_code` if `code` is provided in order to gain user-level access. Otherwise, set equal to `client_credentials` to obtain app-level access only. */
   grant_type: string;
   /** A user authorization code, obtained from the redirect after an [Authorization request](#authorize) is approved. May alternatively be displayed to the user if `urn:ietf:wg:oauth:2.0:oob` is used as the `redirect_uri`. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The client ID, obtained during app registration. */
   client_id: string;
   /** The client secret, obtained during app registration. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Must match the `redirect_uri` used during the [Authorization request](#authorize). */
   redirect_uri: string;
   /** Required if [PKCE]() is used during the authorization request. This is the code verifier which was used to create the `code_challenge` using the `code_challenge_method` for the authorization request. */
-  code_verifier?: string | Redacted.Redacted<string> | undefined;
+  code_verifier?: Redacted.Redacted<string> | undefined;
   /** When `grant_type` is set to `client_credentials`, the list of requested OAuth scopes, separated by spaces (or pluses, if using query parameters). Must be a subset of the scopes requested at the time the application was created. If omitted, it defaults to `read`. Has no effect when `grant_type` is `authorization_code`. */
   scope?: string | undefined;
 }
@@ -2843,9 +2843,9 @@ export interface RevokeTokenRequest {
   /** The client ID, obtained during app registration. */
   client_id: string;
   /** The client secret, obtained during app registration. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The previously obtained token, to be invalidated. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeTokenResponse {}
 export interface SavePositionInTimelineRequestHome {
@@ -2921,7 +2921,7 @@ export interface SubscribeToPushNotificationsRequestSubscriptionKeys {
   /** User agent public key. Base64 encoded string of a public key from a ECDH keypair using the `prime256v1` curve. */
   p256dh: string;
   /** Auth secret. Base64 encoded string of 16 bytes of random data. */
-  auth: string | Redacted.Redacted<string>;
+  auth: Redacted.Redacted<string>;
 }
 export interface SubscribeToPushNotificationsRequestSubscription {
   /** The endpoint URL that is called when a notification event occurs. */

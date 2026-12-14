@@ -316,7 +316,7 @@ export interface CreateCloudTokenRequest {
   /** The cloud provider. */
   provider: CreateCloudTokenRequestProvider | (string & {});
   /** The API token for the cloud provider. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A friendly name for the token. */
   name: string;
 }
@@ -384,7 +384,7 @@ export interface CreateDatabaseClickhouseRequest {
   /** Clickhouse admin user */
   clickhouse_admin_user?: string | undefined;
   /** Clickhouse admin password */
-  clickhouse_admin_password?: string | Redacted.Redacted<string> | undefined;
+  clickhouse_admin_password?: Redacted.Redacted<string> | undefined;
   /** Name of the database */
   name?: string | undefined;
   /** Description of the database */
@@ -438,7 +438,7 @@ export interface CreateDatabaseDragonflyRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** DragonFly password */
-  dragonfly_password?: string | Redacted.Redacted<string> | undefined;
+  dragonfly_password?: Redacted.Redacted<string> | undefined;
   /** Name of the database */
   name?: string | undefined;
   /** Description of the database */
@@ -545,7 +545,7 @@ export interface CreateDatabaseKeydbRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** KeyDB password */
-  keydb_password?: string | Redacted.Redacted<string> | undefined;
+  keydb_password?: Redacted.Redacted<string> | undefined;
   /** KeyDB conf */
   keydb_conf?: string | undefined;
   /** Name of the database */
@@ -603,11 +603,11 @@ export interface CreateDatabaseMariadbRequest {
   /** MariaDB conf */
   mariadb_conf?: string | undefined;
   /** MariaDB root password */
-  mariadb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_root_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB user */
   mariadb_user?: string | undefined;
   /** MariaDB password */
-  mariadb_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB database */
   mariadb_database?: string | undefined;
   /** Name of the database */
@@ -719,9 +719,9 @@ export interface CreateDatabaseMysqlRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** MySQL root password */
-  mysql_root_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_root_password?: Redacted.Redacted<string> | undefined;
   /** MySQL password */
-  mysql_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_password?: Redacted.Redacted<string> | undefined;
   /** MySQL user */
   mysql_user?: string | undefined;
   /** MySQL database */
@@ -781,7 +781,7 @@ export interface CreateDatabasePostgresqlRequest {
   /** PostgreSQL user */
   postgres_user?: string | undefined;
   /** PostgreSQL password */
-  postgres_password?: string | Redacted.Redacted<string> | undefined;
+  postgres_password?: Redacted.Redacted<string> | undefined;
   /** PostgreSQL database */
   postgres_db?: string | undefined;
   /** PostgreSQL initdb args */
@@ -845,7 +845,7 @@ export interface CreateDatabaseRedisRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** Redis password */
-  redis_password?: string | Redacted.Redacted<string> | undefined;
+  redis_password?: Redacted.Redacted<string> | undefined;
   /** Redis conf */
   redis_conf?: string | undefined;
   /** Name of the database */
@@ -1123,7 +1123,7 @@ export interface CreateDockerfileApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreateDockerfileApplicationRequestHttpBasicAuthHashAlgorithm
@@ -1327,7 +1327,7 @@ export interface CreateDockerimageApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreateDockerimageApplicationRequestHttpBasicAuthHashAlgorithm
@@ -1450,9 +1450,9 @@ export interface CreateGithubAppRequest {
   /** GitHub OAuth App Client ID. */
   client_id: string;
   /** GitHub OAuth App Client Secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Webhook secret for GitHub webhooks. */
-  webhook_secret?: string | Redacted.Redacted<string> | undefined;
+  webhook_secret?: Redacted.Redacted<string> | undefined;
   /** UUID of an existing private key for GitHub App authentication. */
   private_key_uuid: string;
   /** Is this app system-wide (cloud only). */
@@ -1490,9 +1490,9 @@ export interface CreateGitlabAppRequest {
   /** GitLab OAuth Application ID. */
   client_id?: string | null | undefined;
   /** GitLab OAuth Application Secret. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** Webhook secret token (auto-generated when omitted). */
-  webhook_token?: string | Redacted.Redacted<string> | null | undefined;
+  webhook_token?: Redacted.Redacted<string> | null | undefined;
   /** OAuth redirect URI registered in GitLab. */
   redirect_uri?: string | null | undefined;
   /** Is this app system-wide (non-cloud instances only). */
@@ -1867,7 +1867,7 @@ export interface CreatePrivateDeployKeyApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePrivateDeployKeyApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2150,7 +2150,7 @@ export interface CreatePrivateGiteaAppApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePrivateGiteaAppApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2433,7 +2433,7 @@ export interface CreatePrivateGithubAppApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePrivateGithubAppApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2464,7 +2464,7 @@ export interface CreatePrivateGithubAppApplicationResponse {
 export interface CreatePrivateKeyRequest {
   name?: string | undefined;
   description?: string | undefined;
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
 }
 export interface CreatePrivateKeyResponse {
   uuid?: string | undefined;
@@ -2544,7 +2544,7 @@ export interface CreatePublicApplicationRequest {
   /** Username for HTTPS access to a private repository on a custom Git host (not github.com). */
   git_https_username?: string | null | undefined;
   /** Password or access token for HTTPS access to a private repository on a custom Git host (not github.com). It is stored encrypted and never returned. */
-  git_https_password?: string | Redacted.Redacted<string> | null | undefined;
+  git_https_password?: Redacted.Redacted<string> | null | undefined;
   /** The build pack type. */
   build_pack: CreatePublicApplicationRequestBuildPack | (string & {});
   /** The ports to expose. */
@@ -2744,7 +2744,7 @@ export interface CreatePublicApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePublicApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2794,7 +2794,7 @@ export interface CreateS3StorageRequest {
   /** S3: the access key. Other types: the username. */
   key: string;
   /** S3: the secret key. Other types: the password. SFTP: not needed with private_key_uuid. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SFTP only: the UUID of a private key of your team to log in with instead of a password. */
   private_key_uuid?: string | null | undefined;
   /** Whether the storage is marked usable. */
@@ -2887,7 +2887,7 @@ export type CreateSecretManagerIntegrationTokenRequestCapabilitiesList = Array<
 export interface CreateSecretManagerIntegrationTokenRequest {
   provider: CreateSecretManagerIntegrationTokenRequestProvider | (string & {});
   name: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Cloudflare: dns, tunnel (tunnel needs dns). Default: dns. Secret managers: secrets. */
   capabilities?: CreateSecretManagerIntegrationTokenRequestCapabilitiesList | undefined;
   /** Cloudflare only. Create DNS records when a domain is added. Default: true. */
@@ -5592,7 +5592,7 @@ export interface LoginServerRegistryRequest {
   registry: string;
   username: string;
   /** Password or access token. Never returned. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface LoginServerRegistryResponse {
   message?: string | undefined;
@@ -5628,7 +5628,7 @@ export interface MigrateServerBetweenInstancesRequest {
   uuid: string;
   target_url: string;
   /** API token on the target instance (root or write) */
-  target_token: string | Redacted.Redacted<string>;
+  target_token: Redacted.Redacted<string>;
 }
 export interface MigrateServerBetweenInstancesResponse {}
 export interface MigrateServiceByUuidRequest {
@@ -6197,7 +6197,7 @@ export interface UpdateApplicationByUuidRequest {
   /** Username for HTTPS access to a private repository on a custom Git host. Send null to remove it. */
   git_https_username?: string | null | undefined;
   /** Password or access token for HTTPS access to a private repository on a custom Git host. It is stored encrypted and never returned. Send null or an empty string to remove the credentials. */
-  git_https_password?: string | Redacted.Redacted<string> | null | undefined;
+  git_https_password?: Redacted.Redacted<string> | null | undefined;
   /** The ports to expose. */
   ports_exposes?: string | undefined;
   /** The build pack type. */
@@ -6515,7 +6515,7 @@ export interface UpdateDatabaseByUuidRequest {
   /** PostgreSQL user */
   postgres_user?: string | undefined;
   /** PostgreSQL password */
-  postgres_password?: string | Redacted.Redacted<string> | undefined;
+  postgres_password?: Redacted.Redacted<string> | undefined;
   /** PostgreSQL database */
   postgres_db?: string | undefined;
   /** PostgreSQL initdb args */
@@ -6527,25 +6527,25 @@ export interface UpdateDatabaseByUuidRequest {
   /** Clickhouse admin user */
   clickhouse_admin_user?: string | undefined;
   /** Clickhouse admin password */
-  clickhouse_admin_password?: string | Redacted.Redacted<string> | undefined;
+  clickhouse_admin_password?: Redacted.Redacted<string> | undefined;
   /** DragonFly password */
-  dragonfly_password?: string | Redacted.Redacted<string> | undefined;
+  dragonfly_password?: Redacted.Redacted<string> | undefined;
   /** Redis password */
-  redis_password?: string | Redacted.Redacted<string> | undefined;
+  redis_password?: Redacted.Redacted<string> | undefined;
   /** Redis conf */
   redis_conf?: string | undefined;
   /** KeyDB password */
-  keydb_password?: string | Redacted.Redacted<string> | undefined;
+  keydb_password?: Redacted.Redacted<string> | undefined;
   /** KeyDB conf */
   keydb_conf?: string | undefined;
   /** MariaDB conf */
   mariadb_conf?: string | undefined;
   /** MariaDB root password */
-  mariadb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_root_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB user */
   mariadb_user?: string | undefined;
   /** MariaDB password */
-  mariadb_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB database */
   mariadb_database?: string | undefined;
   /** Mongo conf */
@@ -6553,13 +6553,13 @@ export interface UpdateDatabaseByUuidRequest {
   /** Mongo initdb root username */
   mongo_initdb_root_username?: string | undefined;
   /** Mongo initdb root password */
-  mongo_initdb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mongo_initdb_root_password?: Redacted.Redacted<string> | undefined;
   /** Mongo initdb init database */
   mongo_initdb_database?: string | undefined;
   /** MySQL root password */
-  mysql_root_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_root_password?: Redacted.Redacted<string> | undefined;
   /** MySQL password */
-  mysql_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_password?: Redacted.Redacted<string> | undefined;
   /** MySQL user */
   mysql_user?: string | undefined;
   /** MySQL database */
@@ -6741,9 +6741,9 @@ export interface UpdateGithubAppRequest {
   /** GitHub Client ID */
   client_id?: string | undefined;
   /** GitHub Client Secret */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** GitHub Webhook Secret */
-  webhook_secret?: string | Redacted.Redacted<string> | undefined;
+  webhook_secret?: Redacted.Redacted<string> | undefined;
   /** Private key UUID */
   private_key_uuid?: string | undefined;
   /** Is system wide (non-cloud instances only) */
@@ -6772,9 +6772,9 @@ export interface UpdateGitlabAppRequest {
   /** OAuth Application ID */
   client_id?: string | null | undefined;
   /** OAuth Application Secret */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** Webhook secret token */
-  webhook_token?: string | Redacted.Redacted<string> | null | undefined;
+  webhook_token?: Redacted.Redacted<string> | null | undefined;
   /** OAuth redirect URI */
   redirect_uri?: string | null | undefined;
   /** Is system wide (non-cloud instances only) */
@@ -6796,7 +6796,7 @@ export interface UpdateIntegrationTokenByUuidRequest {
   uuid: string;
   name?: string | undefined;
   /** New secret. Required when base_url, client_id (Infisical), or namespace (Vault) changes. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   capabilities?: UpdateIntegrationTokenByUuidRequestCapabilitiesList | undefined;
   /** Cloudflare only. */
   automatic_dns?: boolean | undefined;
@@ -6836,7 +6836,7 @@ export interface UpdatePrivateKeyRequest {
   uuid: string;
   name?: string | undefined;
   description?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdatePrivateKeyResponse {
   uuid?: string | undefined;
@@ -6888,7 +6888,7 @@ export interface UpdateS3StorageByUuidRequest {
   /** S3: the access key. Other types: the username. */
   key?: string | undefined;
   /** S3: the secret key. Other types: the password. SFTP: sending a password switches the login to the password. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SFTP only: the UUID of a private key of your team to log in with. Null switches the login to the saved password. */
   private_key_uuid?: string | null | undefined;
   /** Whether the storage is marked usable. */
@@ -7054,13 +7054,13 @@ export interface UpdateServerLogDrainsRequest {
   /** Server UUID */
   uuid: string;
   is_logdrain_newrelic_enabled?: boolean | undefined;
-  logdrain_newrelic_license_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_newrelic_license_key?: Redacted.Redacted<string> | undefined;
   logdrain_newrelic_base_uri?: string | undefined;
   is_logdrain_axiom_enabled?: boolean | undefined;
   logdrain_axiom_dataset_name?: string | undefined;
   /** Base domain of the Axiom edge deployment. Default: us-east-1.aws.edge.axiom.co. Use eu-central-1.aws.edge.axiom.co for EU datasets. */
   logdrain_axiom_domain?: string | undefined;
-  logdrain_axiom_api_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_axiom_api_key?: Redacted.Redacted<string> | undefined;
   is_logdrain_custom_enabled?: boolean | undefined;
   logdrain_custom_config?: string | undefined;
   logdrain_custom_config_parser?: string | undefined;
@@ -7104,7 +7104,7 @@ export interface UpdateServerSentinelRequest {
   uuid: string;
   is_metrics_enabled?: boolean | undefined;
   is_sentinel_debug_enabled?: boolean | undefined;
-  sentinel_token?: string | Redacted.Redacted<string> | undefined;
+  sentinel_token?: Redacted.Redacted<string> | undefined;
   sentinel_metrics_refresh_rate_seconds?: number | undefined;
   sentinel_metrics_history_days?: number | undefined;
   sentinel_push_interval_seconds?: number | undefined;
@@ -7115,7 +7115,7 @@ export interface UpdateServerSentinelRequest {
   traffic_retention_1d_days?: number | undefined;
   is_geoip_enabled?: boolean | undefined;
   geoip_refresh_days?: number | undefined;
-  geoip_maxmind_license_key?: string | Redacted.Redacted<string> | null | undefined;
+  geoip_maxmind_license_key?: Redacted.Redacted<string> | null | undefined;
   /** How Sentinel stores client IPs: full, anonymized (IPv4 /24, IPv6 /48), or off. */
   traffic_ip_mode?: UpdateServerSentinelRequestTrafficIpMode | (string & {}) | undefined;
 }

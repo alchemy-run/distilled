@@ -936,7 +936,7 @@ export type ScimConfigAuthenticationHttpBasicScheme = "httpbasic";
 /** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. */
 export interface ScimConfigAuthenticationHttpBasic {
   /** Password used to authenticate with the remote SCIM service. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The authentication scheme to use when making SCIM requests to this application. */
   scheme: ScimConfigAuthenticationHttpBasicScheme;
   /** User name used to authenticate with the remote SCIM service. */
@@ -949,7 +949,7 @@ export interface ScimConfigAuthenticationOauthBearerToken {
   /** The authentication scheme to use when making SCIM requests to this application. */
   scheme: ScimConfigAuthenticationOauthBearerTokenScheme;
   /** Token used to authenticate with the remote SCIM service. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The authentication scheme to use when making SCIM requests to this application. */
 export type ScimConfigAuthenticationOauth2Scheme = "oauth2";
@@ -962,7 +962,7 @@ export interface ScimConfigAuthenticationOauth2 {
   /** Client ID used to authenticate when generating a token for authenticating with the remote SCIM service. */
   clientId: string;
   /** Secret used to authenticate when generating a token for authenticating with the remove SCIM service. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The authentication scheme to use when making SCIM requests to this application. */
   scheme: ScimConfigAuthenticationOauth2Scheme;
   /** The authorization scopes to request when generating the token used to authenticate with the remove SCIM service. */
@@ -977,7 +977,7 @@ export interface ScimConfigAuthenticationAccessServiceToken {
   /** Client ID of the Access service token used to authenticate with the remote service. */
   clientId: string;
   /** Client secret of the Access service token used to authenticate with the remote service. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The authentication scheme to use when making SCIM requests to this application. */
   scheme: ScimConfigAuthenticationAccessServiceTokenScheme;
 }
@@ -1537,7 +1537,7 @@ export interface OidcSaasApp {
   /** The application client id */
   clientId?: string | null | undefined;
   /** The application client secret, only returned on POST request. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   createdAt?: string | null | undefined;
   customClaims?: OidcSaasAppCustomClaims | null | undefined;
   /** The OIDC flows supported by this application */
@@ -2667,7 +2667,7 @@ export interface AccessScimConfigAuthenticationOauthBearerToken {
   /** The authentication scheme to use when making SCIM requests to this application. */
   scheme: ScimConfigAuthenticationOauthBearerTokenScheme2;
   /** Token used to authenticate with the remote SCIM service. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type AccessScimConfigSingleAuthentication =
   | ScimConfigAuthenticationHttpBasic
@@ -2796,7 +2796,7 @@ export interface AccessOidcSaasApp {
   /** The application client id */
   clientId?: string | null | undefined;
   /** The application client secret, only returned on POST request. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   createdAt?: string | null | undefined;
   customClaims?: OidcSaasAppCustomClaims2 | null | undefined;
   /** The OIDC flows supported by this application */
@@ -3016,7 +3016,7 @@ export interface AzureADConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AzureADConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3037,7 +3037,7 @@ export interface AccessCentrifyConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AccessCentrifyConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3051,7 +3051,7 @@ export interface GenericOauthConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Custom claims */
 export type AccessGoogleConfigClaims = Array<string>;
@@ -3060,7 +3060,7 @@ export interface AccessGoogleConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AccessGoogleConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3075,7 +3075,7 @@ export interface GoogleAppsConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: GoogleAppsConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3096,7 +3096,7 @@ export interface AccessOidcConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AccessOidcConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3117,7 +3117,7 @@ export interface AccessDuoConfig {
   /** The client ID from the Duo Generic OIDC Relying Party metadata. */
   clientId?: string | undefined;
   /** The client secret from the Duo Generic OIDC Relying Party metadata. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The issuer URL from the Duo Generic OIDC Relying Party metadata. */
   issuerUrl?: string | undefined;
 }
@@ -3128,7 +3128,7 @@ export interface AccessOktaConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AccessOktaConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3145,7 +3145,7 @@ export interface AccessOneloginConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AccessOneloginConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3160,7 +3160,7 @@ export interface AccessPingoneConfig {
   /** Your OAuth Client ID */
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Custom claims */
   claims?: AccessPingoneConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -4314,7 +4314,7 @@ export interface CreateCwsBasicAuthCredentialsSecretRequest {
   /** Optional deactivation deadline (RFC 3339). Omit or null for no expiry. */
   expiresAt?: string | null | undefined;
   /** Password stored only as a one-way hash and never returned. Maximum 72 UTF-8 bytes. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateCwsBasicAuthCredentialsSecretResponse {
   createdAt: string;

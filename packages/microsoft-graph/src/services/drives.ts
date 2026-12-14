@@ -5380,7 +5380,7 @@ export interface CreateItemsSubscriptionsRequest {
   /** Optional. The subscriber's ECDH public key, base64url-encoded (P-256 uncompressed point, 65 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('p256dh'). Used as the peer public key during ECDH key agreement to derive the per-message content encryption key for RFC 8291 payload encryption. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
   webPushEncryptionP256dhPublicKey?: string | null | undefined;
   /** Optional. The subscriber's auth secret, base64url-encoded (16 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('auth'). Used as the HMAC-SHA-256 salt for the HKDF combine step that derives key material for RFC 8291 payload encryption. Write-only: this value is never returned in GET responses (returned as null). Treat as a secret. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
-  webPushEncryptionSecret?: string | Redacted.Redacted<string> | null | undefined;
+  webPushEncryptionSecret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateItemsSubscriptionsResponse {
   /** The unique identifier for an entity. Read-only. */
@@ -5465,7 +5465,7 @@ export interface CreateLinkRequest {
   type?: string | null | undefined;
   scope?: string | null | undefined;
   expirationDateTime?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   message?: string | null | undefined;
   recipients?: CreateLinkRequestRecipientsList | undefined;
   retainInheritedPermissions?: boolean | null | undefined;
@@ -5514,7 +5514,7 @@ export interface CreateListItemLinkRequest {
   type?: string | null | undefined;
   scope?: string | null | undefined;
   expirationDateTime?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   message?: string | null | undefined;
   recipients?: CreateListItemLinkRequestRecipientsList | undefined;
   retainInheritedPermissions?: boolean | null | undefined;
@@ -6042,7 +6042,7 @@ export interface CreateSubscriptionsRequest {
   /** Optional. The subscriber's ECDH public key, base64url-encoded (P-256 uncompressed point, 65 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('p256dh'). Used as the peer public key during ECDH key agreement to derive the per-message content encryption key for RFC 8291 payload encryption. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
   webPushEncryptionP256dhPublicKey?: string | null | undefined;
   /** Optional. The subscriber's auth secret, base64url-encoded (16 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('auth'). Used as the HMAC-SHA-256 salt for the HKDF combine step that derives key material for RFC 8291 payload encryption. Write-only: this value is never returned in GET responses (returned as null). Treat as a secret. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
-  webPushEncryptionSecret?: string | Redacted.Redacted<string> | null | undefined;
+  webPushEncryptionSecret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateSubscriptionsResponse {
   /** The unique identifier for an entity. Read-only. */
@@ -21097,7 +21097,7 @@ export interface InviteRequest {
   recipients?: InviteRequestRecipientsList | undefined;
   retainInheritedPermissions?: boolean | null | undefined;
   expirationDateTime?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
   nextLink?: string | undefined;
 }
@@ -30430,7 +30430,7 @@ export interface UpdateItemsSubscriptionsRequest {
   /** Optional. The subscriber's ECDH public key, base64url-encoded (P-256 uncompressed point, 65 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('p256dh'). Used as the peer public key during ECDH key agreement to derive the per-message content encryption key for RFC 8291 payload encryption. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
   webPushEncryptionP256dhPublicKey?: string | null | undefined;
   /** Optional. The subscriber's auth secret, base64url-encoded (16 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('auth'). Used as the HMAC-SHA-256 salt for the HKDF combine step that derives key material for RFC 8291 payload encryption. Write-only: this value is never returned in GET responses (returned as null). Treat as a secret. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
-  webPushEncryptionSecret?: string | Redacted.Redacted<string> | null | undefined;
+  webPushEncryptionSecret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateItemsSubscriptionsResponse {
   /** The unique identifier for an entity. Read-only. */
@@ -32341,7 +32341,7 @@ export interface UpdateSubscriptionsRequest {
   /** Optional. The subscriber's ECDH public key, base64url-encoded (P-256 uncompressed point, 65 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('p256dh'). Used as the peer public key during ECDH key agreement to derive the per-message content encryption key for RFC 8291 payload encryption. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
   webPushEncryptionP256dhPublicKey?: string | null | undefined;
   /** Optional. The subscriber's auth secret, base64url-encoded (16 bytes pre-encoding). Obtained from the browser via PushSubscription.getKey('auth'). Used as the HMAC-SHA-256 salt for the HKDF combine step that derives key material for RFC 8291 payload encryption. Write-only: this value is never returned in GET responses (returned as null). Treat as a secret. Required when notificationUrl targets a known Web Push service origin; rejected with 400 Bad Request if supplied on a standard webhook subscription. For more information, see RFC 8291 Section 3. */
-  webPushEncryptionSecret?: string | Redacted.Redacted<string> | null | undefined;
+  webPushEncryptionSecret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateSubscriptionsResponse {
   /** The unique identifier for an entity. Read-only. */
@@ -34308,8 +34308,8 @@ export interface ValidatePermissionRequest {
   driveId: string;
   /** The unique identifier of driveItem */
   driveItemId: string;
-  challengeToken?: string | Redacted.Redacted<string> | null | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  challengeToken?: Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface ValidatePermissionResponse {}
 export interface ValueRequest {

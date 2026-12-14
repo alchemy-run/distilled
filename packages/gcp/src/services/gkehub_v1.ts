@@ -446,9 +446,9 @@ export interface IdentityServiceAzureADConfig {
   /** Optional. Claim in the AzureAD ID Token that holds the user details. */
   userClaim?: string | undefined;
   /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Output only. Encrypted AzureAD client secret. */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** The redirect URL that kubectl uses for authorization. */
   kubectlRedirectUri?: string | undefined;
   /** Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant. */
@@ -468,11 +468,11 @@ export interface IdentityServiceServerConfig {
 /** The structure holds the LDAP simple binding credential. */
 export interface IdentityServiceSimpleBindCredentials {
   /** Output only. The encrypted password of the service account object/user. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Required. The distinguished name(DN) of the service account object/user. */
   dn?: string | undefined;
   /** Required. Input only. The password of the service account object/user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Contains the credentials of the service account which is authorized to perform the LDAP search in the directory. The credentials can be supplied by the combination of the DN and password or the client certificate. */
 export interface IdentityServiceServiceAccountConfig {
@@ -551,11 +551,11 @@ export interface IdentityServiceOidcConfig {
   /** Prefix to prepend to user name. */
   userPrefix?: string | undefined;
   /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Prefix to prepend to group name. */
   groupPrefix?: string | undefined;
   /** Output only. Encrypted OIDC Client secret */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** Claim in OIDC ID token that holds group information. */
   groupsClaim?: string | undefined;
   /** Claim in OIDC ID token that holds username. */

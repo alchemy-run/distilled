@@ -2127,7 +2127,7 @@ export type IntegrationWifiWpa2PersonalSecurityConfigurationDetailDtoPmfMode =
   | "OPTIONAL";
 export interface IntegrationWifiPresharedKeyDto {
   network: WifiNetworkReference;
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
 }
 export type IntegrationWifiWpa2PersonalSecurityConfigurationDetailDtoPresharedKeysList =
   Array<IntegrationWifiPresharedKeyDto>;
@@ -2138,7 +2138,7 @@ export interface IntegrationWifiWpa2PersonalSecurityConfigurationDetailDto {
   fastRoamingEnabled?: boolean | undefined;
   /** Group rekey interval in seconds. Sets how often connected device groups are assigned a new key. If null, then it is disabled. This feature is not available for IoT configuration. */
   groupRekeyIntervalSeconds?: number | undefined;
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** Protected Management Frames mode. If null, then it is disabled. This feature is not available for IoT configuration. */
   pmfMode?:
     | IntegrationWifiWpa2PersonalSecurityConfigurationDetailDtoPmfMode
@@ -2185,7 +2185,7 @@ export interface IntegrationWifiWpa2Wpa3PersonalSecurityConfigurationDetailDto {
   fastRoamingEnabled?: boolean | undefined;
   /** Group rekey interval in seconds. Sets how often connected device groups are assigned a new key. If null, then it is disabled. This feature is not available for IoT configuration. */
   groupRekeyIntervalSeconds?: number | undefined;
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
   /** Protected Management Frames mode. If null, then it is disabled. This feature is not available for IoT configuration. */
   pmfMode: IntegrationWifiWpa2Wpa3PersonalSecurityConfigurationDetailDtoPmfMode | (string & {});
   /** Configuration for SAE (Simultaneous Authentication of Equals). */
@@ -2218,7 +2218,7 @@ export interface IntegrationWifiWpa3PersonalSecurityConfigurationDetailDto {
   fastRoamingEnabled?: boolean | undefined;
   /** Group rekey interval in seconds. Sets how often connected device groups are assigned a new key. If null, then it is disabled. This feature is not available for IoT configuration. */
   groupRekeyIntervalSeconds?: number | undefined;
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
   /** Configuration for SAE (Simultaneous Authentication of Equals). */
   saeConfiguration: IntegrationWifiSaeConfigurationDto;
 }

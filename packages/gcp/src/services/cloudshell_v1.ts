@@ -154,11 +154,11 @@ export interface Operation {
 /** Request message for AuthorizeEnvironment. */
 export interface AuthorizeEnvironmentRequest {
   /** The OAuth access token that should be sent to the environment. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The time when the credentials expire. If not set, defaults to one hour from when the server received the request. */
   expireTime?: string | undefined;
   /** The OAuth ID token that should be sent to the environment. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizeUsersEnvironmentsRequest extends AuthorizeEnvironmentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -279,7 +279,7 @@ export interface StartEnvironmentRequest {
   /** Public keys that should be added to the environment before it is started. */
   publicKeys?: StringList | undefined;
   /** The initial access token passed to the environment. If this is present and valid, the environment will be pre-authenticated with gcloud so that the user can run gcloud commands in Cloud Shell without having to log in. This code can be updated later by calling AuthorizeEnvironment. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface StartUsersEnvironmentsRequest extends StartEnvironmentRequest {
   /** Selector specifying which fields to include in a partial response. */

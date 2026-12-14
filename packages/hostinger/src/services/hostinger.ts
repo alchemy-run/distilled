@@ -810,7 +810,7 @@ export interface CreateAgencyHostingANewWebsiteV1RequestSettings {
 export type CreateAgencyHostingANewWebsiteV1RequestType = "node-static";
 export interface CreateAgencyHostingANewWebsiteV1RequestWordpressAdmin {
   user: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   email: string;
 }
 /** WordPress installation options */
@@ -865,7 +865,7 @@ export interface CreateAgencyHostingWebsiteDatabaseUserV1Request {
   /** Database username to create (alphanumeric and underscores). */
   database_user: string;
   /** Password for the database user (requires mixed case, letters, and numbers). */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Host the user connects from (IPv4, IPv6, % wildcard, or localhost). Defaults to localhost. */
   host?: string | null | undefined;
 }
@@ -885,7 +885,7 @@ export interface CreateAgencyHostingWebsiteDatabaseV1Request {
   /** Database username to create alongside the database (alphanumeric characters). */
   database_user: string;
   /** Password for the database user (requires mixed case, letters, and numbers). */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Non-system users that can access the database. */
 export type AgencyHostingV1WebsitesDatabasesDatabaseResourceUsersList =
@@ -1514,7 +1514,7 @@ export interface CreateHostingAccountDatabaseV1Request {
   /** Database user. If the account username prefix is omitted, it is added automatically. */
   user: string;
   /** Database user password: 8 to 50 characters with uppercase and lowercase letters and a number. Must differ from the database user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Website domain assigned to the database. */
   website_domain: string;
 }
@@ -1548,7 +1548,7 @@ export interface CreateHostingPocketBaseBackendV1Request {
   /** Email of the PocketBase superuser. Defaults to the email of the website owner. */
   superuser_email?: string | null | undefined;
   /** Password for the PocketBase superuser, 10-128 characters. Leave it out to have a strong one generated. Either way it is returned once in the response and never stored. */
-  superuser_password?: string | Redacted.Redacted<string> | null | undefined;
+  superuser_password?: Redacted.Redacted<string> | null | undefined;
 }
 /** Live process state. The instance sleeps when idle and wakes on the first request. Usually null right after creation. */
 export type HostingV1PocketBaseBackendCreatedResourceState =
@@ -1759,7 +1759,7 @@ export interface CreateMailMailboxV1Request {
   /** Local part of the mailbox address (the part before the @). The domain is taken from the order. Must start and end with a letter or digit; single dots, underscores and hyphens are allowed in between. */
   local_part: string;
   /** Mailbox password. Minimum 8 characters with uppercase, lowercase, number and special character. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Mailbox status */
 export type MailV1MailboxesMailboxResourceStatus = "active" | "suspended";
@@ -5735,7 +5735,7 @@ export interface HostingChangeDatabasePasswordV1Request {
   /** Full database name as returned by the list databases endpoint. */
   name: string;
   /** New database user password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface HostingDeployStaticSiteArchiveV2Request {
   /** Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. */
@@ -5917,14 +5917,14 @@ export interface InstallHostingWordPressV1RequestCredentials {
   email: string;
   /** WordPress admin username */
   login: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Optional. If the named database already exists on the account, it is used for this WordPress install. Otherwise a new database is created with this name, or with a generated name when database is omitted or null. A new database gets a random database user and counts toward the plan's database limit. */
 export interface InstallHostingWordPressV1RequestDatabase {
   /** Database name (username prefix added if missing) */
   name?: string | undefined;
   /** Password for a new database. Random when omitted or null. Ignored when the named database already exists. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface InstallHostingWordPressV1Request {
   /** Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. */
@@ -8744,7 +8744,7 @@ export interface MailChangeMailboxPasswordV1Request {
   /** Mailbox resource ID */
   mailboxId: string;
   /** New mailbox password. Minimum 8 characters with uppercase, lowercase, number and special character; must not be a commonly used password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface MailUpdateForwarderKeepCopySettingV1Request {
   /** Forwarder resource ID */
@@ -8937,9 +8937,9 @@ export interface RecreateVPSVirtualMachineV1Request {
   /** Template ID */
   template_id: number;
   /** Root password for the virtual machine. If not provided, random password will be generated. Password will not be shown in the response. 12 to 50 characters with an uppercase letter, a lowercase letter, a number and at least one of -().&@?'#;/,+ (no other symbols). Known compromised passwords are rejected. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Panel password for the panel-based OS template. If not provided, random password will be generated. If OS does not support panel_password this field will be ignored. Password will not be shown in the response. 12 to 50 characters with an uppercase letter, a lowercase letter, a number and at least one of #%+:?@ (no other symbols). Known compromised passwords are rejected. */
-  panel_password?: string | Redacted.Redacted<string> | undefined;
+  panel_password?: Redacted.Redacted<string> | undefined;
   /** Post-install script to execute after virtual machine was recreated */
   post_install_script_id?: number | undefined;
   /** SSH public keys to add to the recreated virtual machine */
@@ -9303,7 +9303,7 @@ export interface SetHostingPocketBaseSuperuserV1Request {
   /** Email of the superuser to create or update. Defaults to the email of the website owner. */
   superuser_email?: string | null | undefined;
   /** New password of the PocketBase superuser, 10-128 characters. Leave it out to have a strong one generated. Either way it is returned once in the response and never stored. */
-  superuser_password?: string | Redacted.Redacted<string> | null | undefined;
+  superuser_password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface HostingV1PocketBaseSuperuserResource {
   /** Website domain that serves the PocketBase API */
@@ -9329,13 +9329,13 @@ export interface SetVPSPanelPasswordV1Request {
   /** Virtual Machine ID */
   virtualMachineId: number;
   /** Panel password for the virtual machine. 12 to 50 characters with an uppercase letter, a lowercase letter, a number and at least one of #%+:?@ (no other symbols). Known compromised passwords are rejected. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface SetVPSRootPasswordV1Request {
   /** Virtual Machine ID */
   virtualMachineId: number;
   /** Root password for the virtual machine. 12 to 50 characters with an uppercase letter, a lowercase letter, a number and at least one of -().&@?'#;/,+ (no other symbols). Known compromised passwords are rejected. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Domain contact information */
 export type StartDomainDomainTransferV1RequestDomainContacts =
@@ -9436,7 +9436,7 @@ export interface StartHostingWebsiteSetupV1RequestWordpressAdmin {
   /** WordPress admin username (letters, numbers, and underscore) */
   user: string;
   /** WordPress admin password (8-50 characters, mixed case, a digit, and not compromised) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** WordPress admin email address */
   email: string;
 }
@@ -9465,7 +9465,7 @@ export interface StartVPSRecoveryModeV1Request {
   /** Virtual Machine ID */
   virtualMachineId: number;
   /** Temporary root password for recovery mode */
-  root_password: string | Redacted.Redacted<string>;
+  root_password: Redacted.Redacted<string>;
 }
 export interface StartVPSVirtualMachineV1Request {
   /** Virtual Machine ID */
@@ -10443,7 +10443,7 @@ export interface VPSV1VirtualMachineSetupRequest {
   /** Post-install script ID */
   post_install_script_id?: number | undefined;
   /** Password for the virtual machine. If not provided, random password will be generated. Password will not be shown in the response. Used as both the root and the panel password, so it must pass both rules: 12 to 50 characters with an uppercase letter, a lowercase letter, a number and at least one of # + ? @ (no other symbols). Known compromised passwords are rejected. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Override default hostname of the virtual machine */
   hostname?: string | undefined;
   /** Install Monarx malware scanner (if supported) */
@@ -10489,7 +10489,7 @@ export interface VPSSetupPurchasedVirtualMachineV1Request {
   /** Post-install script ID */
   post_install_script_id?: number | undefined;
   /** Password for the virtual machine. If not provided, random password will be generated. Password will not be shown in the response. Used as both the root and the panel password, so it must pass both rules: 12 to 50 characters with an uppercase letter, a lowercase letter, a number and at least one of # + ? @ (no other symbols). Known compromised passwords are rejected. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Override default hostname of the virtual machine */
   hostname?: string | undefined;
   /** Install Monarx malware scanner (if supported) */

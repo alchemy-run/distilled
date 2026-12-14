@@ -117,7 +117,7 @@ export interface AcceptPartnerBusinessCommissionAdvanceRequest {
   /** Reviewed payment amount in USD. */
   expected_amount_usd: string;
   /** Signed offer token returned by the partner business response. Requires partner:commission_advance:accept permission to retrieve. */
-  offer_token: string | Redacted.Redacted<string>;
+  offer_token: Redacted.Redacted<string>;
   /** Reviewed CPA terms version. */
   terms_version: string;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */

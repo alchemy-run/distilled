@@ -146,7 +146,7 @@ export interface Pair {
   Value: string;
   Type?: string | undefined;
   Config?: string | undefined;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
 }
 export type PairList = Array<Pair>;
 export interface CreateConfigDataRequest {

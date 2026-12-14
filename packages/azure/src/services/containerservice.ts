@@ -2849,7 +2849,7 @@ export interface ManagedClusterWindowsProfile {
   /** Specifies the name of the administrator account. <br><br> **Restriction:** Cannot end in "." <br><br> **Disallowed values:** "administrator", "admin", "user", "user1", "test", "user2", "test1", "user3", "admin1", "1", "123", "a", "actuser", "adm", "admin2", "aspnet", "backup", "console", "david", "guest", "john", "owner", "root", "server", "sql", "support", "support_388945a0", "sys", "test2", "test3", "user4", "user5". <br><br> **Minimum-length:** 1 character <br><br> **Max-length:** 20 characters */
   adminUsername: string;
   /** Specifies the password of the administrator account. <br><br> **Minimum-length:** 8 characters <br><br> **Max-length:** 123 characters <br><br> **Complexity requirements:** 3 out of 4 conditions below need to be fulfilled <br> Has lower characters <br>Has upper characters <br> Has a digit <br> Has a special character (Regex match [\W_]) <br><br> **Disallowed values:** "abc@123", "P@$$w0rd", "P@ssw0rd", "P@ssword123", "Pa$$word", "pass@word1", "Password!", "Password1", "Password22", "iloveyou!" */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** The license type to use for Windows VMs. See [Azure Hybrid User Benefits](https://azure.microsoft.com/pricing/hybrid-benefit/faq/) for more details. */
   licenseType?: LicenseType | (string & {}) | undefined;
   /** Whether to enable CSI proxy. For more details on CSI proxy, see the [CSI proxy GitHub repo](https://github.com/kubernetes-csi/csi-proxy). */
@@ -2862,7 +2862,7 @@ export interface ManagedClusterServicePrincipalProfile {
   /** The ID for the service principal. */
   clientId: string;
   /** The secret password associated with the service principal in plain text. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Key-value pairs for configuring an add-on. */
 export type ManagedClusterAddonProfileConfigMap = { [key: string]: string | undefined };
@@ -3198,7 +3198,7 @@ export interface ManagedClusterAADProfile {
   /** (DEPRECATED) The server AAD application ID. Learn more at https://aka.ms/aks/aad-legacy. */
   serverAppID?: string | undefined;
   /** (DEPRECATED) The server AAD application secret. Learn more at https://aka.ms/aks/aad-legacy. */
-  serverAppSecret?: string | Redacted.Redacted<string> | undefined;
+  serverAppSecret?: Redacted.Redacted<string> | undefined;
   /** The AAD tenant ID to use for authentication. If not specified, will use the tenant of the deployment subscription. */
   tenantID?: string | undefined;
 }
@@ -6161,7 +6161,7 @@ export interface ResetManagedClusterServicePrincipalProfileRequest {
   /** The ID for the service principal. */
   clientId: string;
   /** The secret password associated with the service principal in plain text. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetManagedClusterServicePrincipalProfileResponse {
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -6209,7 +6209,7 @@ export interface RunManagedClusterCommandRequest {
   /** A base64 encoded zip file containing the files required by the command. */
   context?: string | undefined;
   /** AuthToken issued for AKS AAD Server App. */
-  clusterToken?: string | Redacted.Redacted<string> | undefined;
+  clusterToken?: Redacted.Redacted<string> | undefined;
 }
 /** Resource tags. */
 export type SnapshotsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };

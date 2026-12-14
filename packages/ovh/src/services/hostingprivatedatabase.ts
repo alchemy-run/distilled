@@ -59,7 +59,7 @@ export interface ConfirmHostingPrivateDatabaseTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmHostingPrivateDatabaseTerminationResponse = string;
 export interface CopyHostingPrivateDatabaseDatabaseRequest {
@@ -179,7 +179,7 @@ export interface CreateHostingPrivateDatabaseChangeFtpPasswordRequest {
   /** Service name */
   serviceName: string;
   /** New ftp admin password (alphanumeric and 8 characters minimum) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Private database available version */
 export type HostingPrivateDatabaseAvailableVersionEnum =
@@ -226,7 +226,7 @@ export interface CreateHostingPrivateDatabaseDatabaseWizardRequest {
   /** Grant of the user on this database */
   grant: HostingPrivateDatabaseGrantGrantEnum | (string & {});
   /** Password for the new user (alphanumeric and 8 characters minimum) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** New user name used to connect on your database */
   userName: string;
 }
@@ -266,7 +266,7 @@ export interface CreateHostingPrivateDatabaseUserRequest {
   /** Service name */
   serviceName: string;
   /** Password for the new user ( alphanumeric and 8 characters minimum ) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** User name used to connect on your databases */
   userName: string;
 }
@@ -276,7 +276,7 @@ export interface CreateHostingPrivateDatabaseUserChangePasswordRequest {
   /** User name */
   userName: string;
   /** Password for the new user ( alphanumeric and 8 characters minimum ) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateHostingPrivateDatabaseUserGrantRequest {
   /** Service name */

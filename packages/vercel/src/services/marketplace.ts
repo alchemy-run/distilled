@@ -602,7 +602,7 @@ export interface ImportResourceRequestSecretsItemEnvironmentOverrides {
 }
 export interface ImportResourceRequestSecretsItem {
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   prefix?: string | undefined;
   /** A map of environments to override values for the secret, used for setting different values across deployments in production, preview, and development environments. Note: the same value will be used for all deployments in the given environment. */
   environmentOverrides?: ImportResourceRequestSecretsItemEnvironmentOverrides | undefined;
@@ -689,8 +689,8 @@ export interface ReplaceInstallationsByIntegrationConfigurationIdResourcesByReso
 }
 export interface RevokeInstallationCredentialRequest {
   integrationConfigurationId: string;
-  token: string | Redacted.Redacted<string>;
-  client_secret: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   client_id?: string | undefined;
 }
 export interface RevokeInstallationCredentialResponse {
@@ -699,7 +699,7 @@ export interface RevokeInstallationCredentialResponse {
 }
 export interface RotateInstallationCredentialRequest {
   integrationConfigurationId: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   client_id?: string | undefined;
 }
 export type RotateInstallationCredentialResponseTokenType = "oauth2-token";

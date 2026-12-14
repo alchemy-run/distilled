@@ -50,7 +50,7 @@ export interface AddUserGroupMembersResponse {
 }
 export interface BindDeviceAccountPasswordRequest {
   Id: number;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -59,8 +59,8 @@ export interface BindDeviceAccountPasswordResponse {
 }
 export interface BindDeviceAccountPrivateKeyRequest {
   Id: number;
-  PrivateKey: string | Redacted.Redacted<string>;
-  PrivateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey: Redacted.Redacted<string>;
+  PrivateKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -129,7 +129,7 @@ export interface CreateChangePwdTaskRequest {
   ChangeMethod: number;
   AuthGenerationStrategy: number;
   RunAccount?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   PasswordLength?: number | undefined;
   SmallLetter?: number | undefined;
   BigLetter?: number | undefined;
@@ -137,7 +137,7 @@ export interface CreateChangePwdTaskRequest {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   DepartmentId?: string | undefined;
   Type?: number | undefined;
   Period?: number | undefined;
@@ -891,7 +891,7 @@ export interface ModifyChangePwdTaskRequest {
   TaskName?: string | undefined;
   DepartmentId?: string | undefined;
   RunAccount?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   PasswordLength?: number | undefined;
   SmallLetter?: number | undefined;
   BigLetter?: number | undefined;
@@ -899,7 +899,7 @@ export interface ModifyChangePwdTaskRequest {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   Type?: number | undefined;
   Period?: number | undefined;
   FirstTime?: string | undefined;
@@ -947,7 +947,7 @@ export interface ModifyOAuthSettingRequest {
   Enable: boolean;
   AuthMethod?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   CodeUrl?: string | undefined;
   TokenUrl?: string | undefined;
   UserInfoUrl?: string | undefined;

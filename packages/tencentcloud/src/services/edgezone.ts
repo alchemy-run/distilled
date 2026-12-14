@@ -57,7 +57,7 @@ export interface CreateInstancesRequest {
   InstanceName?: string | undefined;
   ImageId?: string | undefined;
   InstanceCount?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SSHKey?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -86,7 +86,7 @@ export interface CreatePublicNetworkInstanceRequest {
   RouteMode: string;
   Bandwidth?: number | undefined;
   BgpAsNumber?: number | undefined;
-  BgpPassword?: string | Redacted.Redacted<string> | undefined;
+  BgpPassword?: Redacted.Redacted<string> | undefined;
   InstanceType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

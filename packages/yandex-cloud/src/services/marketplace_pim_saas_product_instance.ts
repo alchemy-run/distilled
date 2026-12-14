@@ -38,7 +38,7 @@ export interface SaasInfo {
 }
 export interface ClaimProductInstanceRequest {
   /** Signed JWT token which contains information about product instance and subscription. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** ID of the resource to which the product instance will be claimed. */
   resourceId?: string | undefined;
   /** Additional information about the resource. */

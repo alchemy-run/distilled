@@ -537,7 +537,7 @@ export type DomainProvisioningDnsStatusEnum =
 /** Represents an HTTP certificate challenge. */
 export interface CertHttpChallenge {
   /** The token to serve at the specified URL path to satisfy the certificate challenge. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The URL path on which to serve the specified token to satisfy the certificate challenge. */
   path?: string | undefined;
 }
@@ -552,7 +552,7 @@ export type DomainProvisioningCertStatusEnum =
 /** Represents a DNS certificate challenge. */
 export interface CertDnsChallenge {
   /** The value that must be present as a TXT record on the domain name to satisfy the challenge. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The domain name upon which the DNS challenge must be satisfied. */
   domainName?: string | undefined;
 }

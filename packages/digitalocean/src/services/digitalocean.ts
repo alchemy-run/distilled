@@ -964,7 +964,7 @@ export interface AppsImageSourceSpec {
   /** - DOCKER_HUB: The DockerHub container registry type. - DOCR: The DigitalOcean container registry type. - GHCR: The Github container registry type. */
   registry_type?: AppsImageSourceSpecRegistryType | (string & {}) | undefined;
   /** The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used. - "$username:$access_token" for registries of type `DOCKER_HUB`. - "$username:$access_token" for registries of type `GHCR`. */
-  registry_credentials?: string | Redacted.Redacted<string> | undefined;
+  registry_credentials?: Redacted.Redacted<string> | undefined;
   /** The repository name. */
   repository?: string | undefined;
   /** The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided. */
@@ -999,19 +999,19 @@ export interface AppLogDestinationDatadogSpec {
   /** Datadog HTTP log intake endpoint. */
   endpoint?: string | undefined;
   /** Datadog API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 /** Logtail configuration. */
 export interface AppLogDestinationLogtailSpec {
   /** Logtail token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Configure Username and/or Password for Basic authentication. */
 export interface AppLogDestinationOpenSearchSpecBasicAuth {
   /** Username to authenticate with. Only required when `endpoint` is set. Defaults to `doadmin` when `cluster_name` is set. */
   user?: string | undefined;
   /** Password for user defined in User. Is required when `endpoint` is set. Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** OpenSearch configuration. */
 export interface AppLogDestinationOpenSearchSpec {
@@ -3709,7 +3709,7 @@ export interface CertificateRequestCustom {
   /** A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or `lets_encrypt` for one automatically generated with Let's Encrypt. */
   type?: CertificateRequestCustomType | (string & {}) | undefined;
   /** The contents of a PEM-formatted private-key corresponding to the SSL certificate. */
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
   /** The contents of a PEM-formatted public SSL certificate. */
   leaf_certificate: string;
   /** The full PEM-formatted trust chain between the certificate authority's certificate and your domain's SSL certificate. */
@@ -3814,7 +3814,7 @@ export interface CreateConnectionRequest {
   /** Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application (or a registered OAuth MCP server's client). */
   credential?: CreateConnectionRequestCredential | undefined;
   /** Required for MCP servers registered with `credentialRefSource: user_api_key` and rejected for all other providers. Write-only. Omit `credential`, `scopes`, `connection_parameters`, and `network` when setting `api_key`. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403 otherwise). */
   network?: CreateConnectionRequestNetwork | undefined;
 }
@@ -4447,7 +4447,7 @@ export interface DatadogLogsink {
   /** Datadog connection URL */
   site: string;
   /** Datadog API key */
-  datadog_api_key: string | Redacted.Redacted<string>;
+  datadog_api_key: Redacted.Redacted<string>;
 }
 export type CreateDatabaseLogsinkRequestConfig =
   | RsyslogLogsink
@@ -5895,7 +5895,7 @@ export interface ApiCreateAgentAPIKeyOutput {
 }
 export interface CreateGenaiAnthropicApiKeyRequest {
   /** Anthropic API key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Name of the key */
   name?: string | undefined;
 }
@@ -6039,7 +6039,7 @@ export interface ApiAWSDataSource {
   /** Region of bucket */
   region?: string | undefined;
   /** The AWS Secret Key */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
 }
 export type ApiChunkingAlgorithm =
   | "CHUNKING_ALGORITHM_UNKNOWN"
@@ -6060,13 +6060,13 @@ export interface ApiChunkingOptions {
 export interface ApiDropboxDataSource {
   folder?: string | undefined;
   /** Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens for reference. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** Google Drive Data Source */
 export interface ApiGoogleDriveDataSource {
   folder_id?: string | undefined;
   /** Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/google/tokens for reference. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** Spaces Bucket Data Source */
 export interface ApiSpacesDataSource {
@@ -6192,7 +6192,7 @@ export interface ApiCreateKnowledgeBaseDataSourceOutput {
 export interface ApiCandidateInferenceConfig {
   /** Reasoning effort for reasoning-capable models (e.g. "low", "medium", "high"). Validated against the candidate model's supported values; a model that advertises none rejects this field. */
   reasoning_effort?: string | undefined;
-  stop_token?: string | Redacted.Redacted<string> | undefined;
+  stop_token?: Redacted.Redacted<string> | undefined;
   system_prompt?: string | undefined;
   temperature?: number | undefined;
 }
@@ -6277,7 +6277,7 @@ export interface ApiDropboxOauth2GetTokensOutput {
 }
 export interface CreateGenaiOpenaiApiKeyRequest {
   /** OpenAI API key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Name of the key */
   name?: string | undefined;
 }
@@ -8181,7 +8181,7 @@ export interface EmailNotificationConfig {
 /** Slack notification channel configuration for create and update requests. `webhook_url` is write-only: send the full value to set or rotate. Omit `webhook_url` on update to keep the existing secret. */
 export interface SlackNotificationConfig {
   /** Slack incoming webhook URL. Write-only secret -- send the full value on create or update. Omit on update to retain the existing value. Never returned in responses. */
-  webhook_url?: string | Redacted.Redacted<string> | undefined;
+  webhook_url?: Redacted.Redacted<string> | undefined;
   /** The Slack channel name to notify. */
   channel: string;
 }
@@ -8190,19 +8190,19 @@ export interface WebhookBasicAuth {
   /** Basic auth username. */
   username: string;
   /** Basic auth password. Write-only secret -- send the full value on create or update. Omit on update to retain the existing value. Never returned in responses. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Bearer token authentication for a webhook create or update request. `token` is write-only: send the full value to set or rotate. Omit `token` on update to keep the existing token. */
 export interface WebhookBearerToken {
   /** Bearer token value sent in the Authorization header. Write-only secret -- send the full value on create or update. Omit on update to retain the existing value. Never returned in responses. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Optional custom HTTP headers to include on webhook deliveries. At most 20 headers are allowed. Reserved header names such as `host`, `content-type`, and `proxy-*` are rejected. */
 export type WebhookNotificationConfigHeadersMap = { [key: string]: string | undefined };
 /** Optional HMAC signature configuration for a webhook create or update request. `secret` is write-only: send the full value to set or rotate. Omit `secret` on update to keep the existing secret. */
 export interface WebhookSignatureConfig {
   /** Shared secret used to sign webhook payloads. Write-only secret -- send the full value on create or update. Omit on update to retain the existing value. Never returned in responses. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Generic HTTPS webhook notification channel configuration for create and update requests. The URL must use HTTPS and must not include userinfo. Optionally configure either `basic_auth` or `bearer_token` (not both), custom headers, and a signing secret. `url` is not a secret and is returned in full on read. Credential fields (`basic_auth.password`, `bearer_token.token`, `signature.secret`) are write-only: send the full value to set or rotate. Omit a secret field on update to keep the existing value. Responses return nested `*_status` objects instead of secret values. */
 export interface WebhookNotificationConfig {
@@ -8932,11 +8932,11 @@ export interface CreateMcpServerRequest {
   /** For `credentialRefSource: secret`: reference to a secret stored with DigitalOcean. Must match `^[A-Za-z0-9][A-Za-z0-9:/_.-]{0,254}$`. Set either `credentialRef` or `api_key`. */
   credentialRef?: string | undefined;
   /** For `credentialRefSource` secret: the key or token itself. DigitalOcean stores it; it is write-only and no response returns it. Set exactly one of `credentialRef` and `api_key`. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required for `credentialRefSource` connection: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually. */
   oauth_client_id?: string | undefined;
   /** Required for `credentialRefSource` connection. Write-only; no response returns it. */
-  oauth_client_secret?: string | Redacted.Redacted<string> | undefined;
+  oauth_client_secret?: Redacted.Redacted<string> | undefined;
   /** Required for `credentialRefSource` connection: the OAuth authorization endpoint. It must use the endpoint's scheme and port, on the endpoint's host or another host under the same registrable domain. */
   oauth_authorize_url?: string | undefined;
   /** Required for `credentialRefSource` connection: the OAuth token endpoint, under the same rules as `oauth_authorize_url`. */
@@ -9031,7 +9031,7 @@ export interface MicrovmSourceRegistryCredential {
   /** The registry user name. For Amazon ECR this is `AWS`. */
   username: string;
   /** The registry password or token. A short-lived token must be valid when the create runs. For Amazon ECR, use the output of `aws ecr get-login-password`. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`. */
 export interface MicrovmSource {
@@ -9071,7 +9071,7 @@ export interface MicrovmEgressPolicyCredentialsItem {
   /** How the value is sent. `bearer` sends `Bearer <secret>`; `raw` sends the secret as is. */
   scheme?: MicrovmEgressPolicyCredentialsItemScheme | (string & {}) | undefined;
   /** The credential value. It is stored in a secrets vault, never returned by the API, and cannot be read back. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Credentials the platform adds to outbound requests, so the workload never holds them. Settable only at create, and only in regions that support credential injection. Each host must be allowed by a rule (or `default_action` must be `allow`). HTTPS requests to these hosts are intercepted so the credential can be attached; clients that pin certificates will fail on them. The credential is sent in the `authorization` header. Credentials cannot be set when restoring a checkpoint: the restored MicroVM inherits the origin's. Responses include `host`, `path_prefix`, and `scheme` for each credential. The `secret` is never returned. */
 export type MicrovmEgressPolicyCredentialsList = Array<MicrovmEgressPolicyCredentialsItem>;
@@ -9455,7 +9455,7 @@ export type CreateMonitoringDestinationRequestType = "opensearch_dbaas" | "opens
 /** Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed. */
 export interface OpensearchConfigRequestCredentials {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface OpensearchConfigRequest {
   /** Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed. */
@@ -9910,7 +9910,7 @@ export interface CreatePartnerAttachmentRequestBgp {
   /** ASN of the peer router */
   peer_router_asn: number;
   /** BGP Auth Key */
-  auth_key: string | Redacted.Redacted<string>;
+  auth_key: Redacted.Redacted<string>;
 }
 /** Optional redundancy zone for the partner attachment. */
 export type CreatePartnerAttachmentRequestRedundancyZone = "MEGAPORT_BLUE" | "MEGAPORT_RED";
@@ -10036,11 +10036,11 @@ export interface CreateProviderCredentialsRequest {
   /** Required label, unique among the team's credentials for this provider, ignoring case. A duplicate returns 409. */
   display_name: string;
   /** Required for API-key credentials. Rejected for other kinds. Never returned. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required for OAuth client credentials. Rejected for other kinds. */
   client_id?: string | undefined;
   /** Required for OAuth client credentials. Rejected for other kinds. Never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Provider API HTTPS origin. Accepted only when the provider allows one, restricted to its allowed hosts, and required when the provider requires it. Do not send this alongside credential_parameters. */
   base_url?: string | undefined;
   /** Non-secret configuration for API-key providers that declare credential parameters. Validated against the provider's parameter definitions and used to derive base_url. Rejected for other credential kinds. */
@@ -10257,7 +10257,7 @@ export interface SandboxMount {
   /** Access key for the bucket. Sensitive; never echoed on get. */
   access_key?: string | undefined;
   /** Secret key for the bucket. Sensitive; never echoed on get. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** Optional folder inside the bucket (for example `data/2026`). */
   prefix?: string | undefined;
   /** When true, the mount is read-only. */
@@ -10297,7 +10297,7 @@ export interface SandboxAgentOauth {
 /** One credential of the agent. Set exactly one of `value` or `oauth`. */
 export interface SandboxAgentSecret {
   /** The credential itself. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Fill the credential from your team's connection to an OAuth provider. */
   oauth?: SandboxAgentOauth | undefined;
   /** With `value` only. The agent gets a placeholder instead of the value, and the sandbox's egress proxy sends the real credential only on requests to this `https://` URL (its host, and its path as a prefix). */
@@ -10368,7 +10368,7 @@ export interface SandboxAgentToolAuth {
   /** HTTP header name (for example `Authorization`). */
   header: string;
   /** Name of a secret declared in `agent.secrets` or `env_vars`. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Either a DigitalOcean catalog ref (when `url` is empty, for example `name=do.actions`) or an inline MCP server (when `url` is set). */
 export interface SandboxAgentTool {
@@ -10684,7 +10684,7 @@ export interface CreateSecurityScanRuleRequest {
 export interface CreateSecurityScanRuleResponse {}
 /** Key-value pairs to store in the secret. */
 export type CreateSecuritySecretRequestValuesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateSecuritySecretRequest {
   /** The name of the secret to create. */
@@ -13246,7 +13246,7 @@ export interface DatabasesBasicAuthCredentials {
   /** basic authentication username for metrics HTTP endpoint */
   basic_auth_username?: string | undefined;
   /** basic authentication password for metrics HTTP endpoint */
-  basic_auth_password?: string | Redacted.Redacted<string> | undefined;
+  basic_auth_password?: Redacted.Redacted<string> | undefined;
 }
 export interface DatabaseMetricsCredentials {
   credentials?: DatabasesBasicAuthCredentials | undefined;
@@ -14375,7 +14375,7 @@ export interface CustomModelSourceRef {
   /** Git commit SHA of the model version */
   commit_sha?: string | undefined;
   /** User-provided HuggingFace token for gated/private models (not persisted in source_ref) */
-  hf_token?: string | Redacted.Redacted<string> | undefined;
+  hf_token?: Redacted.Redacted<string> | undefined;
   /** Object prefix path in the bucket */
   prefix?: string | undefined;
   /** Spaces bucket region */
@@ -18235,7 +18235,7 @@ export type TriggerOutputMode = "none" | "email" | "slack";
 /** Slack destination on create/update. webhook_url is required when mode=slack; must be https://hooks.slack.com/services/...; stored encrypted and never returned. */
 export interface SlackOutputWrite {
   /** Slack incoming webhook URL (https://hooks.slack.com/services/...). The channel is bound to this URL at install time. */
-  webhook_url: string | Redacted.Redacted<string>;
+  webhook_url: Redacted.Redacted<string>;
 }
 /** Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode and forbidden otherwise; destinations are stored encrypted and never returned. */
 export interface TriggerOutputWrite {
@@ -24420,7 +24420,7 @@ export interface PatchConnectionRequest {
   /** Enables or disables deletion protection when `deletion_protected` is in `update_mask`. Omitting it with the path in `update_mask` disables protection. */
   deletion_protected?: boolean | undefined;
   /** Replacement API key for a `user_api_key` MCP server connection. Requires `api_key` in `update_mask`. Write-only. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
 }
 /** Token health after a `status` check. */
 export type UpdateConnectionResponseTokenHealth = "active" | "inactive" | "unknown" | "not_checked";
@@ -24450,7 +24450,7 @@ export interface PatchDatabaseConfigResponse {}
 /** Provider tokens for model access (e.g. gated Hugging Face models). */
 export interface PatchDedicatedInferenceRequestAccessTokens {
   /** Hugging Face token required for gated models. */
-  hugging_face_token?: string | Redacted.Redacted<string> | undefined;
+  hugging_face_token?: Redacted.Redacted<string> | undefined;
 }
 export interface PatchDedicatedInferenceRequest {
   /** A unique identifier for a Dedicated Inference instance. */
@@ -24522,7 +24522,7 @@ export interface PartnerAttachmentUpdatableCase2Bgp {
   /** ASN of the peer router */
   peer_router_asn: number;
   /** BGP Auth Key */
-  auth_key: string | Redacted.Redacted<string>;
+  auth_key: Redacted.Redacted<string>;
 }
 export interface PartnerAttachmentUpdatableCase2 {
   /** BGP configurations */
@@ -26297,7 +26297,7 @@ export interface UpdateDatabaseOnlineMigrationRequestSource {
   /** The default user for the database. */
   username?: string | undefined;
   /** The randomly generated password for the default user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** List of databases that should be ignored during migration. */
 export type UpdateDatabaseOnlineMigrationRequestIgnoreDbsList = Array<string>;
@@ -26655,7 +26655,7 @@ export interface UpdateGenaiAnthropicApiKeyRequest {
   /** API key ID */
   api_key_uuid: string;
   /** Anthropic API key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Name of the key */
   name?: string | undefined;
 }
@@ -26812,7 +26812,7 @@ export interface UpdateGenaiOpenaiApiKeyRequest {
   /** API key ID */
   api_key_uuid: string;
   /** OpenAI API key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Name of the key */
   name?: string | undefined;
 }
@@ -27171,13 +27171,13 @@ export interface UpdateMcpServerOpenapiRequest {
   /** For `secret`: reference to a secret stored with DigitalOcean. Set either this or `api_key`. */
   credentialRef?: string | undefined;
   /** For `secret`: bearer token stored by DigitalOcean. Write-only. Set either this or `credentialRef`. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** `team` (owner role required) or `user`. Immutable on update. */
   scope?: UpdateMcpServerOpenapiRequestScope | (string & {}) | undefined;
   /** OAuth client ID. Required on creation with `connection`; immutable. */
   oauthClientId?: string | undefined;
   /** OAuth client secret. Required on creation with `connection`; write-only. */
-  oauthClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauthClientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes for `connection` (1-64). Omit to use all scopes from the document. */
   oauthScopes?: UpdateMcpServerOpenapiRequestOauthScopesList | undefined;
   /** User authorization reuse window in seconds for `connection` (0 = 30 days). */
@@ -27329,11 +27329,11 @@ export interface UpdateProviderCredentialsRequest {
   /** New label, unique among the team's credentials for this provider, ignoring case. */
   display_name?: string | undefined;
   /** New API key. Only valid for API-key credentials. Never returned. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** OAuth clients only. Required when changing client_id, client_secret, or base_url. Must match the originally registered client ID; a different ID is rejected. Register another credential to use a different OAuth client. */
   client_id?: string | undefined;
   /** New OAuth client secret. Requires client_id. Never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** New HTTPS origin, validated as on creation. An empty string clears it unless the provider requires an origin. OAuth client updates also require client_id. */
   base_url?: string | undefined;
   credential_parameters?: CredentialParameters | undefined;
@@ -27384,7 +27384,7 @@ export interface UpdateSandboxTemplateResponse {
 }
 /** Updated key-value pairs for the secret. */
 export type UpdateSecuritySecretRequestValuesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface UpdateSecuritySecretRequest {
   /** The name of the secret. */

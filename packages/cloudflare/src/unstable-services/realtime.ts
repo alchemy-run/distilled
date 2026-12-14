@@ -600,17 +600,17 @@ export interface StorageConfigGcs {
   /** SSH destination server host for SFTP type storage medium */
   host?: string | undefined;
   /** SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path relative to the bucket root at which the recording will be placed. */
   path?: string | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Region of the storage medium. */
   region?: string | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | undefined;
 }
@@ -618,7 +618,7 @@ export type StorageConfigAwsType = "aws";
 export interface StorageConfigAws {
   accessKey: string;
   region: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   type?: StorageConfigAwsType | (string & {}) | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | undefined;
@@ -629,13 +629,13 @@ export interface StorageConfigAws {
   /** SSH destination server host for SFTP type storage medium */
   host?: string | undefined;
   /** SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path relative to the bucket root at which the recording will be placed. */
   path?: string | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | undefined;
 }
@@ -653,15 +653,15 @@ export interface StorageConfigObject {
   /** SSH destination server host for SFTP type storage medium */
   host?: string | undefined;
   /** SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path relative to the bucket root at which the recording will be placed. */
   path?: string | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | undefined;
 }
@@ -677,17 +677,17 @@ export interface StorageConfigKEYOrPASSWORDKEY {
   /** SSH destination server host for SFTP type storage medium */
   host?: string | undefined;
   /** SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path relative to the bucket root at which the recording will be placed. */
   path?: string | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Region of the storage medium. */
   region?: string | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Type of storage media. */
   type?: RealtimekitStorageConfigType | (string & {}) | undefined;
   /** SSH destination server username for SFTP type storage medium */
@@ -705,17 +705,17 @@ export interface StorageConfigPASSWORD {
   /** SSH destination server host for SFTP type storage medium */
   host?: string | undefined;
   /** SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path relative to the bucket root at which the recording will be placed. */
   path?: string | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Region of the storage medium. */
   region?: string | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Type of storage media. */
   type?: RealtimekitStorageConfigType | (string & {}) | undefined;
   /** SSH destination server username for SFTP type storage medium */
@@ -736,17 +736,17 @@ export interface StorageConfigCloudflare {
   /** SSH destination server host for SFTP type storage medium */
   host?: string | undefined;
   /** SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Path relative to the bucket root at which the recording will be placed. */
   path?: string | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Region of the storage medium. */
   region?: string | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | undefined;
 }
@@ -4863,7 +4863,7 @@ export interface RevokeKitMeetingParticipantTokenRequest {
   /** ID of the participant. You can fetch the participant ID using the add a participant API. */
   participantId: string;
   /** The participant authentication token to revoke. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Data returned by the operation */
 export interface RevokeKitMeetingParticipantTokenResponseData {

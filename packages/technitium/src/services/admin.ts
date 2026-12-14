@@ -62,7 +62,7 @@ export interface CreateSsoUserResponse {
 }
 export interface CreateUserRequest {
   user: string;
-  pass: string | Redacted.Redacted<string>;
+  pass: Redacted.Redacted<string>;
   displayName?: string | undefined;
 }
 export interface CreateUserResponse {
@@ -249,8 +249,8 @@ export interface InitializeAndJoinClusterRequest {
   primaryNodeIpAddress?: string | undefined;
   ignoreCertificateErrors?: boolean | undefined;
   primaryNodeUsername: string;
-  primaryNodePassword: string | Redacted.Redacted<string>;
-  primaryNodeTotp?: string | Redacted.Redacted<string> | undefined;
+  primaryNodePassword: Redacted.Redacted<string>;
+  primaryNodeTotp?: Redacted.Redacted<string> | undefined;
 }
 export type InitializeAndJoinClusterResponseClusterNodesItemIpAddresses = Array<string>;
 export interface InitializeAndJoinClusterResponseClusterNodesItem {
@@ -523,7 +523,7 @@ export interface SetSsoConfigRequest {
   ssoEnabled?: boolean | undefined;
   ssoAuthority?: string | undefined;
   ssoClientId?: string | undefined;
-  ssoClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ssoClientSecret?: Redacted.Redacted<string> | undefined;
   ssoMetadataAddress?: string | undefined;
   ssoAllowSignup?: boolean | undefined;
   ssoAllowSignupOnlyForMappedUsers?: boolean | undefined;
@@ -565,7 +565,7 @@ export interface SetUserDetailsRequest {
   totpEnabled?: boolean | undefined;
   disabled?: boolean | undefined;
   sessionTimeoutSeconds?: number | undefined;
-  newPass?: string | Redacted.Redacted<string> | undefined;
+  newPass?: Redacted.Redacted<string> | undefined;
   iterations?: number | undefined;
   memberOfGroups?: string | undefined;
 }

@@ -56,17 +56,13 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Secret keys, passwords and tokens the API answers with (IAM
-  // `secret_key`, database passwords, registry/kubeconfig tokens):
-  // Redacted on the way out, `string | Redacted` accepted on the way in
-  // (the protocol unwraps).
+  // Secret keys, passwords and tokens the API answers with (IAM `secret_key`,
+  // database passwords, registry/kubeconfig tokens): Redacted both ways:
+  // decoded values arrive Redacted, and a caller sends Redacted (the protocol
+  // unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Scaleway's `oneOf` members surface as TS type unions over an opaque
   // schema — wire names ARE the TS names, so the protocol passes union
@@ -96,10 +92,10 @@ const spec: SdkSpec = {
 
   shapeOverride: ({ name, def }) => {
     // Maps of secrets (Serverless Containers' `secret_environment_variables`
-    // on create/update): each value accepts `Redacted`.
+    // on create/update): each value is `Redacted`.
     if (def.type === "map" && SENSITIVE_TRAIT in (def.traits ?? {})) {
       return [
-        `export type ${name} = { [key: string]: string | Redacted.Redacted<string> | undefined };`,
+        `export type ${name} = { [key: string]: Redacted.Redacted<string> | undefined };`,
         `export const ${name} = /*@__PURE__*/ S.Record(S.String, S.String.pipe(T.SensitiveValue({}))) as any as S.Schema<${name}>;\n`,
       ];
     }

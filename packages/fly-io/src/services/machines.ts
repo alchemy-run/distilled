@@ -438,7 +438,7 @@ export interface CreateAppCustomCertificateRequest {
   /** Hostname the certificate is for. Required. Hostnames under `fly.dev` are not allowed. */
   hostname?: string | undefined;
   /** PEM-encoded private key of the certificate. Required. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateAppDeployTokenRequest {
   /** Fly App Name */
@@ -1415,7 +1415,7 @@ export interface CreateSecretRequest {
   app_name: string;
   /** App secret name */
   secret_name: string;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface SetAppSecretResponse {
   /** Same value as `version`. Deprecated: use `version`. */
@@ -1716,7 +1716,7 @@ export interface EncryptSecretKeyRequest {
   /** Additional data to authenticate but not encrypt, base64-encoded. The same data must be passed when decrypting. */
   associated_data?: string | undefined;
   /** Data to encrypt, base64-encoded. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
 }
 export interface EncryptSecretkeyResponse {
   /** Encrypted data, base64-encoded. */
@@ -2853,7 +2853,7 @@ export interface SignSecretKeyRequest {
   /** Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes. */
   min_version?: string | undefined;
   /** Data to sign, base64-encoded. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
 }
 export interface SignSecretkeyResponse {
   /** Signature or MAC of the data, base64-encoded. */
@@ -2965,7 +2965,7 @@ export interface UpdatePostgresUserRoleRequest {
 export interface UpdatePostgresUserRoleResponse {}
 /** Secrets to change, keyed by name. A string value sets the secret; null deletes it. Names may only contain letters, digits, and underscores. Secrets not listed are left alone. */
 export type UpdateSecretsRequestValuesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface UpdateSecretsRequest {
   /** Fly App Name */
@@ -3014,7 +3014,7 @@ export interface VerifySecretKeyRequest {
   /** Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes. */
   min_version?: string | undefined;
   /** Data that was signed, base64-encoded. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** Signature or MAC to check, base64-encoded. */
   signature?: string | undefined;
 }

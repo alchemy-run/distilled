@@ -106,7 +106,7 @@ export type CreateAdPixelRequestPlatform =
   | "newsbreak";
 export interface CreateAdPixelRequest {
   /** A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The business whose claimed campaigns send conversions to this pixel, prefixed `biz_`. You must have claimed at least one of its campaigns. */
   account_id: string;
   /** The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak. */
@@ -204,7 +204,7 @@ export interface UpdateAdPixelRequest {
   /** Ad pixel ID, prefixed `adpx_`. */
   id: string;
   /** A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export type CreateAdPixelError = BadRequest | Forbidden | Conflict | WhopOpError;
 /** Create an Ad Pixel Add your pixel for a business whose campaigns you claimed. Whop checks the access token with the ad platform, then sends the pixel the conversions credited to your claimed campaigns for that business. Each business takes one pixel per ad platform, and each pixel can serve one business. On Google, the pixel is your Google Ads account, which can serve several businesses, and Whop creates its conversion actions there with your service account key. */

@@ -494,10 +494,10 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface CreateWebhookRequestConfig {
   url: string;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. Set to `["*"]` to receive all possible events. */
 export type CreateWebhookRequestEventsList = Array<string>;
@@ -3108,7 +3108,7 @@ export interface UpdatePatAccessesResponse {}
 export interface UpdateWebhookRequestConfig {
   url: string;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. */
@@ -3133,7 +3133,7 @@ export interface UpdateWebhookConfigForOrgRequest {
   hook_id: number;
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export type AssignTeamToOrgRoleError = GithubOpError;

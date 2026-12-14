@@ -721,7 +721,7 @@ export interface UpdatePostgresServicePasswordRequest {
   organizationId: string;
   /** ID of the requested Postgres service. */
   postgresId: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<unknown> | undefined;
 }
 export interface PostgresServicePasswordResource {
   /** New Postgres superuser password. Provided only if there was no 'password' in the request. */

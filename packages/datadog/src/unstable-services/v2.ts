@@ -2893,7 +2893,7 @@ export type AnthropicUsageAndCostsIntegrationAccountBearerTokenAuthType = "beare
 export interface AnthropicUsageAndCostsIntegrationAccountBearerTokenAuthRequest {
   auth_type: AnthropicUsageAndCostsIntegrationAccountBearerTokenAuthType | (string & {});
   /** Anthropic Admin API key with permission to read usage and cost data, or an Analytics API key with the `read:analytics` scope. Generate an Admin API key in the Anthropic Console under **Settings > Admin Keys**. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Anthropic costs by model, workspace, and service tier, in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). Requires Cloud Cost Management on your Datadog organization. Without it, this dataflow collects no data. Cost data appears in Cloud Cost Management within 24 to 48 hours of enabling this dataflow. */
 export interface AnthropicUsageAndCostsCloudCostMetricsIntegrationDataflowRequest {
@@ -3669,7 +3669,7 @@ export type ChatGPTEnterpriseIntegrationAccountBearerTokenAuthType = "bearer_tok
 export interface ChatGPTEnterpriseIntegrationAccountBearerTokenAuthRequest {
   auth_type: ChatGPTEnterpriseIntegrationAccountBearerTokenAuthType | (string & {});
   /** ChatGPT Enterprise admin API key with the **Costs** permission set to **Read** and every other permission category set to **None**. Create it in the [OpenAI Admin Console](https://admin.openai.com/credentials?tab=admin-keys) of your ChatGPT Enterprise workspace, not in the API Platform admin-key console. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Activity, token consumption, credits, and estimated usage costs across ChatGPT Chat, ChatGPT Work, and Codex, shown in Agent Console with breakdowns by product, model, and user where OpenAI provides them. Data already available from OpenAI appears within 1 hour after you enable this dataflow. */
 export interface ChatGPTEnterpriseAgentConsoleIntegrationDataflowRequest {
@@ -3756,7 +3756,7 @@ export type ClaudeComplianceIntegrationAccountBearerTokenAuthType = "bearer_toke
 export interface ClaudeComplianceIntegrationAccountBearerTokenAuthRequest {
   auth_type: ClaudeComplianceIntegrationAccountBearerTokenAuthType | (string & {});
   /** Anthropic Admin API key (prefix `sk-ant-admin01-`) with the `read:compliance_activities` scope, or a dedicated Compliance Access key (prefix `sk-ant-api01-`). Generate an Admin API key in the Anthropic Console under **Organization settings > API keys**. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Writable attributes used to create a Claude Compliance integration account. */
 export interface ClaudeComplianceIntegrationAccountCreateAttributes {
@@ -3886,7 +3886,7 @@ export type CoreWeaveCloudIntegrationAccountAPITokenAuthType = "coreweave_api_to
 /** API token authentication, the only method CoreWeave integration accounts support. Create the token in the CoreWeave Cloud console under Access Tokens; it starts with `CW-SECRET-`. The user who owns the token must have the Observability Viewer role, because tokens inherit their user's permissions. */
 export interface CoreWeaveCloudIntegrationAccountAPITokenAuthRequest {
   /** Secret CoreWeave API access token used to authenticate with CoreWeave. Values that do not start with `CW-SECRET-` are rejected with a `422` response. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   auth_type: CoreWeaveCloudIntegrationAccountAPITokenAuthType | (string & {});
 }
 /** Service logs for CoreWeave-managed components in each CoreWeave region: the CKS control plane (such as `kube-apiserver` and `etcd`), CoreWeave add-on services in the `cw-*` and `kube-system` namespaces, SUNK, and node system logs such as `kubelet` and `containerd`. Logs from your own workloads and Kubernetes audit logs are not collected. Logs are sent with `source:coreweave`, with CoreWeave log labels such as `namespace`, `app`, and `systemd_unit` added as tags. */
@@ -3996,7 +3996,7 @@ export interface CreateCustomRuleRequest {
   /** The ruleset name */
   ruleset_name: string;
   /** CSRF token for security, sent by browser-based clients. Ignored by the API when absent. */
-  _authentication_token?: string | Redacted.Redacted<string> | undefined;
+  _authentication_token?: Redacted.Redacted<string> | undefined;
   data?: CustomRuleRequestData | undefined;
 }
 /** A named argument for a custom static analysis rule. */
@@ -4220,7 +4220,7 @@ export interface CreateCustomRuleRevisionRequest {
   /** The rule name */
   rule_name: string;
   /** CSRF token for security, sent by browser-based clients. Ignored by the API when absent. */
-  _authentication_token?: string | Redacted.Redacted<string> | undefined;
+  _authentication_token?: Redacted.Redacted<string> | undefined;
   data?: CustomRuleRevisionRequestDataInput | undefined;
 }
 export interface CreateCustomRuleRevisionResponse {}
@@ -4467,7 +4467,7 @@ export interface DatabricksIntegrationAccountOAuthAuthRequest {
   /** Client ID of the Databricks service principal. */
   client_id: string;
   /** Secret of the Databricks service principal. Generate it under User management > Service principals > Credentials & secrets in Databricks. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** The authentication method type. */
 export type DatabricksIntegrationAccountPrivateActionRunnerAuthType = "private_action_runner";
@@ -4501,7 +4501,7 @@ export interface DatabricksDataObservabilityJobsMonitoringIntegrationDataflowSet
   /** ID of the Datadog API key the global init script uses to submit data. Setting or changing it requires `dd_api_key_secret` in the same request. */
   dd_api_key_id?: string | undefined;
   /** Secret value of the Datadog API key identified by `dd_api_key_id`. */
-  dd_api_key_secret?: string | Redacted.Redacted<string> | undefined;
+  dd_api_key_secret?: Redacted.Redacted<string> | undefined;
   /** Whether Datadog installs and manages the Agent on your Databricks clusters through a global init script. Installation can take up to 15 minutes and requires Databricks Workspace Admin permissions. The script does not apply to clusters in Standard access mode. Leave this `false` to install the Agent yourself. Defaults to `false`. */
   djm_global_init_script_enabled?: boolean | undefined;
   /** Whether GPU metrics are collected from your Databricks clusters. The Agent installed by the global init script performs the collection, so this requires the dataflow to be enabled with `djm_global_init_script_enabled` set to `true`. Defaults to `false`. */
@@ -4750,7 +4750,7 @@ export type ElasticCloudIntegrationAccountBasicAuthType = "basic";
 export interface ElasticCloudIntegrationAccountBasicAuthRequest {
   auth_type: ElasticCloudIntegrationAccountBasicAuthType | (string & {});
   /** Secret password or private key. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Non-secret username or public identifier for the credential pair. */
   username: string;
 }
@@ -5069,7 +5069,7 @@ export type GitHubCostsIntegrationAccountBearerTokenAuthType = "bearer_token";
 export interface GitHubCostsIntegrationAccountBearerTokenAuthRequest {
   auth_type: GitHubCostsIntegrationAccountBearerTokenAuthType | (string & {});
   /** For an enterprise, a personal access token (classic) from an Enterprise Admin user with the `manage_billing:enterprise` and `read:org` scopes. For an organization, a fine-grained personal access token owned by that organization and created by an organization owner, with the `Administration` organization permission set to read-only. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Settings for creating the GitHub Costs integration account. */
 export interface GitHubCostsIntegrationAccountSettingsRequest {
@@ -7503,20 +7503,20 @@ export type NebiusCloudIntegrationAccountServiceAccountAuthType = "nebius_servic
 export interface NebiusCloudIntegrationAccountServiceAccountAuthRequest {
   auth_type: NebiusCloudIntegrationAccountServiceAccountAuthType | (string & {});
   /** The private key of the authorized key pair, in PEM format. Required when log, resource, or service-quota collection is enabled; a request that enables one of them without it is rejected with a `422` response. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** ID of the public key half of the authorized key pair, such as `publickey-xxxxxxxx`. Required when log, resource, or service-quota collection is enabled; a request that enables one of them without it is rejected with a `422` response. */
   public_key_id?: string | undefined;
   /** Non-secret ID of the Nebius service account the account authenticates as. */
   service_account_id: string;
   /** Nebius static API key with the OBSERVABILITY scope, used to query logs. Required when log, resource, or service-quota collection is enabled; a request that enables one of them without it is rejected with a `422` response. */
-  static_api_key?: string | Redacted.Redacted<string> | undefined;
+  static_api_key?: Redacted.Redacted<string> | undefined;
 }
 /** Settings of the Cloud Cost Management dataflow. Only the fields provided are changed. */
 export interface NebiusCloudCostCollectionIntegrationDataflowSettingsRequest {
   /** ID of the Nebius Object Storage (S3-compatible) access key used to read the cost export bucket. Required when this dataflow is enabled. */
-  access_key_id?: string | Redacted.Redacted<string> | undefined;
+  access_key_id?: Redacted.Redacted<string> | undefined;
   /** Secret access key for the access key ID. Required when this dataflow is enabled. Omit it on update to keep the stored one; an empty string is rejected with a `422` response. */
-  access_key_secret?: string | Redacted.Redacted<string> | undefined;
+  access_key_secret?: Redacted.Redacted<string> | undefined;
   /** Name of the Nebius Object Storage bucket holding your cost export. Required when this dataflow is enabled; a request that enables it without the bucket fields and access keys is rejected with a `422` response. */
   bucket_name?: string | undefined;
   /** Prefix path within the bucket that locates the cost export, combining the export name and path prefix. */
@@ -7966,7 +7966,7 @@ export type OpenAICodexIntegrationAccountBearerTokenAuthType = "bearer_token";
 export interface OpenAICodexIntegrationAccountBearerTokenAuthRequest {
   auth_type: OpenAICodexIntegrationAccountBearerTokenAuthType | (string & {});
   /** Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A daily per-engineer engagement signal that [AI Impact](https://docs.datadoghq.com/delivery_performance/ai_impact/) uses to attribute AI-assisted pull requests. */
 export interface OpenAICodexDoraIntegrationDataflowRequest {
@@ -10131,7 +10131,7 @@ export interface SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccoun
   /** The service account client email. */
   client_email: string;
   /** The service account private key. */
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
   /** The Google Cloud project ID that owns the service account. */
   project_id: string;
   /** The service account type. Must be `service_account`. */
@@ -10159,7 +10159,7 @@ export type SecurityMonitoringIntegrationTypeOkta = "OKTA";
 /** Credentials for an Okta entity context sync. */
 export interface SecurityMonitoringIntegrationConfigOktaSecrets {
   /** The Okta API token used to authenticate against the Okta API. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
 }
 /** The attributes of an Okta entity context sync configuration to create. */
 export interface SecurityMonitoringOktaIntegrationConfigCreateAttributes {
@@ -10200,7 +10200,7 @@ export interface SecurityMonitoringIntegrationConfigCrowdStrikeSecrets {
   /** The CrowdStrike API client ID. */
   client_id: string;
   /** The CrowdStrike API client secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** The attributes of a CrowdStrike entity context sync configuration to create. */
 export interface SecurityMonitoringCrowdStrikeIntegrationConfigCreateAttributes {
@@ -10217,7 +10217,7 @@ export type SecurityMonitoringIntegrationTypeSentinelOne = "SENTINELONE";
 /** Credentials for a SentinelOne entity context sync. */
 export interface SecurityMonitoringIntegrationConfigSentinelOneSecrets {
   /** The SentinelOne API token. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
 }
 /** The attributes of a SentinelOne entity context sync configuration to create. */
 export interface SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes {
@@ -10322,11 +10322,11 @@ export type SnowflakeIntegrationAccountPrivateKeyAuthType = "snowflake_private_k
 export interface SnowflakeIntegrationAccountPrivateKeyAuthRequest {
   auth_type: SnowflakeIntegrationAccountPrivateKeyAuthType | (string & {});
   /** The private key, in PEM format. */
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
   /** Name that distinguishes this private key from other keys in Datadog. */
   private_key_name: string;
   /** Passphrase that decrypts the private key. Provide it only when the key is encrypted. */
-  private_key_passphrase?: string | Redacted.Redacted<string> | undefined;
+  private_key_passphrase?: Redacted.Redacted<string> | undefined;
 }
 /** Settings of the account usage metrics dataflow. Only the fields provided are changed. */
 export interface SnowflakeAccountUsageMetricsIntegrationDataflowSettingsRequest {
@@ -10641,7 +10641,7 @@ export interface GetAstRequestData {
 }
 export interface CreateStaticAnalysisAstRequest {
   /** CSRF token for security, sent by browser-based clients. Ignored by the API when absent. */
-  _authentication_token?: string | Redacted.Redacted<string> | undefined;
+  _authentication_token?: Redacted.Redacted<string> | undefined;
   data: GetAstRequestData;
 }
 /** The child nodes of this AST node, or null for a leaf node. */
@@ -10790,7 +10790,7 @@ export interface AnalysisRequestDataInput {
 }
 export interface CreateStaticAnalysisServerAnalysisRequest {
   /** CSRF token for security, sent by browser-based clients. Ignored by the API when absent. */
-  _authentication_token?: string | Redacted.Redacted<string> | undefined;
+  _authentication_token?: Redacted.Redacted<string> | undefined;
   data: AnalysisRequestDataInput;
 }
 /** Top-level error messages encountered during the analysis operation. */
@@ -11046,7 +11046,7 @@ export type TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthType = "bea
 export interface TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthRequest {
   auth_type: TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthType | (string & {});
   /** Secret token used to authenticate with Temporal Cloud. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Settings for creating the Temporal Cloud OpenMetrics integration account. */
 export interface TemporalCloudOpenMetricsIntegrationAccountSettingsRequest {
@@ -11527,7 +11527,7 @@ export type TwilioIntegrationAccountBasicAuthType = "basic";
 export interface TwilioIntegrationAccountBasicAuthRequest {
   auth_type: TwilioIntegrationAccountBasicAuthType | (string & {});
   /** Secret password or private key. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Non-secret username or public identifier for the credential pair. */
   username: string;
 }
@@ -21319,7 +21319,7 @@ export interface GetMultipleRulesetsRequestData {
 }
 export interface ListMultipleRulesetsRequest {
   /** CSRF token for security, sent by browser-based clients. Ignored by the API when absent. */
-  _authentication_token?: string | Redacted.Redacted<string> | undefined;
+  _authentication_token?: Redacted.Redacted<string> | undefined;
   data?: GetMultipleRulesetsRequestData | undefined;
 }
 /** The list of static analysis rules included in this ruleset. */
@@ -27378,7 +27378,7 @@ export interface UpdateAnnotationRequest {
 export interface AnthropicUsageAndCostsIntegrationAccountBearerTokenAuthUpdate {
   auth_type: AnthropicUsageAndCostsIntegrationAccountBearerTokenAuthType | (string & {});
   /** Anthropic Admin API key with permission to read usage and cost data, or an Analytics API key with the `read:analytics` scope. Generate an Admin API key in the Anthropic Console under **Settings > Admin Keys**. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Writable attributes used to update an Anthropic Usage and Costs integration account. Every field is optional. Only the provided fields are changed. When `dataflows` is provided, only the dataflow IDs in the request are modified. Dataflows omitted from the map keep their current configuration. */
 export interface AnthropicUsageAndCostsIntegrationAccountUpdateAttributes {
@@ -27498,7 +27498,7 @@ export interface UpdateChangeRequestDecisionRequest {
 export interface ChatGPTEnterpriseIntegrationAccountBearerTokenAuthUpdate {
   auth_type: ChatGPTEnterpriseIntegrationAccountBearerTokenAuthType | (string & {});
   /** ChatGPT Enterprise admin API key with the **Costs** permission set to **Read** and every other permission category set to **None**. Create it in the [OpenAI Admin Console](https://admin.openai.com/credentials?tab=admin-keys) of your ChatGPT Enterprise workspace, not in the API Platform admin-key console. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Settings for updating the ChatGPT Enterprise integration account. Only the fields provided are changed. */
 export interface ChatGPTEnterpriseIntegrationAccountSettingsUpdate {
@@ -27529,7 +27529,7 @@ export interface UpdateChatGPTEnterpriseIntegrationAccountRequest {
 export interface ClaudeComplianceIntegrationAccountBearerTokenAuthUpdate {
   auth_type: ClaudeComplianceIntegrationAccountBearerTokenAuthType | (string & {});
   /** Anthropic Admin API key (prefix `sk-ant-admin01-`) with the `read:compliance_activities` scope, or a dedicated Compliance Access key (prefix `sk-ant-api01-`). Generate an Admin API key in the Anthropic Console under **Organization settings > API keys**. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Writable attributes used to update a Claude Compliance integration account. Every field is optional. Only the provided fields are changed. */
 export interface ClaudeComplianceIntegrationAccountUpdateAttributes {
@@ -27602,7 +27602,7 @@ export interface UpdateConnectionResponse {}
 /** API token authentication, the only method CoreWeave integration accounts support. Only the fields provided are changed; omit `api_token` to keep the stored one. */
 export interface CoreWeaveCloudIntegrationAccountAPITokenAuthUpdate {
   /** Secret CoreWeave API access token used to authenticate with CoreWeave. It cannot be cleared; sending `null` or an empty string is rejected with a `422` response. */
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   auth_type: CoreWeaveCloudIntegrationAccountAPITokenAuthType | (string & {});
 }
 /** Tags added to all metrics and logs collected from this CoreWeave account. Sending it replaces the whole list; send an empty array to remove all tags, or omit it to keep the stored list. */
@@ -27723,7 +27723,7 @@ export interface DatabricksIntegrationAccountOAuthAuthUpdate {
   /** Client ID of the Databricks service principal. */
   client_id?: string | undefined;
   /** Secret of the Databricks service principal. Generate it under User management > Service principals > Credentials & secrets in Databricks. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Private Action Runner authentication. The runner holds the Databricks credentials, so this method carries no secrets. Only the fields provided are changed. */
 export interface DatabricksIntegrationAccountPrivateActionRunnerAuthUpdate {
@@ -27739,7 +27739,7 @@ export interface DatabricksIntegrationAccountPrivateActionRunnerAuthUpdate {
 export interface DatabricksIntegrationAccountBearerTokenAuthUpdate {
   auth_type: DatabricksIntegrationAccountBearerTokenAuthType;
   /** Secret token used to authenticate with Databricks. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Authentication for updating the Databricks integration account. Exactly one method is set. Choosing `private_action_runner` leaves the `databricks-model-serving-metrics` dataflow unable to collect data. `bearer_token` is deprecated on Databricks: it is accepted only on accounts that already use it and never on creation, so it cannot move an account onto token authentication. Migrate those accounts to `databricks_oauth` or `private_action_runner`. */
 export type DatabricksIntegrationAccountAuthenticationUpdate =
@@ -27782,7 +27782,7 @@ export interface UpdateDatasetRequest {
 export interface ElasticCloudIntegrationAccountBasicAuthUpdate {
   auth_type: ElasticCloudIntegrationAccountBasicAuthType | (string & {});
   /** Secret password or private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Non-secret username or public identifier for the credential pair. */
   username?: string | undefined;
 }
@@ -27878,7 +27878,7 @@ export interface UpdateFormRequest {
 export interface GitHubCostsIntegrationAccountBearerTokenAuthUpdate {
   auth_type: GitHubCostsIntegrationAccountBearerTokenAuthType | (string & {});
   /** For an enterprise, a personal access token (classic) from an Enterprise Admin user with the `manage_billing:enterprise` and `read:org` scopes. For an organization, a fine-grained personal access token owned by that organization and created by an organization owner, with the `Administration` organization permission set to read-only. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Settings for updating the GitHub Costs integration account. Only the provided fields are changed. */
 export interface GitHubCostsIntegrationAccountSettingsUpdate {
@@ -28463,13 +28463,13 @@ export interface UpdateMonitorUserTemplateRequest {
 export interface NebiusCloudIntegrationAccountServiceAccountAuthUpdate {
   auth_type: NebiusCloudIntegrationAccountServiceAccountAuthType | (string & {});
   /** The private key of the authorized key pair, in PEM format. Omit it to keep the stored one; an empty string is rejected with a `422` response. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** ID of the public key half of the authorized key pair. Omit it to keep the stored public key ID, send `null` or an empty string to remove it, or send a value to replace it. Removing it is rejected with a `422` response while log, resource, or service-quota collection is enabled. */
   public_key_id?: string | null | undefined;
   /** Non-secret ID of the Nebius service account the account authenticates as. It cannot be cleared; sending `null` or an empty string is rejected with a `422` response. */
   service_account_id?: string | undefined;
   /** Nebius static API key with the OBSERVABILITY scope. Omit it to keep the stored one; an empty string is rejected with a `422` response. */
-  static_api_key?: string | Redacted.Redacted<string> | undefined;
+  static_api_key?: Redacted.Redacted<string> | undefined;
 }
 /** Tags applied to all metrics, logs, and resources collected from this Nebius Cloud account. Sending it replaces the whole list; send an empty array to remove all tags, or omit it to keep the stored list. */
 export type NebiusCloudIntegrationAccountSettingsUpdateAccountTagsList = Array<string>;
@@ -28512,7 +28512,7 @@ export interface UpdateNebiusCloudIntegrationAccountRequest {
 export interface OpenAICodexIntegrationAccountBearerTokenAuthUpdate {
   auth_type: OpenAICodexIntegrationAccountBearerTokenAuthType | (string & {});
   /** Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Settings for updating the OpenAI Codex integration account. Only the fields provided are changed. */
 export interface OpenAICodexIntegrationAccountSettingsUpdate {
@@ -29015,11 +29015,11 @@ export interface UpdateSecurityMonitoringIntegrationConfigRequest {
 export interface SnowflakeIntegrationAccountPrivateKeyAuthUpdate {
   auth_type: SnowflakeIntegrationAccountPrivateKeyAuthType | (string & {});
   /** The private key, in PEM format. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** Name that distinguishes this private key from other keys in Datadog. */
   private_key_name?: string | undefined;
   /** Passphrase that decrypts the private key. Provide it only when the key is encrypted. Omit it to keep the stored passphrase, send `null` or an empty string to remove it, or send a value to replace it. */
-  private_key_passphrase?: string | Redacted.Redacted<string> | null | undefined;
+  private_key_passphrase?: Redacted.Redacted<string> | null | undefined;
 }
 /** Settings for updating the Snowflake integration account. Only the fields provided are changed. */
 export interface SnowflakeIntegrationAccountSettingsUpdate {
@@ -29099,7 +29099,7 @@ export interface UpdateTagRuleRequest {
 export interface TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthUpdate {
   auth_type: TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthType | (string & {});
   /** Secret token used to authenticate with Temporal Cloud. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Settings for updating the Temporal Cloud OpenMetrics integration account. Only the fields provided are changed. */
 export interface TemporalCloudOpenMetricsIntegrationAccountSettingsUpdate {
@@ -29168,7 +29168,7 @@ export interface UpdateTimestampOverrideRequest {
 export interface TwilioIntegrationAccountBasicAuthUpdate {
   auth_type: TwilioIntegrationAccountBasicAuthType | (string & {});
   /** Secret password or private key. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Non-secret username or public identifier for the credential pair. */
   username?: string | undefined;
 }

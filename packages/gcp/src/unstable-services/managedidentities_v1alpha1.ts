@@ -145,7 +145,7 @@ export interface Trust {
   /** Output only. Additional information about the current state of this trust, if available. */
   stateDescription?: string | undefined;
   /** Input only, and will not be stored. The trust secret used for handshake with target domain. */
-  trustHandshakeSecret?: string | Redacted.Redacted<string> | undefined;
+  trustHandshakeSecret?: Redacted.Redacted<string> | undefined;
   /** The target dns server ip addresses which can resolve the remote domain involved in trust. */
   targetDnsIpAddresses?: StringList | undefined;
   /** Output only. The time the instance was created. */
@@ -394,7 +394,7 @@ export interface DomainJoinMachineRequest {
   /** Optional. force if True, forces domain join even if the computer account already exists. */
   force?: boolean | undefined;
   /** Required. Full instance id token of compute engine VM to verify instance identity. More about this: https://cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature */
-  vmIdToken?: string | Redacted.Redacted<string> | undefined;
+  vmIdToken?: Redacted.Redacted<string> | undefined;
   /** Optional. OU name where the VM needs to be domain joined */
   ouName?: string | undefined;
 }
@@ -524,7 +524,7 @@ export interface LDAPSSettings {
   /** Input only. The uploaded PKCS12-formatted certificate to configure LDAPS with. It will enable the domain controllers in this domain to accept LDAPS connections (either LDAP over SSL/TLS or the StartTLS operation). A valid certificate chain must form a valid x.509 certificate chain (or be comprised of a single self-signed certificate. It must be encrypted with either: 1) PBES2 + PBKDF2 + AES256 encryption and SHA256 PRF; or 2) pbeWithSHA1And3-KeyTripleDES-CBC Private key must be included for the leaf / single self-signed certificate. Note: For a fqdn your-example-domain.com, the wildcard fqdn is *.your-example-domain.com. Specifically the leaf certificate must have: - Either a blank subject or a subject with CN matching the wildcard fqdn. - Exactly two SANs - the fqdn and wildcard fqdn. - Encipherment and digital key signature key usages. - Server authentication extended key usage (OID=1.3.6.1.5.5.7.3.1) - Private key must be in one of the following formats: RSA, ECDSA, ED25519. - Private key must have appropriate key length: 2048 for RSA, 256 for ECDSA - Signature algorithm of the leaf certificate cannot be MD2, MD5 or SHA1. */
   certificatePfx?: string | undefined;
   /** Input only. The password used to encrypt the uploaded pfx certificate. */
-  certificatePassword?: string | Redacted.Redacted<string> | undefined;
+  certificatePassword?: Redacted.Redacted<string> | undefined;
   /** The resource name of the LDAPS settings. Uses the form: `projects/{project}/locations/{location}/domains/{domain}`. */
   name?: string | undefined;
   /** Output only. The current state of this LDAPS settings. */

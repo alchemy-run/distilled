@@ -385,7 +385,7 @@ export interface LookupEdgeConfigTokenRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   /** The Global Config token to look up. */
-  xVercelGlobalConfigToken: string | Redacted.Redacted<string>;
+  xVercelGlobalConfigToken: Redacted.Redacted<string>;
 }
 export interface GlobalConfigTokenMetadata {
   createdAt: number;

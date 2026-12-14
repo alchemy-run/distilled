@@ -105,7 +105,7 @@ export interface KafkaAuthSaslPlainAuth {
   /** SASL username */
   username: string;
   /** SASL password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type KafkaAuthSaslScramAuthAuthType = "saslScramAuth";
 export type ScramType = "Sha256" | "Sha512";
@@ -115,7 +115,7 @@ export interface KafkaAuthSaslScramAuth {
   /** SASL username */
   username: string;
   /** SASL password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SCRAM hash algorithm */
   scramType: ScramType | (string & {});
 }
@@ -193,7 +193,7 @@ export interface KafkaAuthPatchSaslPlainAuthPatch {
   /** SASL username */
   username?: string | undefined;
   /** SASL password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type KafkaAuthPatchSaslScramAuthPatchAuthType = "saslScramAuth";
 /** SASL/SCRAM authentication over TLS */
@@ -202,7 +202,7 @@ export interface KafkaAuthPatchSaslScramAuthPatch {
   /** SASL username */
   username?: string | undefined;
   /** SASL password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SCRAM hash algorithm */
   scramType?: ScramType | (string & {}) | undefined;
 }

@@ -251,7 +251,7 @@ export interface CustomOAuthConfig {
   /** Required. The type of the SCM provider. */
   scmProvider?: CustomOAuthConfigScmProviderEnum | (string & {}) | undefined;
   /** Required. Input only. The client secret of the OAuth application. It will be provided as plain text, but encrypted and stored in developer connect. As INPUT_ONLY field, it will not be included in the output. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Configuration for using Service Directory to connect to a private service. */
   serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
 }

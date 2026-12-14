@@ -532,14 +532,14 @@ export interface GoogleCloudDialogflowCxV3beta1AgentGenAppBuilderSettings {
 export interface GoogleCloudDialogflowCxV3beta1AgentGitIntegrationSettingsGitConnectionSettings {
   trackingBranch?: string | undefined;
   repositoryUri?: string | undefined;
-  accessTokenSecret?: string | Redacted.Redacted<string> | undefined;
+  accessTokenSecret?: Redacted.Redacted<string> | undefined;
   displayName?: string | undefined;
   branches?: StringList | undefined;
 }
 export interface GoogleCloudDialogflowCxV3beta1AgentGitIntegrationSettingsGithubSettings {
   branches?: StringList | undefined;
   displayName?: string | undefined;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   repositoryUri?: string | undefined;
   trackingBranch?: string | undefined;
 }
@@ -553,8 +553,8 @@ export interface GoogleCloudDialogflowCxV3beta1AgentGitIntegrationSettings {
 }
 export interface GoogleCloudDialogflowCxV3beta1AgentClientCertificateSettings {
   sslCertificate?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
 }
 export interface GoogleCloudDialogflowCxV3beta1AgentAnswerFeedbackSettings {
   enableAnswerFeedback?: boolean | undefined;
@@ -696,7 +696,7 @@ export type GoogleCloudDialogflowCxV3beta1WebhookGenericWebServiceSecretVersionH
 export interface GoogleCloudDialogflowCxV3beta1WebhookGenericWebServiceOAuthConfig {
   secretVersionForClientSecret?: string | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   scopes?: StringList | undefined;
   tokenEndpoint?: string | undefined;
 }
@@ -708,7 +708,7 @@ export interface GoogleCloudDialogflowCxV3beta1WebhookGenericWebService {
   parameterMapping?: StringMap | undefined;
   allowedCaCerts?: StringList | undefined;
   secretVersionForUsernamePassword?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   serviceAgentAuth?:
     | GoogleCloudDialogflowCxV3beta1WebhookGenericWebServiceServiceAgentAuthEnum
     | (string & {})
@@ -1559,7 +1559,7 @@ export type GoogleCloudDialogflowCxV3beta1ToolAuthenticationOAuthConfigOauthGran
   | "OAUTH_GRANT_TYPE_UNSPECIFIED"
   | "CLIENT_CREDENTIAL";
 export interface GoogleCloudDialogflowCxV3beta1ToolAuthenticationOAuthConfig {
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   scopes?: StringList | undefined;
   secretVersionForClientSecret?: string | undefined;
   oauthGrantType?:
@@ -1578,12 +1578,12 @@ export interface GoogleCloudDialogflowCxV3beta1ToolAuthenticationApiKeyConfig {
     | GoogleCloudDialogflowCxV3beta1ToolAuthenticationApiKeyConfigRequestLocationEnum
     | (string & {})
     | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   secretVersionForApiKey?: string | undefined;
   keyName?: string | undefined;
 }
 export interface GoogleCloudDialogflowCxV3beta1ToolAuthenticationBearerTokenConfig {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   secretVersionForToken?: string | undefined;
 }
 export type GoogleCloudDialogflowCxV3beta1ToolAuthenticationServiceAccountAuthConfig =
@@ -1657,7 +1657,7 @@ export interface GoogleCloudDialogflowCxV3beta1ToolEndUserAuthConfigOauth2JwtBea
   issuer?: string | undefined;
 }
 export interface GoogleCloudDialogflowCxV3beta1ToolEndUserAuthConfigOauth2AuthCodeConfig {
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GoogleCloudDialogflowCxV3beta1ToolEndUserAuthConfig {
   oauth2JwtBearerConfig?:

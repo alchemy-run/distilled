@@ -310,7 +310,7 @@ export type CreateDBAccountList = Array<CreateDBAccount>;
 export interface CreateAccountsRequest {
   InstanceId: string;
   Accounts?: AccountList | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   MaxUserConnections?: number | undefined;
   CreateAccounts?: CreateDBAccountList | undefined;
@@ -504,7 +504,7 @@ export interface CreateDBImportJobRequest {
   InstanceId: string;
   User: string;
   FileName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   DbName?: string | undefined;
   CosUrl?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -584,7 +584,7 @@ export interface CreateDBInstanceRequest {
   InstanceRole?: string | undefined;
   MasterInstanceId?: string | undefined;
   EngineVersion?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ProtectMode?: number | undefined;
   DeployMode?: number | undefined;
   SlaveZone?: string | undefined;
@@ -639,7 +639,7 @@ export interface CreateDBInstanceHourRequest {
   InstanceRole?: string | undefined;
   MasterRegion?: string | undefined;
   Port?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ParamList?: ParamInfoList | undefined;
   ProtectMode?: number | undefined;
   DeployMode?: number | undefined;
@@ -829,7 +829,7 @@ export interface DeleteRotationPasswordRequest {
   InstanceId: string;
   User: string;
   Host: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   EncryptMethod?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2783,7 +2783,7 @@ export interface ModifyAccountMaxUserConnectionsResponse {
 }
 export interface ModifyAccountPasswordRequest {
   InstanceId: string;
-  NewPassword: string | Redacted.Redacted<string>;
+  NewPassword: Redacted.Redacted<string>;
   Accounts: AccountList;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -3505,7 +3505,7 @@ export interface UpgradeRoGroupResponse {
 }
 export interface VerifyRootAccountRequest {
   InstanceId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

@@ -321,7 +321,7 @@ export interface DatasourceConnectionLocation {
 export interface MysqlInfo {
   JdbcUrl: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Location: DatasourceConnectionLocation;
   DbName?: string | undefined;
   InstanceId?: string | null | undefined;
@@ -359,7 +359,7 @@ export interface DataSourceInfo {
   InstanceName?: string | null | undefined;
   JdbcUrl?: string | null | undefined;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | null | undefined;
 }
@@ -372,7 +372,7 @@ export interface ElasticsearchInfo {
   InstanceId?: string | null | undefined;
   InstanceName?: string | null | undefined;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | null | undefined;
   ServiceInfo?: IpPortPairList | null | undefined;
@@ -382,7 +382,7 @@ export interface TCHouseD {
   InstanceName?: string | undefined;
   JdbcUrl?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | undefined;
   AccessInfo?: string | undefined;
@@ -409,7 +409,7 @@ export interface TCHousePInfo {
   InstanceName?: string | null | undefined;
   JdbcUrl?: string | null | undefined;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | null | undefined;
   AccessInfo?: string | null | undefined;

@@ -32,7 +32,7 @@ export type CreateContainerRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-
 export type CreateContainerRequestEnvironmentVariablesMap = { [key: string]: string | undefined };
 /** Secret environment variables of the container. */
 export type CreateContainerRequestSecretEnvironmentVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ContainerPrivacy = "unknown_privacy" | "public" | "private";
 export type ContainerProtocol = "unknown_protocol" | "http1" | "h2c";
@@ -241,7 +241,7 @@ export type CreateNamespaceRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-
 export type CreateNamespaceRequestEnvironmentVariablesMap = { [key: string]: string | undefined };
 /** Namespace secret environment variables. */
 export type CreateNamespaceRequestSecretEnvironmentVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** A list of arbitrary tags associated with the namespace. */
 export type CreateNamespaceRequestTagsList = Array<string>;
@@ -341,9 +341,9 @@ export interface CreateTriggerRequestSQSConfig {
   /** Endpoint URL to use to access SQS (e.g., "https://sqs.mnq.fr-par.scaleway.com"). */
   endpoint: string;
   /** The access key for accessing the SQS queue. */
-  access_key_id: string | Redacted.Redacted<string>;
+  access_key_id: Redacted.Redacted<string>;
   /** The secret key for accessing the SQS queue. */
-  secret_access_key: string | Redacted.Redacted<string>;
+  secret_access_key: Redacted.Redacted<string>;
   /** The URL of the SQS queue to monitor for messages. */
   queue_url: string;
 }
@@ -646,7 +646,7 @@ export type UpdateContainerRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-
 export type UpdateContainerRequestEnvironmentVariablesMap = { [key: string]: string | undefined };
 /** Secret environment variables of the container. */
 export type UpdateContainerRequestSecretEnvironmentVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface UpdateContainerRequestProbeHTTPProbe {
   path?: string | null | undefined;
@@ -741,7 +741,7 @@ export type UpdateNamespaceRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-
 export type UpdateNamespaceRequestEnvironmentVariablesMap = { [key: string]: string | undefined };
 /** Namespace secret environment variables. */
 export type UpdateNamespaceRequestSecretEnvironmentVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** A list of arbitrary tags associated with the namespace. */
 export type UpdateNamespaceRequestTagsList = Array<unknown>;
@@ -796,9 +796,9 @@ export interface UpdateTriggerRequestSQSConfig {
   /** Endpoint URL to use to access SQS (e.g., "https://sqs.mnq.fr-par.scaleway.com"). */
   endpoint?: string | null | undefined;
   /** The access key for accessing the SQS queue. */
-  access_key_id?: string | Redacted.Redacted<string> | null | undefined;
+  access_key_id?: Redacted.Redacted<string> | null | undefined;
   /** The secret key for accessing the SQS queue. */
-  secret_access_key?: string | Redacted.Redacted<string> | null | undefined;
+  secret_access_key?: Redacted.Redacted<string> | null | undefined;
   /** The URL of the SQS queue to monitor for messages. */
   queue_url?: string | null | undefined;
 }

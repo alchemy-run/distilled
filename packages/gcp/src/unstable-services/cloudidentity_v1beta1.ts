@@ -740,7 +740,7 @@ export interface OidcIdpConfig {
 /** OIDC RP (relying party) configuration. */
 export interface OidcRpConfig {
   /** Input only. OAuth2 client secret for OIDC. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth2 client ID for OIDC. */
   clientId?: string | undefined;
   /** Output only. The URL(s) that this client may use in authentication requests. */

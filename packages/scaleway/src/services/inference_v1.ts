@@ -149,7 +149,7 @@ export type CreateModelRequestRegion = "fr-par";
 export interface ModelSource {
   url?: string | undefined;
   /** Precisely one of secret can be set. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateModelRequest {
   /** The region you want to target */

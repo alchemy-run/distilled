@@ -564,7 +564,7 @@ export interface CreateOrganizationSSOProviderRequest {
   /** OAuth client ID the organization registered with the provider */
   client_id: string;
   /** OAuth client secret. Write-only: it is stored in Keycloak and is never returned by this API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** An identity provider serving one of the organization's verified domains. The client secret is write-only and is never returned. */
 export interface OrganizationSSOProvider {
@@ -1832,7 +1832,7 @@ export interface UpdateOrganizationSSOProviderRequest {
   /** OAuth client ID the organization registered with the provider */
   client_id: string;
   /** OAuth client secret. Write-only: it is stored in Keycloak and is never returned by this API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Partial configuration update for a project */
 export interface UpdateProjectConfiguration {
@@ -1854,7 +1854,7 @@ export type UpsertInstallationRequestScopesList = Array<string>;
 export type UpsertInstallationRequestAcceptedPoliciesMap = { [key: string]: string | undefined };
 export interface InstallationCredentials {
   /** Installation access token that authenticates our outbound Partner API calls to Vercel. Stored encrypted at rest. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Token type (e.g. "Bearer"). */
   token_type: string;
 }

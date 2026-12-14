@@ -486,7 +486,7 @@ export interface UpdateBackupsConfigRequest {
   regionId: string;
   /** Instance id */
   instanceId: string;
-  encryption_key?: string | Redacted.Redacted<string> | undefined;
+  encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateBackupsConfigResponse {
   message: string;

@@ -92,7 +92,7 @@ export interface CompleteLifecycleActionRequest {
   LifecycleHookId: string;
   LifecycleActionResult: string;
   InstanceId?: string | undefined;
-  LifecycleActionToken?: string | Redacted.Redacted<string> | undefined;
+  LifecycleActionToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -207,7 +207,7 @@ export interface InternetAccessible {
   IsKeepEIP?: boolean | undefined;
 }
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
   KeepImageLogin?: boolean | undefined;
 }

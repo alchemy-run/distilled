@@ -145,7 +145,7 @@ export interface TwoLeggedOAuth {
   /** Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail. */
   clientSecretSecretVersion?: string | undefined;
   /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The client ID of the OAuth client. */
   clientId?: string | undefined;
 }
@@ -184,7 +184,7 @@ export interface ClientSecretAuth {
   /** Required. The client identifier. */
   clientId?: string | undefined;
   /** Required. Input only. The client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Provides configuration parameters for the Cross-App Access auth provider. */
@@ -219,12 +219,12 @@ export interface ApiKeyParams {
   /** Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If both are provided, the request will fail. */
   apiKeySecretVersion?: string | undefined;
   /** Optional. Input only. The API key for this auth provider. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Provides configuration for 3-legged OAuth (3LO) authentication. */
 export interface ThreeLeggedOAuth {
   /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail. */
   clientSecretSecretVersion?: string | undefined;
   /** Optional. Enables Proof Key for Code Exchange (PKCE) for the OAuth flow to prevent authorization code interception attacks. */

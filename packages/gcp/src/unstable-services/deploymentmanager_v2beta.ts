@@ -1035,7 +1035,7 @@ export type TypeProviderLabelEntry = CompositeTypeLabelEntry;
 export type TypeProviderLabelEntryList = Array<CompositeTypeLabelEntry>;
 /** Basic Auth used as a credential. */
 export interface BasicAuth {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   user?: string | undefined;
 }
 /** Service Account used as a credential. */

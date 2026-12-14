@@ -2619,7 +2619,7 @@ export interface CreatePagesDeploymentRequest {
   /** A unique string that represents the version of the build for this deployment. */
   pages_build_version: string;
   /** The OIDC token issued by GitHub Actions certifying the origin of the deployment. */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 /** The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit. */
 export type PageDeploymentId = number | string;
@@ -2841,7 +2841,7 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface CreateWebhookRequestConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. */
@@ -2866,7 +2866,7 @@ export type HookEventsList = Array<string>;
 export interface WebhookConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface HookResponse {
@@ -6865,7 +6865,7 @@ export interface UpdateWebhookConfigForRepoRequest {
   hook_id: number;
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface UploadReleaseAssetRequest {

@@ -106,7 +106,7 @@ export interface CreateEmailProAccountChangePasswordRequest {
   /** Default email for this mailbox */
   email: string;
   /** new password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailProAccountDiagnosticRequest {
   /** The internal name of your pro organization */
@@ -114,7 +114,7 @@ export interface CreateEmailProAccountDiagnosticRequest {
   /** Default email for this mailbox */
   email: string;
   /** Account password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailProAccountFullAccessRequest {
   /** The internal name of your pro organization */

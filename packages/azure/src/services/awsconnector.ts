@@ -2861,7 +2861,7 @@ export interface CredentialProviderTypeEnumValue {
 /** Definition of RegistryCredential */
 export interface RegistryCredential {
   /** <p> The Amazon Resource Name (ARN) or name of credentials created using Secrets Manager. </p> <note> <p> The <code>credential</code> can use the name of the credentials only if they exist in your current Amazon Web Services Region. </p> </note> */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
   /** <p> The service that created the credentials to access a private Docker registry. The valid value, SECRETS_MANAGER, is for Secrets Manager. </p> */
   credentialProvider?: CredentialProviderTypeEnumValue | undefined;
 }
@@ -3111,11 +3111,11 @@ export interface Webhook {
   /** <p>An array of arrays of <code>WebhookFilter</code> objects used to determine which webhooks are triggered. At least one <code>WebhookFilter</code> in the array must specify <code>EVENT</code> as its <code>type</code>. </p> <p>For a build to be triggered, at least one filter group in the <code>filterGroups</code> array must pass. For a filter group to pass, each of its filters must pass. </p> */
   filterGroups?: WebhookFilterGroupsList | undefined;
   /** <p>A timestamp that indicates the last time a repository's secret token was modified. </p> */
-  lastModifiedSecret?: string | Redacted.Redacted<string> | undefined;
+  lastModifiedSecret?: Redacted.Redacted<string> | undefined;
   /** <p>The CodeBuild endpoint where webhook events are sent.</p> */
   payloadUrl?: string | undefined;
   /** <p>The secret token of the associated repository. </p> <note> <p>A Bitbucket webhook does not support <code>secret</code>. </p> </note> */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** <p>The URL to the webhook.</p> */
   url?: string | undefined;
 }
@@ -3138,7 +3138,7 @@ export interface AwsCodeBuildProjectProperties {
   /** <p>A description that makes the build project easy to identify.</p> */
   description?: string | undefined;
   /** <p>The Key Management Service customer master key (CMK) to be used for encrypting the build output artifacts.</p> <note> <p>You can use a cross-account KMS key to encrypt the build output artifacts if your service role has permission to that key. </p> </note> <p>You can specify either the Amazon Resource Name (ARN) of the CMK or, if available, the CMK's alias (using the format <code>alias/&lt;alias-name&gt;</code>). If you don't specify a value, CodeBuild uses the managed CMK for Amazon Simple Storage Service (Amazon S3). </p> */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** <p>Information about the build environment for this build project.</p> */
   environment?: ProjectEnvironment | undefined;
   /** <p> An array of <code>ProjectFileSystemLocation</code> objects for a CodeBuild build project. A <code>ProjectFileSystemLocation</code> object specifies the <code>identifier</code>, <code>location</code>, <code>mountOptions</code>, <code>mountPoint</code>, and <code>type</code> of a file system created using Amazon Elastic File System. </p> */
@@ -12939,7 +12939,7 @@ export interface AuthenticateOidcConfig {
   /** The OAuth 2.0 client identifier. */
   clientId?: string | undefined;
   /** The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The OIDC issuer identifier of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path. */
   issuer?: string | undefined;
   /** The behavior if the user is not authenticated. The following are possible values: + deny```` - Return an HTTP 401 Unauthorized error. + allow```` - Allow the request to be forwarded to the target. + authenticate```` - Redirect the request to the IdP authorization endpoint. This is the default value. */
@@ -13739,13 +13739,13 @@ export interface InstanceCollectionTypeEnumValue {
 /** Definition of KerberosAttributes */
 export interface KerberosAttributes {
   /** <p>The Active Directory password for <code>ADDomainJoinUser</code>.</p> */
-  adDomainJoinPassword?: string | Redacted.Redacted<string> | undefined;
+  adDomainJoinPassword?: Redacted.Redacted<string> | undefined;
   /** <p>Required only when establishing a cross-realm trust with an Active Directory domain. A user with sufficient privileges to join resources to the domain.</p> */
   adDomainJoinUser?: string | undefined;
   /** <p>Required only when establishing a cross-realm trust with a KDC in a different realm. The cross-realm principal password, which must be identical across realms.</p> */
-  crossRealmTrustPrincipalPassword?: string | Redacted.Redacted<string> | undefined;
+  crossRealmTrustPrincipalPassword?: Redacted.Redacted<string> | undefined;
   /** <p>The password used within the cluster for the kadmin service on the cluster-dedicated KDC, which maintains Kerberos principals, password policies, and keytabs for the cluster.</p> */
-  kdcAdminPassword?: string | Redacted.Redacted<string> | undefined;
+  kdcAdminPassword?: Redacted.Redacted<string> | undefined;
   /** <p>The name of the Kerberos realm to which all nodes in a cluster belong. For example, <code>EC2.INTERNAL</code>. </p> */
   realm?: string | undefined;
 }
@@ -15645,7 +15645,7 @@ export interface StatusTypeEnumValue_2 {
 /** Definition of awsIamAccessKeyMetadata */
 export interface AwsIamAccessKeyMetadataProperties {
   /** <p>The ID for this access key.</p> */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** <p>The date when the access key was created.</p> */
   createDate?: string | undefined;
   /** <p>The status of the access key. <code>Active</code> means that the key is valid for API calls; <code>Inactive</code> means it is not.</p> */
@@ -16144,7 +16144,7 @@ export interface AwsIamServerCertificateProperties {
   /** Property path */
   path?: string | undefined;
   /** Property privateKey */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Property serverCertificateName */
   serverCertificateName?: string | undefined;
   /** Property tags */
@@ -19013,7 +19013,7 @@ export interface AwsRdsDBClusterProperties {
   /** A value that indicates whether to manage the master user password with AWS Secrets Manager. */
   manageMasterUserPassword?: boolean | undefined;
   /** The master password for the DB instance. */
-  masterUserPassword?: string | Redacted.Redacted<string> | undefined;
+  masterUserPassword?: Redacted.Redacted<string> | undefined;
   /** Contains the secret managed by RDS in AWS Secrets Manager for the master user password. */
   masterUserSecret?: MasterUserSecret | undefined;
   /** The name of the master user for the DB cluster. You must specify MasterUsername, unless you specify SnapshotIdentifier. In that case, don't specify MasterUsername. */
@@ -19266,7 +19266,7 @@ export interface AwsRdsDBInstanceProperties {
   /** Specifies whether to manage the master user password with AWS Secrets Manager. For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide.* Constraints: + Can't manage the master user password with AWS Secrets Manager if ``MasterUserPassword`` is specified. */
   manageMasterUserPassword?: boolean | undefined;
   /** The password for the master user. The password can include any printable ASCII character except '/', ''', or '@'. *Amazon Aurora* Not applicable. The password for the master user is managed by the DB cluster. *RDS for Db2* Must contain from 8 to 255 characters. *RDS for MariaDB* Constraints: Must contain from 8 to 41 characters. *RDS for Microsoft SQL Server* Constraints: Must contain from 8 to 128 characters. *RDS for MySQL* Constraints: Must contain from 8 to 41 characters. *RDS for Oracle* Constraints: Must contain from 8 to 30 characters. *RDS for PostgreSQL* Constraints: Must contain from 8 to 128 characters. */
-  masterUserPassword?: string | Redacted.Redacted<string> | undefined;
+  masterUserPassword?: Redacted.Redacted<string> | undefined;
   /** The secret managed by RDS in AWS Secrets Manager for the master user password. For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide.* The ``MasterUserSecret`` return value specifies the secret managed by RDS in AWS Secrets Manager for the master user password. For more information, see [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the *Amazon RDS User Guide* and [Password management with Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide.* */
   masterUserSecret?: MasterUserSecret | undefined;
   /** The master user name for the DB instance. If you specify the ``SourceDBInstanceIdentifier`` or ``DBSnapshotIdentifier`` property, don't specify this property. The value is inherited from the source DB instance or snapshot. When migrating a self-managed Db2 database, we recommend that you use the same master username as your self-managed Db2 instance name. *Amazon Aurora* Not applicable. The name for the master user is managed by the DB cluster. *RDS for Db2* Constraints: + Must be 1 to 16 letters or numbers. + First character must be a letter. + Can't be a reserved word for the chosen database engine. *RDS for MariaDB* Constraints: + Must be 1 to 16 letters or numbers. + Can't be a reserved word for the chosen database engine. *RDS for Microsoft SQL Server* Constraints: + Must be 1 to 128 letters or numbers. + First character must be a letter. + Can't be a reserved word for the chosen database engine. *RDS for MySQL* Constraints: + Must be 1 to 16 letters or numbers. + First character must be a letter. + Can't be a reserved word for the chosen database engine. *RDS for Oracle* Constraints: + Must be 1 to 30 letters or numbers. + First character must be a letter. + Can't be a reserved word for the chosen database engine. *RDS for PostgreSQL* Constraints: + Must be 1 to 63 letters or numbers. + First character must be a letter. + Can't be a reserved word for the chosen database engine. */
@@ -19326,7 +19326,7 @@ export interface AwsRdsDBInstanceProperties {
   /** Property tdeCredentialArn */
   tdeCredentialArn?: string | undefined;
   /** Property tdeCredentialPassword */
-  tdeCredentialPassword?: string | Redacted.Redacted<string> | undefined;
+  tdeCredentialPassword?: Redacted.Redacted<string> | undefined;
   /** The time zone of the DB instance. The time zone parameter is currently supported only by [Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone). */
   timezone?: string | undefined;
   /** Specifies whether the DB instance class of the DB instance uses its default processor features. This setting doesn't apply to RDS Custom DB instances. */
@@ -19857,11 +19857,11 @@ export interface AwsRedshiftClusterProperties {
   /** The number of days to retain newly copied snapshots in the destination AWS Region after they are copied from the source AWS Region. If the value is -1, the manual snapshot is retained indefinitely.The value must be either -1 or an integer between 1 and 3,653. */
   manualSnapshotRetentionPeriod?: number | undefined;
   /** The Amazon Resource Name (ARN) for the cluster's admin user credentials secret. */
-  masterPasswordSecretArn?: string | Redacted.Redacted<string> | undefined;
+  masterPasswordSecretArn?: Redacted.Redacted<string> | undefined;
   /** The ID of the Key Management Service (KMS) key used to encrypt and store the cluster's admin user credentials secret. */
-  masterPasswordSecretKmsKeyId?: string | Redacted.Redacted<string> | undefined;
+  masterPasswordSecretKmsKeyId?: Redacted.Redacted<string> | undefined;
   /** The password associated with the master user account for the cluster that is being created. You can't use MasterUserPassword if ManageMasterPassword is true. Password must be between 8 and 64 characters in length, should have at least one uppercase letter.Must contain at least one lowercase letter.Must contain one number.Can be any printable ASCII character. */
-  masterUserPassword?: string | Redacted.Redacted<string> | undefined;
+  masterUserPassword?: Redacted.Redacted<string> | undefined;
   /** The user name associated with the master user account for the cluster that is being created. The user name can't be PUBLIC and first character must be a letter. */
   masterUsername?: string | undefined;
   /** A boolean indicating if the redshift cluster is multi-az or not. If you don't provide this parameter or set the value to false, the redshift cluster will be single-az. */
@@ -21970,7 +21970,7 @@ export interface AwsSecretsManagerSecretProperties {
   /** A custom type that specifies a ``Region`` and the ``KmsKeyId`` for a replica secret. */
   replicaRegions?: AwsSecretsManagerSecretPropertiesReplicaRegionsList | undefined;
   /** The text to encrypt and store in the secret. We recommend you use a JSON structure of key/value pairs for your secret value. To generate a random password, use ``GenerateSecretString`` instead. If you omit both ``GenerateSecretString`` and ``SecretString``, you create an empty secret. When you make a change to this property, a new secret version is created. */
-  secretString?: string | Redacted.Redacted<string> | undefined;
+  secretString?: Redacted.Redacted<string> | undefined;
   /** A list of tags to attach to the secret. Each tag is a key and value pair of strings in a JSON text string, for example: ``[{'Key':'CostCenter','Value':'12345'},{'Key':'environment','Value':'production'}]`` Secrets Manager tag key names are case sensitive. A tag with the key 'ABC' is a different tag from one with key 'abc'. Stack-level tags, tags you apply to the CloudFormation stack, are also attached to the secret. If you check tags in permissions policies as part of your security strategy, then adding or removing a tag can change permissions. If the completion of this operation would result in you losing your permissions for this secret, then Secrets Manager blocks the operation and returns an ``Access Denied`` error. For more information, see [Control access to secrets using tags](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples.html#tag-secrets-abac) and [Limit access to identities with tags that match secrets' tags](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples.html#auth-and-access_tags2). For information about how to format a JSON parameter for the various command line tool environments, see [Using JSON for Parameters](https://docs.aws.amazon.com/cli/latest/userguide/cli-using-param.html#cli-using-param-json). If your command-line tool or SDK requires quotation marks around the parameter, you should use single quotes to avoid confusion with the double quotes required in the JSON text. The following restrictions apply to tags: + Maximum number of tags per secret: 50 + Maximum key length: 127 Unicode characters in UTF-8 + Maximum value length: 255 Unicode characters in UTF-8 + Tag keys and values are case sensitive. + Do not use the ``aws:`` prefix in your tag names or values because AWS reserves it for AWS use. You can't edit or delete tag names or values with this prefix. Tags with this prefix do not count against your tags per secret limit. + If you use your tagging schema across multiple services and resources, other services might have restrictions on allowed characters. Generally allowed characters: letters, spaces, and numbers representable in UTF-8, plus the following special characters: + - = . _ : / @. */
   tags?: AwsSecretsManagerSecretPropertiesTagsList | undefined;
 }

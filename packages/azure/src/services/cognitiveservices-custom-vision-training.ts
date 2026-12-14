@@ -753,7 +753,7 @@ export interface ImportProjectRequest {
   /** Supported Cognitive Services endpoints. */
   endpoint: string;
   /** Token generated from the export project call. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Optional, name of the project to use instead of auto-generated name. */
   name?: string | undefined;
 }

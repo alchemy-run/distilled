@@ -702,7 +702,7 @@ export interface Channel {
   /** The address where notifications are delivered for this channel. */
   address?: string | undefined;
   /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Additional parameters controlling delivery channel behavior. Optional. */
   params?: StringMap | undefined;
 }

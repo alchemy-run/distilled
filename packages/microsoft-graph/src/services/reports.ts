@@ -202,7 +202,7 @@ export interface CreateManifestsRequest {
   /** The root directory that contains all the files. */
   rootDirectory?: string | undefined;
   /** The SAS token for accessing the directory or an individual file in the directory. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
   /** The version of the manifest schema. */
   schemaVersion?: string | undefined;
 }
@@ -2339,7 +2339,7 @@ export interface UpdateManifestsRequest {
   /** The root directory that contains all the files. */
   rootDirectory?: string | undefined;
   /** The SAS token for accessing the directory or an individual file in the directory. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
   /** The version of the manifest schema. */
   schemaVersion?: string | undefined;
 }

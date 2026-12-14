@@ -280,13 +280,13 @@ export interface WorkloadTokenSpec {
   accessLevel?: WorkloadTokenSpecAccessLevel | (string & {}) | undefined;
 }
 export interface ActivateRequestExperimentalDevinOutposts {
-  connectToken?: string | Redacted.Redacted<string> | undefined;
+  connectToken?: Redacted.Redacted<string> | undefined;
   sessionId?: string | undefined;
   host?: string | undefined;
   remoteBinarySha?: string | undefined;
 }
 export interface ActivateRequestExperimentalCursorWorker {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   workerId?: string | undefined;
   poolName?: string | undefined;
   requestId?: string | undefined;
@@ -509,7 +509,7 @@ export interface ActivateResponseInstanceMetadataSummary {
 export interface ActivateResponse {
   instanceId: string;
   devbox?: DevBox | undefined;
-  privateSshKey: Redacted.Redacted<string>;
+  privateSshKey: string;
   instanceMetadataSummary?: ActivateResponseInstanceMetadataSummary | undefined;
 }
 export interface ConnectBeginDevinOutpostRequest {
@@ -637,12 +637,12 @@ export interface DevboxTemplateSpec {
 }
 /** Transient integration setup values; credentials are never returned. */
 export interface CreateBlueprintRequestExperimental {
-  devinConnectCode?: string | Redacted.Redacted<string> | undefined;
+  devinConnectCode?: Redacted.Redacted<string> | undefined;
   devinConnectState?: string | undefined;
-  cursorApiKey?: string | Redacted.Redacted<string> | undefined;
-  claudeApiKey?: string | Redacted.Redacted<string> | undefined;
-  claudeEnvironmentKey?: string | Redacted.Redacted<string> | undefined;
-  claudeWebhookSigningKey?: string | Redacted.Redacted<string> | undefined;
+  cursorApiKey?: Redacted.Redacted<string> | undefined;
+  claudeApiKey?: Redacted.Redacted<string> | undefined;
+  claudeEnvironmentKey?: Redacted.Redacted<string> | undefined;
+  claudeWebhookSigningKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateBlueprintRequest {
   spec?: DevboxTemplateSpec | undefined;
@@ -712,10 +712,10 @@ export interface CreateFromTemplateResponse {
 }
 /** Depending on the situation, fields may not be returned. */
 export interface ClaudeIntegrationSpec {
-  claudeApiKey?: string | Redacted.Redacted<string> | undefined;
+  claudeApiKey?: Redacted.Redacted<string> | undefined;
   claudeEnvironmentId?: string | undefined;
-  claudeEnvironmentKey?: string | Redacted.Redacted<string> | undefined;
-  claudeWebhookSigningKey?: string | Redacted.Redacted<string> | undefined;
+  claudeEnvironmentKey?: Redacted.Redacted<string> | undefined;
+  claudeWebhookSigningKey?: Redacted.Redacted<string> | undefined;
   /** unique id in the webhook endpoint to identifier the caller */
   nscWebhookId?: string | undefined;
 }
@@ -814,7 +814,7 @@ export interface FetchRequest {
 }
 export interface FetchResponse {
   devbox?: DevBox | undefined;
-  privateSshKey: Redacted.Redacted<string>;
+  privateSshKey: string;
   /** Set if `return_activated_instance` is true, and the devbox is currently running. */
   instanceId: string;
 }

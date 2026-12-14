@@ -2639,7 +2639,7 @@ export interface PublicCloudKeyManagerSecretTargetSpec {
   /** Human-readable name of the secret */
   name?: string | null | undefined;
   /** Secret payload data (base64-encoded). Write-only, never returned in responses. Requires payloadContentType. */
-  payload?: string | Redacted.Redacted<string> | null | undefined;
+  payload?: Redacted.Redacted<string> | null | undefined;
   /** Content type of the secret payload */
   payloadContentType?:
     | PublicCloudKeyManagerPayloadContentTypeEnum
@@ -4810,7 +4810,7 @@ export interface PublicCloudManagedRegistryOidc {
   /** Client ID. Client identifier of the registry in the OIDC provider. Mutable. */
   clientId: string;
   /** Client secret of the registry in the OIDC provider. Required at creation. On update, omit it to keep the current secret, or set it to replace it. Mutable. Write-only: never returned on read. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Endpoint. Issuer URL of the OIDC provider, for example `https://keycloak.example.com/realms/mpr`. Its `/.well-known/openid-configuration` document must be reachable from the registry. Mutable. */
   endpoint: string;
   /** Group filter. Regular expression selecting the groups of `groupsClaim` that are imported into Harbor. It does not restrict who can log in. When null, every group is imported. Mutable. */
@@ -7102,7 +7102,7 @@ export interface PublicCloudVpnTunnelTargetSpec {
   /** Remote device of the IPsec tunnel */
   peer: PublicCloudVpnTunnelPeer;
   /** Pre-shared key authenticating both ends. Configure the same key on the remote device. When omitted, a random key is generated. Read it in `currentState.preSharedKey` of the tunnel GET, which needs the `vpn/gateway/connection/tunnel/preSharedKey/get` IAM action. Never returned in `targetSpec`. From 16 to 255 printable ASCII characters. */
-  preSharedKey?: string | Redacted.Redacted<string> | null | undefined;
+  preSharedKey?: Redacted.Redacted<string> | null | undefined;
   /** Preference of the tunnel within the connection, at least 1, lower preferred, unique within the connection. With STATIC routing it picks the tunnel active first. Null takes the priority after the one of the other tunnel of the connection at creation, and keeps the current one on update. */
   priority?: number | null | undefined;
 }
@@ -9775,7 +9775,7 @@ export interface PublicCloudVpnTunnelUpdateTargetSpec {
   /** Remote device of the IPsec tunnel */
   peer: PublicCloudVpnTunnelPeerUpdate;
   /** Pre-shared key authenticating both ends. Configure the same key on the remote device. Never returned in `targetSpec`. When omitted, the current key is kept. From 16 to 255 printable ASCII characters. */
-  preSharedKey?: string | Redacted.Redacted<string> | null | undefined;
+  preSharedKey?: Redacted.Redacted<string> | null | undefined;
   /** Preference of the tunnel within the connection, at least 1, lower preferred, unique within the connection. With STATIC routing it picks the tunnel active first. */
   priority: number;
 }

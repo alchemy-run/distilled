@@ -176,7 +176,7 @@ export interface UserSpec {
   /** Name of the MySQL user. */
   name?: string | undefined;
   /** Password of the MySQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: PermissionList | undefined;
 }

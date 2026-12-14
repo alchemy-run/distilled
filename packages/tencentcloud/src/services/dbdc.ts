@@ -31,7 +31,7 @@ const TELEMETRY = {
 
 export type StringList = Array<string>;
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
   KeepImageLogin?: string | undefined;
 }

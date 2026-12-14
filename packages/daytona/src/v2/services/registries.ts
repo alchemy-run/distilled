@@ -254,7 +254,7 @@ export interface SetRegistryRequest {
   /** The authentication kind. For `ecr_role`, the username is the role ARN and the password is ignored. */
   kind?: SetRegistryRequestKind | (string & {}) | undefined;
   /** Registry password/token (max 64 KiB). Write-only -- never echoed back by any public read endpoint. Required for every kind but `ecr_role`, which ignores it. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The registry username. */
   username: string;
 }

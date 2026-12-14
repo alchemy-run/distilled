@@ -160,7 +160,7 @@ export interface CustomAccount {
   /** Required. The user name of the custom account. */
   username?: string | undefined;
   /** Required. Input only. The password of the custom account. The credential is stored encrypted and not returned in any response nor included in audit logs. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. The login form URL of the website. */
   loginUrl?: string | undefined;
 }
@@ -179,7 +179,7 @@ export interface GoogleAccount {
   /** Required. The user name of the Google account. */
   username?: string | undefined;
   /** Required. Input only. The password of the Google account. The credential is stored encrypted and not returned in any response nor included in audit logs. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Scan authentication configuration. */
 export interface Authentication {

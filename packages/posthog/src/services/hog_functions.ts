@@ -657,7 +657,7 @@ export interface HogFunctionsPublishCreateRequest {
   /** False (default) previews the publish: returns which config fields would change without changing anything. True applies the staged draft to the live function. */
   confirm?: boolean | undefined;
   /** From the preview response, and required when confirm=true on an enabled function. Expires after 15 minutes, and any edit to the draft or the live config invalidates it (409), so you always publish the exact draft you previewed. */
-  confirm_token?: string | Redacted.Redacted<string> | undefined;
+  confirm_token?: Redacted.Redacted<string> | undefined;
 }
 /** Config fields publishing would change (hog, inputs_schema, inputs, filters, mappings, masking). Only set on previews. */
 export type HogFunctionPublishResponseOutputChangedFieldsList = Array<string>;

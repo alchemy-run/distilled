@@ -325,9 +325,9 @@ export interface DbServerMetadata {
 /** Credentials of administrator users for source and target servers. */
 export interface AdminCredentials {
   /** Password for the user of the source server. */
-  sourceServerPassword: string | Redacted.Redacted<string>;
+  sourceServerPassword: Redacted.Redacted<string>;
   /** Password for the user of the target server. */
-  targetServerPassword: string | Redacted.Redacted<string>;
+  targetServerPassword: Redacted.Redacted<string>;
 }
 /** Migration secret parameters. */
 export interface MigrationSecretParameters {
@@ -2926,7 +2926,7 @@ export interface ServerPropertiesInput {
   /** Name of the login designated as the first password based administrator assigned to your instance of PostgreSQL. Must be specified the first time that you enable password based authentication on a server. Once set to a given value, it cannot be changed for the rest of the life of a server. If you disable password based authentication on a server which had it enabled, this password based role isn't deleted. */
   administratorLogin?: string | undefined;
   /** Password assigned to the administrator login. As long as password authentication is enabled, this password can be changed at any time. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Major version of PostgreSQL database engine. */
   version?: string | undefined;
   /** Storage properties of a server. */
@@ -3137,9 +3137,9 @@ export interface UpdateConfigurationResponse {
 /** Credentials of administrator users for source and target servers. */
 export interface AdminCredentialsForPatch {
   /** Password for the user of the source server. */
-  sourceServerPassword?: string | Redacted.Redacted<string> | undefined;
+  sourceServerPassword?: Redacted.Redacted<string> | undefined;
   /** Password for the user of the target server. */
-  targetServerPassword?: string | Redacted.Redacted<string> | undefined;
+  targetServerPassword?: Redacted.Redacted<string> | undefined;
 }
 /** Migration secret parameters. */
 export interface MigrationSecretParametersForPatch {
@@ -3301,7 +3301,7 @@ export type FipsMode = "Enabled" | "Disabled";
 /** Properties of a server. */
 export interface ServerPropertiesForPatchInput {
   /** Password assigned to the administrator login. As long as password authentication is enabled, this password can be changed at any time. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Major version of PostgreSQL database engine. */
   version?: string | undefined;
   /** Storage properties of a server. */

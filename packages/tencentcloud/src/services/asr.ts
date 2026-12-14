@@ -71,7 +71,7 @@ export interface CreateAsyncRecognitionTaskRequest {
   EngineType: string;
   Url: string;
   CallbackUrl: string;
-  SignToken?: string | Redacted.Redacted<string> | undefined;
+  SignToken?: Redacted.Redacted<string> | undefined;
   FilterDirty?: number | undefined;
   FilterModal?: number | undefined;
   FilterPunc?: number | undefined;

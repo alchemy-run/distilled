@@ -217,7 +217,7 @@ export interface CreateRouteRequestDatabaseConfig {
   port?: number | undefined;
   dbname?: string | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   query?: string | undefined;
   engine?: RouteDatabaseConfigEngine | (string & {}) | undefined;
 }
@@ -749,7 +749,7 @@ export interface UpdateRouteRequestDatabaseConfig {
   port?: number | null | undefined;
   dbname?: string | null | undefined;
   username?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   query?: string | null | undefined;
   engine?: RouteDatabaseConfigEngine | (string & {}) | undefined;
 }

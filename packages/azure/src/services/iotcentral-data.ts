@@ -385,7 +385,7 @@ export interface CreateFileUploadRequest {
   /** The storage account name where to upload the file to */
   account?: string | undefined;
   /** The connection string used to configure the storage account */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** The name of the container inside the storage account */
   container: string;
   /** ISO 8601 duration standard, The amount of time the device's request to upload a file is valid before it expires. */

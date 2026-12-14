@@ -3292,7 +3292,7 @@ export interface ComponentsSchemaProductFeedInput {
   /** The username needed to access the URL. */
   username?: string | null | undefined;
   /** The password needed to access the URL. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The feed's update mode. */
   mode?: ComponentsSchemaProductFeedInputMode | (string & {}) | undefined;
   /** When to update the feed. */
@@ -9719,7 +9719,7 @@ export interface ComponentsSchemaProductFeedUpdateInput {
   name?: string | null | undefined;
   url?: string | undefined;
   username?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   mode?: Mode | (string & {}) | undefined;
   schedule?: Schedule3Input | null | undefined;
 }

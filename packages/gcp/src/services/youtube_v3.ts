@@ -545,7 +545,7 @@ export interface DeleteThirdPartyLinksRequest {
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
   /** Delete the partner links with the given linking token. */
-  linkingToken: string | Redacted.Redacted<string>;
+  linkingToken: Redacted.Redacted<string>;
   /** Do not use. Required for compatibility. */
   part?: StringList | undefined;
 }
@@ -1745,7 +1745,7 @@ export interface ThirdPartyLink {
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#thirdPartyLink". */
   kind?: string | undefined;
   /** The linking_token identifies a YouTube account and channel with which the third party account is linked. */
-  linkingToken?: string | Redacted.Redacted<string> | undefined;
+  linkingToken?: Redacted.Redacted<string> | undefined;
   /** The status object contains information about the status of the link. */
   status?: ThirdPartyLinkStatus | undefined;
 }
@@ -4416,7 +4416,7 @@ export interface ListThirdPartyLinksRequest {
   /** The *part* parameter specifies the thirdPartyLink resource parts that the API response will include. Supported values are linkingToken, status, and snippet. */
   part: StringList;
   /** Get a third party link with the given linking token. */
-  linkingToken?: string | Redacted.Redacted<string> | undefined;
+  linkingToken?: Redacted.Redacted<string> | undefined;
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
   /** Get a third party link of the given type. */

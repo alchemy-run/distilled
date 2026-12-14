@@ -102,7 +102,7 @@ export interface AcknowledgeWorkRequest {
   anthropicBeta?: AcknowledgeWorkRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 /** Work data for session work items. This resource type is used when work represents a session that needs to be executed in a self-hosted environment. */
 export interface BetaSessionWorkData {
@@ -355,7 +355,7 @@ export interface GetEnvironmentStatsRequest {
   anthropicBeta?: GetEnvironmentStatsRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
@@ -421,7 +421,7 @@ export interface ListWorkRequest {
   anthropicBeta?: ListWorkRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 /** List of work items */
 export type BetaSelfHostedWorkListResponseDataList = Array<BetaSelfHostedWork>;
@@ -446,7 +446,7 @@ export interface PollWorkRequest {
   anthropicVersion?: string | undefined;
   /** Unique identifier for the specific worker polling, used to track aggregated environment-level work metrics in Console */
   anthropicWorkerID?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 export type PollWorkResponse = BetaSelfHostedWork | null;
 /** Optional header to specify the beta version(s) you want to use. */
@@ -462,7 +462,7 @@ export interface RecordHeartbeatRequest {
   anthropicBeta?: RecordHeartbeatRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 /** Current state of the work item (active/stopping/stopped) */
 export type BetaSelfHostedWorkHeartbeatResponseState =
@@ -493,7 +493,7 @@ export interface StopWorkRequest {
   anthropicBeta?: StopWorkRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** If true, immediately stop work without graceful shutdown */

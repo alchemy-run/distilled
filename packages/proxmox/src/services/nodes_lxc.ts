@@ -479,7 +479,7 @@ export type GetNodesByNodeLxcByVmidMigrateResponse = GetNodesByNodeLxcByVmidMigr
 export interface GetNodesByNodeLxcByVmidMtunnelwebsocketRequest {
   node: string;
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   vmid: number;
 }
 export interface GetNodesByNodeLxcByVmidMtunnelwebsocketResult {
@@ -610,7 +610,7 @@ export interface GetNodesByNodeLxcByVmidVncwebsocketRequest {
   node: string;
   port: number;
   vmid: number;
-  vncticket: string | Redacted.Redacted<string>;
+  vncticket: Redacted.Redacted<string>;
 }
 export interface GetNodesByNodeLxcByVmidVncwebsocketResult {
   port: string;
@@ -676,7 +676,7 @@ export interface PostNodesByNodeLxcRequest {
   onboot?: boolean | 0 | 1 | undefined;
   ostemplate: string;
   ostype?: PostNodesByNodeLxcRequestOstype | (string & {}) | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pool?: string | undefined;
   protection?: boolean | 0 | 1 | undefined;
   restore?: boolean | 0 | 1 | undefined;

@@ -120,7 +120,7 @@ export type AuthTokenStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING" | "
 /** Auth token for the cluster. */
 export interface AuthToken {
   /** Output only. The service generated authentication token used to connect to the Redis cluster. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Output only. State of the auth token. */
   state?: AuthTokenStateEnum | (string & {}) | undefined;
   /** Identifier. Name of the auth token. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token} */

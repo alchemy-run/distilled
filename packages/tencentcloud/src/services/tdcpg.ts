@@ -57,7 +57,7 @@ export interface CloneClusterToPointInTimeResponse {
 }
 export interface CreateClusterRequest {
   Zone: string;
-  MasterUserPassword: string | Redacted.Redacted<string>;
+  MasterUserPassword: Redacted.Redacted<string>;
   CPU: number;
   Memory: number;
   VpcId: string;
@@ -381,7 +381,7 @@ export interface RenewClusterResponse {
 export interface ResetAccountPasswordRequest {
   ClusterId: string;
   AccountName: string;
-  AccountPassword: string | Redacted.Redacted<string>;
+  AccountPassword: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

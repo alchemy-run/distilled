@@ -50,9 +50,6 @@ const spacetimedbSpec: SdkSpec = {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
   memberTsType: (m, tsRef) => {
-    if (SENSITIVE_TRAIT in m.traits) {
-      return `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`;
-    }
     // A raw body (a module upload, SQL text): what core sends verbatim.
     if (m.binding === "rawBody" && tsRef(m.target) === "string") {
       return `RawBody${m.nullable ? " | null" : ""}`;

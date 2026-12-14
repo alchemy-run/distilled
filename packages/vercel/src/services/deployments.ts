@@ -3824,7 +3824,7 @@ export interface CreateDeploymentRequest {
   /** The files to include in the deployment. Each entry is either an inlined file (with `data` and `encoding`) or a reference to a previously uploaded file (with `sha` and `size`). Required for non-git deployments. Cannot be used together with `gitSource`. */
   files?: CreateDeploymentRequestFilesList | undefined;
   /** Available only to Vercel platform accounts. A read-only GitHub access token scoped to the requested repository. Use a token with a lifetime of 24 hours or less that remains valid until source retrieval completes. */
-  gitAccessToken?: string | Redacted.Redacted<string> | undefined;
+  gitAccessToken?: Redacted.Redacted<string> | undefined;
   /** Populates initial git metadata for different git providers. */
   gitMetadata?: CreateDeploymentRequestGitMetadata | undefined;
   /** Defines the Git Repository source to be deployed. This property can not be used in combination with `files`. */
@@ -12432,7 +12432,7 @@ export type ListDeploymentFilesResponse = ListDeploymentFilesResponseBodyList;
 export type UpdateIntegrationDeploymentActionRequestStatus = "running" | "succeeded" | "failed";
 export interface UpdateIntegrationDeploymentActionRequestOutcomesItemCase0SecretsItem {
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase0SecretsList =
   Array<UpdateIntegrationDeploymentActionRequestOutcomesItemCase0SecretsItem>;

@@ -29,7 +29,7 @@ export interface BeginShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface BeginShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
@@ -41,9 +41,9 @@ export interface CompleteShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The new xoxp token returned by oauth.v2.beginShortTokenRotation. */
-  new_token: string | Redacted.Redacted<string>;
+  new_token: Redacted.Redacted<string>;
 }
 export interface CompleteShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
@@ -55,7 +55,7 @@ export interface OauthAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** This must match the originally submitted URI (if one was sent). */
@@ -148,7 +148,7 @@ export interface V2AccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
@@ -158,7 +158,7 @@ export interface V2AccessRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: string | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Identity assertion JWT authorization grant */
   assertion?: string | undefined;
 }
@@ -238,7 +238,7 @@ export interface V2ExchangeRequest {
   /** Issued when you created your application. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** The type of access token. */
 export type V2ExchangeResponseTokenType = "bot" | "user";
@@ -267,7 +267,7 @@ export interface V2UserAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
@@ -277,7 +277,7 @@ export interface V2UserAccessRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: string | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Identity assertion JWT authorization grant. */
   assertion?: string | undefined;
 }

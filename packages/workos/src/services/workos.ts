@@ -395,7 +395,7 @@ export interface AgentAdminControllerLinkClaimAttemptToExternalUserRequest {
   /** The operation to perform on the claim attempt. Currently only `link_external_user` is supported. */
   type: string;
   /** The token identifying the claim attempt. */
-  claim_attempt_token: string | Redacted.Redacted<string>;
+  claim_attempt_token: Redacted.Redacted<string>;
   /** The user to attach to the claim attempt, identified by email and external ID. */
   user: AgentAdminControllerLinkClaimAttemptToExternalUserRequestUser;
   /** The organization to place the agent in. Required when the user belongs to more than one organization. */
@@ -461,7 +461,7 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase0 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
   /** The access token of the user delegating to the agent. The token identifies the user and organization; effective permissions are resolved server-side. */
-  user_access_token: string | Redacted.Redacted<string>;
+  user_access_token: Redacted.Redacted<string>;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -477,7 +477,7 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase2 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
   /** The agent's own access token to exchange for a new session on the same instance. The token must have been minted from this blueprint; permissions are re-derived from current authority. */
-  agent_access_token: string | Redacted.Redacted<string>;
+  agent_access_token: Redacted.Redacted<string>;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -485,7 +485,7 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase3 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
   /** The refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -986,7 +986,7 @@ export interface AuthorizeUserlandSsoControllerRequest {
   /** Additional OAuth scopes to request from the identity provider. */
   provider_scopes?: AuthorizeUserlandSsoControllerRequestProviderScopesList | undefined;
   /** A token representing a user invitation to redeem during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** Maximum allowable elapsed time, in seconds, since the user last actively authenticated. If the last authentication is older than this value, the user is prompted to re-authenticate; a value of `0` forces re-authentication. Only supported when the provider is `authkit`. */
   max_age?: number | undefined;
   /** Used to specify which screen to display when the provider is `authkit`. */
@@ -1092,7 +1092,7 @@ export interface ConfirmUserlandUsersControllerEmailChangeRequest {
   /** The unique ID of the user. */
   id: string;
   /** The one-time code used to confirm the email change. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 /** Object containing metadata key/value pairs associated with the user. */
 export type ConfirmUserlandUsersControllerEmailChangeResponseUserMetadataMap = {
@@ -1868,7 +1868,7 @@ export interface CreateConnectionAttributeMapsDto {
 export type CreateConnectionSamlOptionsDtoIdpSigningCertsList = Array<string>;
 export interface CreateConnectionKeyPairDto {
   /** The PEM-encoded private key. */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
   /** The PEM-encoded X.509 certificate for the key. */
   cert: string;
 }
@@ -1919,7 +1919,7 @@ export interface CreateConnectionOidcOptionsDto {
   /** The OIDC client ID. */
   client_id: string;
   /** The OIDC client secret. Required for `client_secret_basic` and `client_secret_post`, and rejected for `private_key_jwt`, which authenticates with a key pair instead. This value is write-only and is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** A custom OAuth callback URL override. When omitted, the standard WorkOS-generated redirect URI is used. */
   redirect_uri?: string | undefined;
   /** Whether PKCE is enabled for the connection. */
@@ -1992,7 +1992,7 @@ export interface CreateDataIntegrationsControllerApiKeyConnectionRequest {
     | (string & {})
     | undefined;
   /** The API key secret to store for this integration. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Must be `add`: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard. */
   connection_intent: string;
 }
@@ -2083,7 +2083,7 @@ export interface CreateDataIntegrationsControllerClientCredentialsConnectionRequ
   /** The OAuth client ID to store for this integration. */
   client_id: string;
   /** The OAuth client secret to store for this integration. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Provider-specific configuration values collected for this installation, keyed by the provider's config field descriptors. */
   config?: CreateDataIntegrationsControllerClientCredentialsConnectionRequestConfigMap | undefined;
   /** Must be `add`: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard. */
@@ -2116,11 +2116,11 @@ export interface DataIntegrationCredentialsDto {
   /** OAuth client ID for the provider app. Required when `type` is `custom`; omit for `organization`. */
   client_id?: string | undefined;
   /** OAuth client secret for the provider app. Omit for eligible public OAuth clients or `organization` credentials. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface ApiKeyInstallationDto {
   /** The API key secret to store for the tenant. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The User identifier the API key is installed for. */
   user_id: string;
   /** An Organization identifier to scope the installation to a specific organization. */
@@ -2325,9 +2325,9 @@ export interface CreateDataIntegrationsOrganizationControllerOrganizationDataIns
     | CreateDataIntegrationsOrganizationControllerOrganizationDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -2379,9 +2379,9 @@ export interface CreateDataIntegrationsUserManagementControllerUserDataInstallat
     | CreateDataIntegrationsUserManagementControllerUserDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -2469,7 +2469,7 @@ export interface CreateJumpWireWebDataVaultControllerRequest {
   /** Unique name for the object. */
   name: string;
   /** Plaintext data to encrypt and store. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** Map of values used to determine the encryption key. */
 export type ObjectMetadataContextMap = { [key: string]: string | undefined };
@@ -7695,7 +7695,7 @@ export interface WebhookEndpointList {
 }
 export interface LogoutSsoControllerRequest {
   /** The logout token returned from the [Logout Authorize](/reference/sso/logout/authorize) endpoint. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface LogoutSsoControllerResponse {}
 export interface LogoutUserlandSessionsControllerRequest {
@@ -7825,7 +7825,7 @@ export interface PatchConnectionOidcOptionsDto {
   /** The OIDC client ID. */
   client_id?: string | undefined;
   /** The OIDC client secret. Required when moving the connection to `client_secret_basic` or `client_secret_post`, and rejected for `private_key_jwt`, which authenticates with a key pair instead. This value is write-only and is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** A custom OAuth callback URL override. Set to `null` to revert to the standard WorkOS-generated redirect URI. */
   redirect_uri?: string | null | undefined;
   /** Whether PKCE is enabled for the connection. */
@@ -7915,7 +7915,7 @@ export interface ProviderControllerConfigureRequest {
   /** The OAuth client ID of the organization's own application. Providing it replaces the stored credentials. Omit both fields to preserve them. Only accepted for providers whose credentials are supplied by the organization. */
   client_id?: string | undefined;
   /** The OAuth client secret of the organization's own application. Requires `client_id`. Omit it for eligible public OAuth clients. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Provider-specific config values to set for the organization, keyed by config field. Only fields the provider declares are accepted, and each value must match that field's pattern. Accepted only for providers whose credentials are organization-managed; for shared or custom credential providers, config belongs on the integration itself (via the data-integrations API) and supplying it here is rejected. */
   config?: ProviderControllerConfigureRequestConfigMap | undefined;
 }
@@ -8439,9 +8439,9 @@ export interface ResendUserlandUserInvitesControllerRequest {
 }
 export interface ResetUserlandUsersControllerPassword0Request {
   /** The password reset token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The new password to set for the user. */
-  new_password?: string | Redacted.Redacted<string> | undefined;
+  new_password?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetPasswordResponse {
   /** The user whose password was reset. */
@@ -8520,7 +8520,7 @@ export interface SendPublicRadarChallengesControllerRadarSmsChallengeRequest {
   /** The ID of the user to send the SMS challenge to. */
   user_id: string;
   /** The pending authentication token from a previous authentication attempt that triggered the Radar challenge. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The phone number to send the SMS verification code to. */
   phone_number: string;
   /** The IP address of the user's request. */
@@ -8876,15 +8876,15 @@ export interface SsoControllerTokenRequest {
   /** The client ID of the WorkOS environment. */
   client_id: string;
   /** The client secret of the WorkOS environment. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The authorization code received from the authorization callback. Required when `grant_type` is `authorization_code`. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The grant type for the token request. */
   grant_type: SsoControllerTokenRequestGrantType | (string & {});
   /** The PKCE code verifier matching the `code_challenge` sent with the authorization request. Required when the authorization request included a `code_challenge`. Must be sent in the request body. */
-  code_verifier?: string | Redacted.Redacted<string> | undefined;
+  code_verifier?: Redacted.Redacted<string> | undefined;
   /** The OIDC ID token to exchange. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body. */
-  subject_token?: string | Redacted.Redacted<string> | undefined;
+  subject_token?: Redacted.Redacted<string> | undefined;
   /** The type of the subject token. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body. */
   subject_token_type?: string | undefined;
   /** The ID of the organization whose connection the subject token is validated against. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body. */
@@ -9393,9 +9393,9 @@ export interface UpdateDataIntegrationsOrganizationControllerOrganizationDataIns
     | UpdateDataIntegrationsOrganizationControllerOrganizationDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -9443,9 +9443,9 @@ export interface UpdateDataIntegrationsUserManagementControllerUserDataInstallat
     | UpdateDataIntegrationsUserManagementControllerUserDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -9495,7 +9495,7 @@ export interface UpdateJumpWireWebDataVaultControllerRequest {
   /** Unique identifier of the object. */
   id: string;
   /** New plaintext value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** ID of the expected current version for optimistic locking. */
   version_check?: string | null | undefined;
 }
@@ -9740,7 +9740,7 @@ export interface UpsertDataIntegrationsControllerApiKeyRequest {
     | (string & {})
     | undefined;
   /** The API key secret to store for this integration. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Send `reauthorize` with `connected_account_id` to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route. */
   connection_intent?: string | undefined;
   /** The exact connected account to reauthorize. Required with `connection_intent: reauthorize`; it may also be sent on its own to reauthorize that connection. */
@@ -9773,7 +9773,7 @@ export interface UpsertDataIntegrationsControllerClientCredentialsRequest {
   /** The OAuth client ID to store for this integration. */
   client_id: string;
   /** The OAuth client secret to store for this integration. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Provider-specific configuration values collected for this installation, keyed by the provider's config field descriptors. */
   config?: UpsertDataIntegrationsControllerClientCredentialsRequestConfigMap | undefined;
   /** Send `reauthorize` with `connected_account_id` to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route. */
@@ -9877,7 +9877,7 @@ export interface UserlandMagicAuthControllerSendMagicAuthCodeAndReturnRequest {
   /** The email address to send the magic code to. */
   email?: string | undefined;
   /** The invitation token to associate with this magic code. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
   ip_address?: string | undefined;
   /** The user agent string from the user's request. */
@@ -9916,14 +9916,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase0 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. May be omitted by public clients that authenticate through other means, such as a PKCE `code_verifier`. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   grant_type: string;
   /** The authorization code received from the redirect. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The PKCE code verifier used to derive the code challenge passed to the authorization URL. */
-  code_verifier?: string | Redacted.Redacted<string> | undefined;
+  code_verifier?: Redacted.Redacted<string> | undefined;
   /** An invitation token to accept during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -9937,14 +9937,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase1 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The user's email address. */
   email: string;
   /** The user's password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** An invitation token to accept during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -9960,10 +9960,10 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase2 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. May be omitted by public clients that authenticate through other means, such as a PKCE `code_verifier`. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   grant_type: string;
   /** The refresh token to exchange for new tokens. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The ID of the organization to scope the session to. */
   organization_id?: string | undefined;
   /** The IP address of the user's request. */
@@ -9977,14 +9977,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase3 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The one-time code for Magic Auth authentication. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The user's email address. */
   email: string;
   /** An invitation token to accept during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -9998,12 +9998,12 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase4 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The email verification code. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10015,12 +10015,12 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase5 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The TOTP code from the authenticator app. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The ID of the MFA authentication challenge. */
   authentication_challenge_id: string;
   /** The IP address of the user's request. */
@@ -10034,10 +10034,10 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase6 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The token from the `email_completion_required` response. */
-  email_completion_token: string | Redacted.Redacted<string>;
+  email_completion_token: Redacted.Redacted<string>;
   /** The email address the user supplied for a profile the identity provider left without one. */
   email: string;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
@@ -10053,10 +10053,10 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase7 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The ID of the organization the user selected. */
   organization_id: string;
   /** The IP address of the user's request. */
@@ -10070,14 +10070,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase8 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The one-time code from the Radar email challenge. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the Radar email challenge being verified. */
   radar_challenge_id: string;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10089,16 +10089,16 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase9 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The one-time code from the Radar SMS challenge. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the Radar SMS verification being confirmed. Required for sign-up challenges; omitted for sign-in challenges, where the verification is resolved server-side. */
   verification_id?: string | undefined;
   /** The phone number the Radar SMS challenge was sent to. Required for sign-up challenges; omitted for sign-in challenges, where the phone number on file is resolved server-side. */
   phone_number?: string | undefined;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10111,7 +10111,7 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase10 {
   client_id: string;
   grant_type: string;
   /** The device verification code. */
-  device_code: string | Redacted.Redacted<string>;
+  device_code: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10220,7 +10220,7 @@ export interface UserlandUserAuthenticationFactorsControllerCreate0Request {
   /** The user's account name displayed in their authenticator app. */
   totp_user?: string | undefined;
   /** The Base32-encoded shared secret for TOTP factors. This can be provided when creating the auth factor, otherwise it will be generated. The algorithm used to derive TOTP codes is SHA-1, the code length is 6 digits, and the timestep is 30 seconds - the secret must be compatible with these parameters. */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface UserlandUserAuthenticationFactorEnrollResponse {
   /** The [authentication factor](/reference/authkit/mfa/authentication-factor) object that represents the additional authentication method used on top of the existing authentication strategy. */
@@ -10294,9 +10294,9 @@ export interface UserlandUsersControllerCreate0Request {
   /** An optional Radar signals ID to correlate client-side signals with this request. */
   signals_id?: string | undefined;
   /** The password to set for the user. Mutually exclusive with `password_hash`, `password_hash_type`, and `password_salt_position`. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The hashed password to set for the user. Required with `password_hash_type`. Mutually exclusive with `password`. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** The algorithm originally used to hash the password, used when providing a `password_hash`. Required with `password_hash`. Mutually exclusive with `password`. */
   password_hash_type?:
     | UserlandUsersControllerCreate0RequestPasswordHashType
@@ -10469,7 +10469,7 @@ export interface UserlandUsersControllerEmailVerification0Request {
   /** The ID of the user. */
   id: string;
   /** The one-time email verification code. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 export interface VerifyEmailResponse {
   /** The user whose email was verified. */
@@ -10547,9 +10547,9 @@ export interface UserlandUsersControllerUpdate0Request {
   /** The user's preferred locale. */
   locale?: string | null | undefined;
   /** The password to set for the user. Mutually exclusive with `password_hash`, `password_hash_type`, and `password_salt_position`. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The hashed password to set for the user. Required with `password_hash_type`. Mutually exclusive with `password`. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** The algorithm originally used to hash the password, used when providing a `password_hash`. Required with `password_hash`. Mutually exclusive with `password`. */
   password_hash_type?:
     | UserlandUsersControllerUpdate0RequestPasswordHashType
@@ -10565,13 +10565,13 @@ export interface ValidateAgentAdminControllerCredentialRequestBodyCase0 {
   /** The kind of credential being validated -- an agent API key or an agent access token. */
   type: string;
   /** The credential value to validate: the API key value for `api_key`, or the access token (JWT) for `access_token`. */
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
 }
 export interface ValidateAgentAdminControllerCredentialRequestBodyCase1 {
   /** The kind of credential being validated -- an agent API key or an agent access token. */
   type: string;
   /** The credential value to validate: the API key value for `api_key`, or the access token (JWT) for `access_token`. */
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
   /** When provided, the access token's `aud` claim is verified against this value. Tokens issued for a different resource are rejected. */
   audience?: string | undefined;
 }
@@ -10594,7 +10594,7 @@ export interface ValidateAgentBlueprintsTokenControllerTokenRequest {
   /** The unique ID of the agent blueprint. */
   agent_blueprint_id: string;
   /** The agent access token (a JWT) to validate. */
-  agent_access_token: string | Redacted.Redacted<string>;
+  agent_access_token: Redacted.Redacted<string>;
 }
 /** The effective permission slugs carried by the token. */
 export type AgentTokenValidationPermissionsList = Array<string>;
@@ -10620,7 +10620,7 @@ export interface AgentTokenValidation {
 }
 export interface ValidateApiKeysControllerApiKeyRequest {
   /** The value for an API key. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface ApiKeyValidationResponse {
   api_key?: ApiKey | null | undefined;
@@ -10631,7 +10631,7 @@ export interface VerifyAuthenticationChallengesControllerRequest {
   /** The unique ID of the Authentication Challenge. */
   id: string;
   /** The one-time code to verify. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface AuthenticationChallengeVerifyResponse {
   /** The authentication challenge object. */

@@ -149,7 +149,7 @@ const cases: readonly Case[] = [
       secrets.SetSecret({
         vaultBaseUrl: VAULT,
         secretName: "db-password",
-        value: "hunter2",
+        value: Redacted.make("hunter2"),
         contentType: "text/plain",
       }),
     method: "PUT",

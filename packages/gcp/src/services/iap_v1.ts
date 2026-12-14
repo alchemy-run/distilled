@@ -138,7 +138,7 @@ export interface IdentityAwareProxyClient {
   /** Human-friendly name given to the OAuth client. */
   displayName?: string | undefined;
   /** Output only. Client secret of the OAuth client. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Output only. Unique identifier of the OAuth client. */
   name?: string | undefined;
 }
@@ -278,7 +278,7 @@ export interface OAuthSettings {
   /** Output only. OAuth secret SHA256 paired with client ID. */
   clientSecretSha256?: string | undefined;
   /** Optional. Input only. OAuth secret paired with client ID. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. List of client ids allowed to use IAP programmatically. */
   programmaticClients?: StringList | undefined;
   /** Domain hint to send as hd=? parameter in OAuth request flow. Enables redirect to primary IDP by skipping Google's login screen. https://developers.google.com/identity/protocols/OpenIDConnect#hd-param Note: IAP does not verify that the id token's hd claim matches this value since access behavior is managed by IAM policies. */
@@ -289,7 +289,7 @@ export interface OAuthSettings {
 /** The OAuth 2.0 Settings */
 export interface OAuth2 {
   /** Input only. The OAuth 2.0 client secret created while registering the client ID. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The OAuth 2.0 client ID registered in the workforce identity federation OAuth 2.0 Server. */
   clientId?: string | undefined;
   /** Output only. SHA256 hash value for the client secret. This field is returned by IAP when the settings are retrieved. */

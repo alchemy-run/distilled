@@ -247,7 +247,7 @@ export interface CommunicationServicesLinkNotificationHubRequest {
   /** The resource ID of the notification hub */
   resourceId: string;
   /** Connection string for the notification hub */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
 }
 /** A notification hub that has been linked to the communication service */
 export interface LinkedNotificationHub {

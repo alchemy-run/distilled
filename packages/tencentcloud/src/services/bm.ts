@@ -74,7 +74,7 @@ export interface BuyDevicesRequest {
   IsZoning?: number | undefined;
   CpmPayMode?: number | undefined;
   ImageId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AutoRenewFlag?: number | undefined;
   SysRootSpace?: number | undefined;
   SysSwaporuefiSpace?: number | undefined;
@@ -136,7 +136,7 @@ export interface CreateSpotDeviceRequest {
   GoodsNum: number;
   SpotStrategy: string;
   SpotPriceLimit?: number | undefined;
-  Passwd?: string | Redacted.Redacted<string> | undefined;
+  Passwd?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -915,7 +915,7 @@ export interface RecoverDevicesResponse {
 }
 export interface ReloadDeviceOsRequest {
   InstanceId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   OsTypeId?: number | undefined;
   RaidId?: number | undefined;
   IsZoning?: number | undefined;
@@ -954,7 +954,7 @@ export interface RepairTaskControlResponse {
 }
 export interface ResetDevicePasswordRequest {
   InstanceIds: StringList;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -974,7 +974,7 @@ export interface ReturnDevicesResponse {
 export interface RunUserCmdRequest {
   CmdId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   InstanceIds: StringList;
   CmdParam?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -997,7 +997,7 @@ export interface RunUserCmdResponse {
   RequestId?: string | undefined;
 }
 export interface SetOutBandVpnAuthPasswordRequest {
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Operate: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

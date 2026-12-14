@@ -3317,7 +3317,7 @@ export interface GoogleCloudDiscoveryengineV1alphaAuthorizationServerSideOAuth2 
   /** Required. The URI the user is directed to when they need to authorize. Should include everything required for a successful authorization: OAuth ID, extra flags, etc. Example: `https://accounts.google.com/o/oauth2/v2/auth?client_id=OAUTH_ID&scope=https://www.googleapis.com/auth/calendar.events&response_type=code&access_type=offline&prompt=consent` The `redirect_uri` parameter will be overwritten by the Vertex AI Search frontend. */
   authorizationUri?: string | undefined;
   /** Required. The OAuth2 client secret. Encrypted at rest. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Required. The HTTP endpoint that exchanges a client authorization for an access token. */
   tokenUri?: string | undefined;
   /** Optional. The scopes to request. Example: `https://www.googleapis.com/auth/calendar.events` If omitted, no additional scopes are requested beyond those required by the authorization uri. If set, it will overwrite the scopes in the authorization uri when acquiring user authorization. */
@@ -3763,7 +3763,7 @@ export interface GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfig
   /** Optional. If true, enable PSVS for AlloyDB. */
   enablePsvs?: boolean | undefined;
   /** Required. Database password. If auth_mode = END_USER_ACCOUNT, it can be unset. In that case, the password will be inferred on the AlloyDB side, based on the authenticated user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. The AlloyDB database to connect to. */
   database?: string | undefined;
 }

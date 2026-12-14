@@ -668,7 +668,7 @@ export interface AutonomousDatabase {
   /** Optional. Immutable. The display name for the Autonomous Database. The name does not have to be unique within your project. */
   displayName?: string | undefined;
   /** Optional. Input only. Immutable. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Immutable. The name of the OdbSubnet associated with the Autonomous Database. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
   odbSubnet?: string | undefined;
   /** Optional. Immutable. The name of the OdbNetwork associated with the Autonomous Database. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
@@ -1092,7 +1092,7 @@ export interface DatabaseConnection {
   /** Optional. Immutable. User-friendly display name for the connection. */
   displayName?: string | undefined;
   /** Required. Immutable. Oracle Easy Connect or TNS connection string. Example: "your-db-host.example.com:1521/YOUR_SERVICE_NAME" */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Output only. Additional information about the current state of the connection. */
   lifecycleDetails?: string | undefined;
   /** Optional. Immutable. For Oracle Database@Google cloud resources. Format: projects/{project}/locations/{location}/odbNetworks/{odbNetwork} */
@@ -1288,7 +1288,7 @@ export interface Database {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
   adminPasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The TDE wallet password for the database. Note: Only one of `tde_wallet_password_secret_version` or `tde_wallet_password` can be populated. */
-  tdeWalletPassword?: string | Redacted.Redacted<string> | undefined;
+  tdeWalletPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The database ID of the Database. */
   databaseId?: string | undefined;
   /** Output only. The date and time that the Database was created. */
@@ -1298,7 +1298,7 @@ export interface Database {
   /** Optional. The properties of the Database. */
   properties?: DatabaseProperties | undefined;
   /** Optional. Input only. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The DB_UNIQUE_NAME of the Oracle Database being backed up. */
   dbUniqueName?: string | undefined;
   /** Optional. The character set for the database. The default is AL32UTF8. */
@@ -1662,15 +1662,15 @@ export interface GoldengateKafkaSchemaRegistryConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   keyStorePasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  keyStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The technology type of KafkaSchemaRegistryConnection. */
   technologyType?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   sslKeyPasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  trustStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The password to access Schema Registry in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password to access Schema Registry using basic authentication. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
   /** Optional. Kafka Schema Registry URL. e.g.: 'https://server1.us.oracle.com:8081' */
@@ -1681,7 +1681,7 @@ export interface GoldengateKafkaSchemaRegistryConnectionProperties {
     | (string & {})
     | undefined;
   /** Optional. Input only. The password for the cert inside the KeyStore in plain text. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  sslKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The username to access Schema Registry using basic authentication. This value is injected into 'schema.registry.basic.auth.user.info=user:password' configuration property. */
   username?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
@@ -1704,7 +1704,7 @@ export interface GoldengateOracleNosqlConnectionProperties {
   /** Optional. The name of the region. e.g.: us-ashburn-1 */
   region?: string | undefined;
   /** Optional. The passphrase of the private key. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphraseSecret?: Redacted.Redacted<string> | undefined;
 }
 export type GoldengateRedisConnectionPropertiesAuthenticationTypeEnum =
   | "REDIS_AUTHENTICATION_TYPE_UNSPECIFIED"
@@ -1725,7 +1725,7 @@ export interface GoldengateRedisConnectionProperties {
     | (string & {})
     | undefined;
   /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  keyStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   trustStorePasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Redis connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
@@ -1740,7 +1740,7 @@ export interface GoldengateRedisConnectionProperties {
     | (string & {})
     | undefined;
   /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  trustStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Comma separated list of Redis server addresses, specified as host:port entries, where :port is optional. If port is not specified, it defaults to 6379. Example: "server1.example.com:6379,server2.example.com:6379" */
   servers?: string | undefined;
   /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
@@ -1750,7 +1750,7 @@ export interface GoldengateRedisConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   keyStorePasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses for Redis connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The properties of GoldengateAmazonKinesisConnection. */
 export interface GoldengateAmazonKinesisConnectionProperties {
@@ -1761,9 +1761,9 @@ export interface GoldengateAmazonKinesisConnectionProperties {
   /** Optional. The endpoint URL of the Amazon Kinesis service. e.g.: 'https://kinesis.us-east-1.amazonaws.com' If not provided, Goldengate will default to 'https://kinesis..amazonaws.com'. */
   endpoint?: string | undefined;
   /** Optional. Access key ID to access the Amazon Kinesis. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Optional. Secret access key to access the Amazon Kinesis. */
-  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKeySecret?: Redacted.Redacted<string> | undefined;
 }
 export type GoldengateConnectionPropertiesLifecycleStateEnum =
   | "GOLDENGATE_CONNECTION_LIFECYCLE_STATE_UNSPECIFIED"
@@ -1810,7 +1810,7 @@ export interface GoldengateMysqlConnectionProperties {
   /** Optional. The technology type of MysqlConnection. */
   technologyType?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses to connect to MySQL in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The name or address of a host. */
   host?: string | undefined;
   /** Optional. The OCID of the database system being referenced. */
@@ -1840,9 +1840,9 @@ export interface GoldengateOracleAIDataPlatformConnectionProperties {
   /** Optional. The fingerprint of the API Key of the user specified by the user_id. */
   publicKeyFingerprint?: string | undefined;
   /** Optional. Connection URL. It must start with 'jdbc:spark://' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Optional. The passphrase of the private key. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphraseSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The name of the region. e.g.: us-ashburn-1 */
   region?: string | undefined;
   /** Optional. The OCID of the related OCI tenancy. */
@@ -1853,7 +1853,7 @@ export interface GoldengateOracleAIDataPlatformConnectionProperties {
 /** The properties of GoldengateAmazonRedshiftConnection. */
 export interface GoldengateAmazonRedshiftConnectionProperties {
   /** Optional. Input only. The password Oracle Goldengate uses for Amazon Redshift connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
   username?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Amazon Redshift connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
@@ -1861,7 +1861,7 @@ export interface GoldengateAmazonRedshiftConnectionProperties {
   /** Optional. The technology type of AmazonRedshiftConnection. */
   technologyType?: string | undefined;
   /** Optional. Connection URL. e.g.: 'jdbc:redshift://aws-redshift-instance.aaaaaaaaaaaa.us-east-2.redshift.amazonaws.com:5439/mydb' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
 }
 export type GoldengateDb2ConnectionPropertiesSecurityProtocolEnum =
   | "DB2_SECURITY_PROTOCOL_UNSPECIFIED"
@@ -1874,7 +1874,7 @@ export interface GoldengateDb2ConnectionProperties {
   /** Optional. The name or address of a host. */
   host?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses for Db2 connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The name of the database. */
   database?: string | undefined;
   /** Optional. The file which contains the self-signed server certificate / Certificate Authority (CA) certificate. */
@@ -1906,7 +1906,7 @@ export interface GoldengateGoldengateConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password used to connect to the Oracle Goldengate. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
   /** Optional. Input only. The password used to connect to the Oracle Goldengate in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The username credential. */
   username?: string | undefined;
   /** Optional. The name of the GoldengateDeployment associated with the GoldengateConnection. Format: projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment} */
@@ -1921,9 +1921,9 @@ export type GoldengateDatabricksConnectionPropertiesAuthenticationTypeEnum =
 /** The properties of GoldengateDatabricksConnection. */
 export interface GoldengateDatabricksConnectionProperties {
   /** Optional. Input only. The password used to connect to Databricks in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Connection URL. e.g.: 'jdbc:databricks://adb-33934.4.azuredatabricks.net:443/default;transportMode=http;ssl=1;httpPath=sql/protocolv1/o/3393########44/0##3-7-hlrb' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Optional. Authentication type for Databricks. */
   authenticationType?:
     | GoldengateDatabricksConnectionPropertiesAuthenticationTypeEnum
@@ -1936,7 +1936,7 @@ export interface GoldengateDatabricksConnectionProperties {
   /** Optional. External storage credential name to access files on object storage such as ADLS Gen2, S3 or Cloud Storage. */
   storageCredential?: string | undefined;
   /** Optional. OAuth client secret, only applicable for authentication_type == OAUTH_M2M */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The technology type of DatabricksConnection. */
   technologyType?: string | undefined;
 }
@@ -1954,7 +1954,7 @@ export interface GoldengateMicrosoftFabricConnectionProperties {
   /** Optional. The technology type of MicrosoftFabricConnection. */
   technologyType?: string | undefined;
   /** Optional. Client secret associated with the client id. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Azure client ID of the application. */
   clientId?: string | undefined;
   /** Optional. Optional Microsoft Fabric service endpoint. Default value: https://onelake.dfs.fabric.microsoft.com */
@@ -1963,7 +1963,7 @@ export interface GoldengateMicrosoftFabricConnectionProperties {
 /** The properties of GoldengateAmazonS3Connection. */
 export interface GoldengateAmazonS3ConnectionProperties {
   /** Optional. Secret access key to access the Amazon S3 bucket. */
-  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKeySecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The technology type of AmazonS3Connection. */
   technologyType?: string | undefined;
   /** Optional. The Amazon Endpoint for S3. */
@@ -1971,7 +1971,7 @@ export interface GoldengateAmazonS3ConnectionProperties {
   /** Optional. The name of the AWS region where the bucket is created. */
   region?: string | undefined;
   /** Optional. Access key ID to access the Amazon S3 bucket. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
 }
 export type GoldengateAzureDataLakeStorageConnectionPropertiesAuthenticationTypeEnum =
   | "AUTHENTICATION_TYPE_UNSPECIFIED"
@@ -1987,18 +1987,18 @@ export interface GoldengateAzureDataLakeStorageConnectionProperties {
   /** Optional. The endpoint used for authentication with Microsoft Entra ID (formerly Azure Active Directory). Default value: https://login.microsoftonline.com */
   azureAuthorityHost?: string | undefined;
   /** Optional. Azure client secret (aka application password) for authentication. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Authentication mechanism to access Azure Data Lake Storage. */
   authenticationType?:
     | GoldengateAzureDataLakeStorageConnectionPropertiesAuthenticationTypeEnum
     | (string & {})
     | undefined;
   /** Optional. Credential that uses a shared access signature (SAS) to authenticate to an Azure Service. */
-  sasTokenSecret?: string | Redacted.Redacted<string> | undefined;
+  sasTokenSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The technology type of AzureDataLakeStorageConnection. */
   technologyType?: string | undefined;
   /** Optional. Azure storage account key. This property is required when 'authentication_type' is set to 'SHARED_KEY'. */
-  accountKeySecret?: string | Redacted.Redacted<string> | undefined;
+  accountKeySecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Azure tenant ID of the application. This property is required when 'authentication_type' is set to 'AZURE_ACTIVE_DIRECTORY'. */
   azureTenantId?: string | undefined;
   /** Optional. Sets the Azure storage account name. */
@@ -2017,7 +2017,7 @@ export interface GoldengateMicrosoftSqlserverConnectionProperties {
   /** Optional. If set to true, the driver validates the certificate that is sent by the database server. */
   serverCertificateValidationRequired?: boolean | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses for Microsoft SQL Server connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The name or address of a host. */
   host?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Microsoft SQL Server connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
@@ -2049,7 +2049,7 @@ export interface GoldengateOciObjectStorageConnectionProperties {
   /** Optional. The OCID of the OCI user who will access the Object Storage. The user must have write access to the bucket they want to connect to. */
   userId?: string | undefined;
   /** Optional. The passphrase of the private key. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphraseSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
   useResourcePrincipal?: boolean | undefined;
   /** Optional. The OCID of the related OCI tenancy. */
@@ -2084,7 +2084,7 @@ export interface GoldengateElasticsearchConnectionProperties {
     | (string & {})
     | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses for Elastic Search connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Elastic Search connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
 }
@@ -2121,7 +2121,7 @@ export interface GoldengatePostgresqlConnectionProperties {
   /** Optional. The base64 encoded certificate of the trusted certificate authorities (Trusted CA) for PostgreSQL. */
   sslCaFile?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses for PostgreSQL connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA). */
   sslCrlFile?: string | undefined;
   /** Optional. The base64 encoded certificate of the PostgreSQL server. */
@@ -2153,18 +2153,18 @@ export interface GoldengateMongodbConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the Client Certificate key file password in Secret Manager. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   tlsCertificateKeyFilePasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The Client Certificate key file password in plain text. */
-  tlsCertificateKeyFilePassword?: string | Redacted.Redacted<string> | undefined;
+  tlsCertificateKeyFilePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Security Type for MongoDB. */
   securityProtocol?:
     | GoldengateMongodbConnectionPropertiesSecurityProtocolEnum
     | (string & {})
     | undefined;
   /** Optional. MongoDB connection string. e.g.: 'mongodb://mongodb0.example.com:27017/recordsrecords' */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Optional. Database Certificate - The base64 encoded content of a .pem file, containing the server public key (for 1 and 2-way SSL). */
   tlsCaFile?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses to connect the Mongodb connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The OCID of the Oracle Autonomous Json Database. */
   databaseId?: string | undefined;
 }
@@ -2221,7 +2221,7 @@ export interface GoldengateOracleConnectionProperties {
   /** Optional. The mode of the database connection session to be established by the data client. */
   sessionMode?: GoldengateOracleConnectionPropertiesSessionModeEnum | (string & {}) | undefined;
   /** Optional. Connect descriptor or Easy Connect Naming method used to connect to a database. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Optional. The wallet contents Oracle Goldengate uses to make connections to a database. This attribute is expected to be base64 encoded. */
   walletFile?: string | undefined;
   /** Optional. The technology type. */
@@ -2234,7 +2234,7 @@ export interface GoldengateOracleConnectionProperties {
   /** Optional. The username Oracle Goldengate uses to connect. */
   username?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Autonomous AI Database instance id of database in Oracle Database @ Google Cloud. If gcp_oracle_database_id is provided, connection_string must be empty. Format: projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database} */
   gcpOracleDatabaseId?: string | undefined;
 }
@@ -2256,13 +2256,13 @@ export type GoldengateSnowflakeConnectionPropertiesAuthenticationTypeEnum =
 /** The properties of GoldengateSnowflakeConnection. */
 export interface GoldengateSnowflakeConnectionProperties {
   /** Optional. Input only. The password Oracle Goldengate uses to connect to Snowflake platform in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The content of private key file in PEM format. */
   privateKeyFile?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to Snowflake platform. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
   /** Optional. Password if the private key file is encrypted. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphraseSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Used authentication mechanism to access Snowflake. */
   authenticationType?:
     | GoldengateSnowflakeConnectionPropertiesAuthenticationTypeEnum
@@ -2271,7 +2271,7 @@ export interface GoldengateSnowflakeConnectionProperties {
   /** Optional. The username Oracle Goldengate uses to connect to Snowflake. */
   username?: string | undefined;
   /** Optional. JDBC connection URL. e.g.: 'jdbc:snowflake://.snowflakecomputing.com/?warehouse=&db=' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Optional. The technology type of SnowflakeConnection. */
   technologyType?: string | undefined;
 }
@@ -2282,7 +2282,7 @@ export interface PolarisIcebergCatalog {
   /** Required. The Polaris client ID. */
   clientId?: string | undefined;
   /** Optional. The Polaris client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Required. The Polaris principal role. */
   principalRole?: string | undefined;
   /** Required. The Polaris uri. */
@@ -2343,7 +2343,7 @@ export interface AzureDataLakeStorageIcebergStorage {
   /** Required. The account of Azure Data Lake Storage. */
   azureAccount?: string | undefined;
   /** Optional. The account key of Azure Data Lake Storage. */
-  accountKeySecret?: string | Redacted.Redacted<string> | undefined;
+  accountKeySecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The endpoint of Azure Data Lake Storage. */
   endpoint?: string | undefined;
 }
@@ -2351,11 +2351,11 @@ export type AmazonS3IcebergStorageSchemeTypeEnum = "SCHEME_TYPE_UNSPECIFIED" | "
 /** The Amazon S3 Iceberg storage. */
 export interface AmazonS3IcebergStorage {
   /** Required. The access key ID of Amazon S3. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Required. The bucket of Amazon S3. */
   bucket?: string | undefined;
   /** Optional. The secret access key of Amazon S3. */
-  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKeySecret?: Redacted.Redacted<string> | undefined;
   /** Required. The scheme type of Amazon S3. */
   schemeType?: AmazonS3IcebergStorageSchemeTypeEnum | (string & {}) | undefined;
   /** Required. The region of Amazon S3. */
@@ -2414,7 +2414,7 @@ export type GoldengateKafkaConnectionPropertiesSecurityProtocolEnum =
 /** The properties of GoldengateKafkaConnection. */
 export interface GoldengateKafkaConnectionProperties {
   /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  keyStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The OCID of the stream pool being referenced. */
   streamPoolId?: string | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
@@ -2435,7 +2435,7 @@ export interface GoldengateKafkaConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for Kafka basic/SASL auth. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
   /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  trustStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   trustStorePasswordSecretVersion?: string | undefined;
   /** Optional. The base64 encoded content of the KeyStore file. */
@@ -2445,7 +2445,7 @@ export interface GoldengateKafkaConnectionProperties {
   /** Optional. The base64 encoded content of the producer.properties file. */
   producerPropertiesFile?: string | undefined;
   /** Optional. Input only. The password for Kafka basic/SASL auth in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. Applicable only for OCI Streaming connections. */
   useResourcePrincipal?: boolean | undefined;
   /** Optional. The base64 encoded content of the consumer.properties file. */
@@ -2453,7 +2453,7 @@ export interface GoldengateKafkaConnectionProperties {
   /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
   username?: string | undefined;
   /** Optional. Input only. The password for the cert inside of the KeyStore in plain text. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  sslKeyPassword?: Redacted.Redacted<string> | undefined;
 }
 export type GoldengateJavaMessageServiceConnectionPropertiesAuthenticationTypeEnum =
   | "JMS_AUTHENTICATION_TYPE_UNSPECIFIED"
@@ -2467,7 +2467,7 @@ export type GoldengateJavaMessageServiceConnectionPropertiesSecurityProtocolEnum
 /** The properties of GoldengateJavaMessageServiceConnection. */
 export interface GoldengateJavaMessageServiceConnectionProperties {
   /** Optional. The password associated to the principal. */
-  jndiSecurityCredentialsSecret?: string | Redacted.Redacted<string> | undefined;
+  jndiSecurityCredentialsSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Authentication type for Java Message Service. */
   authenticationType?:
     | GoldengateJavaMessageServiceConnectionPropertiesAuthenticationTypeEnum
@@ -2478,19 +2478,19 @@ export interface GoldengateJavaMessageServiceConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the associated Java Message Service. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
   /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  trustStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The password for the cert inside of the KeyStore in plain text. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  sslKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The Java class implementing javax.jms.ConnectionFactory interface supplied by the JMS provider. */
   connectionFactory?: string | undefined;
   /** Optional. The implementation of javax.naming.spi.InitialContextFactory interface used to obtain initial naming context. */
   jndiInitialContextFactory?: string | undefined;
   /** Optional. Connection URL of the Java Message Service, specifying the protocol, host, and port. e.g.: 'mq://myjms.host.domain:7676' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   sslKeyPasswordSecretVersion?: string | undefined;
   /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  keyStorePassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The base64 encoded content of the TrustStore file. */
   trustStoreFile?: string | undefined;
   /** Optional. The username Oracle Goldengate uses to connect to the Java Message Service. */
@@ -2513,7 +2513,7 @@ export interface GoldengateJavaMessageServiceConnectionProperties {
   /** Optional. The base64 encoded content of the KeyStore file. */
   keyStoreFile?: string | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses to connect the Java Message Service in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. If set to true, Java Naming and Directory Interface (JNDI) properties should be provided. */
   useJndi?: boolean | undefined;
 }
@@ -2533,9 +2533,9 @@ export interface GoldengateAzureSynapseAnalyticsConnectionProperties {
   /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Azure Synapse Analytics connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
   /** Optional. JDBC connection string. e.g.: 'jdbc:sqlserver://.sql.azuresynapse.net:1433;database=;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.sql.azuresynapse.net;loginTimeout=300;' */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. The password Oracle Goldengate uses for Azure Synapse Analytics connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The properties of a GoldengateConnection. */
 export interface GoldengateConnectionProperties {
@@ -2801,7 +2801,7 @@ export interface GoldengateOggDeployment {
   /** Output only. The group to roles mapping of the GoldengateDeployment. */
   groupRolesMapping?: GoldengateGroupToRolesMapping | undefined;
   /** Optional. Input only. The Goldengate deployment console password in plain text. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Output only. The identity domain id of the GoldengateDeployment. */
   identityDomainId?: string | undefined;
   /** Required. The name given to the Goldengate service deployment. The name must be 1 to 32 characters long, must contain only alphanumeric characters and must start with a letter. */
@@ -3321,7 +3321,7 @@ export interface GenerateAutonomousDatabaseWalletRequest {
   /** Optional. The type of wallet generation for the Autonomous Database. The default value is SINGLE. */
   type?: GenerateAutonomousDatabaseWalletRequestTypeEnum | (string & {}) | undefined;
   /** Required. The password used to encrypt the keys inside the wallet. The password must be a minimum of 8 characters. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. True when requesting regional connection strings in PDB connect info, applicable to cross-region Data Guard only. */
   isRegional?: boolean | undefined;
 }

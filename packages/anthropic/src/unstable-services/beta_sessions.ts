@@ -1034,7 +1034,7 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** Mount path in the container. Defaults to `/workspace/<repo-name>`. */
   mount_path?: string | null | undefined;
   /** Branch or commit to check out. Defaults to the repository's default branch. */
@@ -2550,7 +2550,7 @@ export interface UpdateSessionResourceRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** New authorization token for the resource. Currently only `github_repository` resources support token rotation. */
-  authorization_token: string | Redacted.Redacted<string>;
+  authorization_token: Redacted.Redacted<string>;
 }
 /** The updated session resource. */
 export type BetaManagedAgentsUpdateSessionResource =

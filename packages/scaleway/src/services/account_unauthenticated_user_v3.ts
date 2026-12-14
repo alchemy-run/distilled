@@ -28,7 +28,7 @@ const TELEMETRY = {
 export type OIDCIdentityProvider = "unknown_identity_provider" | "google" | "microsoft" | "github";
 export interface CreateAccountRequestOIDC {
   identity_provider?: OIDCIdentityProvider | (string & {}) | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateAccountRequestEmailValidationMethod =
   | "unknown_email_validation_method"
@@ -71,7 +71,7 @@ export interface CreateLoginSessionRequestPassword {
   /** Email of the user. */
   email?: string | undefined;
   /** Password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Origin of the login request. */
   redirect_url?: string | undefined;
   /** Captcha response. */
@@ -81,7 +81,7 @@ export interface CreateLoginSessionRequestPasswordless {
   /** Email of the user. */
   email?: string | undefined;
   /** Token of the magic link. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateLoginSessionRequestOIDC {
   /** Code received from the identity provider. */
@@ -202,7 +202,7 @@ export interface LogInRequest {
   /** ID of the login session. */
   login_session_id?: string | undefined;
   /** OTP of the user. Precisely one of otp, webauthn can be set. */
-  otp?: string | Redacted.Redacted<string> | null | undefined;
+  otp?: Redacted.Redacted<string> | null | undefined;
   /** Optional organization_id to specify the organization we want to log in. */
   organization_id?: string | null | undefined;
   /** WebAuthn response to the authentication ceremony. Precisely one of otp, webauthn can be set. */
@@ -246,7 +246,7 @@ export interface LogInOrganizationsRequest {
   /** ID of the login session. */
   login_session_id?: string | undefined;
   /** OTP of the user. Precisely one of otp, webauthn can be set. */
-  otp?: string | Redacted.Redacted<string> | null | undefined;
+  otp?: Redacted.Redacted<string> | null | undefined;
   /** WebAuthn response to the authentication ceremony. Precisely one of otp, webauthn can be set. */
   webauthn?: FinishWebAuthnAuthenticationRequest2 | null | undefined;
 }
@@ -259,7 +259,7 @@ export interface RejectEmailUpdateRequest {
   /** ID of the user. */
   account_root_user_id: string;
   /** Token received to reject the email update. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RejectEmailUpdateResponse {}
 export type ResendAuthenticationCodeRequestOperation = "unknown_operation" | "sign_up" | "sign_in";
@@ -272,9 +272,9 @@ export interface ResendAuthenticationCodeRequest {
 export interface ResendAuthenticationCodeResponse {}
 export interface ResetPasswordRequest {
   /** Token received to reset the password. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** New password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetPasswordResponse {}
 export interface SendResetPasswordEmailRequest {
@@ -354,7 +354,7 @@ export interface ValidateAccountRequest {
   /** Email used for the account request. */
   email?: string | undefined;
   /** Token received to validate the account. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Details of the professional organization. Precisely one of professional_organization, personal_organization can be set. */
   professional_organization?: ProfessionalOrganization | null | undefined;
   /** Details of the personal organization. Precisely one of professional_organization, personal_organization can be set. */
@@ -452,7 +452,7 @@ export interface ValidateEmailUpdateRequest {
   /** ID of the user. */
   account_root_user_id: string;
   /** Token received to validate the email update. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ValidateEmailUpdateResponse {}
 export interface ValidateOIDCSignupRequest {

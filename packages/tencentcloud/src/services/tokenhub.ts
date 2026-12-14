@@ -205,7 +205,7 @@ export interface DeleteTokenPlanApiKeyResponse {
 export interface DescribeApiKeyRequest {
   Platform: string;
   ApiKeyId?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

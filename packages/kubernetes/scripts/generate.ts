@@ -77,17 +77,15 @@ const kubernetesSpec: SdkSpec = {
   ],
 
   // Sensitive strings (secret/password-named fields in volume sources etc.):
-  // the schema member carries T.SensitiveValue; the REST protocol delivers
-  // Redacted values and accepts string | Redacted on input.
+  // the schema member carries T.SensitiveValue; the protocol wraps decoded
+  // values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
   memberTsType: (m, tsRef) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : MERGE_PATCH_TRAIT in m.traits && !m.target.startsWith("smithy.api#")
-        ? `T.MergePatch<${tsRef(m.target)}>`
-        : undefined,
+    MERGE_PATCH_TRAIT in m.traits && !m.target.startsWith("smithy.api#")
+      ? `T.MergePatch<${tsRef(m.target)}>`
+      : undefined,
 
   // Swagger 2.0 has no oneOf/anyOf, so unions should not occur; kept as a
   // safe default (opaque schema + TS type union) should the spec grow any.

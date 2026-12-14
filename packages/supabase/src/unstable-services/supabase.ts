@@ -247,11 +247,11 @@ export type V1ExchangeOauthTokenRequestGrantType =
 export interface V1ExchangeOauthTokenRequest {
   grant_type?: V1ExchangeOauthTokenRequestGrantType | (string & {}) | undefined;
   client_id?: string | undefined;
-  client_secret?: T.Sensitive | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   code?: string | undefined;
   code_verifier?: string | undefined;
   redirect_uri?: string | undefined;
-  refresh_token?: T.Sensitive | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** IDJAG assertion JWT for grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer. Beta - available on Team and Enterprise plans only. */
   assertion?: string | undefined;
   /** Resource indicator for MCP (Model Context Protocol) clients */
@@ -937,8 +937,8 @@ export interface V1ReviewNetworkRestrictionsRequest {
 }
 export interface V1RevokeTokenRequest {
   client_id: string;
-  client_secret: T.Sensitive;
-  refresh_token: T.Sensitive;
+  client_secret: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export interface V1RevokeTokenResponse {}
 export type V1RunAQueryRequestParametersList = Array<unknown>;

@@ -32,7 +32,7 @@ export type BetaIssuesV1MatchIdentifierType =
   | "ACCOUNT_ID";
 export interface BetaIssuesV1MatchRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   identifier_type: BetaIssuesV1MatchIdentifierType | (string & {});
   /** The Item, request, Link session, or Account identifier to match. */
   identifier: string;
@@ -255,7 +255,7 @@ export interface PartnerEndCustomerQuestionnaires {
 }
 export interface CreateBetaPartnerCustomerV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The company name of the end customer being created. This will be used to display the end customer in the Plaid Dashboard. It will not be shown to end users. */
   company_name: string;
   /** Denotes whether or not the partner has completed attestation of diligence for the end customer to be created. */
@@ -344,7 +344,7 @@ export interface TransactionsRuleDetails {
 }
 export interface CreateTransactionsRuleRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A unique ID representing the end user. This ID is used to associate rules with a specific user. */
   client_user_id: string;
   pfc_primary_category: string;
@@ -374,7 +374,7 @@ export interface TransactionsRulesCreateResponse {
 export type EnableBetaPartnerCustomerV1RequestProductsList = Array<Products | (string & {})>;
 export interface EnableBetaPartnerCustomerV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   end_customer_client_id: string;
   products?: EnableBetaPartnerCustomerV1RequestProductsList | undefined;
 }
@@ -389,7 +389,7 @@ export interface BetaPartnerCustomerV1EnableResponse {
 }
 export interface GetBetaCashAdvanceIncomeInsightsV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
 }
 /** The category of an income stream. */
@@ -434,9 +434,9 @@ export interface BetaCashAdvanceIncomeInsightsV1GetResponse {
   [key: string]: unknown;
 }
 export interface GetBetaEwaReportV1Request {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** EwaScore represents an earned wage access score for a specific advance amount range. */
 export interface EwaScore {
@@ -466,7 +466,7 @@ export interface BetaEwaReportV1GetResponse {
 }
 export interface GetBetaIssuesV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The KI- or INC-prefixed identifier of the issue to retrieve. */
   issue_id: string;
 }
@@ -512,7 +512,7 @@ export interface GetBetaIssuesV1Response {
 }
 export interface GetBetaPartnerCustomerV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   end_customer_client_id: string;
 }
 /** The details for an end customer. */
@@ -534,8 +534,8 @@ export interface BetaPartnerCustomerV1GetResponse {
 }
 export interface GetCreditBankEmploymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token: Redacted.Redacted<string>;
 }
 /** Object containing employer data. */
 export interface CreditBankEmployer {
@@ -744,7 +744,7 @@ export interface CreditBankEmploymentGetResponse {
 }
 export interface GetTransactionsUserInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A unique client-provided `client_user_id` to retrieve insights for. */
   client_user_id: string;
 }
@@ -931,7 +931,7 @@ export interface TransactionsUserInsightsGetResponse {
 }
 export interface ListBetaIssuesV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The identifier of the institution whose issues should be returned. */
   institution_id: string;
 }
@@ -958,7 +958,7 @@ export type ListBetaWebhookEventsRequestDeliveryStatusesList = Array<
 >;
 export interface ListBetaWebhookEventsRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `next_cursor` from a previous `/beta/webhook_events/list` response. Omit on your first request. If provided, `start_time` is ignored. */
   cursor?: string | undefined;
   /** Return events sent at or after this time, in ISO 8601 format. Must be within the last 7 days. Ignored if `cursor` is provided. If you omit both `cursor` and `start_time`, results start with the oldest retained event. */
@@ -1015,7 +1015,7 @@ export interface BetaWebhookEventsListResponse {
 }
 export interface ListTransactionsRulesRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A unique ID representing the end user whose rules should be listed. */
   client_user_id: string;
 }
@@ -1030,7 +1030,7 @@ export interface TransactionsRulesListResponse {
 }
 export interface RemoveTransactionsRuleRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A unique ID representing the end user the rule belongs to. */
   client_user_id: string;
   /** A rule's unique identifier */
@@ -1043,7 +1043,7 @@ export interface TransactionsRulesRemoveResponse {
 }
 export interface SubscribeBetaIssuesV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The KI- or INC-prefixed identifier of the issue to subscribe to. */
   issue_id: string;
   /** The URL that will receive issue resolution webhooks. */
@@ -1056,7 +1056,7 @@ export interface BetaIssuesV1SubscribeResponse {
 }
 export interface UnsubscribeBetaIssuesV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from. */
   issue_id: string;
 }
@@ -1068,7 +1068,7 @@ export interface BetaIssuesV1UnsubscribeResponse {
 export type UpdateBetaPartnerCustomerV1RequestRedirectUrisList = Array<string>;
 export interface UpdateBetaPartnerCustomerV1Request {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   end_customer_client_id: string;
   legal_entity_name?: string | undefined;
   redirect_uris?: UpdateBetaPartnerCustomerV1RequestRedirectUrisList | undefined;

@@ -57,16 +57,12 @@ const clickHouseCloudSpec: SdkSpec = {
 
   // Sensitive strings — the `keySecret` a key creation answers with, service
   // and Postgres passwords, ClickPipes source credentials, backup bucket
-  // secrets, ClickStack webhook URLs: Redacted wherever a response carries
-  // one, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // secrets, ClickStack webhook URLs: Redacted both ways. The protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller
+  // sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // `oneOf`/`anyOf` unions (ClickPipes sources, ClickStack sources, tiles
   // and webhooks, backup buckets per cloud) get a schema per arm. Wire names

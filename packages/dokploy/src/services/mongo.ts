@@ -84,7 +84,7 @@ export class NotFound
 
 export interface ChangeMongoPasswordRequest {
   mongoId: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type ChangeMongoPasswordResponse = unknown;
 export type ChangeMongoStatusRequestApplicationStatus = "idle" | "running" | "done" | "error";
@@ -100,7 +100,7 @@ export interface CreateMongoRequest {
   environmentId: string;
   description?: string | null | undefined;
   databaseUser: string;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   serverId?: string | null | undefined;
   replicaSets?: boolean | null | undefined;
 }
@@ -265,7 +265,7 @@ export interface UpdateMongoRequest {
   appName?: string | undefined;
   description?: string | null | undefined;
   databaseUser?: string | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
   dockerImage?: string | undefined;
   command?: string | null | undefined;
   args?: UpdateMongoRequestArgsList | null | undefined;

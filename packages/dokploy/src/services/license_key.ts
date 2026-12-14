@@ -83,7 +83,7 @@ export class NotFound
 }
 
 export interface ActivateLicenseKeyRequest {
-  licenseKey: string | Redacted.Redacted<string>;
+  licenseKey: Redacted.Redacted<string>;
 }
 export type ActivateLicenseKeyResponse = unknown;
 export interface DeactivateLicenseKeyRequest {}

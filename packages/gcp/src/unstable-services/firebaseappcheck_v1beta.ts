@@ -160,7 +160,7 @@ export interface GoogleFirebaseAppcheckV1betaDeviceCheckConfig {
   /** Required. The relative resource name of the DeviceCheck configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/deviceCheckConfig ``` */
   name?: string | undefined;
   /** Required. Input only. The contents of the private key (`.p8`) file associated with the key specified by `key_id`. For security reasons, this field will never be populated in any response. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Whether the `private_key` field was previously set. Since we will never return the `private_key` field, this field is the only way to find out whether it was previously set. */
   privateKeySet?: boolean | undefined;
 }
@@ -236,7 +236,7 @@ export interface GoogleFirebaseAppcheckV1betaRecaptchaConfig {
   /** Output only. Whether the `site_secret` field was previously set. Since we will never return the `site_secret` field, this field is the only way to find out whether it was previously set. */
   siteSecretSet?: boolean | undefined;
   /** Required. Input only. The site secret used to identify your service for reCAPTCHA v3 verification. For security reasons, this field will never be populated in any response. */
-  siteSecret?: string | Redacted.Redacted<string> | undefined;
+  siteSecret?: Redacted.Redacted<string> | undefined;
   /** Specifies a minimum score required for a reCAPTCHA token to be considered valid. If its score is greater than or equal to this value, it will be accepted; otherwise, it will be rejected. The value must be between 0.0 and 1.0. The default value is 0.5. */
   minValidScore?: number | undefined;
   /** Required. The relative resource name of the reCAPTCHA v3 configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaConfig ``` */
@@ -299,7 +299,7 @@ export interface GoogleFirebaseAppcheckV1betaRecaptchaV3Config {
   /** Specifies the duration for which App Check tokens exchanged from reCAPTCHA tokens will be valid. If unset, a default value of 1 day is assumed. Must be between 30 minutes and 7 days, inclusive. */
   tokenTtl?: string | undefined;
   /** Required. Input only. The site secret used to identify your service for reCAPTCHA v3 verification. For security reasons, this field will never be populated in any response. */
-  siteSecret?: string | Redacted.Redacted<string> | undefined;
+  siteSecret?: Redacted.Redacted<string> | undefined;
   /** Required. The relative resource name of the reCAPTCHA v3 configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaV3Config ``` */
   name?: string | undefined;
 }
@@ -419,7 +419,7 @@ export interface GoogleFirebaseAppcheckV1betaDebugToken {
   /** Required. A human readable display name used to identify this debug token. */
   displayName?: string | undefined;
   /** Required. Input only. Immutable. The secret token itself. Must be provided during creation, and must be a UUID4, case insensitive. This field is immutable once set, and cannot be provided during a UpdateDebugToken request. You can, however, delete this debug token using DeleteDebugToken to revoke it. For security reasons, this field will never be populated in any response. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232. */
   etag?: string | undefined;
   /** Output only. Timestamp when this debug token was most recently updated. */
@@ -531,7 +531,7 @@ export interface ExchangeAppAttestAttestationProjectsAppsRequest extends GoogleF
 /** Request message for the ExchangeCustomToken method. */
 export interface GoogleFirebaseAppcheckV1betaExchangeCustomTokenRequest {
   /** Required. A custom token signed using your project's Admin SDK service account credentials. */
-  customToken?: string | Redacted.Redacted<string> | undefined;
+  customToken?: Redacted.Redacted<string> | undefined;
   /** Optional. When `limited_use` is set to `true`, this field specifies the desired `jti` claim (Section 4.1.7 of RFC 7519) in the returned App Check token. *Limited use* App Check tokens with the same `jti` will be counted as the same token for the purposes of replay protection. An error is returned if this field is specified without setting `limited_use` to `true`. The size of this field is limited to 250 bytes. If specified, its length must be at least 16 bytes. If this field is omitted or is empty and `limited_use` is set to `true`, a randomly generated `jti` claim with length between 16 and 250 bytes (inclusive) will be used in the returned App Check token. Leaving this field empty is only recommended if your custom attestation provider itself is not vulnerable to replay attacks. When `limited_use` is set to `false`, the presence and the contents of the `jti` claim in the returned App Check token are unspecified. To ensure that the returned App Check token is eligible for limited-use functionality, set `limited_use` to `true`. */
   jti?: string | undefined;
   /** Specifies whether this attestation is for use in a *limited use* (`true`) or *session based* (`false`) context. To enable this attestation to be used with the *replay protection* feature, set this to `true`. The default value is `false`. */
@@ -548,7 +548,7 @@ export interface GoogleFirebaseAppcheckV1betaExchangeDebugTokenRequest {
   /** Specifies whether this attestation is for use in a *limited use* (`true`) or *session based* (`false`) context. To enable this attestation to be used with the *replay protection* feature, set this to `true`. The default value is `false`. */
   limitedUse?: boolean | undefined;
   /** Required. A debug token secret. This string must match a debug token secret previously created using CreateDebugToken. */
-  debugToken?: string | Redacted.Redacted<string> | undefined;
+  debugToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ExchangeDebugTokenOauthClientsRequest extends GoogleFirebaseAppcheckV1betaExchangeDebugTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -565,7 +565,7 @@ export interface ExchangeDebugTokenProjectsAppsRequest extends GoogleFirebaseApp
 /** Request message for the ExchangeDeviceCheckToken method. */
 export interface GoogleFirebaseAppcheckV1betaExchangeDeviceCheckTokenRequest {
   /** Required. The `device_token` as returned by Apple's client-side [DeviceCheck API](https://developer.apple.com/documentation/devicecheck/dcdevice). This is the base64 encoded `Data` (Swift) or `NSData` (ObjC) object. */
-  deviceToken?: string | Redacted.Redacted<string> | undefined;
+  deviceToken?: Redacted.Redacted<string> | undefined;
   /** Specifies whether this attestation is for use in a *limited use* (`true`) or *session based* (`false`) context. To enable this attestation to be used with the *replay protection* feature, set this to `true`. The default value is `false`. */
   limitedUse?: boolean | undefined;
 }
@@ -580,7 +580,7 @@ export interface GoogleFirebaseAppcheckV1betaExchangePlayIntegrityTokenRequest {
   /** Specifies whether this attestation is for use in a *limited use* (`true`) or *session based* (`false`) context. To enable this attestation to be used with the *replay protection* feature, set this to `true`. The default value is `false`. */
   limitedUse?: boolean | undefined;
   /** Required. The [integrity verdict response token from Play Integrity](https://developer.android.com/google/play/integrity/verdict#decrypt-verify) issued to your app. */
-  playIntegrityToken?: string | Redacted.Redacted<string> | undefined;
+  playIntegrityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ExchangePlayIntegrityTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1betaExchangePlayIntegrityTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -593,7 +593,7 @@ export interface GoogleFirebaseAppcheckV1betaExchangeRecaptchaEnterpriseTokenReq
   /** Specifies whether this attestation is for use in a *limited use* (`true`) or *session based* (`false`) context. To enable this attestation to be used with the *replay protection* feature, set this to `true`. The default value is `false`. */
   limitedUse?: boolean | undefined;
   /** Required. The reCAPTCHA token as returned by the [reCAPTCHA Enterprise JavaScript API](https://cloud.google.com/recaptcha-enterprise/docs/instrument-web-pages). */
-  recaptchaEnterpriseToken?: string | Redacted.Redacted<string> | undefined;
+  recaptchaEnterpriseToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ExchangeRecaptchaEnterpriseTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1betaExchangeRecaptchaEnterpriseTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -604,7 +604,7 @@ export interface ExchangeRecaptchaEnterpriseTokenProjectsAppsRequest extends Goo
 /** Request message for the ExchangeRecaptchaToken method. */
 export interface GoogleFirebaseAppcheckV1betaExchangeRecaptchaTokenRequest {
   /** Required. The reCAPTCHA token as returned by the [reCAPTCHA v3 JavaScript API](https://developers.google.com/recaptcha/docs/v3). */
-  recaptchaToken?: string | Redacted.Redacted<string> | undefined;
+  recaptchaToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ExchangeRecaptchaTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1betaExchangeRecaptchaTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -615,7 +615,7 @@ export interface ExchangeRecaptchaTokenProjectsAppsRequest extends GoogleFirebas
 /** Request message for the ExchangeRecaptchaV3Token method. */
 export interface GoogleFirebaseAppcheckV1betaExchangeRecaptchaV3TokenRequest {
   /** Required. The reCAPTCHA token as returned by the [reCAPTCHA v3 JavaScript API](https://developers.google.com/recaptcha/docs/v3). */
-  recaptchaV3Token?: string | Redacted.Redacted<string> | undefined;
+  recaptchaV3Token?: Redacted.Redacted<string> | undefined;
   /** Specifies whether this attestation is for use in a *limited use* (`true`) or *session based* (`false`) context. To enable this attestation to be used with the *replay protection* feature, set this to `true`. The default value is `false`. */
   limitedUse?: boolean | undefined;
 }
@@ -1021,7 +1021,7 @@ export interface PatchProjectsServicesResourcePoliciesAutomationsRequest extends
 /** Request message for the VerifyAppCheckToken method. */
 export interface GoogleFirebaseAppcheckV1betaVerifyAppCheckTokenRequest {
   /** Required. The App Check token to verify. App Check tokens exchanged from the SafetyNet provider are not supported; an HTTP 400 error will be returned. */
-  appCheckToken?: string | Redacted.Redacted<string> | undefined;
+  appCheckToken?: Redacted.Redacted<string> | undefined;
 }
 export interface VerifyAppCheckTokenProjectsRequest extends GoogleFirebaseAppcheckV1betaVerifyAppCheckTokenRequest {
   /** Selector specifying which fields to include in a partial response. */

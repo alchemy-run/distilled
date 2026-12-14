@@ -70,16 +70,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (OAuth access/refresh tokens, lobby + partner-SDK
-  // client secrets): the schema member carries T.SensitiveValue; the REST
-  // protocol delivers Redacted values and accepts string | Redacted on input.
+  // Sensitive strings (OAuth access/refresh tokens, lobby + partner-SDK client
+  // secrets): the schema member carries T.SensitiveValue; the protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Discord's `oneOf`/`anyOf` schemas both mean "exactly one of these" (the
   // spec marks them `x-discord-union`) and the response carries only the

@@ -232,9 +232,9 @@ export interface PrivateConnectivity {
 /** Forward SSH Tunnel connectivity. */
 export interface ForwardSshTunnelConnectivity {
   /** Input only. SSH private key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Input only. SSH password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. Hostname for the SSH tunnel. */
   hostname?: string | undefined;
   /** Port for the SSH tunnel, default value is 22. */
@@ -252,7 +252,7 @@ export interface PostgreSqlConnectionProfile {
     | (string & {})
     | undefined;
   /** Required. Input only. The password for the user that Database Migration Service will be using to connect to the database. This field is not returned on request, and the value is encrypted when stored in Database Migration Service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. The IP or hostname of the source PostgreSQL database. */
   host?: string | undefined;
   /** If the source is a Cloud SQL database, use this field to provide the Cloud SQL instance ID of the source. */
@@ -316,7 +316,7 @@ export interface SqlServerConnectionProfile {
   /** Optional. The Database Mirroring (DBM) port of the source SQL Server instance. */
   dbmPort?: number | undefined;
   /** Required. Input only. The password for the user that Database Migration Service will be using to connect to the database. This field is not returned on request, and the value is encrypted when stored in Database Migration Service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The backup details in Cloud Storage for homogeneous migration to Cloud SQL for SQL Server. */
   backups?: SqlServerBackups | undefined;
 }
@@ -393,7 +393,7 @@ export interface DataCacheConfig {
 /** Settings for creating a Cloud SQL database instance. */
 export interface CloudSqlSettings {
   /** Input only. Initial root password. */
-  rootPassword?: string | Redacted.Redacted<string> | undefined;
+  rootPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Provisioned throughput measured in MiB per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
   dataDiskProvisionedThroughput?: string | undefined;
   /** The database flags passed to the Cloud SQL instance at startup. An object containing a list of "key": value pairs. Example: { "name": "wrench", "mass": "1.3kg", "count": "3" }. */
@@ -455,7 +455,7 @@ export interface CloudSqlConnectionProfile {
 /** The username/password for a database user. Used for specifying initial users at cluster creation time. */
 export interface UserPassword {
   /** The initial password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates if the initial_user.password field has been set. */
   passwordSet?: boolean | undefined;
   /** The database username. */
@@ -555,7 +555,7 @@ export interface MySqlConnectionProfile {
   /** SSL configuration for the destination to connect to the source database. */
   ssl?: SslConfig | undefined;
   /** Required. Input only. The password for the user that Database Migration Service will be using to connect to the database. This field is not returned on request, and the value is encrypted when stored in Database Migration Service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private connectivity. */
   privateConnectivity?: PrivateConnectivity | undefined;
   /** Static Service IP connectivity. */
@@ -579,7 +579,7 @@ export interface OracleAsmConfig {
   /** Optional. SSL configuration for the Oracle connection. */
   ssl?: SslConfig | undefined;
   /** Required. Input only. Password for the Oracle ASM connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. Port for the Oracle ASM connection. */
   port?: number | undefined;
   /** Output only. Indicates whether a new password is included in the request. */
@@ -608,7 +608,7 @@ export interface OracleConnectionProfile {
   /** SSL configuration for the connection to the source Oracle database. * Only `SERVER_ONLY` configuration is supported for Oracle SSL. * SSL is supported for Oracle versions 12 and above. */
   ssl?: SslConfig | undefined;
   /** Required. Input only. The password for the user that Database Migration Service will be using to connect to the database. This field is not returned on request, and the value is encrypted when stored in Database Migration Service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private connectivity. */
   privateConnectivity?: PrivateConnectivity | undefined;
 }
@@ -1244,7 +1244,7 @@ export interface SqlServerEncryptionOptions {
   /** Required. Path to the Certificate Private Key (.pvk) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
   pvkPath?: string | undefined;
   /** Required. Input only. Password that encrypts the private key. */
-  pvkPassword?: string | Redacted.Redacted<string> | undefined;
+  pvkPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Path to the Certificate (.cer) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
   certPath?: string | undefined;
 }

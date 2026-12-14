@@ -29,10 +29,6 @@ const spec: SdkSpec = {
   memberTraitPipes: {
     "smithy.api#sensitive": "T.SensitiveValue",
   },
-  memberTsType: (member, tsRef) =>
-    "smithy.api#sensitive" in member.traits
-      ? `import("effect/Redacted").Redacted<${tsRef(member.target)}>`
-      : undefined,
   errors: {
     field: (name, target) =>
       `${JSON.stringify(name)}: ${target === "smithy.api#Integer" ? "S.Number" : "S.String"},`,

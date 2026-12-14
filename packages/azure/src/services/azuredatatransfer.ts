@@ -811,7 +811,7 @@ export interface FlowPropertiesInput {
   /** The latency of the stream in milliseconds */
   streamLatency?: number | undefined;
   /** The passphrase used for SRT streams (non-secret) */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** The source IP address and CIDR ranges of the stream */
   sourceAddresses?: StreamSourceAddresses | undefined;
   /** The destination endpoints of the stream */

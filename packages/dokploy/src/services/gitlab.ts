@@ -84,7 +84,7 @@ export class NotFound
 
 export interface CreateGitlabRequest {
   applicationId?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   groupName?: string | undefined;
   gitProviderId?: string | undefined;
   redirectUri?: string | undefined;
@@ -118,7 +118,7 @@ export interface TestGitlabConnectionRequest {
 export type TestGitlabConnectionResponse = unknown;
 export interface UpdateGitlabRequest {
   applicationId?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   groupName?: string | undefined;
   redirectUri?: string | undefined;
   name: string;

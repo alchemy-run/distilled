@@ -2281,7 +2281,7 @@ export interface BackendServiceConnectionTrackingPolicy {
 /** Contains the configurations necessary to generate a signature for access to private storage buckets that support Signature Version 4 for authentication. The service name for generating the authentication header will always default to 's3'. */
 export interface AWSV4Signature {
   /** The identifier of an access key used for s3 bucket authentication. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
   accessKey?: string | undefined;
   /** The name of the cloud region of your origin. This is a free-form field with the name of the region your cloud uses to host your origin. For example, "us-east-1" for AWS or "us-ashburn-1" for OCI. */
@@ -2386,7 +2386,7 @@ export interface BackendServiceIAP {
   /** Whether the serving infrastructure will authenticate and authorize all incoming requests. */
   enabled?: boolean | undefined;
   /** OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Determines which HTTP headers will be logged to Stackdriver. */
 export interface BackendServiceLogConfigLoggingHttpHeader {
@@ -11959,11 +11959,11 @@ export type SslCertificateTypeEnum = "MANAGED" | "SELF_MANAGED" | "TYPE_UNSPECIF
 /** Configuration and status of a self-managed SSL certificate. */
 export interface SslCertificateSelfManagedSslCertificate {
   /** A write-only private key in PEM format. Only insert requests will include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** A local certificate file. The certificate must be in PEM format. The certificate chain must be no greater than 5 certs long. The chain must include at least one intermediate cert. */
   certificate?: string | undefined;
   /** A value read into memory from a write-only private key file whose contents have been encrypted using the appropriate HPKE key distributed by Google. The underlying plaintext MUST be a PEM format private key. For security, only insert requests include this field. Exactly one of privateKey or encryptedPemPrivateKey MUST be specified when creating a self-managed certificate. */
-  encryptedPemPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  encryptedPemPrivateKey?: Redacted.Redacted<string> | undefined;
 }
 export type SslCertificateManagedSslCertificateDomainStatusValueEnum =
   | "ACTIVE"
@@ -12006,7 +12006,7 @@ export interface SslCertificate {
   /** Configuration and status of a self-managed SSL certificate. */
   selfManaged?: SslCertificateSelfManagedSslCertificate | undefined;
   /** A value read into memory from a write-only private key file. The private key file must be in PEM format. For security, only insert requests include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** A value read into memory from a certificate file. The certificate file must be in PEM format. The certificate chain must be no greater than 5 certs long. The chain must include at least one intermediate cert. */
   certificate?: string | undefined;
   /** Output only. [Output Only] Domains associated with the certificate via Subject Alternative Name. */
@@ -14798,7 +14798,7 @@ export interface VpnTunnel {
   /** URL of the Target VPN gateway with which this VPN tunnel is associated. Provided by the client when the VPN tunnel is created. This field can be set only for Classic VPN tunnels. */
   targetVpnGateway?: string | undefined;
   /** Shared secret used to set the secure session between the Cloud VPN gateway and the peer VPN gateway. */
-  sharedSecret?: string | Redacted.Redacted<string> | undefined;
+  sharedSecret?: Redacted.Redacted<string> | undefined;
   /** Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. */
   name?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#vpnTunnel for VPN tunnels. */

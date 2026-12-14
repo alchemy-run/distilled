@@ -84,7 +84,7 @@ export class NotFound
 
 export interface ChangeRedisPasswordRequest {
   redisId: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type ChangeRedisPasswordResponse = unknown;
 export type ChangeRedisStatusRequestApplicationStatus = "idle" | "running" | "done" | "error";
@@ -96,7 +96,7 @@ export type ChangeRedisStatusResponse = unknown;
 export interface CreateRedisRequest {
   name: string;
   appName?: string | undefined;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   dockerImage?: string | undefined;
   environmentId: string;
   description?: string | null | undefined;
@@ -262,7 +262,7 @@ export interface UpdateRedisRequest {
   name?: string | undefined;
   appName?: string | undefined;
   description?: string | null | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
   dockerImage?: string | undefined;
   command?: string | null | undefined;
   args?: UpdateRedisRequestArgsList | null | undefined;

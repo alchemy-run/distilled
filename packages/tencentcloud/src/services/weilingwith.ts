@@ -41,7 +41,7 @@ export type ProcessRecordInfoList = Array<ProcessRecordInfo>;
 export interface AddAlarmProcessRecordRequest {
   RecordSet: ProcessRecordInfoList;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ApplicationId?: number | undefined;
   ExtendOne?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -64,7 +64,7 @@ export type AddDeviceInfoList = Array<AddDeviceInfo>;
 export interface BatchCreateDeviceRequest {
   WorkspaceId: number;
   AddDeviceSet: AddDeviceInfoList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -94,7 +94,7 @@ export type StringList = Array<string>;
 export interface BatchDeleteDeviceRequest {
   WorkspaceId: number;
   WIDSet: StringList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -115,7 +115,7 @@ export interface BatchKillAlarmRequest {
   WorkspaceId: number;
   UserId: string;
   UserName: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ProcessorId?: string | undefined;
   AlarmTypeSet?: AlarmTypeInfoList | undefined;
   LevelSet?: LongList | undefined;
@@ -147,7 +147,7 @@ export interface ReportAppMessage {
 export type ReportAppMessageList = Array<ReportAppMessage>;
 export interface BatchReportAppMessageRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ReportSet?: ReportAppMessageList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -174,7 +174,7 @@ export interface ChangeAlarmStatusRequest {
   WorkspaceId: number;
   UserId: string;
   UserName: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   Processor?: string | undefined;
   ProcessDescription?: string | undefined;
   ProcessExtend?: string | undefined;
@@ -191,7 +191,7 @@ export interface ControlCameraPTZRequest {
   WID: string;
   CMD: string;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -203,7 +203,7 @@ export interface ControlDeviceRequest {
   WorkspaceId: number;
   WIDSet: StringList;
   ControlData: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   IsSynchronized?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -241,7 +241,7 @@ export interface CreateApplicationTokenResponse {
 export interface DeleteDeviceGroupRequest {
   Id: number;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -253,7 +253,7 @@ export interface DescribeActionListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ActionType?: string | undefined;
   IdSet?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -289,7 +289,7 @@ export interface DescribeActionListResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeAdministrationByTagRequest {
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   WorkspaceId: number;
   Tag: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -309,7 +309,7 @@ export interface DescribeAdministrationByTagResponse {
 }
 export interface DescribeAlarmLevelListRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -331,7 +331,7 @@ export interface DescribeAlarmListRequest {
   PageNumber: number;
   PageSize: number;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   Statuses?: StringList | undefined;
   AlarmTypeSet?: AlarmTypeInfoList | undefined;
   LevelSet?: LongList | undefined;
@@ -409,7 +409,7 @@ export interface DescribeAlarmListResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeAlarmStatusListRequest {
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   WorkspaceId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -429,7 +429,7 @@ export interface DescribeAlarmStatusListResponse {
 }
 export interface DescribeAlarmTypeListRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ParentType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -451,7 +451,7 @@ export interface DescribeAlarmTypeListResponse {
 }
 export interface DescribeApplicationListRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ApplicationId?: LongList | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -482,7 +482,7 @@ export interface DescribeApplicationListResponse {
 }
 export interface DescribeBuildingListRequest {
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   HasModel?: boolean | undefined;
   SpaceCodes?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -507,7 +507,7 @@ export interface DescribeBuildingListResponse {
 export interface DescribeBuildingModelRequest {
   BuildingId: string;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -528,7 +528,7 @@ export interface DescribeBuildingModelResponse {
 export interface DescribeBuildingProfileRequest {
   BuildingId: string;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -542,7 +542,7 @@ export interface DescribeBuildingProfileResponse {
 export interface DescribeCameraExtendInfoRequest {
   WID: string;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -557,7 +557,7 @@ export interface DescribeCameraExtendInfoResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeDeviceGroupListRequest {
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   WorkspaceId: number;
   GroupId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -585,7 +585,7 @@ export interface DescribeDeviceListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   DeviceTypeSet?: StringList | undefined;
   ProductIdSet?: LongList | undefined;
   TagIdSet?: LongList | undefined;
@@ -659,7 +659,7 @@ export interface DescribeDeviceShadowListRequest {
   WIDSet: StringList;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   DeviceTypeSet?: StringList | undefined;
   ProductIdSet?: LongList | undefined;
   TagIdSet?: LongList | undefined;
@@ -688,7 +688,7 @@ export interface DescribeDeviceShadowListResponse {
 export type BooleanList = Array<boolean>;
 export interface DescribeDeviceStatusListRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   PageNumber: number;
   PageSize: number;
   DeviceTypeSet?: StringList | undefined;
@@ -725,7 +725,7 @@ export interface DescribeDeviceStatusListResponse {
 export interface DescribeDeviceStatusStatRequest {
   Level: number;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   SpaceCodeSet?: StringList | undefined;
   DeviceTypeSet?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -775,7 +775,7 @@ export interface DescribeDeviceTagListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -797,7 +797,7 @@ export interface DescribeDeviceTagListResponse {
 }
 export interface DescribeDeviceTypeListRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   Flag?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -818,7 +818,7 @@ export interface DescribeDeviceTypeListResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeEdgeApplicationTokenRequest {
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   Refresh?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -832,7 +832,7 @@ export interface DescribeElementProfilePageRequest {
   PageNumber: number;
   PageSize: number;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ParentElementIds?: StringList | undefined;
   Level?: number | undefined;
   SpaceTypeCode?: string | undefined;
@@ -871,7 +871,7 @@ export interface DescribeElementProfilePageResponse {
 export interface DescribeElementProfileTreeRequest {
   BuildingId: string;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ElementId?: string | undefined;
   Level?: number | undefined;
   SpaceTypeCode?: string | undefined;
@@ -896,7 +896,7 @@ export interface DescribeEventListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   TriggerType?: string | undefined;
   IdSet?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -928,7 +928,7 @@ export interface DescribeEventListResponse {
 export interface DescribeFileDownloadURLRequest {
   WorkspaceId: number;
   FileId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -943,7 +943,7 @@ export interface DescribeFileUploadURLRequest {
   WorkspaceId: number;
   FileName: string;
   FileSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   FileMD5?: string | undefined;
   SaveType?: string | undefined;
   FileExpireTime?: number | undefined;
@@ -961,7 +961,7 @@ export interface DescribeFileUploadURLResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeInterfaceListRequest {
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
   Keyword?: string | undefined;
@@ -1016,7 +1016,7 @@ export interface DescribeLinkRuleListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   TriggerType?: string | undefined;
   IdSet?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1052,7 +1052,7 @@ export interface DescribeModelListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   DeviceTypeSet?: StringList | undefined;
   ProductIdSet?: LongList | undefined;
   ModelIdSet?: StringList | undefined;
@@ -1087,7 +1087,7 @@ export interface DescribeProductListRequest {
   WorkspaceId: number;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   DeviceTypeSet?: StringList | undefined;
   ProductIdSet?: LongList | undefined;
   ModelIdSet?: StringList | undefined;
@@ -1125,7 +1125,7 @@ export interface DescribePropertyListRequest {
   BuildingId: string;
   ElementId: string;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1158,7 +1158,7 @@ export interface DescribePropertyListResponse {
 export interface DescribeRuleDetailRequest {
   WorkspaceId: string;
   Id: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1200,7 +1200,7 @@ export interface DescribeRuleDetailResponse {
 }
 export interface DescribeSceneListRequest {
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1223,7 +1223,7 @@ export interface DescribeSpaceDeviceIdListRequest {
   WorkspaceId: string;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1240,7 +1240,7 @@ export interface DescribeSpaceDeviceRelationListRequest {
   WorkspaceId: string;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1259,7 +1259,7 @@ export interface DescribeSpaceDeviceRelationListResponse {
 export interface DescribeSpaceInfoByDeviceIdRequest {
   DeviceId: string;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1279,7 +1279,7 @@ export interface DescribeSpaceInfoByDeviceIdResponse {
 export interface DescribeSpaceRelationByDeviceIdRequest {
   DeviceId: string;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1303,7 +1303,7 @@ export interface DescribeSpaceTypeListRequest {
   WorkspaceId: string;
   PageNumber: number;
   PageSize: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1321,7 +1321,7 @@ export interface DescribeSpaceTypeListResponse {
 }
 export interface DescribeTenantBuildingCountAndAreaRequest {
   WorkspaceIdList: StringList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1336,7 +1336,7 @@ export interface DescribeTenantBuildingCountAndAreaResponse {
 export interface DescribeTenantDepartmentListRequest {
   Offset: number;
   Limit: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   TenantId?: string | undefined;
   UpdateAt?: number | undefined;
   DepartmentId?: string | undefined;
@@ -1361,7 +1361,7 @@ export interface DescribeTenantDepartmentListResponse {
 export interface DescribeTenantUserListRequest {
   Offset: number;
   Limit: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   TenantId?: string | undefined;
   UpdateAt?: number | undefined;
   DepartmentId?: string | undefined;
@@ -1405,7 +1405,7 @@ export interface DescribeVideoCloudRecordRequest {
   StartTime: number;
   EndTime: number;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1427,7 +1427,7 @@ export interface DescribeVideoLiveStreamRequest {
   WID: string;
   Protocol: string;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   StreamId?: number | undefined;
   Env?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1461,7 +1461,7 @@ export interface DescribeVideoRecordStreamRequest {
   EndTime: number;
   PlayBackRate: number;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   Stream?: string | undefined;
   Env?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1473,7 +1473,7 @@ export interface DescribeVideoRecordStreamResponse {
 }
 export interface DescribeWorkSpaceBuildingCountAndAreaRequest {
   WorkspaceIdList: StringList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1492,7 +1492,7 @@ export interface DescribeWorkSpaceBuildingCountAndAreaResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeWorkspaceListRequest {
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   WorkspaceId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1522,7 +1522,7 @@ export interface DescribeWorkspaceUserListRequest {
   Offset: number;
   Limit: number;
   WorkspaceId: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   TenantId?: string | undefined;
   UpdateAt?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1559,7 +1559,7 @@ export type ModifyDeviceFieldInfoList = Array<ModifyDeviceFieldInfo>;
 export interface ModifyDeviceFieldRequest {
   WorkspaceId: number;
   Set: ModifyDeviceFieldInfoList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1575,7 +1575,7 @@ export type ModifyDeviceGroupInfoList = Array<ModifyDeviceGroupInfo>;
 export interface ModifyDeviceGroupRequest {
   WorkspaceId: number;
   Set: ModifyDeviceGroupInfoList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1591,7 +1591,7 @@ export type DeviceModifyInfoList = Array<DeviceModifyInfo>;
 export interface ModifyDeviceNameRequest {
   WorkspaceId: number;
   Set: DeviceModifyInfoList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1607,7 +1607,7 @@ export type ModifyDeviceTagInfoList = Array<ModifyDeviceTagInfo>;
 export interface ModifyDeviceTagRequest {
   WorkspaceId: number;
   Set: ModifyDeviceTagInfoList;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1620,7 +1620,7 @@ export interface ReportAppMessageRequest {
   Profile: MessageProfile;
   ReportTs: number;
   Properties: string;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   EventSet?: string | undefined;
   ServiceSet?: string | undefined;
   ExtendTwo?: string | undefined;
@@ -1636,7 +1636,7 @@ export interface SaveDeviceGroupRequest {
   Name: string;
   Description: string;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   Id?: number | undefined;
   ParentId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1653,7 +1653,7 @@ export interface StopVideoStreamingRequest {
   Stream: string;
   WID: string;
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1663,7 +1663,7 @@ export interface StopVideoStreamingResponse {
 }
 export interface UpdateWorkspaceParkAttributesRequest {
   WorkspaceId: number;
-  ApplicationToken: string | Redacted.Redacted<string>;
+  ApplicationToken: Redacted.Redacted<string>;
   ParkName?: string | undefined;
   ParkNum?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

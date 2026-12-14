@@ -111,7 +111,7 @@ export interface DBPrivilege {
 export type DBPrivilegeList = Array<DBPrivilege>;
 export interface AccountCreateInfo {
   UserName: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   DBPrivileges?: DBPrivilegeList | undefined;
   Remark?: string | undefined;
   IsAdmin?: boolean | undefined;
@@ -397,16 +397,16 @@ export interface MigrateSource {
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Ip?: string | undefined;
   Port?: number | undefined;
   Url?: StringList | undefined;
-  UrlPassword?: string | Redacted.Redacted<string> | undefined;
+  UrlPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface MigrateTarget {
   InstanceId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export interface MigrateDB {
   DBName?: string | undefined;
@@ -1687,7 +1687,7 @@ export interface DescribeMaintenanceSpanResponse {
 export interface DescribeMigrationDatabasesRequest {
   InstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2853,7 +2853,7 @@ export interface RenewPostpaidDBInstanceResponse {
 }
 export interface AccountPassword {
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   EncryptedVersion?: number | undefined;
 }
 export type AccountPasswordList = Array<AccountPassword>;

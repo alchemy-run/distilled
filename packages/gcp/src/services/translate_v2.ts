@@ -125,7 +125,7 @@ export interface DetectDetectionsRequest extends DetectLanguageRequest {
   /** Pretty-print response. */
   pp?: boolean | undefined;
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
@@ -148,7 +148,7 @@ export interface ListDetectionsRequest {
   /** Pretty-print response. */
   pp?: boolean | undefined;
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The input text upon which to perform language detection. Repeat this parameter to perform language detection on multiple text inputs. */
@@ -158,7 +158,7 @@ export interface ListLanguagesRequest {
   /** Pretty-print response. */
   pp?: boolean | undefined;
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The language to use to return localized, human readable names of supported languages. */
@@ -182,7 +182,7 @@ export interface ListTranslationsRequest {
   /** Pretty-print response. */
   pp?: boolean | undefined;
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The customization id for translate */
@@ -229,7 +229,7 @@ export interface TranslateTranslationsRequest extends TranslateTextRequest {
   /** Pretty-print response. */
   pp?: boolean | undefined;
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }

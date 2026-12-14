@@ -93,7 +93,7 @@ export interface EndpointComputeRegionSpec {
 export interface EndpointHuggingFaceModelSource {
   repoId?: string | undefined;
   revision?: string | undefined;
-  huggingfaceToken?: string | Redacted.Redacted<string> | undefined;
+  huggingfaceToken?: Redacted.Redacted<string> | undefined;
 }
 export interface EndpointModalVolumeModelSource {
   volumeId?: string | undefined;

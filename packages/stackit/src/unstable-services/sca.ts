@@ -163,7 +163,7 @@ export interface ApplicationCustomRuleSecretMapping {
   /** Secret parameter name. */
   parameter: string;
   /** Environment secret name. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Secret mappings for the scaler. */
 export type ApplicationCustomScaleRuleSecretsMappingList =
@@ -303,7 +303,7 @@ export interface Application {
 /** EnvironmentRegistry defines a single registry representation. */
 export interface EnvironmentRegistryInput {
   /** Registry password. Omit or set to null to keep the existing value unchanged. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Registry server. */
   server: string;
   /** Registry username. Omit or set to null to keep the existing value unchanged. */
@@ -316,7 +316,7 @@ export interface EnvironmentSecretInput {
   /** Secret key. */
   key: string;
   /** Secret value. Omit or set to null to keep the existing value unchanged. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Secrets to create alongside the environment. */
 export type CreateEnvironmentRequestSecretsList = Array<EnvironmentSecretInput>;

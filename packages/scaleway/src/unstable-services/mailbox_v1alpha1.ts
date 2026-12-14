@@ -28,7 +28,7 @@ const TELEMETRY = {
 
 export interface BatchCreateMailboxesRequestMailboxParameters {
   local_part?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Parameters for the mailboxes to create. */
 export type BatchCreateMailboxesRequestMailboxesList =
@@ -438,7 +438,7 @@ export interface UpdateMailboxRequest {
   /** (Optional) New subscription period for the mailbox. */
   subscription_period?: MailboxSubscriptionPeriod | (string & {}) | undefined;
   /** (Optional) New password of the mailbox. */
-  new_password?: string | Redacted.Redacted<string> | null | undefined;
+  new_password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateMailboxForwardingRequest {
   /** ID of the mailbox to update the forwarding settings for. (UUID format) */

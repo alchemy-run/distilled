@@ -122,8 +122,8 @@ export interface HttpBackendCreate {
   type: HttpBackendCreateType;
 }
 export interface BucketCredentials {
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 /** Defines the type of content origin. For this schema, it must be set to `bucket`. */
 export type BucketBackendCreateType = "bucket";
@@ -160,7 +160,7 @@ export type CreateDistributionRequestLabelsMap = { [key: string]: string | undef
 /** The authentication credentials required for the CDN to push logs to your Loki instance. */
 export interface LokiLogSinkCredentials {
   /** The password corresponding to your username. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username used to authenticate against your Loki instance. */
   username: string;
 }
@@ -178,7 +178,7 @@ export type OtlpLogSinkBearerCredentialsType = "bearer";
 /** Bearer token authentication credentials for OTLP. */
 export interface OtlpLogSinkBearerCredentials {
   /** The bearer token used to authenticate against your OTLP endpoint. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Defines bearer token authentication. */
   type: OtlpLogSinkBearerCredentialsType;
 }
@@ -187,7 +187,7 @@ export type OtlpLogSinkBasicCredentialsType = "basic";
 /** Basic authentication credentials for OTLP. */
 export interface OtlpLogSinkBasicCredentials {
   /** The password corresponding to your username. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Defines basic authentication. */
   type: OtlpLogSinkBasicCredentialsType;
   /** The username used to authenticate against your OTLP endpoint. */

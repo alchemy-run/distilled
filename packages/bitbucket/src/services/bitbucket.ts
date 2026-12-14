@@ -1149,7 +1149,7 @@ export interface CreateDeploymentVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -1538,7 +1538,7 @@ export interface PipelineVariable {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
   [key: string]: unknown;
@@ -1641,7 +1641,7 @@ export interface CreatePipelineVariableForWorkspaceRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -2544,7 +2544,7 @@ export interface CreateRepositoryHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events: WebhookSubscriptionEventsList;
 }
@@ -3717,7 +3717,7 @@ export interface CreateRepositoryPipelineVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -3865,7 +3865,7 @@ export interface CreateWorkspaceHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events: WebhookSubscriptionEventsList;
 }
@@ -9015,7 +9015,7 @@ export interface UpdateDeploymentVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9052,7 +9052,7 @@ export interface UpdatePipelineVariableForWorkspaceRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9813,7 +9813,7 @@ export interface UpdateRepositoryHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events?: WebhookSubscriptionEventsList | undefined;
 }
@@ -9901,7 +9901,7 @@ export interface UpdateRepositoryPipelineKeyPairRequest {
   repo_slug: string;
   type?: UpdateRepositoryPipelineKeyPairRequestType | (string & {}) | undefined;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
 }
@@ -9978,7 +9978,7 @@ export interface UpdateRepositoryPipelineVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -10162,7 +10162,7 @@ export interface UpdateWorkspaceHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events?: WebhookSubscriptionEventsList | undefined;
 }

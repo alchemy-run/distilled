@@ -167,7 +167,7 @@ export interface CreateSecretVersionRequest {
   /** ID of the secret. (UUID format) */
   secret_id: string;
   /** The base64-encoded secret payload of the version. */
-  data?: string | Redacted.Redacted<string> | undefined;
+  data?: Redacted.Redacted<string> | undefined;
   /** Description of the version. */
   description?: string | null | undefined;
   /** Disable the previous secret version. (Optional.) If there is no previous version or if the previous version was already disabled, does nothing. */

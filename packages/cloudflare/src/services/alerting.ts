@@ -330,7 +330,7 @@ export interface CreateDestinationWebhookRequest {
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
   /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The POST endpoint to call when dispatching a notification. */
   url: string;
 }
@@ -856,7 +856,7 @@ export interface GetPolicyEmailDetailsRequest {
   /** The unique identifier of a notification policy */
   policyId: string;
   email: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPolicyEmailDetailsResponse {
   /** The account id */
@@ -1063,7 +1063,7 @@ export interface UnsubscribePolicyEmailRequest {
   /** The unique identifier of a notification policy */
   policyId: string;
   email: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface UnsubscribePolicyEmailResponse {
   /** The account id */

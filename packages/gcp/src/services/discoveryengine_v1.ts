@@ -2689,7 +2689,7 @@ export interface GoogleCloudDiscoveryengineV1DataStoreFederatedSearchConfigAlloy
     | (string & {})
     | undefined;
   /** Required. Database password. If auth_mode = END_USER_ACCOUNT, it can be unset. In that case, the password will be inferred on the AlloyDB side, based on the authenticated user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for AlloyDB AI Natural Language. */
 export interface GoogleCloudDiscoveryengineV1DataStoreFederatedSearchConfigAlloyDbConfigAlloyDbAiNaturalLanguageConfig {
@@ -3691,12 +3691,12 @@ export interface A2aV1AuthenticationInfo {
   /** Supported authentication schemes - e.g. Basic, Bearer, etc */
   schemes?: StringList | undefined;
   /** Optional credentials */
-  credentials?: string | Redacted.Redacted<string> | undefined;
+  credentials?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for setting up push notifications for task updates. */
 export interface A2aV1PushNotificationConfig {
   /** Token unique for this task/session */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Information about the authentication to sent with the notification */
   authentication?: A2aV1AuthenticationInfo | undefined;
   /** A unique identifier (e.g. UUID) for this push notification. */

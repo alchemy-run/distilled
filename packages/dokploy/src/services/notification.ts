@@ -125,7 +125,7 @@ export interface CreateNotificationEmailRequest {
   smtpServer: string;
   smtpPort: number;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   fromAddress: string;
   toAddresses: CreateNotificationEmailRequestToAddressesList;
 }
@@ -141,7 +141,7 @@ export interface CreateNotificationGotifyRequest {
   dockerCleanup: boolean;
   serverThreshold: boolean;
   serverUrl: string;
-  appToken: string | Redacted.Redacted<string>;
+  appToken: Redacted.Redacted<string>;
   priority: number;
   decoration: boolean;
 }
@@ -186,7 +186,7 @@ export interface CreateNotificationNtfyRequest {
   serverThreshold: boolean;
   serverUrl: string;
   topic: string;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   priority: number;
 }
 export type CreateNotificationNtfyResponse = unknown;
@@ -201,7 +201,7 @@ export interface CreateNotificationPushoverRequest {
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
   userKey: string;
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   priority?: number | undefined;
   retry?: number | null | undefined;
   expire?: number | null | undefined;
@@ -218,7 +218,7 @@ export interface CreateNotificationResendRequest {
   appDeploy: boolean;
   dockerCleanup: boolean;
   serverThreshold: boolean;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   fromAddress: string;
   toAddresses: CreateNotificationResendRequestToAddressesList;
 }
@@ -260,7 +260,7 @@ export interface CreateNotificationTelegramRequest {
   appDeploy: boolean;
   dockerCleanup: boolean;
   serverThreshold: boolean;
-  botToken: string | Redacted.Redacted<string>;
+  botToken: Redacted.Redacted<string>;
   chatId: string;
   messageThreadId: string;
 }
@@ -286,7 +286,7 @@ export interface ReceiveNotificationRequest {
   Threshold: number;
   Message: string;
   Timestamp: string;
-  Token: string | Redacted.Redacted<string>;
+  Token: Redacted.Redacted<string>;
 }
 export type ReceiveNotificationResponse = unknown;
 export type TestNotificationCustomConnectionRequestHeadersMap = {
@@ -307,14 +307,14 @@ export interface TestNotificationEmailConnectionRequest {
   smtpServer: string;
   smtpPort: number;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   toAddresses: TestNotificationEmailConnectionRequestToAddressesList;
   fromAddress: string;
 }
 export type TestNotificationEmailConnectionResponse = unknown;
 export interface TestNotificationGotifyConnectionRequest {
   serverUrl: string;
-  appToken: string | Redacted.Redacted<string>;
+  appToken: Redacted.Redacted<string>;
   priority: number;
   decoration?: boolean | undefined;
 }
@@ -332,13 +332,13 @@ export type TestNotificationMattermostConnectionResponse = unknown;
 export interface TestNotificationNtfyConnectionRequest {
   serverUrl: string;
   topic: string;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   priority: number;
 }
 export type TestNotificationNtfyConnectionResponse = unknown;
 export interface TestNotificationPushoverConnectionRequest {
   userKey: string;
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   priority: number;
   retry?: number | null | undefined;
   expire?: number | null | undefined;
@@ -346,7 +346,7 @@ export interface TestNotificationPushoverConnectionRequest {
 export type TestNotificationPushoverConnectionResponse = unknown;
 export type TestNotificationResendConnectionRequestToAddressesList = Array<string>;
 export interface TestNotificationResendConnectionRequest {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   fromAddress: string;
   toAddresses: TestNotificationResendConnectionRequestToAddressesList;
 }
@@ -361,7 +361,7 @@ export interface TestNotificationTeamsConnectionRequest {
 }
 export type TestNotificationTeamsConnectionResponse = unknown;
 export interface TestNotificationTelegramConnectionRequest {
-  botToken: string | Redacted.Redacted<string>;
+  botToken: Redacted.Redacted<string>;
   chatId: string;
   messageThreadId: string;
 }
@@ -415,7 +415,7 @@ export interface UpdateNotificationEmailRequest {
   smtpServer?: string | undefined;
   smtpPort?: number | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   fromAddress?: string | undefined;
   toAddresses?: UpdateNotificationEmailRequestToAddressesList | undefined;
   notificationId: string;
@@ -434,7 +434,7 @@ export interface UpdateNotificationGotifyRequest {
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
   serverUrl?: string | undefined;
-  appToken?: string | Redacted.Redacted<string> | undefined;
+  appToken?: Redacted.Redacted<string> | undefined;
   priority?: number | undefined;
   decoration?: boolean | undefined;
   notificationId: string;
@@ -488,7 +488,7 @@ export interface UpdateNotificationNtfyRequest {
   serverThreshold?: boolean | undefined;
   serverUrl?: string | undefined;
   topic?: string | undefined;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   priority?: number | undefined;
   notificationId: string;
   ntfyId: string;
@@ -500,7 +500,7 @@ export interface UpdateNotificationPushoverRequest {
   pushoverId: string;
   organizationId?: string | undefined;
   userKey?: string | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   priority?: number | undefined;
   retry?: number | null | undefined;
   expire?: number | null | undefined;
@@ -526,7 +526,7 @@ export interface UpdateNotificationResendRequest {
   appDeploy?: boolean | undefined;
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   fromAddress?: string | undefined;
   toAddresses?: UpdateNotificationResendRequestToAddressesList | undefined;
   notificationId: string;
@@ -577,7 +577,7 @@ export interface UpdateNotificationTelegramRequest {
   appDeploy?: boolean | undefined;
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
-  botToken?: string | Redacted.Redacted<string> | undefined;
+  botToken?: Redacted.Redacted<string> | undefined;
   chatId?: string | undefined;
   messageThreadId?: string | undefined;
   notificationId: string;

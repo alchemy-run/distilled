@@ -302,7 +302,7 @@ export interface AuthConfig {
   /** Oauth2ClientCredentials. */
   oauth2ClientCredentials?: Oauth2ClientCredentials | undefined;
   /** Optional. Identifier key for auth config */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** Optional. List containing additional auth configs. */
   additionalVariables?: ConfigVariableList | undefined;
   /** Oauth2AuthCodeFlowGoogleManaged. */
@@ -690,7 +690,7 @@ export interface EUASecret {
   /** Optional. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
   secretVersion?: string | undefined;
   /** Optional. The plain string value of the secret. */
-  secretValue?: string | Redacted.Redacted<string> | undefined;
+  secretValue?: Redacted.Redacted<string> | undefined;
 }
 /** Parameters to support Ssh public key Authentication. */
 export interface EndUserAuthenticationConfigSshPublicKey {
@@ -806,7 +806,7 @@ export interface EndUserAuthenticationConfig {
   /** Oauth2JwtBearer. */
   oauth2JwtBearer?: EndUserAuthenticationConfigOauth2JwtBearer | undefined;
   /** Identifier key for auth config */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** Oauth2AuthCodeFlow. */
   oauth2AuthCodeFlow?: EndUserAuthenticationConfigOauth2AuthCodeFlow | undefined;
   /** Optional. List containing additional auth configs. */
@@ -1213,7 +1213,7 @@ export interface AuthConfigTemplate {
   /** Config variables to describe an `AuthConfig` for a `Connection`. */
   configVariableTemplates?: ConfigVariableTemplateList | undefined;
   /** Identifier key for auth config */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** Connector specific description for an authentication template. */
   description?: string | undefined;
   /** Whether the auth config is the default one. */

@@ -369,7 +369,7 @@ export interface CopyClusterPasswordComplexityResponse {
 export interface NewAccount {
   AccountName: string;
   Host: string;
-  AccountPassword: string | Redacted.Redacted<string>;
+  AccountPassword: Redacted.Redacted<string>;
   PasswordRotation?: number | undefined;
   Description?: string | undefined;
   MaxUserConnections?: number | undefined;
@@ -556,7 +556,7 @@ export interface CreateClustersRequest {
   InstanceCount?: number | undefined;
   Storage?: number | undefined;
   ClusterName?: string | undefined;
-  AdminPassword?: string | Redacted.Redacted<string> | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   PayMode?: number | undefined;
   Count?: number | undefined;
@@ -650,7 +650,7 @@ export interface CreateIntegrateClusterRequest {
   DbVersion: string;
   ProjectId?: number | undefined;
   ClusterName?: string | undefined;
-  AdminPassword?: string | Redacted.Redacted<string> | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   PayMode?: number | undefined;
   Count?: number | undefined;
@@ -714,7 +714,7 @@ export interface CreateLibraDBClustersRequest {
   Count: number;
   Zone: string;
   InstanceInitInfos: LibraDBInstanceInitInfoList;
-  AdminPassword?: string | Redacted.Redacted<string> | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   AutoRenewFlag?: number | undefined;
   AutoVoucher?: number | undefined;
   ClusterName?: string | undefined;
@@ -4339,7 +4339,7 @@ export interface ModifyClusterPasswordComplexityRequest {
   ValidatePasswordMixedCaseCount: number;
   ValidatePasswordSpecialCharCount: number;
   ValidatePasswordNumberCount: number;
-  ValidatePasswordPolicy: string | Redacted.Redacted<string>;
+  ValidatePasswordPolicy: Redacted.Redacted<string>;
   ValidatePasswordDictionary?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -4495,7 +4495,7 @@ export interface LibraDBClusterSrcInfo {
   IP?: string | undefined;
   Port?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SqlMode?: string | undefined;
   SrcAppId?: number | undefined;
   SrcUin?: string | undefined;
@@ -4796,7 +4796,7 @@ export interface OpenClusterPasswordComplexityRequest {
   ValidatePasswordMixedCaseCount: number;
   ValidatePasswordSpecialCharCount: number;
   ValidatePasswordNumberCount: number;
-  ValidatePasswordPolicy: string | Redacted.Redacted<string>;
+  ValidatePasswordPolicy: Redacted.Redacted<string>;
   ValidatePasswordDictionary?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -4944,7 +4944,7 @@ export interface ReplayInstanceAuditLogRequest {
   TargetClusterId: string;
   TargetInstanceId: string;
   TargetUserName: string;
-  TargetPassword: string | Redacted.Redacted<string>;
+  TargetPassword: Redacted.Redacted<string>;
   StartTime: string;
   EndTime: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -4956,7 +4956,7 @@ export interface ReplayInstanceAuditLogResponse {
 }
 export interface ResetAccountPasswordRequest {
   AccountName: string;
-  AccountPassword: string | Redacted.Redacted<string>;
+  AccountPassword: Redacted.Redacted<string>;
   ClusterId: string;
   Host?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -4967,7 +4967,7 @@ export interface ResetAccountPasswordResponse {
 }
 export interface ResetLibraDBClusterAccountPasswordRequest {
   ClusterId: string;
-  AccountPassword: string | Redacted.Redacted<string>;
+  AccountPassword: Redacted.Redacted<string>;
   AccountName: string;
   EncryptMethod?: string | undefined;
   Host?: string | undefined;

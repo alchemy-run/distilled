@@ -1194,7 +1194,7 @@ export interface InputInvoiceMessageContent {
   /** Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. */
   payload: string;
   /** *Optional*. Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). */
-  provider_token?: string | Redacted.Redacted<string> | undefined;
+  provider_token?: Redacted.Redacted<string> | undefined;
   /** Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass "XTR" for payments in [Telegram Stars](https://t.me/BotNews/90). */
   currency: string;
   /** Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). */
@@ -2395,7 +2395,7 @@ export interface CreateInvoiceLinkRequest {
   /** Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. */
   payload: string;
   /** Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). */
-  provider_token?: string | Redacted.Redacted<string> | undefined;
+  provider_token?: Redacted.Redacted<string> | undefined;
   /** Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass "XTR" for payments in [Telegram Stars](https://t.me/BotNews/90). */
   currency: string;
   /** Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). */
@@ -7465,7 +7465,7 @@ export interface SendInvoiceRequest {
   /** Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. */
   payload: string;
   /** Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). */
-  provider_token?: string | Redacted.Redacted<string> | undefined;
+  provider_token?: Redacted.Redacted<string> | undefined;
   /** Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass "XTR" for payments in [Telegram Stars](https://t.me/BotNews/90). */
   currency: string;
   /** Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). */
@@ -8934,7 +8934,7 @@ export interface SetWebhookRequest {
   /** Pass *True* to drop all pending updates */
   drop_pending_updates?: boolean | undefined;
   /** A secret token to be sent in a header "X-Telegram-Bot-Api-Secret-Token" in every webhook request, 1-256 characters. Only characters `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed. The header is useful to ensure that the request comes from a webhook set by you. */
-  secret_token?: string | Redacted.Redacted<string> | undefined;
+  secret_token?: Redacted.Redacted<string> | undefined;
 }
 export type SetWebhookResponse = boolean;
 /** Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. */

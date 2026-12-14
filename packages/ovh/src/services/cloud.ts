@@ -475,7 +475,7 @@ export interface CloudProjectCertificateImport {
   /** Optional PEM encoded certificate chain */
   chain?: string | null | undefined;
   /** PEM encoded certificate private key */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface AddCertificateRequest {
   /** Service name */
@@ -1393,7 +1393,7 @@ export interface CheckCloudProjectDatabaseMysqlMigrationRequest {
   /** Source MySQL host */
   sourceHost: string;
   /** Source MySQL user password */
-  sourcePassword: string | Redacted.Redacted<string>;
+  sourcePassword: Redacted.Redacted<string>;
   /** Source MySQL port */
   sourcePort: number;
   /** Source MySQL ssl enabler */
@@ -1450,7 +1450,7 @@ export interface ConfirmCloudProjectTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmCloudProjectTerminationResponse = string;
 /** Storage class */
@@ -2321,14 +2321,14 @@ export interface CreateCloudProjectAiAuthorizationResponse {}
 /** AI Solutions basic auth credentials input */
 export interface CloudProjectAiBasicAuthCredentialsInput {
   /** Basic Auth Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Basic Auth Username */
   username: string;
 }
 /** AI Solutions SSH credentials input */
 export interface CloudProjectAiSshCredentialsInput {
   /** SSH private key */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** SSH public key */
   publicKey?: string | undefined;
 }
@@ -2346,7 +2346,7 @@ export interface CloudProjectAiS3CredentialsInput {
   /** S3(TM) compatible Region */
   region: string;
   /** S3(TM) compatible Private Key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
 }
 /** AI Solutions data store credentials Object */
 export interface CloudProjectAiDataStoreCredentialsInput {
@@ -2837,7 +2837,7 @@ export interface CreateCloudProjectAiRegistryRequest {
   /** Service name */
   serviceName: string;
   /** Docker registry password */
-  password: string | Redacted.Redacted<string> | null;
+  password: Redacted.Redacted<string> | null;
   /** Region where the registry is available */
   region: string;
   /** Docker registry URL */
@@ -2990,7 +2990,7 @@ export interface CloudContainerRegistryOIDCConfigurationInput {
   /** The OIDC Configuration ClientID */
   clientId: string;
   /** The OIDC Configuration Client Secret */
-  clientSecret: string | Redacted.Redacted<string> | null;
+  clientSecret: Redacted.Redacted<string> | null;
   /** The OIDC Configuration Endpoint */
   endpoint: string;
   /** The OIDC Configuration GroupFilter */
@@ -4676,7 +4676,7 @@ export interface CreateCloudProjectDatabaseMysqlMigrationRequest {
   /** Source MySQL host */
   sourceHost: string;
   /** Source MySQL user password */
-  sourcePassword: string | Redacted.Redacted<string>;
+  sourcePassword: Redacted.Redacted<string>;
   /** Source MySQL port */
   sourcePort: number;
   /** Source MySQL ssl enabler */
@@ -6642,15 +6642,15 @@ export interface CreateCloudProjectRegionKeymanagerCertificateRequest {
   /** Region name */
   regionName: string;
   /** Content of the certificate */
-  certificate: string | Redacted.Redacted<string>;
+  certificate: Redacted.Redacted<string>;
   /** Content of the intermediates certificates if any */
-  intermediates?: string | Redacted.Redacted<string> | undefined;
+  intermediates?: Redacted.Redacted<string> | undefined;
   /** Name of the certificate */
   name: string;
   /** Private key */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** Private key passphrase if any */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
 }
 /** Secret reference */
 export interface CloudKeymanagerSecretRef {
@@ -7912,7 +7912,7 @@ export interface CreateCloudProjectUserTokenRequest {
   /** User ID */
   userId: number;
   /** User password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Endpoint */
 export interface CloudAuthenticationEndpoint {
@@ -14644,7 +14644,7 @@ export interface CloudProjectProductAgreements {
 }
 export interface ListCloudEligibilityRequest {
   /** Voucher code */
-  voucher?: string | Redacted.Redacted<string> | undefined;
+  voucher?: Redacted.Redacted<string> | undefined;
 }
 /** Possible eligibility actions */
 export type CloudProjectEligibilityAction =
@@ -19071,7 +19071,7 @@ export interface PutCloudProjectAiRegistryRequest {
   /** Registry ID */
   registryId: string;
   /** Docker registry password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Docker registry URL */
   url?: string | null | undefined;
   /** Docker registry username */
@@ -19132,7 +19132,7 @@ export interface PutCloudProjectContainerRegistryOpenIdConnectRequest {
   /** The OIDC Configuration ClientID */
   clientId?: string | null | undefined;
   /** The OIDC Configuration Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** The OIDC Configuration Endpoint */
   endpoint?: string | null | undefined;
   /** The OIDC Configuration GroupFilter */
@@ -19693,7 +19693,7 @@ export interface PutCloudProjectDatabaseMongodbUserRequest {
   /** User ID */
   userId: string;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Roles the user belongs to */
   roles?: PutCloudProjectDatabaseMongodbUserRequestRolesList | undefined;
 }

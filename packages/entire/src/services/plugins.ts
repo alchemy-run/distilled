@@ -38,7 +38,7 @@ export interface ConnectPluginTemplateRequest {
   /** The permissions validate returned, as the user was shown them, as resource:access. A list that no longer matches answers 409. Omitted accepts them as they stand */
   accepted_permissions?: ConnectPluginTemplateRequestAcceptedPermissionsList | undefined;
   /** The connect token the consent page showed */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
   /** Entire project that owns the instance and installs it */
   project_id: string;
   /** Public repository ids (repo_<ULID>) when repository_selection is selected */
@@ -850,7 +850,7 @@ export interface ValidatePluginTemplateConnectRequest {
   /** The template's slug */
   template: string;
   /** The connect token: a JWT that the server signed with its new key */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
 }
 /** The permissions the consent grants: the template's. Send them back as accepted_permissions */
 export type ValidatePluginTemplateConnectOutputBodyPermissionsList = Array<PluginPermission>;

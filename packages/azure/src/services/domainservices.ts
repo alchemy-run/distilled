@@ -47,7 +47,7 @@ export interface CreateOuContainerRequest {
   /** The account spn */
   spn?: string | undefined;
   /** The account password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Resource tags */
 export type CreateOuContainerResponseTagsMap = { [key: string]: string | undefined };
@@ -168,7 +168,7 @@ export interface LdapsSettingsInput {
   /** The certificate required to configure Secure LDAP. The parameter passed here should be a base64encoded representation of the certificate pfx file. */
   pfxCertificate?: string | undefined;
   /** The password to decrypt the provided Secure LDAP certificate pfx file. */
-  pfxCertificatePassword?: string | Redacted.Redacted<string> | undefined;
+  pfxCertificatePassword?: Redacted.Redacted<string> | undefined;
   /** A flag to determine whether or not Secure LDAP access over the internet is enabled or disabled. */
   externalAccess?: LdapsSettingsInputExternalAccess | (string & {}) | undefined;
 }
@@ -183,7 +183,7 @@ export interface ForestTrust {
   /** Remote Dns ips */
   remoteDnsIps?: string | undefined;
   /** Trust Password */
-  trustPassword?: string | Redacted.Redacted<string> | undefined;
+  trustPassword?: Redacted.Redacted<string> | undefined;
 }
 /** List of settings for Resource Forest */
 export type ResourceForestSettingsSettingsList = Array<ForestTrust>;
@@ -879,7 +879,7 @@ export interface UpdateOuContainerRequest {
   /** The account spn */
   spn?: string | undefined;
   /** The account password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Resource tags */
 export type UpdateOuContainerResponseTagsMap = { [key: string]: string | undefined };

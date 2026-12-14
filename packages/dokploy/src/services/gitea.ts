@@ -88,10 +88,10 @@ export interface CreateGiteaRequest {
   giteaInternalUrl?: string | null | undefined;
   redirectUri?: string | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   gitProviderId?: string | undefined;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   expiresAt?: number | undefined;
   scopes?: string | undefined;
   lastAuthenticatedAt?: number | undefined;
@@ -131,10 +131,10 @@ export interface UpdateGiteaRequest {
   giteaInternalUrl?: string | null | undefined;
   redirectUri?: string | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   gitProviderId: string;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   expiresAt?: number | undefined;
   scopes?: string | undefined;
   lastAuthenticatedAt?: number | undefined;

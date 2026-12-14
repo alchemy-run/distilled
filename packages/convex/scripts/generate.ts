@@ -111,11 +111,6 @@ const makeSpec = (protocol: string): SdkSpec => ({
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
     [KEY_DICTIONARY_TRAIT]: "T.KeyDictionary",
   },
-  // ...so their TS type is the Redacted the protocol actually delivers.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's oneOf unions are plain value alternatives. Emit the TS union
   // with an opaque schema: the REST protocol passes union content through.

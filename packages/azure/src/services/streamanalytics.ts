@@ -208,7 +208,7 @@ export interface AzureMachineLearningWebServiceFunctionBindingProperties {
   /** The Request-Response execute endpoint of the Azure Machine Learning web service. Find out more here: https://docs.microsoft.com/en-us/azure/machine-learning/machine-learning-consume-web-services#request-response-service-rrs */
   endpoint?: string | undefined;
   /** The API key used to authenticate with Request-Response endpoint. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The inputs for the Azure Machine Learning web service endpoint. */
   inputs?: AzureMachineLearningWebServiceInputs | undefined;
   /** A list of outputs from the Azure Machine Learning web service endpoint execution. */
@@ -522,7 +522,7 @@ export interface StorageAccount {
   /** The name of the Azure Storage account. Required on PUT (CreateOrReplace) requests. */
   accountName?: string | undefined;
   /** The account key for the Azure Storage account. Required on PUT (CreateOrReplace) requests. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
 }
 /** A list of one or more Azure Storage accounts. Required on PUT (CreateOrReplace) requests. */
 export type BlobStreamInputDataSourcePropertiesStorageAccountsList = Array<StorageAccount>;
@@ -722,7 +722,7 @@ export interface AzureSqlReferenceInputDataSourceProperties {
   /** This element is associated with the datasource element. This is the user name that will be used to connect to the SQL Database instance. */
   user?: string | undefined;
   /** This element is associated with the datasource element. This is the password that will be used to connect to the SQL Database instance. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** This element is associated with the datasource element. The name of the table in the Azure SQL database.. */
   table?: string | undefined;
   /** Indicates the type of data refresh option. */
@@ -827,7 +827,7 @@ export interface AzureTableOutputDataSourceProperties {
   /** The name of the Azure Storage account. Required on PUT (CreateOrReplace) requests. */
   accountName?: string | undefined;
   /** The account key for the Azure Storage account. Required on PUT (CreateOrReplace) requests. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** The name of the Azure Table. Required on PUT (CreateOrReplace) requests. */
   table?: string | undefined;
   /** This element indicates the name of a column from the SELECT statement in the query that will be used as the partition key for the Azure Table. Required on PUT (CreateOrReplace) requests. */
@@ -907,7 +907,7 @@ export interface AzureSqlDatabaseOutputDataSourceProperties {
   /** The user name that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests. */
   user?: string | undefined;
   /** The password that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The name of the table in the Azure SQL database. Required on PUT (CreateOrReplace) requests. */
   table?: string | undefined;
   /** Max Batch count for write to Sql database, the default value is 10,000. Optional on PUT requests. */
@@ -940,7 +940,7 @@ export interface AzureSynapseOutputDataSourceProperties {
   /** The user name that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests. */
   user?: string | undefined;
   /** The password that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Describes an Azure Synapse output data source. */
 export interface AzureSynapseOutputDataSource {
@@ -956,7 +956,7 @@ export interface DocumentDbOutputDataSourceProperties {
   /** The DocumentDB account name or ID. Required on PUT (CreateOrReplace) requests. */
   accountId?: string | undefined;
   /** The account key for the DocumentDB account. Required on PUT (CreateOrReplace) requests. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** The name of the DocumentDB database. Required on PUT (CreateOrReplace) requests. */
   database?: string | undefined;
   /** The collection name pattern for the collections to be used. The collection name format can be constructed using the optional {partition} token, where partitions start from 0. See the DocumentDB section of https://docs.microsoft.com/en-us/rest/api/streamanalytics/stream-analytics-output for more information. Required on PUT (CreateOrReplace) requests. */
@@ -982,7 +982,7 @@ export interface AzureFunctionOutputDataSourceProperties {
   /** The name of the function in your Azure Functions app. */
   functionName?: string | undefined;
   /** If you want to use an Azure Function from another subscription, you can do so by providing the key to access your function. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** A property that lets you set the maximum size for each output batch that's sent to your Azure function. The input unit is in bytes. By default, this value is 262,144 bytes (256 KB). */
   maxBatchSize?: number | undefined;
   /** A property that lets you specify the maximum number of events in each batch that's sent to Azure Functions. The default value is 100. */
@@ -1083,7 +1083,7 @@ export type PowerBIOutputDataSourcePropertiesAuthenticationMode =
 /** The properties that are associated with a Power BI output. */
 export interface PowerBIOutputDataSourceProperties {
   /** A refresh token that can be used to obtain a valid access token that can then be used to authenticate with the data source. A valid refresh token is currently only obtainable via the Azure Portal. It is recommended to put a dummy string value here when creating the data source and then going to the Azure Portal to authenticate the data source which will update this property with a valid refresh token. Required on PUT (CreateOrReplace) requests. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The user principal name (UPN) of the user that was used to obtain the refresh token. Use this property to help remember which user was used to obtain the refresh token. */
   tokenUserPrincipalName?: string | undefined;
   /** The user display name of the user that was used to obtain the refresh token. Use this property to help remember which user was used to obtain the refresh token. */
@@ -1119,7 +1119,7 @@ export type AzureDataLakeStoreOutputDataSourcePropertiesAuthenticationMode =
 /** The properties that are associated with an Azure Data Lake Store. */
 export interface AzureDataLakeStoreOutputDataSourceProperties {
   /** A refresh token that can be used to obtain a valid access token that can then be used to authenticate with the data source. A valid refresh token is currently only obtainable via the Azure Portal. It is recommended to put a dummy string value here when creating the data source and then going to the Azure Portal to authenticate the data source which will update this property with a valid refresh token. Required on PUT (CreateOrReplace) requests. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The user principal name (UPN) of the user that was used to obtain the refresh token. Use this property to help remember which user was used to obtain the refresh token. */
   tokenUserPrincipalName?: string | undefined;
   /** The user display name of the user that was used to obtain the refresh token. Use this property to help remember which user was used to obtain the refresh token. */
@@ -1374,7 +1374,7 @@ export interface JobStorageAccount {
   /** The name of the Azure Storage account. Required on PUT (CreateOrReplace) requests. */
   accountName?: string | undefined;
   /** The account key for the Azure Storage account. Required on PUT (CreateOrReplace) requests. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** Authentication Mode. Valid modes are `ConnectionString`, `Msi` and 'UserToken'. */
   authenticationMode?: JobStorageAccountAuthenticationMode | (string & {}) | undefined;
 }

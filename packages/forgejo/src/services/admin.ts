@@ -507,7 +507,7 @@ export interface AdminCreateUserRequest {
   full_name?: string | undefined;
   login_name?: string | undefined;
   must_change_password?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   restricted?: boolean | undefined;
   send_notify?: boolean | undefined;
   source_id?: number | undefined;
@@ -640,7 +640,7 @@ export interface AdminEditUserRequest {
   login_name?: string | undefined;
   max_repo_creation?: number | undefined;
   must_change_password?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   prohibit_login?: boolean | undefined;
   pronouns?: string | undefined;
   restricted?: boolean | undefined;

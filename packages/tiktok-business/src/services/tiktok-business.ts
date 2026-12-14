@@ -860,7 +860,7 @@ export interface CreateCatalogResponse {
   request_id?: string | null | undefined;
 }
 export interface CreateCatalogFeedRequestScheduleParamSource {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   uri?: string | undefined;
   username?: string | undefined;
 }

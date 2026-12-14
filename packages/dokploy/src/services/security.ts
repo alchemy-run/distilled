@@ -85,7 +85,7 @@ export class NotFound
 export interface CreateSecurityRequest {
   applicationId: string;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateSecurityResponse = unknown;
 export interface DeleteSecurityRequest {
@@ -99,7 +99,7 @@ export type GetSecurityResponse = unknown;
 export interface UpdateSecurityRequest {
   securityId: string;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type UpdateSecurityResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {
