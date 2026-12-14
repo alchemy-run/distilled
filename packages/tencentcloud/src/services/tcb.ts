@@ -1153,6 +1153,10 @@ export interface OrderInfo {
   Flag?: string | undefined;
   ReqBody?: string | undefined;
 }
+export interface QpsConfig {
+  QpsQuota?: number | undefined;
+  QpsCustomLimit?: number | undefined;
+}
 export interface EnvBillingInfoItem {
   EnvId?: string | undefined;
   PackageId?: string | undefined;
@@ -1171,6 +1175,7 @@ export interface EnvBillingInfoItem {
   ExtPackageType?: string | undefined;
   EnvCharged?: string | undefined;
   EnvActivated?: string | undefined;
+  EnvQps?: QpsConfig | undefined;
 }
 export type EnvBillingInfoItemList = Array<EnvBillingInfoItem>;
 export interface DescribeBillingInfoResponse {
@@ -1608,6 +1613,7 @@ export interface DescribeEnvAccountCircleResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeEnvInfoRequest {
+  EnvId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1680,6 +1686,7 @@ export type StorageInfoList = Array<StorageInfo>;
 export interface FunctionInfo {
   Namespace?: string | undefined;
   Region?: string | undefined;
+  Backend?: string | undefined;
 }
 export type FunctionInfoList = Array<FunctionInfo>;
 export interface LogServiceInfo {
@@ -1722,20 +1729,20 @@ export interface EnvInfo {
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
   Status?: string | undefined;
-  Databases?: DatabasesInfoList | undefined;
-  Storages?: StorageInfoList | undefined;
-  Functions?: FunctionInfoList | undefined;
+  Databases?: DatabasesInfoList | null | undefined;
+  Storages?: StorageInfoList | null | undefined;
+  Functions?: FunctionInfoList | null | undefined;
   PackageId?: string | undefined;
   PackageName?: string | undefined;
-  LogServices?: LogServiceInfoList | undefined;
-  StaticStorages?: StaticStorageInfoList | undefined;
+  LogServices?: LogServiceInfoList | null | undefined;
+  StaticStorages?: StaticStorageInfoList | null | undefined;
   IsAutoDegrade?: boolean | undefined;
   EnvChannel?: string | undefined;
   PayMode?: string | undefined;
   IsDefault?: boolean | undefined;
   Region?: string | undefined;
-  Tags?: TagList | undefined;
-  CustomLogServices?: ClsInfoList | undefined;
+  Tags?: TagList | null | undefined;
+  CustomLogServices?: ClsInfoList | null | undefined;
   EnvType?: string | undefined;
   IsDauPackage?: boolean | undefined;
   PackageType?: string | undefined;
@@ -1743,6 +1750,7 @@ export interface EnvInfo {
   Recycle?: string | undefined;
   Meta?: KVPairList | undefined;
   PostgreSQL?: PostgreSQLInfoList | undefined;
+  PlatformId?: string | undefined;
 }
 export type EnvInfoList = Array<EnvInfo>;
 export interface DescribeEnvsResponse {
@@ -4075,7 +4083,7 @@ export const describeBillingInfo: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3584, __c112, 0) as any as S.Schema<DescribeBillingInfoRequest>,
-  output: __S(3588, __c112, 4) as any as S.Schema<DescribeBillingInfoResponse>,
+  output: __S(3589, __c112, 5) as any as S.Schema<DescribeBillingInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8505,6 +8513,13 @@ function __c112(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          QpsQuota: S.optional(S.Number),
+          QpsCustomLimit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QpsConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           EnvId: S.optional(S.String),
           PackageId: S.optional(S.String),
           IsAutoRenew: S.optional(S.Boolean),
@@ -8522,14 +8537,15 @@ function __c112(j: number): any {
           ExtPackageType: S.optional(S.String),
           EnvCharged: S.optional(S.String),
           EnvActivated: S.optional(S.String),
+          EnvQps: S.optional(__S(3586, __c112, 2)),
         }),
       ).annotate({ identifier: "EnvBillingInfoItem" });
-    case 3:
-      return S.Array(__S(3586, __c112, 2));
     case 4:
+      return S.Array(__S(3587, __c112, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          EnvBillingInfoList: S.optional(__S(3587, __c112, 3)),
+          EnvBillingInfoList: S.optional(__S(3588, __c112, 4)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
@@ -9333,6 +9349,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          EnvId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tcb", version: "2018-06-08", action: "DescribeEnvInfo" })),
       ).annotate({ identifier: "DescribeEnvInfoRequest" });
@@ -9440,6 +9457,7 @@ function __c144(j: number): any {
         S.Struct({
           Namespace: S.optional(S.String),
           Region: S.optional(S.String),
+          Backend: S.optional(S.String),
         }),
       ).annotate({ identifier: "FunctionInfo" });
     case 6:
@@ -9502,20 +9520,20 @@ function __c144(j: number): any {
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           Status: S.optional(S.String),
-          Databases: S.optional(__S(4610, __c144, 2)),
-          Storages: S.optional(__S(4612, __c144, 4)),
-          Functions: S.optional(__S(4614, __c144, 6)),
+          Databases: S.optional(S.NullOr(__S(4610, __c144, 2))),
+          Storages: S.optional(S.NullOr(__S(4612, __c144, 4))),
+          Functions: S.optional(S.NullOr(__S(4614, __c144, 6))),
           PackageId: S.optional(S.String),
           PackageName: S.optional(S.String),
-          LogServices: S.optional(__S(4616, __c144, 8)),
-          StaticStorages: S.optional(__S(4618, __c144, 10)),
+          LogServices: S.optional(S.NullOr(__S(4616, __c144, 8))),
+          StaticStorages: S.optional(S.NullOr(__S(4618, __c144, 10))),
           IsAutoDegrade: S.optional(S.Boolean),
           EnvChannel: S.optional(S.String),
           PayMode: S.optional(S.String),
           IsDefault: S.optional(S.Boolean),
           Region: S.optional(S.String),
-          Tags: S.optional(__S(161, __c5, 1)),
-          CustomLogServices: S.optional(__S(4620, __c144, 12)),
+          Tags: S.optional(S.NullOr(__S(161, __c5, 1))),
+          CustomLogServices: S.optional(S.NullOr(__S(4620, __c144, 12))),
           EnvType: S.optional(S.String),
           IsDauPackage: S.optional(S.Boolean),
           PackageType: S.optional(S.String),
@@ -9523,6 +9541,7 @@ function __c144(j: number): any {
           Recycle: S.optional(S.String),
           Meta: S.optional(__S(3681, __c115, 1)),
           PostgreSQL: S.optional(__S(4622, __c144, 14)),
+          PlatformId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvInfo" });
     case 16:

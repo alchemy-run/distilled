@@ -1491,7 +1491,6 @@ export interface GetQueryRunRsp {
   Content?: string | undefined;
   CostTime?: string | undefined;
   CreateTime?: string | undefined;
-  DashBoardConf?: string | null | undefined;
   Data?: string | undefined;
   ResultFilePath?: string | undefined;
   ResultSchema?: QueryResultColumnList | undefined;
@@ -9825,7 +9824,6 @@ function __c134(j: number): any {
           Content: S.optional(S.String),
           CostTime: S.optional(S.String),
           CreateTime: S.optional(S.String),
-          DashBoardConf: S.optional(S.NullOr(S.String)),
           Data: S.optional(S.String),
           ResultFilePath: S.optional(S.String),
           ResultSchema: S.optional(__S(4290, __c134, 2)),

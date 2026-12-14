@@ -986,6 +986,21 @@ export interface TaskDetail {
   ProcessInfo?: ProcessDetail | null | undefined;
 }
 export type TaskDetailList = Array<TaskDetail>;
+export interface GrayNodeState {
+  NodeId?: string | undefined;
+  Status?: string | undefined;
+}
+export type GrayNodeStateList = Array<GrayNodeState>;
+export interface GrayBatch {
+  BatchIndex?: number | undefined;
+  Nodes?: GrayNodeStateList | undefined;
+}
+export type GrayBatchList = Array<GrayBatch>;
+export interface GrayUpgradeOperation {
+  Status?: string | undefined;
+  AvailableActions?: StringList | undefined;
+  Batches?: GrayBatchList | undefined;
+}
 export interface Operation {
   Id?: number | undefined;
   StartTime?: string | undefined;
@@ -998,6 +1013,7 @@ export interface Operation {
   SubAccountUin?: string | null | undefined;
   AutoScaleTag?: number | undefined;
   SuspendedReason?: string | undefined;
+  GrayUpgrade?: GrayUpgradeOperation | undefined;
 }
 export type OperationList = Array<Operation>;
 export interface DescribeInstanceOperationsResponse {
@@ -2085,6 +2101,8 @@ export interface RestartInstanceRequest {
   ForceRestart?: boolean | undefined;
   RestartMode?: number | undefined;
   UpgradeKernel?: boolean | undefined;
+  EnableGrayUpgrade?: boolean | undefined;
+  AcceptUnhealthyRisk?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2465,6 +2483,8 @@ export interface UpgradeInstanceRequest {
   ShardAllocationBytes?: number | undefined;
   EnableScheduleRecoverGroup?: boolean | undefined;
   EnableScheduleOperationDuration?: EnableScheduleOperationDuration | undefined;
+  EnableGrayUpgrade?: boolean | undefined;
+  AcceptUnhealthyRisk?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3037,7 +3057,7 @@ export const describeInstanceOperations: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<DescribeInstanceOperationsRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<DescribeInstanceOperationsResponse>,
+  output: __S(637, __c39, 13) as any as S.Schema<DescribeInstanceOperationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3105,7 +3125,7 @@ export const describeLogstashInstanceOperations: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<DescribeLogstashInstanceOperationsRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<DescribeLogstashInstanceOperationsResponse>,
+  output: __S(637, __c39, 13) as any as S.Schema<DescribeLogstashInstanceOperationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5144,6 +5164,32 @@ function __c39(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          NodeId: S.optional(S.String),
+          Status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GrayNodeState" });
+    case 7:
+      return S.Array(__S(630, __c39, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          BatchIndex: S.optional(S.Number),
+          Nodes: S.optional(__S(631, __c39, 7)),
+        }),
+      ).annotate({ identifier: "GrayBatch" });
+    case 9:
+      return S.Array(__S(632, __c39, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          AvailableActions: S.optional(__S(16, __c1, 0)),
+          Batches: S.optional(__S(633, __c39, 9)),
+        }),
+      ).annotate({ identifier: "GrayUpgradeOperation" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           Id: S.optional(S.Number),
           StartTime: S.optional(S.String),
           Type: S.optional(S.String),
@@ -5155,15 +5201,16 @@ function __c39(j: number): any {
           SubAccountUin: S.optional(S.NullOr(S.String)),
           AutoScaleTag: S.optional(S.Number),
           SuspendedReason: S.optional(S.String),
+          GrayUpgrade: S.optional(__S(634, __c39, 10)),
         }),
       ).annotate({ identifier: "Operation" });
-    case 7:
-      return S.Array(__S(630, __c39, 6));
-    case 8:
+    case 12:
+      return S.Array(__S(635, __c39, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Operations: S.optional(__S(631, __c39, 7)),
+          Operations: S.optional(__S(636, __c39, 12)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceOperationsResponse" });
@@ -6927,6 +6974,8 @@ function __c85(j: number): any {
           ForceRestart: S.optional(S.Boolean),
           RestartMode: S.optional(S.Number),
           UpgradeKernel: S.optional(S.Boolean),
+          EnableGrayUpgrade: S.optional(S.Boolean),
+          AcceptUnhealthyRisk: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "RestartInstance" })),
       ).annotate({ identifier: "RestartInstanceRequest" });
@@ -7599,6 +7648,8 @@ function __c117(j: number): any {
           ShardAllocationBytes: S.optional(S.Number),
           EnableScheduleRecoverGroup: S.optional(S.Boolean),
           EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
+          EnableGrayUpgrade: S.optional(S.Boolean),
+          AcceptUnhealthyRisk: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpgradeInstance" })),
       ).annotate({ identifier: "UpgradeInstanceRequest" });
