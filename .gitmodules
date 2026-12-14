@@ -28,8 +28,8 @@
 	url = https://github.com/distilled-mirror/spec-mirror-discord.git
 	shallow = true
 	ignore = dirty
-[submodule "packages/expo-eas/specs/spec-mirror-expo-eas"]
-	path = packages/expo-eas/specs/spec-mirror-expo-eas
+[submodule "packages/expo/specs/spec-mirror-expo-eas"]
+	path = packages/expo/specs/spec-mirror-expo-eas
 	url = https://github.com/distilled-mirror/spec-mirror-expo-eas.git
 	shallow = true
 	ignore = dirty

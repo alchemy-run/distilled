@@ -7,7 +7,7 @@ import {
   type GraphQLResponse,
 } from "@distilled.cloud/core/graphql";
 import { Query } from "@distilled.cloud/core/query";
-import { Credentials, Eas, GraphQLLive } from "@distilled.cloud/expo-eas";
+import { Credentials, Eas, GraphQLLive } from "@distilled.cloud/expo/eas";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";

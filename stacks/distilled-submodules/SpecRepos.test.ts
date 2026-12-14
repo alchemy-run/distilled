@@ -38,8 +38,15 @@ describe("mirror identity", () => {
     expect(SPEC_REPOS.some((r) => r.package === "reddit-ads")).toBe(false);
   });
 
+  test("Expo keeps its existing mirror and logical IDs", () => {
+    const expo = SPEC_REPOS.find((r) => r.package === "expo")!;
+    expect(expo).toEqual({ package: "expo", mirror: "expo-eas" });
+    expect(repositoryName(expo)).toBe("spec-mirror-expo-eas");
+    expect(SPEC_REPOS.some((r) => r.package === "expo-eas")).toBe(false);
+  });
+
   test("all other providers retain their package-based identity", () => {
-    const renamed = new Set(["prisma", "wechat", "reddit"]);
+    const renamed = new Set(["prisma", "wechat", "reddit", "expo"]);
     for (const specRepo of SPEC_REPOS) {
       if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();

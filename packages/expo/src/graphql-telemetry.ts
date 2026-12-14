@@ -3,16 +3,16 @@ import type { GraphQLTelemetry } from "@distilled.cloud/core/graphql";
 
 /** Span facts for every document this SDK sends. */
 export const TELEMETRY: GraphQLTelemetry = {
-  system: "expo-eas-api",
-  prefix: "ExpoEas",
+  system: "expo-api",
+  prefix: "Expo",
   responseHeaders: [
     { header: "x-request-id", name: "http.response.header.x-request-id", transform: "list" },
     { header: "request-id", name: "http.response.header.request-id", transform: "list" },
   ],
   fields: {
-    "query.appByAppId": { appId: [{ name: "expo_eas.app_id" }] },
-    "mutation.app": { appId: [{ name: "expo_eas.app_id" }] },
-    "mutation.build": { buildId: [{ name: "expo_eas.build_id" }] },
+    "query.appByAppId": { appId: [{ name: "expo.app_id" }] },
+    "mutation.app": { appId: [{ name: "expo.app_id" }] },
+    "mutation.build": { buildId: [{ name: "expo.build_id" }] },
   },
   propagate: "w3c",
 };

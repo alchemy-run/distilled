@@ -1,7 +1,7 @@
 # spec-mirror-expo-eas
 
 A git mirror of the EAS GraphQL schema vendored in [expo/eas-cli](https://github.com/expo/eas-cli), reduced to exactly the file the
-[`@distilled.cloud/expo-eas`](https://github.com/alchemy-run/distilled) generator reads:
+[`@distilled.cloud/expo`](https://github.com/alchemy-run/distilled) generator reads:
 
 - `specs/graphql.schema.json` — `packages/eas-cli/graphql.schema.json`
 

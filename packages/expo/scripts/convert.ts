@@ -4,7 +4,7 @@
  *
  * Input:  specs/spec-mirror-expo-eas/specs/graphql.schema.json (the
  *         `__schema` introspection JSON shipped with eas-cli)
- * Output: .generated-graphql/expo-eas.json
+ * Output: .generated-graphql/expo.json
  *
  * Most top-level EAS fields are namespaces (`account: AccountQuery`) whose
  * fields take the arguments (`byId(accountId)`); the Query SDK selects
@@ -43,7 +43,7 @@ if (patches.errors.length) throw new Error(patches.errors.join("\n"));
 // Telemetry last, so a patch's `telemetry` fields win.
 applyGraphQLTelemetry(model, providerDefaults(root));
 validateGraphQLModel(model);
-const output = path.join(root, ".generated-graphql/expo-eas.json");
+const output = path.join(root, ".generated-graphql/expo.json");
 writeModel(output, model);
 console.log(
   `GraphQL: ${Object.keys(model.types).length} complete types; ${patches.applied} patches → ${output}`,

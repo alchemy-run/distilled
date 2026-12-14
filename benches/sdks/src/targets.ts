@@ -310,7 +310,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
     auth: `Credentials.fromAccessToken({ accessToken: Redacted.make("bench-token") })`,
     env: {},
   },
-  "expo-eas": {
+  expo: {
     label: "Eas.me().username",
     imports: {
       Credentials: "pkg:credentials",

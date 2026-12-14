@@ -1,5 +1,5 @@
 /**
- * @distilled.cloud/expo-eas -- Expo Application Services (EAS) GraphQL SDK for Effect.
+ * @distilled.cloud/expo/eas -- Expo Application Services (EAS) GraphQL SDK for Effect.
  *
  * Roots (`account`, `app`, `me`, `build`, ...) are lazy {@link Query}
  * lenses generated from the EAS introspection schema. Most roots are
@@ -12,7 +12,7 @@
  * @example
  * ```ts
  * import { Query } from "@distilled.cloud/core/query";
- * import { Eas } from "@distilled.cloud/expo-eas";
+ * import { Eas } from "@distilled.cloud/expo/eas";
  *
  * const appName = Query.fn((appId: string) => Eas.app().byId({ appId }).name);
  * ```

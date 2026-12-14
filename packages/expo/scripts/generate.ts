@@ -17,9 +17,8 @@ import { generateGraphQLTelemetry } from "../../dev/src/codegen/telemetry.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const models = await collectModels(() => import("./convert.ts"));
-const modelText = models.get(path.join(root, ".generated-graphql/expo-eas.json"));
-if (modelText === undefined)
-  throw new Error("convert.ts wrote no .generated-graphql/expo-eas.json");
+const modelText = models.get(path.join(root, ".generated-graphql/expo.json"));
+if (modelText === undefined) throw new Error("convert.ts wrote no .generated-graphql/expo.json");
 const model: GraphQLModel = JSON.parse(modelText);
 const code = generateGraphQLClient(model, {
   transportImport: "./graphql-transport.ts",

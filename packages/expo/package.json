@@ -1,11 +1,11 @@
 {
-  "name": "@distilled.cloud/expo-eas",
+  "name": "@distilled.cloud/expo",
   "version": "1.0.0-rc.24",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/alchemy-run/distilled",
-    "directory": "packages/expo-eas"
+    "directory": "packages/expo"
   },
   "files": [
     "lib",
@@ -20,6 +20,12 @@
       "bun": "./src/index.ts",
       "worker": "./src/index.ts",
       "default": "./lib/index.js"
+    },
+    "./eas": {
+      "types": "./lib/eas.d.ts",
+      "bun": "./src/eas.ts",
+      "worker": "./src/eas.ts",
+      "default": "./lib/eas.js"
     },
     "./Credentials": {
       "types": "./lib/credentials.d.ts",

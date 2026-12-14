@@ -2,7 +2,7 @@
 /**
  * Mirrors the Expo EAS API spec into ../specs/.
  *
- * Only the 1 file the distilled expo-eas generator actually reads
+ * Only the 1 file the distilled expo generator actually reads
  * is downloaded, straight from raw.githubusercontent.com — the upstream
  * repository is never cloned, so the mirror stays exactly as large as the
  * spec itself.
