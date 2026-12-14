@@ -341,7 +341,6 @@ export type ActiveFeatureFlag =
   | "PREVIEW_DATABASE_ENGINES"
   | "PRIORITY_BOARDING"
   | "RAILQL"
-  | "RAILQL_TOPK"
   | "RAILWAY_AGENT_DASHBOARD"
   | "RAILWAY_AUTOMATIONS"
   | "TRACING"
@@ -430,6 +429,7 @@ export type ActivePlatformFlag =
   | "X_AGENT_BUILDS";
 
 export type ActiveProjectFeatureFlag =
+  | "BUCKET_FORKS"
   | "LEGACY_CONFIG_AS_CODE"
   | "OTEL_METRICS"
   | "PLACEHOLDER"
@@ -1496,7 +1496,6 @@ export interface FeatureFlagToggleInput {
     | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
-    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
@@ -1681,6 +1680,7 @@ export interface ProjectCreateRepo {
 
 export interface ProjectFeatureFlagToggleInput {
   readonly flag:
+    | "BUCKET_FORKS"
     | "LEGACY_CONFIG_AS_CODE"
     | "OTEL_METRICS"
     | "PLACEHOLDER"
@@ -4433,6 +4433,7 @@ export interface Project {
   readonly environments: ReadonlyArray<Environment>;
   readonly expiredAt: string | null;
   readonly featureFlags: ReadonlyArray<
+    | "BUCKET_FORKS"
     | "LEGACY_CONFIG_AS_CODE"
     | "OTEL_METRICS"
     | "PLACEHOLDER"
@@ -5716,7 +5717,6 @@ export interface TeamMember {
     | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
-    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
@@ -5969,7 +5969,6 @@ export interface User {
     | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
-    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
@@ -6377,7 +6376,6 @@ export interface WorkspaceMember {
     | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
-    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
