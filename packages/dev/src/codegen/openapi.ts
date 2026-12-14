@@ -408,6 +408,15 @@ export interface OpenApiConvertOptions {
    */
   readonly binaryTypes?: boolean;
   /**
+   * With {@link binaryTypes}: a request body that is only the bytes
+   * (`format: binary` under `application/octet-stream`, `image/png`, ...)
+   * becomes a `body` blob sent as that media type (`bodyMediaType`; a media
+   * type range is sent as `application/octet-stream`). Default false: such
+   * an operation has no body member. Opt in once the provider's generated
+   * SDK has been checked for the operations it adds a body to.
+   */
+  readonly binaryRequestBodies?: boolean;
+  /**
    * Response statuses to read the operation's output shape from, most
    * preferred first. Default `["200", "201", "204"]`. Extend it for an API
    * that answers asynchronous work with a body under another status — Vercel
@@ -2236,6 +2245,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
       // ---- Request body (json > form-urlencoded > multipart) ----
       let contentType: "form-urlencoded" | "multipart" | undefined;
+      // The media type of a body that is the raw bytes (`format: binary`),
+      // read only when binary types are on.
+      let binaryBodyType: string | undefined;
       let bodySchema: any;
       let bodyRequired = false;
       if (version === "2.0") {
@@ -2256,6 +2268,16 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         } else if (content["multipart/form-data"]) {
           bodySchema = content["multipart/form-data"].schema;
           contentType = "multipart";
+        } else if (ctx.binaryTypes && options.binaryRequestBodies === true) {
+          // The whole body is the bytes (`application/octet-stream`, `image/png`,
+          // ...): the caller passes them as `body` and they are sent as they are.
+          for (const [type, media] of Object.entries<any>(content)) {
+            if (deref(ctx, media?.schema)?.format !== "binary") continue;
+            bodySchema = media.schema;
+            // A range (`*/*`) names no media type to send: the bytes are opaque.
+            binaryBodyType = type.includes("*") ? "application/octet-stream" : type;
+            break;
+          }
         }
       }
       if (bodySchema !== undefined) {
@@ -2282,10 +2304,17 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           // surface.
           const conv = convertSchema(ctx, bodySchema, `${opName}RequestBody`, 0, "in");
           if (conv.target !== PRELUDE.Document) {
+            // A binary body has nothing else to say what the bytes are, so the
+            // schema's description documents the member.
+            const bodyDoc =
+              binaryBodyType === undefined
+                ? undefined
+                : trimDescription(deref(ctx, bodySchema)?.description);
             addMember("body", {
               target: conv.target,
               traits: {
                 "smithy.api#httpPayload": {},
+                ...(bodyDoc ? { "smithy.api#documentation": bodyDoc } : {}),
                 ...(bodyRequired ? { "smithy.api#required": {} } : {}),
                 ...(conv.nullable ? { [NULLABLE_TRAIT]: {} } : {}),
               },
@@ -2458,6 +2487,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         code: 200,
       };
       if (contentType === "multipart") httpTrait.contentType = "multipart";
+      if (binaryBodyType !== undefined) httpTrait.bodyMediaType = binaryBodyType;
       const server = serverName(op.servers ?? (pathItem as any).servers);
       if (server !== undefined) httpTrait.server = server;
       const traits: Record<string, any> = { "smithy.api#http": httpTrait };
