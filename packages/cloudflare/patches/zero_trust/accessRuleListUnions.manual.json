@@ -4,62 +4,62 @@
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForAccountRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForAccountRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForAccountRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForAccountRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForZoneRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForZoneRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForZoneRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude"
+      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForZoneRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessPolicyRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude2"
+      "value": "com.cloudflare.zero_trust#AccessPoliciesCreateRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessPolicyRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude2"
+      "value": "com.cloudflare.zero_trust#AccessPoliciesCreateRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessPolicyRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude2"
+      "value": "com.cloudflare.zero_trust#AccessPoliciesUpdateRequestIncludeList"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessPolicyRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessInclude2"
+      "value": "com.cloudflare.zero_trust#AccessPoliciesUpdateRequestIncludeList"
     }
   ]
 }

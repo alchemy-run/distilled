@@ -2,9 +2,24 @@
   "description": "Align cache#RegionalTieredCacheGet with distilled cloudflare/cache getRegionalTieredCache",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cache#RegionalTieredCacheGet",
+      "path": "/shapes/com.cloudflare.cache#GetRegionalTieredCache"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cache#RegionalTieredCacheGetRequest",
+      "path": "/shapes/com.cloudflare.cache#GetRegionalTieredCacheRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.cache#GetRegionalTieredCache/input/target",
       "value": "com.cloudflare.cache#GetRegionalTieredCacheRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cache#RegionalTieredCacheGetResponse",
+      "path": "/shapes/com.cloudflare.cache#GetRegionalTieredCacheResponse"
     },
     {
       "op": "replace",

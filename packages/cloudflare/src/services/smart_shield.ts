@@ -3,10 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
-import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
-  CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -35,32 +33,39 @@ export interface CacheReserveClearStatusRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** The current state of the Cache Reserve Clear operation. */
-export type SmartshieldCacheReserveClearState = "In-progress" | "Completed";
-export interface CacheReserveClearStatusResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+export type CacheReserveClearStatusResultState = "In-progress" | "Completed";
+export interface CacheReserveClearStatusResult {
+  /** ID of the zone setting. */
+  id?: unknown | null | undefined;
+  /** The time that the latest Cache Reserve Clear operation completed. */
+  endTs?: string | null | undefined;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  endTs?: string | null | undefined;
-  startTs: string;
-  state: SmartshieldCacheReserveClearState;
+  /** The time that the latest Cache Reserve Clear operation started. */
+  startTs?: string | null | undefined;
+  /** The current state of the Cache Reserve Clear operation. */
+  state?: CacheReserveClearStatusResultState | null | undefined;
 }
+export type CacheReserveClearStatusResponse = CacheReserveClearStatusResult;
 export interface ClearCacheReserveClearRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface ClearCacheReserveClearResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+export type ClearCacheReserveClearResultState = "In-progress" | "Completed";
+export interface ClearCacheReserveClearResult {
+  /** ID of the zone setting. */
+  id?: unknown | null | undefined;
+  /** The time that the latest Cache Reserve Clear operation completed. */
+  endTs?: string | null | undefined;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  endTs?: string | null | undefined;
-  startTs: string;
-  state: SmartshieldCacheReserveClearState;
+  /** The time that the latest Cache Reserve Clear operation started. */
+  startTs?: string | null | undefined;
+  /** The current state of the Cache Reserve Clear operation. */
+  state?: ClearCacheReserveClearResultState | null | undefined;
 }
-/** WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, IN: India, SEAS: South East Asia, NEAS: North East Asia, ALL_REGIONS: all regions (BUSINESS and ENTERPRISE customers only). */
-export type SmartshieldCheckRegionsItem =
+export type ClearCacheReserveClearResponse = ClearCacheReserveClearResult;
+export type CreateHealthCheckRequestCheckRegionsItem =
   | "WNAM"
   | "ENAM"
   | "WEU"
@@ -75,82 +80,154 @@ export type SmartshieldCheckRegionsItem =
   | "SEAS"
   | "NEAS"
   | "ALL_REGIONS";
-/** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-export type SmartshieldCheckRegions = Array<SmartshieldCheckRegionsItem | (string & {})>;
-/** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-export type SmartshieldHttpConfigExpectedCodesList = Array<string>;
-export type SmartshieldHttpConfigHeaderValueList = Array<string>;
-/** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-export type SmartshieldHttpConfigHeaderMap = {
-  [key: string]: SmartshieldHttpConfigHeaderValueList | undefined;
+export type CreateHealthCheckRequestCheckRegionsList = Array<
+  CreateHealthCheckRequestCheckRegionsItem | (string & {})
+>;
+export type CreateHealthCheckRequestHttpConfigExpectedCodesList = Array<string>;
+export type CreateHealthCheckRequestHttpConfigHeaderValueList = Array<string>;
+export type CreateHealthCheckRequestHttpConfigHeaderMap = {
+  [key: string]: CreateHealthCheckRequestHttpConfigHeaderValueList | undefined;
 };
-/** The HTTP method to use for the health check. */
-export type SmartshieldHttpConfigMethod = "GET" | "HEAD";
-/** Parameters specific to an HTTP or HTTPS health check. */
-export interface SmartshieldHttpConfig {
+export type CreateHealthCheckRequestHttpConfigMethod = "GET" | "HEAD";
+export interface CreateHealthCheckRequestHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: CreateHealthCheckRequestHttpConfigExpectedCodesList | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: CreateHealthCheckRequestHttpConfigHeaderMap | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: CreateHealthCheckRequestHttpConfigMethod | (string & {}) | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | undefined;
+}
+export type CreateHealthCheckRequestTcpConfigMethod = "connection_established";
+export interface CreateHealthCheckRequestTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: CreateHealthCheckRequestTcpConfigMethod | (string & {}) | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | undefined;
+}
+export interface CreateHealthCheckRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The hostname or IP address of the origin server to run health checks on. */
+  address: string;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
+  name: string;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: CreateHealthCheckRequestCheckRegionsList | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  consecutiveFails?: number | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
+  consecutiveSuccesses?: number | undefined;
+  /** A human-readable description of the health check. */
+  description?: string | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: CreateHealthCheckRequestHttpConfig | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** If suspended, no health checks are sent to the origin. */
+  suspended?: boolean | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: CreateHealthCheckRequestTcpConfig | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
+  type?: string | undefined;
+}
+export type CreateHealthCheckResponseCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type CreateHealthCheckResponseCheckRegionsList =
+  Array<CreateHealthCheckResponseCheckRegionsItem>;
+export type CreateHealthCheckResponseHttpConfigExpectedCodesList = Array<string>;
+export type CreateHealthCheckResponseHttpConfigHeaderValueList = Array<string>;
+export type CreateHealthCheckResponseHttpConfigHeaderMap = {
+  [key: string]: CreateHealthCheckResponseHttpConfigHeaderValueList | undefined;
+};
+export type CreateHealthCheckResponseHttpConfigMethod = "GET" | "HEAD";
+export interface CreateHealthCheckResponseHttpConfig {
   /** Do not validate the certificate when the health check uses HTTPS. */
   allowInsecure?: boolean | null | undefined;
   /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
   expectedBody?: string | null | undefined;
   /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: SmartshieldHttpConfigExpectedCodesList | null | undefined;
+  expectedCodes?: CreateHealthCheckResponseHttpConfigExpectedCodesList | null | undefined;
   /** Follow redirects if the origin returns a 3xx status code. */
   followRedirects?: boolean | null | undefined;
   /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: SmartshieldHttpConfigHeaderMap | null | undefined;
+  header?: CreateHealthCheckResponseHttpConfigHeaderMap | null | undefined;
   /** The HTTP method to use for the health check. */
-  method?: SmartshieldHttpConfigMethod | (string & {}) | null | undefined;
+  method?: CreateHealthCheckResponseHttpConfigMethod | null | undefined;
   /** The endpoint path to health check against. */
   path?: string | null | undefined;
   /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
   port?: number | null | undefined;
 }
-/** The TCP connection method to use for the health check. */
-export type SmartshieldTcpConfigMethod = "connection_established";
-/** Parameters specific to TCP health check. */
-export interface SmartshieldTcpConfig {
+export type CreateHealthCheckResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
+export type CreateHealthCheckResponseTcpConfigMethod = "connection_established";
+export interface CreateHealthCheckResponseTcpConfig {
   /** The TCP connection method to use for the health check. */
-  method?: SmartshieldTcpConfigMethod | (string & {}) | null | undefined;
+  method?: CreateHealthCheckResponseTcpConfigMethod | null | undefined;
   /** Port number to connect to for the health check. Defaults to 80. */
   port?: number | null | undefined;
 }
-export interface CreateHealthCheckRequest {
-  /** Identifier. */
-  zoneId: string;
-  address: string;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
-  consecutiveFails?: number | undefined;
-  consecutiveSuccesses?: number | undefined;
-  description?: string | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  interval?: number | undefined;
-  name: string;
-  retries?: number | undefined;
-  suspended?: boolean | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
-  timeout?: number | undefined;
-  type?: string | undefined;
-}
-/** The current status of the origin server according to the health check. */
-export type SmartshieldStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateHealthCheckResponse {
+  /** Identifier. */
+  id?: string | null | undefined;
+  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: CreateHealthCheckResponseCheckRegionsList | null | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
   consecutiveFails?: number | null | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the health check. */
   description?: string | null | undefined;
+  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  id?: string | null | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: CreateHealthCheckResponseHttpConfig | null | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  status?: SmartshieldStatus | null | undefined;
+  /** The current status of the origin server according to the health check. */
+  status?: CreateHealthCheckResponseStatus | null | undefined;
+  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | null | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: CreateHealthCheckResponseTcpConfig | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export interface DeleteHealthCheckRequest {
@@ -159,126 +236,318 @@ export interface DeleteHealthCheckRequest {
   /** Identifier. */
   healthcheckId: string;
 }
-export interface DeleteHealthCheckResponse {
+export interface DeleteHealthCheckResult {
+  /** Identifier. */
   id?: string | null | undefined;
+}
+export type DeleteHealthCheckResponse = DeleteHealthCheckResult;
+export type EditHealthCheckRequestCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type EditHealthCheckRequestCheckRegionsList = Array<
+  EditHealthCheckRequestCheckRegionsItem | (string & {})
+>;
+export type EditHealthCheckRequestHttpConfigExpectedCodesList = Array<string>;
+export type EditHealthCheckRequestHttpConfigHeaderValueList = Array<string>;
+export type EditHealthCheckRequestHttpConfigHeaderMap = {
+  [key: string]: EditHealthCheckRequestHttpConfigHeaderValueList | undefined;
+};
+export type EditHealthCheckRequestHttpConfigMethod = "GET" | "HEAD";
+export interface EditHealthCheckRequestHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: EditHealthCheckRequestHttpConfigExpectedCodesList | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: EditHealthCheckRequestHttpConfigHeaderMap | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: EditHealthCheckRequestHttpConfigMethod | (string & {}) | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | undefined;
+}
+export type EditHealthCheckRequestTcpConfigMethod = "connection_established";
+export interface EditHealthCheckRequestTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: EditHealthCheckRequestTcpConfigMethod | (string & {}) | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | undefined;
 }
 export interface EditHealthCheckRequest {
   /** Identifier. */
   zoneId: string;
   /** Identifier. */
   healthcheckId: string;
+  /** The hostname or IP address of the origin server to run health checks on. */
   address: string;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
-  consecutiveFails?: number | undefined;
-  consecutiveSuccesses?: number | undefined;
-  description?: string | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  interval?: number | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name: string;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: EditHealthCheckRequestCheckRegionsList | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  consecutiveFails?: number | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
+  consecutiveSuccesses?: number | undefined;
+  /** A human-readable description of the health check. */
+  description?: string | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: EditHealthCheckRequestHttpConfig | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | undefined;
+  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: EditHealthCheckRequestTcpConfig | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | undefined;
 }
+export type EditHealthCheckResponseCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type EditHealthCheckResponseCheckRegionsList =
+  Array<EditHealthCheckResponseCheckRegionsItem>;
+export type EditHealthCheckResponseHttpConfigExpectedCodesList = Array<string>;
+export type EditHealthCheckResponseHttpConfigHeaderValueList = Array<string>;
+export type EditHealthCheckResponseHttpConfigHeaderMap = {
+  [key: string]: EditHealthCheckResponseHttpConfigHeaderValueList | undefined;
+};
+export type EditHealthCheckResponseHttpConfigMethod = "GET" | "HEAD";
+export interface EditHealthCheckResponseHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: EditHealthCheckResponseHttpConfigExpectedCodesList | null | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: EditHealthCheckResponseHttpConfigHeaderMap | null | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: EditHealthCheckResponseHttpConfigMethod | null | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | null | undefined;
+}
+export type EditHealthCheckResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
+export type EditHealthCheckResponseTcpConfigMethod = "connection_established";
+export interface EditHealthCheckResponseTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: EditHealthCheckResponseTcpConfigMethod | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EditHealthCheckResponse {
+  /** Identifier. */
+  id?: string | null | undefined;
+  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: EditHealthCheckResponseCheckRegionsList | null | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
   consecutiveFails?: number | null | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the health check. */
   description?: string | null | undefined;
+  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  id?: string | null | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: EditHealthCheckResponseHttpConfig | null | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  status?: SmartshieldStatus | null | undefined;
+  /** The current status of the origin server according to the health check. */
+  status?: EditHealthCheckResponseStatus | null | undefined;
+  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | null | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: EditHealthCheckResponseTcpConfig | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export interface GetRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Specifies the enablement value of Cache Reserve. */
-export type GetResponseCacheReserveValue = "on" | "off";
-export interface GetResponseCacheReserve {
-  /** Whether the setting is editable. */
-  editable?: boolean | null | undefined;
+export type GetResultCacheReserveValue = "on" | "off";
+export interface GetResultCacheReserve {
   /** The id of the Cache Reserve setting. */
   id?: string | null | undefined;
-  /** Specifies the enablement value of Cache Reserve. */
-  value?: GetResponseCacheReserveValue | null | undefined;
-}
-/** Specifies the enablement value of Cache Reserve. */
-export type GetResponseRegionalTieredCacheValue = "on" | "off";
-export interface GetResponseRegionalTieredCache {
   /** Whether the setting is editable. */
   editable?: boolean | null | undefined;
+  /** Specifies the enablement value of Cache Reserve. */
+  value?: GetResultCacheReserveValue | null | undefined;
+}
+export type GetResultRegionalTieredCacheValue = "on" | "off";
+export interface GetResultRegionalTieredCache {
   /** The id of the Regional Tiered Cache setting. */
   id?: string | null | undefined;
-  /** Specifies the enablement value of Cache Reserve. */
-  value?: GetResponseRegionalTieredCacheValue | null | undefined;
-}
-/** Specifies the enablement value of Argo Smart Routing. */
-export type GetResponseSmartRoutingValue = "on" | "off";
-export interface GetResponseSmartRouting {
   /** Whether the setting is editable. */
   editable?: boolean | null | undefined;
+  /** Specifies the enablement value of Cache Reserve. */
+  value?: GetResultRegionalTieredCacheValue | null | undefined;
+}
+export type GetResultSmartRoutingValue = "on" | "off";
+export interface GetResultSmartRouting {
   /** The id of the Smart Routing setting. */
   id?: string | null | undefined;
-  /** Specifies the enablement value of Argo Smart Routing. */
-  value?: GetResponseSmartRoutingValue | null | undefined;
-}
-/** Specifies the enablement value of Tiered Cache. */
-export type GetResponseSmartTieredCacheValue = "on" | "off";
-export interface GetResponseSmartTieredCache {
   /** Whether the setting is editable. */
   editable?: boolean | null | undefined;
+  /** Specifies the enablement value of Argo Smart Routing. */
+  value?: GetResultSmartRoutingValue | null | undefined;
+}
+export type GetResultSmartTieredCacheValue = "on" | "off";
+export interface GetResultSmartTieredCache {
   /** The id of the Smart Tiered Cache setting. */
   id?: string | null | undefined;
+  /** Whether the setting is editable. */
+  editable?: boolean | null | undefined;
   /** The last time the setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Specifies the enablement value of Tiered Cache. */
-  value?: GetResponseSmartTieredCacheValue | null | undefined;
+  value?: GetResultSmartTieredCacheValue | null | undefined;
 }
-export interface GetResponse {
-  cacheReserve: GetResponseCacheReserve;
-  regionalTieredCache: GetResponseRegionalTieredCache;
-  smartRouting: GetResponseSmartRouting;
-  smartTieredCache: GetResponseSmartTieredCache;
+export interface GetResult {
+  cacheReserve?: GetResultCacheReserve | null | undefined;
   /** The total number of health checks associated with the zone. */
-  healthchecksCount: number;
+  healthchecksCount?: number | null | undefined;
+  regionalTieredCache?: GetResultRegionalTieredCache | null | undefined;
+  smartRouting?: GetResultSmartRouting | null | undefined;
+  smartTieredCache?: GetResultSmartTieredCache | null | undefined;
 }
+export type GetResponse = GetResult;
 export interface GetHealthCheckRequest {
   /** Identifier. */
   zoneId: string;
   /** Identifier. */
   healthcheckId: string;
 }
+export type GetHealthCheckResponseCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type GetHealthCheckResponseCheckRegionsList = Array<GetHealthCheckResponseCheckRegionsItem>;
+export type GetHealthCheckResponseHttpConfigExpectedCodesList = Array<string>;
+export type GetHealthCheckResponseHttpConfigHeaderValueList = Array<string>;
+export type GetHealthCheckResponseHttpConfigHeaderMap = {
+  [key: string]: GetHealthCheckResponseHttpConfigHeaderValueList | undefined;
+};
+export type GetHealthCheckResponseHttpConfigMethod = "GET" | "HEAD";
+export interface GetHealthCheckResponseHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: GetHealthCheckResponseHttpConfigExpectedCodesList | null | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: GetHealthCheckResponseHttpConfigHeaderMap | null | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: GetHealthCheckResponseHttpConfigMethod | null | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | null | undefined;
+}
+export type GetHealthCheckResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
+export type GetHealthCheckResponseTcpConfigMethod = "connection_established";
+export interface GetHealthCheckResponseTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: GetHealthCheckResponseTcpConfigMethod | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetHealthCheckResponse {
+  /** Identifier. */
+  id?: string | null | undefined;
+  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: GetHealthCheckResponseCheckRegionsList | null | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
   consecutiveFails?: number | null | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the health check. */
   description?: string | null | undefined;
+  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  id?: string | null | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: GetHealthCheckResponseHttpConfig | null | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  status?: SmartshieldStatus | null | undefined;
+  /** The current status of the origin server according to the health check. */
+  status?: GetHealthCheckResponseStatus | null | undefined;
+  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | null | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: GetHealthCheckResponseTcpConfig | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export interface ListHealthChecksRequest {
@@ -289,51 +558,108 @@ export interface ListHealthChecksRequest {
   /** Maximum number of results per page. Must be a multiple of 5. */
   perPage?: number | undefined;
 }
-export interface SmartshieldHealthchecks {
+export type ListHealthChecksResultItemCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type ListHealthChecksResultItemCheckRegionsList =
+  Array<ListHealthChecksResultItemCheckRegionsItem>;
+export type ListHealthChecksResultItemHttpConfigExpectedCodesList = Array<string>;
+export type ListHealthChecksResultItemHttpConfigHeaderValueList = Array<string>;
+export type ListHealthChecksResultItemHttpConfigHeaderMap = {
+  [key: string]: ListHealthChecksResultItemHttpConfigHeaderValueList | undefined;
+};
+export type ListHealthChecksResultItemHttpConfigMethod = "GET" | "HEAD";
+export interface ListHealthChecksResultItemHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: ListHealthChecksResultItemHttpConfigExpectedCodesList | null | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: ListHealthChecksResultItemHttpConfigHeaderMap | null | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: ListHealthChecksResultItemHttpConfigMethod | null | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | null | undefined;
+}
+export type ListHealthChecksResultItemStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
+export type ListHealthChecksResultItemTcpConfigMethod = "connection_established";
+export interface ListHealthChecksResultItemTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: ListHealthChecksResultItemTcpConfigMethod | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | null | undefined;
+}
+export interface ListHealthChecksResultItem {
+  /** Identifier. */
+  id?: string | null | undefined;
+  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: ListHealthChecksResultItemCheckRegionsList | null | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
   consecutiveFails?: number | null | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the health check. */
   description?: string | null | undefined;
+  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  id?: string | null | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: ListHealthChecksResultItemHttpConfig | null | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  status?: SmartshieldStatus | null | undefined;
+  /** The current status of the origin server according to the health check. */
+  status?: ListHealthChecksResultItemStatus | null | undefined;
+  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | null | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: ListHealthChecksResultItemTcpConfig | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
-export type ListHealthChecksResponseBodyList = Array<SmartshieldHealthchecks>;
-export interface ListHealthChecksResponse {
-  result: ListHealthChecksResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-/** Specifies the enablement value of Cache Reserve. */
+export type ListHealthChecksResultList = Array<ListHealthChecksResultItem>;
+export type ListHealthChecksResponse = ListHealthChecksResultList;
 export type UpdateRequestCacheReserveValue = "on" | "off";
 export interface UpdateRequestCacheReserve {
   /** Specifies the enablement value of Cache Reserve. */
   value?: UpdateRequestCacheReserveValue | (string & {}) | undefined;
 }
-/** Specifies the enablement value of Regional Tiered Cache. */
 export type UpdateRequestRegionalTieredCacheValue = "on" | "off";
 export interface UpdateRequestRegionalTieredCache {
   /** Specifies the enablement value of Regional Tiered Cache. */
   value?: UpdateRequestRegionalTieredCacheValue | (string & {}) | undefined;
 }
-/** Specifies the enablement value of Smart Routing. */
 export type UpdateRequestSmartRoutingValue = "on" | "off";
 export interface UpdateRequestSmartRouting {
   /** Specifies the enablement value of Smart Routing. */
   value?: UpdateRequestSmartRoutingValue | (string & {}) | undefined;
 }
-/** Specifies the enablement value of Smart Tiered Cache. */
 export type UpdateRequestSmartTieredCacheValue = "on" | "off";
 export interface UpdateRequestSmartTieredCache {
   /** Specifies the enablement value of Smart Tiered Cache. */
@@ -347,107 +673,253 @@ export interface UpdateRequest {
   smartRouting?: UpdateRequestSmartRouting | undefined;
   smartTieredCache?: UpdateRequestSmartTieredCache | undefined;
 }
-/** Specifies the enablement value of Cache Reserve. */
-export type UpdateResponseCacheReserveValue = "on" | "off";
-export interface UpdateResponseCacheReserve {
-  /** Whether the setting is editable. */
-  editable?: boolean | null | undefined;
+export type UpdateResultCacheReserveValue = "on" | "off";
+export interface UpdateResultCacheReserve {
   /** The id of the Cache Reserve setting. */
   id?: string | null | undefined;
-  /** Specifies the enablement value of Cache Reserve. */
-  value?: UpdateResponseCacheReserveValue | null | undefined;
-}
-/** Specifies the enablement value of Regional Tiered Cache. */
-export type UpdateResponseRegionalTieredCacheValue = "on" | "off";
-export interface UpdateResponseRegionalTieredCache {
   /** Whether the setting is editable. */
   editable?: boolean | null | undefined;
+  /** Specifies the enablement value of Cache Reserve. */
+  value?: UpdateResultCacheReserveValue | null | undefined;
+}
+export type UpdateResultRegionalTieredCacheValue = "on" | "off";
+export interface UpdateResultRegionalTieredCache {
   /** The id of the Regional Tiered Cache setting. */
   id?: string | null | undefined;
-  /** Specifies the enablement value of Regional Tiered Cache. */
-  value?: UpdateResponseRegionalTieredCacheValue | null | undefined;
-}
-/** Specifies the enablement value of Argo Smart Routing. */
-export type UpdateResponseSmartRoutingValue = "on" | "off";
-export interface UpdateResponseSmartRouting {
   /** Whether the setting is editable. */
   editable?: boolean | null | undefined;
+  /** Specifies the enablement value of Regional Tiered Cache. */
+  value?: UpdateResultRegionalTieredCacheValue | null | undefined;
+}
+export type UpdateResultSmartRoutingValue = "on" | "off";
+export interface UpdateResultSmartRouting {
   /** The id of the Smart Routing setting. */
   id?: string | null | undefined;
-  /** Specifies the enablement value of Argo Smart Routing. */
-  value?: UpdateResponseSmartRoutingValue | null | undefined;
-}
-/** Specifies the enablement value of Tiered Cache. */
-export type UpdateResponseSmartTieredCacheValue = "on" | "off";
-export interface UpdateResponseSmartTieredCache {
   /** Whether the setting is editable. */
   editable?: boolean | null | undefined;
+  /** Specifies the enablement value of Argo Smart Routing. */
+  value?: UpdateResultSmartRoutingValue | null | undefined;
+}
+export type UpdateResultSmartTieredCacheValue = "on" | "off";
+export interface UpdateResultSmartTieredCache {
   /** The id of the Smart Tiered Cache setting. */
   id?: string | null | undefined;
+  /** Whether the setting is editable. */
+  editable?: boolean | null | undefined;
   /** The last time the setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Specifies the enablement value of Tiered Cache. */
-  value?: UpdateResponseSmartTieredCacheValue | null | undefined;
+  value?: UpdateResultSmartTieredCacheValue | null | undefined;
 }
-export interface UpdateResponse {
-  cacheReserve: UpdateResponseCacheReserve;
-  regionalTieredCache: UpdateResponseRegionalTieredCache;
-  smartRouting: UpdateResponseSmartRouting;
-  smartTieredCache: UpdateResponseSmartTieredCache;
+export interface UpdateResult {
+  cacheReserve?: UpdateResultCacheReserve | null | undefined;
+  regionalTieredCache?: UpdateResultRegionalTieredCache | null | undefined;
+  smartRouting?: UpdateResultSmartRouting | null | undefined;
+  smartTieredCache?: UpdateResultSmartTieredCache | null | undefined;
 }
-export interface SmartshieldHealthchecksInput {
-  address?: string | undefined;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
-  consecutiveFails?: number | undefined;
-  consecutiveSuccesses?: number | undefined;
-  description?: string | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  interval?: number | undefined;
-  name?: string | undefined;
-  retries?: number | undefined;
-  suspended?: boolean | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
-  timeout?: number | undefined;
-  type?: string | undefined;
+export type UpdateResponse = UpdateResult;
+export interface UpdateHealthCheckRequestErrorsItemSource {
+  pointer?: string | undefined;
 }
-export interface SmartshieldMessagesItem {
+export interface UpdateHealthCheckRequestErrorsItem {
   code: number;
   message: string;
+  documentationUrl?: string | undefined;
+  source?: UpdateHealthCheckRequestErrorsItemSource | undefined;
 }
-export type SmartshieldMessages = Array<SmartshieldMessagesItem>;
+export type UpdateHealthCheckRequestErrorsList = Array<UpdateHealthCheckRequestErrorsItem>;
+export type UpdateHealthCheckRequestMessagesItemSource = UpdateHealthCheckRequestErrorsItemSource;
+export type UpdateHealthCheckRequestMessagesItem = UpdateHealthCheckRequestErrorsItem;
+export type UpdateHealthCheckRequestMessagesList = Array<UpdateHealthCheckRequestErrorsItem>;
+export type UpdateHealthCheckRequestResultCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type UpdateHealthCheckRequestResultCheckRegionsList = Array<
+  UpdateHealthCheckRequestResultCheckRegionsItem | (string & {})
+>;
+export type UpdateHealthCheckRequestResultHttpConfigExpectedCodesList = Array<string>;
+export type UpdateHealthCheckRequestResultHttpConfigHeaderValueList = Array<string>;
+export type UpdateHealthCheckRequestResultHttpConfigHeaderMap = {
+  [key: string]: UpdateHealthCheckRequestResultHttpConfigHeaderValueList | undefined;
+};
+export type UpdateHealthCheckRequestResultHttpConfigMethod = "GET" | "HEAD";
+export interface UpdateHealthCheckRequestResultHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: UpdateHealthCheckRequestResultHttpConfigExpectedCodesList | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: UpdateHealthCheckRequestResultHttpConfigHeaderMap | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: UpdateHealthCheckRequestResultHttpConfigMethod | (string & {}) | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | undefined;
+}
+export type UpdateHealthCheckRequestResultStatus =
+  | "unknown"
+  | "healthy"
+  | "unhealthy"
+  | "suspended";
+export type UpdateHealthCheckRequestResultTcpConfigMethod = "connection_established";
+export interface UpdateHealthCheckRequestResultTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: UpdateHealthCheckRequestResultTcpConfigMethod | (string & {}) | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | undefined;
+}
+export interface UpdateHealthCheckRequestResult {
+  /** Identifier. */
+  id?: string | undefined;
+  /** The hostname or IP address of the origin server to run health checks on. */
+  address?: string | undefined;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: UpdateHealthCheckRequestResultCheckRegionsList | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  consecutiveFails?: number | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
+  consecutiveSuccesses?: number | undefined;
+  createdOn?: string | undefined;
+  /** A human-readable description of the health check. */
+  description?: string | undefined;
+  /** The current failure reason if status is unhealthy. */
+  failureReason?: string | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: UpdateHealthCheckRequestResultHttpConfig | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  interval?: number | undefined;
+  modifiedOn?: string | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
+  name?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The current status of the origin server according to the health check. */
+  status?: UpdateHealthCheckRequestResultStatus | (string & {}) | undefined;
+  /** If suspended, no health checks are sent to the origin. */
+  suspended?: boolean | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: UpdateHealthCheckRequestResultTcpConfig | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
+  type?: string | undefined;
+}
 export interface UpdateHealthCheckRequest {
   /** Identifier. */
   zoneId: string;
   /** Identifier. */
   healthcheckId: string;
-  result: SmartshieldHealthchecksInput;
-  errors: SmartshieldMessages;
-  messages: SmartshieldMessages;
+  errors: UpdateHealthCheckRequestErrorsList;
+  messages: UpdateHealthCheckRequestMessagesList;
+  result: UpdateHealthCheckRequestResult;
   /** Whether the API call was successful. */
   success: boolean;
 }
+export type UpdateHealthCheckResponseCheckRegionsItem =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "IN"
+  | "SEAS"
+  | "NEAS"
+  | "ALL_REGIONS";
+export type UpdateHealthCheckResponseCheckRegionsList =
+  Array<UpdateHealthCheckResponseCheckRegionsItem>;
+export type UpdateHealthCheckResponseHttpConfigExpectedCodesList = Array<string>;
+export type UpdateHealthCheckResponseHttpConfigHeaderValueList = Array<string>;
+export type UpdateHealthCheckResponseHttpConfigHeaderMap = {
+  [key: string]: UpdateHealthCheckResponseHttpConfigHeaderValueList | undefined;
+};
+export type UpdateHealthCheckResponseHttpConfigMethod = "GET" | "HEAD";
+export interface UpdateHealthCheckResponseHttpConfig {
+  /** Do not validate the certificate when the health check uses HTTPS. */
+  allowInsecure?: boolean | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+  expectedCodes?: UpdateHealthCheckResponseHttpConfigExpectedCodesList | null | undefined;
+  /** Follow redirects if the origin returns a 3xx status code. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+  header?: UpdateHealthCheckResponseHttpConfigHeaderMap | null | undefined;
+  /** The HTTP method to use for the health check. */
+  method?: UpdateHealthCheckResponseHttpConfigMethod | null | undefined;
+  /** The endpoint path to health check against. */
+  path?: string | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
+  port?: number | null | undefined;
+}
+export type UpdateHealthCheckResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
+export type UpdateHealthCheckResponseTcpConfigMethod = "connection_established";
+export interface UpdateHealthCheckResponseTcpConfig {
+  /** The TCP connection method to use for the health check. */
+  method?: UpdateHealthCheckResponseTcpConfigMethod | null | undefined;
+  /** Port number to connect to for the health check. Defaults to 80. */
+  port?: number | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateHealthCheckResponse {
+  /** Identifier. */
+  id?: string | null | undefined;
+  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  checkRegions?: SmartshieldCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+  checkRegions?: UpdateHealthCheckResponseCheckRegionsList | null | undefined;
+  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
   consecutiveFails?: number | null | undefined;
+  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the health check. */
   description?: string | null | undefined;
+  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  httpConfig?: SmartshieldHttpConfig | null | undefined;
-  id?: string | null | undefined;
+  /** Parameters specific to an HTTP or HTTPS health check. */
+  httpConfig?: UpdateHealthCheckResponseHttpConfig | null | undefined;
+  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  status?: SmartshieldStatus | null | undefined;
+  /** The current status of the origin server according to the health check. */
+  status?: UpdateHealthCheckResponseStatus | null | undefined;
+  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | null | undefined;
-  tcpConfig?: SmartshieldTcpConfig | null | undefined;
+  /** Parameters specific to TCP health check. */
+  tcpConfig?: UpdateHealthCheckResponseTcpConfig | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export type CacheReserveClearStatusError = CloudflareOpError;
-/** Get Cache Reserve Clear You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
+/** You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
 export const cacheReserveClearStatus: API.OperationMethod<
   CacheReserveClearStatusRequest,
   CacheReserveClearStatusResponse,
@@ -455,7 +927,7 @@ export const cacheReserveClearStatus: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CacheReserveClearStatusRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CacheReserveClearStatusResponse>,
+  output: __S(9, __c1, 1) as any as S.Schema<CacheReserveClearStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -465,7 +937,7 @@ export const cacheReserveClearStatus: API.OperationMethod<
 }));
 
 export type ClearCacheReserveClearError = CloudflareOpError;
-/** Start Cache Reserve Clear You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
+/** You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
 export const clearCacheReserveClear: API.OperationMethod<
   ClearCacheReserveClearRequest,
   ClearCacheReserveClearResponse,
@@ -473,7 +945,7 @@ export const clearCacheReserveClear: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ClearCacheReserveClearRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ClearCacheReserveClearResponse>,
+  output: __S(9, __c1, 1) as any as S.Schema<ClearCacheReserveClearResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -483,7 +955,7 @@ export const clearCacheReserveClear: API.OperationMethod<
 }));
 
 export type CreateHealthCheckError = CloudflareOpError;
-/** Create Health Check Create a new health check. */
+/** Create a new health check. */
 export const createHealthCheck: API.OperationMethod<
   CreateHealthCheckRequest,
   CreateHealthCheckResponse,
@@ -501,15 +973,15 @@ export const createHealthCheck: API.OperationMethod<
 }));
 
 export type DeleteHealthCheckError = CloudflareOpError;
-/** Delete Health Check Delete a health check. */
+/** Delete a health check. */
 export const deleteHealthCheck: API.OperationMethod<
   DeleteHealthCheckRequest,
   DeleteHealthCheckResponse,
   DeleteHealthCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteHealthCheckRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<DeleteHealthCheckResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteHealthCheckRequest>,
+  output: __S(50, __c6, 2) as any as S.Schema<DeleteHealthCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -519,14 +991,14 @@ export const deleteHealthCheck: API.OperationMethod<
 }));
 
 export type EditHealthCheckError = CloudflareOpError;
-/** Patch Health Check Patch a configured health check. */
+/** Patch a configured health check. */
 export const editHealthCheck: API.OperationMethod<
   EditHealthCheckRequest,
   EditHealthCheckResponse,
   EditHealthCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<EditHealthCheckRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<EditHealthCheckRequest>,
   output: __S(37, __c4, 5) as any as S.Schema<EditHealthCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -537,11 +1009,11 @@ export const editHealthCheck: API.OperationMethod<
 }));
 
 export type GetError = CloudflareOpError;
-/** Get Smart Shield Settings Retrieve Smart Shield Settings. */
+/** Retrieve Smart Shield Settings. */
 export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(56, __c7, 0) as any as S.Schema<GetRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<GetResponse>,
+    input: __S(64, __c8, 0) as any as S.Schema<GetRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<GetResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflareProtocol,
@@ -551,14 +1023,14 @@ export const get: API.OperationMethod<GetRequest, GetResponse, GetError, Cloudfl
   }));
 
 export type GetHealthCheckError = CloudflareOpError;
-/** Health Check Details Fetch a single configured health check. */
+/** Fetch a single configured health check. */
 export const getHealthCheck: API.OperationMethod<
   GetHealthCheckRequest,
   GetHealthCheckResponse,
   GetHealthCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetHealthCheckRequest>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetHealthCheckRequest>,
   output: __S(37, __c4, 5) as any as S.Schema<GetHealthCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -569,44 +1041,33 @@ export const getHealthCheck: API.OperationMethod<
 }));
 
 export type ListHealthChecksError = CloudflareOpError;
-/** List Health Checks List configured health checks. */
-export const listHealthChecks: API.PaginatedOperationMethod<
+/** List configured health checks. */
+export const listHealthChecks: API.OperationMethod<
   ListHealthChecksRequest,
   ListHealthChecksResponse,
   ListHealthChecksError,
-  CloudflareOpContext,
-  SmartshieldHealthchecks
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListHealthChecksRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<ListHealthChecksResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListHealthChecks",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<ListHealthChecksRequest>,
+  output: __S(90, __c11, 2) as any as S.Schema<ListHealthChecksResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListHealthChecks",
+}));
 
 export type UpdateError = CloudflareOpError;
-/** Patch Smart Shield Settings Set Smart Shield Settings. */
+/** Set Smart Shield Settings. */
 export const update: API.OperationMethod<
   UpdateRequest,
   UpdateResponse,
   UpdateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(89, __c11, 1) as any as S.Schema<UpdateRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<UpdateResponse>,
+  input: __S(97, __c12, 1) as any as S.Schema<UpdateRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<UpdateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -616,14 +1077,14 @@ export const update: API.OperationMethod<
 }));
 
 export type UpdateHealthCheckError = CloudflareOpError;
-/** Update Health Check Update a configured health check. */
+/** Update a configured health check. */
 export const updateHealthCheck: API.OperationMethod<
   UpdateHealthCheckRequest,
   UpdateHealthCheckResponse,
   UpdateHealthCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(99, __c12, 3) as any as S.Schema<UpdateHealthCheckRequest>,
+  input: __S(108, __c13, 4) as any as S.Schema<UpdateHealthCheckRequest>,
   output: __S(37, __c4, 5) as any as S.Schema<UpdateHealthCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -655,13 +1116,17 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          id: S.optional(S.NullOr(S.Unknown)),
           endTs: S.optional(S.NullOr(S.String).pipe(T.Body("end_ts"))),
-          startTs: S.String.pipe(T.Body("start_ts")),
-          state: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          startTs: S.optional(S.NullOr(S.String).pipe(T.Body("start_ts"))),
+          state: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CacheReserveClearStatusResponse" });
+      ).annotate({ identifier: "CacheReserveClearStatusResult" });
+    case 1:
+      return S.suspend(() => __S(8, __c1, 0).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "CacheReserveClearStatusResponse",
+      });
   }
 }
 function __c2(j: number): any {
@@ -687,16 +1152,16 @@ function __c3(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           address: S.String,
-          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
+          name: S.String,
+          checkRegions: S.optional(__S(32, __c4, 0).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
           description: S.optional(S.String),
-          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(__S(40, __c5, 0).pipe(T.Body("http_config"))),
           interval: S.optional(S.Number),
-          name: S.String,
           retries: S.optional(S.Number),
           suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(__S(41, __c5, 1).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.Number),
           type: S.optional(S.String),
         }).pipe(
@@ -725,17 +1190,18 @@ function __c4(j: number): any {
           path: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "SmartshieldHttpConfig" });
+      ).annotate({ identifier: "CreateHealthCheckResponseHttpConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "SmartshieldTcpConfig" });
+      ).annotate({ identifier: "CreateHealthCheckResponseTcpConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           address: S.optional(S.NullOr(S.String)),
           checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_fails"))),
@@ -746,7 +1212,6 @@ function __c4(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
           httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
-          id: S.optional(S.NullOr(S.String)),
           interval: S.optional(S.NullOr(S.Number)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
@@ -761,6 +1226,30 @@ function __c4(j: number): any {
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(__S(33, __c4, 1).pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(34, __c4, 2)),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateHealthCheckRequestHttpConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.String),
+          port: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateHealthCheckRequestTcpConfig" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -780,10 +1269,14 @@ function __c5(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DeleteHealthCheckResponse" });
+      ).annotate({ identifier: "DeleteHealthCheckResult" });
+    case 2:
+      return S.suspend(() => __S(49, __c6, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "DeleteHealthCheckResponse",
+      });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -791,16 +1284,16 @@ function __c6(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           healthcheckId: S.String.pipe(T.Label("healthcheck_id")),
           address: S.String,
-          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
+          name: S.String,
+          checkRegions: S.optional(__S(32, __c4, 0).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
           description: S.optional(S.String),
-          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(__S(40, __c5, 0).pipe(T.Body("http_config"))),
           interval: S.optional(S.Number),
-          name: S.String,
           retries: S.optional(S.Number),
           suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(__S(41, __c5, 1).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.Number),
           type: S.optional(S.String),
         }).pipe(
@@ -813,7 +1306,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "EditHealthCheckRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -824,37 +1317,45 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cacheReserve: __S(64, __c8, 0).pipe(T.Body("cache_reserve")),
-          regionalTieredCache: __S(64, __c8, 0).pipe(T.Body("regional_tiered_cache")),
-          smartRouting: __S(64, __c8, 0).pipe(T.Body("smart_routing")),
-          smartTieredCache: __S(65, __c8, 1).pipe(T.Body("smart_tiered_cache")),
-          healthchecksCount: S.Number.pipe(T.Body("healthchecks_count")),
+          cacheReserve: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("cache_reserve"))),
+          healthchecksCount: S.optional(S.NullOr(S.Number).pipe(T.Body("healthchecks_count"))),
+          regionalTieredCache: S.optional(
+            S.NullOr(__S(72, __c9, 0)).pipe(T.Body("regional_tiered_cache")),
+          ),
+          smartRouting: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("smart_routing"))),
+          smartTieredCache: S.optional(
+            S.NullOr(__S(73, __c9, 1)).pipe(T.Body("smart_tiered_cache")),
+          ),
         }),
-      ).annotate({ identifier: "GetResponse" });
+      ).annotate({ identifier: "GetResult" });
+    case 2:
+      return S.suspend(() => __S(65, __c8, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "GetResponse",
+      });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editable: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
+          editable: S.optional(S.NullOr(S.Boolean)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetResponseCacheReserve" });
+      ).annotate({ identifier: "GetResultCacheReserve" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          editable: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
+          editable: S.optional(S.NullOr(S.Boolean)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetResponseSmartTieredCache" });
+      ).annotate({ identifier: "GetResultSmartTieredCache" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -871,7 +1372,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetHealthCheckRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -886,15 +1387,12 @@ function __c10(j: number): any {
     case 1:
       return S.Array(__S(37, __c4, 5));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(81, __c10, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListHealthChecksResponse" });
+      return S.suspend(() => __S(89, __c11, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "ListHealthChecksResponse",
+      });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -906,60 +1404,81 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          cacheReserve: S.optional(__S(88, __c11, 0).pipe(T.Body("cache_reserve"))),
-          regionalTieredCache: S.optional(__S(88, __c11, 0).pipe(T.Body("regional_tiered_cache"))),
-          smartRouting: S.optional(__S(88, __c11, 0).pipe(T.Body("smart_routing"))),
-          smartTieredCache: S.optional(__S(88, __c11, 0).pipe(T.Body("smart_tiered_cache"))),
+          cacheReserve: S.optional(__S(96, __c12, 0).pipe(T.Body("cache_reserve"))),
+          regionalTieredCache: S.optional(__S(96, __c12, 0).pipe(T.Body("regional_tiered_cache"))),
+          smartRouting: S.optional(__S(96, __c12, 0).pipe(T.Body("smart_routing"))),
+          smartTieredCache: S.optional(__S(96, __c12, 0).pipe(T.Body("smart_tiered_cache"))),
         }).pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/smart_shield", code: 200 })),
       ).annotate({ identifier: "UpdateRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cacheReserve: __S(64, __c8, 0).pipe(T.Body("cache_reserve")),
-          regionalTieredCache: __S(64, __c8, 0).pipe(T.Body("regional_tiered_cache")),
-          smartRouting: __S(64, __c8, 0).pipe(T.Body("smart_routing")),
-          smartTieredCache: __S(65, __c8, 1).pipe(T.Body("smart_tiered_cache")),
+          cacheReserve: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("cache_reserve"))),
+          regionalTieredCache: S.optional(
+            S.NullOr(__S(72, __c9, 0)).pipe(T.Body("regional_tiered_cache")),
+          ),
+          smartRouting: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("smart_routing"))),
+          smartTieredCache: S.optional(
+            S.NullOr(__S(73, __c9, 1)).pipe(T.Body("smart_tiered_cache")),
+          ),
         }),
-      ).annotate({ identifier: "UpdateResponse" });
+      ).annotate({ identifier: "UpdateResult" });
+    case 3:
+      return S.suspend(() => __S(98, __c12, 2).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "UpdateResponse",
+      });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.String),
-          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
-          consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
-          consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
-          description: S.optional(S.String),
-          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
-          interval: S.optional(S.Number),
-          name: S.optional(S.String),
-          retries: S.optional(S.Number),
-          suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
-          timeout: S.optional(S.Number),
-          type: S.optional(S.String),
+          pointer: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SmartshieldHealthchecksInput" });
+      ).annotate({ identifier: "UpdateHealthCheckRequestErrorsItemSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           message: S.String,
+          documentationUrl: S.optional(S.String.pipe(T.Body("documentation_url"))),
+          source: S.optional(__S(104, __c13, 0)),
         }),
-      ).annotate({ identifier: "SmartshieldMessagesItem" });
+      ).annotate({ identifier: "UpdateHealthCheckRequestErrorsItem" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          address: S.optional(S.String),
+          checkRegions: S.optional(__S(32, __c4, 0).pipe(T.Body("check_regions"))),
+          consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
+          consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
+          createdOn: S.optional(S.String.pipe(T.Body("created_on"))),
+          description: S.optional(S.String),
+          failureReason: S.optional(S.String.pipe(T.Body("failure_reason"))),
+          httpConfig: S.optional(__S(40, __c5, 0).pipe(T.Body("http_config"))),
+          interval: S.optional(S.Number),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+          name: S.optional(S.String),
+          retries: S.optional(S.Number),
+          status: S.optional(S.String),
+          suspended: S.optional(S.Boolean),
+          tcpConfig: S.optional(__S(41, __c5, 1).pipe(T.Body("tcp_config"))),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateHealthCheckRequestResult" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           healthcheckId: S.String.pipe(T.Label("healthcheck_id")),
-          result: __S(96, __c12, 0),
-          errors: __S(98, __c12, 2),
-          messages: __S(98, __c12, 2),
+          errors: __S(106, __c13, 2),
+          messages: __S(106, __c13, 2),
+          result: __S(107, __c13, 3),
           success: S.Boolean,
         }).pipe(
           T.Http({

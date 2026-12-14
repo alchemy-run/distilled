@@ -379,27 +379,24 @@ export class ValidationError
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created. */
-export type CreateAccountRequestType = "standard" | "enterprise";
-/** Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/. */
-export interface CreateAccountRequestUnit {
+export type CreateRequestType = "standard" | "enterprise";
+export interface CreateRequestUnit {
   /** Tenant unit ID */
   id?: string | undefined;
 }
 export interface CreateAccountRequest {
-  /** Optional key that identifies an Account-creation request. Free Account creation can require exactly one valid key, so API clients should send a key with every Account-creation request. Reuse the same key when retrying the same request. */
   idempotencyKey?: string | undefined;
   /** Account name, limited to 65 UTF-8 bytes. */
   name: string;
   /** Set to `true` and omit `unit` to create a standalone Free Account. If provided, this field must be `true`. */
   standalone?: boolean | undefined;
-  /** The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created. */
-  type?: CreateAccountRequestType | (string & {}) | undefined;
+  /** The 'type' field should no longer be set through the API. */
+  type?: CreateRequestType | (string & {}) | undefined;
   /** Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/. */
-  unit?: CreateAccountRequestUnit | undefined;
+  unit?: CreateRequestUnit | undefined;
 }
-/** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-export interface CreateAccountResponseLegacyFlagsEnterpriseZoneQuota {
+export type CreateResponseType = "standard" | "enterprise";
+export interface CreateResponseLegacyFlagsEnterpriseZoneQuota {
   /** Number of additional Enterprise zones available. Returns 0 if the quota is not allocated or is exhausted. */
   available?: number | null | undefined;
   /** Current number of Enterprise zones. */
@@ -407,13 +404,11 @@ export interface CreateAccountResponseLegacyFlagsEnterpriseZoneQuota {
   /** Maximum number of Enterprise zones allowed. */
   maximum?: number | null | undefined;
 }
-/** Legacy account flags. */
-export interface CreateAccountResponseLegacyFlags {
+export interface CreateResponseLegacyFlags {
   /** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-  enterpriseZoneQuota?: CreateAccountResponseLegacyFlagsEnterpriseZoneQuota | null | undefined;
+  enterpriseZoneQuota?: CreateResponseLegacyFlagsEnterpriseZoneQuota | null | undefined;
 }
-/** Parent container details */
-export interface CreateAccountResponseManagedBy {
+export interface CreateResponseManagedBy {
   /** ID of the parent Organization, if one exists */
   parentOrgId?: string | null | undefined;
   /** Name of the parent Organization, if one exists */
@@ -423,34 +418,34 @@ export interface CreateAccountResponseManagedBy {
   /** Indicates whether the parent Organization hierarchy should be displayed */
   shouldDisplayParentOrgs?: boolean | null | undefined;
 }
-/** Account settings */
-export interface CreateAccountResponseSettings {
+export interface CreateResponseSettings {
   /** Sets an abuse contact email to notify for abuse reports. */
   abuseContactEmail?: string | null | undefined;
   /** Indicates whether membership in this account requires that Two-Factor Authentication is enabled */
   enforceTwofactor?: boolean | null | undefined;
 }
-export type CreateAccountResponseType = "standard" | "enterprise";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAccountResponse {
-  /** Timestamp for the creation of the account */
-  createdOn?: string | null | undefined;
+  /** Identifier */
   id: string;
-  /** Legacy account flags. */
-  legacyFlags?: CreateAccountResponseLegacyFlags | null | undefined;
-  /** Parent container details */
-  managedBy?: CreateAccountResponseManagedBy | null | undefined;
   /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
   name: string;
+  type: CreateResponseType;
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Legacy account flags. */
+  legacyFlags?: CreateResponseLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: CreateResponseManagedBy | null | undefined;
   /** Account settings */
-  settings?: CreateAccountResponseSettings | null | undefined;
-  type: CreateAccountResponseType;
+  settings?: CreateResponseSettings | null | undefined;
 }
 export interface CreateAccountOrganizationRequest {
-  /** The ID of the account to move. */
   accountId: string;
   /** The ID of the organization to move the account into. */
   destinationOrganizationId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAccountOrganizationResponse {
   accountId: string;
   destinationOrganizationId: string;
@@ -461,47 +456,47 @@ export interface CreateClientSecretRequest {
   /** Identifier */
   accountId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateClientSecretResponse {
   /** The Stripe client secret for frontend payment confirmation. */
   clientSecret?: string | Redacted.Redacted<string> | null | undefined;
 }
-/** Array of roles associated with this member. */
-export type CreateMemberRequestRolesList = Array<string>;
-/** Status of the member invitation. If not provided during creation, defaults to 'pending'. Changing from 'accepted' back to 'pending' will trigger a replacement of the member resource in Terraform. */
-export type CreateMemberRequestStatus = "accepted" | "pending";
-/** Allow or deny operations against the resources. */
-export type IamAccess = "allow" | "deny";
-/** A group of permissions. */
-export interface IamMemberPermissionGroup {
+export type MembersCreateRequestRolesList = Array<string>;
+export type MembersCreateRequestStatus = "accepted" | "pending";
+export type MembersCreateRequestPoliciesItemAccess = "allow" | "deny";
+export interface MembersCreateRequestPoliciesItemPermissionGroupsItem {
   /** Identifier of the group. */
   id: string;
 }
-/** A set of permission groups that are specified to the policy. */
-export type IamMemberPermissionGroups = Array<IamMemberPermissionGroup>;
-/** A group of scoped resources. */
-export type IamMemberResourceGroup = IamMemberPermissionGroup;
-/** A list of resource groups that the policy applies to. */
-export type IamMemberResourceGroups = Array<IamMemberPermissionGroup>;
-export interface IamCreateMemberPolicyInput {
-  access: IamAccess | (string & {});
-  permissionGroups: IamMemberPermissionGroups;
-  resourceGroups: IamMemberResourceGroups;
+export type MembersCreateRequestPoliciesItemPermissionGroupsList =
+  Array<MembersCreateRequestPoliciesItemPermissionGroupsItem>;
+export type MembersCreateRequestPoliciesItemResourceGroupsItem =
+  MembersCreateRequestPoliciesItemPermissionGroupsItem;
+export type MembersCreateRequestPoliciesItemResourceGroupsList =
+  Array<MembersCreateRequestPoliciesItemPermissionGroupsItem>;
+export interface MembersCreateRequestPoliciesItem {
+  /** Allow or deny operations against the resources. */
+  access: MembersCreateRequestPoliciesItemAccess | (string & {});
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: MembersCreateRequestPoliciesItemPermissionGroupsList;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups: MembersCreateRequestPoliciesItemResourceGroupsList;
 }
-/** Array of policies associated with this member. */
-export type CreateMemberRequestPoliciesList = Array<IamCreateMemberPolicyInput>;
+export type MembersCreateRequestPoliciesList = Array<MembersCreateRequestPoliciesItem>;
 export interface CreateMemberRequest {
   /** Account identifier tag. */
   accountId: string;
-  email?: string | undefined;
+  /** The contact email address of the user. */
+  email: string;
   /** Array of roles associated with this member. */
-  roles?: CreateMemberRequestRolesList | undefined;
+  roles?: MembersCreateRequestRolesList | undefined;
   /** Status of the member invitation. If not provided during creation, defaults to 'pending'. Changing from 'accepted' back to 'pending' will trigger a replacement of the member resource in Terraform. */
-  status?: CreateMemberRequestStatus | (string & {}) | undefined;
+  status?: MembersCreateRequestStatus | (string & {}) | undefined;
   /** Array of policies associated with this member. */
-  policies?: CreateMemberRequestPoliciesList | undefined;
+  policies?: MembersCreateRequestPoliciesList | undefined;
 }
-/** Attributes associated to the permission group. */
-export interface IamPermissionGroupMeta {
+export type MembersCreateResponsePoliciesItemAccess = "allow" | "deny";
+export interface MembersCreateResponsePoliciesItemPermissionGroupsItemMeta {
   /** A category used to group permission groups. */
   category?: string | null | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -519,104 +514,132 @@ export interface IamPermissionGroupMeta {
   /** Indicates the permission group's availability or visibility. */
   visibility?: string | null | undefined;
 }
-/** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroup {
+export interface MembersCreateResponsePoliciesItemPermissionGroupsItem {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupMeta | null | undefined;
+  meta?: MembersCreateResponsePoliciesItemPermissionGroupsItemMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
-/** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroups = Array<IamPermissionGroup>;
-/** Attributes associated to the resource group. */
-export interface IamResourceGroupMeta {
+export type MembersCreateResponsePoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export interface MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem {
+  /** This is a combination of pre-defined resource name and identifier (like Zone ID etc.) */
+  key: string;
+}
+export type MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem>;
+export interface MembersCreateResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export interface MembersCreateResponsePoliciesItemResourceGroupsItemMeta {
   key?: string | null | undefined;
   value?: string | null | undefined;
 }
-/** A scope object represents any resource that can have actions applied against invite. */
-export interface IamScopeObject {
-  key: string;
-}
-/** A list of scope objects for additional context. */
-export type IamScopeObjectsList = Array<IamScopeObject>;
-/** A scope is a combination of scope objects which provides additional context. */
-export interface IamScope {
-  key: string;
-  /** A list of scope objects for additional context. */
-  objects: IamScopeObjectsList;
-}
-/** A group of scoped resources. */
-export interface IamResourceGroup {
+export interface MembersCreateResponsePoliciesItemResourceGroupsItem {
   /** Identifier of the resource group. */
   id: string;
+  /** The scope associated to the resource group */
+  scope: MembersCreateResponsePoliciesItemResourceGroupsItemScope;
   /** Attributes associated to the resource group. */
-  meta?: IamResourceGroupMeta | null | undefined;
+  meta?: MembersCreateResponsePoliciesItemResourceGroupsItemMeta | null | undefined;
   /** Name of the resource group. */
   name?: string | null | undefined;
-  /** The scope associated to the resource group */
-  scope: IamScope;
 }
-/** A list of resource groups that the policy applies to. */
-export type IamResourceGroups = Array<IamResourceGroup>;
-export interface IamListMemberPolicy {
-  access?: IamAccess | null | undefined;
+export type MembersCreateResponsePoliciesItemResourceGroupsList =
+  Array<MembersCreateResponsePoliciesItemResourceGroupsItem>;
+export interface MembersCreateResponsePoliciesItem {
+  /** Policy identifier. */
   id?: string | null | undefined;
-  permissionGroups?: IamPermissionGroups | null | undefined;
-  resourceGroups?: IamResourceGroups | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: MembersCreateResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: MembersCreateResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: MembersCreateResponsePoliciesItemResourceGroupsList | null | undefined;
 }
-/** Access policy for the membership */
-export type CreateMemberResponsePoliciesList = Array<IamListMemberPolicy>;
-export interface IamGrants {
+export type MembersCreateResponsePoliciesList = Array<MembersCreateResponsePoliciesItem>;
+export interface MembersCreateResponseRolesItemPermissionsAnalytics {
   read?: boolean | null | undefined;
   write?: boolean | null | undefined;
 }
-export interface IamRolePermissions {
-  analytics?: IamGrants | null | undefined;
-  billing?: IamGrants | null | undefined;
-  cachePurge?: IamGrants | null | undefined;
-  dns?: IamGrants | null | undefined;
-  dnsRecords?: IamGrants | null | undefined;
-  lb?: IamGrants | null | undefined;
-  logs?: IamGrants | null | undefined;
-  organization?: IamGrants | null | undefined;
-  ssl?: IamGrants | null | undefined;
-  waf?: IamGrants | null | undefined;
-  zoneSettings?: IamGrants | null | undefined;
-  zones?: IamGrants | null | undefined;
+export type MembersCreateResponseRolesItemPermissionsBilling =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsCachePurge =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsDns =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsDnsRecords =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsLb =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsLogs =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsOrganization =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsSsl =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsWaf =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsZoneSettings =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersCreateResponseRolesItemPermissionsZones =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export interface MembersCreateResponseRolesItemPermissions {
+  analytics?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  billing?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  cachePurge?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  dns?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  dnsRecords?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  lb?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  logs?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  organization?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  ssl?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  waf?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  zoneSettings?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
+  zones?: MembersCreateResponseRolesItemPermissionsAnalytics | null | undefined;
 }
-export interface IamRole {
+export interface MembersCreateResponseRolesItem {
+  /** Role identifier tag. */
+  id: string;
   /** Description of role's permissions. */
   description: string;
-  id: string;
   /** Role name. */
   name: string;
-  permissions: IamRolePermissions;
+  permissions: MembersCreateResponseRolesItemPermissions;
 }
-/** Roles assigned to this Member. */
-export type CreateMemberResponseRolesList = Array<IamRole>;
-/** A member's status in the account. */
-export type CreateMemberResponseStatus = "accepted" | "pending";
-/** Details of the user associated to the membership. */
-export interface CreateMemberResponseUser {
+export type MembersCreateResponseRolesList = Array<MembersCreateResponseRolesItem>;
+export type MembersCreateResponseStatus = "accepted" | "pending";
+export interface MembersCreateResponseUser {
+  /** The contact email address of the user. */
   email: string;
-  firstName?: string | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
+  /** User's first name */
+  firstName?: string | null | undefined;
+  /** User's last name */
   lastName?: string | null | undefined;
+  /** Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication. */
   twoFactorAuthenticationEnabled?: boolean | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateMemberResponse {
-  email?: string | null | undefined;
+  /** Membership identifier tag. */
   id?: string | null | undefined;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
   /** Access policy for the membership */
-  policies?: CreateMemberResponsePoliciesList | null | undefined;
+  policies?: MembersCreateResponsePoliciesList | null | undefined;
   /** Roles assigned to this Member. */
-  roles?: CreateMemberResponseRolesList | null | undefined;
+  roles?: MembersCreateResponseRolesList | null | undefined;
   /** A member's status in the account. */
-  status?: CreateMemberResponseStatus | null | undefined;
+  status?: MembersCreateResponseStatus | null | undefined;
   /** Details of the user associated to the membership. */
-  user?: CreateMemberResponseUser | null | undefined;
+  user?: MembersCreateResponseUser | null | undefined;
 }
 export interface CreatePayBadDebtRequest {
   /** Identifier */
@@ -639,11 +662,11 @@ export interface CreatePayInvoiceRequest {
   /** Whether to validate the payment method before processing. */
   validatePaymentMethod?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreatePayInvoiceResponse {
   /** The Stripe client secret for frontend payment confirmation. */
   clientSecret?: string | Redacted.Redacted<string> | null | undefined;
 }
-/** The payment method type. */
 export type CreatePaymentMethodRequestType =
   | "CREDIT_CARD"
   | "PAYPAL"
@@ -699,7 +722,6 @@ export interface CreatePaymentMethodRequest {
   /** Billing zip code. */
   zipcode?: string | undefined;
 }
-/** The payment method type. */
 export type CreatePaymentMethodResponseType =
   | "CREDIT_CARD"
   | "PAYPAL"
@@ -707,7 +729,10 @@ export type CreatePaymentMethodResponseType =
   | "SEPA_DEBIT"
   | "LINK"
   | "ACH_DIRECT_DEBIT";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreatePaymentMethodResponse {
+  /** Payment method identifier. */
+  id?: string | null | undefined;
   /** Billing address line 1. */
   address?: string | null | undefined;
   /** Billing address line 2. */
@@ -730,12 +755,12 @@ export interface CreatePaymentMethodResponse {
   country?: string | null | undefined;
   /** Whether this is the default payment method. */
   default?: boolean | null | undefined;
+  /** Device data for fraud prevention. */
+  deviceData?: string | null | undefined;
   /** Card expiration date. */
   expirationDate?: string | null | undefined;
   /** Billing first name. */
   firstName?: string | null | undefined;
-  /** Payment method identifier. */
-  id?: string | null | undefined;
   /** Last four digits of the card number. */
   lastFour?: string | null | undefined;
   /** Billing last name. */
@@ -746,6 +771,10 @@ export interface CreatePaymentMethodResponse {
   paymentAccountEmail?: string | null | undefined;
   /** Payment email address. */
   paymentEmail?: string | null | undefined;
+  /** The payment gateway used. */
+  paymentGateway?: string | null | undefined;
+  /** Payment nonce for tokenized payments. */
+  paymentNonce?: string | null | undefined;
   /** Billing state. */
   state?: string | null | undefined;
   /** The payment method type. */
@@ -753,41 +782,70 @@ export interface CreatePaymentMethodResponse {
   /** Billing zip code. */
   zipcode?: string | null | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export interface CreateSubscriptionRequestApp {
-  installId?: string | undefined;
+export type SubscriptionsCreateRequestFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+export type SubscriptionsCreateRequestRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsCreateForAccountRequestRatePlanId =
+  | string
+  | SubscriptionsCreateRequestRatePlanIdCase0
+  | (string & {});
+export type SubscriptionsCreateRequestRatePlanSetsList = Array<string>;
+export interface SubscriptionsCreateForAccountRequestRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsCreateForAccountRequestRatePlanId | undefined;
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsCreateRequestRatePlanSetsList | undefined;
 }
-/** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
-export type BillSubsComponentValueKind = "enum" | "sum" | "usage";
-/** A component value for a subscription. */
-export interface BillSubsComponentValue {
-  /** The default amount assigned. */
-  default?: number | null | undefined;
-  /** A human-readable version of the component name. */
-  displayName?: string | null | undefined;
-  /** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
-  kind?: BillSubsComponentValueKind | (string & {}) | null | undefined;
-  /** The name of the component value. */
-  name?: string | null | undefined;
-  /** The unit price for the component value. */
-  price?: number | null | undefined;
-  /** The amount of the component value assigned. */
-  value?: number | null | undefined;
+export interface CreateSubscriptionRequest {
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
+  accountId: string;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsCreateRequestFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsCreateForAccountRequestRatePlan | undefined;
 }
-/** Configurable component values for the subscription. */
-export type BillSubsComponentValues = Array<BillSubsComponentValue>;
-/** How often the subscription is renewed automatically. */
-export type BillSubsFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
-/** The list of sets this rate plan applies to. Returns array of strings. */
-export type BillSubsRatePlanSetsList = Array<string>;
-/** The rate plan applied to the subscription. */
-export interface BillSubsRatePlan {
+export type SubscriptionsCreateResponseFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+export type SubscriptionsCreateResponseRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsCreateForAccountResponseRatePlanId =
+  | string
+  | SubscriptionsCreateResponseRatePlanIdCase0;
+export type SubscriptionsCreateResponseRatePlanSetsList = Array<string>;
+export interface SubscriptionsCreateForAccountResponseRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsCreateForAccountResponseRatePlanId | null | undefined;
   /** The currency applied to the rate plan subscription. */
   currency?: string | null | undefined;
   /** Whether this rate plan is managed externally from Cloudflare. */
   externallyManaged?: boolean | null | undefined;
-  /** The ID of the rate plan. */
-  id?: string | null | undefined;
   /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
   isContract?: boolean | null | undefined;
   /** The full name of the rate plan. */
@@ -795,26 +853,9 @@ export interface BillSubsRatePlan {
   /** The scope that this rate plan applies to. */
   scope?: string | null | undefined;
   /** The list of sets this rate plan applies to. Returns array of strings. */
-  sets?: BillSubsRatePlanSetsList | null | undefined;
+  sets?: SubscriptionsCreateResponseRatePlanSetsList | null | undefined;
 }
-/** A simple zone object. May have null properties if not a zone subscription. */
-export interface BillSubsZoneInput {}
-export interface CreateSubscriptionRequest {
-  /** Identifier */
-  accountId: string;
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
-}
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export interface CreateSubscriptionResponseApp {
-  installId?: string | null | undefined;
-}
-/** The state that the subscription is in. */
-export type BillSubsState =
+export type SubscriptionsCreateResponseState =
   | "Trial"
   | "Provisioned"
   | "Paid"
@@ -822,39 +863,27 @@ export type BillSubsState =
   | "Cancelled"
   | "Failed"
   | "Expired";
-/** A simple zone object. May have null properties if not a zone subscription. */
-export interface BillSubsZone {
-  id?: string | null | undefined;
-  name?: string | null | undefined;
-}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSubscriptionResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
-  currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
   id?: string | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsCreateResponseFrequency | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
   price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsCreateForAccountResponseRatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsCreateResponseState | null | undefined;
 }
-/** List of IPv4/IPv6 CIDR addresses. */
-export type IamCidrList = Array<string>;
-/** Client IP restrictions. */
-export interface IamRequestIp {
-  in?: IamCidrList | null | undefined;
-  notIn?: IamCidrList | null | undefined;
-}
-export interface IamCondition {
-  requestIp?: IamRequestIp | null | undefined;
-}
-/** Allow or deny operations against the resources. */
-export type IamEffect = "allow" | "deny";
-/** Attributes associated to the permission group. */
-export interface IamPermissionGroupInputMeta {
+export type TokensCreateRequestPoliciesItemEffect = "allow" | "deny";
+export interface TokensCreateRequestPoliciesItemPermissionGroupsItemMeta {
   /** A category used to group permission groups. */
   category?: string | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -872,74 +901,140 @@ export interface IamPermissionGroupInputMeta {
   /** Indicates the permission group's availability or visibility. */
   visibility?: string | undefined;
 }
-/** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroupInput {
+export interface TokensCreateRequestPoliciesItemPermissionGroupsItem {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupInputMeta | undefined;
+  meta?: TokensCreateRequestPoliciesItemPermissionGroupsItemMeta | undefined;
+  /** Name of the permission group. */
+  name?: string | undefined;
 }
-/** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroupsInput = Array<IamPermissionGroupInput>;
-/** Map of simple string resource permissions */
-export type IamResourcesTypeObjectString = { [key: string]: string | undefined };
-/** Nested permission object */
-export type IamResourcesTypeObjectNestedValueMap = { [key: string]: string | undefined };
-/** Map of nested resource permissions */
-export type IamResourcesTypeObjectNested = {
-  [key: string]: IamResourcesTypeObjectNestedValueMap | undefined;
+export type TokensCreateRequestPoliciesItemPermissionGroupsList =
+  Array<TokensCreateRequestPoliciesItemPermissionGroupsItem>;
+export type TokensCreateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
+  [key: string]: string | undefined;
 };
-/** A list of resource names that the policy applies to. */
-export type IamResources = IamResourcesTypeObjectString | IamResourcesTypeObjectNested;
-export interface IamPolicyWithPermissionGroupsAndResourcesInput {
-  effect: IamEffect | (string & {});
-  permissionGroups: IamPermissionGroupsInput;
-  resources: IamResources;
+export type TokensCreateRequestPoliciesItemResourcesValue =
+  | string
+  | TokensCreateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
+export type TokensCreateRequestPoliciesItemResourcesMap = {
+  [key: string]: TokensCreateRequestPoliciesItemResourcesValue | undefined;
+};
+export interface TokensCreateRequestPoliciesItem {
+  /** Allow or deny operations against the resources. */
+  effect: TokensCreateRequestPoliciesItemEffect | (string & {});
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: TokensCreateRequestPoliciesItemPermissionGroupsList;
+  /** A list of resource names that the policy applies to. */
+  resources: TokensCreateRequestPoliciesItemResourcesMap;
 }
-/** List of access policies assigned to the token. */
-export type IamTokenPoliciesInput = Array<IamPolicyWithPermissionGroupsAndResourcesInput>;
+export type TokensCreateRequestPoliciesList = Array<TokensCreateRequestPoliciesItem>;
+export type TokensCreateRequestConditionRequestIpInList = Array<string>;
+export type TokensCreateRequestConditionRequestIpNotInList = Array<string>;
+export interface TokensCreateRequestConditionRequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: TokensCreateRequestConditionRequestIpInList | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: TokensCreateRequestConditionRequestIpNotInList | undefined;
+}
+export interface TokensCreateRequestCondition {
+  /** Client IP restrictions. */
+  requestIp?: TokensCreateRequestConditionRequestIp | undefined;
+}
 export interface CreateTokenRequest {
   /** Account identifier tag. */
   accountId: string;
-  condition?: IamCondition | undefined;
-  expiresOn?: string | undefined;
+  /** Token name. */
   name: string;
+  /** List of access policies assigned to the token. */
+  policies: TokensCreateRequestPoliciesList;
+  condition?: TokensCreateRequestCondition | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | undefined;
-  policies: IamTokenPoliciesInput;
 }
-export interface IamPolicyWithPermissionGroupsAndResources {
-  effect: IamEffect;
+export type TokensCreateResponseConditionRequestIpInList = Array<string>;
+export type TokensCreateResponseConditionRequestIpNotInList = Array<string>;
+export interface TokensCreateResponseConditionRequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: TokensCreateResponseConditionRequestIpInList | null | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: TokensCreateResponseConditionRequestIpNotInList | null | undefined;
+}
+export interface TokensCreateResponseCondition {
+  /** Client IP restrictions. */
+  requestIp?: TokensCreateResponseConditionRequestIp | null | undefined;
+}
+export type TokensCreateResponsePoliciesItemEffect = "allow" | "deny";
+export type TokensCreateResponsePoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type TokensCreateResponsePoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type TokensCreateResponsePoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type TokensCreateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
+  [key: string]: string | undefined;
+};
+export type TokensCreateResponsePoliciesItemResourcesValue =
+  | string
+  | TokensCreateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
+export type TokensCreateResponsePoliciesItemResourcesMap = {
+  [key: string]: TokensCreateResponsePoliciesItemResourcesValue | undefined;
+};
+export interface TokensCreateResponsePoliciesItem {
+  /** Policy identifier. */
   id: string;
-  permissionGroups: IamPermissionGroups;
-  resources: IamResources;
+  /** Allow or deny operations against the resources. */
+  effect: TokensCreateResponsePoliciesItemEffect;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: TokensCreateResponsePoliciesItemPermissionGroupsList;
+  /** A list of resource names that the policy applies to. */
+  resources: TokensCreateResponsePoliciesItemResourcesMap;
 }
-/** List of access policies assigned to the token. */
-export type IamTokenPolicies = Array<IamPolicyWithPermissionGroupsAndResources>;
-/** Status of the token. */
-export type IamTokenStatus = "active" | "disabled" | "expired";
+export type TokensCreateResponsePoliciesList = Array<TokensCreateResponsePoliciesItem>;
+export type TokensCreateResponseStatus = "active" | "disabled" | "expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateTokenResponse {
-  condition?: IamCondition | null | undefined;
-  creatorEmailAtCreation?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
   id?: string | null | undefined;
+  condition?: TokensCreateResponseCondition | null | undefined;
+  /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
+  creatorEmailAtCreation?: string | null | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | null | undefined;
+  /** The time on which the token was created. */
   issuedOn?: string | null | undefined;
+  /** Last time the token was used. */
   lastUsedOn?: string | null | undefined;
+  /** Last time the token was modified. */
   modifiedOn?: string | null | undefined;
+  /** Token name. */
   name?: string | null | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
-  policies?: IamTokenPolicies | null | undefined;
+  /** List of access policies assigned to the token. */
+  policies?: TokensCreateResponsePoliciesList | null | undefined;
+  /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
   provisionerId?: string | null | undefined;
+  /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
   provisionerType?: string | null | undefined;
-  status?: IamTokenStatus | null | undefined;
+  /** Status of the token. */
+  status?: TokensCreateResponseStatus | null | undefined;
+  /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
   tokenPrefix?: string | null | undefined;
+  /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
+  /** The token value. */
   value?: string | Redacted.Redacted<string> | null | undefined;
 }
 export interface DeleteAccountRequest {
   /** The account ID of the account to be deleted */
   accountId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteAccountResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteMemberRequest {
@@ -948,24 +1043,27 @@ export interface DeleteMemberRequest {
   /** Membership identifier tag. */
   memberId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteMemberResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeletePaymentMethodRequest {
   /** Identifier */
   accountId: string;
-  /** Payment method identifier. */
+  /** Identifier */
   paymentMethodId: string;
 }
-export type DeletePaymentMethodResponseBody = unknown | string;
-export type DeletePaymentMethodResponse = DeletePaymentMethodResponseBody;
+export type DeletePaymentMethodResponse = unknown;
 export interface DeleteSubscriptionRequest {
   /** Identifier */
   accountId: string;
   /** Subscription identifier tag. */
   subscriptionIdentifier: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSubscriptionResponse {
+  /** Subscription identifier tag. */
   subscriptionId?: string | null | undefined;
 }
 export interface DeleteTokenRequest {
@@ -974,75 +1072,48 @@ export interface DeleteTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteTokenResponse {
+  /** Identifier */
   id: string;
 }
-export interface DeleteTransformationsWorkerRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Worker script. */
-  scriptName: string;
-}
-export type DeleteTransformationsWorkerResponse = unknown | null;
 export interface EditInvoiceRequest {
   /** Identifier */
   accountId: string;
   /** Whether to enable or disable PDF invoice generation. */
   toggle?: boolean | undefined;
 }
-export type EditInvoiceResponseBody = unknown | string;
-export type EditInvoiceResponse = EditInvoiceResponseBody;
-/** Enables Unique Transformations billing for the account. Note: once enabled, this setting cannot be set back to "off". */
-export type SpeedUtBillingValue = "on";
-export interface EditUtBillingRequest {
-  /** Identifier. */
-  accountId: string;
-  value: SpeedUtBillingValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditUtBillingResponseValue = "on" | "off";
-export interface EditUtBillingResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditUtBillingResponseValue | null | undefined;
-}
+export type EditInvoiceResponse = unknown;
 export interface GetAccountRequest {
   /** Account identifier tag. */
   accountId: string;
 }
-/** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-export type GetAccountResponseLegacyFlagsEnterpriseZoneQuota =
-  CreateAccountResponseLegacyFlagsEnterpriseZoneQuota;
-/** Legacy account flags. */
-export type GetAccountResponseLegacyFlags = CreateAccountResponseLegacyFlags;
-/** Parent container details */
-export type GetAccountResponseManagedBy = CreateAccountResponseManagedBy;
-/** Account settings */
-export type GetAccountResponseSettings = CreateAccountResponseSettings;
-export type GetAccountResponseType = "standard" | "enterprise";
+export type GetResponseType = "standard" | "enterprise";
+export type GetResponseLegacyFlagsEnterpriseZoneQuota =
+  CreateResponseLegacyFlagsEnterpriseZoneQuota;
+export type GetResponseLegacyFlags = CreateResponseLegacyFlags;
+export type GetResponseManagedBy = CreateResponseManagedBy;
+export type GetResponseSettings = CreateResponseSettings;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAccountResponse {
-  /** Timestamp for the creation of the account */
-  createdOn?: string | null | undefined;
+  /** Identifier */
   id: string;
-  /** Legacy account flags. */
-  legacyFlags?: CreateAccountResponseLegacyFlags | null | undefined;
-  /** Parent container details */
-  managedBy?: CreateAccountResponseManagedBy | null | undefined;
   /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
   name: string;
+  type: GetResponseType;
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Legacy account flags. */
+  legacyFlags?: CreateResponseLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: CreateResponseManagedBy | null | undefined;
   /** Account settings */
-  settings?: CreateAccountResponseSettings | null | undefined;
-  type: GetAccountResponseType;
+  settings?: CreateResponseSettings | null | undefined;
 }
 export interface GetAccountProfileRequest {
-  /** The ID of the account whose business profile to retrieve. */
   accountId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAccountProfileResponse {
   businessAddress: string;
   businessEmail: string;
@@ -1056,33 +1127,98 @@ export interface GetMemberRequest {
   /** Membership identifier tag. */
   memberId: string;
 }
-/** Access policy for the membership */
-export type GetMemberResponsePoliciesList = Array<IamListMemberPolicy>;
-/** Roles assigned to this Member. */
-export type GetMemberResponseRolesList = Array<IamRole>;
-/** A member's status in the account. */
-export type GetMemberResponseStatus = "accepted" | "pending";
-/** Details of the user associated to the membership. */
-export type GetMemberResponseUser = CreateMemberResponseUser;
-export interface GetMemberResponse {
-  email?: string | null | undefined;
+export type MembersGetResponsePoliciesItemAccess = "allow" | "deny";
+export type MembersGetResponsePoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type MembersGetResponsePoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type MembersGetResponsePoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type MembersGetResponsePoliciesItemResourceGroupsItemScopeObjectsItem =
+  MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem;
+export type MembersGetResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem>;
+export interface MembersGetResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: MembersGetResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type MembersGetResponsePoliciesItemResourceGroupsItemMeta =
+  MembersCreateResponsePoliciesItemResourceGroupsItemMeta;
+export interface MembersGetResponsePoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: MembersGetResponsePoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: MembersCreateResponsePoliciesItemResourceGroupsItemMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type MembersGetResponsePoliciesItemResourceGroupsList =
+  Array<MembersGetResponsePoliciesItemResourceGroupsItem>;
+export interface MembersGetResponsePoliciesItem {
+  /** Policy identifier. */
   id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: MembersGetResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: MembersGetResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: MembersGetResponsePoliciesItemResourceGroupsList | null | undefined;
+}
+export type MembersGetResponsePoliciesList = Array<MembersGetResponsePoliciesItem>;
+export type MembersGetResponseRolesItemPermissionsAnalytics =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsBilling =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsCachePurge =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsDns =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsDnsRecords =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsLb =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsLogs =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsOrganization =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsSsl =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsWaf =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsZoneSettings =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissionsZones =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersGetResponseRolesItemPermissions = MembersCreateResponseRolesItemPermissions;
+export type MembersGetResponseRolesItem = MembersCreateResponseRolesItem;
+export type MembersGetResponseRolesList = Array<MembersCreateResponseRolesItem>;
+export type MembersGetResponseStatus = "accepted" | "pending";
+export type MembersGetResponseUser = MembersCreateResponseUser;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetMemberResponse {
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
   /** Access policy for the membership */
-  policies?: GetMemberResponsePoliciesList | null | undefined;
+  policies?: MembersGetResponsePoliciesList | null | undefined;
   /** Roles assigned to this Member. */
-  roles?: GetMemberResponseRolesList | null | undefined;
+  roles?: MembersGetResponseRolesList | null | undefined;
   /** A member's status in the account. */
-  status?: GetMemberResponseStatus | null | undefined;
+  status?: MembersGetResponseStatus | null | undefined;
   /** Details of the user associated to the membership. */
-  user?: CreateMemberResponseUser | null | undefined;
+  user?: MembersCreateResponseUser | null | undefined;
 }
 export interface GetPaymentMethodRequest {
   /** Identifier */
   accountId: string;
-  /** Payment method identifier. */
+  /** Identifier */
   paymentMethodId: string;
 }
-/** The payment method type. */
 export type GetPaymentMethodResponseType =
   | "CREDIT_CARD"
   | "PAYPAL"
@@ -1090,7 +1226,10 @@ export type GetPaymentMethodResponseType =
   | "SEPA_DEBIT"
   | "LINK"
   | "ACH_DIRECT_DEBIT";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPaymentMethodResponse {
+  /** Payment method identifier. */
+  id?: string | null | undefined;
   /** Billing address line 1. */
   address?: string | null | undefined;
   /** Billing address line 2. */
@@ -1113,12 +1252,12 @@ export interface GetPaymentMethodResponse {
   country?: string | null | undefined;
   /** Whether this is the default payment method. */
   default?: boolean | null | undefined;
+  /** Device data for fraud prevention. */
+  deviceData?: string | null | undefined;
   /** Card expiration date. */
   expirationDate?: string | null | undefined;
   /** Billing first name. */
   firstName?: string | null | undefined;
-  /** Payment method identifier. */
-  id?: string | null | undefined;
   /** Last four digits of the card number. */
   lastFour?: string | null | undefined;
   /** Billing last name. */
@@ -1129,6 +1268,10 @@ export interface GetPaymentMethodResponse {
   paymentAccountEmail?: string | null | undefined;
   /** Payment email address. */
   paymentEmail?: string | null | undefined;
+  /** The payment gateway used. */
+  paymentGateway?: string | null | undefined;
+  /** Payment nonce for tokenized payments. */
+  paymentNonce?: string | null | undefined;
   /** Billing state. */
   state?: string | null | undefined;
   /** The payment method type. */
@@ -1142,61 +1285,123 @@ export interface GetRoleRequest {
   /** Role identifier tag. */
   roleId: string;
 }
-export type GetRoleResponsePermissions = IamRolePermissions;
+export type RolesGetResponsePermissionsAnalytics =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsBilling = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsCachePurge =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsDns = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsDnsRecords =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsLb = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsLogs = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsOrganization =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsSsl = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsWaf = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsZoneSettings =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissionsZones = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesGetResponsePermissions = MembersCreateResponseRolesItemPermissions;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRoleResponse {
+  /** Role identifier tag. */
+  id: string;
   /** Description of role's permissions. */
   description: string;
-  id: string;
   /** Role name. */
   name: string;
-  permissions: IamRolePermissions;
+  permissions: MembersCreateResponseRolesItemPermissions;
 }
 export interface GetSpeedSettingsTransformationRequest {
   /** Identifier. */
   accountId: string;
 }
-/** A configuration item for a specific zone and feature. */
-export interface SpeedZoneConfigItem {
+export interface GetSpeedSettingsTransformationResultItem {
+  /** Feature identifier. */
+  id?: string | null | undefined;
   /** Zone tag identifier. */
   cfZoneTag?: string | null | undefined;
   /** Whether this setting can be modified. */
   editable?: boolean | null | undefined;
-  /** Feature identifier. */
-  id?: string | null | undefined;
   /** When this setting was last modified. */
   modifiedOn?: string | null | undefined;
   /** Current value of the feature setting. */
   value?: string | null | undefined;
 }
-export type GetSpeedSettingsTransformationResponseBodyList = Array<SpeedZoneConfigItem>;
-export type GetSpeedSettingsTransformationResponse = GetSpeedSettingsTransformationResponseBodyList;
+export type GetSpeedSettingsTransformationResultList =
+  Array<GetSpeedSettingsTransformationResultItem>;
+export type GetSpeedSettingsTransformationResponse = GetSpeedSettingsTransformationResultList;
 export interface GetSubscriptionRequest {
-  /** Identifier */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of items per page. */
   perPage?: number | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type BillSubsSubscriptionV2App = CreateSubscriptionResponseApp;
-export interface BillSubsSubscriptionV2 {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
+export type SubscriptionsGetResultItemFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+export type SubscriptionsGetResultItemRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsGetForAccountResultItemRatePlanId =
+  | string
+  | SubscriptionsGetResultItemRatePlanIdCase0;
+export type SubscriptionsGetResultItemRatePlanSetsList = Array<string>;
+export interface SubscriptionsGetForAccountResultItemRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsGetForAccountResultItemRatePlanId | null | undefined;
+  /** The currency applied to the rate plan subscription. */
   currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
-  id?: string | null | undefined;
-  price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsGetResultItemRatePlanSetsList | null | undefined;
 }
-export type GetSubscriptionResponseBodyList = Array<BillSubsSubscriptionV2>;
+export type SubscriptionsGetResultItemState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+export interface SubscriptionsGetForAccountResultItem {
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsGetResultItemFrequency | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsGetForAccountResultItemRatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsGetResultItemState | null | undefined;
+}
+export type SubscriptionsGetForAccountResultList = Array<SubscriptionsGetForAccountResultItem>;
 export interface GetSubscriptionResponse {
-  result: GetSubscriptionResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SubscriptionsGetForAccountResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1206,360 +1411,400 @@ export interface GetTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
 }
+export type TokensGetResponseConditionRequestIpInList = Array<string>;
+export type TokensGetResponseConditionRequestIpNotInList = Array<string>;
+export interface TokensGetResponseConditionRequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: TokensGetResponseConditionRequestIpInList | null | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: TokensGetResponseConditionRequestIpNotInList | null | undefined;
+}
+export interface TokensGetResponseCondition {
+  /** Client IP restrictions. */
+  requestIp?: TokensGetResponseConditionRequestIp | null | undefined;
+}
+export type TokensGetResponsePoliciesItemEffect = "allow" | "deny";
+export type TokensGetResponsePoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type TokensGetResponsePoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type TokensGetResponsePoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type TokensGetResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
+  [key: string]: string | undefined;
+};
+export type TokensGetResponsePoliciesItemResourcesValue =
+  | string
+  | TokensGetResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
+export type TokensGetResponsePoliciesItemResourcesMap = {
+  [key: string]: TokensGetResponsePoliciesItemResourcesValue | undefined;
+};
+export interface TokensGetResponsePoliciesItem {
+  /** Policy identifier. */
+  id: string;
+  /** Allow or deny operations against the resources. */
+  effect: TokensGetResponsePoliciesItemEffect;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: TokensGetResponsePoliciesItemPermissionGroupsList;
+  /** A list of resource names that the policy applies to. */
+  resources: TokensGetResponsePoliciesItemResourcesMap;
+}
+export type TokensGetResponsePoliciesList = Array<TokensGetResponsePoliciesItem>;
+export type TokensGetResponseStatus = "active" | "disabled" | "expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetTokenResponse {
-  condition?: IamCondition | null | undefined;
-  creatorEmailAtCreation?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
   id?: string | null | undefined;
+  condition?: TokensGetResponseCondition | null | undefined;
+  /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
+  creatorEmailAtCreation?: string | null | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | null | undefined;
+  /** The time on which the token was created. */
   issuedOn?: string | null | undefined;
+  /** Last time the token was used. */
   lastUsedOn?: string | null | undefined;
+  /** Last time the token was modified. */
   modifiedOn?: string | null | undefined;
+  /** Token name. */
   name?: string | null | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
-  policies?: IamTokenPolicies | null | undefined;
+  /** List of access policies assigned to the token. */
+  policies?: TokensGetResponsePoliciesList | null | undefined;
+  /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
   provisionerId?: string | null | undefined;
+  /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
   provisionerType?: string | null | undefined;
-  status?: IamTokenStatus | null | undefined;
+  /** Status of the token. */
+  status?: TokensGetResponseStatus | null | undefined;
+  /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
   tokenPrefix?: string | null | undefined;
+  /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
 }
-export interface GetTransformationsWorkerRequest {
-  /** Identifier. */
+export interface GetTokenPermissionGroupRequest {
+  /** Account identifier tag. */
   accountId: string;
-  /** Name of the Worker script. */
-  scriptName: string;
+  /** Filter by the name of the permission group. The value must be URL-encoded. */
+  name?: string | undefined;
+  /** Filter by the scope of the permission group. The value must be URL-encoded. */
+  scope?: string | undefined;
 }
-/** Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`, `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. To allow any origin, set a single `*` entry. Ignored when `enabled` is `false`. */
-export type SpeedWorkerTransformationsAllowedOrigins = Array<string>;
-export interface GetTransformationsWorkerResponse {
-  allowedOrigins?: SpeedWorkerTransformationsAllowedOrigins | null | undefined;
-  enabled: boolean;
-  /** Name of the Worker script the setting applies to. */
-  id: string;
-}
-export interface GetUtBillingRequest {
-  /** Identifier. */
-  accountId: string;
-}
-/** Current value of the zone setting. */
-export type GetUtBillingResponseValue = "on" | "off";
-export interface GetUtBillingResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
+export type TokensPermissionGroupsGetResultItemCategory =
+  | "developer_platform"
+  | "ai_and_machine_learning"
+  | "dns_and_zones"
+  | "app_security"
+  | "rules_and_configuration"
+  | "cloudflare_one_and_zero_trust"
+  | "analytics_and_logs"
+  | "network_services"
+  | "media"
+  | "email_and_messaging"
+  | "cache_and_performance"
+  | "account_and_billing"
+  | "other";
+export type TokensPermissionGroupsGetResultItemScopesItem =
+  | "com.cloudflare.api.account"
+  | "com.cloudflare.api.account.zone"
+  | "com.cloudflare.api.user"
+  | "com.cloudflare.edge.r2.bucket";
+export type TokensPermissionGroupsGetResultItemScopesList =
+  Array<TokensPermissionGroupsGetResultItemScopesItem>;
+export interface TokensPermissionGroupsGetResultItem {
+  /** Public ID. */
   id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: GetUtBillingResponseValue | null | undefined;
+  /** Product category that this permission group belongs to. */
+  category?: TokensPermissionGroupsGetResultItemCategory | null | undefined;
+  /** Whether the caller can select this permission group when creating a token. */
+  isSelectable?: boolean | null | undefined;
+  /** Permission Group Name */
+  name?: string | null | undefined;
+  /** Resources to which the Permission Group is scoped */
+  scopes?: TokensPermissionGroupsGetResultItemScopesList | null | undefined;
 }
-/** Direction to order results. */
-export type ListAccountsRequestDirection = "asc" | "desc";
+export type TokensPermissionGroupsGetResultList = Array<TokensPermissionGroupsGetResultItem>;
+export type GetTokenPermissionGroupResponse = TokensPermissionGroupsGetResultList;
+export type ListRequestDirection = "asc" | "desc";
 export interface ListAccountsRequest {
+  /** Direction to order results. */
+  direction?: ListRequestDirection | (string & {}) | undefined;
   /** Name of the account. */
   name?: string | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Direction to order results. */
-  direction?: ListAccountsRequestDirection | (string & {}) | undefined;
 }
-/** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-export type IamAccountLegacyFlagsEnterpriseZoneQuota =
-  CreateAccountResponseLegacyFlagsEnterpriseZoneQuota;
-/** Legacy account flags. */
-export type IamAccountLegacyFlags = CreateAccountResponseLegacyFlags;
-/** Parent container details */
-export type IamAccountManagedBy = CreateAccountResponseManagedBy;
-/** Account settings */
-export type IamAccountSettings = CreateAccountResponseSettings;
-export type IamAccountType = "standard" | "enterprise";
-export interface IamAccount {
-  /** Timestamp for the creation of the account */
-  createdOn?: string | null | undefined;
+export type ListResultItemType = "standard" | "enterprise";
+export type ListResultItemLegacyFlagsEnterpriseZoneQuota =
+  CreateResponseLegacyFlagsEnterpriseZoneQuota;
+export type ListResultItemLegacyFlags = CreateResponseLegacyFlags;
+export type ListResultItemManagedBy = CreateResponseManagedBy;
+export type ListResultItemSettings = CreateResponseSettings;
+export interface ListResultItem {
+  /** Identifier */
   id: string;
-  /** Legacy account flags. */
-  legacyFlags?: CreateAccountResponseLegacyFlags | null | undefined;
-  /** Parent container details */
-  managedBy?: CreateAccountResponseManagedBy | null | undefined;
   /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
   name: string;
+  type: ListResultItemType;
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Legacy account flags. */
+  legacyFlags?: CreateResponseLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: CreateResponseManagedBy | null | undefined;
   /** Account settings */
-  settings?: CreateAccountResponseSettings | null | undefined;
-  type: IamAccountType;
+  settings?: CreateResponseSettings | null | undefined;
 }
-export type ListAccountsResponseBodyList = Array<IamAccount>;
+export type ListResultList = Array<ListResultItem>;
 export interface ListAccountsResponse {
-  result: ListAccountsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListEntitlementsRequest {
-  /** Identifier of the account. */
+  /** Identifier tag. */
   accountId: string;
 }
-/** Allocation type discriminator. */
-export type EntitlementsAllocationType = "bool" | "max_count" | "enum_number" | "range" | "string";
-export type EntitlementsAllocationValueCase3List = Array<number>;
-export interface EntitlementsAllocationValueCase4 {
+export type ListEntitlementsResultItemAllocationType =
+  | "bool"
+  | "max_count"
+  | "enum_number"
+  | "range"
+  | "string";
+export type ListEntitlementsResultItemAllocationValueCase3List = Array<number>;
+export interface ListEntitlementsResultItemAllocationValueCase4 {
   max: number;
   min: number;
 }
-/** Contains the allocation value whose concrete type the `type` field determines: bool yields a boolean, max_count yields an integer, enum_number yields an array of numbers, range yields an object with `min` and `max`, and string yields a string. */
-export type EntitlementsAllocationValue =
-  | boolean
-  | number
+export type ListEntitlementsResultItemAllocationValue =
   | string
-  | EntitlementsAllocationValueCase3List
-  | EntitlementsAllocationValueCase4;
-/** Represents the allocation value for an entitlement. The shape of `value` depends on `type`: `bool` uses a boolean, `max_count` uses an integer, `enum_number` uses an array of numbers, `range` uses an object with `min` and `max` integer fields, and `string` uses a string. */
-export interface EntitlementsAllocation {
+  | number
+  | boolean
+  | ListEntitlementsResultItemAllocationValueCase3List
+  | ListEntitlementsResultItemAllocationValueCase4;
+export interface ListEntitlementsResultItemAllocation {
   /** Allocation type discriminator. */
-  type: EntitlementsAllocationType;
+  type: ListEntitlementsResultItemAllocationType;
   /** Contains the allocation value whose concrete type the `type` field determines: bool yields a boolean, max_count yields an integer, enum_number yields an array of numbers, range yields an object with `min` and `max`, and string yields a string. */
-  value: EntitlementsAllocationValue;
+  value: ListEntitlementsResultItemAllocationValue;
 }
-/** Describes a product feature associated with an entitlement. */
-export interface EntitlementsFeature {
-  /** The logical grouping (set) this feature belongs to. */
-  featureSet: string;
+export interface ListEntitlementsResultItemFeature {
   /** Numeric identifier of the feature. */
   id: number;
+  /** The logical grouping (set) this feature belongs to. */
+  featureSet: string;
   /** Unique string key for the feature. */
   key: string;
   /** Human-readable name of the feature. */
   name: string;
 }
-/** A single entitlement record for a zone or account. */
-export interface EntitlementsEntitlement {
-  allocation: EntitlementsAllocation;
+export interface ListEntitlementsResultItem {
+  /** Entitlement identifier -- equal to the feature key. */
+  id: string;
+  /** Represents the allocation value for an entitlement. The shape of `value` depends on `type`: `bool` uses a boolean, `max_count` uses an integer, `enum_number` uses an array of numbers, `range` uses an object with `min` and `max` integer fields, and `string` uses a string. */
+  allocation: ListEntitlementsResultItemAllocation;
   /** ISO 8601 timestamp (microsecond precision, no timezone offset) when the entitlement was created. Format: `YYYY-MM-DDTHH:MM:SS.ffffff`. */
   createdDate: string;
   /** ISO 8601 timestamp when the entitlement was deleted, or empty string if not deleted. */
   deletedDate: string;
   /** ISO 8601 timestamp (microsecond precision, no timezone offset) when the entitlement was last edited. */
   editedDate: string;
-  feature: EntitlementsFeature;
-  /** Entitlement identifier -- equal to the feature key. */
-  id: string;
+  /** Describes a product feature associated with an entitlement. */
+  feature: ListEntitlementsResultItemFeature;
 }
-/** List of entitlements for the requested object. */
-export type ListEntitlementsResponseBodyList = Array<EntitlementsEntitlement>;
-export type ListEntitlementsResponse = ListEntitlementsResponseBodyList;
-/** Filters audit logs by one or more predefined product categories. Each product category expands into a curated set of resource_product values and is unioned with any explicit resource_product filter. Matched case-insensitively; unknown product categories return 400. Repeatable. Use the audit log product categories endpoint to discover the available values. */
-export type ListLogAuditsRequestProductCategoryList = Array<string>;
-/** Sets sorting order. */
-export type ListLogAuditsRequestDirection = "desc" | "asc";
-/** Filters out audit logs by the account name. */
-export type ListLogAuditsRequestAccountNameNotList = Array<string>;
-export interface ListLogAuditsRequestAccountName {
+export type ListEntitlementsResultList = Array<ListEntitlementsResultItem>;
+export type ListEntitlementsResponse = ListEntitlementsResultList;
+export type LogsAuditListRequestIdNotList = Array<string>;
+export interface LogsAuditListRequestId {
+  /** Filters out audit logs by their IDs. */
+  not?: LogsAuditListRequestIdNotList | undefined;
+}
+export type LogsAuditListRequestAccountNameNotList = Array<string>;
+export interface LogsAuditListRequestAccountName {
   /** Filters out audit logs by the account name. */
-  not?: ListLogAuditsRequestAccountNameNotList | undefined;
+  not?: LogsAuditListRequestAccountNameNotList | undefined;
 }
-export type ListLogAuditsRequestActionResultNotItem = "success" | "failure";
-/** Filters out audit logs by whether the action was successful or not. */
-export type ListLogAuditsRequestActionResultNotList = Array<
-  ListLogAuditsRequestActionResultNotItem | (string & {})
+export type LogsAuditListRequestActionResultNotItem = "success" | "failure";
+export type LogsAuditListRequestActionResultNotList = Array<
+  LogsAuditListRequestActionResultNotItem | (string & {})
 >;
-export interface ListLogAuditsRequestActionResult {
+export interface LogsAuditListRequestActionResult {
   /** Filters out audit logs by whether the action was successful or not. */
-  not?: ListLogAuditsRequestActionResultNotList | undefined;
+  not?: LogsAuditListRequestActionResultNotList | undefined;
 }
-export type ListLogAuditsRequestActionTypeNotItem = "create" | "delete" | "view" | "update";
-/** Filters out audit logs by the action type. */
-export type ListLogAuditsRequestActionTypeNotList = Array<
-  ListLogAuditsRequestActionTypeNotItem | (string & {})
+export type LogsAuditListRequestActionTypeNotItem = "create" | "delete" | "view" | "update";
+export type LogsAuditListRequestActionTypeNotList = Array<
+  LogsAuditListRequestActionTypeNotItem | (string & {})
 >;
-export interface ListLogAuditsRequestActionType {
+export interface LogsAuditListRequestActionType {
   /** Filters out audit logs by the action type. */
-  not?: ListLogAuditsRequestActionTypeNotList | undefined;
+  not?: LogsAuditListRequestActionTypeNotList | undefined;
 }
-export type ListLogAuditsRequestActorContextNotItem =
+export type LogsAuditListRequestActorContextNotItem =
   | "api"
   | "api_key"
   | "api_token"
   | "dash"
   | "oauth"
   | "origin_ca_key";
-/** Filters out audit logs by the actor context. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
-export type ListLogAuditsRequestActorContextNotList = Array<
-  ListLogAuditsRequestActorContextNotItem | (string & {})
+export type LogsAuditListRequestActorContextNotList = Array<
+  LogsAuditListRequestActorContextNotItem | (string & {})
 >;
-export interface ListLogAuditsRequestActorContext {
-  /** Filters out audit logs by the actor context. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
-  not?: ListLogAuditsRequestActorContextNotList | undefined;
+export interface LogsAuditListRequestActorContext {
+  /** Filters out audit logs by the actor context. */
+  not?: LogsAuditListRequestActorContextNotList | undefined;
 }
-/** Filters out audit logs by the actor's email address. */
-export type ListLogAuditsRequestActorEmailNotList = Array<string>;
-export interface ListLogAuditsRequestActorEmail {
+export type LogsAuditListRequestActorEmailNotList = Array<string>;
+export interface LogsAuditListRequestActorEmail {
   /** Filters out audit logs by the actor's email address. */
-  not?: ListLogAuditsRequestActorEmailNotList | undefined;
+  not?: LogsAuditListRequestActorEmailNotList | undefined;
 }
-/** Filters out audit logs by the actor ID. This can be either the Account ID or User ID. */
-export type ListLogAuditsRequestActorIdNotList = Array<string>;
-export interface ListLogAuditsRequestActorId {
+export type LogsAuditListRequestActorIdNotList = Array<string>;
+export interface LogsAuditListRequestActorId {
   /** Filters out audit logs by the actor ID. This can be either the Account ID or User ID. */
-  not?: ListLogAuditsRequestActorIdNotList | undefined;
+  not?: LogsAuditListRequestActorIdNotList | undefined;
 }
-/** Filters out audit logs IP address where the action was initiated. */
-export type ListLogAuditsRequestActorIpAddressNotList = Array<string>;
-export interface ListLogAuditsRequestActorIpAddress {
+export type LogsAuditListRequestActorIpAddressNotList = Array<string>;
+export interface LogsAuditListRequestActorIpAddress {
   /** Filters out audit logs IP address where the action was initiated. */
-  not?: ListLogAuditsRequestActorIpAddressNotList | undefined;
+  not?: LogsAuditListRequestActorIpAddressNotList | undefined;
 }
-/** Filters out audit logs by the API token ID when the actor context is an api_token or oauth. */
-export type ListLogAuditsRequestActorTokenIdNotList = Array<string>;
-export interface ListLogAuditsRequestActorTokenId {
+export type LogsAuditListRequestActorTokenIdNotList = Array<string>;
+export interface LogsAuditListRequestActorTokenId {
   /** Filters out audit logs by the API token ID when the actor context is an api_token or oauth. */
-  not?: ListLogAuditsRequestActorTokenIdNotList | undefined;
+  not?: LogsAuditListRequestActorTokenIdNotList | undefined;
 }
-/** Filters out audit logs by the API token name when the actor context is an api_token or oauth. */
-export type ListLogAuditsRequestActorTokenNameNotList = Array<string>;
-export interface ListLogAuditsRequestActorTokenName {
+export type LogsAuditListRequestActorTokenNameNotList = Array<string>;
+export interface LogsAuditListRequestActorTokenName {
   /** Filters out audit logs by the API token name when the actor context is an api_token or oauth. */
-  not?: ListLogAuditsRequestActorTokenNameNotList | undefined;
+  not?: LogsAuditListRequestActorTokenNameNotList | undefined;
 }
-export type ListLogAuditsRequestActorTypeNotItem =
+export type LogsAuditListRequestActorTypeNotItem =
   | "account"
   | "cloudflare_admin"
   | "delegated_service"
   | "system"
   | "user";
-/** Filters out audit logs by the actor type. */
-export type ListLogAuditsRequestActorTypeNotList = Array<
-  ListLogAuditsRequestActorTypeNotItem | (string & {})
+export type LogsAuditListRequestActorTypeNotList = Array<
+  LogsAuditListRequestActorTypeNotItem | (string & {})
 >;
-export interface ListLogAuditsRequestActorType {
+export interface LogsAuditListRequestActorType {
   /** Filters out audit logs by the actor type. */
-  not?: ListLogAuditsRequestActorTypeNotList | undefined;
+  not?: LogsAuditListRequestActorTypeNotList | undefined;
 }
-/** Filters out audit logs by their IDs. */
-export type ListLogAuditsRequestAuditLogIdNotList = Array<string>;
-export interface ListLogAuditsRequestAuditLogId {
+export type LogsAuditListRequestAuditLogIdNotList = Array<string>;
+export interface LogsAuditListRequestAuditLogId {
   /** Filters out audit logs by their IDs. */
-  not?: ListLogAuditsRequestAuditLogIdNotList | undefined;
+  not?: LogsAuditListRequestAuditLogIdNotList | undefined;
 }
-/** Filters out audit logs by their IDs. */
-export type ListLogAuditsRequestIdNotList = Array<string>;
-export interface ListLogAuditsRequestId {
-  /** Filters out audit logs by their IDs. */
-  not?: ListLogAuditsRequestIdNotList | undefined;
-}
-/** Filters out audit logs by the response CF Ray ID. */
-export type ListLogAuditsRequestRawCfRayIdNotList = Array<string>;
-export interface ListLogAuditsRequestRawCfRayId {
+export type LogsAuditListRequestDirection = "desc" | "asc";
+export type LogsAuditListRequestProductCategoryList = Array<string>;
+export type LogsAuditListRequestRawCfRayIdNotList = Array<string>;
+export interface LogsAuditListRequestRawCfRayId {
   /** Filters out audit logs by the response CF Ray ID. */
-  not?: ListLogAuditsRequestRawCfRayIdNotList | undefined;
+  not?: LogsAuditListRequestRawCfRayIdNotList | undefined;
 }
-/** Filters out audit logs by the HTTP method for the API call. */
-export type ListLogAuditsRequestRawMethodNotList = Array<string>;
-export interface ListLogAuditsRequestRawMethod {
+export type LogsAuditListRequestRawMethodNotList = Array<string>;
+export interface LogsAuditListRequestRawMethod {
   /** Filters out audit logs by the HTTP method for the API call. */
-  not?: ListLogAuditsRequestRawMethodNotList | undefined;
+  not?: LogsAuditListRequestRawMethodNotList | undefined;
 }
-/** Filters out audit logs by the response status code that was returned. */
-export type ListLogAuditsRequestRawStatusCodeNotList = Array<number>;
-export interface ListLogAuditsRequestRawStatusCode {
+export type LogsAuditListRequestRawStatusCodeNotList = Array<number>;
+export interface LogsAuditListRequestRawStatusCode {
   /** Filters out audit logs by the response status code that was returned. */
-  not?: ListLogAuditsRequestRawStatusCodeNotList | undefined;
+  not?: LogsAuditListRequestRawStatusCodeNotList | undefined;
 }
-/** Filters out audit logs by the request URI. */
-export type ListLogAuditsRequestRawUriNotList = Array<string>;
-export interface ListLogAuditsRequestRawUri {
+export type LogsAuditListRequestRawUriNotList = Array<string>;
+export interface LogsAuditListRequestRawUri {
   /** Filters out audit logs by the request URI. */
-  not?: ListLogAuditsRequestRawUriNotList | undefined;
+  not?: LogsAuditListRequestRawUriNotList | undefined;
 }
-/** Filters out audit logs by the resource ID. */
-export type ListLogAuditsRequestResourceIdNotList = Array<string>;
-export interface ListLogAuditsRequestResourceId {
+export type LogsAuditListRequestResourceIdNotList = Array<string>;
+export interface LogsAuditListRequestResourceId {
   /** Filters out audit logs by the resource ID. */
-  not?: ListLogAuditsRequestResourceIdNotList | undefined;
+  not?: LogsAuditListRequestResourceIdNotList | undefined;
 }
-/** Filters out audit logs by the Cloudflare product associated with the changed resource. */
-export type ListLogAuditsRequestResourceProductNotList = Array<string>;
-export interface ListLogAuditsRequestResourceProduct {
+export type LogsAuditListRequestResourceProductNotList = Array<string>;
+export interface LogsAuditListRequestResourceProduct {
   /** Filters out audit logs by the Cloudflare product associated with the changed resource. */
-  not?: ListLogAuditsRequestResourceProductNotList | undefined;
+  not?: LogsAuditListRequestResourceProductNotList | undefined;
 }
-/** Filters out audit logs based on the unique type of resource changed by the action. */
-export type ListLogAuditsRequestResourceTypeNotList = Array<string>;
-export interface ListLogAuditsRequestResourceType {
-  /** Filters out audit logs based on the unique type of resource changed by the action. */
-  not?: ListLogAuditsRequestResourceTypeNotList | undefined;
-}
-export type ListLogAuditsRequestResourceScopeNotItem =
+export type LogsAuditListRequestResourceScopeNotItem =
   | "accounts"
   | "user"
   | "zones"
   | "memberships";
-/** Filters out audit logs by the resource scope, specifying whether the resource is associated with an user, an account, a zone, or a membership. */
-export type ListLogAuditsRequestResourceScopeNotList = Array<
-  ListLogAuditsRequestResourceScopeNotItem | (string & {})
+export type LogsAuditListRequestResourceScopeNotList = Array<
+  LogsAuditListRequestResourceScopeNotItem | (string & {})
 >;
-export interface ListLogAuditsRequestResourceScope {
+export interface LogsAuditListRequestResourceScope {
   /** Filters out audit logs by the resource scope, specifying whether the resource is associated with an user, an account, a zone, or a membership. */
-  not?: ListLogAuditsRequestResourceScopeNotList | undefined;
+  not?: LogsAuditListRequestResourceScopeNotList | undefined;
 }
-/** Filters out audit logs by the zone ID. */
-export type ListLogAuditsRequestZoneIdNotList = Array<string>;
-export interface ListLogAuditsRequestZoneId {
+export type LogsAuditListRequestResourceTypeNotList = Array<string>;
+export interface LogsAuditListRequestResourceType {
+  /** Filters out audit logs based on the unique type of resource changed by the action. */
+  not?: LogsAuditListRequestResourceTypeNotList | undefined;
+}
+export type LogsAuditListRequestZoneIdNotList = Array<string>;
+export interface LogsAuditListRequestZoneId {
   /** Filters out audit logs by the zone ID. */
-  not?: ListLogAuditsRequestZoneIdNotList | undefined;
+  not?: LogsAuditListRequestZoneIdNotList | undefined;
 }
-/** Filters out audit logs by the zone name associated with the change. */
-export type ListLogAuditsRequestZoneNameNotList = Array<string>;
-export interface ListLogAuditsRequestZoneName {
+export type LogsAuditListRequestZoneNameNotList = Array<string>;
+export interface LogsAuditListRequestZoneName {
   /** Filters out audit logs by the zone name associated with the change. */
-  not?: ListLogAuditsRequestZoneNameNotList | undefined;
+  not?: LogsAuditListRequestZoneNameNotList | undefined;
 }
 export interface ListLogAuditsRequest {
   /** The unique id that identifies the account. */
   accountId: string;
-  /** Filters audit logs by one or more predefined product categories. Each product category expands into a curated set of resource_product values and is unioned with any explicit resource_product filter. Matched case-insensitively; unknown product categories return 400. Repeatable. Use the audit log product categories endpoint to discover the available values. */
-  productCategory?: ListLogAuditsRequestProductCategoryList | undefined;
-  /** Limits the returned results to logs newer than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
-  since: string;
   /** Limits the returned results to logs older than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
   before: string;
-  /** Sets sorting order. */
-  direction?: ListLogAuditsRequestDirection | (string & {}) | undefined;
-  /** The number limits the objects to return. The cursor attribute may be used to iterate over the next batch of objects if there are more than the limit. */
-  limit?: number | undefined;
+  /** Limits the returned results to logs newer than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
+  since: string;
+  id?: LogsAuditListRequestId | undefined;
+  accountName?: LogsAuditListRequestAccountName | undefined;
+  actionResult?: LogsAuditListRequestActionResult | undefined;
+  actionType?: LogsAuditListRequestActionType | undefined;
+  actorContext?: LogsAuditListRequestActorContext | undefined;
+  actorEmail?: LogsAuditListRequestActorEmail | undefined;
+  actorId?: LogsAuditListRequestActorId | undefined;
+  actorIpAddress?: LogsAuditListRequestActorIpAddress | undefined;
+  actorTokenId?: LogsAuditListRequestActorTokenId | undefined;
+  actorTokenName?: LogsAuditListRequestActorTokenName | undefined;
+  actorType?: LogsAuditListRequestActorType | undefined;
+  auditLogId?: LogsAuditListRequestAuditLogId | undefined;
   /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
   cursor?: string | undefined;
-  accountName?: ListLogAuditsRequestAccountName | undefined;
-  actionResult?: ListLogAuditsRequestActionResult | undefined;
-  actionType?: ListLogAuditsRequestActionType | undefined;
-  actorContext?: ListLogAuditsRequestActorContext | undefined;
-  actorEmail?: ListLogAuditsRequestActorEmail | undefined;
-  actorId?: ListLogAuditsRequestActorId | undefined;
-  actorIpAddress?: ListLogAuditsRequestActorIpAddress | undefined;
-  actorTokenId?: ListLogAuditsRequestActorTokenId | undefined;
-  actorTokenName?: ListLogAuditsRequestActorTokenName | undefined;
-  actorType?: ListLogAuditsRequestActorType | undefined;
-  auditLogId?: ListLogAuditsRequestAuditLogId | undefined;
-  id?: ListLogAuditsRequestId | undefined;
-  rawCfRayId?: ListLogAuditsRequestRawCfRayId | undefined;
-  rawMethod?: ListLogAuditsRequestRawMethod | undefined;
-  rawStatusCode?: ListLogAuditsRequestRawStatusCode | undefined;
-  rawUri?: ListLogAuditsRequestRawUri | undefined;
-  resourceId?: ListLogAuditsRequestResourceId | undefined;
-  resourceProduct?: ListLogAuditsRequestResourceProduct | undefined;
-  resourceType?: ListLogAuditsRequestResourceType | undefined;
-  resourceScope?: ListLogAuditsRequestResourceScope | undefined;
-  zoneId?: ListLogAuditsRequestZoneId | undefined;
-  zoneName?: ListLogAuditsRequestZoneName | undefined;
+  /** Sets sorting order. */
+  direction?: LogsAuditListRequestDirection | (string & {}) | undefined;
+  /** The number limits the objects to return. The cursor attribute may be used to iterate over the next batch of objects if there are more than the limit. */
+  limit?: number | undefined;
+  /** Filters audit logs by one or more predefined product categories. Each product category expands into a curated set of resource_product values and is unioned with any explicit resource_product filter. Matched case-insensitively; unknown product categories return 400. Repeatable. Use the audit log product categories endpoint to discover the available values. */
+  productCategory?: LogsAuditListRequestProductCategoryList | undefined;
+  rawCfRayId?: LogsAuditListRequestRawCfRayId | undefined;
+  rawMethod?: LogsAuditListRequestRawMethod | undefined;
+  rawStatusCode?: LogsAuditListRequestRawStatusCode | undefined;
+  rawUri?: LogsAuditListRequestRawUri | undefined;
+  resourceId?: LogsAuditListRequestResourceId | undefined;
+  resourceProduct?: LogsAuditListRequestResourceProduct | undefined;
+  resourceScope?: LogsAuditListRequestResourceScope | undefined;
+  resourceType?: LogsAuditListRequestResourceType | undefined;
+  zoneId?: LogsAuditListRequestZoneId | undefined;
+  zoneName?: LogsAuditListRequestZoneName | undefined;
 }
-/** Contains account related information. */
-export interface AaaAuditLogsV2Account {
+export interface LogsAuditListResultItemAccount {
   /** A unique identifier for the account. */
   id?: string | null | undefined;
   /** A string that identifies the account name. */
   name?: string | null | undefined;
 }
-/** Provides information about the action performed. */
-export interface AaaAuditLogAction {
+export interface LogsAuditListResultItemAction {
   /** A short description of the action performed. */
   description?: string | null | undefined;
   /** The result of the action, indicating success or failure. */
@@ -1569,28 +1814,26 @@ export interface AaaAuditLogAction {
   /** A short string that describes the action that was performed. */
   type?: string | null | undefined;
 }
-/** The context in which the action was initiated. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
-export type AaaAuditLogsV2ActorContext =
+export type LogsAuditListResultItemActorContext =
   | "api"
   | "api_key"
   | "api_token"
   | "dash"
   | "oauth"
   | "origin_ca_key";
-/** The type of actor. */
-export type AaaAuditLogsV2ActorType =
+export type LogsAuditListResultItemActorType =
   | "account"
   | "cloudflare_admin"
   | "delegated_service"
   | "system"
   | "user";
-export interface AaaAuditLogsV2Actor {
-  /** The context in which the action was initiated. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
-  context?: AaaAuditLogsV2ActorContext | null | undefined;
-  /** The email of the actor who performed the action. */
-  email?: string | null | undefined;
+export interface LogsAuditListResultItemActor {
   /** The ID of the actor who performed the action. If a user performed the action, this will be their User ID. */
   id?: string | null | undefined;
+  /** The context in which the action was initiated. */
+  context?: LogsAuditListResultItemActorContext | null | undefined;
+  /** The email of the actor who performed the action. */
+  email?: string | null | undefined;
   /** The IP address of the request that performed the action. */
   ipAddress?: string | null | undefined;
   /** The API token ID when the actor context is an api_token or oauth. */
@@ -1598,10 +1841,9 @@ export interface AaaAuditLogsV2Actor {
   /** The API token name when the actor context is an api_token or oauth. */
   tokenName?: string | null | undefined;
   /** The type of actor. */
-  type?: AaaAuditLogsV2ActorType | null | undefined;
+  type?: LogsAuditListResultItemActorType | null | undefined;
 }
-/** Provides raw information about the request and response. */
-export interface AaaAuditLogRaw {
+export interface LogsAuditListResultItemRaw {
   /** The Cloudflare Ray ID for the request. */
   cfRayId?: string | null | undefined;
   /** The HTTP method of the request. */
@@ -1613,8 +1855,7 @@ export interface AaaAuditLogRaw {
   /** The client's user agent string sent with the request. */
   userAgent?: string | null | undefined;
 }
-/** Provides details about the affected resource. */
-export interface AaaAuditLogsV2Resource {
+export interface LogsAuditListResultItemResource {
   /** The unique identifier for the affected resource. */
   id?: string | null | undefined;
   /** The Cloudflare product associated with the resource. */
@@ -1626,129 +1867,148 @@ export interface AaaAuditLogsV2Resource {
   /** The type of the resource. */
   type?: string | null | undefined;
 }
-/** Provides details about the zone affected by the action. */
-export interface AaaAuditLogsV2Zone {
+export interface LogsAuditListResultItemZone {
   /** A string that identifies the zone id. */
   id?: string | null | undefined;
   /** A string that identifies the zone name. */
   name?: string | null | undefined;
 }
-export interface AaaAuditLogsV2 {
-  /** Contains account related information. */
-  account?: AaaAuditLogsV2Account | null | undefined;
-  action?: AaaAuditLogAction | null | undefined;
-  actor?: AaaAuditLogsV2Actor | null | undefined;
+export interface LogsAuditListResultItem {
+  /** A unique identifier for the audit log entry. */
   id?: string | null | undefined;
-  raw?: AaaAuditLogRaw | null | undefined;
+  /** Contains account related information. */
+  account?: LogsAuditListResultItemAccount | null | undefined;
+  /** Provides information about the action performed. */
+  action?: LogsAuditListResultItemAction | null | undefined;
+  /** Provides details about the actor who performed the action. */
+  actor?: LogsAuditListResultItemActor | null | undefined;
+  /** Provides raw information about the request and response. */
+  raw?: LogsAuditListResultItemRaw | null | undefined;
   /** Provides details about the affected resource. */
-  resource?: AaaAuditLogsV2Resource | null | undefined;
+  resource?: LogsAuditListResultItemResource | null | undefined;
   /** Provides details about the zone affected by the action. */
-  zone?: AaaAuditLogsV2Zone | null | undefined;
+  zone?: LogsAuditListResultItemZone | null | undefined;
 }
-export type ListLogAuditsResponseBodyList = Array<AaaAuditLogsV2>;
+export type LogsAuditListResultList = Array<LogsAuditListResultItem>;
 export interface ListLogAuditsResponse {
-  result: ListLogAuditsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: LogsAuditListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Field to order results by. */
-export type ListMembersRequestOrder =
+export type MembersListRequestDirection = "asc" | "desc";
+export type MembersListRequestOrder =
   | "user.first_name"
   | "user.last_name"
   | "user.email"
   | "status";
-/** A member's status in the account. */
-export type ListMembersRequestStatus = "accepted" | "pending" | "rejected";
-/** Direction to order results. */
-export type ListMembersRequestDirection = "asc" | "desc";
+export type MembersListRequestStatus = "accepted" | "pending" | "rejected";
 export interface ListMembersRequest {
   /** Account identifier tag. */
   accountId: string;
+  /** Direction to order results. */
+  direction?: MembersListRequestDirection | (string & {}) | undefined;
   /** Field to order results by. */
-  order?: ListMembersRequestOrder | (string & {}) | undefined;
-  /** A member's status in the account. */
-  status?: ListMembersRequestStatus | (string & {}) | undefined;
+  order?: MembersListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Direction to order results. */
-  direction?: ListMembersRequestDirection | (string & {}) | undefined;
-}
-/** Access policy for the membership */
-export type IamMemberWithPoliciesPoliciesList = Array<IamListMemberPolicy>;
-/** Roles assigned to this Member. */
-export type IamMemberWithPoliciesRolesList = Array<IamRole>;
-/** A member's status in the account. */
-export type IamMemberWithPoliciesStatus = "accepted" | "pending";
-/** Details of the user associated to the membership. */
-export type IamMemberWithPoliciesUser = CreateMemberResponseUser;
-export interface IamMemberWithPolicies {
-  email?: string | null | undefined;
-  id?: string | null | undefined;
-  /** Access policy for the membership */
-  policies?: IamMemberWithPoliciesPoliciesList | null | undefined;
-  /** Roles assigned to this Member. */
-  roles?: IamMemberWithPoliciesRolesList | null | undefined;
   /** A member's status in the account. */
-  status?: IamMemberWithPoliciesStatus | null | undefined;
-  /** Details of the user associated to the membership. */
-  user?: CreateMemberResponseUser | null | undefined;
+  status?: MembersListRequestStatus | (string & {}) | undefined;
 }
-export type ListMembersResponseBodyList = Array<IamMemberWithPolicies>;
+export type MembersListResultItemPoliciesItemAccess = "allow" | "deny";
+export type MembersListResultItemPoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type MembersListResultItemPoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type MembersListResultItemPoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type MembersListResultItemPoliciesItemResourceGroupsItemScopeObjectsItem =
+  MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem;
+export type MembersListResultItemPoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem>;
+export interface MembersListResultItemPoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: MembersListResultItemPoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type MembersListResultItemPoliciesItemResourceGroupsItemMeta =
+  MembersCreateResponsePoliciesItemResourceGroupsItemMeta;
+export interface MembersListResultItemPoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: MembersListResultItemPoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: MembersCreateResponsePoliciesItemResourceGroupsItemMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type MembersListResultItemPoliciesItemResourceGroupsList =
+  Array<MembersListResultItemPoliciesItemResourceGroupsItem>;
+export interface MembersListResultItemPoliciesItem {
+  /** Policy identifier. */
+  id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: MembersListResultItemPoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: MembersListResultItemPoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: MembersListResultItemPoliciesItemResourceGroupsList | null | undefined;
+}
+export type MembersListResultItemPoliciesList = Array<MembersListResultItemPoliciesItem>;
+export type MembersListResultItemRolesItemPermissionsAnalytics =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsBilling =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsCachePurge =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsDns =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsDnsRecords =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsLb =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsLogs =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsOrganization =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsSsl =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsWaf =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsZoneSettings =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissionsZones =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersListResultItemRolesItemPermissions = MembersCreateResponseRolesItemPermissions;
+export type MembersListResultItemRolesItem = MembersCreateResponseRolesItem;
+export type MembersListResultItemRolesList = Array<MembersCreateResponseRolesItem>;
+export type MembersListResultItemStatus = "accepted" | "pending";
+export type MembersListResultItemUser = MembersCreateResponseUser;
+export interface MembersListResultItem {
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
+  /** Access policy for the membership */
+  policies?: MembersListResultItemPoliciesList | null | undefined;
+  /** Roles assigned to this Member. */
+  roles?: MembersListResultItemRolesList | null | undefined;
+  /** A member's status in the account. */
+  status?: MembersListResultItemStatus | null | undefined;
+  /** Details of the user associated to the membership. */
+  user?: MembersCreateResponseUser | null | undefined;
+}
+export type MembersListResultList = Array<MembersListResultItem>;
 export interface ListMembersResponse {
-  result: ListMembersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: MembersListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListOrganizationsRequest {
-  accountId: string;
-}
-/** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
-export type OrganizationsOrganizationMetaHierarchyTagsList = Array<string>;
-/** Enable features for Organizations. */
-export interface OrganizationsOrganizationFlags {
-  accountCreation: string;
-  accountCreationAppliesTenantDefaults: string;
-  accountDeletion: string;
-  accountMigration: string;
-  accountMobility: string;
-  enterpriseAccountCreation: string;
-  enterpriseCapability: string;
-  memberManagement: string;
-  subOrgCreation: string;
-}
-export interface OrganizationsOrganizationMeta {
-  areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
-  /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
-  hierarchyTags?: OrganizationsOrganizationMetaHierarchyTagsList | null | undefined;
-  managedBy?: string | null | undefined;
-  tenantFlags?: OrganizationsOrganizationFlags | null | undefined;
-  tenantType?: string | null | undefined;
-  [key: string]: unknown;
-}
-export interface OrganizationsOrganizationParent {
-  id: string;
-  name: string;
-}
-export interface OrganizationsProfile {
-  businessAddress: string;
-  businessEmail: string;
-  businessName: string;
-  businessPhone: string;
-  externalMetadata: string;
-}
-/** References an Organization in the Cloudflare data model. */
-export interface OrganizationsOrganization {
-  createTime: string;
-  id: string;
-  meta: OrganizationsOrganizationMeta;
-  name: string;
-  parent?: OrganizationsOrganizationParent | null | undefined;
-  profile?: OrganizationsProfile | null | undefined;
-}
-export type ListOrganizationsResponseBodyList = Array<OrganizationsOrganization>;
-export type ListOrganizationsResponse = ListOrganizationsResponseBodyList;
 export interface ListPaymentMethodsRequest {
   /** Identifier */
   accountId: string;
@@ -1757,15 +2017,16 @@ export interface ListPaymentMethodsRequest {
   /** Number of items per page. */
   perPage?: number | undefined;
 }
-/** The payment method type. */
-export type BillSubsPaymentMethodOutputType =
+export type ListPaymentMethodsResultItemType =
   | "CREDIT_CARD"
   | "PAYPAL"
   | "CASHAPP"
   | "SEPA_DEBIT"
   | "LINK"
   | "ACH_DIRECT_DEBIT";
-export interface BillSubsPaymentMethodOutput {
+export interface ListPaymentMethodsResultItem {
+  /** Payment method identifier. */
+  id?: string | null | undefined;
   /** Billing address line 1. */
   address?: string | null | undefined;
   /** Billing address line 2. */
@@ -1788,12 +2049,12 @@ export interface BillSubsPaymentMethodOutput {
   country?: string | null | undefined;
   /** Whether this is the default payment method. */
   default?: boolean | null | undefined;
+  /** Device data for fraud prevention. */
+  deviceData?: string | null | undefined;
   /** Card expiration date. */
   expirationDate?: string | null | undefined;
   /** Billing first name. */
   firstName?: string | null | undefined;
-  /** Payment method identifier. */
-  id?: string | null | undefined;
   /** Last four digits of the card number. */
   lastFour?: string | null | undefined;
   /** Billing last name. */
@@ -1804,19 +2065,19 @@ export interface BillSubsPaymentMethodOutput {
   paymentAccountEmail?: string | null | undefined;
   /** Payment email address. */
   paymentEmail?: string | null | undefined;
+  /** The payment gateway used. */
+  paymentGateway?: string | null | undefined;
+  /** Payment nonce for tokenized payments. */
+  paymentNonce?: string | null | undefined;
   /** Billing state. */
   state?: string | null | undefined;
   /** The payment method type. */
-  type?: BillSubsPaymentMethodOutputType | null | undefined;
+  type?: ListPaymentMethodsResultItemType | null | undefined;
   /** Billing zip code. */
   zipcode?: string | null | undefined;
 }
-export type ListPaymentMethodsResponseBodyList = Array<BillSubsPaymentMethodOutput>;
-export interface ListPaymentMethodsResponse {
-  result: ListPaymentMethodsResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
+export type ListPaymentMethodsResultList = Array<ListPaymentMethodsResultItem>;
+export type ListPaymentMethodsResponse = ListPaymentMethodsResultList;
 export interface ListRolesRequest {
   /** Account identifier tag. */
   accountId: string;
@@ -1825,46 +2086,122 @@ export interface ListRolesRequest {
   /** Number of roles per page. */
   perPage?: number | undefined;
 }
-export type ListRolesResponseBodyList = Array<IamRole>;
+export type RolesListResultItemPermissionsAnalytics =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsBilling =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsCachePurge =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsDns = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsDnsRecords =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsLb = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsLogs = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsOrganization =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsSsl = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsWaf = MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsZoneSettings =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissionsZones =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type RolesListResultItemPermissions = MembersCreateResponseRolesItemPermissions;
+export type RolesListResultItem = MembersCreateResponseRolesItem;
+export type RolesListResultList = Array<MembersCreateResponseRolesItem>;
 export interface ListRolesResponse {
-  result: ListRolesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RolesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Direction to order results. */
-export type ListTokensRequestDirection = "asc" | "desc";
+export type TokensListRequestDirection = "asc" | "desc";
 export interface ListTokensRequest {
   /** Account identifier tag. */
   accountId: string;
+  /** Direction to order results. */
+  direction?: TokensListRequestDirection | (string & {}) | undefined;
+  /** When true, includes recently-expired tokens in the response. */
+  includeExpired?: boolean | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Direction to order results. */
-  direction?: ListTokensRequestDirection | (string & {}) | undefined;
-  /** When true, includes recently-expired tokens in the response. */
-  includeExpired?: boolean | undefined;
 }
-export interface IamTokenBase {
-  condition?: IamCondition | null | undefined;
-  creatorEmailAtCreation?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+export type TokensListResultItemConditionRequestIpInList = Array<string>;
+export type TokensListResultItemConditionRequestIpNotInList = Array<string>;
+export interface TokensListResultItemConditionRequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: TokensListResultItemConditionRequestIpInList | null | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: TokensListResultItemConditionRequestIpNotInList | null | undefined;
+}
+export interface TokensListResultItemCondition {
+  /** Client IP restrictions. */
+  requestIp?: TokensListResultItemConditionRequestIp | null | undefined;
+}
+export type TokensListResultItemPoliciesItemEffect = "allow" | "deny";
+export type TokensListResultItemPoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type TokensListResultItemPoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type TokensListResultItemPoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type TokensListResultItemPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
+  [key: string]: string | undefined;
+};
+export type TokensListResultItemPoliciesItemResourcesValue =
+  | string
+  | TokensListResultItemPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
+export type TokensListResultItemPoliciesItemResourcesMap = {
+  [key: string]: TokensListResultItemPoliciesItemResourcesValue | undefined;
+};
+export interface TokensListResultItemPoliciesItem {
+  /** Policy identifier. */
+  id: string;
+  /** Allow or deny operations against the resources. */
+  effect: TokensListResultItemPoliciesItemEffect;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: TokensListResultItemPoliciesItemPermissionGroupsList;
+  /** A list of resource names that the policy applies to. */
+  resources: TokensListResultItemPoliciesItemResourcesMap;
+}
+export type TokensListResultItemPoliciesList = Array<TokensListResultItemPoliciesItem>;
+export type TokensListResultItemStatus = "active" | "disabled" | "expired";
+export interface TokensListResultItem {
+  /** Token identifier tag. */
   id?: string | null | undefined;
+  condition?: TokensListResultItemCondition | null | undefined;
+  /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
+  creatorEmailAtCreation?: string | null | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | null | undefined;
+  /** The time on which the token was created. */
   issuedOn?: string | null | undefined;
+  /** Last time the token was used. */
   lastUsedOn?: string | null | undefined;
+  /** Last time the token was modified. */
   modifiedOn?: string | null | undefined;
+  /** Token name. */
   name?: string | null | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
-  policies?: IamTokenPolicies | null | undefined;
+  /** List of access policies assigned to the token. */
+  policies?: TokensListResultItemPoliciesList | null | undefined;
+  /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
   provisionerId?: string | null | undefined;
+  /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
   provisionerType?: string | null | undefined;
-  status?: IamTokenStatus | null | undefined;
+  /** Status of the token. */
+  status?: TokensListResultItemStatus | null | undefined;
+  /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
   tokenPrefix?: string | null | undefined;
+  /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
 }
-export type ListTokensResponseBodyList = Array<IamTokenBase>;
+export type TokensListResultList = Array<TokensListResultItem>;
 export interface ListTokensResponse {
-  result: ListTokensResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: TokensListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1876,8 +2213,7 @@ export interface ListTokensPermissionGroupsRequest {
   /** Filter by the scope of the permission group. The value must be URL-encoded. */
   scope?: string | undefined;
 }
-/** Product category that this permission group belongs to. */
-export type ListTokensPermissionGroupsResponseBodyItemCategory =
+export type ListTokensPermissionGroupsResultItemCategory =
   | "developer_platform"
   | "ai_and_machine_learning"
   | "dns_and_zones"
@@ -1891,30 +2227,27 @@ export type ListTokensPermissionGroupsResponseBodyItemCategory =
   | "cache_and_performance"
   | "account_and_billing"
   | "other";
-export type ListTokensPermissionGroupsResponseBodyItemScopesItem =
+export type ListTokensPermissionGroupsResultItemScopesItem =
   | "com.cloudflare.api.account"
   | "com.cloudflare.api.account.zone"
   | "com.cloudflare.api.user"
   | "com.cloudflare.edge.r2.bucket";
-/** Resources to which the Permission Group is scoped */
-export type ListTokensPermissionGroupsResponseBodyItemScopesList =
-  Array<ListTokensPermissionGroupsResponseBodyItemScopesItem>;
-export interface ListTokensPermissionGroupsResponseBodyItem {
-  /** Product category that this permission group belongs to. */
-  category?: ListTokensPermissionGroupsResponseBodyItemCategory | null | undefined;
+export type ListTokensPermissionGroupsResultItemScopesList =
+  Array<ListTokensPermissionGroupsResultItemScopesItem>;
+export interface ListTokensPermissionGroupsResultItem {
   /** Public ID. */
   id?: string | null | undefined;
+  /** Product category that this permission group belongs to. */
+  category?: ListTokensPermissionGroupsResultItemCategory | null | undefined;
   /** Whether the caller can select this permission group when creating a token. */
   isSelectable?: boolean | null | undefined;
   /** Permission Group Name */
   name?: string | null | undefined;
   /** Resources to which the Permission Group is scoped */
-  scopes?: ListTokensPermissionGroupsResponseBodyItemScopesList | null | undefined;
+  scopes?: ListTokensPermissionGroupsResultItemScopesList | null | undefined;
 }
-export type ListTokensPermissionGroupsResponseBodyList =
-  Array<ListTokensPermissionGroupsResponseBodyItem>;
-export type ListTokensPermissionGroupsResponse = ListTokensPermissionGroupsResponseBodyList;
-/** Sets sorting order. */
+export type ListTokensPermissionGroupsResultList = Array<ListTokensPermissionGroupsResultItem>;
+export type ListTokensPermissionGroupsResponse = ListTokensPermissionGroupsResultList;
 export type LogsAuditHistoryRequestDirection = "desc" | "asc";
 export interface LogsAuditHistoryRequest {
   /** The unique ID that identifies the account. */
@@ -1923,55 +2256,98 @@ export interface LogsAuditHistoryRequest {
   id: string;
   /** RFC3339 timestamp of the source audit log entry's action time. Used to narrow the source-entry lookup window. Provide the `action.time` value from the audit log identified by `id`. */
   actionTime: string;
-  /** Limits the returned results to logs newer than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
-  since: string;
   /** Limits the returned results to logs older than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
   before: string;
+  /** Limits the returned results to logs newer than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
+  since: string;
+  /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
+  cursor?: string | undefined;
   /** Sets sorting order. */
   direction?: LogsAuditHistoryRequestDirection | (string & {}) | undefined;
   /** The number limits the objects to return. The cursor attribute may be used to iterate over the next batch of objects if there are more than the limit. */
   limit?: number | undefined;
-  /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
-  cursor?: string | undefined;
 }
-export type LogsAuditHistoryResponseBodyList = Array<AaaAuditLogsV2>;
-export interface LogsAuditHistoryResponse {
-  result: LogsAuditHistoryResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
+export type LogsAuditHistoryResultItemAccount = LogsAuditListResultItemAccount;
+export type LogsAuditHistoryResultItemAction = LogsAuditListResultItemAction;
+export type LogsAuditHistoryResultItemActorContext =
+  | "api"
+  | "api_key"
+  | "api_token"
+  | "dash"
+  | "oauth"
+  | "origin_ca_key";
+export type LogsAuditHistoryResultItemActorType =
+  | "account"
+  | "cloudflare_admin"
+  | "delegated_service"
+  | "system"
+  | "user";
+export interface LogsAuditHistoryResultItemActor {
+  /** The ID of the actor who performed the action. If a user performed the action, this will be their User ID. */
+  id?: string | null | undefined;
+  /** The context in which the action was initiated. */
+  context?: LogsAuditHistoryResultItemActorContext | null | undefined;
+  /** The email of the actor who performed the action. */
+  email?: string | null | undefined;
+  /** The IP address of the request that performed the action. */
+  ipAddress?: string | null | undefined;
+  /** The API token ID when the actor context is an api_token or oauth. */
+  tokenId?: string | null | undefined;
+  /** The API token name when the actor context is an api_token or oauth. */
+  tokenName?: string | null | undefined;
+  /** The type of actor. */
+  type?: LogsAuditHistoryResultItemActorType | null | undefined;
 }
+export type LogsAuditHistoryResultItemRaw = LogsAuditListResultItemRaw;
+export type LogsAuditHistoryResultItemResource = LogsAuditListResultItemResource;
+export type LogsAuditHistoryResultItemZone = LogsAuditListResultItemZone;
+export interface LogsAuditHistoryResultItem {
+  /** A unique identifier for the audit log entry. */
+  id?: string | null | undefined;
+  /** Contains account related information. */
+  account?: LogsAuditListResultItemAccount | null | undefined;
+  /** Provides information about the action performed. */
+  action?: LogsAuditListResultItemAction | null | undefined;
+  /** Provides details about the actor who performed the action. */
+  actor?: LogsAuditHistoryResultItemActor | null | undefined;
+  /** Provides raw information about the request and response. */
+  raw?: LogsAuditListResultItemRaw | null | undefined;
+  /** Provides details about the affected resource. */
+  resource?: LogsAuditListResultItemResource | null | undefined;
+  /** Provides details about the zone affected by the action. */
+  zone?: LogsAuditListResultItemZone | null | undefined;
+}
+export type LogsAuditHistoryResultList = Array<LogsAuditHistoryResultItem>;
+export type LogsAuditHistoryResponse = LogsAuditHistoryResultList;
 export interface LogsAuditProductCategoriesRequest {
   /** The unique id that identifies the account. */
   accountId: string;
 }
-/** A resource product within a product category. */
-export interface AaaAuditLogsV2ProductCategoryItem {
+export interface LogsAuditProductCategoriesResultItemProductsItem {
   /** A human-readable label for the product. */
   label?: string | null | undefined;
   /** The resource_product value that the product category expands to. */
   value?: string | null | undefined;
 }
-/** The resource products that the product category expands to. */
-export type AaaAuditLogsV2ProductCategoryProductsList = Array<AaaAuditLogsV2ProductCategoryItem>;
-/** A predefined product category and the resource products it expands to. */
-export interface AaaAuditLogsV2ProductCategory {
+export type LogsAuditProductCategoriesResultItemProductsList =
+  Array<LogsAuditProductCategoriesResultItemProductsItem>;
+export interface LogsAuditProductCategoriesResultItem {
   /** A human-readable label for the product category. */
   label?: string | null | undefined;
   /** The resource products that the product category expands to. */
-  products?: AaaAuditLogsV2ProductCategoryProductsList | null | undefined;
+  products?: LogsAuditProductCategoriesResultItemProductsList | null | undefined;
   /** The product category identifier used with the product_category filter. */
   value?: string | null | undefined;
 }
-export type LogsAuditProductCategoriesResponseBodyList = Array<AaaAuditLogsV2ProductCategory>;
-export type LogsAuditProductCategoriesResponse = LogsAuditProductCategoriesResponseBodyList;
+export type LogsAuditProductCategoriesResultList = Array<LogsAuditProductCategoriesResultItem>;
+export type LogsAuditProductCategoriesResponse = LogsAuditProductCategoriesResultList;
 export interface PaymentMethodsSetAsDefaultRequest {
   /** Identifier */
   accountId: string;
-  /** Payment method identifier. */
+  /** Identifier */
   paymentMethodId: string;
 }
-export type PaymentMethodsSetAsDefaultResponseBody = unknown | string;
-export type PaymentMethodsSetAsDefaultResponse = PaymentMethodsSetAsDefaultResponseBody;
+export type PaymentMethodsSetAsDefaultResponse = unknown;
 export interface PutTokenValueRequest {
   /** Account identifier tag. */
   accountId: string;
@@ -1982,55 +2358,187 @@ export type PutTokenValueResponse = string | Redacted.Redacted<string>;
 export interface ReceiptsPdfRequest {
   /** Identifier */
   accountId: string;
-  /** Receipt identifier. */
+  /** Identifier */
   receiptId: string;
   /** The document type to generate. */
   doctype?: string | undefined;
 }
-export interface ReceiptsPdfResponse {
-  result?: string | File | Blob | undefined;
+export interface ReceiptsPdfResponse {}
+export type SubscriptionsActionsAppendRequestFrequency =
+  | "weekly"
+  | "monthly"
+  | "quarterly"
+  | "yearly";
+export type SubscriptionsActionsAppendRequestRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsActionsAppendRequestRatePlanId =
+  | string
+  | SubscriptionsActionsAppendRequestRatePlanIdCase0
+  | (string & {});
+export type SubscriptionsActionsAppendRequestRatePlanSetsList = Array<string>;
+export interface SubscriptionsActionsAppendRequestRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsActionsAppendRequestRatePlanId | undefined;
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsActionsAppendRequestRatePlanSetsList | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type SubscriptionsActionsAppendRequestApp = CreateSubscriptionRequestApp;
 export interface SubscriptionsActionsAppendRequest {
   /** Identifier */
   accountId: string;
   /** Subscription identifier tag. */
   subscriptionIdentifier: string;
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsActionsAppendRequestFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsActionsAppendRequestRatePlan | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type SubscriptionsActionsAppendResponseApp = CreateSubscriptionResponseApp;
-export interface SubscriptionsActionsAppendResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
+export type SubscriptionsActionsAppendResponseFrequency =
+  | "weekly"
+  | "monthly"
+  | "quarterly"
+  | "yearly";
+export type SubscriptionsActionsAppendResponseRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsActionsAppendResponseRatePlanId =
+  | string
+  | SubscriptionsActionsAppendResponseRatePlanIdCase0;
+export type SubscriptionsActionsAppendResponseRatePlanSetsList = Array<string>;
+export interface SubscriptionsActionsAppendResponseRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsActionsAppendResponseRatePlanId | null | undefined;
+  /** The currency applied to the rate plan subscription. */
   currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsActionsAppendResponseRatePlanSetsList | null | undefined;
+}
+export type SubscriptionsActionsAppendResponseState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface SubscriptionsActionsAppendResponse {
+  /** Subscription identifier tag. */
   id?: string | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsActionsAppendResponseFrequency | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
   price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsActionsAppendResponseRatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsActionsAppendResponseState | null | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type BillSubsSubscriptionV2InputApp = CreateSubscriptionRequestApp;
-export interface BillSubsSubscriptionV2Input {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
+export type SubscriptionsBulkCreateRequestSubscriptionsItemFrequency =
+  | "weekly"
+  | "monthly"
+  | "quarterly"
+  | "yearly";
+export type SubscriptionsBulkCreateRequestSubscriptionsItemRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsBulkCreateRequestSubscriptionsItemRatePlanId =
+  | string
+  | SubscriptionsBulkCreateRequestSubscriptionsItemRatePlanIdCase0
+  | (string & {});
+export type SubscriptionsBulkCreateRequestSubscriptionsItemRatePlanSetsList = Array<string>;
+export interface SubscriptionsBulkCreateRequestSubscriptionsItemRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsBulkCreateRequestSubscriptionsItemRatePlanId | undefined;
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsBulkCreateRequestSubscriptionsItemRatePlanSetsList | undefined;
 }
-export type SubscriptionsBulkCreateRequestSubscriptionsList = Array<BillSubsSubscriptionV2Input>;
+export type SubscriptionsBulkCreateRequestSubscriptionsItemState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+export interface SubscriptionsBulkCreateRequestSubscriptionsItem {
+  /** Subscription identifier tag. */
+  id?: string | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsBulkCreateRequestSubscriptionsItemFrequency | (string & {}) | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsBulkCreateRequestSubscriptionsItemRatePlan | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsBulkCreateRequestSubscriptionsItemState | (string & {}) | undefined;
+}
+export type SubscriptionsBulkCreateRequestSubscriptionsList =
+  Array<SubscriptionsBulkCreateRequestSubscriptionsItem>;
 export interface SubscriptionsBulkCreateRequest {
   /** Identifier */
   accountId: string;
@@ -2040,13 +2548,76 @@ export interface SubscriptionsBulkCreateRequest {
   subscriptions?: SubscriptionsBulkCreateRequestSubscriptionsList | undefined;
   userIsOnSession?: boolean | undefined;
 }
-export type BillSubsClientSecrets = Array<string>;
-export type SubscriptionsBulkCreateResponseSubscriptionsList = Array<BillSubsSubscriptionV2>;
+export type SubscriptionsBulkCreateResponseClientSecretsList = Array<string>;
+export type SubscriptionsBulkCreateResponseSubscriptionsItemFrequency =
+  | "weekly"
+  | "monthly"
+  | "quarterly"
+  | "yearly";
+export type SubscriptionsBulkCreateResponseSubscriptionsItemRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsBulkCreateResponseSubscriptionsItemRatePlanId =
+  | string
+  | SubscriptionsBulkCreateResponseSubscriptionsItemRatePlanIdCase0;
+export type SubscriptionsBulkCreateResponseSubscriptionsItemRatePlanSetsList = Array<string>;
+export interface SubscriptionsBulkCreateResponseSubscriptionsItemRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsBulkCreateResponseSubscriptionsItemRatePlanId | null | undefined;
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsBulkCreateResponseSubscriptionsItemRatePlanSetsList | null | undefined;
+}
+export type SubscriptionsBulkCreateResponseSubscriptionsItemState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+export interface SubscriptionsBulkCreateResponseSubscriptionsItem {
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsBulkCreateResponseSubscriptionsItemFrequency | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsBulkCreateResponseSubscriptionsItemRatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsBulkCreateResponseSubscriptionsItemState | null | undefined;
+}
+export type SubscriptionsBulkCreateResponseSubscriptionsList =
+  Array<SubscriptionsBulkCreateResponseSubscriptionsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SubscriptionsBulkCreateResponse {
-  clientSecrets?: BillSubsClientSecrets | null | undefined;
+  clientSecrets?: SubscriptionsBulkCreateResponseClientSecretsList | null | undefined;
   subscriptions?: SubscriptionsBulkCreateResponseSubscriptionsList | null | undefined;
 }
-/** List of subscription identifiers to cancel downgrades for. */
 export type SubscriptionsCancelDowngradeRequestSubscriptionIdsList = Array<string>;
 export interface SubscriptionsCancelDowngradeRequest {
   /** Identifier */
@@ -2054,9 +2625,7 @@ export interface SubscriptionsCancelDowngradeRequest {
   /** List of subscription identifiers to cancel downgrades for. */
   subscriptionIds?: SubscriptionsCancelDowngradeRequestSubscriptionIdsList | undefined;
 }
-export type SubscriptionsCancelDowngradeResponseBody = unknown | string;
-export type SubscriptionsCancelDowngradeResponse = SubscriptionsCancelDowngradeResponseBody;
-/** The cancellation reason codes. */
+export type SubscriptionsCancelDowngradeResponse = unknown;
 export type SubscriptionsCancelReasonCreateRequestReasonCodeList = Array<string>;
 export interface SubscriptionsCancelReasonCreateRequest {
   /** Identifier */
@@ -2068,8 +2637,8 @@ export interface SubscriptionsCancelReasonCreateRequest {
   /** The cancellation reason codes. */
   reasonCode?: SubscriptionsCancelReasonCreateRequestReasonCodeList | undefined;
 }
-/** The cancellation reason codes. */
 export type SubscriptionsCancelReasonCreateResponseReasonCodeList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SubscriptionsCancelReasonCreateResponse {
   /** The cancel reason identifier. */
   id?: string | null | undefined;
@@ -2088,8 +2657,8 @@ export interface SubscriptionsCancelReasonGetRequest {
   /** Subscription identifier tag. */
   subscriptionIdentifier: string;
 }
-/** The cancellation reason codes. */
 export type SubscriptionsCancelReasonGetResponseReasonCodeList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SubscriptionsCancelReasonGetResponse {
   /** The cancel reason identifier. */
   id?: string | null | undefined;
@@ -2108,26 +2677,80 @@ export interface SubscriptionsGetByIdentifierRequest {
   /** Subscription identifier tag. */
   subscriptionIdentifier: string;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type SubscriptionsGetByIdentifierResponseApp = CreateSubscriptionResponseApp;
-export interface SubscriptionsGetByIdentifierResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
+export type SubscriptionsGetByIdentifierResponseFrequency =
+  | "weekly"
+  | "monthly"
+  | "quarterly"
+  | "yearly";
+export type SubscriptionsGetByIdentifierResponseRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsGetByIdentifierResponseRatePlanId =
+  | string
+  | SubscriptionsGetByIdentifierResponseRatePlanIdCase0;
+export type SubscriptionsGetByIdentifierResponseRatePlanSetsList = Array<string>;
+export interface SubscriptionsGetByIdentifierResponseRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsGetByIdentifierResponseRatePlanId | null | undefined;
+  /** The currency applied to the rate plan subscription. */
   currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
-  id?: string | null | undefined;
-  price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsGetByIdentifierResponseRatePlanSetsList | null | undefined;
 }
-/** Parent container details */
-export type UpdateAccountRequestManagedBy = BillSubsZoneInput;
-/** Account settings */
-export interface UpdateAccountRequestSettings {
+export type SubscriptionsGetByIdentifierResponseState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface SubscriptionsGetByIdentifierResponse {
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsGetByIdentifierResponseFrequency | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsGetByIdentifierResponseRatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsGetByIdentifierResponseState | null | undefined;
+}
+export interface UpdateRequestManagedBy {
+  /** ID of the parent Organization, if one exists */
+  parentOrgId?: string | undefined;
+  /** Name of the parent Organization, if one exists */
+  parentOrgName?: string | undefined;
+  /** ID of the root Organization, if one exists */
+  rootOrgId?: string | undefined;
+  /** Indicates whether the parent Organization hierarchy should be displayed */
+  shouldDisplayParentOrgs?: boolean | undefined;
+}
+export interface UpdateRequestSettings {
   /** Sets an abuse contact email to notify for abuse reports. */
   abuseContactEmail?: string | undefined;
   /** Indicates whether membership in this account requires that Two-Factor Authentication is enabled */
@@ -2136,101 +2759,231 @@ export interface UpdateAccountRequestSettings {
 export interface UpdateAccountRequest {
   /** Account identifier tag. */
   accountId: string;
+  /** Identifier */
   id: string;
-  /** Parent container details */
-  managedBy?: BillSubsZoneInput | undefined;
   /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
   name: string;
+  /** Parent container details */
+  managedBy?: UpdateRequestManagedBy | undefined;
   /** Account settings */
-  settings?: UpdateAccountRequestSettings | undefined;
+  settings?: UpdateRequestSettings | undefined;
 }
-/** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-export type UpdateAccountResponseLegacyFlagsEnterpriseZoneQuota =
-  CreateAccountResponseLegacyFlagsEnterpriseZoneQuota;
-/** Legacy account flags. */
-export type UpdateAccountResponseLegacyFlags = CreateAccountResponseLegacyFlags;
-/** Parent container details */
-export type UpdateAccountResponseManagedBy = CreateAccountResponseManagedBy;
-/** Account settings */
-export type UpdateAccountResponseSettings = CreateAccountResponseSettings;
-export type UpdateAccountResponseType = "standard" | "enterprise";
+export type UpdateResponseType = "standard" | "enterprise";
+export type UpdateResponseLegacyFlagsEnterpriseZoneQuota =
+  CreateResponseLegacyFlagsEnterpriseZoneQuota;
+export type UpdateResponseLegacyFlags = CreateResponseLegacyFlags;
+export type UpdateResponseManagedBy = CreateResponseManagedBy;
+export type UpdateResponseSettings = CreateResponseSettings;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateAccountResponse {
+  /** Identifier */
+  id: string;
+  /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
+  name: string;
+  type: UpdateResponseType;
   /** Timestamp for the creation of the account */
   createdOn?: string | null | undefined;
-  id: string;
   /** Legacy account flags. */
-  legacyFlags?: CreateAccountResponseLegacyFlags | null | undefined;
+  legacyFlags?: CreateResponseLegacyFlags | null | undefined;
   /** Parent container details */
-  managedBy?: CreateAccountResponseManagedBy | null | undefined;
-  /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
-  name: string;
+  managedBy?: CreateResponseManagedBy | null | undefined;
   /** Account settings */
-  settings?: CreateAccountResponseSettings | null | undefined;
-  type: UpdateAccountResponseType;
+  settings?: CreateResponseSettings | null | undefined;
 }
 export interface UpdateAccountProfileRequest {
-  /** The ID of the account whose business profile to update. */
   accountId: string;
-  businessAddress?: string | null | undefined;
-  businessEmail?: string | null | undefined;
-  businessName?: string | null | undefined;
-  businessPhone?: string | null | undefined;
-  externalMetadata?: string | null | undefined;
+  businessAddress?: string | undefined;
+  businessEmail?: string | undefined;
+  businessName?: string | undefined;
+  businessPhone?: string | undefined;
+  externalMetadata?: string | undefined;
 }
 export interface UpdateAccountProfileResponse {}
-export interface IamRoleInputPermissions {
-  analytics?: IamGrants | undefined;
-  billing?: IamGrants | undefined;
-  cachePurge?: IamGrants | undefined;
-  dns?: IamGrants | undefined;
-  dnsRecords?: IamGrants | undefined;
-  lb?: IamGrants | undefined;
-  logs?: IamGrants | undefined;
-  organization?: IamGrants | undefined;
-  ssl?: IamGrants | undefined;
-  waf?: IamGrants | undefined;
-  zoneSettings?: IamGrants | undefined;
-  zones?: IamGrants | undefined;
+export interface MembersUpdateRequestRolesItemPermissionsAnalytics {
+  read?: boolean | undefined;
+  write?: boolean | undefined;
 }
-export interface IamRoleInput {
+export type MembersUpdateRequestRolesItemPermissionsBilling =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsCachePurge =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsDns =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsDnsRecords =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsLb =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsLogs =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsOrganization =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsSsl =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsWaf =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsZoneSettings =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export type MembersUpdateRequestRolesItemPermissionsZones =
+  MembersUpdateRequestRolesItemPermissionsAnalytics;
+export interface MembersUpdateRequestRolesItemPermissions {
+  analytics?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  billing?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  cachePurge?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  dns?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  dnsRecords?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  lb?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  logs?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  organization?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  ssl?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  waf?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  zoneSettings?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+  zones?: MembersUpdateRequestRolesItemPermissionsAnalytics | undefined;
+}
+export interface MembersUpdateRequestRolesItem {
+  /** Role identifier tag. */
   id: string;
-  permissions?: IamRoleInputPermissions | undefined;
+  /** Description of role's permissions. */
+  description?: string | undefined;
+  /** Role name. */
+  name?: string | undefined;
+  permissions?: MembersUpdateRequestRolesItemPermissions | undefined;
 }
-/** Roles assigned to this member. */
-export type UpdateMemberRequestRolesList = Array<IamRoleInput>;
-/** Array of policies associated with this member. */
-export type UpdateMemberRequestPoliciesList = Array<IamCreateMemberPolicyInput>;
+export type MembersUpdateRequestRolesList = Array<MembersUpdateRequestRolesItem>;
+export type MembersUpdateRequestStatus = "accepted" | "pending";
+export interface MembersUpdateRequestUser {
+  /** The contact email address of the user. */
+  email: string;
+  /** Identifier */
+  id?: string | undefined;
+  /** User's first name */
+  firstName?: string | undefined;
+  /** User's last name */
+  lastName?: string | undefined;
+  /** Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication. */
+  twoFactorAuthenticationEnabled?: boolean | undefined;
+}
+export type MembersUpdateRequestPoliciesItemAccess = "allow" | "deny";
+export type MembersUpdateRequestPoliciesItemPermissionGroupsItem =
+  MembersCreateRequestPoliciesItemPermissionGroupsItem;
+export type MembersUpdateRequestPoliciesItemPermissionGroupsList =
+  Array<MembersCreateRequestPoliciesItemPermissionGroupsItem>;
+export type MembersUpdateRequestPoliciesItemResourceGroupsItem =
+  MembersCreateRequestPoliciesItemPermissionGroupsItem;
+export type MembersUpdateRequestPoliciesItemResourceGroupsList =
+  Array<MembersCreateRequestPoliciesItemPermissionGroupsItem>;
+export interface MembersUpdateRequestPoliciesItem {
+  /** Policy identifier. */
+  id?: string | undefined;
+  /** Allow or deny operations against the resources. */
+  access: MembersUpdateRequestPoliciesItemAccess | (string & {});
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: MembersUpdateRequestPoliciesItemPermissionGroupsList;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups: MembersUpdateRequestPoliciesItemResourceGroupsList;
+}
+export type MembersUpdateRequestPoliciesList = Array<MembersUpdateRequestPoliciesItem>;
 export interface UpdateMemberRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Membership identifier tag. */
   memberId: string;
+  /** Membership identifier tag. */
+  id?: string | undefined;
   /** Roles assigned to this member. */
-  roles?: UpdateMemberRequestRolesList | undefined;
-  /** Array of policies associated with this member. */
-  policies?: UpdateMemberRequestPoliciesList | undefined;
-}
-/** Access policy for the membership */
-export type UpdateMemberResponsePoliciesList = Array<IamListMemberPolicy>;
-/** Roles assigned to this Member. */
-export type UpdateMemberResponseRolesList = Array<IamRole>;
-/** A member's status in the account. */
-export type UpdateMemberResponseStatus = "accepted" | "pending";
-/** Details of the user associated to the membership. */
-export type UpdateMemberResponseUser = CreateMemberResponseUser;
-export interface UpdateMemberResponse {
-  email?: string | null | undefined;
-  id?: string | null | undefined;
-  /** Access policy for the membership */
-  policies?: UpdateMemberResponsePoliciesList | null | undefined;
-  /** Roles assigned to this Member. */
-  roles?: UpdateMemberResponseRolesList | null | undefined;
+  roles?: MembersUpdateRequestRolesList | undefined;
   /** A member's status in the account. */
-  status?: UpdateMemberResponseStatus | null | undefined;
+  status?: MembersUpdateRequestStatus | (string & {}) | undefined;
   /** Details of the user associated to the membership. */
-  user?: CreateMemberResponseUser | null | undefined;
+  user?: MembersUpdateRequestUser | undefined;
+  /** Array of policies associated with this member. */
+  policies?: MembersUpdateRequestPoliciesList | undefined;
 }
-/** The payment method type. */
+export type MembersUpdateResponsePoliciesItemAccess = "allow" | "deny";
+export type MembersUpdateResponsePoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type MembersUpdateResponsePoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type MembersUpdateResponsePoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type MembersUpdateResponsePoliciesItemResourceGroupsItemScopeObjectsItem =
+  MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem;
+export type MembersUpdateResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem>;
+export interface MembersUpdateResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: MembersUpdateResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type MembersUpdateResponsePoliciesItemResourceGroupsItemMeta =
+  MembersCreateResponsePoliciesItemResourceGroupsItemMeta;
+export interface MembersUpdateResponsePoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: MembersUpdateResponsePoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: MembersCreateResponsePoliciesItemResourceGroupsItemMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type MembersUpdateResponsePoliciesItemResourceGroupsList =
+  Array<MembersUpdateResponsePoliciesItemResourceGroupsItem>;
+export interface MembersUpdateResponsePoliciesItem {
+  /** Policy identifier. */
+  id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: MembersUpdateResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: MembersUpdateResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: MembersUpdateResponsePoliciesItemResourceGroupsList | null | undefined;
+}
+export type MembersUpdateResponsePoliciesList = Array<MembersUpdateResponsePoliciesItem>;
+export type MembersUpdateResponseRolesItemPermissionsAnalytics =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsBilling =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsCachePurge =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsDns =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsDnsRecords =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsLb =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsLogs =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsOrganization =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsSsl =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsWaf =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsZoneSettings =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissionsZones =
+  MembersCreateResponseRolesItemPermissionsAnalytics;
+export type MembersUpdateResponseRolesItemPermissions = MembersCreateResponseRolesItemPermissions;
+export type MembersUpdateResponseRolesItem = MembersCreateResponseRolesItem;
+export type MembersUpdateResponseRolesList = Array<MembersCreateResponseRolesItem>;
+export type MembersUpdateResponseStatus = "accepted" | "pending";
+export type MembersUpdateResponseUser = MembersCreateResponseUser;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UpdateMemberResponse {
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
+  /** Access policy for the membership */
+  policies?: MembersUpdateResponsePoliciesList | null | undefined;
+  /** Roles assigned to this Member. */
+  roles?: MembersUpdateResponseRolesList | null | undefined;
+  /** A member's status in the account. */
+  status?: MembersUpdateResponseStatus | null | undefined;
+  /** Details of the user associated to the membership. */
+  user?: MembersCreateResponseUser | null | undefined;
+}
 export type UpdatePaymentMethodRequestType =
   | "CREDIT_CARD"
   | "PAYPAL"
@@ -2241,7 +2994,7 @@ export type UpdatePaymentMethodRequestType =
 export interface UpdatePaymentMethodRequest {
   /** Identifier */
   accountId: string;
-  /** Payment method identifier. */
+  /** Identifier */
   paymentMethodId: string;
   /** Billing address line 1. */
   address?: string | undefined;
@@ -2288,7 +3041,6 @@ export interface UpdatePaymentMethodRequest {
   /** Billing zip code. */
   zipcode?: string | undefined;
 }
-/** The payment method type. */
 export type UpdatePaymentMethodResponseType =
   | "CREDIT_CARD"
   | "PAYPAL"
@@ -2296,7 +3048,10 @@ export type UpdatePaymentMethodResponseType =
   | "SEPA_DEBIT"
   | "LINK"
   | "ACH_DIRECT_DEBIT";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdatePaymentMethodResponse {
+  /** Payment method identifier. */
+  id?: string | null | undefined;
   /** Billing address line 1. */
   address?: string | null | undefined;
   /** Billing address line 2. */
@@ -2319,12 +3074,12 @@ export interface UpdatePaymentMethodResponse {
   country?: string | null | undefined;
   /** Whether this is the default payment method. */
   default?: boolean | null | undefined;
+  /** Device data for fraud prevention. */
+  deviceData?: string | null | undefined;
   /** Card expiration date. */
   expirationDate?: string | null | undefined;
   /** Billing first name. */
   firstName?: string | null | undefined;
-  /** Payment method identifier. */
-  id?: string | null | undefined;
   /** Last four digits of the card number. */
   lastFour?: string | null | undefined;
   /** Billing last name. */
@@ -2335,6 +3090,10 @@ export interface UpdatePaymentMethodResponse {
   paymentAccountEmail?: string | null | undefined;
   /** Payment email address. */
   paymentEmail?: string | null | undefined;
+  /** The payment gateway used. */
+  paymentGateway?: string | null | undefined;
+  /** Payment nonce for tokenized payments. */
+  paymentNonce?: string | null | undefined;
   /** Billing state. */
   state?: string | null | undefined;
   /** The payment method type. */
@@ -2342,91 +3101,253 @@ export interface UpdatePaymentMethodResponse {
   /** Billing zip code. */
   zipcode?: string | null | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type UpdateSubscriptionRequestApp = CreateSubscriptionRequestApp;
+export type SubscriptionsUpdateRequestFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+export type SubscriptionsUpdateRequestRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsUpdateRequestRatePlanId =
+  | string
+  | SubscriptionsUpdateRequestRatePlanIdCase0
+  | (string & {});
+export type SubscriptionsUpdateRequestRatePlanSetsList = Array<string>;
+export interface SubscriptionsUpdateRequestRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsUpdateRequestRatePlanId | undefined;
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsUpdateRequestRatePlanSetsList | undefined;
+}
 export interface UpdateSubscriptionRequest {
   /** Identifier */
   accountId: string;
   /** Subscription identifier tag. */
   subscriptionIdentifier: string;
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsUpdateRequestFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsUpdateRequestRatePlan | undefined;
 }
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type UpdateSubscriptionResponseApp = CreateSubscriptionResponseApp;
-export interface UpdateSubscriptionResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
+export type SubscriptionsUpdateResponseFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+export type SubscriptionsUpdateResponseRatePlanIdCase0 =
+  | "free"
+  | "lite"
+  | "pro"
+  | "pro_plus"
+  | "business"
+  | "enterprise"
+  | "partners_free"
+  | "partners_pro"
+  | "partners_business"
+  | "partners_enterprise";
+export type SubscriptionsUpdateResponseRatePlanId =
+  | string
+  | SubscriptionsUpdateResponseRatePlanIdCase0;
+export type SubscriptionsUpdateResponseRatePlanSetsList = Array<string>;
+export interface SubscriptionsUpdateResponseRatePlan {
+  /** The ID of the rate plan. */
+  id?: SubscriptionsUpdateResponseRatePlanId | null | undefined;
+  /** The currency applied to the rate plan subscription. */
   currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
-  id?: string | null | undefined;
-  price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: SubscriptionsUpdateResponseRatePlanSetsList | null | undefined;
 }
+export type SubscriptionsUpdateResponseState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UpdateSubscriptionResponse {
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: SubscriptionsUpdateResponseFrequency | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: SubscriptionsUpdateResponseRatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: SubscriptionsUpdateResponseState | null | undefined;
+}
+export type TokensUpdateRequestPoliciesItemEffect = "allow" | "deny";
+export type TokensUpdateRequestPoliciesItemPermissionGroupsItemMeta =
+  TokensCreateRequestPoliciesItemPermissionGroupsItemMeta;
+export type TokensUpdateRequestPoliciesItemPermissionGroupsItem =
+  TokensCreateRequestPoliciesItemPermissionGroupsItem;
+export type TokensUpdateRequestPoliciesItemPermissionGroupsList =
+  Array<TokensCreateRequestPoliciesItemPermissionGroupsItem>;
+export type TokensUpdateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
+  [key: string]: string | undefined;
+};
+export type TokensUpdateRequestPoliciesItemResourcesValue =
+  | string
+  | TokensUpdateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
+export type TokensUpdateRequestPoliciesItemResourcesMap = {
+  [key: string]: TokensUpdateRequestPoliciesItemResourcesValue | undefined;
+};
+export interface TokensUpdateRequestPoliciesItem {
+  /** Allow or deny operations against the resources. */
+  effect: TokensUpdateRequestPoliciesItemEffect | (string & {});
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: TokensUpdateRequestPoliciesItemPermissionGroupsList;
+  /** A list of resource names that the policy applies to. */
+  resources: TokensUpdateRequestPoliciesItemResourcesMap;
+}
+export type TokensUpdateRequestPoliciesList = Array<TokensUpdateRequestPoliciesItem>;
+export type TokensUpdateRequestConditionRequestIpInList = Array<string>;
+export type TokensUpdateRequestConditionRequestIpNotInList = Array<string>;
+export interface TokensUpdateRequestConditionRequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: TokensUpdateRequestConditionRequestIpInList | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: TokensUpdateRequestConditionRequestIpNotInList | undefined;
+}
+export interface TokensUpdateRequestCondition {
+  /** Client IP restrictions. */
+  requestIp?: TokensUpdateRequestConditionRequestIp | undefined;
+}
+export type TokensUpdateRequestStatus = "active" | "disabled" | "expired";
 export interface UpdateTokenRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Token identifier tag. */
   tokenId: string;
-  condition?: IamCondition | undefined;
-  expiresOn?: string | undefined;
+  /** Token name. */
   name: string;
+  /** List of access policies assigned to the token. */
+  policies: TokensUpdateRequestPoliciesList;
+  condition?: TokensUpdateRequestCondition | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | undefined;
-  policies: IamTokenPoliciesInput;
-  status?: IamTokenStatus | (string & {}) | undefined;
+  /** Status of the token. */
+  status?: TokensUpdateRequestStatus | (string & {}) | undefined;
 }
-export interface UpdateTokenResponse {
-  condition?: IamCondition | null | undefined;
-  creatorEmailAtCreation?: string | null | undefined;
-  expiresOn?: string | null | undefined;
-  id?: string | null | undefined;
-  issuedOn?: string | null | undefined;
-  lastUsedOn?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  notBefore?: string | null | undefined;
-  policies?: IamTokenPolicies | null | undefined;
-  provisionerId?: string | null | undefined;
-  provisionerType?: string | null | undefined;
-  status?: IamTokenStatus | null | undefined;
-  tokenPrefix?: string | null | undefined;
-  tokenSuffix?: string | null | undefined;
+export type TokensUpdateResponseConditionRequestIpInList = Array<string>;
+export type TokensUpdateResponseConditionRequestIpNotInList = Array<string>;
+export interface TokensUpdateResponseConditionRequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: TokensUpdateResponseConditionRequestIpInList | null | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: TokensUpdateResponseConditionRequestIpNotInList | null | undefined;
 }
-export interface UpdateTransformationsWorkerRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Worker script. */
-  scriptName: string;
-  allowedOrigins?: SpeedWorkerTransformationsAllowedOrigins | undefined;
-  enabled: boolean;
+export interface TokensUpdateResponseCondition {
+  /** Client IP restrictions. */
+  requestIp?: TokensUpdateResponseConditionRequestIp | null | undefined;
 }
-export interface UpdateTransformationsWorkerResponse {
-  allowedOrigins?: SpeedWorkerTransformationsAllowedOrigins | null | undefined;
-  enabled: boolean;
-  /** Name of the Worker script the setting applies to. */
+export type TokensUpdateResponsePoliciesItemEffect = "allow" | "deny";
+export type TokensUpdateResponsePoliciesItemPermissionGroupsItemMeta =
+  MembersCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type TokensUpdateResponsePoliciesItemPermissionGroupsItem =
+  MembersCreateResponsePoliciesItemPermissionGroupsItem;
+export type TokensUpdateResponsePoliciesItemPermissionGroupsList =
+  Array<MembersCreateResponsePoliciesItemPermissionGroupsItem>;
+export type TokensUpdateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
+  [key: string]: string | undefined;
+};
+export type TokensUpdateResponsePoliciesItemResourcesValue =
+  | string
+  | TokensUpdateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
+export type TokensUpdateResponsePoliciesItemResourcesMap = {
+  [key: string]: TokensUpdateResponsePoliciesItemResourcesValue | undefined;
+};
+export interface TokensUpdateResponsePoliciesItem {
+  /** Policy identifier. */
   id: string;
+  /** Allow or deny operations against the resources. */
+  effect: TokensUpdateResponsePoliciesItemEffect;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: TokensUpdateResponsePoliciesItemPermissionGroupsList;
+  /** A list of resource names that the policy applies to. */
+  resources: TokensUpdateResponsePoliciesItemResourcesMap;
+}
+export type TokensUpdateResponsePoliciesList = Array<TokensUpdateResponsePoliciesItem>;
+export type TokensUpdateResponseStatus = "active" | "disabled" | "expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UpdateTokenResponse {
+  /** Token identifier tag. */
+  id?: string | null | undefined;
+  condition?: TokensUpdateResponseCondition | null | undefined;
+  /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
+  creatorEmailAtCreation?: string | null | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | null | undefined;
+  /** The time on which the token was created. */
+  issuedOn?: string | null | undefined;
+  /** Last time the token was used. */
+  lastUsedOn?: string | null | undefined;
+  /** Last time the token was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Token name. */
+  name?: string | null | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
+  notBefore?: string | null | undefined;
+  /** List of access policies assigned to the token. */
+  policies?: TokensUpdateResponsePoliciesList | null | undefined;
+  /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
+  provisionerId?: string | null | undefined;
+  /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
+  provisionerType?: string | null | undefined;
+  /** Status of the token. */
+  status?: TokensUpdateResponseStatus | null | undefined;
+  /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
+  tokenPrefix?: string | null | undefined;
+  /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
+  tokenSuffix?: string | null | undefined;
 }
 export interface VerifyTokenRequest {
   /** Account identifier tag. */
   accountId: string;
 }
+export type TokensVerifyResponseStatus = "active" | "disabled" | "expired";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface VerifyTokenResponse {
-  expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
   id: string;
+  /** Status of the token. */
+  status: TokensVerifyResponseStatus;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | null | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
-  status: IamTokenStatus;
 }
 export type CreateAccountError = AccountCreationForbidden | MissingName | CloudflareOpError;
-/** Create an Account Create an Account. To create the Account within an Organization, provide `unit.id` and omit `standalone`. To create a standalone Free Account, provide `standalone: true` and omit `unit`. Providing both fields is invalid. If you omit both fields, Cloudflare can determine the destination only when the User is an administrator of exactly one Organization. Cloudflare creates the Account in that Organization; otherwise, the request returns an error. Account names are limited to 65 UTF-8 bytes. */
+/** Create an Account. To create the Account within an Organization, provide `unit.id` and omit `standalone`. To create a standalone Free Account, provide `standalone: true` and omit `unit`. Providing both fields is invalid. If you omit both fields, Cloudflare can determine the destination only when the User is an administrator of exactly one Organization. Cloudflare creates the Account in that Organization; otherwise, the request returns an error. Account names are limited to 65 UTF-8 bytes. */
 export const createAccount: API.OperationMethod<
   CreateAccountRequest,
   CreateAccountResponse,
@@ -2444,7 +3365,7 @@ export const createAccount: API.OperationMethod<
 }));
 
 export type CreateAccountOrganizationError = CloudflareOpError;
-/** Move account to organization Move an account into a destination organization, either assigning a standalone account to an organization or moving it between organizations in the same hierarchy. Availability depends on the organization's capabilities. */
+/** Move an account into a destination organization, either assigning a standalone account to an organization or moving it between organizations in the same hierarchy. Availability depends on the organization's capabilities. */
 export const createAccountOrganization: API.OperationMethod<
   CreateAccountOrganizationRequest,
   CreateAccountOrganizationResponse,
@@ -2462,7 +3383,7 @@ export const createAccountOrganization: API.OperationMethod<
 }));
 
 export type CreateClientSecretError = CloudflareOpError;
-/** Create Setup Intent Creates a Stripe setup intent for adding a payment method to an account. Returns a client secret for frontend payment method collection. */
+/** Creates a Stripe setup intent for adding a payment method to an account. Returns a client secret for frontend payment method collection. */
 export const createClientSecret: API.OperationMethod<
   CreateClientSecretRequest,
   CreateClientSecretResponse,
@@ -2484,14 +3405,14 @@ export type CreateMemberError =
   | ValidationError
   | AccountMemberAlreadyExists
   | CloudflareOpError;
-/** Add Member Add a user to the list of members for this account. */
+/** Add a user to the list of members for this account. */
 export const createMember: API.OperationMethod<
   CreateMemberRequest,
   CreateMemberResponse,
   CreateMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateMemberRequest>,
+  input: __S(98, __c6, 2) as any as S.Schema<CreateMemberRequest>,
   output: __S(192, __c12, 0) as any as S.Schema<CreateMemberResponse>,
   errors: [InvalidRoute, ValidationError, AccountMemberAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
@@ -2520,7 +3441,7 @@ export const createPayBadDebt: API.OperationMethod<
 }));
 
 export type CreatePayInvoiceError = CloudflareOpError;
-/** Pay Invoice Pays an outstanding invoice for an account. Returns a Stripe client secret when Strong Customer Authentication (SCA) is required to complete the payment. */
+/** Pays an outstanding invoice for an account. Returns a Stripe client secret when Strong Customer Authentication (SCA) is required to complete the payment. */
 export const createPayInvoice: API.OperationMethod<
   CreatePayInvoiceRequest,
   CreatePayInvoiceResponse,
@@ -2538,7 +3459,7 @@ export const createPayInvoice: API.OperationMethod<
 }));
 
 export type CreatePaymentMethodError = CloudflareOpError;
-/** Create Payment Method Creates a new payment method for an account. */
+/** Creates a new payment method for an account. */
 export const createPaymentMethod: API.OperationMethod<
   CreatePaymentMethodRequest,
   CreatePaymentMethodResponse,
@@ -2556,7 +3477,7 @@ export const createPaymentMethod: API.OperationMethod<
 }));
 
 export type CreateSubscriptionError = JsonDecodeFailure | InvalidRoute | CloudflareOpError;
-/** Create Subscription Creates an account subscription. */
+/** Creates an account or zone subscription. */
 export const createSubscription: API.OperationMethod<
   CreateSubscriptionRequest,
   CreateSubscriptionResponse,
@@ -2564,7 +3485,7 @@ export const createSubscription: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<CreateSubscriptionResponse>,
+  output: __S(336, __c21, 0) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [JsonDecodeFailure, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2578,15 +3499,15 @@ export type CreateTokenError =
   | InvalidTokenName
   | PermissionGroupNotFound
   | CloudflareOpError;
-/** Create Token Create a new Account Owned API token. */
+/** Create a new Account Owned API token. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   CreateTokenResponse,
   CreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<CreateTokenResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<CreateTokenResponse>,
   errors: [InvalidRoute, InvalidTokenName, PermissionGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2596,15 +3517,15 @@ export const createToken: API.OperationMethod<
 }));
 
 export type DeleteAccountError = InvalidRoute | MethodNotAllowed | CloudflareOpError;
-/** Delete a specific account Delete a specific account (only available for tenant admins at this time). This is a permanent operation that will delete any zones or other resources under the account */
+/** Delete a specific account (only available for tenant admins at this time). This is a permanent operation that will delete any zones or other resources under the account */
 export const deleteAccount: API.OperationMethod<
   DeleteAccountRequest,
   DeleteAccountResponse,
   DeleteAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteAccountRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<DeleteAccountResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteAccountRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteAccountResponse>,
   errors: [InvalidRoute, MethodNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2614,15 +3535,15 @@ export const deleteAccount: API.OperationMethod<
 }));
 
 export type DeleteMemberError = MemberNotFound | InvalidRoute | CloudflareOpError;
-/** Remove Member Remove a member from an account. */
+/** Remove a member from an account. */
 export const deleteMember: API.OperationMethod<
   DeleteMemberRequest,
   DeleteMemberResponse,
   DeleteMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DeleteMemberRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<DeleteMemberResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteMemberRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteMemberResponse>,
   errors: [MemberNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2632,15 +3553,15 @@ export const deleteMember: API.OperationMethod<
 }));
 
 export type DeletePaymentMethodError = CloudflareOpError;
-/** Delete Payment Method Deletes a payment method from an account. */
+/** Deletes a payment method from an account. */
 export const deletePaymentMethod: API.OperationMethod<
   DeletePaymentMethodRequest,
   DeletePaymentMethodResponse,
   DeletePaymentMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DeletePaymentMethodRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<DeletePaymentMethodResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DeletePaymentMethodRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<DeletePaymentMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2650,15 +3571,15 @@ export const deletePaymentMethod: API.OperationMethod<
 }));
 
 export type DeleteSubscriptionError = InvalidRoute | EndpointNotFound | CloudflareOpError;
-/** Delete Subscription Deletes an account's subscription. */
+/** Deletes an account's subscription. */
 export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionRequest,
   DeleteSubscriptionResponse,
   DeleteSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<DeleteSubscriptionResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(481, __c30, 1) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [InvalidRoute, EndpointNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2673,15 +3594,15 @@ export type DeleteTokenError =
   | TokenNotFound
   | TokenManagedByCloudflare
   | CloudflareOpError;
-/** Delete Token Destroy an Account Owned API token. */
+/** Destroy an Account Owned API token. */
 export const deleteToken: API.OperationMethod<
   DeleteTokenRequest,
   DeleteTokenResponse,
   DeleteTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DeleteTokenRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<DeleteTokenResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DeleteTokenRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteTokenResponse>,
   errors: [InvalidRoute, MethodNotAllowed, TokenNotFound, TokenManagedByCloudflare],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2690,34 +3611,16 @@ export const deleteToken: API.OperationMethod<
   span: "DeleteToken",
 }));
 
-export type DeleteTransformationsWorkerError = CloudflareOpError;
-/** Delete Image Transformations setting for a Worker Removes the Worker's `/cdn-cgi/image/` URL transformations setting, so the zone-level Image Transformations settings apply again. */
-export const deleteTransformationsWorker: API.OperationMethod<
-  DeleteTransformationsWorkerRequest,
-  DeleteTransformationsWorkerResponse,
-  DeleteTransformationsWorkerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DeleteTransformationsWorkerRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<DeleteTransformationsWorkerResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteTransformationsWorker",
-}));
-
 export type EditInvoiceError = CloudflareOpError;
-/** Toggle PDF Invoices Toggles PDF invoice generation for an account. */
+/** Toggles PDF invoice generation for an account. */
 export const editInvoice: API.OperationMethod<
   EditInvoiceRequest,
   EditInvoiceResponse,
   EditInvoiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<EditInvoiceRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<EditInvoiceResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<EditInvoiceRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<EditInvoiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2726,33 +3629,15 @@ export const editInvoice: API.OperationMethod<
   span: "EditInvoice",
 }));
 
-export type EditUtBillingError = CloudflareOpError;
-/** Change Unique Transformations billing setting Updates the Unique Transformations billing configuration for an account. When enabled, billing data is directed to the Transformations pipeline. Note: setting the value to "off" is not permitted once enabled. */
-export const editUtBilling: API.OperationMethod<
-  EditUtBillingRequest,
-  EditUtBillingResponse,
-  EditUtBillingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<EditUtBillingRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<EditUtBillingResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "EditUtBilling",
-}));
-
 export type GetAccountError = InvalidRoute | CloudflareOpError;
-/** Account Details Get information about a specific account that you are a member of. */
+/** Get information about a specific account that you are a member of. */
 export const getAccount: API.OperationMethod<
   GetAccountRequest,
   GetAccountResponse,
   GetAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetAccountRequest>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetAccountRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<GetAccountResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
@@ -2763,15 +3648,15 @@ export const getAccount: API.OperationMethod<
 }));
 
 export type GetAccountProfileError = CloudflareOpError;
-/** Get account profile Retrieves the business profile (name, email, phone, address, and external metadata) associated with this account's customer record. Profiles can be shared across accounts and organizations. Only available to members of an organization that contains the account. */
+/** Retrieves the business profile (name, email, phone, address, and external metadata) associated with this account's customer record. Profiles can be shared across accounts and organizations. Only available to members of an organization that contains the account. */
 export const getAccountProfile: API.OperationMethod<
   GetAccountProfileRequest,
   GetAccountProfileResponse,
   GetAccountProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetAccountProfileRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<GetAccountProfileResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetAccountProfileRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<GetAccountProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2781,14 +3666,14 @@ export const getAccountProfile: API.OperationMethod<
 }));
 
 export type GetMemberError = MemberNotFound | InvalidRoute | CloudflareOpError;
-/** Member Details Get information about a specific member of an account. */
+/** Get information about a specific member of an account. */
 export const getMember: API.OperationMethod<
   GetMemberRequest,
   GetMemberResponse,
   GetMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetMemberRequest>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetMemberRequest>,
   output: __S(192, __c12, 0) as any as S.Schema<GetMemberResponse>,
   errors: [MemberNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
@@ -2799,14 +3684,14 @@ export const getMember: API.OperationMethod<
 }));
 
 export type GetPaymentMethodError = CloudflareOpError;
-/** Get Payment Method Gets a specific payment method for an account. */
+/** Gets a specific payment method for an account. */
 export const getPaymentMethod: API.OperationMethod<
   GetPaymentMethodRequest,
   GetPaymentMethodResponse,
   GetPaymentMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetPaymentMethodRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetPaymentMethodRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<GetPaymentMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2817,15 +3702,15 @@ export const getPaymentMethod: API.OperationMethod<
 }));
 
 export type GetRoleError = InvalidRoute | CloudflareOpError;
-/** Role Details Get information about a specific role for an account. */
+/** Get information about a specific role for an account. */
 export const getRole: API.OperationMethod<
   GetRoleRequest,
   GetRoleResponse,
   GetRoleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetRoleRequest>,
-  output: __S(673, __c42, 1) as any as S.Schema<GetRoleResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetRoleRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<GetRoleResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2835,15 +3720,15 @@ export const getRole: API.OperationMethod<
 }));
 
 export type GetSpeedSettingsTransformationError = CloudflareOpError;
-/** List Image Resizing configurations for account Returns a list of Image Resizing configurations across all zones for the account. This endpoint is useful for retrieving the transformations (image_resizing) state for all zones belonging to an account. */
+/** Returns a list of Image Resizing configurations across all zones for the account. This endpoint is useful for retrieving the transformations (image_resizing) state for all zones belonging to an account. */
 export const getSpeedSettingsTransformation: API.OperationMethod<
   GetSpeedSettingsTransformationRequest,
   GetSpeedSettingsTransformationResponse,
   GetSpeedSettingsTransformationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetSpeedSettingsTransformationRequest>,
-  output: __S(691, __c43, 3) as any as S.Schema<GetSpeedSettingsTransformationResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetSpeedSettingsTransformationRequest>,
+  output: __S(611, __c38, 3) as any as S.Schema<GetSpeedSettingsTransformationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2853,17 +3738,17 @@ export const getSpeedSettingsTransformation: API.OperationMethod<
 }));
 
 export type GetSubscriptionError = CloudflareOpError;
-/** List Subscriptions Lists all of an account's subscriptions. */
+/** Lists all of an account or zone's subscriptions. */
 export const getSubscription: API.PaginatedOperationMethod<
   GetSubscriptionRequest,
   GetSubscriptionResponse,
   GetSubscriptionError,
   CloudflareOpContext,
-  BillSubsSubscriptionV2
+  SubscriptionsGetForAccountResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c44, 0) as any as S.Schema<GetSubscriptionRequest>,
-    output: __S(705, __c44, 1) as any as S.Schema<GetSubscriptionResponse>,
+    input: __S(624, __c39, 0) as any as S.Schema<GetSubscriptionRequest>,
+    output: __S(625, __c39, 1) as any as S.Schema<GetSubscriptionResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2876,15 +3761,15 @@ export const getSubscription: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetTokenError = InvalidRoute | TokenNotFound | CloudflareOpError;
-/** Token Details Get information about a specific Account Owned API token. */
+/** Get information about a specific Account Owned API token. */
 export const getToken: API.OperationMethod<
   GetTokenRequest,
   GetTokenResponse,
   GetTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetTokenRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<GetTokenResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetTokenRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<GetTokenResponse>,
   errors: [InvalidRoute, TokenNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2893,54 +3778,36 @@ export const getToken: API.OperationMethod<
   span: "GetToken",
 }));
 
-export type GetTransformationsWorkerError = CloudflareOpError;
-/** Get Image Transformations setting for a Worker Returns the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker. The result is `null` when the Worker has no setting of its own, in which case the zone-level Image Transformations settings apply. */
-export const getTransformationsWorker: API.OperationMethod<
-  GetTransformationsWorkerRequest,
-  GetTransformationsWorkerResponse,
-  GetTransformationsWorkerError,
+export type GetTokenPermissionGroupError = InvalidRoute | CloudflareOpError;
+/** Find all available permission groups for Account Owned API Tokens. Each permission group indicates whether the caller can select it when creating a token. Token creation performs the authoritative permission check. */
+export const getTokenPermissionGroup: API.OperationMethod<
+  GetTokenPermissionGroupRequest,
+  GetTokenPermissionGroupResponse,
+  GetTokenPermissionGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetTransformationsWorkerRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<GetTransformationsWorkerResponse>,
-  errors: [],
+  input: __S(688, __c43, 0) as any as S.Schema<GetTokenPermissionGroupRequest>,
+  output: __S(722, __c45, 2) as any as S.Schema<GetTokenPermissionGroupResponse>,
+  errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetTransformationsWorker",
-}));
-
-export type GetUtBillingError = CloudflareOpError;
-/** Get Unique Transformations billing setting Retrieves the Unique Transformations billing configuration for an account. When enabled, billing data is directed to the Transformations pipeline. */
-export const getUtBilling: API.OperationMethod<
-  GetUtBillingRequest,
-  GetUtBillingResponse,
-  GetUtBillingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetUtBillingRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<GetUtBillingResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUtBilling",
+  span: "GetTokenPermissionGroup",
 }));
 
 export type ListAccountsError = CloudflareOpError;
-/** List Accounts List all accounts you have ownership or verified access to. */
+/** List all accounts you have ownership or verified access to. */
 export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsRequest,
   ListAccountsResponse,
   ListAccountsError,
   CloudflareOpContext,
-  IamAccount
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(816, __c51, 0) as any as S.Schema<ListAccountsRequest>,
-    output: __S(819, __c51, 3) as any as S.Schema<ListAccountsResponse>,
+    input: __S(736, __c46, 0) as any as S.Schema<ListAccountsRequest>,
+    output: __S(739, __c46, 3) as any as S.Schema<ListAccountsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2959,15 +3826,15 @@ export const listAccounts: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListEntitlementsError = CloudflareOpError;
-/** Get Account Entitlements Returns the list of entitlements (features and their allocations) for a given account. Each entitlement describes a product feature the account is permitted to use and the allocation value (boolean, count, range, enum, or string) that governs its behaviour. */
+/** Returns the list of entitlements (features and their allocations) for a given account. Each entitlement describes a product feature the account is permitted to use and the allocation value (boolean, count, range, enum, or string) that governs its behaviour. */
 export const listEntitlements: API.OperationMethod<
   ListEntitlementsRequest,
   ListEntitlementsResponse,
   ListEntitlementsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListEntitlementsRequest>,
-  output: __S(839, __c52, 7) as any as S.Schema<ListEntitlementsResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<ListEntitlementsRequest>,
+  output: __S(759, __c47, 7) as any as S.Schema<ListEntitlementsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2977,17 +3844,17 @@ export const listEntitlements: API.OperationMethod<
 }));
 
 export type ListLogAuditsError = CloudflareOpError;
-/** Get account audit logs (Version 2) Gets a list of audit logs for an account. */
+/** Gets a list of audit logs for an account. */
 export const listLogAudits: API.PaginatedOperationMethod<
   ListLogAuditsRequest,
   ListLogAuditsResponse,
   ListLogAuditsError,
   CloudflareOpContext,
-  AaaAuditLogsV2
+  LogsAuditListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(867, __c54, 3) as any as S.Schema<ListLogAuditsRequest>,
-    output: __S(902, __c56, 6) as any as S.Schema<ListLogAuditsResponse>,
+    input: __S(787, __c49, 3) as any as S.Schema<ListLogAuditsRequest>,
+    output: __S(788, __c49, 4) as any as S.Schema<ListLogAuditsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3005,17 +3872,17 @@ export const listLogAudits: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListMembersError = CloudflareOpError;
-/** List Members List all members of an account. */
+/** List all members of an account. */
 export const listMembers: API.PaginatedOperationMethod<
   ListMembersRequest,
   ListMembersResponse,
   ListMembersError,
   CloudflareOpContext,
-  IamMemberWithPolicies
+  MembersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(912, __c57, 0) as any as S.Schema<ListMembersRequest>,
-    output: __S(915, __c57, 3) as any as S.Schema<ListMembersResponse>,
+    input: __S(816, __c51, 0) as any as S.Schema<ListMembersRequest>,
+    output: __S(819, __c51, 3) as any as S.Schema<ListMembersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3033,65 +3900,36 @@ export const listMembers: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListOrganizationsError = CloudflareOpError;
-/** List account organizations Retrieve a list of the organizations that "contain" this account or are managing it. The returned list will be in order from "root" to "leaf", where the "leaf" will be the organization that _immediately_ contains the specified account. */
-export const listOrganizations: API.OperationMethod<
-  ListOrganizationsRequest,
-  ListOrganizationsResponse,
-  ListOrganizationsError,
+export type ListPaymentMethodsError = CloudflareOpError;
+/** Lists all payment methods for an account. */
+export const listPaymentMethods: API.OperationMethod<
+  ListPaymentMethodsRequest,
+  ListPaymentMethodsResponse,
+  ListPaymentMethodsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListOrganizationsRequest>,
-  output: __S(935, __c58, 7) as any as S.Schema<ListOrganizationsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListPaymentMethodsRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<ListPaymentMethodsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListOrganizations",
+  span: "ListPaymentMethods",
 }));
 
-export type ListPaymentMethodsError = CloudflareOpError;
-/** List Payment Methods Lists all payment methods for an account. */
-export const listPaymentMethods: API.PaginatedOperationMethod<
-  ListPaymentMethodsRequest,
-  ListPaymentMethodsResponse,
-  ListPaymentMethodsError,
-  CloudflareOpContext,
-  BillSubsPaymentMethodOutput
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(944, __c59, 0) as any as S.Schema<ListPaymentMethodsRequest>,
-    output: __S(947, __c59, 3) as any as S.Schema<ListPaymentMethodsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListPaymentMethods",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 export type ListRolesError = CloudflareOpError;
-/** List Roles Get all available roles for an account. */
+/** Get all available roles for an account. */
 export const listRoles: API.PaginatedOperationMethod<
   ListRolesRequest,
   ListRolesResponse,
   ListRolesError,
   CloudflareOpContext,
-  IamRole
+  MembersCreateResponseRolesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c60, 0) as any as S.Schema<ListRolesRequest>,
-    output: __S(961, __c60, 1) as any as S.Schema<ListRolesResponse>,
+    input: __S(848, __c53, 0) as any as S.Schema<ListRolesRequest>,
+    output: __S(849, __c53, 1) as any as S.Schema<ListRolesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3110,17 +3948,17 @@ export const listRoles: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTokensError = CloudflareOpError;
-/** List Tokens List Account Owned API tokens created for this account. Callers with `com.cloudflare.api.account.token.list_self` permission only receive tokens they created. Results include active, disabled, and recently-expired tokens when `include_expired` is set to true. */
+/** List Account Owned API tokens created for this account. Callers with `com.cloudflare.api.account.token.list_self` permission only receive tokens they created. Results include active, disabled, and recently-expired tokens when `include_expired` is set to true. */
 export const listTokens: API.PaginatedOperationMethod<
   ListTokensRequest,
   ListTokensResponse,
   ListTokensError,
   CloudflareOpContext,
-  IamTokenBase
+  TokensListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(976, __c61, 0) as any as S.Schema<ListTokensRequest>,
-    output: __S(979, __c61, 3) as any as S.Schema<ListTokensResponse>,
+    input: __S(864, __c54, 0) as any as S.Schema<ListTokensRequest>,
+    output: __S(867, __c54, 3) as any as S.Schema<ListTokensResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3139,15 +3977,15 @@ export const listTokens: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTokensPermissionGroupsError = InvalidRoute | CloudflareOpError;
-/** List Permission Groups Find all available permission groups for Account Owned API Tokens. Each permission group indicates whether the caller can select it when creating a token. Token creation performs the authoritative permission check. */
+/** Find all available permission groups for Account Owned API Tokens. Each permission group indicates whether the caller can select it when creating a token. Token creation performs the authoritative permission check. */
 export const listTokensPermissionGroups: API.OperationMethod<
   ListTokensPermissionGroupsRequest,
   ListTokensPermissionGroupsResponse,
   ListTokensPermissionGroupsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ListTokensPermissionGroupsRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<ListTokensPermissionGroupsResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ListTokensPermissionGroupsRequest>,
+  output: __S(722, __c45, 2) as any as S.Schema<ListTokensPermissionGroupsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3157,44 +3995,33 @@ export const listTokensPermissionGroups: API.OperationMethod<
 }));
 
 export type LogsAuditHistoryError = CloudflareOpError;
-/** Get resource change history from an account audit log entry (Version 2) Returns the chronological change history for the resource identified by the given audit log entry. The endpoint first locates the source audit log entry by `id` (using `action_time` to narrow the lookup window), derives identifying filters from that entry, and then returns matching audit logs within the `since`/`before` window. The `result_info.history_status` field indicates the quality of the resource identification used: - `exact`: Resource was identified by the resource URI. - `approximate`: Resource was identified without the resource URI. - `unavailable`: The source audit log entry did not contain enough information to identify the resource; an empty result is returned. */
-export const logsAuditHistory: API.PaginatedOperationMethod<
+/** Returns the chronological change history for the resource identified by the given audit log entry. The endpoint first locates the source audit log entry by `id` (using `action_time` to narrow the lookup window), derives identifying filters from that entry, and then returns matching audit logs within the `since`/`before` window. The `result_info.history_status` field indicates the quality of the resource identification used: - `exact`: Resource was identified by the resource URI. - `approximate`: Resource was identified without the resource URI. - `unavailable`: The source audit log entry did not contain enough information to identify the resource; an empty result is returned. */
+export const logsAuditHistory: API.OperationMethod<
   LogsAuditHistoryRequest,
   LogsAuditHistoryResponse,
   LogsAuditHistoryError,
-  CloudflareOpContext,
-  AaaAuditLogsV2
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(1008, __c63, 0) as any as S.Schema<LogsAuditHistoryRequest>,
-    output: __S(902, __c56, 6) as any as S.Schema<LogsAuditHistoryResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "LogsAuditHistory",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "resultInfo.cursor",
-      items: "result",
-      pageSize: "limit",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c56, 0) as any as S.Schema<LogsAuditHistoryRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<LogsAuditHistoryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "LogsAuditHistory",
+}));
 
 export type LogsAuditProductCategoriesError = CloudflareOpError;
-/** List account audit log product categories (Version 2) Lists the available audit log product categories and the resource products each one expands to. Use these values with the product_category filter on the account audit logs endpoint. */
+/** Lists the available audit log product categories and the resource products each one expands to. Use these values with the product_category filter on the account audit logs endpoint. */
 export const logsAuditProductCategories: API.OperationMethod<
   LogsAuditProductCategoriesRequest,
   LogsAuditProductCategoriesResponse,
   LogsAuditProductCategoriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<LogsAuditProductCategoriesRequest>,
-  output: __S(1029, __c64, 5) as any as S.Schema<LogsAuditProductCategoriesResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<LogsAuditProductCategoriesRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<LogsAuditProductCategoriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3204,15 +4031,15 @@ export const logsAuditProductCategories: API.OperationMethod<
 }));
 
 export type PaymentMethodsSetAsDefaultError = CloudflareOpError;
-/** Set Default Payment Method Sets a payment method as the default for an account. */
+/** Sets a payment method as the default for an account. */
 export const paymentMethodsSetAsDefault: API.OperationMethod<
   PaymentMethodsSetAsDefaultRequest,
   PaymentMethodsSetAsDefaultResponse,
   PaymentMethodsSetAsDefaultError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<PaymentMethodsSetAsDefaultRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<PaymentMethodsSetAsDefaultResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<PaymentMethodsSetAsDefaultRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<PaymentMethodsSetAsDefaultResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3222,15 +4049,15 @@ export const paymentMethodsSetAsDefault: API.OperationMethod<
 }));
 
 export type PutTokenValueError = InvalidRoute | TokenNotFound | CloudflareOpError;
-/** Roll Token Roll the Account Owned API token secret. */
+/** Roll the Account Owned API token secret. */
 export const putTokenValue: API.OperationMethod<
   PutTokenValueRequest,
   PutTokenValueResponse,
   PutTokenValueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<PutTokenValueRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<PutTokenValueResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<PutTokenValueRequest>,
+  output: __S(945, __c59, 1) as any as S.Schema<PutTokenValueResponse>,
   errors: [InvalidRoute, TokenNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3240,15 +4067,15 @@ export const putTokenValue: API.OperationMethod<
 }));
 
 export type ReceiptsPdfError = CloudflareOpError;
-/** Get Receipt PDF Downloads a receipt as a PDF document. */
+/** Downloads a receipt as a PDF document. */
 export const receiptsPdf: API.OperationMethod<
   ReceiptsPdfRequest,
   ReceiptsPdfResponse,
   ReceiptsPdfError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ReceiptsPdfRequest>,
-  output: __S(1073, __c67, 1) as any as S.Schema<ReceiptsPdfResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ReceiptsPdfRequest>,
+  output: __S(976, __c61, 0) as any as S.Schema<ReceiptsPdfResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3258,15 +4085,15 @@ export const receiptsPdf: API.OperationMethod<
 }));
 
 export type SubscriptionsActionsAppendError = CloudflareOpError;
-/** Append Subscription Action Smartly applies the incoming subscription into the lifecycle of the subscription. */
+/** Smartly applies the incoming subscription into the lifecycle of the subscription. */
 export const subscriptionsActionsAppend: API.OperationMethod<
   SubscriptionsActionsAppendRequest,
   SubscriptionsActionsAppendResponse,
   SubscriptionsActionsAppendError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<SubscriptionsActionsAppendRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SubscriptionsActionsAppendResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<SubscriptionsActionsAppendRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<SubscriptionsActionsAppendResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3276,15 +4103,15 @@ export const subscriptionsActionsAppend: API.OperationMethod<
 }));
 
 export type SubscriptionsBulkCreateError = CloudflareOpError;
-/** Create Subscriptions Creates multiple subscriptions for an account in a single request. */
+/** Creates multiple subscriptions for an account in a single request. */
 export const subscriptionsBulkCreate: API.OperationMethod<
   SubscriptionsBulkCreateRequest,
   SubscriptionsBulkCreateResponse,
   SubscriptionsBulkCreateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1106, __c69, 2) as any as S.Schema<SubscriptionsBulkCreateRequest>,
-  output: __S(1107, __c69, 3) as any as S.Schema<SubscriptionsBulkCreateResponse>,
+  input: __S(1010, __c63, 2) as any as S.Schema<SubscriptionsBulkCreateRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<SubscriptionsBulkCreateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3294,15 +4121,15 @@ export const subscriptionsBulkCreate: API.OperationMethod<
 }));
 
 export type SubscriptionsCancelDowngradeError = CloudflareOpError;
-/** Cancel Delayed Downgrade Cancels pending delayed downgrades for the specified subscriptions. */
+/** Cancels pending delayed downgrades for the specified subscriptions. */
 export const subscriptionsCancelDowngrade: API.OperationMethod<
   SubscriptionsCancelDowngradeRequest,
   SubscriptionsCancelDowngradeResponse,
   SubscriptionsCancelDowngradeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SubscriptionsCancelDowngradeRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<SubscriptionsCancelDowngradeResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<SubscriptionsCancelDowngradeRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<SubscriptionsCancelDowngradeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3312,15 +4139,15 @@ export const subscriptionsCancelDowngrade: API.OperationMethod<
 }));
 
 export type SubscriptionsCancelReasonCreateError = CloudflareOpError;
-/** Create Cancel Reason Records a cancellation reason for an account subscription. */
+/** Records a cancellation reason for an account subscription. */
 export const subscriptionsCancelReasonCreate: API.OperationMethod<
   SubscriptionsCancelReasonCreateRequest,
   SubscriptionsCancelReasonCreateResponse,
   SubscriptionsCancelReasonCreateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<SubscriptionsCancelReasonCreateRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<SubscriptionsCancelReasonCreateResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<SubscriptionsCancelReasonCreateRequest>,
+  output: __S(1056, __c66, 0) as any as S.Schema<SubscriptionsCancelReasonCreateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3330,15 +4157,15 @@ export const subscriptionsCancelReasonCreate: API.OperationMethod<
 }));
 
 export type SubscriptionsCancelReasonGetError = CloudflareOpError;
-/** Get Cancel Reason Gets the cancellation reason for an account subscription. */
+/** Gets the cancellation reason for an account subscription. */
 export const subscriptionsCancelReasonGet: API.OperationMethod<
   SubscriptionsCancelReasonGetRequest,
   SubscriptionsCancelReasonGetResponse,
   SubscriptionsCancelReasonGetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<SubscriptionsCancelReasonGetRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<SubscriptionsCancelReasonGetResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<SubscriptionsCancelReasonGetRequest>,
+  output: __S(1056, __c66, 0) as any as S.Schema<SubscriptionsCancelReasonGetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3348,15 +4175,15 @@ export const subscriptionsCancelReasonGet: API.OperationMethod<
 }));
 
 export type SubscriptionsGetByIdentifierError = CloudflareOpError;
-/** Get Subscription Gets an account subscription by identifier. */
+/** Gets an account subscription by identifier. */
 export const subscriptionsGetByIdentifier: API.OperationMethod<
   SubscriptionsGetByIdentifierRequest,
   SubscriptionsGetByIdentifierResponse,
   SubscriptionsGetByIdentifierError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<SubscriptionsGetByIdentifierRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SubscriptionsGetByIdentifierResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<SubscriptionsGetByIdentifierRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<SubscriptionsGetByIdentifierResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3372,14 +4199,14 @@ export type UpdateAccountError =
   | InvalidRoute
   | MethodNotAllowed
   | CloudflareOpError;
-/** Update Account Update an existing account. Account names are limited to 65 UTF-8 bytes. */
+/** Update an existing account. Account names are limited to 65 UTF-8 bytes. */
 export const updateAccount: API.OperationMethod<
   UpdateAccountRequest,
   UpdateAccountResponse,
   UpdateAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1201, __c75, 1) as any as S.Schema<UpdateAccountRequest>,
+  input: __S(1106, __c69, 2) as any as S.Schema<UpdateAccountRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateAccountResponse>,
   errors: [
     InvalidAccountName,
@@ -3396,15 +4223,15 @@ export const updateAccount: API.OperationMethod<
 }));
 
 export type UpdateAccountProfileError = CloudflareOpError;
-/** Update account profile Partially updates the business profile (name, email, phone, address, and external metadata) associated with this account's parent organization customer record, creating the profile if it does not exist. Changes apply to every account and organization sharing that profile. Omitted, empty, or null fields are left unchanged. Each profile field is limited to 1,000 UTF-8 bytes. Only available to members of an organization that contains the account. */
+/** Partially updates the business profile (name, email, phone, address, and external metadata) associated with this account's parent organization customer record, creating the profile if it does not exist. Changes apply to every account and organization sharing that profile. Omitted, empty, or null fields are left unchanged. Each profile field is limited to 1,000 UTF-8 bytes. Only available to members of an organization that contains the account. */
 export const updateAccountProfile: API.OperationMethod<
   UpdateAccountProfileRequest,
   UpdateAccountProfileResponse,
   UpdateAccountProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<UpdateAccountProfileRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<UpdateAccountProfileResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UpdateAccountProfileRequest>,
+  output: __S(976, __c61, 0) as any as S.Schema<UpdateAccountProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3419,14 +4246,14 @@ export type UpdateMemberError =
   | BadRequest
   | MethodNotAllowed
   | CloudflareOpError;
-/** Update Member Modify an account member. */
+/** Modify an account member. */
 export const updateMember: API.OperationMethod<
   UpdateMemberRequest,
   UpdateMemberResponse,
   UpdateMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1235, __c77, 3) as any as S.Schema<UpdateMemberRequest>,
+  input: __S(1143, __c71, 7) as any as S.Schema<UpdateMemberRequest>,
   output: __S(192, __c12, 0) as any as S.Schema<UpdateMemberResponse>,
   errors: [MemberNotFound, InvalidRoute, BadRequest, MethodNotAllowed],
   serviceErrors: CloudflareServiceErrors,
@@ -3437,14 +4264,14 @@ export const updateMember: API.OperationMethod<
 }));
 
 export type UpdatePaymentMethodError = CloudflareOpError;
-/** Update Payment Method Updates a payment method for an account. */
+/** Updates a payment method for an account. */
 export const updatePaymentMethod: API.OperationMethod<
   UpdatePaymentMethodRequest,
   UpdatePaymentMethodResponse,
   UpdatePaymentMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<UpdatePaymentMethodRequest>,
+  input: __S(1152, __c72, 0) as any as S.Schema<UpdatePaymentMethodRequest>,
   output: __S(272, __c17, 0) as any as S.Schema<UpdatePaymentMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -3459,15 +4286,15 @@ export type UpdateSubscriptionError =
   | InvalidRoute
   | EndpointNotFound
   | CloudflareOpError;
-/** Update Subscription Updates an account subscription. */
+/** Updates an account subscription. */
 export const updateSubscription: API.OperationMethod<
   UpdateSubscriptionRequest,
   UpdateSubscriptionResponse,
   UpdateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<UpdateSubscriptionRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<UpdateSubscriptionResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<UpdateSubscriptionRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<UpdateSubscriptionResponse>,
   errors: [JsonDecodeFailure, InvalidRoute, EndpointNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3482,15 +4309,15 @@ export type UpdateTokenError =
   | TokenNotFound
   | PermissionGroupNotFound
   | CloudflareOpError;
-/** Update Token Update an existing token. */
+/** Update an existing token. */
 export const updateToken: API.OperationMethod<
   UpdateTokenRequest,
   UpdateTokenResponse,
   UpdateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<UpdateTokenRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<UpdateTokenResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<UpdateTokenRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<UpdateTokenResponse>,
   errors: [InvalidRoute, MethodNotAllowed, TokenNotFound, PermissionGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3499,34 +4326,16 @@ export const updateToken: API.OperationMethod<
   span: "UpdateToken",
 }));
 
-export type UpdateTransformationsWorkerError = CloudflareOpError;
-/** Set Image Transformations setting for a Worker Sets the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker. This overrides the zone-level Image Transformations and Allowed Origins settings for requests handled by the Worker. */
-export const updateTransformationsWorker: API.OperationMethod<
-  UpdateTransformationsWorkerRequest,
-  UpdateTransformationsWorkerResponse,
-  UpdateTransformationsWorkerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<UpdateTransformationsWorkerRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<UpdateTransformationsWorkerResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateTransformationsWorker",
-}));
-
 export type VerifyTokenError = MissingAuthenticationToken | InvalidRoute | CloudflareOpError;
-/** Verify Token Test whether a token works. */
+/** Test whether a token works. */
 export const verifyToken: API.OperationMethod<
   VerifyTokenRequest,
   VerifyTokenResponse,
   VerifyTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<VerifyTokenRequest>,
-  output: __S(1313, __c82, 1) as any as S.Schema<VerifyTokenResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<VerifyTokenRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<VerifyTokenResponse>,
   errors: [MissingAuthenticationToken, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3534,6 +4343,12 @@ export const verifyToken: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "VerifyToken",
 }));
+
+// Alias of getTokenPermissionGroup (same route, alternate export name upstream).
+export const listTokenPermissionGroups = getTokenPermissionGroup;
+export type ListTokenPermissionGroupsRequest = GetTokenPermissionGroupRequest;
+export type ListTokenPermissionGroupsResponse = GetTokenPermissionGroupResponse;
+export type ListTokenPermissionGroupsError = GetTokenPermissionGroupError;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -3543,7 +4358,7 @@ function __c0(j: number): any {
         S.Struct({
           id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateAccountRequestUnit" });
+      ).annotate({ identifier: "CreateRequestUnit" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3569,7 +4384,7 @@ function __c1(j: number): any {
           current: S.optional(S.NullOr(S.Number)),
           maximum: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CreateAccountResponseLegacyFlagsEnterpriseZoneQuota" });
+      ).annotate({ identifier: "CreateResponseLegacyFlagsEnterpriseZoneQuota" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3577,7 +4392,7 @@ function __c1(j: number): any {
             S.NullOr(__S(16, __c1, 0)).pipe(T.Body("enterprise_zone_quota")),
           ),
         }),
-      ).annotate({ identifier: "CreateAccountResponseLegacyFlags" });
+      ).annotate({ identifier: "CreateResponseLegacyFlags" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3588,14 +4403,14 @@ function __c1(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("should_display_parent_orgs")),
           ),
         }),
-      ).annotate({ identifier: "CreateAccountResponseManagedBy" });
+      ).annotate({ identifier: "CreateResponseManagedBy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           abuseContactEmail: S.optional(S.NullOr(S.String).pipe(T.Body("abuse_contact_email"))),
           enforceTwofactor: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_twofactor"))),
         }),
-      ).annotate({ identifier: "CreateAccountResponseSettings" });
+      ).annotate({ identifier: "CreateResponseSettings" });
   }
 }
 function __c2(j: number): any {
@@ -3603,13 +4418,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
+          name: S.String,
+          type: S.String,
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           legacyFlags: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("legacy_flags"))),
           managedBy: S.optional(S.NullOr(__S(18, __c1, 2)).pipe(T.Body("managed_by"))),
-          name: S.String,
           settings: S.optional(S.NullOr(__S(19, __c1, 3))),
-          type: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAccountResponse" });
   }
@@ -3664,11 +4479,21 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          access: S.String,
+          permissionGroups: __S(209, __c13, 1).pipe(T.Body("permission_groups")),
+          resourceGroups: __S(209, __c13, 1).pipe(T.Body("resource_groups")),
+        }),
+      ).annotate({ identifier: "MembersCreateRequestPoliciesItem" });
+    case 1:
+      return S.Array(__S(96, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          email: S.optional(S.String),
+          email: S.String,
           roles: S.optional(__S(112, __c7, 0)),
           status: S.optional(S.String),
-          policies: S.optional(__S(211, __c13, 3)),
+          policies: S.optional(__S(97, __c6, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/members", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3695,7 +4520,7 @@ function __c8(j: number): any {
           scopes: S.optional(S.NullOr(S.String)),
           visibility: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroupMeta" });
+      ).annotate({ identifier: "MembersCreateResponsePoliciesItemPermissionGroupsItemMeta" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3703,7 +4528,7 @@ function __c8(j: number): any {
           meta: S.optional(S.NullOr(__S(128, __c8, 0))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroup" });
+      ).annotate({ identifier: "MembersCreateResponsePoliciesItemPermissionGroupsItem" });
     case 2:
       return S.Array(__S(129, __c8, 1));
   }
@@ -3716,7 +4541,7 @@ function __c9(j: number): any {
           read: S.optional(S.NullOr(S.Boolean)),
           write: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "IamGrants" });
+      ).annotate({ identifier: "MembersCreateResponseRolesItemPermissionsAnalytics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3733,7 +4558,7 @@ function __c9(j: number): any {
           zoneSettings: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("zone_settings"))),
           zones: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
-      ).annotate({ identifier: "IamRolePermissions" });
+      ).annotate({ identifier: "MembersCreateResponseRolesItemPermissions" });
   }
 }
 function __c10(j: number): any {
@@ -3741,12 +4566,12 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.String,
           id: S.String,
+          description: S.String,
           name: S.String,
           permissions: __S(145, __c9, 1),
         }),
-      ).annotate({ identifier: "IamRole" });
+      ).annotate({ identifier: "MembersCreateResponseRolesItem" });
     case 1:
       return S.Array(__S(160, __c10, 0));
   }
@@ -3756,61 +4581,63 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
+          key: S.String,
         }),
-      ).annotate({ identifier: "IamResourceGroupMeta" });
+      ).annotate({
+        identifier: "MembersCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem",
+      });
     case 1:
+      return S.Array(__S(176, __c11, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
+          objects: __S(177, __c11, 1),
         }),
-      ).annotate({ identifier: "IamScopeObject" });
-    case 2:
-      return S.Array(__S(177, __c11, 1));
+      ).annotate({ identifier: "MembersCreateResponsePoliciesItemResourceGroupsItemScope" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          objects: __S(178, __c11, 2),
+          key: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamScope" });
+      ).annotate({ identifier: "MembersCreateResponsePoliciesItemResourceGroupsItemMeta" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(176, __c11, 0))),
+          scope: __S(178, __c11, 2),
+          meta: S.optional(S.NullOr(__S(179, __c11, 3))),
           name: S.optional(S.NullOr(S.String)),
-          scope: __S(179, __c11, 3),
         }),
-      ).annotate({ identifier: "IamResourceGroup" });
+      ).annotate({ identifier: "MembersCreateResponsePoliciesItemResourceGroupsItem" });
     case 5:
       return S.Array(__S(180, __c11, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          access: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          access: S.optional(S.NullOr(S.String)),
           permissionGroups: S.optional(
             S.NullOr(__S(130, __c8, 2)).pipe(T.Body("permission_groups")),
           ),
           resourceGroups: S.optional(S.NullOr(__S(181, __c11, 5)).pipe(T.Body("resource_groups"))),
         }),
-      ).annotate({ identifier: "IamListMemberPolicy" });
+      ).annotate({ identifier: "MembersCreateResponsePoliciesItem" });
     case 7:
       return S.Array(__S(182, __c11, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
-          firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
           id: S.optional(S.NullOr(S.String)),
+          firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
           lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
           twoFactorAuthenticationEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("two_factor_authentication_enabled")),
           ),
         }),
-      ).annotate({ identifier: "CreateMemberResponseUser" });
+      ).annotate({ identifier: "MembersCreateResponseUser" });
   }
 }
 function __c12(j: number): any {
@@ -3818,8 +4645,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
           policies: S.optional(S.NullOr(__S(183, __c11, 7))),
           roles: S.optional(S.NullOr(__S(161, __c10, 1))),
           status: S.optional(S.NullOr(S.String)),
@@ -3835,19 +4662,9 @@ function __c13(j: number): any {
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "IamMemberPermissionGroup" });
+      ).annotate({ identifier: "MembersCreateRequestPoliciesItemPermissionGroupsItem" });
     case 1:
       return S.Array(__S(208, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          access: S.String,
-          permissionGroups: __S(209, __c13, 1).pipe(T.Body("permission_groups")),
-          resourceGroups: __S(209, __c13, 1).pipe(T.Body("resource_groups")),
-        }),
-      ).annotate({ identifier: "IamCreateMemberPolicyInput" });
-    case 3:
-      return S.Array(__S(210, __c13, 2));
   }
 }
 function __c14(j: number): any {
@@ -3919,6 +4736,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           address: S.optional(S.NullOr(S.String)),
           address2: S.optional(S.NullOr(S.String)),
           bankAccountType: S.optional(S.NullOr(S.String).pipe(T.Body("bank_account_type"))),
@@ -3930,14 +4748,16 @@ function __c17(j: number): any {
           city: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
           default: S.optional(S.NullOr(S.Boolean)),
+          deviceData: S.optional(S.NullOr(S.String).pipe(T.Body("device_data"))),
           expirationDate: S.optional(S.NullOr(S.String).pipe(T.Body("expiration_date"))),
           firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
-          id: S.optional(S.NullOr(S.String)),
           lastFour: S.optional(S.NullOr(S.String).pipe(T.Body("last_four"))),
           lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
           nickName: S.optional(S.NullOr(S.String).pipe(T.Body("nick_name"))),
           paymentAccountEmail: S.optional(S.NullOr(S.String).pipe(T.Body("payment_account_email"))),
           paymentEmail: S.optional(S.NullOr(S.String).pipe(T.Body("payment_email"))),
+          paymentGateway: S.optional(S.NullOr(S.String).pipe(T.Body("payment_gateway"))),
+          paymentNonce: S.optional(S.NullOr(S.String).pipe(T.Body("payment_nonce"))),
           state: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
           zipcode: S.optional(S.NullOr(S.String)),
@@ -3951,11 +4771,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          app: S.optional(__S(352, __c22, 0)),
-          componentValues: S.optional(__S(321, __c20, 1).pipe(T.Body("component_values"))),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(322, __c20, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(336, __c21, 0)),
+          ratePlan: S.optional(__S(320, __c20, 0).pipe(T.Body("rate_plan"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/subscriptions", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3965,12 +4782,19 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(__S(304, __c19, 0))),
+          currency: S.optional(S.NullOr(S.String)),
+          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
+          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
+          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
+          scope: S.optional(S.NullOr(S.String)),
+          sets: S.optional(S.NullOr(__S(112, __c7, 0))),
         }),
-      ).annotate({ identifier: "BillSubsZone" });
+      ).annotate({ identifier: "SubscriptionsCreateForAccountResponseRatePlan" });
   }
 }
 function __c20(j: number): any {
@@ -3978,40 +4802,32 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          default: S.optional(S.NullOr(S.Number)),
-          displayName: S.optional(S.NullOr(S.String).pipe(T.Body("display_name"))),
-          kind: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          price: S.optional(S.NullOr(S.Number)),
-          value: S.optional(S.NullOr(S.Number)),
+          id: S.optional(__S(304, __c19, 0)),
+          currency: S.optional(S.String),
+          externallyManaged: S.optional(S.Boolean.pipe(T.Body("externally_managed"))),
+          isContract: S.optional(S.Boolean.pipe(T.Body("is_contract"))),
+          publicName: S.optional(S.String.pipe(T.Body("public_name"))),
+          scope: S.optional(S.String),
+          sets: S.optional(__S(112, __c7, 0)),
         }),
-      ).annotate({ identifier: "BillSubsComponentValue" });
-    case 1:
-      return S.Array(__S(320, __c20, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          currency: S.optional(S.NullOr(S.String)),
-          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
-          id: S.optional(S.NullOr(S.String)),
-          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
-          scope: S.optional(S.NullOr(S.String)),
-          sets: S.optional(S.NullOr(__S(112, __c7, 0))),
-        }),
-      ).annotate({ identifier: "BillSubsRatePlan" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          installId: S.optional(S.NullOr(S.String).pipe(T.Body("install_id"))),
-        }),
-      ).annotate({ identifier: "CreateSubscriptionResponseApp" });
+      ).annotate({ identifier: "SubscriptionsCreateForAccountRequestRatePlan" });
   }
 }
 function __c21(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "BillSubsZoneInput" });
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          currency: S.optional(S.NullOr(S.String)),
+          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
+          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
+          frequency: S.optional(S.NullOr(S.String)),
+          price: S.optional(S.NullOr(S.Number)),
+          ratePlan: S.optional(S.NullOr(__S(305, __c19, 1)).pipe(T.Body("rate_plan"))),
+          state: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubscriptionResponse" });
   }
 }
 function __c22(j: number): any {
@@ -4019,44 +4835,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          installId: S.optional(S.String.pipe(T.Body("install_id"))),
-        }),
-      ).annotate({ identifier: "CreateSubscriptionRequestApp" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app: S.optional(S.NullOr(__S(323, __c20, 3))),
-          componentValues: S.optional(
-            S.NullOr(__S(321, __c20, 1)).pipe(T.Body("component_values")),
-          ),
-          currency: S.optional(S.NullOr(S.String)),
-          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
-          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
-          frequency: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(322, __c20, 2)).pipe(T.Body("rate_plan"))),
-          state: S.optional(S.NullOr(S.String)),
-          zone: S.optional(S.NullOr(__S(304, __c19, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSubscriptionResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          condition: S.optional(__S(401, __c25, 1)),
-          expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
           name: S.String,
+          policies: __S(388, __c24, 4),
+          condition: S.optional(__S(390, __c24, 6)),
+          expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
           notBefore: S.optional(S.String.pipe(T.Body("not_before"))),
-          policies: __S(420, __c26, 4),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/tokens", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -4064,18 +4848,18 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.NullOr(__S(401, __c25, 1))),
+          id: S.optional(S.NullOr(S.String)),
+          condition: S.optional(S.NullOr(__S(372, __c23, 4))),
           creatorEmailAtCreation: S.optional(
             S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
-          policies: S.optional(S.NullOr(__S(406, __c25, 6))),
+          policies: S.optional(S.NullOr(__S(374, __c23, 6))),
           provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
           provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
           status: S.optional(S.NullOr(S.String)),
@@ -4086,41 +4870,41 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateTokenResponse" });
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.Union([S.String, __S(368, __c23, 0)]);
+    case 2:
+      return S.Record(S.String, __S(369, __c23, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           in: S.optional(S.NullOr(__S(112, __c7, 0))),
           notIn: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("not_in"))),
         }),
-      ).annotate({ identifier: "IamRequestIp" });
-    case 1:
+      ).annotate({ identifier: "TokensCreateResponseConditionRequestIp" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          requestIp: S.optional(S.NullOr(__S(400, __c25, 0)).pipe(T.Body("request_ip"))),
+          requestIp: S.optional(S.NullOr(__S(371, __c23, 3)).pipe(T.Body("request_ip"))),
         }),
-      ).annotate({ identifier: "IamCondition" });
-    case 2:
-      return S.Record(S.String, S.String);
-    case 3:
-      return S.Record(S.String, __S(402, __c25, 2));
-    case 4:
-      return S.Union([__S(402, __c25, 2), __S(403, __c25, 3)]);
+      ).annotate({ identifier: "TokensCreateResponseCondition" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          effect: S.String,
           id: S.String,
+          effect: S.String,
           permissionGroups: __S(130, __c8, 2).pipe(T.Body("permission_groups")),
-          resources: __S(404, __c25, 4),
+          resources: __S(370, __c23, 2),
         }),
-      ).annotate({ identifier: "IamPolicyWithPermissionGroupsAndResources" });
+      ).annotate({ identifier: "TokensCreateResponsePoliciesItem" });
     case 6:
-      return S.Array(__S(405, __c25, 5));
+      return S.Array(__S(373, __c23, 5));
   }
 }
-function __c26(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4134,29 +4918,43 @@ function __c26(j: number): any {
           scopes: S.optional(S.String),
           visibility: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IamPermissionGroupInputMeta" });
+      ).annotate({ identifier: "TokensCreateRequestPoliciesItemPermissionGroupsItemMeta" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(__S(416, __c26, 0)),
+          meta: S.optional(__S(384, __c24, 0)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IamPermissionGroupInput" });
+      ).annotate({ identifier: "TokensCreateRequestPoliciesItemPermissionGroupsItem" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           effect: S.String,
-          permissionGroups: __S(418, __c26, 2).pipe(T.Body("permission_groups")),
-          resources: __S(404, __c25, 4),
+          permissionGroups: __S(386, __c24, 2).pipe(T.Body("permission_groups")),
+          resources: __S(370, __c23, 2),
         }),
-      ).annotate({ identifier: "IamPolicyWithPermissionGroupsAndResourcesInput" });
+      ).annotate({ identifier: "TokensCreateRequestPoliciesItem" });
     case 4:
-      return S.Array(__S(419, __c26, 3));
+      return S.Array(__S(387, __c24, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          in: S.optional(__S(112, __c7, 0)),
+          notIn: S.optional(__S(112, __c7, 0).pipe(T.Body("not_in"))),
+        }),
+      ).annotate({ identifier: "TokensCreateRequestConditionRequestIp" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          requestIp: S.optional(__S(389, __c24, 5).pipe(T.Body("request_ip"))),
+        }),
+      ).annotate({ identifier: "TokensCreateRequestCondition" });
   }
 }
-function __c27(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4168,7 +4966,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteAccountRequest" });
   }
 }
-function __c28(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4178,7 +4976,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteAccountResponse" });
   }
 }
-function __c29(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4197,7 +4995,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteMemberRequest" });
   }
 }
-function __c30(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4216,17 +5014,15 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeletePaymentMethodRequest" });
   }
 }
-function __c31(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.Unknown, S.String]);
-    case 1:
       return S.suspend(() =>
-        __S(496, __c31, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeletePaymentMethodResponse" });
   }
 }
-function __c32(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4251,7 +5047,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionResponse" });
   }
 }
-function __c33(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4270,30 +5066,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteTokenRequest" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          scriptName: S.String.pipe(T.Label("script_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/settings/transformations/workers/{script_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTransformationsWorkerRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTransformationsWorkerResponse" });
-  }
-}
-function __c35(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4306,39 +5079,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "EditInvoiceRequest" });
   }
 }
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          value: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/settings/ut-billing",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditUtBillingRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditUtBillingResponse" });
-  }
-}
-function __c38(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4350,7 +5091,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetAccountRequest" });
   }
 }
-function __c39(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4372,7 +5113,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetAccountProfileResponse" });
   }
 }
-function __c40(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4387,7 +5128,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetMemberRequest" });
   }
 }
-function __c41(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4406,7 +5147,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetPaymentMethodRequest" });
   }
 }
-function __c42(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4420,15 +5161,15 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.String,
           id: S.String,
+          description: S.String,
           name: S.String,
           permissions: __S(145, __c9, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRoleResponse" });
   }
 }
-function __c43(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4447,22 +5188,22 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           cfZoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("cf_zone_tag"))),
           editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpeedZoneConfigItem" });
+      ).annotate({ identifier: "GetSpeedSettingsTransformationResultItem" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(609, __c38, 1));
     case 3:
       return S.suspend(() =>
-        __S(690, __c43, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(610, __c38, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSpeedSettingsTransformationResponse" });
   }
 }
-function __c44(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4477,37 +5218,32 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(721, __c45, 1).pipe(T.EnvelopePayload()),
+          result: __S(641, __c40, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubscriptionResponse" });
   }
 }
-function __c45(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(323, __c20, 3))),
-          componentValues: S.optional(
-            S.NullOr(__S(321, __c20, 1)).pipe(T.Body("component_values")),
-          ),
+          id: S.optional(S.NullOr(S.String)),
           currency: S.optional(S.NullOr(S.String)),
           currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
           currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
           frequency: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(322, __c20, 2)).pipe(T.Body("rate_plan"))),
+          ratePlan: S.optional(S.NullOr(__S(305, __c19, 1)).pipe(T.Body("rate_plan"))),
           state: S.optional(S.NullOr(S.String)),
-          zone: S.optional(S.NullOr(__S(304, __c19, 0))),
         }),
-      ).annotate({ identifier: "BillSubsSubscriptionV2" });
+      ).annotate({ identifier: "SubscriptionsGetForAccountResultItem" });
     case 1:
-      return S.Array(__S(720, __c45, 0));
+      return S.Array(__S(640, __c40, 0));
   }
 }
-function __c46(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4522,23 +5258,23 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetTokenRequest" });
   }
 }
-function __c47(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.NullOr(__S(401, __c25, 1))),
+          id: S.optional(S.NullOr(S.String)),
+          condition: S.optional(S.NullOr(__S(372, __c23, 4))),
           creatorEmailAtCreation: S.optional(
             S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
-          policies: S.optional(S.NullOr(__S(406, __c25, 6))),
+          policies: S.optional(S.NullOr(__S(374, __c23, 6))),
           provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
           provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
           status: S.optional(S.NullOr(S.String)),
@@ -4548,60 +5284,61 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetTokenResponse" });
   }
 }
-function __c48(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          scriptName: S.String.pipe(T.Label("script_name")),
+          name: S.optional(S.String.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/settings/transformations/workers/{script_name}",
+              uri: "/accounts/{account_id}/tokens/permission_groups",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTransformationsWorkerRequest" });
+      ).annotate({ identifier: "GetTokenPermissionGroupRequest" });
   }
 }
-function __c49(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedOrigins: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("allowed_origins"))),
-          enabled: S.Boolean,
-          id: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTransformationsWorkerResponse" });
+          id: S.optional(S.NullOr(S.String)),
+          category: S.optional(S.NullOr(S.String)),
+          isSelectable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_selectable"))),
+          name: S.optional(S.NullOr(S.String)),
+          scopes: S.optional(S.NullOr(__S(704, __c44, 0))),
+        }),
+      ).annotate({ identifier: "TokensPermissionGroupsGetResultItem" });
+    case 1:
+      return S.Array(__S(720, __c45, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(721, __c45, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTokenPermissionGroupResponse" });
   }
 }
-function __c50(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/settings/ut-billing", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUtBillingRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          direction: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -4609,27 +5346,27 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
+          name: S.String,
+          type: S.String,
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           legacyFlags: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("legacy_flags"))),
           managedBy: S.optional(S.NullOr(__S(18, __c1, 2)).pipe(T.Body("managed_by"))),
-          name: S.String,
           settings: S.optional(S.NullOr(__S(19, __c1, 3))),
-          type: S.String,
         }),
-      ).annotate({ identifier: "IamAccount" });
+      ).annotate({ identifier: "ListResultItem" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(737, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(818, __c51, 2).pipe(T.EnvelopePayload()),
+          result: __S(738, __c46, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4645,153 +5382,161 @@ function __c52(j: number): any {
           max: S.Number,
           min: S.Number,
         }),
-      ).annotate({ identifier: "EntitlementsAllocationValueCase4" });
+      ).annotate({ identifier: "ListEntitlementsResultItemAllocationValueCase4" });
     case 2:
-      return S.Union([S.Boolean, S.Number, S.String, __S(848, __c53, 0), __S(833, __c52, 1)]);
+      return S.Union([S.String, S.Number, S.Boolean, __S(768, __c48, 0), __S(753, __c47, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          value: __S(834, __c52, 2),
+          value: __S(754, __c47, 2),
         }),
-      ).annotate({ identifier: "EntitlementsAllocation" });
+      ).annotate({ identifier: "ListEntitlementsResultItemAllocation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          featureSet: S.String.pipe(T.Body("feature_set")),
           id: S.Number,
+          featureSet: S.String.pipe(T.Body("feature_set")),
           key: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "EntitlementsFeature" });
+      ).annotate({ identifier: "ListEntitlementsResultItemFeature" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          allocation: __S(835, __c52, 3),
+          id: S.String,
+          allocation: __S(755, __c47, 3),
           createdDate: S.String.pipe(T.Body("created_date")),
           deletedDate: S.String.pipe(T.Body("deleted_date")),
           editedDate: S.String.pipe(T.Body("edited_date")),
-          feature: __S(836, __c52, 4),
-          id: S.String,
+          feature: __S(756, __c47, 4),
         }),
-      ).annotate({ identifier: "EntitlementsEntitlement" });
+      ).annotate({ identifier: "ListEntitlementsResultItem" });
     case 6:
-      return S.Array(__S(837, __c52, 5));
+      return S.Array(__S(757, __c47, 5));
     case 7:
       return S.suspend(() =>
-        __S(838, __c52, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(758, __c47, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEntitlementsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c54(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           not: S.optional(__S(112, __c7, 0)),
         }),
-      ).annotate({ identifier: "ListLogAuditsRequestAccountName" });
+      ).annotate({ identifier: "LogsAuditListRequestId" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(880, __c55, 0)),
+          not: S.optional(__S(704, __c44, 0)),
         }),
-      ).annotate({ identifier: "ListLogAuditsRequestActionResult" });
+      ).annotate({ identifier: "LogsAuditListRequestActionResult" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(848, __c53, 0)),
+          not: S.optional(__S(768, __c48, 0)),
         }),
-      ).annotate({ identifier: "ListLogAuditsRequestRawStatusCode" });
+      ).annotate({ identifier: "LogsAuditListRequestRawStatusCode" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          productCategory: S.optional(__S(112, __c7, 0).pipe(T.Query("product_category"))),
-          since: S.String.pipe(T.Query()),
           before: S.String.pipe(T.Query()),
-          direction: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
+          since: S.String.pipe(T.Query()),
+          id: S.optional(__S(784, __c49, 0).pipe(T.DeepQuery("id"))),
           accountName: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("account_name"), T.DeepQuery("account_name")),
+            __S(784, __c49, 0).pipe(T.Body("account_name"), T.DeepQuery("account_name")),
           ),
           actionResult: S.optional(
-            __S(865, __c54, 1).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
+            __S(785, __c49, 1).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
           ),
           actionType: S.optional(
-            __S(865, __c54, 1).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
+            __S(785, __c49, 1).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
           ),
           actorContext: S.optional(
-            __S(865, __c54, 1).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
+            __S(785, __c49, 1).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
           ),
           actorEmail: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
+            __S(784, __c49, 0).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
           ),
-          actorId: S.optional(__S(864, __c54, 0).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
+          actorId: S.optional(__S(784, __c49, 0).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
           actorIpAddress: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
+            __S(784, __c49, 0).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
           ),
           actorTokenId: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
+            __S(784, __c49, 0).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
           ),
           actorTokenName: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
+            __S(784, __c49, 0).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
           ),
           actorType: S.optional(
-            __S(865, __c54, 1).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
+            __S(785, __c49, 1).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
           ),
           auditLogId: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("audit_log_id"), T.DeepQuery("audit_log_id")),
+            __S(784, __c49, 0).pipe(T.Body("audit_log_id"), T.DeepQuery("audit_log_id")),
           ),
-          id: S.optional(__S(864, __c54, 0).pipe(T.DeepQuery("id"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          productCategory: S.optional(__S(112, __c7, 0).pipe(T.Query("product_category"))),
           rawCfRayId: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
+            __S(784, __c49, 0).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
           ),
           rawMethod: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
+            __S(784, __c49, 0).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
           ),
           rawStatusCode: S.optional(
-            __S(866, __c54, 2).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
+            __S(786, __c49, 2).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
           ),
-          rawUri: S.optional(__S(864, __c54, 0).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
+          rawUri: S.optional(__S(784, __c49, 0).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
           resourceId: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
+            __S(784, __c49, 0).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
           ),
           resourceProduct: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
-          ),
-          resourceType: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
+            __S(784, __c49, 0).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
           ),
           resourceScope: S.optional(
-            __S(865, __c54, 1).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
+            __S(785, __c49, 1).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
           ),
-          zoneId: S.optional(__S(864, __c54, 0).pipe(T.Body("zone_id"), T.DeepQuery("zone_id"))),
+          resourceType: S.optional(
+            __S(784, __c49, 0).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
+          ),
+          zoneId: S.optional(__S(784, __c49, 0).pipe(T.Body("zone_id"), T.DeepQuery("zone_id"))),
           zoneName: S.optional(
-            __S(864, __c54, 0).pipe(T.Body("zone_name"), T.DeepQuery("zone_name")),
+            __S(784, __c49, 0).pipe(T.Body("zone_name"), T.DeepQuery("zone_name")),
           ),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/logs/audit", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLogAuditsRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(806, __c50, 6).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogAuditsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "LogsAuditListResultItemAccount" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
@@ -4799,20 +5544,20 @@ function __c56(j: number): any {
           time: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogAction" });
-    case 1:
+      ).annotate({ identifier: "LogsAuditListResultItemAction" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           context: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           ipAddress: S.optional(S.NullOr(S.String).pipe(T.Body("ip_address"))),
           tokenId: S.optional(S.NullOr(S.String).pipe(T.Body("token_id"))),
           tokenName: S.optional(S.NullOr(S.String).pipe(T.Body("token_name"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsV2Actor" });
-    case 2:
+      ).annotate({ identifier: "LogsAuditListResultItemActor" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           cfRayId: S.optional(S.NullOr(S.String).pipe(T.Body("cf_ray_id"))),
@@ -4821,8 +5566,8 @@ function __c56(j: number): any {
           uri: S.optional(S.NullOr(S.String)),
           userAgent: S.optional(S.NullOr(S.String).pipe(T.Body("user_agent"))),
         }),
-      ).annotate({ identifier: "AaaAuditLogRaw" });
-    case 3:
+      ).annotate({ identifier: "LogsAuditListResultItemRaw" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
@@ -4832,41 +5577,34 @@ function __c56(j: number): any {
           scope: S.optional(S.NullOr(S.Unknown)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsV2Resource" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.optional(S.NullOr(__S(304, __c19, 0))),
-          action: S.optional(S.NullOr(__S(896, __c56, 0))),
-          actor: S.optional(S.NullOr(__S(897, __c56, 1))),
-          id: S.optional(S.NullOr(S.String)),
-          raw: S.optional(S.NullOr(__S(898, __c56, 2))),
-          resource: S.optional(S.NullOr(__S(899, __c56, 3))),
-          zone: S.optional(S.NullOr(__S(304, __c19, 0))),
-        }),
-      ).annotate({ identifier: "AaaAuditLogsV2" });
+      ).annotate({ identifier: "LogsAuditListResultItemResource" });
     case 5:
-      return S.Array(__S(900, __c56, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          result: __S(901, __c56, 5).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogAuditsResponse" });
+          id: S.optional(S.NullOr(S.String)),
+          account: S.optional(S.NullOr(__S(800, __c50, 0))),
+          action: S.optional(S.NullOr(__S(801, __c50, 1))),
+          actor: S.optional(S.NullOr(__S(802, __c50, 2))),
+          raw: S.optional(S.NullOr(__S(803, __c50, 3))),
+          resource: S.optional(S.NullOr(__S(804, __c50, 4))),
+          zone: S.optional(S.NullOr(__S(800, __c50, 0))),
+        }),
+      ).annotate({ identifier: "LogsAuditListResultItem" });
+    case 6:
+      return S.Array(__S(805, __c50, 5));
   }
 }
-function __c57(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          direction: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/members", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -4874,103 +5612,26 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
           policies: S.optional(S.NullOr(__S(183, __c11, 7))),
           roles: S.optional(S.NullOr(__S(161, __c10, 1))),
           status: S.optional(S.NullOr(S.String)),
           user: S.optional(S.NullOr(__S(184, __c11, 8))),
         }),
-      ).annotate({ identifier: "IamMemberWithPolicies" });
+      ).annotate({ identifier: "MembersListResultItem" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(817, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(914, __c57, 2).pipe(T.EnvelopePayload()),
+          result: __S(818, __c51, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListMembersResponse" });
   }
 }
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/organizations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOrganizationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountCreation: S.String.pipe(T.Body("account_creation")),
-          accountCreationAppliesTenantDefaults: S.String.pipe(
-            T.Body("account_creation_applies_tenant_defaults"),
-          ),
-          accountDeletion: S.String.pipe(T.Body("account_deletion")),
-          accountMigration: S.String.pipe(T.Body("account_migration")),
-          accountMobility: S.String.pipe(T.Body("account_mobility")),
-          enterpriseAccountCreation: S.String.pipe(T.Body("enterprise_account_creation")),
-          enterpriseCapability: S.String.pipe(T.Body("enterprise_capability")),
-          memberManagement: S.String.pipe(T.Body("member_management")),
-          subOrgCreation: S.String.pipe(T.Body("sub_org_creation")),
-        }),
-      ).annotate({ identifier: "OrganizationsOrganizationFlags" });
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            areChildAccountsAccessibleByOrgMembers: S.optional(
-              S.NullOr(S.Boolean).pipe(T.Body("are_child_accounts_accessible_by_org_members")),
-            ),
-            hierarchyTags: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("hierarchy_tags"))),
-            managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
-            tenantFlags: S.optional(S.NullOr(__S(929, __c58, 1)).pipe(T.Body("tenant_flags"))),
-            tenantType: S.optional(S.NullOr(S.String).pipe(T.Body("tenant_type"))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "OrganizationsOrganizationMeta" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "OrganizationsOrganizationParent" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          businessAddress: S.String.pipe(T.Body("business_address")),
-          businessEmail: S.String.pipe(T.Body("business_email")),
-          businessName: S.String.pipe(T.Body("business_name")),
-          businessPhone: S.String.pipe(T.Body("business_phone")),
-          externalMetadata: S.String.pipe(T.Body("external_metadata")),
-        }),
-      ).annotate({ identifier: "OrganizationsProfile" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          createTime: S.String.pipe(T.Body("create_time")),
-          id: S.String,
-          meta: __S(930, __c58, 2),
-          name: S.String,
-          parent: S.optional(S.NullOr(__S(931, __c58, 3))),
-          profile: S.optional(S.NullOr(__S(932, __c58, 4))),
-        }),
-      ).annotate({ identifier: "OrganizationsOrganization" });
-    case 6:
-      return S.Array(__S(933, __c58, 5));
-    case 7:
-      return S.suspend(() =>
-        __S(934, __c58, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOrganizationsResponse" });
-  }
-}
-function __c59(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4985,6 +5646,7 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           address: S.optional(S.NullOr(S.String)),
           address2: S.optional(S.NullOr(S.String)),
           bankAccountType: S.optional(S.NullOr(S.String).pipe(T.Body("bank_account_type"))),
@@ -4996,31 +5658,30 @@ function __c59(j: number): any {
           city: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
           default: S.optional(S.NullOr(S.Boolean)),
+          deviceData: S.optional(S.NullOr(S.String).pipe(T.Body("device_data"))),
           expirationDate: S.optional(S.NullOr(S.String).pipe(T.Body("expiration_date"))),
           firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
-          id: S.optional(S.NullOr(S.String)),
           lastFour: S.optional(S.NullOr(S.String).pipe(T.Body("last_four"))),
           lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
           nickName: S.optional(S.NullOr(S.String).pipe(T.Body("nick_name"))),
           paymentAccountEmail: S.optional(S.NullOr(S.String).pipe(T.Body("payment_account_email"))),
           paymentEmail: S.optional(S.NullOr(S.String).pipe(T.Body("payment_email"))),
+          paymentGateway: S.optional(S.NullOr(S.String).pipe(T.Body("payment_gateway"))),
+          paymentNonce: S.optional(S.NullOr(S.String).pipe(T.Body("payment_nonce"))),
           state: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
           zipcode: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "BillSubsPaymentMethodOutput" });
+      ).annotate({ identifier: "ListPaymentMethodsResultItem" });
     case 2:
-      return S.Array(__S(945, __c59, 1));
+      return S.Array(__S(833, __c52, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({
-          result: __S(946, __c59, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+        __S(834, __c52, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPaymentMethodsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5041,16 +5702,16 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ListRolesResponse" });
   }
 }
-function __c61(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           direction: S.optional(S.String.pipe(T.Query())),
           includeExpired: S.optional(S.Boolean.pipe(T.Query("include_expired"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/tokens", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -5058,37 +5719,37 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.NullOr(__S(401, __c25, 1))),
+          id: S.optional(S.NullOr(S.String)),
+          condition: S.optional(S.NullOr(__S(372, __c23, 4))),
           creatorEmailAtCreation: S.optional(
             S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
-          policies: S.optional(S.NullOr(__S(406, __c25, 6))),
+          policies: S.optional(S.NullOr(__S(374, __c23, 6))),
           provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
           provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
           status: S.optional(S.NullOr(S.String)),
           tokenPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("token_prefix"))),
           tokenSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("token_suffix"))),
         }),
-      ).annotate({ identifier: "IamTokenBase" });
+      ).annotate({ identifier: "TokensListResultItem" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(978, __c61, 2).pipe(T.EnvelopePayload()),
+          result: __S(866, __c54, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokensResponse" });
   }
 }
-function __c62(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5106,25 +5767,9 @@ function __c62(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokensPermissionGroupsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          category: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          isSelectable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_selectable"))),
-          name: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(S.NullOr(__S(880, __c55, 0))),
-        }),
-      ).annotate({ identifier: "ListTokensPermissionGroupsResponseBodyItem" });
-    case 2:
-      return S.Array(__S(993, __c62, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(994, __c62, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListTokensPermissionGroupsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5132,11 +5777,11 @@ function __c63(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
           actionTime: S.String.pipe(T.Query("action_time")),
-          since: S.String.pipe(T.Query()),
           before: S.String.pipe(T.Query()),
+          since: S.String.pipe(T.Query()),
+          cursor: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -5147,9 +5792,13 @@ function __c63(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsAuditHistoryRequest" });
+    case 1:
+      return S.suspend(() =>
+        __S(806, __c50, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LogsAuditHistoryResponse" });
   }
 }
-function __c64(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,26 +5820,26 @@ function __c64(j: number): any {
           label: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsV2ProductCategoryItem" });
+      ).annotate({ identifier: "LogsAuditProductCategoriesResultItemProductsItem" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(913, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.NullOr(S.String)),
-          products: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          products: S.optional(S.NullOr(__S(914, __c57, 2))),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsV2ProductCategory" });
+      ).annotate({ identifier: "LogsAuditProductCategoriesResultItem" });
     case 4:
-      return S.Array(__S(1027, __c64, 3));
+      return S.Array(__S(915, __c57, 3));
     case 5:
       return S.suspend(() =>
-        __S(1028, __c64, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(916, __c57, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsAuditProductCategoriesResponse" });
   }
 }
-function __c65(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5209,7 +5858,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PaymentMethodsSetAsDefaultRequest" });
   }
 }
-function __c66(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5236,7 +5885,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "PutTokenValueResponse" });
   }
 }
-function __c67(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5254,26 +5903,25 @@ function __c67(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ReceiptsPdfRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.optional(S.String.pipe(T.BinaryResponseBody())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ReceiptsPdfResponse" });
   }
 }
-function __c68(j: number): any {
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "ReceiptsPdfResponse",
+      });
+  }
+}
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           subscriptionIdentifier: S.String.pipe(T.Label("subscription_identifier")),
-          app: S.optional(__S(352, __c22, 0)),
-          componentValues: S.optional(__S(321, __c20, 1).pipe(T.Body("component_values"))),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(322, __c20, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(336, __c21, 0)),
+          ratePlan: S.optional(__S(320, __c20, 0).pipe(T.Body("rate_plan"))),
         })
           .pipe(
             T.Http({
@@ -5286,20 +5934,23 @@ function __c68(j: number): any {
       ).annotate({ identifier: "SubscriptionsActionsAppendRequest" });
   }
 }
-function __c69(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(352, __c22, 0)),
-          componentValues: S.optional(__S(321, __c20, 1).pipe(T.Body("component_values"))),
+          id: S.optional(S.String),
+          currency: S.optional(S.String),
+          currentPeriodEnd: S.optional(S.String.pipe(T.Body("current_period_end"))),
+          currentPeriodStart: S.optional(S.String.pipe(T.Body("current_period_start"))),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(322, __c20, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(336, __c21, 0)),
+          price: S.optional(S.Number),
+          ratePlan: S.optional(__S(320, __c20, 0).pipe(T.Body("rate_plan"))),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BillSubsSubscriptionV2Input" });
+      ).annotate({ identifier: "SubscriptionsBulkCreateRequestSubscriptionsItem" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(1008, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5307,7 +5958,7 @@ function __c69(j: number): any {
           idempKey: S.optional(S.String.pipe(T.Query("idemp_key"))),
           couponCode: S.optional(S.String.pipe(T.Body("coupon_code"))),
           paymentHoldId: S.optional(S.Number.pipe(T.Body("payment_hold_id"))),
-          subscriptions: S.optional(__S(1105, __c69, 1)),
+          subscriptions: S.optional(__S(1009, __c63, 1)),
           userIsOnSession: S.optional(S.Boolean.pipe(T.Body("user_is_on_session"))),
         })
           .pipe(
@@ -5319,12 +5970,12 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientSecrets: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("client_secrets"))),
-          subscriptions: S.optional(S.NullOr(__S(721, __c45, 1))),
+          subscriptions: S.optional(S.NullOr(__S(641, __c40, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SubscriptionsBulkCreateResponse" });
   }
 }
-function __c70(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5343,7 +5994,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SubscriptionsCancelDowngradeRequest" });
   }
 }
-function __c71(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5364,7 +6015,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SubscriptionsCancelReasonCreateRequest" });
   }
 }
-function __c72(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5378,7 +6029,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SubscriptionsCancelReasonCreateResponse" });
   }
 }
-function __c73(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5397,7 +6048,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "SubscriptionsCancelReasonGetRequest" });
   }
 }
-function __c74(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5416,85 +6067,125 @@ function __c74(j: number): any {
       ).annotate({ identifier: "SubscriptionsGetByIdentifierRequest" });
   }
 }
-function __c75(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parentOrgId: S.optional(S.String.pipe(T.Body("parent_org_id"))),
+          parentOrgName: S.optional(S.String.pipe(T.Body("parent_org_name"))),
+          rootOrgId: S.optional(S.String.pipe(T.Body("root_org_id"))),
+          shouldDisplayParentOrgs: S.optional(S.Boolean.pipe(T.Body("should_display_parent_orgs"))),
+        }),
+      ).annotate({ identifier: "UpdateRequestManagedBy" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           abuseContactEmail: S.optional(S.String.pipe(T.Body("abuse_contact_email"))),
           enforceTwofactor: S.optional(S.Boolean.pipe(T.Body("enforce_twofactor"))),
         }),
-      ).annotate({ identifier: "UpdateAccountRequestSettings" });
-    case 1:
+      ).annotate({ identifier: "UpdateRequestSettings" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String,
-          managedBy: S.optional(__S(336, __c21, 0).pipe(T.Body("managed_by"))),
           name: S.String,
-          settings: S.optional(__S(1200, __c75, 0)),
+          managedBy: S.optional(__S(1104, __c69, 0).pipe(T.Body("managed_by"))),
+          settings: S.optional(__S(1105, __c69, 1)),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAccountRequest" });
   }
 }
-function __c76(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          businessAddress: S.optional(S.NullOr(S.String).pipe(T.Body("business_address"))),
-          businessEmail: S.optional(S.NullOr(S.String).pipe(T.Body("business_email"))),
-          businessName: S.optional(S.NullOr(S.String).pipe(T.Body("business_name"))),
-          businessPhone: S.optional(S.NullOr(S.String).pipe(T.Body("business_phone"))),
-          externalMetadata: S.optional(S.NullOr(S.String).pipe(T.Body("external_metadata"))),
+          businessAddress: S.optional(S.String.pipe(T.Body("business_address"))),
+          businessEmail: S.optional(S.String.pipe(T.Body("business_email"))),
+          businessName: S.optional(S.String.pipe(T.Body("business_name"))),
+          businessPhone: S.optional(S.String.pipe(T.Body("business_phone"))),
+          externalMetadata: S.optional(S.String.pipe(T.Body("external_metadata"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/profile", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAccountProfileRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "UpdateAccountProfileResponse",
-      });
   }
 }
-function __c77(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          analytics: S.optional(__S(144, __c9, 0)),
-          billing: S.optional(__S(144, __c9, 0)),
-          cachePurge: S.optional(__S(144, __c9, 0).pipe(T.Body("cache_purge"))),
-          dns: S.optional(__S(144, __c9, 0)),
-          dnsRecords: S.optional(__S(144, __c9, 0).pipe(T.Body("dns_records"))),
-          lb: S.optional(__S(144, __c9, 0)),
-          logs: S.optional(__S(144, __c9, 0)),
-          organization: S.optional(__S(144, __c9, 0)),
-          ssl: S.optional(__S(144, __c9, 0)),
-          waf: S.optional(__S(144, __c9, 0)),
-          zoneSettings: S.optional(__S(144, __c9, 0).pipe(T.Body("zone_settings"))),
-          zones: S.optional(__S(144, __c9, 0)),
+          read: S.optional(S.Boolean),
+          write: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "IamRoleInputPermissions" });
+      ).annotate({ identifier: "MembersUpdateRequestRolesItemPermissionsAnalytics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          permissions: S.optional(__S(1232, __c77, 0)),
+          analytics: S.optional(__S(1136, __c71, 0)),
+          billing: S.optional(__S(1136, __c71, 0)),
+          cachePurge: S.optional(__S(1136, __c71, 0).pipe(T.Body("cache_purge"))),
+          dns: S.optional(__S(1136, __c71, 0)),
+          dnsRecords: S.optional(__S(1136, __c71, 0).pipe(T.Body("dns_records"))),
+          lb: S.optional(__S(1136, __c71, 0)),
+          logs: S.optional(__S(1136, __c71, 0)),
+          organization: S.optional(__S(1136, __c71, 0)),
+          ssl: S.optional(__S(1136, __c71, 0)),
+          waf: S.optional(__S(1136, __c71, 0)),
+          zoneSettings: S.optional(__S(1136, __c71, 0).pipe(T.Body("zone_settings"))),
+          zones: S.optional(__S(1136, __c71, 0)),
         }),
-      ).annotate({ identifier: "IamRoleInput" });
+      ).annotate({ identifier: "MembersUpdateRequestRolesItemPermissions" });
     case 2:
-      return S.Array(__S(1233, __c77, 1));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          permissions: S.optional(__S(1137, __c71, 1)),
+        }),
+      ).annotate({ identifier: "MembersUpdateRequestRolesItem" });
     case 3:
+      return S.Array(__S(1138, __c71, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          id: S.optional(S.String),
+          firstName: S.optional(S.String.pipe(T.Body("first_name"))),
+          lastName: S.optional(S.String.pipe(T.Body("last_name"))),
+          twoFactorAuthenticationEnabled: S.optional(
+            S.Boolean.pipe(T.Body("two_factor_authentication_enabled")),
+          ),
+        }),
+      ).annotate({ identifier: "MembersUpdateRequestUser" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          access: S.String,
+          permissionGroups: __S(209, __c13, 1).pipe(T.Body("permission_groups")),
+          resourceGroups: __S(209, __c13, 1).pipe(T.Body("resource_groups")),
+        }),
+      ).annotate({ identifier: "MembersUpdateRequestPoliciesItem" });
+    case 6:
+      return S.Array(__S(1141, __c71, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           memberId: S.String.pipe(T.Label("member_id")),
-          roles: S.optional(__S(1234, __c77, 2)),
-          policies: S.optional(__S(211, __c13, 3)),
+          id: S.optional(S.String),
+          roles: S.optional(__S(1139, __c71, 3)),
+          status: S.optional(S.String),
+          user: S.optional(__S(1140, __c71, 4)),
+          policies: S.optional(__S(1142, __c71, 6)),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/members/{member_id}", code: 200 }),
@@ -5503,7 +6194,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "UpdateMemberRequest" });
   }
 }
-function __c78(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5544,18 +6235,15 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdatePaymentMethodRequest" });
   }
 }
-function __c79(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           subscriptionIdentifier: S.String.pipe(T.Label("subscription_identifier")),
-          app: S.optional(__S(352, __c22, 0)),
-          componentValues: S.optional(__S(321, __c20, 1).pipe(T.Body("component_values"))),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(322, __c20, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(336, __c21, 0)),
+          ratePlan: S.optional(__S(320, __c20, 0).pipe(T.Body("rate_plan"))),
         })
           .pipe(
             T.Http({
@@ -5568,18 +6256,18 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
   }
 }
-function __c80(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           tokenId: S.String.pipe(T.Label("token_id")),
-          condition: S.optional(__S(401, __c25, 1)),
-          expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
           name: S.String,
+          policies: __S(388, __c24, 4),
+          condition: S.optional(__S(390, __c24, 6)),
+          expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
           notBefore: S.optional(S.String.pipe(T.Body("not_before"))),
-          policies: __S(420, __c26, 4),
           status: S.optional(S.String),
         })
           .pipe(
@@ -5589,28 +6277,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          scriptName: S.String.pipe(T.Label("script_name")),
-          allowedOrigins: S.optional(__S(112, __c7, 0).pipe(T.Body("allowed_origins"))),
-          enabled: S.Boolean,
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/settings/transformations/workers/{script_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTransformationsWorkerRequest" });
-  }
-}
-function __c82(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5623,10 +6290,10 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           id: S.String,
-          notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
           status: S.String,
+          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VerifyTokenResponse" });
   }

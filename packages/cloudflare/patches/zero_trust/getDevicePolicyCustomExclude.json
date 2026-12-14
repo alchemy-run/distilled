@@ -2,9 +2,24 @@
   "description": "Align zero_trust#DevicesPoliciesCustomExcludesGet with distilled cloudflare/zero-trust getDevicePolicyCustomExclude",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesPoliciesCustomExcludesGet",
+      "path": "/shapes/com.cloudflare.zero_trust#GetDevicePolicyCustomExclude"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesPoliciesCustomExcludesGetRequest",
+      "path": "/shapes/com.cloudflare.zero_trust#GetDevicePolicyCustomExcludeRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#GetDevicePolicyCustomExclude/input/target",
       "value": "com.cloudflare.zero_trust#GetDevicePolicyCustomExcludeRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesPoliciesCustomExcludesGetResponse",
+      "path": "/shapes/com.cloudflare.zero_trust#GetDevicePolicyCustomExcludeResponse"
     },
     {
       "op": "replace",

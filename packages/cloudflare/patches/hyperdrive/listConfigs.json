@@ -2,9 +2,24 @@
   "description": "Align hyperdrive#ConfigsList with distilled cloudflare/hyperdrive listConfigs. The endpoint pages its results (20 per page by default, `result_info.page` / `total_pages`; observed 2026-10-06 on an account with 387 configs), so it paginates by page rather than returning a single page.",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsList",
+      "path": "/shapes/com.cloudflare.hyperdrive#ListConfigs"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsListRequest",
+      "path": "/shapes/com.cloudflare.hyperdrive#ListConfigsRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.hyperdrive#ListConfigs/input/target",
       "value": "com.cloudflare.hyperdrive#ListConfigsRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsListResponse",
+      "path": "/shapes/com.cloudflare.hyperdrive#ListConfigsResponse"
     },
     {
       "op": "replace",

@@ -2,9 +2,24 @@
   "description": "Align rulesets#PhasesGetForAccount with distilled cloudflare/rulesets getPhasForAccount",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#PhasesGetForAccount",
+      "path": "/shapes/com.cloudflare.rulesets#GetPhasForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#PhasesGetForAccountRequest",
+      "path": "/shapes/com.cloudflare.rulesets#GetPhasForAccountRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.rulesets#GetPhasForAccount/input/target",
       "value": "com.cloudflare.rulesets#GetPhasForAccountRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#PhasesGetForAccountResponse",
+      "path": "/shapes/com.cloudflare.rulesets#GetPhasForAccountResponse"
     },
     {
       "op": "replace",

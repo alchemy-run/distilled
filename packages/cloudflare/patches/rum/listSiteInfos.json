@@ -2,9 +2,24 @@
   "description": "Align rum#SiteInfoList with distilled cloudflare/rum listSiteInfos",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rum#SiteInfoList",
+      "path": "/shapes/com.cloudflare.rum#ListSiteInfos"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rum#SiteInfoListRequest",
+      "path": "/shapes/com.cloudflare.rum#ListSiteInfosRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.rum#ListSiteInfos/input/target",
       "value": "com.cloudflare.rum#ListSiteInfosRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rum#SiteInfoListResponse",
+      "path": "/shapes/com.cloudflare.rum#ListSiteInfosResponse"
     },
     {
       "op": "replace",

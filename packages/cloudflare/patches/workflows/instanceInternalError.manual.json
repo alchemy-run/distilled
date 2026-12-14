@@ -4,23 +4,17 @@
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#CreateInstance/errors/-",
-      "value": {
-        "target": "com.cloudflare.workflows#WorkflowInternalError"
-      }
+      "value": { "target": "com.cloudflare.workflows#WorkflowInternalError" }
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#GetInstance/errors/-",
-      "value": {
-        "target": "com.cloudflare.workflows#WorkflowInternalError"
-      }
+      "value": { "target": "com.cloudflare.workflows#WorkflowInternalError" }
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#PatchInstanceStatus/errors/-",
-      "value": {
-        "target": "com.cloudflare.workflows#WorkflowInternalError"
-      }
+      "value": { "target": "com.cloudflare.workflows#WorkflowInternalError" }
     }
   ]
 }

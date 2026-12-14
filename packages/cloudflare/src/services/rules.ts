@@ -101,72 +101,99 @@ export class ListNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
-export type ListsKind = "ip" | "redirect" | "hostname" | "asn";
+export type ListsCreateRequestKind = "ip" | "redirect" | "hostname" | "asn";
 export interface CreateListRequest {
   /** The Account ID for this resource. */
   accountId: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
+  kind: ListsCreateRequestKind | (string & {});
+  /** An informative name for the list. Use this name in filter and rule expressions. */
+  name: string;
+  /** An informative summary of the list. */
   description?: string | undefined;
-  kind: ListsKind | (string & {});
-  name: string;
 }
+export type ListsCreateResponseKind = "ip" | "redirect" | "hostname" | "asn";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateListResponse {
-  createdOn: string;
-  description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
-  kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
+  kind: ListsCreateResponseKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** The number of [filters](https://developers.cloudflare.com/api/resources/filters/) referencing the list. */
   numReferencingFilters: number;
+  /** An informative summary of the list. */
+  description?: string | null | undefined;
 }
-export interface ListsListItemIpComment {
+export interface ListsItemsCreateRequestBodyItemListsListItemIPComment {
+  /** An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR. */
   ip: string;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-export type ListsItemRedirectStatusCode = 301 | 302 | 307 | 308;
-/** The definition of the redirect. */
-export interface ListsItemRedirect {
-  includeSubdomains?: boolean | null | undefined;
-  preservePathSuffix?: boolean | null | undefined;
-  preserveQueryString?: boolean | null | undefined;
+export type ListsItemsCreateRequestBodyItemListsListItemRedirectCommentRedirectStatusCode =
+  | 301
+  | 302
+  | 307
+  | 308;
+export interface ListsItemsCreateRequestBodyItemListsListItemRedirectCommentRedirect {
   sourceUrl: string;
-  statusCode?: ListsItemRedirectStatusCode | (number & {}) | null | undefined;
-  subpathMatching?: boolean | null | undefined;
   targetUrl: string;
+  includeSubdomains?: boolean | undefined;
+  preservePathSuffix?: boolean | undefined;
+  preserveQueryString?: boolean | undefined;
+  statusCode?:
+    | ListsItemsCreateRequestBodyItemListsListItemRedirectCommentRedirectStatusCode
+    | (number & {})
+    | undefined;
+  subpathMatching?: boolean | undefined;
 }
-export interface ListsListItemRedirectComment {
-  redirect: ListsItemRedirect;
+export interface ListsItemsCreateRequestBodyItemListsListItemRedirectComment {
+  /** The definition of the redirect. */
+  redirect: ListsItemsCreateRequestBodyItemListsListItemRedirectCommentRedirect;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-/** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
-export interface ListsItemHostname {
-  /** Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains. */
-  excludeExactHostname?: boolean | null | undefined;
+export interface ListsItemsCreateRequestBodyItemListsListItemHostnameCommentHostname {
   urlHostname: string;
+  /** Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains. */
+  excludeExactHostname?: boolean | undefined;
 }
-export interface ListsListItemHostnameComment {
-  hostname: ListsItemHostname;
+export interface ListsItemsCreateRequestBodyItemListsListItemHostnameComment {
+  /** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
+  hostname: ListsItemsCreateRequestBodyItemListsListItemHostnameCommentHostname;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-export interface ListsListItemAsnComment {
+export interface ListsItemsCreateRequestBodyItemListsListItemASNComment {
+  /** Defines a non-negative 32 bit integer. */
   asn: number;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-export type ListsItemsUpdateRequestCollectionItem =
-  | ListsListItemIpComment
-  | ListsListItemRedirectComment
-  | ListsListItemHostnameComment
-  | ListsListItemAsnComment;
-export type ListsItemsUpdateRequestCollection = Array<ListsItemsUpdateRequestCollectionItem>;
+export type ListsItemsCreateRequestBodyItem =
+  | ListsItemsCreateRequestBodyItemListsListItemIPComment
+  | ListsItemsCreateRequestBodyItemListsListItemRedirectComment
+  | ListsItemsCreateRequestBodyItemListsListItemHostnameComment
+  | ListsItemsCreateRequestBodyItemListsListItemASNComment;
+export type ListsItemsCreateRequestBodyList = Array<ListsItemsCreateRequestBodyItem>;
 export interface CreateListItemRequest {
   /** The Account ID for this resource. */
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
-  body: ListsItemsUpdateRequestCollection;
+  body: ListsItemsCreateRequestBodyList;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateListItemResponse {
+  /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
 export interface DeleteListRequest {
@@ -175,24 +202,27 @@ export interface DeleteListRequest {
   /** The unique ID of the list. */
   listId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteListResponse {
+  /** The unique ID of the list. */
   id: string;
 }
-export interface DeleteListItemRequestItemsItem {
+export interface ListsItemsDeleteRequestItemsItem {
   /** Defines the unique ID of the item in the List. */
   id: string;
 }
-/** The list items to delete, identified by their unique IDs. */
-export type DeleteListItemRequestItemsList = Array<DeleteListItemRequestItemsItem>;
+export type ListsItemsDeleteRequestItemsList = Array<ListsItemsDeleteRequestItemsItem>;
 export interface DeleteListItemRequest {
   /** The Account ID for this resource. */
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
   /** The list items to delete, identified by their unique IDs. */
-  items?: DeleteListItemRequestItemsList | undefined;
+  items?: ListsItemsDeleteRequestItemsList | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteListItemResponse {
+  /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
 export interface GetListRequest {
@@ -201,15 +231,25 @@ export interface GetListRequest {
   /** The unique ID of the list. */
   listId: string;
 }
+export type ListsGetResponseKind = "ip" | "redirect" | "hostname" | "asn";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetListResponse {
-  createdOn: string;
-  description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
-  kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
+  kind: ListsGetResponseKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** The number of [filters](https://developers.cloudflare.com/api/resources/filters/) referencing the list. */
   numReferencingFilters: number;
+  /** An informative summary of the list. */
+  description?: string | null | undefined;
 }
 export interface GetListBulkOperationRequest {
   /** The Account ID for this resource. */
@@ -217,36 +257,40 @@ export interface GetListBulkOperationRequest {
   /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
-/** The current status of the asynchronous operation. */
-export type ListsBulkOperationPendingOrRunningStatus = "pending" | "running";
-export interface ListsBulkOperationPendingOrRunning {
+export type ListsBulkOperationsGetResultListsBulkOperationPendingOrRunningStatus =
+  | "pending"
+  | "running";
+export interface ListsBulkOperationsGetResultListsBulkOperationPendingOrRunning {
+  /** The unique operation ID of the asynchronous action. */
   id: string;
   /** The current status of the asynchronous operation. */
-  status: ListsBulkOperationPendingOrRunningStatus;
+  status: ListsBulkOperationsGetResultListsBulkOperationPendingOrRunningStatus;
 }
-/** The current status of the asynchronous operation. */
-export type ListsBulkOperationCompletedStatus = "completed";
-export interface ListsBulkOperationCompleted {
+export type ListsBulkOperationsGetResultListsBulkOperationCompletedStatus = "completed";
+export interface ListsBulkOperationsGetResultListsBulkOperationCompleted {
+  /** The unique operation ID of the asynchronous action. */
+  id: string;
+  /** The RFC 3339 timestamp of when the operation was completed. */
   completed: string;
-  id: string;
   /** The current status of the asynchronous operation. */
-  status: ListsBulkOperationCompletedStatus;
+  status: ListsBulkOperationsGetResultListsBulkOperationCompletedStatus;
 }
-/** The current status of the asynchronous operation. */
-export type ListsBulkOperationFailedStatus = "failed";
-export interface ListsBulkOperationFailed {
+export type ListsBulkOperationsGetResultListsBulkOperationFailedStatus = "failed";
+export interface ListsBulkOperationsGetResultListsBulkOperationFailed {
+  /** The unique operation ID of the asynchronous action. */
+  id: string;
+  /** The RFC 3339 timestamp of when the operation was completed. */
   completed: string;
   /** A message describing the error when the status is `failed`. */
   error: string;
-  id: string;
   /** The current status of the asynchronous operation. */
-  status: ListsBulkOperationFailedStatus;
+  status: ListsBulkOperationsGetResultListsBulkOperationFailedStatus;
 }
-export type ListsOperation =
-  | ListsBulkOperationPendingOrRunning
-  | ListsBulkOperationCompleted
-  | ListsBulkOperationFailed;
-export type GetListBulkOperationResponse = ListsOperation;
+export type ListsBulkOperationsGetResult =
+  | ListsBulkOperationsGetResultListsBulkOperationPendingOrRunning
+  | ListsBulkOperationsGetResultListsBulkOperationCompleted
+  | ListsBulkOperationsGetResultListsBulkOperationFailed;
+export type GetListBulkOperationResponse = ListsBulkOperationsGetResult;
 export interface GetListItemRequest {
   /** The Account ID for this resource. */
   accountId: string;
@@ -255,40 +299,75 @@ export interface GetListItemRequest {
   /** Defines the unique ID of the item in the List. */
   itemId: string;
 }
-export interface ListsListItemIpFull {
+export interface ListsItemsGetResultListsListItemIPFull {
+  /** Defines the unique ID of the item in the List. */
+  id: string;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR. */
   ip: string;
-  comment?: string | null | undefined;
-  createdOn: string;
-  id: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
-}
-export interface ListsListItemHostnameFull {
-  hostname: ListsItemHostname;
+  /** Defines an informative summary of the list item. */
   comment?: string | null | undefined;
-  createdOn: string;
-  id: string;
-  modifiedOn: string;
 }
-export interface ListsListItemRedirectFull {
-  redirect: ListsItemRedirect;
+export interface ListsItemsGetResultListsListItemHostnameFullHostname {
+  urlHostname: string;
+  /** Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains. */
+  excludeExactHostname?: boolean | null | undefined;
+}
+export interface ListsItemsGetResultListsListItemHostnameFull {
+  /** Defines the unique ID of the item in the List. */
+  id: string;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
+  hostname: ListsItemsGetResultListsListItemHostnameFullHostname;
+  /** The RFC 3339 timestamp of when the list was last modified. */
+  modifiedOn: string;
+  /** Defines an informative summary of the list item. */
   comment?: string | null | undefined;
-  createdOn: string;
-  id: string;
-  modifiedOn: string;
 }
-export interface ListsListItemAsnFull {
+export type ListsItemsGetResultListsListItemRedirectFullRedirectStatusCode = 301 | 302 | 307 | 308;
+export interface ListsItemsGetResultListsListItemRedirectFullRedirect {
+  sourceUrl: string;
+  targetUrl: string;
+  includeSubdomains?: boolean | null | undefined;
+  preservePathSuffix?: boolean | null | undefined;
+  preserveQueryString?: boolean | null | undefined;
+  statusCode?: ListsItemsGetResultListsListItemRedirectFullRedirectStatusCode | null | undefined;
+  subpathMatching?: boolean | null | undefined;
+}
+export interface ListsItemsGetResultListsListItemRedirectFull {
+  /** Defines the unique ID of the item in the List. */
+  id: string;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
+  modifiedOn: string;
+  /** The definition of the redirect. */
+  redirect: ListsItemsGetResultListsListItemRedirectFullRedirect;
+  /** Defines an informative summary of the list item. */
+  comment?: string | null | undefined;
+}
+export interface ListsItemsGetResultListsListItemASNFull {
+  /** Defines the unique ID of the item in the List. */
+  id: string;
+  /** Defines a non-negative 32 bit integer. */
   asn: number;
-  comment?: string | null | undefined;
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
-  id: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** Defines an informative summary of the list item. */
+  comment?: string | null | undefined;
 }
-export type ListsItem =
-  | ListsListItemIpFull
-  | ListsListItemHostnameFull
-  | ListsListItemRedirectFull
-  | ListsListItemAsnFull;
-export type GetListItemResponse = ListsItem;
+export type ListsItemsGetResult =
+  | ListsItemsGetResultListsListItemIPFull
+  | ListsItemsGetResultListsListItemHostnameFull
+  | ListsItemsGetResultListsListItemRedirectFull
+  | ListsItemsGetResultListsListItemASNFull;
+export type GetListItemResponse = ListsItemsGetResult;
 export interface ListListItemsRequest {
   /** The Account ID for this resource. */
   accountId: string;
@@ -301,9 +380,50 @@ export interface ListListItemsRequest {
   /** A search query to filter returned items. Its meaning depends on the list type: IP addresses must start with the provided string, hostnames and bulk redirects must contain the string, and ASNs must match the string exactly. */
   search?: string | undefined;
 }
-export type ListsItems = Array<ListsItem>;
+export type ListsItemsListResultItemListsListItemIPFull = ListsItemsGetResultListsListItemIPFull;
+export type ListsItemsListResultItemListsListItemHostnameFullHostname =
+  ListsItemsGetResultListsListItemHostnameFullHostname;
+export type ListsItemsListResultItemListsListItemHostnameFull =
+  ListsItemsGetResultListsListItemHostnameFull;
+export type ListsItemsListResultItemListsListItemRedirectFullRedirectStatusCode =
+  | 301
+  | 302
+  | 307
+  | 308;
+export interface ListsItemsListResultItemListsListItemRedirectFullRedirect {
+  sourceUrl: string;
+  targetUrl: string;
+  includeSubdomains?: boolean | null | undefined;
+  preservePathSuffix?: boolean | null | undefined;
+  preserveQueryString?: boolean | null | undefined;
+  statusCode?:
+    | ListsItemsListResultItemListsListItemRedirectFullRedirectStatusCode
+    | null
+    | undefined;
+  subpathMatching?: boolean | null | undefined;
+}
+export interface ListsItemsListResultItemListsListItemRedirectFull {
+  /** Defines the unique ID of the item in the List. */
+  id: string;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
+  modifiedOn: string;
+  /** The definition of the redirect. */
+  redirect: ListsItemsListResultItemListsListItemRedirectFullRedirect;
+  /** Defines an informative summary of the list item. */
+  comment?: string | null | undefined;
+}
+export type ListsItemsListResultItemListsListItemASNFull = ListsItemsGetResultListsListItemASNFull;
+export type ListsItemsListResultItem =
+  | ListsItemsGetResultListsListItemIPFull
+  | ListsItemsGetResultListsListItemHostnameFull
+  | ListsItemsListResultItemListsListItemRedirectFull
+  | ListsItemsGetResultListsListItemASNFull;
+export type ListsItemsListResultList = Array<ListsItemsListResultItem>;
 export interface ListListItemsResponse {
-  result: ListsItems;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListsItemsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -311,19 +431,29 @@ export interface ListListsRequest {
   /** The Account ID for this resource. */
   accountId: string;
 }
-export interface ListsList {
-  createdOn: string;
-  description?: string | null | undefined;
+export type ListsListResultItemKind = "ip" | "redirect" | "hostname" | "asn";
+export interface ListsListResultItem {
+  /** The unique ID of the list. */
   id: string;
-  kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
+  kind: ListsListResultItemKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** The number of [filters](https://developers.cloudflare.com/api/resources/filters/) referencing the list. */
   numReferencingFilters: number;
+  /** An informative summary of the list. */
+  description?: string | null | undefined;
 }
-export type ListListsResponseBodyList = Array<ListsList>;
+export type ListsListResultList = Array<ListsListResultItem>;
 export interface ListListsResponse {
-  result: ListListsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -332,30 +462,80 @@ export interface UpdateListRequest {
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
+  /** An informative summary of the list. */
   description?: string | undefined;
 }
+export type ListsUpdateResponseKind = "ip" | "redirect" | "hostname" | "asn";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateListResponse {
-  createdOn: string;
-  description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
-  kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was created. */
+  createdOn: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
+  kind: ListsUpdateResponseKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** The number of [filters](https://developers.cloudflare.com/api/resources/filters/) referencing the list. */
   numReferencingFilters: number;
+  /** An informative summary of the list. */
+  description?: string | null | undefined;
 }
+export type ListsItemsUpdateRequestBodyItemListsListItemIPComment =
+  ListsItemsCreateRequestBodyItemListsListItemIPComment;
+export type ListsItemsUpdateRequestBodyItemListsListItemRedirectCommentRedirectStatusCode =
+  | 301
+  | 302
+  | 307
+  | 308;
+export interface ListsItemsUpdateRequestBodyItemListsListItemRedirectCommentRedirect {
+  sourceUrl: string;
+  targetUrl: string;
+  includeSubdomains?: boolean | undefined;
+  preservePathSuffix?: boolean | undefined;
+  preserveQueryString?: boolean | undefined;
+  statusCode?:
+    | ListsItemsUpdateRequestBodyItemListsListItemRedirectCommentRedirectStatusCode
+    | (number & {})
+    | undefined;
+  subpathMatching?: boolean | undefined;
+}
+export interface ListsItemsUpdateRequestBodyItemListsListItemRedirectComment {
+  /** The definition of the redirect. */
+  redirect: ListsItemsUpdateRequestBodyItemListsListItemRedirectCommentRedirect;
+  /** Defines an informative summary of the list item. */
+  comment?: string | undefined;
+}
+export type ListsItemsUpdateRequestBodyItemListsListItemHostnameCommentHostname =
+  ListsItemsCreateRequestBodyItemListsListItemHostnameCommentHostname;
+export type ListsItemsUpdateRequestBodyItemListsListItemHostnameComment =
+  ListsItemsCreateRequestBodyItemListsListItemHostnameComment;
+export type ListsItemsUpdateRequestBodyItemListsListItemASNComment =
+  ListsItemsCreateRequestBodyItemListsListItemASNComment;
+export type ListsItemsUpdateRequestBodyItem =
+  | ListsItemsCreateRequestBodyItemListsListItemIPComment
+  | ListsItemsUpdateRequestBodyItemListsListItemRedirectComment
+  | ListsItemsCreateRequestBodyItemListsListItemHostnameComment
+  | ListsItemsCreateRequestBodyItemListsListItemASNComment;
+export type ListsItemsUpdateRequestBodyList = Array<ListsItemsUpdateRequestBodyItem>;
 export interface UpdateListItemRequest {
   /** The Account ID for this resource. */
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
-  body: ListsItemsUpdateRequestCollection;
+  body: ListsItemsUpdateRequestBodyList;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateListItemResponse {
+  /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
 export type CreateListError = ListAlreadyExists | Forbidden | CloudflareOpError;
-/** Create a list Creates a new list of the specified kind. */
+/** Creates a new list of the specified kind. */
 export const createList: API.OperationMethod<
   CreateListRequest,
   CreateListResponse,
@@ -373,7 +553,7 @@ export const createList: API.OperationMethod<
 }));
 
 export type CreateListItemError = CloudflareOpError;
-/** Create list items Appends new items to the list. This operation is asynchronous. To get the current operation status, invoke the `Get bulk operation status` endpoint with the returned `operation_id`. There is a limit of 1 pending bulk operation per account. If an outstanding bulk operation is in progress, the request will be rejected. */
+/** Appends new items to the list. This operation is asynchronous. To get the current operation status, invoke the `Get bulk operation status` endpoint with the returned `operation_id`. There is a limit of 1 pending bulk operation per account. If an outstanding bulk operation is in progress, the request will be rejected. */
 export const createListItem: API.OperationMethod<
   CreateListItemRequest,
   CreateListItemResponse,
@@ -391,15 +571,15 @@ export const createListItem: API.OperationMethod<
 }));
 
 export type DeleteListError = ListNotFound | Forbidden | CloudflareOpError;
-/** Delete a list Deletes a specific list and all its items. */
+/** Deletes a specific list and all its items. */
 export const deleteList: API.OperationMethod<
   DeleteListRequest,
   DeleteListResponse,
   DeleteListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DeleteListRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<DeleteListResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteListRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<DeleteListResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -409,14 +589,14 @@ export const deleteList: API.OperationMethod<
 }));
 
 export type DeleteListItemError = CloudflareOpError;
-/** Delete list items Removes one or more items from a list. This operation is asynchronous. To get the current operation status, invoke the `Get bulk operation status` endpoint with the returned `operation_id`. There is a limit of 1 pending bulk operation per account. If an outstanding bulk operation is in progress, the request will be rejected. */
+/** Removes one or more items from a list. This operation is asynchronous. To get the current operation status, invoke the `Get bulk operation status` endpoint with the returned `operation_id`. There is a limit of 1 pending bulk operation per account. If an outstanding bulk operation is in progress, the request will be rejected. */
 export const deleteListItem: API.OperationMethod<
   DeleteListItemRequest,
   DeleteListItemResponse,
   DeleteListItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(90, __c11, 2) as any as S.Schema<DeleteListItemRequest>,
+  input: __S(82, __c10, 2) as any as S.Schema<DeleteListItemRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<DeleteListItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -427,14 +607,14 @@ export const deleteListItem: API.OperationMethod<
 }));
 
 export type GetListError = ListNotFound | Forbidden | CloudflareOpError;
-/** Get a list Fetches the details of a list. */
+/** Fetches the details of a list. */
 export const getList: API.OperationMethod<
   GetListRequest,
   GetListResponse,
   GetListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetListRequest>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetListRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<GetListResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -445,15 +625,15 @@ export const getList: API.OperationMethod<
 }));
 
 export type GetListBulkOperationError = ListNotFound | Forbidden | CloudflareOpError;
-/** Get bulk operation status Gets the current status of an asynchronous operation on a list. The `status` property can have one of the following values: `pending`, `running`, `completed`, or `failed`. If the status is `failed`, the `error` property will contain a message describing the error. */
+/** Gets the current status of an asynchronous operation on a list. The `status` property can have one of the following values: `pending`, `running`, `completed`, or `failed`. If the status is `failed`, the `error` property will contain a message describing the error. */
 export const getListBulkOperation: API.OperationMethod<
   GetListBulkOperationRequest,
   GetListBulkOperationResponse,
   GetListBulkOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetListBulkOperationRequest>,
-  output: __S(109, __c13, 5) as any as S.Schema<GetListBulkOperationResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetListBulkOperationRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<GetListBulkOperationResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -463,15 +643,15 @@ export const getListBulkOperation: API.OperationMethod<
 }));
 
 export type GetListItemError = CloudflareOpError;
-/** Get a list item Fetches a list item in the list. */
+/** Fetches a list item in the list. */
 export const getListItem: API.OperationMethod<
   GetListItemRequest,
   GetListItemResponse,
   GetListItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetListItemRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<GetListItemResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetListItemRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<GetListItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -481,13 +661,13 @@ export const getListItem: API.OperationMethod<
 }));
 
 export type ListListItemsError = ListNotFound | Forbidden | CloudflareOpError;
-/** Get list items Fetches all the items in the list. */
+/** Fetches all the items in the list. */
 export const listListItems: API.PaginatedOperationMethod<
   ListListItemsRequest,
   ListListItemsResponse,
   ListListItemsError,
   CloudflareOpContext,
-  ListsItem
+  ListsItemsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListListItemsRequest>,
@@ -509,13 +689,13 @@ export const listListItems: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListListsError = Forbidden | CloudflareOpError;
-/** Get lists Fetches all lists in the account. */
+/** Fetches all lists in the account. */
 export const listLists: API.PaginatedOperationMethod<
   ListListsRequest,
   ListListsResponse,
   ListListsError,
   CloudflareOpContext,
-  ListsList
+  ListsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c1, 0) as any as S.Schema<ListListsRequest>,
@@ -532,7 +712,7 @@ export const listLists: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateListError = ListNotFound | Forbidden | CloudflareOpError;
-/** Update a list Updates the description of a list. */
+/** Updates the description of a list. */
 export const updateList: API.OperationMethod<
   UpdateListRequest,
   UpdateListResponse,
@@ -550,7 +730,7 @@ export const updateList: API.OperationMethod<
 }));
 
 export type UpdateListItemError = ListNotFound | Forbidden | CloudflareOpError;
-/** Update all list items Removes all existing items from the list and adds the provided items to the list. This operation is asynchronous. To get the current operation status, invoke the `Get bulk operation status` endpoint with the returned `operation_id`. There is a limit of 1 pending bulk operation per account. If an outstanding bulk operation is in progress, the request will be rejected. */
+/** Removes all existing items from the list and adds the provided items to the list. This operation is asynchronous. To get the current operation status, invoke the `Get bulk operation status` endpoint with the returned `operation_id`. There is a limit of 1 pending bulk operation per account. If an outstanding bulk operation is in progress, the request will be rejected. */
 export const updateListItem: API.OperationMethod<
   UpdateListItemRequest,
   UpdateListItemResponse,
@@ -589,7 +769,7 @@ function __c0(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListListItemsRequest" });
     case 1:
-      return S.Array(__S(124, __c15, 4));
+      return S.Array(__S(118, __c14, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -612,16 +792,16 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          description: S.optional(S.NullOr(S.String)),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
           kind: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
           numItems: S.Number.pipe(T.Body("num_items")),
           numReferencingFilters: S.Number.pipe(T.Body("num_referencing_filters")),
+          description: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListsList" });
+      ).annotate({ identifier: "ListsListResultItem" });
     case 2:
       return S.Array(__S(9, __c1, 1));
     case 3:
@@ -660,7 +840,7 @@ function __c3(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           listId: S.String.pipe(T.Label("list_id")),
-          body: __S(61, __c7, 5).pipe(T.HttpBody()),
+          body: __S(63, __c7, 7).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -679,9 +859,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          description: S.optional(S.String),
           kind: S.String,
           name: S.String,
+          description: S.optional(S.String),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/rules/lists", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -693,14 +873,14 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          description: S.optional(S.NullOr(S.String)),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
           kind: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
           numItems: S.Number.pipe(T.Body("num_items")),
           numReferencingFilters: S.Number.pipe(T.Body("num_referencing_filters")),
+          description: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateListResponse" });
   }
@@ -712,7 +892,7 @@ function __c6(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           listId: S.String.pipe(T.Label("list_id")),
-          body: __S(61, __c7, 5).pipe(T.HttpBody()),
+          body: __S(63, __c7, 7).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -733,32 +913,55 @@ function __c7(j: number): any {
           ip: S.String,
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemIpComment" });
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemIPComment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          redirect: __S(72, __c9, 0),
-          comment: S.optional(S.String),
+          sourceUrl: S.String.pipe(T.Body("source_url")),
+          targetUrl: S.String.pipe(T.Body("target_url")),
+          includeSubdomains: S.optional(S.Boolean.pipe(T.Body("include_subdomains"))),
+          preservePathSuffix: S.optional(S.Boolean.pipe(T.Body("preserve_path_suffix"))),
+          preserveQueryString: S.optional(S.Boolean.pipe(T.Body("preserve_query_string"))),
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+          subpathMatching: S.optional(S.Boolean.pipe(T.Body("subpath_matching"))),
         }),
-      ).annotate({ identifier: "ListsListItemRedirectComment" });
+      ).annotate({
+        identifier: "ListsItemsCreateRequestBodyItemListsListItemRedirectCommentRedirect",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hostname: __S(73, __c9, 1),
+          redirect: __S(57, __c7, 1),
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemHostnameComment" });
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemRedirectComment" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          urlHostname: S.String.pipe(T.Body("url_hostname")),
+          excludeExactHostname: S.optional(S.Boolean.pipe(T.Body("exclude_exact_hostname"))),
+        }),
+      ).annotate({
+        identifier: "ListsItemsCreateRequestBodyItemListsListItemHostnameCommentHostname",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: __S(59, __c7, 3),
+          comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemHostnameComment" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           asn: S.Number,
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemAsnComment" });
-    case 4:
-      return S.Union([__S(56, __c7, 0), __S(57, __c7, 1), __S(58, __c7, 2), __S(59, __c7, 3)]);
-    case 5:
-      return S.Array(__S(60, __c7, 4));
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemASNComment" });
+    case 6:
+      return S.Union([__S(56, __c7, 0), __S(58, __c7, 2), __S(60, __c7, 4), __S(61, __c7, 5)]);
+    case 7:
+      return S.Array(__S(62, __c7, 6));
   }
 }
 function __c8(j: number): any {
@@ -772,33 +975,6 @@ function __c8(j: number): any {
   }
 }
 function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
-          preservePathSuffix: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preserve_path_suffix"))),
-          preserveQueryString: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("preserve_query_string")),
-          ),
-          sourceUrl: S.String.pipe(T.Body("source_url")),
-          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
-          subpathMatching: S.optional(S.NullOr(S.Boolean).pipe(T.Body("subpath_matching"))),
-          targetUrl: S.String.pipe(T.Body("target_url")),
-        }),
-      ).annotate({ identifier: "ListsItemRedirect" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          excludeExactHostname: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("exclude_exact_hostname")),
-          ),
-          urlHostname: S.String.pipe(T.Body("url_hostname")),
-        }),
-      ).annotate({ identifier: "ListsItemHostname" });
-  }
-}
-function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -823,22 +999,22 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteListResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "DeleteListItemRequestItemsItem" });
+      ).annotate({ identifier: "ListsItemsDeleteRequestItemsItem" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           listId: S.String.pipe(T.Label("list_id")),
-          items: S.optional(__S(89, __c11, 1)),
+          items: S.optional(__S(81, __c10, 1)),
         })
           .pipe(
             T.Http({
@@ -851,7 +1027,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteListItemRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -870,7 +1046,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetListRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -893,33 +1069,33 @@ function __c13(j: number): any {
           id: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ListsBulkOperationPendingOrRunning" });
+      ).annotate({ identifier: "ListsBulkOperationsGetResultListsBulkOperationPendingOrRunning" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          completed: S.String,
           id: S.String,
+          completed: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ListsBulkOperationCompleted" });
+      ).annotate({ identifier: "ListsBulkOperationsGetResultListsBulkOperationCompleted" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           completed: S.String,
           error: S.String,
-          id: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ListsBulkOperationFailed" });
+      ).annotate({ identifier: "ListsBulkOperationsGetResultListsBulkOperationFailed" });
     case 4:
-      return S.Union([__S(105, __c13, 1), __S(106, __c13, 2), __S(107, __c13, 3)]);
+      return S.Union([__S(97, __c12, 1), __S(98, __c12, 2), __S(99, __c12, 3)]);
     case 5:
       return S.suspend(() =>
-        __S(108, __c13, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(100, __c12, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetListBulkOperationResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -939,58 +1115,81 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetListItemRequest" });
     case 1:
       return S.suspend(() =>
-        __S(124, __c15, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(118, __c14, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetListItemResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ip: S.String,
-          comment: S.optional(S.NullOr(S.String)),
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          ip: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
+          comment: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListsListItemIpFull" });
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemIPFull" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hostname: __S(73, __c9, 1),
-          comment: S.optional(S.NullOr(S.String)),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          urlHostname: S.String.pipe(T.Body("url_hostname")),
+          excludeExactHostname: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("exclude_exact_hostname")),
+          ),
         }),
-      ).annotate({ identifier: "ListsListItemHostnameFull" });
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemHostnameFullHostname" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          redirect: __S(72, __c9, 0),
-          comment: S.optional(S.NullOr(S.String)),
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          hostname: __S(113, __c14, 1),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
+          comment: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListsListItemRedirectFull" });
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemHostnameFull" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          asn: S.Number,
-          comment: S.optional(S.NullOr(S.String)),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          sourceUrl: S.String.pipe(T.Body("source_url")),
+          targetUrl: S.String.pipe(T.Body("target_url")),
+          includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
+          preservePathSuffix: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preserve_path_suffix"))),
+          preserveQueryString: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("preserve_query_string")),
+          ),
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+          subpathMatching: S.optional(S.NullOr(S.Boolean).pipe(T.Body("subpath_matching"))),
         }),
-      ).annotate({ identifier: "ListsListItemAsnFull" });
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemRedirectFullRedirect" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          redirect: __S(115, __c14, 3),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemRedirectFull" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          asn: S.Number,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemASNFull" });
+    case 6:
       return S.Union([
-        __S(120, __c15, 0),
-        __S(121, __c15, 1),
-        __S(122, __c15, 2),
-        __S(123, __c15, 3),
+        __S(112, __c14, 0),
+        __S(114, __c14, 2),
+        __S(116, __c14, 4),
+        __S(117, __c14, 5),
       ]);
   }
 }

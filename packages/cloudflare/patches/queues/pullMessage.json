@@ -2,9 +2,24 @@
   "description": "Align queues#MessagesPull with distilled cloudflare/queues pullMessage",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.queues#MessagesPull",
+      "path": "/shapes/com.cloudflare.queues#PullMessage"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.queues#MessagesPullRequest",
+      "path": "/shapes/com.cloudflare.queues#PullMessageRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.queues#PullMessage/input/target",
       "value": "com.cloudflare.queues#PullMessageRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.queues#MessagesPullResponse",
+      "path": "/shapes/com.cloudflare.queues#PullMessageResponse"
     },
     {
       "op": "replace",

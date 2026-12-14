@@ -2,9 +2,24 @@
   "description": "Align ai_search#InstancesCreate with distilled cloudflare/aisearch createInstance",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#InstancesCreate",
+      "path": "/shapes/com.cloudflare.ai_search#CreateInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#InstancesCreateRequest",
+      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai_search#CreateInstance/input/target",
       "value": "com.cloudflare.ai_search#CreateInstanceRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#InstancesCreateResponse",
+      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceResponse"
     },
     {
       "op": "replace",

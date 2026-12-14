@@ -147,57 +147,59 @@ export class SiteNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** A list of rule identifiers to delete. */
-export type BulkCreateRulesRequestDeleteRulesList = Array<string>;
-export type BulkCreateRulesRequestRulesItemPathsList = Array<string>;
-export interface BulkCreateRulesRequestRulesItem {
-  host?: string | undefined;
+export type RulesBulkCreateRequestDeleteRulesList = Array<string>;
+export type RulesBulkCreateRequestRulesItemPathsList = Array<string>;
+export interface RulesBulkCreateRequestRulesItem {
+  /** The Web Analytics rule identifier. */
   id?: string | undefined;
+  host?: string | undefined;
   inclusive?: boolean | undefined;
   isPaused?: boolean | undefined;
-  paths?: BulkCreateRulesRequestRulesItemPathsList | undefined;
+  paths?: RulesBulkCreateRequestRulesItemPathsList | undefined;
 }
-/** A list of rules to create or update. */
-export type BulkCreateRulesRequestRulesList = Array<BulkCreateRulesRequestRulesItem>;
+export type RulesBulkCreateRequestRulesList = Array<RulesBulkCreateRequestRulesItem>;
 export interface BulkCreateRulesRequest {
   /** Identifier. */
   accountId: string;
   /** The Web Analytics ruleset identifier. */
   rulesetId: string;
   /** A list of rule identifiers to delete. */
-  deleteRules?: BulkCreateRulesRequestDeleteRulesList | undefined;
+  deleteRules?: RulesBulkCreateRequestDeleteRulesList | undefined;
   /** A list of rules to create or update. */
-  rules?: BulkCreateRulesRequestRulesList | undefined;
+  rules?: RulesBulkCreateRequestRulesList | undefined;
 }
-/** The paths the rule will be applied to. */
-export type RumRulePathsList = Array<string>;
-export interface RumRule {
+export type RulesBulkCreateResponseRulesItemPathsList = Array<string>;
+export interface RulesBulkCreateResponseRulesItem {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
   created?: string | null | undefined;
   /** The hostname the rule will be applied to. */
   host?: string | null | undefined;
-  id?: string | null | undefined;
   /** Whether the rule includes or excludes traffic from being measured. */
   inclusive?: boolean | null | undefined;
   /** Whether the rule is paused or not. */
   isPaused?: boolean | null | undefined;
   /** The paths the rule will be applied to. */
-  paths?: RumRulePathsList | null | undefined;
+  paths?: RulesBulkCreateResponseRulesItemPathsList | null | undefined;
   priority?: number | null | undefined;
 }
-/** A list of rules. */
-export type RumRules = Array<RumRule>;
-export interface RumRuleset {
+export type RulesBulkCreateResponseRulesList = Array<RulesBulkCreateResponseRulesItem>;
+export interface RulesBulkCreateResponseRuleset {
+  /** The Web Analytics ruleset identifier. */
+  id?: string | null | undefined;
   /** Whether the ruleset is enabled. */
   enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
   zoneName?: string | null | undefined;
+  /** The zone identifier. */
   zoneTag?: string | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BulkCreateRulesResponse {
-  rules?: RumRules | null | undefined;
-  ruleset?: RumRuleset | null | undefined;
+  /** A list of rules. */
+  rules?: RulesBulkCreateResponseRulesList | null | undefined;
+  ruleset?: RulesBulkCreateResponseRuleset | null | undefined;
 }
-export type CreateRuleRequestPathsList = Array<string>;
+export type RulesCreateRequestPathsList = Array<string>;
 export interface CreateRuleRequest {
   /** Identifier. */
   accountId: string;
@@ -208,37 +210,64 @@ export interface CreateRuleRequest {
   inclusive?: boolean | undefined;
   /** Whether the rule is paused or not. */
   isPaused?: boolean | undefined;
-  paths?: CreateRuleRequestPathsList | undefined;
+  paths?: RulesCreateRequestPathsList | undefined;
 }
-/** The paths the rule will be applied to. */
-export type CreateRuleResponsePathsList = Array<string>;
+export type RulesCreateResponsePathsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateRuleResponse {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
   created?: string | null | undefined;
   /** The hostname the rule will be applied to. */
   host?: string | null | undefined;
-  id?: string | null | undefined;
   /** Whether the rule includes or excludes traffic from being measured. */
   inclusive?: boolean | null | undefined;
   /** Whether the rule is paused or not. */
   isPaused?: boolean | null | undefined;
   /** The paths the rule will be applied to. */
-  paths?: CreateRuleResponsePathsList | null | undefined;
+  paths?: RulesCreateResponsePathsList | null | undefined;
   priority?: number | null | undefined;
 }
 export interface CreateSiteInfoRequest {
   /** Identifier. */
   accountId: string;
+  /** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites. */
   autoInstall?: boolean | undefined;
+  /** The hostname to use for gray-clouded sites. */
   host?: string | undefined;
+  /** The zone identifier. */
   zoneTag?: string | undefined;
 }
+export type SiteInfoCreateResponseRulesItemPathsList = Array<string>;
+export interface SiteInfoCreateResponseRulesItem {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
+  created?: string | null | undefined;
+  /** The hostname the rule will be applied to. */
+  host?: string | null | undefined;
+  /** Whether the rule includes or excludes traffic from being measured. */
+  inclusive?: boolean | null | undefined;
+  /** Whether the rule is paused or not. */
+  isPaused?: boolean | null | undefined;
+  /** The paths the rule will be applied to. */
+  paths?: SiteInfoCreateResponseRulesItemPathsList | null | undefined;
+  priority?: number | null | undefined;
+}
+export type SiteInfoCreateResponseRulesList = Array<SiteInfoCreateResponseRulesItem>;
+export type SiteInfoCreateResponseRuleset = RulesBulkCreateResponseRuleset;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSiteInfoResponse {
+  /** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites. */
   autoInstall?: boolean | null | undefined;
   created?: string | null | undefined;
-  rules?: RumRules | null | undefined;
-  ruleset?: RumRuleset | null | undefined;
+  /** A list of rules. */
+  rules?: SiteInfoCreateResponseRulesList | null | undefined;
+  ruleset?: RulesBulkCreateResponseRuleset | null | undefined;
+  /** The Web Analytics site identifier. */
   siteTag?: string | null | undefined;
+  /** The Web Analytics site token. */
   siteToken?: string | null | undefined;
+  /** Encoded JavaScript snippet. */
   snippet?: string | null | undefined;
   /** The hostname the site measures (gray-clouded sites). */
   host?: string | null | undefined;
@@ -251,7 +280,9 @@ export interface DeleteRuleRequest {
   /** The Web Analytics rule identifier. */
   ruleId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRuleResponse {
+  /** The Web Analytics rule identifier. */
   id?: string | null | undefined;
 }
 export interface DeleteSiteInfoRequest {
@@ -260,7 +291,9 @@ export interface DeleteSiteInfoRequest {
   /** Identifier. */
   siteId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSiteInfoResponse {
+  /** The Web Analytics site identifier. */
   siteTag?: string | null | undefined;
 }
 export interface GetSiteInfoRequest {
@@ -269,13 +302,36 @@ export interface GetSiteInfoRequest {
   /** Identifier. */
   siteId: string;
 }
+export type SiteInfoGetResponseRulesItemPathsList = Array<string>;
+export interface SiteInfoGetResponseRulesItem {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
+  created?: string | null | undefined;
+  /** The hostname the rule will be applied to. */
+  host?: string | null | undefined;
+  /** Whether the rule includes or excludes traffic from being measured. */
+  inclusive?: boolean | null | undefined;
+  /** Whether the rule is paused or not. */
+  isPaused?: boolean | null | undefined;
+  /** The paths the rule will be applied to. */
+  paths?: SiteInfoGetResponseRulesItemPathsList | null | undefined;
+  priority?: number | null | undefined;
+}
+export type SiteInfoGetResponseRulesList = Array<SiteInfoGetResponseRulesItem>;
+export type SiteInfoGetResponseRuleset = RulesBulkCreateResponseRuleset;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSiteInfoResponse {
+  /** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites. */
   autoInstall?: boolean | null | undefined;
   created?: string | null | undefined;
-  rules?: RumRules | null | undefined;
-  ruleset?: RumRuleset | null | undefined;
+  /** A list of rules. */
+  rules?: SiteInfoGetResponseRulesList | null | undefined;
+  ruleset?: RulesBulkCreateResponseRuleset | null | undefined;
+  /** The Web Analytics site identifier. */
   siteTag?: string | null | undefined;
+  /** The Web Analytics site token. */
   siteToken?: string | null | undefined;
+  /** Encoded JavaScript snippet. */
   snippet?: string | null | undefined;
   /** The hostname the site measures (gray-clouded sites). */
   host?: string | null | undefined;
@@ -286,63 +342,81 @@ export interface ListRulesRequest {
   /** The Web Analytics ruleset identifier. */
   rulesetId: string;
 }
-export interface ListRulesResponse {
-  rules?: RumRules | null | undefined;
-  ruleset?: RumRuleset | null | undefined;
+export type RulesListResponseRulesItemPathsList = Array<string>;
+export interface RulesListResponseRulesItem {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
+  created?: string | null | undefined;
+  /** The hostname the rule will be applied to. */
+  host?: string | null | undefined;
+  /** Whether the rule includes or excludes traffic from being measured. */
+  inclusive?: boolean | null | undefined;
+  /** Whether the rule is paused or not. */
+  isPaused?: boolean | null | undefined;
+  /** The paths the rule will be applied to. */
+  paths?: RulesListResponseRulesItemPathsList | null | undefined;
+  priority?: number | null | undefined;
 }
-/** The property used to sort the list of results. */
-export type RumOrderBy = "host" | "created";
+export type RulesListResponseRulesList = Array<RulesListResponseRulesItem>;
+export type RulesListResponseRuleset = RulesBulkCreateResponseRuleset;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface ListRulesResponse {
+  /** A list of rules. */
+  rules?: RulesListResponseRulesList | null | undefined;
+  ruleset?: RulesBulkCreateResponseRuleset | null | undefined;
+}
+export type SiteInfoListRequestOrderBy = "host" | "created";
 export interface ListSiteInfosRequest {
   /** Identifier. */
   accountId: string;
-  /** Number of items to return per page of results. */
-  perPage?: number | undefined;
+  /** The property used to sort the list of results. */
+  orderBy?: SiteInfoListRequestOrderBy | (string & {}) | undefined;
   /** Current page within the paginated list of results. */
   page?: number | undefined;
-  /** The property used to sort the list of results. */
-  orderBy?: RumOrderBy | (string & {}) | undefined;
+  /** Number of items to return per page of results. */
+  perPage?: number | undefined;
 }
-export interface RumSite {
+export type SiteInfoListResultItemRulesItemPathsList = Array<string>;
+export interface SiteInfoListResultItemRulesItem {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
+  created?: string | null | undefined;
+  /** The hostname the rule will be applied to. */
+  host?: string | null | undefined;
+  /** Whether the rule includes or excludes traffic from being measured. */
+  inclusive?: boolean | null | undefined;
+  /** Whether the rule is paused or not. */
+  isPaused?: boolean | null | undefined;
+  /** The paths the rule will be applied to. */
+  paths?: SiteInfoListResultItemRulesItemPathsList | null | undefined;
+  priority?: number | null | undefined;
+}
+export type SiteInfoListResultItemRulesList = Array<SiteInfoListResultItemRulesItem>;
+export type SiteInfoListResultItemRuleset = RulesBulkCreateResponseRuleset;
+export interface SiteInfoListResultItem {
+  /** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites. */
   autoInstall?: boolean | null | undefined;
   created?: string | null | undefined;
-  rules?: RumRules | null | undefined;
-  ruleset?: RumRuleset | null | undefined;
+  /** A list of rules. */
+  rules?: SiteInfoListResultItemRulesList | null | undefined;
+  ruleset?: RulesBulkCreateResponseRuleset | null | undefined;
+  /** The Web Analytics site identifier. */
   siteTag?: string | null | undefined;
+  /** The Web Analytics site token. */
   siteToken?: string | null | undefined;
+  /** Encoded JavaScript snippet. */
   snippet?: string | null | undefined;
   /** The hostname the site measures (gray-clouded sites). */
   host?: string | null | undefined;
 }
-export type ListSiteInfosResponseBodyList = Array<RumSite>;
+export type SiteInfoListResultList = Array<SiteInfoListResultItem>;
 export interface ListSiteInfosResponse {
-  result: ListSiteInfosResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SiteInfoListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface SiteInfoListSiteTagsRequest {
-  /** Identifier. */
-  accountId: string;
-  /** When true, includes sites that are disabled or paused. */
-  all?: boolean | undefined;
-}
-/** List of Web Analytics site tag identifiers. */
-export type SiteInfoListSiteTagsResponseBodyList = Array<string>;
-export type SiteInfoListSiteTagsResponse = SiteInfoListSiteTagsResponseBodyList;
-export interface SiteInfoListZoneTagsRequest {
-  /** Identifier. */
-  accountId: string;
-}
-/** List of zone tag identifiers associated with Web Analytics sites. */
-export type SiteInfoListZoneTagsResponseBodyList = Array<string>;
-export type SiteInfoListZoneTagsResponse = SiteInfoListZoneTagsResponseBodyList;
-export interface SiteInfoValidateHostnameRequest {
-  /** Identifier. */
-  accountId: string;
-  /** The hostname to validate (e.g. example.com). The `pattern` below validates the hostname's structure (label syntax) only. In addition, the hostname must end in a valid public suffix (TLD). For the list of valid suffixes and how it is used, see the Public Suffix List: https://wiki.mozilla.org/Public_Suffix_List/Use_Cases */
-  hostname: string;
-}
-export type SiteInfoValidateHostnameResponse = unknown;
-export type UpdateRuleRequestPathsList = Array<string>;
+export type RulesUpdateRequestPathsList = Array<string>;
 export interface UpdateRuleRequest {
   /** Identifier. */
   accountId: string;
@@ -355,21 +429,22 @@ export interface UpdateRuleRequest {
   inclusive?: boolean | undefined;
   /** Whether the rule is paused or not. */
   isPaused?: boolean | undefined;
-  paths?: UpdateRuleRequestPathsList | undefined;
+  paths?: RulesUpdateRequestPathsList | undefined;
 }
-/** The paths the rule will be applied to. */
-export type UpdateRuleResponsePathsList = Array<string>;
+export type RulesUpdateResponsePathsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateRuleResponse {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
   created?: string | null | undefined;
   /** The hostname the rule will be applied to. */
   host?: string | null | undefined;
-  id?: string | null | undefined;
   /** Whether the rule includes or excludes traffic from being measured. */
   inclusive?: boolean | null | undefined;
   /** Whether the rule is paused or not. */
   isPaused?: boolean | null | undefined;
   /** The paths the rule will be applied to. */
-  paths?: UpdateRuleResponsePathsList | null | undefined;
+  paths?: RulesUpdateResponsePathsList | null | undefined;
   priority?: number | null | undefined;
 }
 export interface UpdateSiteInfoRequest {
@@ -377,33 +452,61 @@ export interface UpdateSiteInfoRequest {
   accountId: string;
   /** Identifier. */
   siteId: string;
+  /** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites. */
   autoInstall?: boolean | undefined;
+  /** Enables or disables RUM. This option can be used only when auto_install is set to true. */
   enabled?: boolean | undefined;
+  /** The hostname to use for gray-clouded sites. */
   host?: string | undefined;
+  /** If enabled, the JavaScript snippet will not be injected for visitors from the EU. */
   lite?: boolean | undefined;
+  /** The zone identifier. */
   zoneTag?: string | undefined;
 }
+export type SiteInfoUpdateResponseRulesItemPathsList = Array<string>;
+export interface SiteInfoUpdateResponseRulesItem {
+  /** The Web Analytics rule identifier. */
+  id?: string | null | undefined;
+  created?: string | null | undefined;
+  /** The hostname the rule will be applied to. */
+  host?: string | null | undefined;
+  /** Whether the rule includes or excludes traffic from being measured. */
+  inclusive?: boolean | null | undefined;
+  /** Whether the rule is paused or not. */
+  isPaused?: boolean | null | undefined;
+  /** The paths the rule will be applied to. */
+  paths?: SiteInfoUpdateResponseRulesItemPathsList | null | undefined;
+  priority?: number | null | undefined;
+}
+export type SiteInfoUpdateResponseRulesList = Array<SiteInfoUpdateResponseRulesItem>;
+export type SiteInfoUpdateResponseRuleset = RulesBulkCreateResponseRuleset;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateSiteInfoResponse {
+  /** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites. */
   autoInstall?: boolean | null | undefined;
   created?: string | null | undefined;
-  rules?: RumRules | null | undefined;
-  ruleset?: RumRuleset | null | undefined;
+  /** A list of rules. */
+  rules?: SiteInfoUpdateResponseRulesList | null | undefined;
+  ruleset?: RulesBulkCreateResponseRuleset | null | undefined;
+  /** The Web Analytics site identifier. */
   siteTag?: string | null | undefined;
+  /** The Web Analytics site token. */
   siteToken?: string | null | undefined;
+  /** Encoded JavaScript snippet. */
   snippet?: string | null | undefined;
   /** The hostname the site measures (gray-clouded sites). */
   host?: string | null | undefined;
 }
 export type BulkCreateRulesError = CloudflareOpError;
-/** Update Web Analytics rules Modifies one or more rules in a Web Analytics ruleset with a single request. */
+/** Modifies one or more rules in a Web Analytics ruleset with a single request. */
 export const bulkCreateRules: API.OperationMethod<
   BulkCreateRulesRequest,
   BulkCreateRulesResponse,
   BulkCreateRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c10, 2) as any as S.Schema<BulkCreateRulesRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<BulkCreateRulesResponse>,
+  input: __S(26, __c6, 2) as any as S.Schema<BulkCreateRulesRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<BulkCreateRulesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -413,15 +516,15 @@ export const bulkCreateRules: API.OperationMethod<
 }));
 
 export type CreateRuleError = Forbidden | RulesetNotFound | MaxRulesExceeded | CloudflareOpError;
-/** Create a Web Analytics rule Creates a new rule in a Web Analytics ruleset. */
+/** Creates a new rule in a Web Analytics ruleset. */
 export const createRule: API.OperationMethod<
   CreateRuleRequest,
   CreateRuleResponse,
   CreateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<CreateRuleRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<CreateRuleResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<CreateRuleRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<CreateRuleResponse>,
   errors: [Forbidden, RulesetNotFound, MaxRulesExceeded],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -431,15 +534,15 @@ export const createRule: API.OperationMethod<
 }));
 
 export type CreateSiteInfoError = Forbidden | RumSiteQuotaExceeded | CloudflareOpError;
-/** Create a Web Analytics site Creates a new Web Analytics site. */
+/** Creates a new Web Analytics site. */
 export const createSiteInfo: API.OperationMethod<
   CreateSiteInfoRequest,
   CreateSiteInfoResponse,
   CreateSiteInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<CreateSiteInfoRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<CreateSiteInfoResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<CreateSiteInfoRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<CreateSiteInfoResponse>,
   errors: [Forbidden, RumSiteQuotaExceeded],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -449,15 +552,15 @@ export const createSiteInfo: API.OperationMethod<
 }));
 
 export type DeleteRuleError = Forbidden | RulesetNotFound | RuleNotFound | CloudflareOpError;
-/** Delete a Web Analytics rule Deletes an existing rule from a Web Analytics ruleset. */
+/** Deletes an existing rule from a Web Analytics ruleset. */
 export const deleteRule: API.OperationMethod<
   DeleteRuleRequest,
   DeleteRuleResponse,
   DeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(73, __c18, 1) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<DeleteRuleResponse>,
   errors: [Forbidden, RulesetNotFound, RuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -467,7 +570,7 @@ export const deleteRule: API.OperationMethod<
 }));
 
 export type DeleteSiteInfoError = SiteNotFound | Forbidden | CloudflareOpError;
-/** Delete a Web Analytics site Deletes an existing Web Analytics site. */
+/** Deletes an existing Web Analytics site. */
 export const deleteSiteInfo: API.OperationMethod<
   DeleteSiteInfoRequest,
   DeleteSiteInfoResponse,
@@ -485,7 +588,7 @@ export const deleteSiteInfo: API.OperationMethod<
 }));
 
 export type GetSiteInfoError = SiteNotFound | Forbidden | CloudflareOpError;
-/** Get a Web Analytics site Retrieves a Web Analytics site. */
+/** Retrieves a Web Analytics site. */
 export const getSiteInfo: API.OperationMethod<
   GetSiteInfoRequest,
   GetSiteInfoResponse,
@@ -493,7 +596,7 @@ export const getSiteInfo: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<GetSiteInfoRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<GetSiteInfoResponse>,
+  output: __S(52, __c13, 0) as any as S.Schema<GetSiteInfoResponse>,
   errors: [SiteNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -503,7 +606,7 @@ export const getSiteInfo: API.OperationMethod<
 }));
 
 export type ListRulesError = Forbidden | RulesetNotFound | CloudflareOpError;
-/** List rules in Web Analytics ruleset Lists all the rules in a Web Analytics ruleset. */
+/** Lists all the rules in a Web Analytics ruleset. */
 export const listRules: API.OperationMethod<
   ListRulesRequest,
   ListRulesResponse,
@@ -511,7 +614,7 @@ export const listRules: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListRulesRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<ListRulesResponse>,
+  output: __S(28, __c7, 0) as any as S.Schema<ListRulesResponse>,
   errors: [Forbidden, RulesetNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -521,13 +624,13 @@ export const listRules: API.OperationMethod<
 }));
 
 export type ListSiteInfosError = Forbidden | CloudflareOpError;
-/** List Web Analytics sites Lists all Web Analytics sites of an account. */
+/** Lists all Web Analytics sites of an account. */
 export const listSiteInfos: API.PaginatedOperationMethod<
   ListSiteInfosRequest,
   ListSiteInfosResponse,
   ListSiteInfosError,
   CloudflareOpContext,
-  RumSite
+  SiteInfoListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(12, __c3, 0) as any as S.Schema<ListSiteInfosRequest>,
@@ -549,70 +652,16 @@ export const listSiteInfos: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type SiteInfoListSiteTagsError = CloudflareOpError;
-/** List Web Analytics site tags Returns all site tags for an account as an array of site tag strings. This endpoint returns all results without pagination. */
-export const siteInfoListSiteTags: API.OperationMethod<
-  SiteInfoListSiteTagsRequest,
-  SiteInfoListSiteTagsResponse,
-  SiteInfoListSiteTagsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<SiteInfoListSiteTagsRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<SiteInfoListSiteTagsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SiteInfoListSiteTags",
-}));
-
-export type SiteInfoListZoneTagsError = CloudflareOpError;
-/** List Web Analytics zone tags Returns all zone tags associated with Web Analytics sites for an account. These can be used to filter or exclude zones in the zone selection input. This endpoint returns all results without pagination. */
-export const siteInfoListZoneTags: API.OperationMethod<
-  SiteInfoListZoneTagsRequest,
-  SiteInfoListZoneTagsResponse,
-  SiteInfoListZoneTagsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<SiteInfoListZoneTagsRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<SiteInfoListZoneTagsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SiteInfoListZoneTags",
-}));
-
-export type SiteInfoValidateHostnameError = CloudflareOpError;
-/** Validate a Web Analytics site hostname Validates that the provided hostname is well-formed, does not contain wildcards, and has a valid TLD. Returns an empty result on success. */
-export const siteInfoValidateHostname: API.OperationMethod<
-  SiteInfoValidateHostnameRequest,
-  SiteInfoValidateHostnameResponse,
-  SiteInfoValidateHostnameError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<SiteInfoValidateHostnameRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<SiteInfoValidateHostnameResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SiteInfoValidateHostname",
-}));
-
 export type UpdateRuleError = Forbidden | RulesetNotFound | CloudflareOpError;
-/** Update a Web Analytics rule Updates a rule in a Web Analytics ruleset. */
+/** Updates a rule in a Web Analytics ruleset. */
 export const updateRule: API.OperationMethod<
   UpdateRuleRequest,
   UpdateRuleResponse,
   UpdateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<UpdateRuleRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<UpdateRuleResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<UpdateRuleResponse>,
   errors: [Forbidden, RulesetNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -622,15 +671,15 @@ export const updateRule: API.OperationMethod<
 }));
 
 export type UpdateSiteInfoError = SiteNotFound | Forbidden | CloudflareOpError;
-/** Update a Web Analytics site Updates an existing Web Analytics site. */
+/** Updates an existing Web Analytics site. */
 export const updateSiteInfo: API.OperationMethod<
   UpdateSiteInfoRequest,
   UpdateSiteInfoResponse,
   UpdateSiteInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<UpdateSiteInfoRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<UpdateSiteInfoResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateSiteInfoRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<UpdateSiteInfoResponse>,
   errors: [SiteNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -709,9 +758,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          page: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/rum/site_info/list", code: 200 }),
@@ -723,14 +772,14 @@ function __c3(j: number): any {
         S.Struct({
           autoInstall: S.optional(S.NullOr(S.Boolean).pipe(T.Body("auto_install"))),
           created: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(53, __c13, 1))),
-          ruleset: S.optional(S.NullOr(__S(54, __c13, 2))),
+          rules: S.optional(S.NullOr(__S(37, __c9, 1))),
+          ruleset: S.optional(S.NullOr(__S(38, __c9, 2))),
           siteTag: S.optional(S.NullOr(S.String).pipe(T.Body("site_tag"))),
           siteToken: S.optional(S.NullOr(S.String).pipe(T.Body("site_token"))),
           snippet: S.optional(S.NullOr(S.String)),
           host: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "RumSite" });
+      ).annotate({ identifier: "SiteInfoListResultItem" });
     case 2:
       return S.Array(__S(13, __c3, 1));
     case 3:
@@ -748,80 +797,12 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          all: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/rum/site_info/site_tag/list",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SiteInfoListSiteTagsRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(48, __c12, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SiteInfoListSiteTagsResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/rum/site_info/zone_tag/list",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SiteInfoListZoneTagsRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          hostname: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/rum/site_info/validate/{hostname}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SiteInfoValidateHostnameRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SiteInfoValidateHostnameResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
           host: S.optional(S.String),
           inclusive: S.optional(S.Boolean),
           isPaused: S.optional(S.Boolean.pipe(T.Body("is_paused"))),
-          paths: S.optional(__S(48, __c12, 0)),
+          paths: S.optional(__S(32, __c8, 0)),
         })
           .pipe(
             T.Http({
@@ -834,7 +815,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
-function __c9(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -858,27 +839,27 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateSiteInfoRequest" });
   }
 }
-function __c10(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
           id: S.optional(S.String),
+          host: S.optional(S.String),
           inclusive: S.optional(S.Boolean),
           isPaused: S.optional(S.Boolean.pipe(T.Body("is_paused"))),
-          paths: S.optional(__S(48, __c12, 0)),
+          paths: S.optional(__S(32, __c8, 0)),
         }),
-      ).annotate({ identifier: "BulkCreateRulesRequestRulesItem" });
+      ).annotate({ identifier: "RulesBulkCreateRequestRulesItem" });
     case 1:
-      return S.Array(__S(40, __c10, 0));
+      return S.Array(__S(24, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          deleteRules: S.optional(__S(48, __c12, 0).pipe(T.Body("delete_rules"))),
-          rules: S.optional(__S(41, __c10, 1)),
+          deleteRules: S.optional(__S(32, __c8, 0).pipe(T.Body("delete_rules"))),
+          rules: S.optional(__S(25, __c6, 1)),
         })
           .pipe(
             T.Http({
@@ -891,51 +872,51 @@ function __c10(j: number): any {
       ).annotate({ identifier: "BulkCreateRulesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(S.NullOr(__S(53, __c13, 1))),
-          ruleset: S.optional(S.NullOr(__S(54, __c13, 2))),
+          rules: S.optional(S.NullOr(__S(37, __c9, 1))),
+          ruleset: S.optional(S.NullOr(__S(38, __c9, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateRulesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c13(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
           host: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           inclusive: S.optional(S.NullOr(S.Boolean)),
           isPaused: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_paused"))),
-          paths: S.optional(S.NullOr(__S(48, __c12, 0))),
+          paths: S.optional(S.NullOr(__S(32, __c8, 0))),
           priority: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "RumRule" });
+      ).annotate({ identifier: "RulesBulkCreateResponseRulesItem" });
     case 1:
-      return S.Array(__S(52, __c13, 0));
+      return S.Array(__S(36, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
           zoneName: S.optional(S.NullOr(S.String).pipe(T.Body("zone_name"))),
           zoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("zone_tag"))),
         }),
-      ).annotate({ identifier: "RumRuleset" });
+      ).annotate({ identifier: "RulesBulkCreateResponseRuleset" });
   }
 }
-function __c14(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -945,7 +926,7 @@ function __c14(j: number): any {
           host: S.optional(S.String),
           inclusive: S.optional(S.Boolean),
           isPaused: S.optional(S.Boolean.pipe(T.Body("is_paused"))),
-          paths: S.optional(__S(48, __c12, 0)),
+          paths: S.optional(__S(32, __c8, 0)),
         })
           .pipe(
             T.Http({
@@ -958,23 +939,23 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateRuleRequest" });
   }
 }
-function __c15(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
           host: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           inclusive: S.optional(S.NullOr(S.Boolean)),
           isPaused: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_paused"))),
-          paths: S.optional(S.NullOr(__S(48, __c12, 0))),
+          paths: S.optional(S.NullOr(__S(32, __c8, 0))),
           priority: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
-function __c16(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -989,15 +970,15 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateSiteInfoRequest" });
   }
 }
-function __c17(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           autoInstall: S.optional(S.NullOr(S.Boolean).pipe(T.Body("auto_install"))),
           created: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(53, __c13, 1))),
-          ruleset: S.optional(S.NullOr(__S(54, __c13, 2))),
+          rules: S.optional(S.NullOr(__S(37, __c9, 1))),
+          ruleset: S.optional(S.NullOr(__S(38, __c9, 2))),
           siteTag: S.optional(S.NullOr(S.String).pipe(T.Body("site_tag"))),
           siteToken: S.optional(S.NullOr(S.String).pipe(T.Body("site_token"))),
           snippet: S.optional(S.NullOr(S.String)),
@@ -1006,7 +987,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateSiteInfoResponse" });
   }
 }
-function __c18(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

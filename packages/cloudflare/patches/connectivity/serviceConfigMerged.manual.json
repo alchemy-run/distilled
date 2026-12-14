@@ -24,12 +24,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.connectivity#InfraServiceConfig",
+      "path": "/shapes/com.cloudflare.connectivity#DirectoryServicesCreateResult",
       "value": {
         "type": "structure",
         "members": {
           "host": {
-            "target": "com.cloudflare.connectivity#InfraServiceHost",
+            "target": "com.cloudflare.connectivity#DirectoryServicesCreateResultInfraHTTPServiceConfigHost",
             "traits": {
               "smithy.api#required": {}
             }
@@ -59,7 +59,7 @@
             "target": "smithy.api#String"
           },
           "tls_settings": {
-            "target": "com.cloudflare.connectivity#InfraApiTlsSettings",
+            "target": "com.cloudflare.connectivity#DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings",
             "traits": {
               "smithy.api#documentation": "TLS settings for a connectivity service."
             }
@@ -68,7 +68,7 @@
             "target": "smithy.api#String"
           },
           "app_protocol": {
-            "target": "com.cloudflare.connectivity#InfraTcpServiceConfigAppProtocol"
+            "target": "com.cloudflare.connectivity#DirectoryServicesCreateResultInfraTCPServiceConfigAppProtocol"
           },
           "tcp_port": {
             "target": "smithy.api#Double"
@@ -99,12 +99,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.connectivity#InfraServiceConfig",
+      "path": "/shapes/com.cloudflare.connectivity#DirectoryServicesGetResult",
       "value": {
         "type": "structure",
         "members": {
           "host": {
-            "target": "com.cloudflare.connectivity#InfraServiceHost",
+            "target": "com.cloudflare.connectivity#DirectoryServicesGetResultInfraHTTPServiceConfigHost",
             "traits": {
               "smithy.api#required": {}
             }
@@ -134,7 +134,7 @@
             "target": "smithy.api#String"
           },
           "tls_settings": {
-            "target": "com.cloudflare.connectivity#InfraApiTlsSettings",
+            "target": "com.cloudflare.connectivity#DirectoryServicesGetResultInfraHTTPServiceConfigTlsSettings",
             "traits": {
               "smithy.api#documentation": "TLS settings for a connectivity service."
             }
@@ -143,7 +143,7 @@
             "target": "smithy.api#String"
           },
           "app_protocol": {
-            "target": "com.cloudflare.connectivity#InfraTcpServiceConfigAppProtocol"
+            "target": "com.cloudflare.connectivity#DirectoryServicesGetResultInfraTCPServiceConfigAppProtocol"
           },
           "tcp_port": {
             "target": "smithy.api#Double"
@@ -174,12 +174,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.connectivity#InfraServiceConfig",
+      "path": "/shapes/com.cloudflare.connectivity#DirectoryServicesListResultItem",
       "value": {
         "type": "structure",
         "members": {
           "host": {
-            "target": "com.cloudflare.connectivity#InfraServiceHost",
+            "target": "com.cloudflare.connectivity#DirectoryServicesListResultItemInfraHTTPServiceConfigHost",
             "traits": {
               "smithy.api#required": {}
             }
@@ -209,7 +209,7 @@
             "target": "smithy.api#String"
           },
           "tls_settings": {
-            "target": "com.cloudflare.connectivity#InfraApiTlsSettings",
+            "target": "com.cloudflare.connectivity#DirectoryServicesListResultItemInfraHTTPServiceConfigTlsSettings",
             "traits": {
               "smithy.api#documentation": "TLS settings for a connectivity service."
             }
@@ -218,7 +218,7 @@
             "target": "smithy.api#String"
           },
           "app_protocol": {
-            "target": "com.cloudflare.connectivity#InfraTcpServiceConfigAppProtocol"
+            "target": "com.cloudflare.connectivity#DirectoryServicesListResultItemInfraTCPServiceConfigAppProtocol"
           },
           "tcp_port": {
             "target": "smithy.api#Double"
@@ -249,12 +249,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.connectivity#InfraServiceConfig",
+      "path": "/shapes/com.cloudflare.connectivity#DirectoryServicesUpdateResult",
       "value": {
         "type": "structure",
         "members": {
           "host": {
-            "target": "com.cloudflare.connectivity#InfraServiceHost",
+            "target": "com.cloudflare.connectivity#DirectoryServicesUpdateResultInfraHTTPServiceConfigHost",
             "traits": {
               "smithy.api#required": {}
             }
@@ -284,7 +284,7 @@
             "target": "smithy.api#String"
           },
           "tls_settings": {
-            "target": "com.cloudflare.connectivity#InfraApiTlsSettings",
+            "target": "com.cloudflare.connectivity#DirectoryServicesUpdateResultInfraHTTPServiceConfigTlsSettings",
             "traits": {
               "smithy.api#documentation": "TLS settings for a connectivity service."
             }
@@ -293,7 +293,7 @@
             "target": "smithy.api#String"
           },
           "app_protocol": {
-            "target": "com.cloudflare.connectivity#InfraTcpServiceConfigAppProtocol"
+            "target": "com.cloudflare.connectivity#DirectoryServicesUpdateResultInfraTCPServiceConfigAppProtocol"
           },
           "tcp_port": {
             "target": "smithy.api#Double"

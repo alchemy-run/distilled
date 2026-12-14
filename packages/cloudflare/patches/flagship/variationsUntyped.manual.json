@@ -31,7 +31,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
+      "path": "/shapes/com.cloudflare.flagship#AppsFlagsListResultItem/members/variations/target",
       "value": "com.cloudflare.flagship#UntypedVariationsMap"
     },
     {
@@ -46,17 +46,17 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
+      "path": "/shapes/com.cloudflare.flagship#AppsFlagsChangelogListResultItemCase0After/members/variations/target",
       "value": "com.cloudflare.flagship#UntypedVariationsMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
+      "path": "/shapes/com.cloudflare.flagship#AppsFlagsChangelogListResultItemCase1After/members/variations/target",
       "value": "com.cloudflare.flagship#UntypedVariationsMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
+      "path": "/shapes/com.cloudflare.flagship#AppsFlagsChangelogListResultItemCase2After/members/variations/target",
       "value": "com.cloudflare.flagship#UntypedVariationsMap"
     }
   ]

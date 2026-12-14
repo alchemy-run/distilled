@@ -30,77 +30,91 @@ const TELEMETRY = {
 } as const;
 
 export interface GetRobotRequest {
-  /** Identifier of the zone. */
   zoneId: string;
   /** Optional subdomain to fetch robots.txt for. If omitted, fetches robots.txt for the zone apex domain. */
   subdomain?: string | undefined;
 }
-/** List of sitemap URLs found in robots.txt. */
-export type GetRobotResponseSitemapsList = Array<string>;
-/** List of allowed path patterns. */
-export type AiAuditUserAgentRulesAllowList = Array<string>;
-/** Whether AI input usage is permitted. */
-export type AiAuditContentSignalAiInput = "yes" | "no";
-/** Whether AI training is permitted. */
-export type AiAuditContentSignalAiTrain = "yes" | "no";
-/** Whether search indexing is permitted. */
-export type AiAuditContentSignalSearch = "yes" | "no";
-/** Content signal directives from robots.txt. */
-export interface AiAuditContentSignal {
+export type GetRobotResponseUserAgentsValueAllowList = Array<string>;
+export type GetRobotResponseUserAgentsValueDisallowList = Array<string>;
+export type GetRobotResponseUserAgentsValueContentSignalsAiInput = "yes" | "no";
+export type GetRobotResponseUserAgentsValueContentSignalsAiTrain = "yes" | "no";
+export type GetRobotResponseUserAgentsValueContentSignalsSearch = "yes" | "no";
+export interface GetRobotResponseUserAgentsValueContentSignals {
   /** Whether AI input usage is permitted. */
-  aiInput?: AiAuditContentSignalAiInput | null | undefined;
+  aiInput?: GetRobotResponseUserAgentsValueContentSignalsAiInput | null | undefined;
   /** Whether AI training is permitted. */
-  aiTrain?: AiAuditContentSignalAiTrain | null | undefined;
+  aiTrain?: GetRobotResponseUserAgentsValueContentSignalsAiTrain | null | undefined;
   /** Whether search indexing is permitted. */
-  search?: AiAuditContentSignalSearch | null | undefined;
+  search?: GetRobotResponseUserAgentsValueContentSignalsSearch | null | undefined;
 }
-/** List of disallowed path patterns. */
-export type AiAuditUserAgentRulesDisallowList = Array<string>;
-/** Parsed rules for a specific user-agent. */
-export interface AiAuditUserAgentRules {
+export interface GetRobotResponseUserAgentsValue {
   /** List of allowed path patterns. */
-  allow: AiAuditUserAgentRulesAllowList;
-  contentSignals?: AiAuditContentSignal | null | undefined;
+  allow: GetRobotResponseUserAgentsValueAllowList;
+  /** List of disallowed path patterns. */
+  disallow: GetRobotResponseUserAgentsValueDisallowList;
+  /** Content signal directives from robots.txt. */
+  contentSignals?: GetRobotResponseUserAgentsValueContentSignals | null | undefined;
   /** Crawl delay in seconds. */
   crawlDelay?: number | null | undefined;
-  /** List of disallowed path patterns. */
-  disallow: AiAuditUserAgentRulesDisallowList;
 }
-/** Map of user-agent string to its parsed rules. */
-export type GetRobotResponseUserAgentsMap = { [key: string]: AiAuditUserAgentRules | undefined };
+export type GetRobotResponseUserAgentsMap = {
+  [key: string]: GetRobotResponseUserAgentsValue | undefined;
+};
+export type GetRobotResponseSitemapsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRobotResponse {
+  /** Map of user-agent string to its parsed rules. */
+  userAgents: GetRobotResponseUserAgentsMap;
   /** List of sitemap URLs found in robots.txt. */
   sitemaps?: GetRobotResponseSitemapsList | null | undefined;
   /** HTTP status code from fetching the robots.txt file. */
   status?: number | null | undefined;
-  /** Map of user-agent string to its parsed rules. */
-  userAgents: GetRobotResponseUserAgentsMap;
 }
-/** Array of domain hostnames to fetch robots.txt for. Each domain must end with the zone name. Maximum 25 domains per request. */
 export type RobotsBulkGetRequestBodyList = Array<string>;
 export interface RobotsBulkGetRequest {
-  /** Identifier of the zone. */
   zoneId: string;
+  /** Array of domain hostnames to fetch robots.txt for. Each domain must end with the zone name. Maximum 25 domains per request. */
   body: RobotsBulkGetRequestBodyList;
 }
-/** List of sitemap URLs found in robots.txt. */
-export type AiAuditRobotsRulesSitemapsList = Array<string>;
-/** Map of user-agent string to its parsed rules. */
-export type AiAuditRobotsRulesUserAgentsMap = { [key: string]: AiAuditUserAgentRules | undefined };
-/** Parsed robots.txt rules for a single domain. */
-export interface AiAuditRobotsRules {
+export type RobotsBulkGetResultValueUserAgentsValueAllowList = Array<string>;
+export type RobotsBulkGetResultValueUserAgentsValueDisallowList = Array<string>;
+export type RobotsBulkGetResultValueUserAgentsValueContentSignalsAiInput = "yes" | "no";
+export type RobotsBulkGetResultValueUserAgentsValueContentSignalsAiTrain = "yes" | "no";
+export type RobotsBulkGetResultValueUserAgentsValueContentSignalsSearch = "yes" | "no";
+export interface RobotsBulkGetResultValueUserAgentsValueContentSignals {
+  /** Whether AI input usage is permitted. */
+  aiInput?: RobotsBulkGetResultValueUserAgentsValueContentSignalsAiInput | null | undefined;
+  /** Whether AI training is permitted. */
+  aiTrain?: RobotsBulkGetResultValueUserAgentsValueContentSignalsAiTrain | null | undefined;
+  /** Whether search indexing is permitted. */
+  search?: RobotsBulkGetResultValueUserAgentsValueContentSignalsSearch | null | undefined;
+}
+export interface RobotsBulkGetResultValueUserAgentsValue {
+  /** List of allowed path patterns. */
+  allow: RobotsBulkGetResultValueUserAgentsValueAllowList;
+  /** List of disallowed path patterns. */
+  disallow: RobotsBulkGetResultValueUserAgentsValueDisallowList;
+  /** Content signal directives from robots.txt. */
+  contentSignals?: RobotsBulkGetResultValueUserAgentsValueContentSignals | null | undefined;
+  /** Crawl delay in seconds. */
+  crawlDelay?: number | null | undefined;
+}
+export type RobotsBulkGetResultValueUserAgentsMap = {
+  [key: string]: RobotsBulkGetResultValueUserAgentsValue | undefined;
+};
+export type RobotsBulkGetResultValueSitemapsList = Array<string>;
+export interface RobotsBulkGetResultValue {
+  /** Map of user-agent string to its parsed rules. */
+  userAgents: RobotsBulkGetResultValueUserAgentsMap;
   /** List of sitemap URLs found in robots.txt. */
-  sitemaps?: AiAuditRobotsRulesSitemapsList | null | undefined;
+  sitemaps?: RobotsBulkGetResultValueSitemapsList | null | undefined;
   /** HTTP status code from fetching the robots.txt file. */
   status?: number | null | undefined;
-  /** Map of user-agent string to its parsed rules. */
-  userAgents: AiAuditRobotsRulesUserAgentsMap;
 }
-/** Map of hostname to parsed robots.txt rules. */
-export type AiAuditBulkRobotsRules = { [key: string]: AiAuditRobotsRules | undefined };
-export type RobotsBulkGetResponse = AiAuditBulkRobotsRules;
+export type RobotsBulkGetResultMap = { [key: string]: RobotsBulkGetResultValue | undefined };
+export type RobotsBulkGetResponse = RobotsBulkGetResultMap;
 export type GetRobotError = CloudflareOpError;
-/** Get robots.txt rules Fetches and parses the robots.txt file for a zone or a specific subdomain within the zone. Returns parsed user-agent rules, content signals, and sitemaps. */
+/** Fetches and parses the robots.txt file for a zone or a specific subdomain within the zone. Returns parsed user-agent rules, content signals, and sitemaps. */
 export const getRobot: API.OperationMethod<
   GetRobotRequest,
   GetRobotResponse,
@@ -118,7 +132,7 @@ export const getRobot: API.OperationMethod<
 }));
 
 export type RobotsBulkGetError = CloudflareOpError;
-/** Bulk get robots.txt rules Fetches and parses robots.txt files for multiple domains within a zone in a single request. Each domain must belong to the specified zone. Results are keyed by hostname. */
+/** Fetches and parses robots.txt files for multiple domains within a zone in a single request. Each domain must belong to the specified zone. Results are keyed by hostname. */
 export const robotsBulkGet: API.OperationMethod<
   RobotsBulkGetRequest,
   RobotsBulkGetResponse,
@@ -158,24 +172,24 @@ function __c1(j: number): any {
           aiTrain: S.optional(S.NullOr(S.String).pipe(T.Body("ai-train"))),
           search: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AiAuditContentSignal" });
+      ).annotate({ identifier: "GetRobotResponseUserAgentsValueContentSignals" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           allow: __S(8, __c1, 0),
+          disallow: __S(8, __c1, 0),
           contentSignals: S.optional(S.NullOr(__S(9, __c1, 1))),
           crawlDelay: S.optional(S.NullOr(S.Number)),
-          disallow: __S(8, __c1, 0),
         }),
-      ).annotate({ identifier: "AiAuditUserAgentRules" });
+      ).annotate({ identifier: "GetRobotResponseUserAgentsValue" });
     case 3:
       return S.Record(S.String, __S(10, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          userAgents: __S(11, __c1, 3),
           sitemaps: S.optional(S.NullOr(__S(8, __c1, 0))),
           status: S.optional(S.NullOr(S.Number)),
-          userAgents: __S(11, __c1, 3),
         }),
       ).annotate({ identifier: "GetRobotResponse" });
   }

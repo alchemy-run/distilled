@@ -6,7 +6,7 @@
       "path": "/shapes/com.cloudflare.stream#ListLiveInputsResponse/members",
       "value": {
         "result": {
-          "target": "com.cloudflare.stream#ListLiveInputsResponseLiveInputsList",
+          "target": "com.cloudflare.stream#LiveInputsListResponseLiveInputsList",
           "traits": {
             "com.cloudflare.protocols#envelopePayload": {},
             "smithy.api#documentation": "The live inputs in the account."

@@ -149,6 +149,16 @@
         "waitingRoomType": "waiting_room_type",
         "wordLimit": "word_limit"
       }
+    },
+    {
+      "op": "add",
+      "path": "/metadata/opAliases",
+      "value": [
+        {
+          "alias": "getOrgAnalyticsLivestream",
+          "target": "getOrgAnalyticsAnalytic"
+        }
+      ]
     }
   ]
 }

@@ -424,38 +424,6 @@ export interface AbortSuperSlurperJobRequest {
   jobId: string;
 }
 export type AbortSuperSlurperJobResponse = string;
-export type BucketsCreateByNameRequestCfR2Jurisdiction =
-  | "default"
-  | "eu"
-  | "us"
-  | "fedramp"
-  | "fedramp-high";
-/** Storage class for newly uploaded objects, unless specified otherwise. */
-export type BucketsCreateByNameRequestCfR2StorageClass = "Standard" | "InfrequentAccess";
-export interface BucketsCreateByNameRequest {
-  /** Cloudflare account ID that owns the R2 resource. */
-  accountId: string;
-  /** Name of the bucket. */
-  bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  cfR2Jurisdiction?: BucketsCreateByNameRequestCfR2Jurisdiction | (string & {}) | undefined;
-  /** Storage class for newly uploaded objects, unless specified otherwise. */
-  cfR2StorageClass?: BucketsCreateByNameRequestCfR2StorageClass | (string & {}) | undefined;
-}
-/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-export type R2Jurisdiction = "default" | "eu" | "us" | "fedramp" | "fedramp-high";
-/** Location of the bucket. */
-export type R2BucketLocation = "apac" | "eeur" | "enam" | "weur" | "wnam" | "oc";
-/** Storage class for newly uploaded objects, unless specified otherwise. */
-export type R2StorageClass = "Standard" | "InfrequentAccess";
-export interface BucketsCreateByNameResponse {
-  /** Creation timestamp. */
-  creationDate?: string | null | undefined;
-  jurisdiction?: R2Jurisdiction | null | undefined;
-  location?: R2BucketLocation | null | undefined;
-  name?: string | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
-}
 export type BucketsDomainsCustomCreateLegacyRequestCfR2Jurisdiction =
   | "default"
   | "eu"
@@ -467,7 +435,6 @@ export interface BucketsDomainsCustomCreateLegacyRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   cfR2Jurisdiction?:
     | BucketsDomainsCustomCreateLegacyRequestCfR2Jurisdiction
     | (string & {})
@@ -477,6 +444,7 @@ export interface BucketsDomainsCustomCreateLegacyRequest {
   /** Zone ID of the custom domain. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BucketsDomainsCustomCreateLegacyResponse {
   /** Name of the custom domain. */
   domain: string;
@@ -494,12 +462,12 @@ export interface BucketsDomainsCustomDeleteLegacyRequest {
   bucketName: string;
   /** Name of the custom domain. */
   domain: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   cfR2Jurisdiction?:
     | BucketsDomainsCustomDeleteLegacyRequestCfR2Jurisdiction
     | (string & {})
     | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BucketsDomainsCustomDeleteLegacyResponse {
   /** Name of the custom domain. */
   domain: string;
@@ -515,17 +483,11 @@ export interface BucketsDomainsCustomListLegacyRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   cfR2Jurisdiction?:
     | BucketsDomainsCustomListLegacyRequestCfR2Jurisdiction
     | (string & {})
     | undefined;
 }
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type BucketsDomainsCustomListLegacyResponseDomainsItemCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-export type BucketsDomainsCustomListLegacyResponseDomainsItemMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
-/** Ownership status of the domain. */
 export type BucketsDomainsCustomListLegacyResponseDomainsItemStatusOwnership =
   | "pending"
   | "active"
@@ -533,7 +495,6 @@ export type BucketsDomainsCustomListLegacyResponseDomainsItemStatusOwnership =
   | "blocked"
   | "error"
   | "unknown";
-/** SSL certificate status. */
 export type BucketsDomainsCustomListLegacyResponseDomainsItemStatusSsl =
   | "initializing"
   | "pending"
@@ -547,14 +508,16 @@ export interface BucketsDomainsCustomListLegacyResponseDomainsItemStatus {
   /** SSL certificate status. */
   ssl: BucketsDomainsCustomListLegacyResponseDomainsItemStatusSsl;
 }
+export type BucketsDomainsCustomListLegacyResponseDomainsItemCiphersList = Array<string>;
+export type BucketsDomainsCustomListLegacyResponseDomainsItemMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
 export interface BucketsDomainsCustomListLegacyResponseDomainsItem {
-  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: BucketsDomainsCustomListLegacyResponseDomainsItemCiphersList | null | undefined;
   /** Domain name of the custom domain. */
   domain: string;
+  status: BucketsDomainsCustomListLegacyResponseDomainsItemStatus;
+  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
+  ciphers?: BucketsDomainsCustomListLegacyResponseDomainsItemCiphersList | null | undefined;
   /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
   minTLS?: BucketsDomainsCustomListLegacyResponseDomainsItemMinTLS | null | undefined;
-  status: BucketsDomainsCustomListLegacyResponseDomainsItemStatus;
   /** Zone ID of the custom domain. */
   zoneId?: string | null | undefined;
   /** Zone that the custom domain resides in. */
@@ -562,10 +525,13 @@ export interface BucketsDomainsCustomListLegacyResponseDomainsItem {
 }
 export type BucketsDomainsCustomListLegacyResponseDomainsList =
   Array<BucketsDomainsCustomListLegacyResponseDomainsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BucketsDomainsCustomListLegacyResponse {
   domains: BucketsDomainsCustomListLegacyResponseDomainsList;
 }
-export type CreateBucketRequestCfR2Jurisdiction =
+export type BucketsCreateRequestLocationHint = "apac" | "eeur" | "enam" | "weur" | "wnam" | "oc";
+export type BucketsCreateRequestStorageClass = "Standard" | "InfrequentAccess";
+export type BucketsCreateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -574,25 +540,38 @@ export type CreateBucketRequestCfR2Jurisdiction =
 export interface CreateBucketRequest {
   /** Cloudflare account ID that owns the R2 resource. */
   accountId: string;
-  locationHint?: R2BucketLocation | (string & {}) | undefined;
+  /** Name of the bucket. */
   name: string;
-  storageClass?: R2StorageClass | (string & {}) | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: CreateBucketRequestCfR2Jurisdiction | (string & {}) | undefined;
+  /** Location of the bucket. */
+  locationHint?: BucketsCreateRequestLocationHint | (string & {}) | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsCreateRequestStorageClass | (string & {}) | undefined;
+  jurisdiction?: BucketsCreateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+export type BucketsCreateResponseJurisdiction =
+  | "default"
+  | "eu"
+  | "us"
+  | "fedramp"
+  | "fedramp-high";
+export type BucketsCreateResponseLocation = "apac" | "eeur" | "enam" | "weur" | "wnam" | "oc";
+export type BucketsCreateResponseStorageClass = "Standard" | "InfrequentAccess";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateBucketResponse {
   /** Creation timestamp. */
   creationDate?: string | null | undefined;
-  jurisdiction?: R2Jurisdiction | null | undefined;
-  location?: R2BucketLocation | null | undefined;
+  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+  jurisdiction?: BucketsCreateResponseJurisdiction | null | undefined;
+  /** Location of the bucket. */
+  location?: BucketsCreateResponseLocation | null | undefined;
+  /** Name of the bucket. */
   name?: string | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsCreateResponseStorageClass | null | undefined;
 }
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type CreateBucketDomainCustomRequestCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-export type CreateBucketDomainCustomRequestMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
-export type CreateBucketDomainCustomRequestCfR2Jurisdiction =
+export type BucketsDomainsCustomCreateRequestCiphersList = Array<string>;
+export type BucketsDomainsCustomCreateRequestMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+export type BucketsDomainsCustomCreateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -603,34 +582,32 @@ export interface CreateBucketDomainCustomRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: CreateBucketDomainCustomRequestCiphersList | undefined;
   /** Name of the custom domain to be added. */
   domain: string;
   /** Whether to enable public bucket access at the custom domain. If undefined, the domain will be enabled. */
   enabled: boolean;
-  /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-  minTLS?: CreateBucketDomainCustomRequestMinTLS | (string & {}) | undefined;
   /** Zone ID of the custom domain. */
   zoneId: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: CreateBucketDomainCustomRequestCfR2Jurisdiction | (string & {}) | undefined;
-}
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type CreateBucketDomainCustomResponseCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-export type CreateBucketDomainCustomResponseMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
-export interface CreateBucketDomainCustomResponse {
   /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: CreateBucketDomainCustomResponseCiphersList | null | undefined;
+  ciphers?: BucketsDomainsCustomCreateRequestCiphersList | undefined;
+  /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
+  minTLS?: BucketsDomainsCustomCreateRequestMinTLS | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsCustomCreateRequestCfR2Jurisdiction | (string & {}) | undefined;
+}
+export type BucketsDomainsCustomCreateResponseCiphersList = Array<string>;
+export type BucketsDomainsCustomCreateResponseMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CreateBucketDomainCustomResponse {
   /** Domain name of the affected custom domain. */
   domain: string;
   /** Whether this bucket is publicly accessible at the specified custom domain. */
   enabled: boolean;
-  /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-  minTLS?: CreateBucketDomainCustomResponseMinTLS | null | undefined;
   /** Zone ID of the custom domain. */
   zoneId: string;
+  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
+  ciphers?: BucketsDomainsCustomCreateResponseCiphersList | null | undefined;
+  /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
+  minTLS?: BucketsDomainsCustomCreateResponseMinTLS | null | undefined;
 }
 export type CreateBucketsJobRequestJobType = "prefixDelete" | "storageClassMigration";
 export type CreateBucketsJobRequestDestinationStorageClass = "Standard" | "InfrequentAccess";
@@ -646,9 +623,8 @@ export interface CreateBucketsJobRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** For prefix-delete jobs, set this header to reject the request when R2 Data Catalog is enabled for the bucket. */
   cfR2DataCatalogCheck?: string | undefined;
-  jobType?: CreateBucketsJobRequestJobType | (string & {}) | undefined;
+  jobType: CreateBucketsJobRequestJobType | (string & {});
   /** Prefix matched against object keys. A non-empty value must end in `/`. An empty string empties the entire bucket. */
   prefix?: string | undefined;
   destinationStorageClass?:
@@ -656,49 +632,57 @@ export interface CreateBucketsJobRequest {
     | (string & {})
     | undefined;
   sourceStorageClass?: CreateBucketsJobRequestSourceStorageClass | (string & {}) | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: CreateBucketsJobRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** The job kind. */
-export type R2PrefixDeleteJobJobType = "prefixDelete";
-/** Details specific to the prefix-delete job. */
-export interface R2PrefixDeleteJobPrefixDelete {
+export type CreateBucketsJobResultPrefixDeleteJobType = "prefixDelete";
+export interface CreateBucketsJobResultPrefixDeletePrefixDelete {
   /** Number of objects deleted by the job so far. */
   deletedObjects: number;
-  /** True when the job was created to clear the entire bucket. This field can be absent on jobs created before Empty Bucket job tracking was introduced. */
-  isBucketClear?: boolean | null | undefined;
   /** The prefix matched against object keys. An empty string means the entire bucket. */
   prefix: string;
+  /** True when the job was created to clear the entire bucket. This field can be absent on jobs created before Empty Bucket job tracking was introduced. */
+  isBucketClear?: boolean | null | undefined;
 }
-/** Lifecycle status of a bucket background job. */
-export type R2R2BucketJobStatus = "ENQUEUED" | "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED";
-/** Descriptor of a prefix-delete job. An empty prefix indicates a job that empties the whole bucket. */
-export interface R2PrefixDeleteJob {
-  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
-  endTime?: string | null | undefined;
+export type CreateBucketsJobResultPrefixDeleteStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+export interface CreateBucketsJobResultPrefixDelete {
   /** Unique identifier used to poll the job. */
   id: string;
   /** The job kind. */
-  jobType: R2PrefixDeleteJobJobType;
+  jobType: CreateBucketsJobResultPrefixDeleteJobType;
   /** Details specific to the prefix-delete job. */
-  prefixDelete: R2PrefixDeleteJobPrefixDelete;
+  prefixDelete: CreateBucketsJobResultPrefixDeletePrefixDelete;
   /** When the job was created. */
   startTime: string;
-  status: R2R2BucketJobStatus;
+  /** Lifecycle status of a bucket background job. */
+  status: CreateBucketsJobResultPrefixDeleteStatus;
+  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
+  endTime?: string | null | undefined;
 }
-/** The job kind. */
-export type R2StorageClassMigrationJobJobType = "storageClassMigration";
-/** The storage class objects are migrated to. The source and destination storage classes always differ. */
-export type R2StorageClassMigrationJobStorageClassMigrationDestinationStorageClass =
+export type CreateBucketsJobResultStorageClassMigrationJobType = "storageClassMigration";
+export type CreateBucketsJobResultStorageClassMigrationStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+export type CreateBucketsJobResultStorageClassMigrationStorageClassMigrationDestinationStorageClass =
   | "Standard"
   | "InfrequentAccess";
-/** The storage class objects are migrated from. */
-export type R2StorageClassMigrationJobStorageClassMigrationSourceStorageClass =
+export type CreateBucketsJobResultStorageClassMigrationStorageClassMigrationSourceStorageClass =
   | "Standard"
   | "InfrequentAccess";
-export interface R2StorageClassMigrationJobStorageClassMigration {
+export interface CreateBucketsJobResultStorageClassMigrationStorageClassMigration {
   /** The storage class objects are migrated to. The source and destination storage classes always differ. */
-  destinationStorageClass: R2StorageClassMigrationJobStorageClassMigrationDestinationStorageClass;
+  destinationStorageClass: CreateBucketsJobResultStorageClassMigrationStorageClassMigrationDestinationStorageClass;
+  /** Number of object versions migrated successfully. */
+  migratedObjects: number;
+  /** The storage class objects are migrated from. */
+  sourceStorageClass: CreateBucketsJobResultStorageClassMigrationStorageClassMigrationSourceStorageClass;
   /** Payload bytes belonging to failed object versions. */
   failedBytes?: number | null | undefined;
   /** Number of object versions that failed migration. */
@@ -707,99 +691,108 @@ export interface R2StorageClassMigrationJobStorageClassMigration {
   migratedBytes?: number | null | undefined;
   /** Object metadata bytes migrated successfully. Present for Metadata Worker jobs. */
   migratedMetadataBytes?: number | null | undefined;
-  /** Number of object versions migrated successfully. */
-  migratedObjects: number;
   /** Payload bytes belonging to skipped object versions. */
   skippedBytes?: number | null | undefined;
   /** Number of object versions skipped. */
   skippedObjects?: number | null | undefined;
-  /** The storage class objects are migrated from. */
-  sourceStorageClass: R2StorageClassMigrationJobStorageClassMigrationSourceStorageClass;
 }
-/** Descriptor of a bucket-wide storage-class migration job. */
-export interface R2StorageClassMigrationJob {
-  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
-  endTime?: string | null | undefined;
+export interface CreateBucketsJobResultStorageClassMigration {
   /** Unique identifier used to poll the job. */
   id: string;
   /** The job kind. */
-  jobType: R2StorageClassMigrationJobJobType;
+  jobType: CreateBucketsJobResultStorageClassMigrationJobType;
   /** When the job was created. */
   startTime: string;
-  status: R2R2BucketJobStatus;
-  storageClassMigration: R2StorageClassMigrationJobStorageClassMigration;
+  /** Lifecycle status of a bucket background job. */
+  status: CreateBucketsJobResultStorageClassMigrationStatus;
+  storageClassMigration: CreateBucketsJobResultStorageClassMigrationStorageClassMigration;
+  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
+  endTime?: string | null | undefined;
 }
-/** Descriptor of a bucket background job, discriminated by `jobType`. Returned by the Create Bucket Job, Get Bucket Job and List Bucket Jobs endpoints. A small operation can already be `COMPLETED` when it is returned. */
-export type R2R2BucketJob = R2PrefixDeleteJob | R2StorageClassMigrationJob;
-export type CreateBucketsJobResponse = R2R2BucketJob;
-export type R2SlurperS3SourceSchemaKeysList = Array<string>;
-export interface R2SlurperS3LikeCredsSchema {
+export type CreateBucketsJobResult =
+  | CreateBucketsJobResultPrefixDelete
+  | CreateBucketsJobResultStorageClassMigration;
+export type CreateBucketsJobResponse = CreateBucketsJobResult;
+export interface SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret {
   accessKeyId: string | Redacted.Redacted<string>;
   secretAccessKey: string | Redacted.Redacted<string>;
 }
-export type R2SlurperS3SourceSchemaVendor = "s3";
-export interface R2SlurperS3SourceSchema {
+export type SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaVendor = "s3";
+export type SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaKeysList = Array<string>;
+export interface SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchema {
   bucket: string;
+  secret: SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+  vendor: SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaVendor;
   /** Custom S3-compatible endpoint that must use https://. */
-  endpoint?: string | null | undefined;
-  keys?: R2SlurperS3SourceSchemaKeysList | null | undefined;
-  pathPrefix?: string | null | undefined;
-  region?: string | null | undefined;
-  secret: R2SlurperS3LikeCredsSchema;
-  vendor: R2SlurperS3SourceSchemaVendor;
+  endpoint?: string | undefined;
+  keys?: SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaKeysList | undefined;
+  pathPrefix?: string | undefined;
+  region?: string | undefined;
 }
-export type R2SlurperGCSSourceSchemaKeysList = Array<string>;
-export interface R2SlurperGCSLikeCredsSchema {
+export interface SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaSecret {
   clientEmail: string;
   privateKey: string | Redacted.Redacted<string>;
 }
-export type R2SlurperGCSSourceSchemaVendor = "gcs";
-export interface R2SlurperGCSSourceSchema {
+export type SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaVendor = "gcs";
+export type SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaKeysList = Array<string>;
+export interface SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchema {
   bucket: string;
-  keys?: R2SlurperGCSSourceSchemaKeysList | null | undefined;
-  pathPrefix?: string | null | undefined;
-  secret: R2SlurperGCSLikeCredsSchema;
-  vendor: R2SlurperGCSSourceSchemaVendor;
+  secret: SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaSecret;
+  vendor: SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaVendor;
+  keys?: SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaKeysList | undefined;
+  pathPrefix?: string | undefined;
 }
-export type R2SlurperR2SourceSchemaJurisdiction = "default" | "eu" | "us" | "fedramp";
-export type R2SlurperR2SourceSchemaKeysList = Array<string>;
-export type R2SlurperR2SourceSchemaVendor = "r2";
-export interface R2SlurperR2SourceSchema {
+export type SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaSecret =
+  SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+export type SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaVendor = "r2";
+export type SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaJurisdiction =
+  | "default"
+  | "eu"
+  | "us"
+  | "fedramp";
+export type SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaKeysList = Array<string>;
+export interface SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchema {
   bucket: string;
-  jurisdiction?: R2SlurperR2SourceSchemaJurisdiction | (string & {}) | null | undefined;
-  keys?: R2SlurperR2SourceSchemaKeysList | null | undefined;
-  pathPrefix?: string | null | undefined;
-  secret: R2SlurperS3LikeCredsSchema;
-  vendor: R2SlurperR2SourceSchemaVendor;
+  secret: SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+  vendor: SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaVendor;
+  jurisdiction?:
+    | SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaJurisdiction
+    | (string & {})
+    | undefined;
+  keys?: SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchemaKeysList | undefined;
+  pathPrefix?: string | undefined;
 }
-export type R2SlurperSourceJobSchema =
-  | R2SlurperS3SourceSchema
-  | R2SlurperGCSSourceSchema
-  | R2SlurperR2SourceSchema;
-export type R2SlurperR2TargetSchemaJurisdiction = "default" | "eu" | "us" | "fedramp";
-export type R2SlurperR2TargetSchemaVendor = "r2";
-export interface R2SlurperR2TargetSchema {
+export type SuperSlurperJobsCreateRequestSource =
+  | SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchema
+  | SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchema
+  | SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchema;
+export type SuperSlurperJobsCreateRequestTargetSecret =
+  SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+export type SuperSlurperJobsCreateRequestTargetVendor = "r2";
+export type SuperSlurperJobsCreateRequestTargetJurisdiction = "default" | "eu" | "us" | "fedramp";
+export interface SuperSlurperJobsCreateRequestTarget {
   bucket: string;
-  jurisdiction?: R2SlurperR2TargetSchemaJurisdiction | (string & {}) | null | undefined;
-  secret: R2SlurperS3LikeCredsSchema;
-  vendor: R2SlurperR2TargetSchemaVendor | (string & {});
+  secret: SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+  vendor: SuperSlurperJobsCreateRequestTargetVendor | (string & {});
+  jurisdiction?: SuperSlurperJobsCreateRequestTargetJurisdiction | (string & {}) | undefined;
 }
 export interface CreateSuperSlurperJobRequest {
   accountId: string;
   overwrite?: boolean | undefined;
-  source?: R2SlurperSourceJobSchema | undefined;
-  target?: R2SlurperR2TargetSchema | undefined;
+  source?: SuperSlurperJobsCreateRequestSource | undefined;
+  target?: SuperSlurperJobsCreateRequestTarget | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSuperSlurperJobResponse {
   id?: string | null | undefined;
 }
-export type CreateTemporaryCredentialRequestCfR2Jurisdiction =
+export type TemporaryCredentialsCreateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
   | "fedramp"
   | "fedramp-high";
-export type CreateTemporaryCredentialRequestActionsItem =
+export type TemporaryCredentialsCreateRequestActionsItem =
   | "HeadBucket"
   | "HeadObject"
   | "GetObject"
@@ -818,40 +811,36 @@ export type CreateTemporaryCredentialRequestActionsItem =
   | "UploadPartCopy"
   | "AbortMultipartUpload"
   | "CompleteMultipartUpload";
-/** S3 actions allowed on the credentials; requests for any other action are denied. For example, `["GetObject", "HeadObject"]` allows reading objects without listing them. Exactly one of `permission` or `actions` must be provided. The parent token must have Object Read & Write permission if any action writes, and Object Read otherwise. */
-export type CreateTemporaryCredentialRequestActionsList = Array<
-  CreateTemporaryCredentialRequestActionsItem | (string & {})
+export type TemporaryCredentialsCreateRequestActionsList = Array<
+  TemporaryCredentialsCreateRequestActionsItem | (string & {})
 >;
-/** Optional object paths to scope the credentials to. */
-export type CreateTemporaryCredentialRequestObjectsList = Array<string>;
-/** Permissions allowed on the credentials. Exactly one of `permission` or `actions` must be provided. */
-export type CreateTemporaryCredentialRequestPermission =
+export type TemporaryCredentialsCreateRequestObjectsList = Array<string>;
+export type TemporaryCredentialsCreateRequestPermission =
   | "admin-read-write"
   | "admin-read-only"
   | "object-read-write"
   | "object-read-only";
-/** Optional prefix paths to scope the credentials to. */
-export type CreateTemporaryCredentialRequestPrefixesList = Array<string>;
+export type TemporaryCredentialsCreateRequestPrefixesList = Array<string>;
 export interface CreateTemporaryCredentialRequest {
   /** Cloudflare account ID that owns the R2 resource. */
   accountId: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  cfR2Jurisdiction?: CreateTemporaryCredentialRequestCfR2Jurisdiction | (string & {}) | undefined;
-  /** S3 actions allowed on the credentials; requests for any other action are denied. For example, `["GetObject", "HeadObject"]` allows reading objects without listing them. Exactly one of `permission` or `actions` must be provided. The parent token must have Object Read & Write permission if any action writes, and Object Read otherwise. */
-  actions?: CreateTemporaryCredentialRequestActionsList | undefined;
+  cfR2Jurisdiction?: TemporaryCredentialsCreateRequestCfR2Jurisdiction | (string & {}) | undefined;
   /** Name of the R2 bucket. */
   bucket: string;
-  /** Optional object paths to scope the credentials to. */
-  objects?: CreateTemporaryCredentialRequestObjectsList | undefined;
   /** Access key ID of the parent R2 API token. The temporary credentials cannot exceed this token's permissions. */
   parentAccessKeyId: string;
-  /** Permissions allowed on the credentials. Exactly one of `permission` or `actions` must be provided. */
-  permission?: CreateTemporaryCredentialRequestPermission | (string & {}) | undefined;
-  /** Optional prefix paths to scope the credentials to. */
-  prefixes?: CreateTemporaryCredentialRequestPrefixesList | undefined;
   /** Lifetime of the temporary credentials in seconds, up to 604800 seconds (7 days). */
   ttlSeconds: number;
+  /** S3 actions allowed on the credentials; requests for any other action are denied. For example, `["GetObject", "HeadObject"]` allows reading objects without listing them. Exactly one of `permission` or `actions` must be provided. The parent token must have Object Read &amp; Write permission if any action writes, and Object Read otherwise. */
+  actions?: TemporaryCredentialsCreateRequestActionsList | undefined;
+  /** Optional object paths to scope the credentials to. */
+  objects?: TemporaryCredentialsCreateRequestObjectsList | undefined;
+  /** Permissions allowed on the credentials. Exactly one of `permission` or `actions` must be provided. */
+  permission?: TemporaryCredentialsCreateRequestPermission | (string & {}) | undefined;
+  /** Optional prefix paths to scope the credentials to. */
+  prefixes?: TemporaryCredentialsCreateRequestPrefixesList | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateTemporaryCredentialResponse {
   /** ID for new access key. */
   accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
@@ -860,7 +849,7 @@ export interface CreateTemporaryCredentialResponse {
   /** Security token. */
   sessionToken?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type DeleteBucketRequestCfR2Jurisdiction =
+export type BucketsDeleteRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -871,11 +860,10 @@ export interface DeleteBucketRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteBucketRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsDeleteRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type DeleteBucketResponse = unknown;
-export type DeleteBucketCorsRequestCfR2Jurisdiction =
+export type BucketsCorsDeleteRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -886,11 +874,10 @@ export interface DeleteBucketCorsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteBucketCorsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsCorsDeleteRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type DeleteBucketCorsResponse = unknown;
-export type DeleteBucketDomainCustomRequestCfR2Jurisdiction =
+export type BucketsDomainsCustomDeleteRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -903,16 +890,14 @@ export interface DeleteBucketDomainCustomRequest {
   bucketName: string;
   /** Name of the custom domain. */
   domain: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteBucketDomainCustomRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsCustomDeleteRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteBucketDomainCustomResponse {
   /** Name of the removed custom domain. */
   domain: string;
 }
-/** Array of rule ids to delete. */
-export type DeleteBucketEventNotificationRequestRuleIdsList = Array<string>;
-export type DeleteBucketEventNotificationRequestCfR2Jurisdiction =
+export type BucketsEventNotificationsDeleteRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -925,13 +910,10 @@ export interface DeleteBucketEventNotificationRequest {
   bucketName: string;
   /** ID of the Cloudflare Queue that receives notifications for matching R2 object events. */
   queueId: string;
-  /** Array of rule ids to delete. */
-  ruleIds?: DeleteBucketEventNotificationRequestRuleIdsList | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteBucketEventNotificationRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsEventNotificationsDeleteRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type DeleteBucketEventNotificationResponse = unknown;
-export type DeleteBucketObjectRequestCfR2Jurisdiction =
+export type BucketsObjectsDeleteRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -944,14 +926,14 @@ export interface DeleteBucketObjectRequest {
   bucketName: string;
   /** The key (name) of the object to delete. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
   objectName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteBucketObjectRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsObjectsDeleteRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteBucketObjectResponse {
   /** The key (name) of the deleted object. */
   key?: string | null | undefined;
 }
-export type DeleteBucketSippyRequestCfR2Jurisdiction =
+export type BucketsSippyDeleteRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -962,71 +944,53 @@ export interface DeleteBucketSippyRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteBucketSippyRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsSippyDeleteRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteBucketSippyResponse {
   enabled?: boolean | null | undefined;
 }
-export type DeleteBucketsLockRequestCfR2Jurisdiction =
-  | "default"
-  | "eu"
-  | "us"
-  | "fedramp"
-  | "fedramp-high";
-export interface DeleteBucketsLockRequest {
-  /** Cloudflare account ID that owns the R2 resource. */
-  accountId: string;
-  /** Name of the bucket. */
-  bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  cfR2Jurisdiction?: DeleteBucketsLockRequestCfR2Jurisdiction | (string & {}) | undefined;
-}
-export type DeleteBucketsLockResponse = unknown;
-export type DeleteObjectsRequestBodyList = Array<string>;
-export type DeleteObjectsRequestCfR2Jurisdiction =
-  | "default"
-  | "eu"
-  | "us"
-  | "fedramp"
-  | "fedramp-high";
+export type DeleteObjectsKeyList = Array<string>;
 export interface DeleteObjectsRequest {
-  /** Cloudflare account ID that owns the R2 resource. */
+  /** Account ID. */
   accountId: string;
-  /** Name of the bucket. */
+  /** Name of the R2 bucket. */
   bucketName: string;
-  /** Deprecated. Create a `prefixDelete` job with the Create Bucket Job endpoint instead. When present, the request body is ignored and a prefix-delete job is created for this prefix, exactly as Create Bucket Job does; an empty value empties the bucket. The response is the job descriptor, with a `Deprecation` header and a deprecation message in `messages`. */
   prefix?: string | undefined;
-  /** Set this header to reject the operation when R2 Data Catalog is enabled for the bucket. */
-  cfR2DataCatalogCheck?: string | undefined;
-  body?: DeleteObjectsRequestBodyList | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: DeleteObjectsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  body?: DeleteObjectsKeyList | undefined;
+  jurisdiction?: string | undefined;
 }
 export type DeleteObjectsResponse = unknown;
-export interface DeleteSuperSlurperJobRequest {
-  accountId: string;
-  jobId: string;
-}
-export type DeleteSuperSlurperJobResponse = string;
-export type GetBucketRequestCfR2Jurisdiction = "default" | "eu" | "us" | "fedramp" | "fedramp-high";
+export type BucketsGetRequestCfR2Jurisdiction =
+  | "default"
+  | "eu"
+  | "us"
+  | "fedramp"
+  | "fedramp-high";
 export interface GetBucketRequest {
   /** Cloudflare account ID that owns the R2 resource. */
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+export type BucketsGetResponseJurisdiction = "default" | "eu" | "us" | "fedramp" | "fedramp-high";
+export type BucketsGetResponseLocation = "apac" | "eeur" | "enam" | "weur" | "wnam" | "oc";
+export type BucketsGetResponseStorageClass = "Standard" | "InfrequentAccess";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketResponse {
   /** Creation timestamp. */
   creationDate?: string | null | undefined;
-  jurisdiction?: R2Jurisdiction | null | undefined;
-  location?: R2BucketLocation | null | undefined;
+  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+  jurisdiction?: BucketsGetResponseJurisdiction | null | undefined;
+  /** Location of the bucket. */
+  location?: BucketsGetResponseLocation | null | undefined;
+  /** Name of the bucket. */
   name?: string | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsGetResponseStorageClass | null | undefined;
 }
-export type GetBucketCorsRequestCfR2Jurisdiction =
+export type BucketsCorsGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1037,42 +1001,43 @@ export interface GetBucketCorsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketCorsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsCorsGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** Specifies the value for the Access-Control-Allow-Headers header R2 sets when requesting objects in this bucket from a browser. Cross-origin requests that include custom headers (e.g. x-user-id) should specify these headers as AllowedHeaders. */
-export type R2CorsRuleAllowedHeadersList = Array<string>;
-export type R2CorsRuleAllowedMethodsItem = "GET" | "PUT" | "POST" | "DELETE" | "HEAD";
-/** Specifies the value for the Access-Control-Allow-Methods header R2 sets when requesting objects in a bucket from a browser. */
-export type R2CorsRuleAllowedMethodsList = Array<R2CorsRuleAllowedMethodsItem | (string & {})>;
-/** Specifies the value for the Access-Control-Allow-Origin header R2 sets when requesting objects in a bucket from a browser. */
-export type R2CorsRuleAllowedOriginsList = Array<string>;
-/** Object specifying allowed origins, methods and headers for this CORS rule. */
-export interface R2CorsRuleAllowed {
-  /** Specifies the value for the Access-Control-Allow-Headers header R2 sets when requesting objects in this bucket from a browser. Cross-origin requests that include custom headers (e.g. x-user-id) should specify these headers as AllowedHeaders. */
-  headers?: R2CorsRuleAllowedHeadersList | null | undefined;
+export type BucketsCorsGetResponseRulesItemAllowedMethodsItem =
+  | "GET"
+  | "PUT"
+  | "POST"
+  | "DELETE"
+  | "HEAD";
+export type BucketsCorsGetResponseRulesItemAllowedMethodsList =
+  Array<BucketsCorsGetResponseRulesItemAllowedMethodsItem>;
+export type BucketsCorsGetResponseRulesItemAllowedOriginsList = Array<string>;
+export type BucketsCorsGetResponseRulesItemAllowedHeadersList = Array<string>;
+export interface BucketsCorsGetResponseRulesItemAllowed {
   /** Specifies the value for the Access-Control-Allow-Methods header R2 sets when requesting objects in a bucket from a browser. */
-  methods: R2CorsRuleAllowedMethodsList;
+  methods: BucketsCorsGetResponseRulesItemAllowedMethodsList;
   /** Specifies the value for the Access-Control-Allow-Origin header R2 sets when requesting objects in a bucket from a browser. */
-  origins: R2CorsRuleAllowedOriginsList;
+  origins: BucketsCorsGetResponseRulesItemAllowedOriginsList;
+  /** Specifies the value for the Access-Control-Allow-Headers header R2 sets when requesting objects in this bucket from a browser. Cross-origin requests that include custom headers (e.g. x-user-id) should specify these headers as AllowedHeaders. */
+  headers?: BucketsCorsGetResponseRulesItemAllowedHeadersList | null | undefined;
 }
-/** Specifies the headers that can be exposed back, and accessed by, the JavaScript making the cross-origin request. If you need to access headers beyond the safelisted response headers, such as Content-Encoding or cf-cache-status, you must specify it here. */
-export type R2CorsRuleExposeHeadersList = Array<string>;
-export interface R2CorsRule {
+export type BucketsCorsGetResponseRulesItemExposeHeadersList = Array<string>;
+export interface BucketsCorsGetResponseRulesItem {
   /** Object specifying allowed origins, methods and headers for this CORS rule. */
-  allowed: R2CorsRuleAllowed;
-  /** Specifies the headers that can be exposed back, and accessed by, the JavaScript making the cross-origin request. If you need to access headers beyond the safelisted response headers, such as Content-Encoding or cf-cache-status, you must specify it here. */
-  exposeHeaders?: R2CorsRuleExposeHeadersList | null | undefined;
+  allowed: BucketsCorsGetResponseRulesItemAllowed;
   /** Identifier for this rule. */
   id?: string | null | undefined;
+  /** Specifies the headers that can be exposed back, and accessed by, the JavaScript making the cross-origin request. If you need to access headers beyond the safelisted response headers, such as Content-Encoding or cf-cache-status, you must specify it here. */
+  exposeHeaders?: BucketsCorsGetResponseRulesItemExposeHeadersList | null | undefined;
   /** Specifies the amount of time (in seconds) browsers are allowed to cache CORS preflight responses. Browsers may limit this to 2 hours or less, even if the maximum value (86400) is specified. */
   maxAgeSeconds?: number | null | undefined;
 }
-export type GetBucketCorsResponseRulesList = Array<R2CorsRule>;
+export type BucketsCorsGetResponseRulesList = Array<BucketsCorsGetResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketCorsResponse {
-  rules?: GetBucketCorsResponseRulesList | null | undefined;
+  rules?: BucketsCorsGetResponseRulesList | null | undefined;
 }
-export type GetBucketDomainCustomRequestCfR2Jurisdiction =
+export type BucketsDomainsCustomGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1085,51 +1050,47 @@ export interface GetBucketDomainCustomRequest {
   bucketName: string;
   /** Name of the custom domain. */
   domain: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketDomainCustomRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsCustomGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type GetBucketDomainCustomResponseCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-export type GetBucketDomainCustomResponseMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
-/** Ownership status of the domain. */
-export type GetBucketDomainCustomResponseStatusOwnership =
+export type BucketsDomainsCustomGetResponseStatusOwnership =
   | "pending"
   | "active"
   | "deactivated"
   | "blocked"
   | "error"
   | "unknown";
-/** SSL certificate status. */
-export type GetBucketDomainCustomResponseStatusSsl =
+export type BucketsDomainsCustomGetResponseStatusSsl =
   | "initializing"
   | "pending"
   | "active"
   | "deactivated"
   | "error"
   | "unknown";
-export interface GetBucketDomainCustomResponseStatus {
+export interface BucketsDomainsCustomGetResponseStatus {
   /** Ownership status of the domain. */
-  ownership: GetBucketDomainCustomResponseStatusOwnership;
+  ownership: BucketsDomainsCustomGetResponseStatusOwnership;
   /** SSL certificate status. */
-  ssl: GetBucketDomainCustomResponseStatusSsl;
+  ssl: BucketsDomainsCustomGetResponseStatusSsl;
 }
+export type BucketsDomainsCustomGetResponseCiphersList = Array<string>;
+export type BucketsDomainsCustomGetResponseMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketDomainCustomResponse {
-  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: GetBucketDomainCustomResponseCiphersList | null | undefined;
   /** Domain name of the custom domain to be added. */
   domain: string;
   /** Whether this bucket is publicly accessible at the specified custom domain. */
   enabled: boolean;
+  status: BucketsDomainsCustomGetResponseStatus;
+  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
+  ciphers?: BucketsDomainsCustomGetResponseCiphersList | null | undefined;
   /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-  minTLS?: GetBucketDomainCustomResponseMinTLS | null | undefined;
-  status: GetBucketDomainCustomResponseStatus;
+  minTLS?: BucketsDomainsCustomGetResponseMinTLS | null | undefined;
   /** Zone ID of the custom domain resides in. */
   zoneId?: string | null | undefined;
   /** Zone that the custom domain resides in. */
   zoneName?: string | null | undefined;
 }
-export type GetBucketEventNotificationRequestCfR2Jurisdiction =
+export type BucketsEventNotificationsGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1142,41 +1103,41 @@ export interface GetBucketEventNotificationRequest {
   bucketName: string;
   /** ID of the Cloudflare Queue that receives notifications for matching R2 object events. */
   queueId: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketEventNotificationRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsEventNotificationsGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-export type R2R2Action =
+export type BucketsEventNotificationsGetResponseRulesItemActionsItem =
   | "PutObject"
   | "CopyObject"
   | "DeleteObject"
   | "CompleteMultipartUpload"
   | "LifecycleDeletion";
-/** Array of R2 object actions that will trigger notifications. */
-export type GetBucketEventNotificationResponseRulesItemActionsList = Array<R2R2Action>;
-export interface GetBucketEventNotificationResponseRulesItem {
+export type BucketsEventNotificationsGetResponseRulesItemActionsList =
+  Array<BucketsEventNotificationsGetResponseRulesItemActionsItem>;
+export interface BucketsEventNotificationsGetResponseRulesItem {
   /** Array of R2 object actions that will trigger notifications. */
-  actions: GetBucketEventNotificationResponseRulesItemActionsList;
+  actions: BucketsEventNotificationsGetResponseRulesItemActionsList;
+  /** Timestamp when the rule was created. */
+  createdAt?: string | null | undefined;
   /** A description that can be used to identify the event notification rule after creation. */
   description?: string | null | undefined;
   /** Notifications will be sent only for objects with this prefix. */
   prefix?: string | null | undefined;
-  /** Notifications will be sent only for objects with this suffix. */
-  suffix?: string | null | undefined;
-  /** Timestamp when the rule was created. */
-  createdAt?: string | null | undefined;
   /** Rule ID. */
   ruleId?: string | null | undefined;
+  /** Notifications will be sent only for objects with this suffix. */
+  suffix?: string | null | undefined;
 }
-export type GetBucketEventNotificationResponseRulesList =
-  Array<GetBucketEventNotificationResponseRulesItem>;
+export type BucketsEventNotificationsGetResponseRulesList =
+  Array<BucketsEventNotificationsGetResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketEventNotificationResponse {
   /** Queue ID. */
   queueId?: string | null | undefined;
   /** Name of the queue. */
   queueName?: string | null | undefined;
-  rules?: GetBucketEventNotificationResponseRulesList | null | undefined;
+  rules?: BucketsEventNotificationsGetResponseRulesList | null | undefined;
 }
-export type GetBucketLifecycleRequestCfR2Jurisdiction =
+export type BucketsLifecycleGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1187,67 +1148,98 @@ export interface GetBucketLifecycleRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketLifecycleRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsLifecycleGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-export type R2LifecycleAgeConditionType = "Age";
-/** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
-export interface R2LifecycleAgeCondition {
-  maxAge: number;
-  type: R2LifecycleAgeConditionType;
-}
-/** Transition to abort ongoing multipart uploads. */
-export interface R2LifecycleRuleAbortMultipartUploadsTransition {
-  condition?: R2LifecycleAgeCondition | null | undefined;
-}
-/** Conditions that apply to all transitions of this rule. */
-export interface R2LifecycleRuleConditions {
+export interface BucketsLifecycleGetResponseRulesItemConditions {
   /** Transitions will only apply to objects/uploads in the bucket that start with the given prefix, an empty prefix can be provided to scope rule to all objects/uploads. */
   prefix: string;
 }
-export type R2LifecycleDateConditionType = "Date";
-/** Condition for lifecycle transitions to apply on a specific date. */
-export interface R2LifecycleDateCondition {
-  date: string;
-  type: R2LifecycleDateConditionType;
+export type BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransitionConditionType =
+  "Age";
+export interface BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransitionCondition {
+  maxAge: number;
+  type: BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransitionConditionType;
 }
-export type R2LifecycleRuleDeleteObjectsTransitionCondition =
-  | R2LifecycleAgeCondition
-  | R2LifecycleDateCondition;
-/** Transition to delete objects. */
-export interface R2LifecycleRuleDeleteObjectsTransition {
-  condition?: R2LifecycleRuleDeleteObjectsTransitionCondition | null | undefined;
-}
-export type R2LifecycleStorageTransitionCondition =
-  | R2LifecycleAgeCondition
-  | R2LifecycleDateCondition;
-export type R2LifecycleStorageTransitionStorageClass = "InfrequentAccess";
-export interface R2LifecycleStorageTransition {
-  condition: R2LifecycleStorageTransitionCondition;
-  storageClass: R2LifecycleStorageTransitionStorageClass | (string & {});
-}
-/** Transitions to change the storage class of objects. */
-export type R2LifecycleRuleStorageClassTransitionsList = Array<R2LifecycleStorageTransition>;
-export interface R2LifecycleRule {
-  /** Transition to abort ongoing multipart uploads. */
-  abortMultipartUploadsTransition?:
-    | R2LifecycleRuleAbortMultipartUploadsTransition
+export interface BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransition {
+  /** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
+  condition?:
+    | BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransitionCondition
     | null
     | undefined;
-  /** Conditions that apply to all transitions of this rule. */
-  conditions: R2LifecycleRuleConditions;
-  /** Transition to delete objects. */
-  deleteObjectsTransition?: R2LifecycleRuleDeleteObjectsTransition | null | undefined;
-  /** Whether or not this rule is in effect. */
-  enabled: boolean;
+}
+export type BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeConditionType =
+  "Age";
+export interface BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeCondition {
+  maxAge: number;
+  type: BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeConditionType;
+}
+export type BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleDateConditionType =
+  "Date";
+export interface BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleDateCondition {
+  date: string;
+  type: BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleDateConditionType;
+}
+export type BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionCondition =
+  | BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeCondition
+  | BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleDateCondition;
+export interface BucketsLifecycleGetResponseRulesItemDeleteObjectsTransition {
+  /** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
+  condition?:
+    | BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionCondition
+    | null
+    | undefined;
+}
+export type BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeConditionType =
+  "Age";
+export interface BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeCondition {
+  maxAge: number;
+  type: BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeConditionType;
+}
+export type BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleDateConditionType =
+  "Date";
+export interface BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleDateCondition {
+  date: string;
+  type: BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleDateConditionType;
+}
+export type BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemCondition =
+  | BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeCondition
+  | BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemConditionR2LifecycleDateCondition;
+export type BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemStorageClass =
+  "InfrequentAccess";
+export interface BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItem {
+  /** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
+  condition: BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemCondition;
+  storageClass: BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItemStorageClass;
+}
+export type BucketsLifecycleGetResponseRulesItemStorageClassTransitionsList =
+  Array<BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItem>;
+export interface BucketsLifecycleGetResponseRulesItem {
   /** Unique identifier for this rule. */
   id: string;
+  /** Conditions that apply to all transitions of this rule. */
+  conditions: BucketsLifecycleGetResponseRulesItemConditions;
+  /** Whether or not this rule is in effect. */
+  enabled: boolean;
+  /** Transition to abort ongoing multipart uploads. */
+  abortMultipartUploadsTransition?:
+    | BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransition
+    | null
+    | undefined;
+  /** Transition to delete objects. */
+  deleteObjectsTransition?:
+    | BucketsLifecycleGetResponseRulesItemDeleteObjectsTransition
+    | null
+    | undefined;
   /** Transitions to change the storage class of objects. */
-  storageClassTransitions?: R2LifecycleRuleStorageClassTransitionsList | null | undefined;
+  storageClassTransitions?:
+    | BucketsLifecycleGetResponseRulesItemStorageClassTransitionsList
+    | null
+    | undefined;
 }
-export type GetBucketLifecycleResponseRulesList = Array<R2LifecycleRule>;
+export type BucketsLifecycleGetResponseRulesList = Array<BucketsLifecycleGetResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketLifecycleResponse {
-  rules?: GetBucketLifecycleResponseRulesList | null | undefined;
+  rules?: BucketsLifecycleGetResponseRulesList | null | undefined;
 }
 export interface GetBucketLocalUploadsRequest {
   /** Cloudflare account ID that owns the R2 resource. */
@@ -1255,11 +1247,12 @@ export interface GetBucketLocalUploadsRequest {
   /** Name of the bucket. */
   bucketName: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketLocalUploadsResponse {
-  /** Whether local uploads is enabled for this bucket. When enabled, object's data is written to the nearest region first, then asynchronously replicated to the bucket's primary region. */
+  /** Whether Local Uploads is enabled for the bucket. */
   enabled: boolean;
 }
-export type GetBucketLockRequestCfR2Jurisdiction =
+export type BucketsLocksGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1270,44 +1263,43 @@ export interface GetBucketLockRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketLockRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsLocksGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-export type R2LockRuleAgeConditionType = "Age";
-/** Condition to apply a lock rule to an object for how long in seconds. */
-export interface R2LockRuleAgeCondition {
+export type BucketsLocksGetResponseRulesItemConditionR2LockRuleAgeConditionType = "Age";
+export interface BucketsLocksGetResponseRulesItemConditionR2LockRuleAgeCondition {
   maxAgeSeconds: number;
-  type: R2LockRuleAgeConditionType;
+  type: BucketsLocksGetResponseRulesItemConditionR2LockRuleAgeConditionType;
 }
-export type R2LockRuleDateConditionType = "Date";
-/** Condition to apply a lock rule to an object until a specific date. */
-export interface R2LockRuleDateCondition {
+export type BucketsLocksGetResponseRulesItemConditionR2LockRuleDateConditionType = "Date";
+export interface BucketsLocksGetResponseRulesItemConditionR2LockRuleDateCondition {
   date: string;
-  type: R2LockRuleDateConditionType;
+  type: BucketsLocksGetResponseRulesItemConditionR2LockRuleDateConditionType;
 }
-export type R2LockRuleIndefiniteConditionType = "Indefinite";
-/** Condition to apply a lock rule indefinitely. */
-export interface R2LockRuleIndefiniteCondition {
-  type: R2LockRuleIndefiniteConditionType;
+export type BucketsLocksGetResponseRulesItemConditionR2LockRuleIndefiniteConditionType =
+  "Indefinite";
+export interface BucketsLocksGetResponseRulesItemConditionR2LockRuleIndefiniteCondition {
+  type: BucketsLocksGetResponseRulesItemConditionR2LockRuleIndefiniteConditionType;
 }
-export type R2BucketLockRuleCondition =
-  | R2LockRuleAgeCondition
-  | R2LockRuleDateCondition
-  | R2LockRuleIndefiniteCondition;
-export interface R2BucketLockRule {
-  condition: R2BucketLockRuleCondition;
-  /** Whether or not this rule is in effect. */
-  enabled: boolean;
+export type BucketsLocksGetResponseRulesItemCondition =
+  | BucketsLocksGetResponseRulesItemConditionR2LockRuleAgeCondition
+  | BucketsLocksGetResponseRulesItemConditionR2LockRuleDateCondition
+  | BucketsLocksGetResponseRulesItemConditionR2LockRuleIndefiniteCondition;
+export interface BucketsLocksGetResponseRulesItem {
   /** Unique identifier for this rule. */
   id: string;
+  /** Condition to apply a lock rule to an object for how long in seconds. */
+  condition: BucketsLocksGetResponseRulesItemCondition;
+  /** Whether or not this rule is in effect. */
+  enabled: boolean;
   /** Rule will only apply to objects/uploads in the bucket that start with the given prefix, an empty prefix can be provided to scope rule to all objects/uploads. */
   prefix?: string | null | undefined;
 }
-export type GetBucketLockResponseRulesList = Array<R2BucketLockRule>;
+export type BucketsLocksGetResponseRulesList = Array<BucketsLocksGetResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketLockResponse {
-  rules?: GetBucketLockResponseRulesList | null | undefined;
+  rules?: BucketsLocksGetResponseRulesList | null | undefined;
 }
-export type GetBucketObjectRequestCfR2Jurisdiction =
+export type BucketsObjectsGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1320,8 +1312,7 @@ export interface GetBucketObjectRequest {
   bucketName: string;
   /** The key (name) of the object to retrieve. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
   objectName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketObjectRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsObjectsGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type GetBucketObjectResponseCfR2StorageClass = "Standard" | "InfrequentAccess";
 export interface GetBucketObjectResponse {
@@ -1350,7 +1341,7 @@ export interface GetBucketObjectResponse {
   /** Storage class of the object (`Standard` or `InfrequentAccess`). */
   cfR2StorageClass?: GetBucketObjectResponseCfR2StorageClass | undefined;
 }
-export type GetBucketSippyRequestCfR2Jurisdiction =
+export type BucketsSippyGetRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1361,39 +1352,37 @@ export interface GetBucketSippyRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: GetBucketSippyRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsSippyGetRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-export type GetBucketSippyResponseDestinationProvider = "r2";
-/** Details about the configured destination bucket. */
-export interface GetBucketSippyResponseDestination {
+export type BucketsSippyGetResponseDestinationProvider = "r2";
+export interface BucketsSippyGetResponseDestination {
   /** ID of the Cloudflare API token used when writing objects to this bucket. */
   accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
   account?: string | null | undefined;
   /** Name of the bucket on the provider. */
   bucket?: string | null | undefined;
-  provider?: GetBucketSippyResponseDestinationProvider | null | undefined;
+  provider?: BucketsSippyGetResponseDestinationProvider | null | undefined;
 }
-export type GetBucketSippyResponseSourceProvider = "aws" | "gcs" | "s3" | "azure";
-/** Details about the configured source bucket. */
-export interface GetBucketSippyResponseSource {
+export type BucketsSippyGetResponseSourceProvider = "aws" | "gcs" | "s3" | "azure";
+export interface BucketsSippyGetResponseSource {
   /** Name of the bucket on the provider (AWS, GCS only). */
   bucket?: string | null | undefined;
   /** S3-compatible URL (Generic S3-compatible providers only). */
   bucketUrl?: string | null | undefined;
   /** Name of the Azure Blob Storage container (Azure only). */
   container?: string | null | undefined;
-  provider?: GetBucketSippyResponseSourceProvider | null | undefined;
+  provider?: BucketsSippyGetResponseSourceProvider | null | undefined;
   /** Region where the bucket resides (AWS only). */
   region?: string | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBucketSippyResponse {
   /** Details about the configured destination bucket. */
-  destination?: GetBucketSippyResponseDestination | null | undefined;
+  destination?: BucketsSippyGetResponseDestination | null | undefined;
   /** State of Sippy for this bucket. */
   enabled?: boolean | null | undefined;
   /** Details about the configured source bucket. */
-  source?: GetBucketSippyResponseSource | null | undefined;
+  source?: BucketsSippyGetResponseSource | null | undefined;
 }
 export type GetBucketsJobRequestCfR2Jurisdiction =
   | "default"
@@ -1406,69 +1395,143 @@ export interface GetBucketsJobRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Identifier returned when the background job was submitted. */
   jobId: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: GetBucketsJobRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-export type GetBucketsJobResponse = R2R2BucketJob;
+export type GetBucketsJobResultPrefixDeleteJobType = "prefixDelete";
+export type GetBucketsJobResultPrefixDeletePrefixDelete =
+  CreateBucketsJobResultPrefixDeletePrefixDelete;
+export type GetBucketsJobResultPrefixDeleteStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+export interface GetBucketsJobResultPrefixDelete {
+  /** Unique identifier used to poll the job. */
+  id: string;
+  /** The job kind. */
+  jobType: GetBucketsJobResultPrefixDeleteJobType;
+  /** Details specific to the prefix-delete job. */
+  prefixDelete: CreateBucketsJobResultPrefixDeletePrefixDelete;
+  /** When the job was created. */
+  startTime: string;
+  /** Lifecycle status of a bucket background job. */
+  status: GetBucketsJobResultPrefixDeleteStatus;
+  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
+  endTime?: string | null | undefined;
+}
+export type GetBucketsJobResultStorageClassMigrationJobType = "storageClassMigration";
+export type GetBucketsJobResultStorageClassMigrationStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+export type GetBucketsJobResultStorageClassMigrationStorageClassMigrationDestinationStorageClass =
+  | "Standard"
+  | "InfrequentAccess";
+export type GetBucketsJobResultStorageClassMigrationStorageClassMigrationSourceStorageClass =
+  | "Standard"
+  | "InfrequentAccess";
+export interface GetBucketsJobResultStorageClassMigrationStorageClassMigration {
+  /** The storage class objects are migrated to. The source and destination storage classes always differ. */
+  destinationStorageClass: GetBucketsJobResultStorageClassMigrationStorageClassMigrationDestinationStorageClass;
+  /** Number of object versions migrated successfully. */
+  migratedObjects: number;
+  /** The storage class objects are migrated from. */
+  sourceStorageClass: GetBucketsJobResultStorageClassMigrationStorageClassMigrationSourceStorageClass;
+  /** Payload bytes belonging to failed object versions. */
+  failedBytes?: number | null | undefined;
+  /** Number of object versions that failed migration. */
+  failedObjects?: number | null | undefined;
+  /** Object payload bytes migrated successfully. Present for Metadata Worker jobs. */
+  migratedBytes?: number | null | undefined;
+  /** Object metadata bytes migrated successfully. Present for Metadata Worker jobs. */
+  migratedMetadataBytes?: number | null | undefined;
+  /** Payload bytes belonging to skipped object versions. */
+  skippedBytes?: number | null | undefined;
+  /** Number of object versions skipped. */
+  skippedObjects?: number | null | undefined;
+}
+export interface GetBucketsJobResultStorageClassMigration {
+  /** Unique identifier used to poll the job. */
+  id: string;
+  /** The job kind. */
+  jobType: GetBucketsJobResultStorageClassMigrationJobType;
+  /** When the job was created. */
+  startTime: string;
+  /** Lifecycle status of a bucket background job. */
+  status: GetBucketsJobResultStorageClassMigrationStatus;
+  storageClassMigration: GetBucketsJobResultStorageClassMigrationStorageClassMigration;
+  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
+  endTime?: string | null | undefined;
+}
+export type GetBucketsJobResult =
+  | GetBucketsJobResultPrefixDelete
+  | GetBucketsJobResultStorageClassMigration;
+export type GetBucketsJobResponse = GetBucketsJobResult;
 export interface GetSuperSlurperJobRequest {
   accountId: string;
   jobId: string;
 }
-export type R2SlurperJobResponseS3SourceResponseSchemaKeysList = Array<string>;
-export type R2SlurperJobResponseS3SourceResponseSchemaVendor = "s3";
-export interface R2SlurperJobResponseS3SourceResponseSchema {
+export type SuperSlurperJobsGetResponseSourceS3SourceResponseSchemaKeysList = Array<string>;
+export type SuperSlurperJobsGetResponseSourceS3SourceResponseSchemaVendor = "s3";
+export interface SuperSlurperJobsGetResponseSourceS3SourceResponseSchema {
   bucket?: string | null | undefined;
   endpoint?: string | null | undefined;
-  keys?: R2SlurperJobResponseS3SourceResponseSchemaKeysList | null | undefined;
+  keys?: SuperSlurperJobsGetResponseSourceS3SourceResponseSchemaKeysList | null | undefined;
   pathPrefix?: string | null | undefined;
-  vendor?: R2SlurperJobResponseS3SourceResponseSchemaVendor | null | undefined;
+  vendor?: SuperSlurperJobsGetResponseSourceS3SourceResponseSchemaVendor | null | undefined;
 }
-export type R2SlurperJobResponseGCSSourceResponseSchemaKeysList = Array<string>;
-export type R2SlurperJobResponseGCSSourceResponseSchemaVendor = "gcs";
-export interface R2SlurperJobResponseGCSSourceResponseSchema {
+export type SuperSlurperJobsGetResponseSourceGcsSourceResponseSchemaKeysList = Array<string>;
+export type SuperSlurperJobsGetResponseSourceGcsSourceResponseSchemaVendor = "gcs";
+export interface SuperSlurperJobsGetResponseSourceGcsSourceResponseSchema {
   bucket?: string | null | undefined;
-  keys?: R2SlurperJobResponseGCSSourceResponseSchemaKeysList | null | undefined;
+  keys?: SuperSlurperJobsGetResponseSourceGcsSourceResponseSchemaKeysList | null | undefined;
   pathPrefix?: string | null | undefined;
-  vendor?: R2SlurperJobResponseGCSSourceResponseSchemaVendor | null | undefined;
+  vendor?: SuperSlurperJobsGetResponseSourceGcsSourceResponseSchemaVendor | null | undefined;
 }
-export type R2SlurperJobResponseR2SourceResponseSchemaJurisdiction =
+export type SuperSlurperJobsGetResponseSourceR2SourceResponseSchemaJurisdiction =
   | "default"
   | "eu"
   | "us"
   | "fedramp";
-export type R2SlurperJobResponseR2SourceResponseSchemaKeysList = Array<string>;
-export type R2SlurperJobResponseR2SourceResponseSchemaVendor = "r2";
-export interface R2SlurperJobResponseR2SourceResponseSchema {
+export type SuperSlurperJobsGetResponseSourceR2SourceResponseSchemaKeysList = Array<string>;
+export type SuperSlurperJobsGetResponseSourceR2SourceResponseSchemaVendor = "r2";
+export interface SuperSlurperJobsGetResponseSourceR2SourceResponseSchema {
   bucket?: string | null | undefined;
-  jurisdiction?: R2SlurperJobResponseR2SourceResponseSchemaJurisdiction | null | undefined;
-  keys?: R2SlurperJobResponseR2SourceResponseSchemaKeysList | null | undefined;
+  jurisdiction?:
+    | SuperSlurperJobsGetResponseSourceR2SourceResponseSchemaJurisdiction
+    | null
+    | undefined;
+  keys?: SuperSlurperJobsGetResponseSourceR2SourceResponseSchemaKeysList | null | undefined;
   pathPrefix?: string | null | undefined;
-  vendor?: R2SlurperJobResponseR2SourceResponseSchemaVendor | null | undefined;
+  vendor?: SuperSlurperJobsGetResponseSourceR2SourceResponseSchemaVendor | null | undefined;
 }
-export type GetSuperSlurperJobResponseSource =
-  | R2SlurperJobResponseS3SourceResponseSchema
-  | R2SlurperJobResponseGCSSourceResponseSchema
-  | R2SlurperJobResponseR2SourceResponseSchema;
-export type R2SlurperJobStatus = "running" | "paused" | "aborted" | "completed";
-export type GetSuperSlurperJobResponseTargetJurisdiction = "default" | "eu" | "us" | "fedramp";
-export type GetSuperSlurperJobResponseTargetVendor = "r2";
-export interface GetSuperSlurperJobResponseTarget {
+export type SuperSlurperJobsGetResponseSource =
+  | SuperSlurperJobsGetResponseSourceS3SourceResponseSchema
+  | SuperSlurperJobsGetResponseSourceGcsSourceResponseSchema
+  | SuperSlurperJobsGetResponseSourceR2SourceResponseSchema;
+export type SuperSlurperJobsGetResponseStatus = "running" | "paused" | "aborted" | "completed";
+export type SuperSlurperJobsGetResponseTargetJurisdiction = "default" | "eu" | "us" | "fedramp";
+export type SuperSlurperJobsGetResponseTargetVendor = "r2";
+export interface SuperSlurperJobsGetResponseTarget {
   bucket?: string | null | undefined;
-  jurisdiction?: GetSuperSlurperJobResponseTargetJurisdiction | null | undefined;
-  vendor?: GetSuperSlurperJobResponseTargetVendor | null | undefined;
+  jurisdiction?: SuperSlurperJobsGetResponseTargetJurisdiction | null | undefined;
+  vendor?: SuperSlurperJobsGetResponseTargetVendor | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSuperSlurperJobResponse {
+  id?: string | null | undefined;
   createdAt?: string | null | undefined;
   finishedAt?: string | null | undefined;
-  id?: string | null | undefined;
   overwrite?: boolean | null | undefined;
-  source?: GetSuperSlurperJobResponseSource | null | undefined;
-  status?: R2SlurperJobStatus | null | undefined;
-  target?: GetSuperSlurperJobResponseTarget | null | undefined;
+  source?: SuperSlurperJobsGetResponseSource | null | undefined;
+  status?: SuperSlurperJobsGetResponseStatus | null | undefined;
+  target?: SuperSlurperJobsGetResponseTarget | null | undefined;
 }
-export type ListBucketDomainCustomsRequestCfR2Jurisdiction =
+export type BucketsDomainsCustomListRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1479,56 +1542,52 @@ export interface ListBucketDomainCustomsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: ListBucketDomainCustomsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsCustomListRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type ListBucketDomainCustomsResponseDomainsItemCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-export type ListBucketDomainCustomsResponseDomainsItemMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
-/** Ownership status of the domain. */
-export type ListBucketDomainCustomsResponseDomainsItemStatusOwnership =
+export type BucketsDomainsCustomListResponseDomainsItemStatusOwnership =
   | "pending"
   | "active"
   | "deactivated"
   | "blocked"
   | "error"
   | "unknown";
-/** SSL certificate status. */
-export type ListBucketDomainCustomsResponseDomainsItemStatusSsl =
+export type BucketsDomainsCustomListResponseDomainsItemStatusSsl =
   | "initializing"
   | "pending"
   | "active"
   | "deactivated"
   | "error"
   | "unknown";
-export interface ListBucketDomainCustomsResponseDomainsItemStatus {
+export interface BucketsDomainsCustomListResponseDomainsItemStatus {
   /** Ownership status of the domain. */
-  ownership: ListBucketDomainCustomsResponseDomainsItemStatusOwnership;
+  ownership: BucketsDomainsCustomListResponseDomainsItemStatusOwnership;
   /** SSL certificate status. */
-  ssl: ListBucketDomainCustomsResponseDomainsItemStatusSsl;
+  ssl: BucketsDomainsCustomListResponseDomainsItemStatusSsl;
 }
-export interface ListBucketDomainCustomsResponseDomainsItem {
-  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: ListBucketDomainCustomsResponseDomainsItemCiphersList | null | undefined;
+export type BucketsDomainsCustomListResponseDomainsItemCiphersList = Array<string>;
+export type BucketsDomainsCustomListResponseDomainsItemMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+export interface BucketsDomainsCustomListResponseDomainsItem {
   /** Domain name of the custom domain to be added. */
   domain: string;
   /** Whether this bucket is publicly accessible at the specified custom domain. */
   enabled: boolean;
+  status: BucketsDomainsCustomListResponseDomainsItemStatus;
+  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
+  ciphers?: BucketsDomainsCustomListResponseDomainsItemCiphersList | null | undefined;
   /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-  minTLS?: ListBucketDomainCustomsResponseDomainsItemMinTLS | null | undefined;
-  status: ListBucketDomainCustomsResponseDomainsItemStatus;
+  minTLS?: BucketsDomainsCustomListResponseDomainsItemMinTLS | null | undefined;
   /** Zone ID of the custom domain resides in. */
   zoneId?: string | null | undefined;
   /** Zone that the custom domain resides in. */
   zoneName?: string | null | undefined;
 }
-export type ListBucketDomainCustomsResponseDomainsList =
-  Array<ListBucketDomainCustomsResponseDomainsItem>;
+export type BucketsDomainsCustomListResponseDomainsList =
+  Array<BucketsDomainsCustomListResponseDomainsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketDomainCustomsResponse {
-  domains: ListBucketDomainCustomsResponseDomainsList;
+  domains: BucketsDomainsCustomListResponseDomainsList;
 }
-export type ListBucketDomainManagedsRequestCfR2Jurisdiction =
+export type BucketsDomainsManagedListRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1539,9 +1598,9 @@ export interface ListBucketDomainManagedsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: ListBucketDomainManagedsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsManagedListRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketDomainManagedsResponse {
   /** Bucket ID. */
   bucketId: string;
@@ -1550,7 +1609,7 @@ export interface ListBucketDomainManagedsResponse {
   /** Whether this bucket is publicly accessible at the r2.dev domain. */
   enabled: boolean;
 }
-export type ListBucketEventNotificationsRequestCfR2Jurisdiction =
+export type BucketsEventNotificationsListRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1561,47 +1620,53 @@ export interface ListBucketEventNotificationsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: ListBucketEventNotificationsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsEventNotificationsListRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** Array of R2 object actions that will trigger notifications. */
-export type R2QueuesConfigRulesItemActionsList = Array<R2R2Action>;
-export interface R2QueuesConfigRulesItem {
+export type BucketsEventNotificationsListResponseQueuesItemRulesItemActionsItem =
+  | "PutObject"
+  | "CopyObject"
+  | "DeleteObject"
+  | "CompleteMultipartUpload"
+  | "LifecycleDeletion";
+export type BucketsEventNotificationsListResponseQueuesItemRulesItemActionsList =
+  Array<BucketsEventNotificationsListResponseQueuesItemRulesItemActionsItem>;
+export interface BucketsEventNotificationsListResponseQueuesItemRulesItem {
   /** Array of R2 object actions that will trigger notifications. */
-  actions: R2QueuesConfigRulesItemActionsList;
+  actions: BucketsEventNotificationsListResponseQueuesItemRulesItemActionsList;
+  /** Timestamp when the rule was created. */
+  createdAt?: string | null | undefined;
   /** A description that can be used to identify the event notification rule after creation. */
   description?: string | null | undefined;
   /** Notifications will be sent only for objects with this prefix. */
   prefix?: string | null | undefined;
-  /** Notifications will be sent only for objects with this suffix. */
-  suffix?: string | null | undefined;
-  /** Timestamp when the rule was created. */
-  createdAt?: string | null | undefined;
   /** Rule ID. */
   ruleId?: string | null | undefined;
+  /** Notifications will be sent only for objects with this suffix. */
+  suffix?: string | null | undefined;
 }
-export type R2QueuesConfigRulesList = Array<R2QueuesConfigRulesItem>;
-export interface R2QueuesConfig {
+export type BucketsEventNotificationsListResponseQueuesItemRulesList =
+  Array<BucketsEventNotificationsListResponseQueuesItemRulesItem>;
+export interface BucketsEventNotificationsListResponseQueuesItem {
   /** Queue ID. */
   queueId?: string | null | undefined;
   /** Name of the queue. */
   queueName?: string | null | undefined;
-  rules?: R2QueuesConfigRulesList | null | undefined;
+  rules?: BucketsEventNotificationsListResponseQueuesItemRulesList | null | undefined;
 }
-/** List of queues associated with the bucket. */
-export type ListBucketEventNotificationsResponseQueuesList = Array<R2QueuesConfig>;
+export type BucketsEventNotificationsListResponseQueuesList =
+  Array<BucketsEventNotificationsListResponseQueuesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketEventNotificationsResponse {
   /** Name of the bucket. */
   bucketName?: string | null | undefined;
   /** List of queues associated with the bucket. */
-  queues?: ListBucketEventNotificationsResponseQueuesList | null | undefined;
+  queues?: BucketsEventNotificationsListResponseQueuesList | null | undefined;
 }
 export interface ListBucketMetricsRequest {
   /** Cloudflare account ID that owns the R2 resource. */
   accountId: string;
 }
-/** Metrics on number of objects/amount of storage used. */
-export interface R2ObjectSizeMetrics {
+export interface BucketsMetricsListResponseInfrequentAccessPublished {
   /** Amount of. */
   metadataSize?: number | null | undefined;
   /** Number of objects stored. */
@@ -1609,16 +1674,27 @@ export interface R2ObjectSizeMetrics {
   /** Amount of storage used by object data. */
   payloadSize?: number | null | undefined;
 }
-/** Metrics based on what state they are in(uploaded or published). */
-export interface R2ClassBasedMetrics {
-  published?: R2ObjectSizeMetrics | null | undefined;
-  uploaded?: R2ObjectSizeMetrics | null | undefined;
+export type BucketsMetricsListResponseInfrequentAccessUploaded =
+  BucketsMetricsListResponseInfrequentAccessPublished;
+export interface BucketsMetricsListResponseInfrequentAccess {
+  /** Metrics on number of objects/amount of storage used. */
+  published?: BucketsMetricsListResponseInfrequentAccessPublished | null | undefined;
+  /** Metrics on number of objects/amount of storage used. */
+  uploaded?: BucketsMetricsListResponseInfrequentAccessPublished | null | undefined;
 }
+export type BucketsMetricsListResponseStandardPublished =
+  BucketsMetricsListResponseInfrequentAccessPublished;
+export type BucketsMetricsListResponseStandardUploaded =
+  BucketsMetricsListResponseInfrequentAccessPublished;
+export type BucketsMetricsListResponseStandard = BucketsMetricsListResponseInfrequentAccess;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketMetricsResponse {
-  infrequentAccess?: R2ClassBasedMetrics | null | undefined;
-  standard?: R2ClassBasedMetrics | null | undefined;
+  /** Metrics based on what state they are in(uploaded or published). */
+  infrequentAccess?: BucketsMetricsListResponseInfrequentAccess | null | undefined;
+  /** Metrics based on what state they are in(uploaded or published). */
+  standard?: BucketsMetricsListResponseInfrequentAccess | null | undefined;
 }
-export type ListBucketObjectsRequestCfR2Jurisdiction =
+export type BucketsObjectsListRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1629,23 +1705,20 @@ export interface ListBucketObjectsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
+  /** Pagination cursor received from a previous List Objects call. Used to retrieve the next page of results. */
+  cursor?: string | undefined;
+  /** A single character used to group keys. All keys that contain the delimiter between the prefix and the first occurrence of the delimiter after the prefix are grouped under a single result element. */
+  delimiter?: string | undefined;
   /** Maximum number of objects to return per page. */
   perPage?: number | undefined;
   /** Restricts results to only those objects whose keys begin with the specified prefix. */
   prefix?: string | undefined;
-  /** A single character used to group keys. All keys that contain the delimiter between the prefix and the first occurrence of the delimiter after the prefix are grouped under a single result element. */
-  delimiter?: string | undefined;
-  /** Pagination cursor received from a previous List Objects call. Used to retrieve the next page of results. */
-  cursor?: string | undefined;
   /** Returns objects with keys that come after the specified key in lexicographic order. */
   startAfter?: string | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: ListBucketObjectsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsObjectsListRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** Custom metadata key-value pairs associated with the object. */
-export type R2R2ObjectCustomMetadataMap = { [key: string]: string | undefined };
-/** HTTP metadata associated with an R2 object. */
-export interface R2R2ObjectHttpMetadata {
+export type BucketsObjectsListResultItemCustomMetadataMap = { [key: string]: string | undefined };
+export interface BucketsObjectsListResultItemHttpMetadata {
   /** Specifies caching behavior for the object. */
   cacheControl?: string | null | undefined;
   /** The date and time at which the object's cache entry expires. */
@@ -1659,13 +1732,14 @@ export interface R2R2ObjectHttpMetadata {
   /** The MIME type of the object. */
   contentType?: string | null | undefined;
 }
-/** Metadata for an R2 object. */
-export interface R2R2Object {
+export type BucketsObjectsListResultItemStorageClass = "Standard" | "InfrequentAccess";
+export interface BucketsObjectsListResultItem {
   /** Custom metadata key-value pairs associated with the object. */
-  customMetadata?: R2R2ObjectCustomMetadataMap | null | undefined;
+  customMetadata?: BucketsObjectsListResultItemCustomMetadataMap | null | undefined;
   /** The entity tag for the object. In JSON list/get responses this is the raw hex digest (without surrounding quotes). The HTTP `ETag` response header on Get Object follows RFC 7232 and IS wrapped in surrounding double-quotes. */
   etag?: string | null | undefined;
-  httpMetadata?: R2R2ObjectHttpMetadata | null | undefined;
+  /** HTTP metadata associated with an R2 object. */
+  httpMetadata?: BucketsObjectsListResultItemHttpMetadata | null | undefined;
   /** The object key (name). */
   key?: string | null | undefined;
   /** The date and time the object was last modified. */
@@ -1674,19 +1748,19 @@ export interface R2R2Object {
   size?: number | null | undefined;
   /** Whether the object is encrypted with a customer-supplied encryption key. */
   ssec?: boolean | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsObjectsListResultItemStorageClass | null | undefined;
 }
-export type ListBucketObjectsResponseBodyList = Array<R2R2Object>;
+export type BucketsObjectsListResultList = Array<BucketsObjectsListResultItem>;
 export interface ListBucketObjectsResponse {
-  result: ListBucketObjectsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: BucketsObjectsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Field to order buckets by. */
-export type ListBucketsRequestOrder = "name";
-/** Direction to order buckets. */
-export type ListBucketsRequestDirection = "asc" | "desc";
-export type ListBucketsRequestCfR2Jurisdiction =
+export type BucketsListRequestDirection = "asc" | "desc";
+export type BucketsListRequestOrder = "name";
+export type BucketsListRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1695,37 +1769,60 @@ export type ListBucketsRequestCfR2Jurisdiction =
 export interface ListBucketsRequest {
   /** Cloudflare account ID that owns the R2 resource. */
   accountId: string;
-  /** Bucket names to filter by. Only buckets with this phrase in their name will be returned. */
-  nameContains?: string | undefined;
-  /** Bucket name to start searching after. Buckets are ordered lexicographically. */
-  startAfter?: string | undefined;
-  /** Maximum number of buckets to return in a single call. */
-  perPage?: number | undefined;
-  /** Field to order buckets by. */
-  order?: ListBucketsRequestOrder | (string & {}) | undefined;
-  /** Direction to order buckets. */
-  direction?: ListBucketsRequestDirection | (string & {}) | undefined;
   /** Pagination cursor received during the last List Buckets call. R2 buckets are paginated using cursors instead of page numbers. */
   cursor?: string | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: ListBucketsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  /** Direction to order buckets. */
+  direction?: BucketsListRequestDirection | (string & {}) | undefined;
+  /** Bucket names to filter by. Only buckets with this phrase in their name will be returned. */
+  nameContains?: string | undefined;
+  /** Field to order buckets by. */
+  order?: BucketsListRequestOrder | (string & {}) | undefined;
+  /** Maximum number of buckets to return in a single call. */
+  perPage?: number | undefined;
+  /** Bucket name to start searching after. Buckets are ordered lexicographically. */
+  startAfter?: string | undefined;
+  jurisdiction?: BucketsListRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** A single R2 bucket. */
-export interface R2Bucket {
+export type BucketsListResponseBucketsItemJurisdiction =
+  | "default"
+  | "eu"
+  | "us"
+  | "fedramp"
+  | "fedramp-high";
+export type BucketsListResponseBucketsItemLocation =
+  | "apac"
+  | "eeur"
+  | "enam"
+  | "weur"
+  | "wnam"
+  | "oc";
+export type BucketsListResponseBucketsItemStorageClass = "Standard" | "InfrequentAccess";
+export interface BucketsListResponseBucketsItem {
   /** Creation timestamp. */
   creationDate?: string | null | undefined;
-  jurisdiction?: R2Jurisdiction | null | undefined;
-  location?: R2BucketLocation | null | undefined;
+  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+  jurisdiction?: BucketsListResponseBucketsItemJurisdiction | null | undefined;
+  /** Location of the bucket. */
+  location?: BucketsListResponseBucketsItemLocation | null | undefined;
+  /** Name of the bucket. */
   name?: string | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsListResponseBucketsItemStorageClass | null | undefined;
 }
-export type ListBucketsResponseBucketsList = Array<R2Bucket>;
+export type BucketsListResponseBucketsList = Array<BucketsListResponseBucketsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketsResponse {
-  buckets: ListBucketsResponseBucketsList;
+  buckets: BucketsListResponseBucketsList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type ListBucketsJobsRequestJobType = "prefixDelete" | "storageClassMigration";
+export type ListBucketsJobsRequestStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
 export type ListBucketsJobsRequestCfR2Jurisdiction =
   | "default"
   | "eu"
@@ -1737,19 +1834,90 @@ export interface ListBucketsJobsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Restricts results to jobs of the specified type. */
-  jobType?: ListBucketsJobsRequestJobType | (string & {}) | undefined;
-  /** Restricts results to jobs with the specified status. `jobType` is required when this parameter is provided. */
-  status?: R2R2BucketJobStatus | (string & {}) | undefined;
-  /** Maximum number of jobs to return. */
-  maxKeys?: number | undefined;
   /** Pagination token received as `nextContinuationToken` in the previous response. */
   continuationToken?: string | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+  /** Restricts results to jobs of the specified type. */
+  jobType?: ListBucketsJobsRequestJobType | (string & {}) | undefined;
+  /** Maximum number of jobs to return. */
+  maxKeys?: number | undefined;
+  /** Restricts results to jobs with the specified status. `jobType` is required when this parameter is provided. */
+  status?: ListBucketsJobsRequestStatus | (string & {}) | undefined;
   jurisdiction?: ListBucketsJobsRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** Bucket jobs in the current page. */
-export type ListBucketsJobsResponseJobsList = Array<R2R2BucketJob>;
+export type ListBucketsJobsResponseJobsItemPrefixDeleteJobType = "prefixDelete";
+export type ListBucketsJobsResponseJobsItemPrefixDeletePrefixDelete =
+  CreateBucketsJobResultPrefixDeletePrefixDelete;
+export type ListBucketsJobsResponseJobsItemPrefixDeleteStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+export interface ListBucketsJobsResponseJobsItemPrefixDelete {
+  /** Unique identifier used to poll the job. */
+  id: string;
+  /** The job kind. */
+  jobType: ListBucketsJobsResponseJobsItemPrefixDeleteJobType;
+  /** Details specific to the prefix-delete job. */
+  prefixDelete: CreateBucketsJobResultPrefixDeletePrefixDelete;
+  /** When the job was created. */
+  startTime: string;
+  /** Lifecycle status of a bucket background job. */
+  status: ListBucketsJobsResponseJobsItemPrefixDeleteStatus;
+  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
+  endTime?: string | null | undefined;
+}
+export type ListBucketsJobsResponseJobsItemStorageClassMigrationJobType = "storageClassMigration";
+export type ListBucketsJobsResponseJobsItemStorageClassMigrationStatus =
+  | "ENQUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+export type ListBucketsJobsResponseJobsItemStorageClassMigrationStorageClassMigrationDestinationStorageClass =
+  | "Standard"
+  | "InfrequentAccess";
+export type ListBucketsJobsResponseJobsItemStorageClassMigrationStorageClassMigrationSourceStorageClass =
+  | "Standard"
+  | "InfrequentAccess";
+export interface ListBucketsJobsResponseJobsItemStorageClassMigrationStorageClassMigration {
+  /** The storage class objects are migrated to. The source and destination storage classes always differ. */
+  destinationStorageClass: ListBucketsJobsResponseJobsItemStorageClassMigrationStorageClassMigrationDestinationStorageClass;
+  /** Number of object versions migrated successfully. */
+  migratedObjects: number;
+  /** The storage class objects are migrated from. */
+  sourceStorageClass: ListBucketsJobsResponseJobsItemStorageClassMigrationStorageClassMigrationSourceStorageClass;
+  /** Payload bytes belonging to failed object versions. */
+  failedBytes?: number | null | undefined;
+  /** Number of object versions that failed migration. */
+  failedObjects?: number | null | undefined;
+  /** Object payload bytes migrated successfully. Present for Metadata Worker jobs. */
+  migratedBytes?: number | null | undefined;
+  /** Object metadata bytes migrated successfully. Present for Metadata Worker jobs. */
+  migratedMetadataBytes?: number | null | undefined;
+  /** Payload bytes belonging to skipped object versions. */
+  skippedBytes?: number | null | undefined;
+  /** Number of object versions skipped. */
+  skippedObjects?: number | null | undefined;
+}
+export interface ListBucketsJobsResponseJobsItemStorageClassMigration {
+  /** Unique identifier used to poll the job. */
+  id: string;
+  /** The job kind. */
+  jobType: ListBucketsJobsResponseJobsItemStorageClassMigrationJobType;
+  /** When the job was created. */
+  startTime: string;
+  /** Lifecycle status of a bucket background job. */
+  status: ListBucketsJobsResponseJobsItemStorageClassMigrationStatus;
+  storageClassMigration: ListBucketsJobsResponseJobsItemStorageClassMigrationStorageClassMigration;
+  /** When the job finished. Absent while the job is still `ENQUEUED` or `RUNNING`. */
+  endTime?: string | null | undefined;
+}
+export type ListBucketsJobsResponseJobsItem =
+  | ListBucketsJobsResponseJobsItemPrefixDelete
+  | ListBucketsJobsResponseJobsItemStorageClassMigration;
+export type ListBucketsJobsResponseJobsList = Array<ListBucketsJobsResponseJobsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListBucketsJobsResponse {
   /** Bucket jobs in the current page. */
   jobs: ListBucketsJobsResponseJobsList;
@@ -1762,7 +1930,7 @@ export interface ListSuperSlurperJobLogsRequest {
   limit?: number | undefined;
   offset?: number | undefined;
 }
-export type R2SlurperJobLogResponseLogType =
+export type SuperSlurperJobsLogsListResultItemLogType =
   | "migrationStart"
   | "migrationComplete"
   | "migrationAbort"
@@ -1778,16 +1946,17 @@ export type R2SlurperJobLogResponseLogType =
   | "importSkippedExcludedContentType"
   | "importSkippedInvalidMedia"
   | "importSkippedRequiresRetrieval";
-export interface R2SlurperJobLogResponse {
+export interface SuperSlurperJobsLogsListResultItem {
   createdAt?: string | null | undefined;
   job?: string | null | undefined;
-  logType?: R2SlurperJobLogResponseLogType | null | undefined;
+  logType?: SuperSlurperJobsLogsListResultItemLogType | null | undefined;
   message?: string | null | undefined;
   objectKey?: string | null | undefined;
 }
-export type ListSuperSlurperJobLogsResponseBodyList = Array<R2SlurperJobLogResponse>;
+export type SuperSlurperJobsLogsListResultList = Array<SuperSlurperJobsLogsListResultItem>;
 export interface ListSuperSlurperJobLogsResponse {
-  result: ListSuperSlurperJobLogsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SuperSlurperJobsLogsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1796,35 +1965,70 @@ export interface ListSuperSlurperJobsRequest {
   limit?: number | undefined;
   offset?: number | undefined;
 }
-export type R2SlurperJobResponseSource =
-  | R2SlurperJobResponseS3SourceResponseSchema
-  | R2SlurperJobResponseGCSSourceResponseSchema
-  | R2SlurperJobResponseR2SourceResponseSchema;
-export type R2SlurperJobResponseTargetJurisdiction = "default" | "eu" | "us" | "fedramp";
-export type R2SlurperJobResponseTargetVendor = "r2";
-export interface R2SlurperJobResponseTarget {
+export type SuperSlurperJobsListResultItemSourceS3SourceResponseSchemaKeysList = Array<string>;
+export type SuperSlurperJobsListResultItemSourceS3SourceResponseSchemaVendor = "s3";
+export interface SuperSlurperJobsListResultItemSourceS3SourceResponseSchema {
   bucket?: string | null | undefined;
-  jurisdiction?: R2SlurperJobResponseTargetJurisdiction | null | undefined;
-  vendor?: R2SlurperJobResponseTargetVendor | null | undefined;
+  endpoint?: string | null | undefined;
+  keys?: SuperSlurperJobsListResultItemSourceS3SourceResponseSchemaKeysList | null | undefined;
+  pathPrefix?: string | null | undefined;
+  vendor?: SuperSlurperJobsListResultItemSourceS3SourceResponseSchemaVendor | null | undefined;
 }
-export interface R2SlurperJobResponse {
+export type SuperSlurperJobsListResultItemSourceGcsSourceResponseSchemaKeysList = Array<string>;
+export type SuperSlurperJobsListResultItemSourceGcsSourceResponseSchemaVendor = "gcs";
+export interface SuperSlurperJobsListResultItemSourceGcsSourceResponseSchema {
+  bucket?: string | null | undefined;
+  keys?: SuperSlurperJobsListResultItemSourceGcsSourceResponseSchemaKeysList | null | undefined;
+  pathPrefix?: string | null | undefined;
+  vendor?: SuperSlurperJobsListResultItemSourceGcsSourceResponseSchemaVendor | null | undefined;
+}
+export type SuperSlurperJobsListResultItemSourceR2SourceResponseSchemaJurisdiction =
+  | "default"
+  | "eu"
+  | "us"
+  | "fedramp";
+export type SuperSlurperJobsListResultItemSourceR2SourceResponseSchemaKeysList = Array<string>;
+export type SuperSlurperJobsListResultItemSourceR2SourceResponseSchemaVendor = "r2";
+export interface SuperSlurperJobsListResultItemSourceR2SourceResponseSchema {
+  bucket?: string | null | undefined;
+  jurisdiction?:
+    | SuperSlurperJobsListResultItemSourceR2SourceResponseSchemaJurisdiction
+    | null
+    | undefined;
+  keys?: SuperSlurperJobsListResultItemSourceR2SourceResponseSchemaKeysList | null | undefined;
+  pathPrefix?: string | null | undefined;
+  vendor?: SuperSlurperJobsListResultItemSourceR2SourceResponseSchemaVendor | null | undefined;
+}
+export type SuperSlurperJobsListResultItemSource =
+  | SuperSlurperJobsListResultItemSourceS3SourceResponseSchema
+  | SuperSlurperJobsListResultItemSourceGcsSourceResponseSchema
+  | SuperSlurperJobsListResultItemSourceR2SourceResponseSchema;
+export type SuperSlurperJobsListResultItemStatus = "running" | "paused" | "aborted" | "completed";
+export type SuperSlurperJobsListResultItemTargetJurisdiction = "default" | "eu" | "us" | "fedramp";
+export type SuperSlurperJobsListResultItemTargetVendor = "r2";
+export interface SuperSlurperJobsListResultItemTarget {
+  bucket?: string | null | undefined;
+  jurisdiction?: SuperSlurperJobsListResultItemTargetJurisdiction | null | undefined;
+  vendor?: SuperSlurperJobsListResultItemTargetVendor | null | undefined;
+}
+export interface SuperSlurperJobsListResultItem {
+  id?: string | null | undefined;
   createdAt?: string | null | undefined;
   finishedAt?: string | null | undefined;
-  id?: string | null | undefined;
   overwrite?: boolean | null | undefined;
-  source?: R2SlurperJobResponseSource | null | undefined;
-  status?: R2SlurperJobStatus | null | undefined;
-  target?: R2SlurperJobResponseTarget | null | undefined;
+  source?: SuperSlurperJobsListResultItemSource | null | undefined;
+  status?: SuperSlurperJobsListResultItemStatus | null | undefined;
+  target?: SuperSlurperJobsListResultItemTarget | null | undefined;
 }
-export type ListSuperSlurperJobsResponseBodyList = Array<R2SlurperJobResponse>;
+export type SuperSlurperJobsListResultList = Array<SuperSlurperJobsListResultItem>;
 export interface ListSuperSlurperJobsResponse {
-  result: ListSuperSlurperJobsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SuperSlurperJobsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Storage class for newly uploaded objects, unless specified otherwise. */
-export type PatchBucketRequestCfR2StorageClass = "Standard" | "InfrequentAccess";
-export type PatchBucketRequestCfR2Jurisdiction =
+export type BucketsEditRequestCfR2StorageClass = "Standard" | "InfrequentAccess";
+export type BucketsEditRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1836,17 +2040,24 @@ export interface PatchBucketRequest {
   /** Name of the bucket. */
   bucketName: string;
   /** Storage class for newly uploaded objects, unless specified otherwise. */
-  storageClass: PatchBucketRequestCfR2StorageClass | (string & {});
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PatchBucketRequestCfR2Jurisdiction | (string & {}) | undefined;
+  storageClass: BucketsEditRequestCfR2StorageClass | (string & {});
+  jurisdiction?: BucketsEditRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+export type BucketsEditResponseJurisdiction = "default" | "eu" | "us" | "fedramp" | "fedramp-high";
+export type BucketsEditResponseLocation = "apac" | "eeur" | "enam" | "weur" | "wnam" | "oc";
+export type BucketsEditResponseStorageClass = "Standard" | "InfrequentAccess";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchBucketResponse {
   /** Creation timestamp. */
   creationDate?: string | null | undefined;
-  jurisdiction?: R2Jurisdiction | null | undefined;
-  location?: R2BucketLocation | null | undefined;
+  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+  jurisdiction?: BucketsEditResponseJurisdiction | null | undefined;
+  /** Location of the bucket. */
+  location?: BucketsEditResponseLocation | null | undefined;
+  /** Name of the bucket. */
   name?: string | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsEditResponseStorageClass | null | undefined;
 }
 export interface PauseSuperSlurperJobRequest {
   accountId: string;
@@ -1857,17 +2068,49 @@ export interface ProgressSuperSlurperJobRequest {
   accountId: string;
   jobId: string;
 }
+export type SuperSlurperJobsProgressResponseStatus = "running" | "paused" | "aborted" | "completed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ProgressSuperSlurperJobResponse {
+  id?: string | null | undefined;
   createdAt?: string | null | undefined;
   failedObjects?: number | null | undefined;
-  id?: string | null | undefined;
   objects?: number | null | undefined;
   skippedObjects?: number | null | undefined;
-  status?: R2SlurperJobStatus | null | undefined;
+  status?: SuperSlurperJobsProgressResponseStatus | null | undefined;
   transferredObjects?: number | null | undefined;
 }
-export type PutBucketCorsRequestRulesList = Array<R2CorsRule>;
-export type PutBucketCorsRequestCfR2Jurisdiction =
+export type BucketsCorsUpdateRequestRulesItemAllowedMethodsItem =
+  | "GET"
+  | "PUT"
+  | "POST"
+  | "DELETE"
+  | "HEAD";
+export type BucketsCorsUpdateRequestRulesItemAllowedMethodsList = Array<
+  BucketsCorsUpdateRequestRulesItemAllowedMethodsItem | (string & {})
+>;
+export type BucketsCorsUpdateRequestRulesItemAllowedOriginsList = Array<string>;
+export type BucketsCorsUpdateRequestRulesItemAllowedHeadersList = Array<string>;
+export interface BucketsCorsUpdateRequestRulesItemAllowed {
+  /** Specifies the value for the Access-Control-Allow-Methods header R2 sets when requesting objects in a bucket from a browser. */
+  methods: BucketsCorsUpdateRequestRulesItemAllowedMethodsList;
+  /** Specifies the value for the Access-Control-Allow-Origin header R2 sets when requesting objects in a bucket from a browser. */
+  origins: BucketsCorsUpdateRequestRulesItemAllowedOriginsList;
+  /** Specifies the value for the Access-Control-Allow-Headers header R2 sets when requesting objects in this bucket from a browser. Cross-origin requests that include custom headers (e.g. x-user-id) should specify these headers as AllowedHeaders. */
+  headers?: BucketsCorsUpdateRequestRulesItemAllowedHeadersList | undefined;
+}
+export type BucketsCorsUpdateRequestRulesItemExposeHeadersList = Array<string>;
+export interface BucketsCorsUpdateRequestRulesItem {
+  /** Object specifying allowed origins, methods and headers for this CORS rule. */
+  allowed: BucketsCorsUpdateRequestRulesItemAllowed;
+  /** Identifier for this rule. */
+  id?: string | undefined;
+  /** Specifies the headers that can be exposed back, and accessed by, the JavaScript making the cross-origin request. If you need to access headers beyond the safelisted response headers, such as Content-Encoding or cf-cache-status, you must specify it here. */
+  exposeHeaders?: BucketsCorsUpdateRequestRulesItemExposeHeadersList | undefined;
+  /** Specifies the amount of time (in seconds) browsers are allowed to cache CORS preflight responses. Browsers may limit this to 2 hours or less, even if the maximum value (86400) is specified. */
+  maxAgeSeconds?: number | undefined;
+}
+export type BucketsCorsUpdateRequestRulesList = Array<BucketsCorsUpdateRequestRulesItem>;
+export type BucketsCorsUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1878,12 +2121,11 @@ export interface PutBucketCorsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  rules?: PutBucketCorsRequestRulesList | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PutBucketCorsRequestCfR2Jurisdiction | (string & {}) | undefined;
+  rules?: BucketsCorsUpdateRequestRulesList | undefined;
+  jurisdiction?: BucketsCorsUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type PutBucketCorsResponse = unknown;
-export type PutBucketDomainManagedRequestCfR2Jurisdiction =
+export type BucketsDomainsManagedUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1896,9 +2138,9 @@ export interface PutBucketDomainManagedRequest {
   bucketName: string;
   /** Whether to enable public bucket access at the r2.dev domain. */
   enabled: boolean;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PutBucketDomainManagedRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsManagedUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutBucketDomainManagedResponse {
   /** Bucket ID. */
   bucketId: string;
@@ -1907,11 +2149,18 @@ export interface PutBucketDomainManagedResponse {
   /** Whether this bucket is publicly accessible at the r2.dev domain. */
   enabled: boolean;
 }
-/** Array of R2 object actions that will trigger notifications. */
-export type R2RuleActionsList = Array<R2R2Action | (string & {})>;
-export interface R2Rule {
+export type BucketsEventNotificationsUpdateRequestRulesItemActionsItem =
+  | "PutObject"
+  | "CopyObject"
+  | "DeleteObject"
+  | "CompleteMultipartUpload"
+  | "LifecycleDeletion";
+export type BucketsEventNotificationsUpdateRequestRulesItemActionsList = Array<
+  BucketsEventNotificationsUpdateRequestRulesItemActionsItem | (string & {})
+>;
+export interface BucketsEventNotificationsUpdateRequestRulesItem {
   /** Array of R2 object actions that will trigger notifications. */
-  actions: R2RuleActionsList;
+  actions: BucketsEventNotificationsUpdateRequestRulesItemActionsList;
   /** A description that can be used to identify the event notification rule after creation. */
   description?: string | undefined;
   /** Notifications will be sent only for objects with this prefix. */
@@ -1919,9 +2168,9 @@ export interface R2Rule {
   /** Notifications will be sent only for objects with this suffix. */
   suffix?: string | undefined;
 }
-/** Array of rules to drive notifications. */
-export type PutBucketEventNotificationRequestRulesList = Array<R2Rule>;
-export type PutBucketEventNotificationRequestCfR2Jurisdiction =
+export type BucketsEventNotificationsUpdateRequestRulesList =
+  Array<BucketsEventNotificationsUpdateRequestRulesItem>;
+export type BucketsEventNotificationsUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1935,13 +2184,93 @@ export interface PutBucketEventNotificationRequest {
   /** ID of the Cloudflare Queue that receives notifications for matching R2 object events. */
   queueId: string;
   /** Array of rules to drive notifications. */
-  rules: PutBucketEventNotificationRequestRulesList;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PutBucketEventNotificationRequestCfR2Jurisdiction | (string & {}) | undefined;
+  rules: BucketsEventNotificationsUpdateRequestRulesList;
+  jurisdiction?: BucketsEventNotificationsUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type PutBucketEventNotificationResponse = unknown;
-export type PutBucketLifecycleRequestRulesList = Array<R2LifecycleRule>;
-export type PutBucketLifecycleRequestCfR2Jurisdiction =
+export type BucketsLifecycleUpdateRequestRulesItemConditions =
+  BucketsLifecycleGetResponseRulesItemConditions;
+export type BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransitionConditionType =
+  "Age";
+export interface BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransitionCondition {
+  maxAge: number;
+  type:
+    | BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransitionConditionType
+    | (string & {});
+}
+export interface BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransition {
+  /** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
+  condition?:
+    | BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransitionCondition
+    | undefined;
+}
+export type BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeConditionType =
+  "Age";
+export interface BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeCondition {
+  maxAge: number;
+  type: BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeConditionType;
+}
+export type BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleDateConditionType =
+  "Date";
+export interface BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleDateCondition {
+  date: string;
+  type: BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleDateConditionType;
+}
+export type BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionCondition =
+  | BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleAgeCondition
+  | BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionConditionR2LifecycleDateCondition;
+export interface BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransition {
+  /** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
+  condition?: BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransitionCondition | undefined;
+}
+export type BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeConditionType =
+  "Age";
+export interface BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeCondition {
+  maxAge: number;
+  type: BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeConditionType;
+}
+export type BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleDateConditionType =
+  "Date";
+export interface BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleDateCondition {
+  date: string;
+  type: BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleDateConditionType;
+}
+export type BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemCondition =
+  | BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleAgeCondition
+  | BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemConditionR2LifecycleDateCondition;
+export type BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemStorageClass =
+  "InfrequentAccess";
+export interface BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItem {
+  /** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
+  condition: BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemCondition;
+  storageClass:
+    | BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItemStorageClass
+    | (string & {});
+}
+export type BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsList =
+  Array<BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItem>;
+export interface BucketsLifecycleUpdateRequestRulesItem {
+  /** Unique identifier for this rule. */
+  id: string;
+  /** Conditions that apply to all transitions of this rule. */
+  conditions: BucketsLifecycleGetResponseRulesItemConditions;
+  /** Whether or not this rule is in effect. */
+  enabled: boolean;
+  /** Transition to abort ongoing multipart uploads. */
+  abortMultipartUploadsTransition?:
+    | BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransition
+    | undefined;
+  /** Transition to delete objects. */
+  deleteObjectsTransition?:
+    | BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransition
+    | undefined;
+  /** Transitions to change the storage class of objects. */
+  storageClassTransitions?:
+    | BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsList
+    | undefined;
+}
+export type BucketsLifecycleUpdateRequestRulesList = Array<BucketsLifecycleUpdateRequestRulesItem>;
+export type BucketsLifecycleUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1952,9 +2281,8 @@ export interface PutBucketLifecycleRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  rules?: PutBucketLifecycleRequestRulesList | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PutBucketLifecycleRequestCfR2Jurisdiction | (string & {}) | undefined;
+  rules?: BucketsLifecycleUpdateRequestRulesList | undefined;
+  jurisdiction?: BucketsLifecycleUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type PutBucketLifecycleResponse = unknown;
 export interface PutBucketLocalUploadsRequest {
@@ -1962,12 +2290,45 @@ export interface PutBucketLocalUploadsRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** Whether to enable local uploads for this bucket. */
+  /** Enable (`true`) or disable (`false`) Local Uploads for the bucket. */
   enabled: boolean;
 }
-export type PutBucketLocalUploadsResponse = unknown;
-export type PutBucketLockRequestRulesList = Array<R2BucketLockRule>;
-export type PutBucketLockRequestCfR2Jurisdiction =
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PutBucketLocalUploadsResponse {
+  /** Whether Local Uploads is enabled for the bucket. The live API omits it from the PUT response (observed 2026-10-22); read it back with getBucketLocalUploads. */
+  enabled?: boolean | null | undefined;
+}
+export type BucketsLocksUpdateRequestRulesItemConditionR2LockRuleAgeConditionType = "Age";
+export interface BucketsLocksUpdateRequestRulesItemConditionR2LockRuleAgeCondition {
+  maxAgeSeconds: number;
+  type: BucketsLocksUpdateRequestRulesItemConditionR2LockRuleAgeConditionType;
+}
+export type BucketsLocksUpdateRequestRulesItemConditionR2LockRuleDateConditionType = "Date";
+export interface BucketsLocksUpdateRequestRulesItemConditionR2LockRuleDateCondition {
+  date: string;
+  type: BucketsLocksUpdateRequestRulesItemConditionR2LockRuleDateConditionType;
+}
+export type BucketsLocksUpdateRequestRulesItemConditionR2LockRuleIndefiniteConditionType =
+  "Indefinite";
+export interface BucketsLocksUpdateRequestRulesItemConditionR2LockRuleIndefiniteCondition {
+  type: BucketsLocksUpdateRequestRulesItemConditionR2LockRuleIndefiniteConditionType;
+}
+export type BucketsLocksUpdateRequestRulesItemCondition =
+  | BucketsLocksUpdateRequestRulesItemConditionR2LockRuleAgeCondition
+  | BucketsLocksUpdateRequestRulesItemConditionR2LockRuleDateCondition
+  | BucketsLocksUpdateRequestRulesItemConditionR2LockRuleIndefiniteCondition;
+export interface BucketsLocksUpdateRequestRulesItem {
+  /** Unique identifier for this rule. */
+  id: string;
+  /** Condition to apply a lock rule to an object for how long in seconds. */
+  condition: BucketsLocksUpdateRequestRulesItemCondition;
+  /** Whether or not this rule is in effect. */
+  enabled: boolean;
+  /** Rule will only apply to objects/uploads in the bucket that start with the given prefix, an empty prefix can be provided to scope rule to all objects/uploads. */
+  prefix?: string | undefined;
+}
+export type BucketsLocksUpdateRequestRulesList = Array<BucketsLocksUpdateRequestRulesItem>;
+export type BucketsLocksUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -1978,34 +2339,68 @@ export interface PutBucketLockRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  rules?: PutBucketLockRequestRulesList | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PutBucketLockRequestCfR2Jurisdiction | (string & {}) | undefined;
+  rules?: BucketsLocksUpdateRequestRulesList | undefined;
+  jurisdiction?: BucketsLocksUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
 export type PutBucketLockResponse = unknown;
-export type PutBucketSippyRequestDestinationProvider = "r2";
-/** R2 bucket to copy objects to. */
-export interface PutBucketSippyRequestDestination {
-  /** ID of a Cloudflare API token. This is the value labelled "Access Key ID" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). Sippy will use this token when writing objects to R2, so it is best to scope this token to the bucket you're enabling Sippy for. */
+export type BucketsSippyUpdateRequestDestinationProvider = "r2";
+export interface BucketsSippyUpdateRequestDestination {
+  /** ID of a Cloudflare API token. This is the value labelled "Access Key ID" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). */
   accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  provider?: PutBucketSippyRequestDestinationProvider | (string & {}) | undefined;
-  /** Value of a Cloudflare API token. This is the value labelled "Secret Access Key" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). Sippy will use this token when writing objects to R2, so it is best to scope this token to the bucket you're enabling Sippy for. */
+  provider?: BucketsSippyUpdateRequestDestinationProvider | (string & {}) | undefined;
+  /** Value of a Cloudflare API token. This is the value labelled "Secret Access Key" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). */
   secretAccessKey?: string | Redacted.Redacted<string> | undefined;
 }
-export type PutBucketSippyRequestSourceProvider = "aws";
-/** AWS S3 bucket to copy objects from. */
-export interface PutBucketSippyRequestSource {
+export type BucketsSippyUpdateRequestSourceR2EnableSippyAwsProvider = "aws";
+export interface BucketsSippyUpdateRequestSourceR2EnableSippyAws {
   /** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). */
   accessKeyId?: string | Redacted.Redacted<string> | undefined;
   /** Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods. */
   bucket?: string | undefined;
-  provider?: PutBucketSippyRequestSourceProvider | (string & {}) | undefined;
+  provider?: BucketsSippyUpdateRequestSourceR2EnableSippyAwsProvider | (string & {}) | undefined;
   /** AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`). */
   region?: string | undefined;
   /** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). */
   secretAccessKey?: string | Redacted.Redacted<string> | undefined;
 }
-export type PutBucketSippyRequestCfR2Jurisdiction =
+export type BucketsSippyUpdateRequestSourceR2EnableSippyGcsProvider = "gcs";
+export interface BucketsSippyUpdateRequestSourceR2EnableSippyGcs {
+  /** Name of the GCS bucket. Lowercase letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters. */
+  bucket?: string | undefined;
+  /** Client email of an IAM credential (ideally scoped to a single GCS bucket). */
+  clientEmail?: string | undefined;
+  /** Private Key of an IAM credential (ideally scoped to a single GCS bucket). */
+  privateKey?: string | Redacted.Redacted<string> | undefined;
+  provider?: BucketsSippyUpdateRequestSourceR2EnableSippyGcsProvider | (string & {}) | undefined;
+}
+export type BucketsSippyUpdateRequestSourceR2EnableSippyS3Provider = "s3";
+export interface BucketsSippyUpdateRequestSourceR2EnableSippyS3 {
+  /** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). */
+  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  /** URL to the S3-compatible API of the bucket. Must be an `https://` URL. It must not contain credentials, a query string or a fragment, and its hostname must not be an R2 or Cloudflare-internal host, `localhost`, a `.local`/`.localdomain`/`.internal`/`.arpa` name, a single-label name, or a private, loopback, link-local or reserved IP address literal. A URL containing `cloudflarestorage.com` anywhere is also rejected. Hostnames are not resolved during validation. Redirects from the source are only followed to URLs that meet the same rules. */
+  bucketUrl?: string | undefined;
+  provider?: BucketsSippyUpdateRequestSourceR2EnableSippyS3Provider | (string & {}) | undefined;
+  /** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). */
+  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+}
+export type BucketsSippyUpdateRequestSourceR2EnableSippyAzureProvider = "azure";
+export interface BucketsSippyUpdateRequestSourceR2EnableSippyAzure {
+  /** Access key for the Azure Storage account. Mutually exclusive with sasToken. */
+  accountKey?: string | Redacted.Redacted<string> | undefined;
+  /** Name of the Azure Storage account. 3-24 lowercase letters and digits. */
+  accountName?: string | undefined;
+  /** Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`. */
+  container?: string | undefined;
+  provider?: BucketsSippyUpdateRequestSourceR2EnableSippyAzureProvider | (string & {}) | undefined;
+  /** Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey. */
+  sasToken?: string | Redacted.Redacted<string> | undefined;
+}
+export type BucketsSippyUpdateRequestSource =
+  | BucketsSippyUpdateRequestSourceR2EnableSippyAws
+  | BucketsSippyUpdateRequestSourceR2EnableSippyGcs
+  | BucketsSippyUpdateRequestSourceR2EnableSippyS3
+  | BucketsSippyUpdateRequestSourceR2EnableSippyAzure;
+export type BucketsSippyUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -2017,107 +2412,112 @@ export interface PutBucketSippyRequest {
   /** Name of the bucket. */
   bucketName: string;
   /** R2 bucket to copy objects to. */
-  destination?: PutBucketSippyRequestDestination | undefined;
+  destination?: BucketsSippyUpdateRequestDestination | undefined;
   /** AWS S3 bucket to copy objects from. */
-  source?: PutBucketSippyRequestSource | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: PutBucketSippyRequestCfR2Jurisdiction | (string & {}) | undefined;
+  source?: BucketsSippyUpdateRequestSource | undefined;
+  jurisdiction?: BucketsSippyUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-export type PutBucketSippyResponseDestinationProvider = "r2";
-/** Details about the configured destination bucket. */
-export interface PutBucketSippyResponseDestination {
+export type BucketsSippyUpdateResponseDestinationProvider = "r2";
+export interface BucketsSippyUpdateResponseDestination {
   /** ID of the Cloudflare API token used when writing objects to this bucket. */
   accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
   account?: string | null | undefined;
   /** Name of the bucket on the provider. */
   bucket?: string | null | undefined;
-  provider?: PutBucketSippyResponseDestinationProvider | null | undefined;
+  provider?: BucketsSippyUpdateResponseDestinationProvider | null | undefined;
 }
-export type PutBucketSippyResponseSourceProvider = "aws" | "gcs" | "s3" | "azure";
-/** Details about the configured source bucket. */
-export interface PutBucketSippyResponseSource {
+export type BucketsSippyUpdateResponseSourceProvider = "aws" | "gcs" | "s3" | "azure";
+export interface BucketsSippyUpdateResponseSource {
   /** Name of the bucket on the provider (AWS, GCS only). */
   bucket?: string | null | undefined;
   /** S3-compatible URL (Generic S3-compatible providers only). */
   bucketUrl?: string | null | undefined;
   /** Name of the Azure Blob Storage container (Azure only). */
   container?: string | null | undefined;
-  provider?: PutBucketSippyResponseSourceProvider | null | undefined;
+  provider?: BucketsSippyUpdateResponseSourceProvider | null | undefined;
   /** Region where the bucket resides (AWS only). */
   region?: string | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutBucketSippyResponse {
   /** Details about the configured destination bucket. */
-  destination?: PutBucketSippyResponseDestination | null | undefined;
+  destination?: BucketsSippyUpdateResponseDestination | null | undefined;
   /** State of Sippy for this bucket. */
   enabled?: boolean | null | undefined;
   /** Details about the configured source bucket. */
-  source?: PutBucketSippyResponseSource | null | undefined;
+  source?: BucketsSippyUpdateResponseSource | null | undefined;
 }
 export interface ResumeSuperSlurperJobRequest {
   accountId: string;
   jobId: string;
 }
 export type ResumeSuperSlurperJobResponse = string;
-export type SourceSuperSlurperConnectivityPrecheckRequestKeysList = Array<string>;
-export type SourceSuperSlurperConnectivityPrecheckRequestVendor = "s3" | "gcs" | "r2";
-export type SourceSuperSlurperConnectivityPrecheckRequestJurisdiction =
+export type SuperSlurperConnectivityPrecheckSourceRequestSecretR2SlurperS3SourceSchema =
+  SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+export type SuperSlurperConnectivityPrecheckSourceRequestSecretR2SlurperGcsSourceSchema =
+  SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaSecret;
+export type SuperSlurperConnectivityPrecheckSourceRequestSecret =
+  | SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret
+  | SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaSecret;
+export type SuperSlurperConnectivityPrecheckSourceRequestVendor = "s3" | "gcs" | "r2";
+export type SuperSlurperConnectivityPrecheckSourceRequestKeysList = Array<string>;
+export type SuperSlurperConnectivityPrecheckSourceRequestJurisdiction =
   | "default"
   | "eu"
   | "us"
   | "fedramp";
 export interface SourceSuperSlurperConnectivityPrecheckRequest {
   accountId: string;
-  bucket?: string | undefined;
+  bucket: string;
+  secret: SuperSlurperConnectivityPrecheckSourceRequestSecret;
+  vendor: SuperSlurperConnectivityPrecheckSourceRequestVendor | (string & {});
   /** Custom S3-compatible endpoint that must use https://. */
-  endpoint?: string | null | undefined;
-  keys?: SourceSuperSlurperConnectivityPrecheckRequestKeysList | null | undefined;
-  pathPrefix?: string | null | undefined;
-  region?: string | null | undefined;
-  secret?: R2SlurperS3LikeCredsSchema | undefined;
-  vendor?: SourceSuperSlurperConnectivityPrecheckRequestVendor | (string & {}) | undefined;
+  endpoint?: string | undefined;
+  keys?: SuperSlurperConnectivityPrecheckSourceRequestKeysList | undefined;
+  pathPrefix?: string | undefined;
+  region?: string | undefined;
   jurisdiction?:
-    | SourceSuperSlurperConnectivityPrecheckRequestJurisdiction
+    | SuperSlurperConnectivityPrecheckSourceRequestJurisdiction
     | (string & {})
-    | null
     | undefined;
 }
-export type SourceSuperSlurperConnectivityPrecheckResponseConnectivityStatus = "success" | "error";
+export type SuperSlurperConnectivityPrecheckSourceResponseConnectivityStatus = "success" | "error";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SourceSuperSlurperConnectivityPrecheckResponse {
   connectivityStatus?:
-    | SourceSuperSlurperConnectivityPrecheckResponseConnectivityStatus
+    | SuperSlurperConnectivityPrecheckSourceResponseConnectivityStatus
     | null
     | undefined;
 }
-export type TargetSuperSlurperConnectivityPrecheckRequestJurisdiction =
+export type SuperSlurperConnectivityPrecheckTargetRequestSecret =
+  SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+export type SuperSlurperConnectivityPrecheckTargetRequestVendor = "r2";
+export type SuperSlurperConnectivityPrecheckTargetRequestJurisdiction =
   | "default"
   | "eu"
   | "us"
   | "fedramp";
-export type TargetSuperSlurperConnectivityPrecheckRequestVendor = "r2";
 export interface TargetSuperSlurperConnectivityPrecheckRequest {
   accountId: string;
   bucket: string;
+  secret: SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret;
+  vendor: SuperSlurperConnectivityPrecheckTargetRequestVendor | (string & {});
   jurisdiction?:
-    | TargetSuperSlurperConnectivityPrecheckRequestJurisdiction
+    | SuperSlurperConnectivityPrecheckTargetRequestJurisdiction
     | (string & {})
-    | null
     | undefined;
-  secret: R2SlurperS3LikeCredsSchema;
-  vendor: TargetSuperSlurperConnectivityPrecheckRequestVendor | (string & {});
 }
-export type TargetSuperSlurperConnectivityPrecheckResponseConnectivityStatus = "success" | "error";
+export type SuperSlurperConnectivityPrecheckTargetResponseConnectivityStatus = "success" | "error";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface TargetSuperSlurperConnectivityPrecheckResponse {
   connectivityStatus?:
-    | TargetSuperSlurperConnectivityPrecheckResponseConnectivityStatus
+    | SuperSlurperConnectivityPrecheckTargetResponseConnectivityStatus
     | null
     | undefined;
 }
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type UpdateBucketDomainCustomRequestCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to previous value. */
-export type UpdateBucketDomainCustomRequestMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
-export type UpdateBucketDomainCustomRequestCfR2Jurisdiction =
+export type BucketsDomainsCustomUpdateRequestCiphersList = Array<string>;
+export type BucketsDomainsCustomUpdateRequestMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+export type BucketsDomainsCustomUpdateRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -2131,29 +2531,28 @@ export interface UpdateBucketDomainCustomRequest {
   /** Name of the custom domain. */
   domain: string;
   /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: UpdateBucketDomainCustomRequestCiphersList | undefined;
+  ciphers?: BucketsDomainsCustomUpdateRequestCiphersList | undefined;
   /** Whether to enable public bucket access at the specified custom domain. */
   enabled?: boolean | undefined;
   /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to previous value. */
-  minTLS?: UpdateBucketDomainCustomRequestMinTLS | (string & {}) | undefined;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: UpdateBucketDomainCustomRequestCfR2Jurisdiction | (string & {}) | undefined;
+  minTLS?: BucketsDomainsCustomUpdateRequestMinTLS | (string & {}) | undefined;
+  jurisdiction?: BucketsDomainsCustomUpdateRequestCfR2Jurisdiction | (string & {}) | undefined;
 }
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type UpdateBucketDomainCustomResponseCiphersList = Array<string>;
-/** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-export type UpdateBucketDomainCustomResponseMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+export type BucketsDomainsCustomUpdateResponseCiphersList = Array<string>;
+export type BucketsDomainsCustomUpdateResponseMinTLS = "1.0" | "1.1" | "1.2" | "1.3";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateBucketDomainCustomResponse {
-  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: UpdateBucketDomainCustomResponseCiphersList | null | undefined;
   /** Domain name of the affected custom domain. */
   domain: string;
+  /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
+  ciphers?: BucketsDomainsCustomUpdateResponseCiphersList | null | undefined;
   /** Whether this bucket is publicly accessible at the specified custom domain. */
   enabled?: boolean | null | undefined;
   /** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. */
-  minTLS?: UpdateBucketDomainCustomResponseMinTLS | null | undefined;
+  minTLS?: BucketsDomainsCustomUpdateResponseMinTLS | null | undefined;
 }
-export type UploadBucketObjectRequestCfR2Jurisdiction =
+export type BucketsObjectsUploadRequestCfR2StorageClass = "Standard" | "InfrequentAccess";
+export type BucketsObjectsUploadRequestCfR2Jurisdiction =
   | "default"
   | "eu"
   | "us"
@@ -2164,20 +2563,15 @@ export interface UploadBucketObjectRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** The MIME type of the object being uploaded. */
-  contentType?: string | undefined;
-  /** The size of the object body in bytes. */
-  contentLength?: number | undefined;
-  /** Storage class for this object. Overrides the bucket default. */
-  cfR2StorageClass?: R2StorageClass | (string & {}) | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  cfR2StorageClass?: BucketsObjectsUploadRequestCfR2StorageClass | (string & {}) | undefined;
   /** The key (name) to assign to the object. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
   objectName: string;
-  /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-  jurisdiction?: UploadBucketObjectRequestCfR2Jurisdiction | (string & {}) | undefined;
+  jurisdiction?: BucketsObjectsUploadRequestCfR2Jurisdiction | (string & {}) | undefined;
   /** The object content -- sent verbatim as the request body. */
   body?: RawBody | undefined;
   /** MIME type stored with the object. */
-  content_type?: string | undefined;
+  contentType?: string | undefined;
   /** Content disposition of the object. */
   contentDisposition?: string | undefined;
   /** Content encoding of the object. */
@@ -2185,12 +2579,14 @@ export interface UploadBucketObjectRequest {
   /** Content language of the object. */
   contentLanguage?: string | undefined;
   /** Content length of the object in bytes. */
-  content_length?: string | undefined;
+  contentLength?: string | undefined;
   /** Cache control directives for the object. */
   cacheControl?: string | undefined;
   /** Expiration date of the object. */
   expires?: string | undefined;
 }
+export type BucketsObjectsUploadResponseStorageClass = "Standard" | "InfrequentAccess";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UploadBucketObjectResponse {
   /** The entity tag for the uploaded object. */
   etag?: string | null | undefined;
@@ -2198,14 +2594,15 @@ export interface UploadBucketObjectResponse {
   key?: string | null | undefined;
   /** The size of the uploaded object in bytes (as a string). */
   size?: string | null | undefined;
-  storageClass?: R2StorageClass | null | undefined;
+  /** Storage class for newly uploaded objects, unless specified otherwise. */
+  storageClass?: BucketsObjectsUploadResponseStorageClass | null | undefined;
   /** The date and time the object was uploaded. */
   uploaded?: string | null | undefined;
   /** The version UUID of the uploaded object. */
   version?: string | null | undefined;
 }
 export type AbortAllSuperSlurperJobError = CloudflareOpError;
-/** Abort all jobs Cancels all running R2 Super Slurper migration jobs for the account. Any objects in the middle of a transfer will finish, but no new objects will start transferring. */
+/** Cancels all running R2 Super Slurper migration jobs for the account. Any objects in the middle of a transfer will finish, but no new objects will start transferring. */
 export const abortAllSuperSlurperJob: API.OperationMethod<
   AbortAllSuperSlurperJobRequest,
   AbortAllSuperSlurperJobResponse,
@@ -2213,7 +2610,7 @@ export const abortAllSuperSlurperJob: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AbortAllSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<AbortAllSuperSlurperJobResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<AbortAllSuperSlurperJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2223,15 +2620,15 @@ export const abortAllSuperSlurperJob: API.OperationMethod<
 }));
 
 export type AbortSuperSlurperJobError = SuperSlurperJobOperationFailed | CloudflareOpError;
-/** Abort a job Cancels a specific R2 Super Slurper migration job. Any objects in the middle of a transfer will finish, but no new objects will start transferring. */
+/** Cancels a specific R2 Super Slurper migration job. Any objects in the middle of a transfer will finish, but no new objects will start transferring. */
 export const abortSuperSlurperJob: API.OperationMethod<
   AbortSuperSlurperJobRequest,
   AbortSuperSlurperJobResponse,
   AbortSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<AbortSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<AbortSuperSlurperJobResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<AbortSuperSlurperJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<AbortSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2240,37 +2637,16 @@ export const abortSuperSlurperJob: API.OperationMethod<
   span: "AbortSuperSlurperJob",
 }));
 
-export type BucketsCreateByNameError = CloudflareOpError;
-/** Create Bucket (by name) Creates a new R2 bucket using the name from the URL path. Similar to `r2-create-bucket` (POST), but the bucket name comes from the path and the optional storage class is supplied via the `cf-r2-storage-class` header. There is no request body. Unlike the POST variant, this endpoint does not accept a location hint -- the bucket is placed in the R2 region for the caller's edge colo. Use the POST variant if you need to set a `locationHint`. */
-export const bucketsCreateByName: API.OperationMethod<
-  BucketsCreateByNameRequest,
-  BucketsCreateByNameResponse,
-  BucketsCreateByNameError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<BucketsCreateByNameRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<BucketsCreateByNameResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: {
-    op: "BucketsCreateByName",
-    input: { bucketName: [{ name: "cloudflare.bucket_name" }, { name: "cloudflare.r2.bucket" }] },
-  },
-}));
-
 export type BucketsDomainsCustomCreateLegacyError = CloudflareOpError;
-/** Attach Custom Domain To Bucket (Deprecated) Registers a new custom domain for an existing R2 bucket. This endpoint does not enable the domain; enable it with [Configure Custom Domain Settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). Deprecated: use [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) (`POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed on June 30, 2027. Successful responses carry a `Deprecation` header, a `Sunset` header with the removal date, and a `Link` header with `rel="successor-version"` that points to the replacement. */
+/** Registers a new custom domain for an existing R2 bucket. This endpoint does not enable the domain; enable it with [Configure Custom Domain Settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). Deprecated: use [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) (`POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed. */
 export const bucketsDomainsCustomCreateLegacy: API.OperationMethod<
   BucketsDomainsCustomCreateLegacyRequest,
   BucketsDomainsCustomCreateLegacyResponse,
   BucketsDomainsCustomCreateLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2283,15 +2659,15 @@ export const bucketsDomainsCustomCreateLegacy: API.OperationMethod<
 }));
 
 export type BucketsDomainsCustomDeleteLegacyError = CloudflareOpError;
-/** Remove Custom Domain From Bucket (Deprecated) Disconnects a custom domain from an R2 bucket, removes its configuration and disables it. It succeeds when the account has no such domain, fails with 404 when the bucket does not exist, and fails with 409 when the domain is attached to a different bucket. Deprecated: use [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) (`DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`) instead. This endpoint will be removed on June 30, 2027. Successful responses carry a `Deprecation` header, a `Sunset` header with the removal date, and a `Link` header with `rel="successor-version"` that points to the replacement. */
+/** Disconnects a custom domain from an R2 bucket, removes its configuration and disables it. It succeeds when the account has no such domain, fails with 404 when the bucket does not exist, and fails with 409 when the domain is attached to a different bucket. Deprecated: use [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) (`DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`) instead. This endpoint will be removed. */
 export const bucketsDomainsCustomDeleteLegacy: API.OperationMethod<
   BucketsDomainsCustomDeleteLegacyRequest,
   BucketsDomainsCustomDeleteLegacyResponse,
   BucketsDomainsCustomDeleteLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2304,15 +2680,15 @@ export const bucketsDomainsCustomDeleteLegacy: API.OperationMethod<
 }));
 
 export type BucketsDomainsCustomListLegacyError = CloudflareOpError;
-/** List Custom Domains of Bucket (Deprecated) Gets a list of all custom domains registered with an existing R2 bucket. Unlike the replacement endpoint, the response does not say whether each domain is enabled. Deprecated: use [List Custom Domains of Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/list/) (`GET /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed on June 30, 2027. Successful responses carry a `Deprecation` header, a `Sunset` header with the removal date, and a `Link` header with `rel="successor-version"` that points to the replacement. */
+/** Gets a list of all custom domains registered with an existing R2 bucket. Unlike the replacement endpoint, the response does not say whether each domain is enabled. Deprecated: use [List Custom Domains of Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/list/) (`GET /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed. */
 export const bucketsDomainsCustomListLegacy: API.OperationMethod<
   BucketsDomainsCustomListLegacyRequest,
   BucketsDomainsCustomListLegacyResponse,
   BucketsDomainsCustomListLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<BucketsDomainsCustomListLegacyRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<BucketsDomainsCustomListLegacyResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<BucketsDomainsCustomListLegacyRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<BucketsDomainsCustomListLegacyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2330,15 +2706,15 @@ export type CreateBucketError =
   | InvalidRoute
   | BucketRecreationBlocked
   | CloudflareOpError;
-/** Create Bucket Creates an R2 bucket in the account and selected jurisdiction, with an optional location hint and default storage class. */
+/** Creates an R2 bucket in the account and selected jurisdiction, with an optional location hint and default storage class. */
 export const createBucket: API.OperationMethod<
   CreateBucketRequest,
   CreateBucketResponse,
   CreateBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateBucketRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreateBucketResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<CreateBucketRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<CreateBucketResponse>,
   errors: [InvalidBucketName, BucketAlreadyExists, InvalidRoute, BucketRecreationBlocked],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2352,15 +2728,15 @@ export type CreateBucketDomainCustomError =
   | InvalidBucketName
   | CustomDomainInUse
   | CloudflareOpError;
-/** Attach Custom Domain To Bucket Register a new custom domain for an existing R2 bucket. */
+/** Register a new custom domain for an existing R2 bucket. */
 export const createBucketDomainCustom: API.OperationMethod<
   CreateBucketDomainCustomRequest,
   CreateBucketDomainCustomResponse,
   CreateBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<CreateBucketDomainCustomRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<CreateBucketDomainCustomResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateBucketDomainCustomRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<CreateBucketDomainCustomResponse>,
   errors: [NoSuchBucket, InvalidBucketName, CustomDomainInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2373,15 +2749,15 @@ export const createBucketDomainCustom: API.OperationMethod<
 }));
 
 export type CreateBucketsJobError = CloudflareOpError;
-/** Create Bucket Job Creates a background job for an R2 bucket. The `jobType` field selects the job: - **`prefixDelete`**: deletes every object whose key begins with `prefix`. A non-empty prefix must end in `/`. An empty prefix (`""`) empties the entire bucket. - **`storageClassMigration`**: migrates every object in the bucket between storage classes. `sourceStorageClass` and `destinationStorageClass` must be provided together and must differ; omitting both migrates from `InfrequentAccess` to `Standard`. Poll the returned `id` with the Get Bucket Job endpoint. Small prefix-delete jobs can finish synchronously and return `COMPLETED`. Objects uploaded after a background job starts are not affected by that job. For prefix-delete jobs: abort active multipart uploads before submitting the request, since a synchronously completed job does not abort them, and avoid writing objects or starting multipart uploads while a bucket-emptying job is in progress. Each request creates a distinct job, and the number of active prefix-delete jobs is limited per bucket; wait for an existing job to finish before retrying a request rejected with HTTP 429. A bucket cannot be emptied while event notifications are configured (HTTP 409 / error code 10083). To protect a bucket with R2 Data Catalog enabled, send the `cf-r2-data-catalog-check` header; a conflict is returned with HTTP 409 / error code 10081. Prefix-delete jobs require permission to delete objects; storage-class migration jobs require permission to write to the bucket. */
+/** Creates a background job for an R2 bucket. The `jobType` field selects the job: - **`prefixDelete`**: deletes every object whose key begins with `prefix`. A non-empty prefix must end in `/`. An empty prefix ( `""`) empties the entire bucket. - **`storageClassMigration`**: migrates every object in the bucket between storage classes. `sourceStorageClass` and `destinationStorageClass` must be provided together and must differ; omitting both migrates from `InfrequentAccess` to `Standard`. Poll the returned `id` with the Get Bucket Job endpoint. Small prefix-delete jobs can finish synchronously and return `COMPLETED`. Objects uploaded after a background job starts are not affected by that job. For prefix-delete jobs: abort active multipart uploads before submitting the request, since a synchronously completed job does not abort them, and avoid writing objects or starting multipart uploads while a bucket-emptying job is in progress. Each request creates a distinct job, and the number of active prefix-delete jobs is limited per bucket; wait for an existing job to finish before retrying a request rejected with HTTP 429. A bucket cannot be emptied while event notifications are configured (HTTP 409 / error code 10083). To protect a bucket with R2 Data Catalog enabled, send the `cf-r2-data-catalog-check` header; a conflict is returned with HTTP 409 / error code 10081. Prefix-delete jobs require permission to delete objects; storage-class migration jobs require permission to write to the bucket. */
 export const createBucketsJob: API.OperationMethod<
   CreateBucketsJobRequest,
   CreateBucketsJobResponse,
   CreateBucketsJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CreateBucketsJobRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<CreateBucketsJobResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateBucketsJobRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<CreateBucketsJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2394,15 +2770,15 @@ export const createBucketsJob: API.OperationMethod<
 }));
 
 export type CreateSuperSlurperJobError = SuperSlurperPreconnectivityFailed | CloudflareOpError;
-/** Create a job Creates a new R2 Super Slurper migration job to transfer objects from a source bucket (e.g. S3, GCS, R2) to R2. */
+/** Creates a new R2 Super Slurper migration job to transfer objects from a source bucket (e.g. S3, GCS, R2) to R2. */
 export const createSuperSlurperJob: API.OperationMethod<
   CreateSuperSlurperJobRequest,
   CreateSuperSlurperJobResponse,
   CreateSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(262, __c16, 6) as any as S.Schema<CreateSuperSlurperJobRequest>,
-  output: __S(263, __c16, 7) as any as S.Schema<CreateSuperSlurperJobResponse>,
+  input: __S(125, __c15, 5) as any as S.Schema<CreateSuperSlurperJobRequest>,
+  output: __S(126, __c15, 6) as any as S.Schema<CreateSuperSlurperJobResponse>,
   errors: [SuperSlurperPreconnectivityFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2412,15 +2788,15 @@ export const createSuperSlurperJob: API.OperationMethod<
 }));
 
 export type CreateTemporaryCredentialError = CloudflareOpError;
-/** Create Temporary Access Credentials Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint. */
+/** Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint. */
 export const createTemporaryCredential: API.OperationMethod<
   CreateTemporaryCredentialRequest,
   CreateTemporaryCredentialResponse,
   CreateTemporaryCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateTemporaryCredentialRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<CreateTemporaryCredentialResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateTemporaryCredentialRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<CreateTemporaryCredentialResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2435,15 +2811,15 @@ export type DeleteBucketError =
   | InvalidRoute
   | NoRoute
   | CloudflareOpError;
-/** Delete Bucket Deletes an empty R2 bucket and its configuration. The bucket must have no objects, no in-progress multipart uploads, and no event notification rules; otherwise the request fails. */
+/** Deletes an empty R2 bucket and its configuration. The bucket must have no objects, no in-progress multipart uploads, and no event notification rules; otherwise the request fails. */
 export const deleteBucket: API.OperationMethod<
   DeleteBucketRequest,
   DeleteBucketResponse,
   DeleteBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteBucketRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteBucketResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DeleteBucketRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteBucketResponse>,
   errors: [NoSuchBucket, BucketNotEmpty, InvalidRoute, NoRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2456,15 +2832,15 @@ export const deleteBucket: API.OperationMethod<
 }));
 
 export type DeleteBucketCorsError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Delete Bucket CORS Policy Delete the CORS policy for a bucket. */
+/** Delete the CORS policy for a bucket. */
 export const deleteBucketCors: API.OperationMethod<
   DeleteBucketCorsRequest,
   DeleteBucketCorsResponse,
   DeleteBucketCorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteBucketCorsRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteBucketCorsResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<DeleteBucketCorsRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteBucketCorsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2477,15 +2853,15 @@ export const deleteBucketCors: API.OperationMethod<
 }));
 
 export type DeleteBucketDomainCustomError = DomainNotFound | NoSuchBucket | CloudflareOpError;
-/** Remove Custom Domain From Bucket Disconnects a custom domain from an R2 bucket and removes its configuration. Access through other enabled custom domains or the bucket's r2.dev domain is unaffected. */
+/** Disconnects a custom domain from an R2 bucket and removes its configuration. Access through other enabled custom domains or the bucket's r2.dev domain is unaffected. */
 export const deleteBucketDomainCustom: API.OperationMethod<
   DeleteBucketDomainCustomRequest,
   DeleteBucketDomainCustomResponse,
   DeleteBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteBucketDomainCustomRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<DeleteBucketDomainCustomResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteBucketDomainCustomRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteBucketDomainCustomResponse>,
   errors: [DomainNotFound, NoSuchBucket],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2503,15 +2879,15 @@ export type DeleteBucketEventNotificationError =
   | QueueNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Delete Event Notification Rules Deletes the specified event notification rules for an R2 bucket and Cloudflare Queue. Provide ruleIds in the request body to select rules. If no body is provided, all rules for that bucket and queue are deleted. */
+/** Deletes the specified event notification rules for an R2 bucket and Cloudflare Queue. Provide ruleIds in the request body to select rules. If no body is provided, all rules for that bucket and queue are deleted. */
 export const deleteBucketEventNotification: API.OperationMethod<
   DeleteBucketEventNotificationRequest,
   DeleteBucketEventNotificationResponse,
   DeleteBucketEventNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteBucketEventNotificationRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteBucketEventNotificationResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteBucketEventNotificationRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteBucketEventNotificationResponse>,
   errors: [BucketNotFound, EventNotificationConfigNotFound, QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2524,15 +2900,15 @@ export const deleteBucketEventNotification: API.OperationMethod<
 }));
 
 export type DeleteBucketObjectError = NoSuchBucket | NoSuchKey | CloudflareOpError;
-/** Delete Object Deletes an object from an R2 bucket. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
+/** Deletes an object from an R2 bucket. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
 export const deleteBucketObject: API.OperationMethod<
   DeleteBucketObjectRequest,
   DeleteBucketObjectResponse,
   DeleteBucketObjectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteBucketObjectRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<DeleteBucketObjectResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteBucketObjectRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<DeleteBucketObjectResponse>,
   errors: [NoSuchBucket, NoSuchKey],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2548,15 +2924,15 @@ export const deleteBucketObject: API.OperationMethod<
 }));
 
 export type DeleteBucketSippyError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Disable Sippy Disables Sippy on-demand migration for an R2 bucket. Requests no longer fetch missing objects from the source storage provider. Objects already copied to R2 remain in the bucket. */
+/** Disables Sippy on-demand migration for an R2 bucket. Requests no longer fetch missing objects from the source storage provider. Objects already copied to R2 remain in the bucket. */
 export const deleteBucketSippy: API.OperationMethod<
   DeleteBucketSippyRequest,
   DeleteBucketSippyResponse,
   DeleteBucketSippyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteBucketSippyRequest>,
-  output: __S(417, __c26, 1) as any as S.Schema<DeleteBucketSippyResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteBucketSippyRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<DeleteBucketSippyResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2568,37 +2944,15 @@ export const deleteBucketSippy: API.OperationMethod<
   },
 }));
 
-export type DeleteBucketsLockError = CloudflareOpError;
-/** Delete Bucket Lock Rules Delete all lock rules for a bucket. */
-export const deleteBucketsLock: API.OperationMethod<
-  DeleteBucketsLockRequest,
-  DeleteBucketsLockResponse,
-  DeleteBucketsLockError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteBucketsLockRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteBucketsLockResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: {
-    op: "DeleteBucketsLock",
-    input: { bucketName: [{ name: "cloudflare.bucket_name" }, { name: "cloudflare.r2.bucket" }] },
-  },
-}));
-
 export type DeleteObjectsError = NoSuchBucket | InvalidRoute | NoRoute | CloudflareOpError;
-/** Delete Objects Deletes the listed objects from an R2 bucket. Provide a JSON array of 1 to 1000 object keys in the request body. If any key cannot be deleted (for example, because it does not exist or is locked), the remaining keys are still deleted, but the response is HTTP 200 with `success: false`, `result: null` and one entry in `errors` per failed key. The entries in `errors` do not identify which key failed. To delete every object under a prefix, or to empty a bucket, create a `prefixDelete` job with the Create Bucket Job endpoint instead. The `prefix` query parameter on this endpoint is deprecated; it creates the same job, but responses to it carry a `Deprecation` header and a message pointing to Create Bucket Job. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
 export const deleteObjects: API.OperationMethod<
   DeleteObjectsRequest,
   DeleteObjectsResponse,
   DeleteObjectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteObjectsRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteObjectsResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteObjectsRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteObjectsResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2610,34 +2964,16 @@ export const deleteObjects: API.OperationMethod<
   },
 }));
 
-export type DeleteSuperSlurperJobError = CloudflareOpError;
-/** Delete a job Deletes a completed, aborted, or errored R2 Super Slurper migration job. Active jobs cannot be deleted. */
-export const deleteSuperSlurperJob: API.OperationMethod<
-  DeleteSuperSlurperJobRequest,
-  DeleteSuperSlurperJobResponse,
-  DeleteSuperSlurperJobError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DeleteSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteSuperSlurperJobResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteSuperSlurperJob",
-}));
-
 export type GetBucketError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Get Bucket Gets properties of an existing R2 bucket. */
+/** Gets properties of an existing R2 bucket. */
 export const getBucket: API.OperationMethod<
   GetBucketRequest,
   GetBucketResponse,
   GetBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetBucketRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetBucketResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetBucketRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<GetBucketResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2654,15 +2990,15 @@ export type GetBucketCorsError =
   | InvalidRoute
   | NoCorsConfiguration
   | CloudflareOpError;
-/** Get Bucket CORS Policy Get the CORS policy for a bucket. */
+/** Get the CORS policy for a bucket. */
 export const getBucketCors: API.OperationMethod<
   GetBucketCorsRequest,
   GetBucketCorsResponse,
   GetBucketCorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetBucketCorsRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<GetBucketCorsResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetBucketCorsRequest>,
+  output: __S(244, __c30, 4) as any as S.Schema<GetBucketCorsResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoCorsConfiguration],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2679,15 +3015,15 @@ export type GetBucketDomainCustomError =
   | NoSuchBucket
   | InvalidRoute
   | CloudflareOpError;
-/** Get Custom Domain Settings Get the configuration for a custom domain on an existing R2 bucket. */
+/** Get the configuration for a custom domain on an existing R2 bucket. */
 export const getBucketDomainCustom: API.OperationMethod<
   GetBucketDomainCustomRequest,
   GetBucketDomainCustomResponse,
   GetBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetBucketDomainCustomRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<GetBucketDomainCustomResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetBucketDomainCustomRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<GetBucketDomainCustomResponse>,
   errors: [DomainNotFound, NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2707,15 +3043,15 @@ export type GetBucketEventNotificationError =
   | InvalidRoute
   | Forbidden
   | CloudflareOpError;
-/** Get Event Notification Rules for a Queue Gets the event notification rules for the specified R2 bucket and Cloudflare Queue. The response includes the queue's configuration and its array of rules. */
+/** Gets the event notification rules for the specified R2 bucket and Cloudflare Queue. The response includes the queue's configuration and its array of rules. */
 export const getBucketEventNotification: API.OperationMethod<
   GetBucketEventNotificationRequest,
   GetBucketEventNotificationResponse,
   GetBucketEventNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetBucketEventNotificationRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<GetBucketEventNotificationResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetBucketEventNotificationRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<GetBucketEventNotificationResponse>,
   errors: [
     BucketNotFound,
     NoEventNotificationConfig,
@@ -2735,15 +3071,15 @@ export const getBucketEventNotification: API.OperationMethod<
 }));
 
 export type GetBucketLifecycleError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Get Object Lifecycle Rules Get object lifecycle rules for a bucket. */
+/** Get object lifecycle rules for a bucket. */
 export const getBucketLifecycle: API.OperationMethod<
   GetBucketLifecycleRequest,
   GetBucketLifecycleResponse,
   GetBucketLifecycleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetBucketLifecycleRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<GetBucketLifecycleResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetBucketLifecycleRequest>,
+  output: __S(277, __c34, 5) as any as S.Schema<GetBucketLifecycleResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2756,15 +3092,15 @@ export const getBucketLifecycle: API.OperationMethod<
 }));
 
 export type GetBucketLocalUploadsError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Get Local Uploads Configuration Gets the Local Uploads configuration for an R2 bucket. When enabled, object data is written near the client before being asynchronously copied to the bucket's primary region. Local Uploads is only supported in the default jurisdiction. */
+/** Get the Local Uploads configuration for a bucket. */
 export const getBucketLocalUploads: API.OperationMethod<
   GetBucketLocalUploadsRequest,
   GetBucketLocalUploadsResponse,
   GetBucketLocalUploadsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetBucketLocalUploadsRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<GetBucketLocalUploadsResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetBucketLocalUploadsRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<GetBucketLocalUploadsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2777,15 +3113,15 @@ export const getBucketLocalUploads: API.OperationMethod<
 }));
 
 export type GetBucketLockError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Get Bucket Lock Rules Get lock rules for a bucket. */
+/** Get lock rules for a bucket. */
 export const getBucketLock: API.OperationMethod<
   GetBucketLockRequest,
   GetBucketLockResponse,
   GetBucketLockError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetBucketLockRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<GetBucketLockResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetBucketLockRequest>,
+  output: __S(307, __c38, 3) as any as S.Schema<GetBucketLockResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2798,15 +3134,15 @@ export const getBucketLock: API.OperationMethod<
 }));
 
 export type GetBucketObjectError = NoSuchBucket | InvalidRoute | NoSuchKey | CloudflareOpError;
-/** Get Object Retrieves an object from an R2 bucket. Returns the object body along with metadata headers. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
+/** Retrieves an object from an R2 bucket. Returns the object body along with metadata headers. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
 export const getBucketObject: API.OperationMethod<
   GetBucketObjectRequest,
   GetBucketObjectResponse,
   GetBucketObjectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetBucketObjectRequest>,
-  output: __S(673, __c42, 1) as any as S.Schema<GetBucketObjectResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetBucketObjectRequest>,
+  output: __S(321, __c40, 1) as any as S.Schema<GetBucketObjectResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoSuchKey],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2822,15 +3158,15 @@ export const getBucketObject: API.OperationMethod<
 }));
 
 export type GetBucketSippyError = NoSuchBucket | InvalidRoute | Forbidden | CloudflareOpError;
-/** Get Sippy Configuration Gets configuration for Sippy for an existing R2 bucket. */
+/** Gets configuration for Sippy for an existing R2 bucket. */
 export const getBucketSippy: API.OperationMethod<
   GetBucketSippyRequest,
   GetBucketSippyResponse,
   GetBucketSippyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetBucketSippyRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<GetBucketSippyResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetBucketSippyRequest>,
+  output: __S(338, __c42, 2) as any as S.Schema<GetBucketSippyResponse>,
   errors: [NoSuchBucket, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2843,15 +3179,15 @@ export const getBucketSippy: API.OperationMethod<
 }));
 
 export type GetBucketsJobError = CloudflareOpError;
-/** Get Bucket Job Gets the current status of a background job of any type for an R2 bucket. Poll this endpoint with the job identifier returned by Create Bucket Job until the status is `COMPLETED`, `FAILED`, or `CANCELLED`. */
+/** Gets the current status of a background job of any type for an R2 bucket. Poll this endpoint with the job identifier returned by Create Bucket Job until the status is `COMPLETED`, `FAILED`, or `CANCELLED`. */
 export const getBucketsJob: API.OperationMethod<
   GetBucketsJobRequest,
   GetBucketsJobResponse,
   GetBucketsJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<GetBucketsJobRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<GetBucketsJobResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetBucketsJobRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<GetBucketsJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2864,15 +3200,15 @@ export const getBucketsJob: API.OperationMethod<
 }));
 
 export type GetSuperSlurperJobError = SuperSlurperJobOperationFailed | CloudflareOpError;
-/** Get job details Retrieves detailed status and configuration for a specific R2 Super Slurper migration job. */
+/** Retrieves detailed status and configuration for a specific R2 Super Slurper migration job. */
 export const getSuperSlurperJob: API.OperationMethod<
   GetSuperSlurperJobRequest,
   GetSuperSlurperJobResponse,
   GetSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetSuperSlurperJobRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<GetSuperSlurperJobResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetSuperSlurperJobRequest>,
+  output: __S(353, __c44, 1) as any as S.Schema<GetSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2882,15 +3218,15 @@ export const getSuperSlurperJob: API.OperationMethod<
 }));
 
 export type ListBucketDomainCustomsError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** List Custom Domains of Bucket Gets a list of all custom domains registered with an existing R2 bucket. */
+/** Gets a list of all custom domains registered with an existing R2 bucket. */
 export const listBucketDomainCustoms: API.OperationMethod<
   ListBucketDomainCustomsRequest,
   ListBucketDomainCustomsResponse,
   ListBucketDomainCustomsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListBucketDomainCustomsRequest>,
-  output: __S(771, __c48, 3) as any as S.Schema<ListBucketDomainCustomsResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<ListBucketDomainCustomsRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<ListBucketDomainCustomsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2903,15 +3239,15 @@ export const listBucketDomainCustoms: API.OperationMethod<
 }));
 
 export type ListBucketDomainManagedsError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Get r2.dev Domain of Bucket Gets the R2 bucket's managed r2.dev domain and whether public access is enabled. The r2.dev domain is rate-limited and intended for development use. */
+/** Gets the R2 bucket's managed r2.dev domain and whether public access is enabled. The r2.dev domain is rate-limited and intended for development use. */
 export const listBucketDomainManageds: API.OperationMethod<
   ListBucketDomainManagedsRequest,
   ListBucketDomainManagedsResponse,
   ListBucketDomainManagedsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListBucketDomainManagedsRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ListBucketDomainManagedsResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<ListBucketDomainManagedsRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<ListBucketDomainManagedsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2929,15 +3265,15 @@ export type ListBucketEventNotificationsError =
   | NoEventNotificationConfig
   | BucketNotFound
   | CloudflareOpError;
-/** List Event Notification Rules Lists event notification rules for an R2 bucket, grouped by the Cloudflare Queue that receives matching object events. */
+/** Lists event notification rules for an R2 bucket, grouped by the Cloudflare Queue that receives matching object events. */
 export const listBucketEventNotifications: API.OperationMethod<
   ListBucketEventNotificationsRequest,
   ListBucketEventNotificationsResponse,
   ListBucketEventNotificationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ListBucketEventNotificationsRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<ListBucketEventNotificationsResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<ListBucketEventNotificationsRequest>,
+  output: __S(395, __c49, 3) as any as S.Schema<ListBucketEventNotificationsResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoEventNotificationConfig, BucketNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2950,15 +3286,15 @@ export const listBucketEventNotifications: API.OperationMethod<
 }));
 
 export type ListBucketMetricsError = InvalidRoute | CloudflareOpError;
-/** Get Account-Level Metrics Get Storage/Object Count Metrics across all buckets in your account. Note that Account-Level Metrics may not immediately reflect the latest data. */
+/** Get Storage/Object Count Metrics across all buckets in your account. Note that Account-Level Metrics may not immediately reflect the latest data. */
 export const listBucketMetrics: API.OperationMethod<
   ListBucketMetricsRequest,
   ListBucketMetricsResponse,
   ListBucketMetricsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListBucketMetricsRequest>,
-  output: __S(835, __c52, 3) as any as S.Schema<ListBucketMetricsResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<ListBucketMetricsRequest>,
+  output: __S(403, __c50, 3) as any as S.Schema<ListBucketMetricsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2968,17 +3304,17 @@ export const listBucketMetrics: API.OperationMethod<
 }));
 
 export type ListBucketObjectsError = NoSuchBucket | CloudflareOpError;
-/** List Objects Lists objects in an R2 bucket. Returns object metadata including key, size, etag, last modified date, HTTP metadata, and custom metadata. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
+/** Lists objects in an R2 bucket. Returns object metadata including key, size, etag, last modified date, HTTP metadata, and custom metadata. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
 export const listBucketObjects: API.PaginatedOperationMethod<
   ListBucketObjectsRequest,
   ListBucketObjectsResponse,
   ListBucketObjectsError,
   CloudflareOpContext,
-  R2R2Object
+  BucketsObjectsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(848, __c53, 0) as any as S.Schema<ListBucketObjectsRequest>,
-    output: __S(853, __c53, 5) as any as S.Schema<ListBucketObjectsResponse>,
+    input: __S(408, __c51, 0) as any as S.Schema<ListBucketObjectsRequest>,
+    output: __S(413, __c51, 5) as any as S.Schema<ListBucketObjectsResponse>,
     errors: [NoSuchBucket],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3000,17 +3336,17 @@ export const listBucketObjects: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListBucketsError = InvalidRoute | CloudflareOpError;
-/** List Buckets Lists a page of R2 buckets in the account and selected jurisdiction. Use the returned cursor to retrieve the next page. */
+/** Lists a page of R2 buckets in the account and selected jurisdiction. Use the returned cursor to retrieve the next page. */
 export const listBuckets: API.PaginatedOperationMethod<
   ListBucketsRequest,
   ListBucketsResponse,
   ListBucketsError,
   CloudflareOpContext,
-  R2Bucket
+  BucketsListResponseBucketsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c54, 0) as any as S.Schema<ListBucketsRequest>,
-    output: __S(867, __c54, 3) as any as S.Schema<ListBucketsResponse>,
+    input: __S(416, __c52, 0) as any as S.Schema<ListBucketsRequest>,
+    output: __S(419, __c52, 3) as any as S.Schema<ListBucketsResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3029,15 +3365,15 @@ export const listBuckets: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListBucketsJobsError = CloudflareOpError;
-/** List Bucket Jobs Lists background jobs for an R2 bucket, including prefix-delete (and bucket-emptying) jobs and storage-class migration jobs. Jobs of every type are returned unless `jobType` is provided. */
+/** Lists background jobs for an R2 bucket, including prefix-delete (and bucket-emptying) jobs and storage-class migration jobs. Jobs of every type are returned unless `jobType` is provided. */
 export const listBucketsJobs: API.OperationMethod<
   ListBucketsJobsRequest,
   ListBucketsJobsResponse,
   ListBucketsJobsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListBucketsJobsRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<ListBucketsJobsResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<ListBucketsJobsRequest>,
+  output: __S(426, __c53, 2) as any as S.Schema<ListBucketsJobsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3050,17 +3386,17 @@ export const listBucketsJobs: API.OperationMethod<
 }));
 
 export type ListSuperSlurperJobLogsError = CloudflareOpError;
-/** Get job logs Gets log entries for an R2 Super Slurper migration job, showing migration status changes, errors, etc. */
+/** Gets log entries for an R2 Super Slurper migration job, showing migration status changes, errors, etc. */
 export const listSuperSlurperJobLogs: API.PaginatedOperationMethod<
   ListSuperSlurperJobLogsRequest,
   ListSuperSlurperJobLogsResponse,
   ListSuperSlurperJobLogsError,
   CloudflareOpContext,
-  R2SlurperJobLogResponse
+  SuperSlurperJobsLogsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(896, __c56, 0) as any as S.Schema<ListSuperSlurperJobLogsRequest>,
-    output: __S(899, __c56, 3) as any as S.Schema<ListSuperSlurperJobLogsResponse>,
+    input: __S(432, __c54, 0) as any as S.Schema<ListSuperSlurperJobLogsRequest>,
+    output: __S(435, __c54, 3) as any as S.Schema<ListSuperSlurperJobLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3073,17 +3409,17 @@ export const listSuperSlurperJobLogs: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSuperSlurperJobsError = CloudflareOpError;
-/** List jobs Lists all R2 Super Slurper migration jobs for the account with their status. */
+/** Lists all R2 Super Slurper migration jobs for the account with their status. */
 export const listSuperSlurperJobs: API.PaginatedOperationMethod<
   ListSuperSlurperJobsRequest,
   ListSuperSlurperJobsResponse,
   ListSuperSlurperJobsError,
   CloudflareOpContext,
-  R2SlurperJobResponse
+  SuperSlurperJobsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(912, __c57, 0) as any as S.Schema<ListSuperSlurperJobsRequest>,
-    output: __S(915, __c57, 3) as any as S.Schema<ListSuperSlurperJobsResponse>,
+    input: __S(440, __c55, 0) as any as S.Schema<ListSuperSlurperJobsRequest>,
+    output: __S(443, __c55, 3) as any as S.Schema<ListSuperSlurperJobsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3096,15 +3432,15 @@ export const listSuperSlurperJobs: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchBucketError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Patch Bucket Changes the default storage class for newly uploaded objects in an existing R2 bucket. Existing objects retain their storage class, and individual uploads can override the bucket default. */
+/** Changes the default storage class for newly uploaded objects in an existing R2 bucket. Existing objects retain their storage class, and individual uploads can override the bucket default. */
 export const patchBucket: API.OperationMethod<
   PatchBucketRequest,
   PatchBucketResponse,
   PatchBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<PatchBucketRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<PatchBucketResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<PatchBucketRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<PatchBucketResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3117,15 +3453,15 @@ export const patchBucket: API.OperationMethod<
 }));
 
 export type PauseSuperSlurperJobError = SuperSlurperJobOperationFailed | CloudflareOpError;
-/** Pause a job Pauses a running R2 Super Slurper migration job. The job can be resumed later to continue transferring. */
+/** Pauses a running R2 Super Slurper migration job. The job can be resumed later to continue transferring. */
 export const pauseSuperSlurperJob: API.OperationMethod<
   PauseSuperSlurperJobRequest,
   PauseSuperSlurperJobResponse,
   PauseSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<PauseSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<PauseSuperSlurperJobResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<PauseSuperSlurperJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<PauseSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3135,15 +3471,15 @@ export const pauseSuperSlurperJob: API.OperationMethod<
 }));
 
 export type ProgressSuperSlurperJobError = CloudflareOpError;
-/** Get job progress Retrieves current progress metrics for an R2 Super Slurper migration job */
+/** Retrieves current progress metrics for an R2 Super Slurper migration job */
 export const progressSuperSlurperJob: API.OperationMethod<
   ProgressSuperSlurperJobRequest,
   ProgressSuperSlurperJobResponse,
   ProgressSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ProgressSuperSlurperJobRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<ProgressSuperSlurperJobResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<ProgressSuperSlurperJobRequest>,
+  output: __S(465, __c58, 1) as any as S.Schema<ProgressSuperSlurperJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3153,15 +3489,15 @@ export const progressSuperSlurperJob: API.OperationMethod<
 }));
 
 export type PutBucketCorsError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Set Bucket CORS Policy Replaces the Cross-Origin Resource Sharing (CORS) rules for an R2 bucket. Rules specify which origins, methods, and headers are allowed for browser requests to objects in the bucket. */
+/** Replaces the Cross-Origin Resource Sharing (CORS) rules for an R2 bucket. Rules specify which origins, methods, and headers are allowed for browser requests to objects in the bucket. */
 export const putBucketCors: API.OperationMethod<
   PutBucketCorsRequest,
   PutBucketCorsResponse,
   PutBucketCorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<PutBucketCorsRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<PutBucketCorsResponse>,
+  input: __S(475, __c59, 3) as any as S.Schema<PutBucketCorsRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketCorsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3174,15 +3510,15 @@ export const putBucketCors: API.OperationMethod<
 }));
 
 export type PutBucketDomainManagedError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Update r2.dev Domain of Bucket Enables or disables public access to the R2 bucket through its managed r2.dev domain. Custom domain access is unaffected. The r2.dev domain is rate-limited and intended for development use. */
+/** Enables or disables public access to the R2 bucket through its managed r2.dev domain. Custom domain access is unaffected. The r2.dev domain is rate-limited and intended for development use. */
 export const putBucketDomainManaged: API.OperationMethod<
   PutBucketDomainManagedRequest,
   PutBucketDomainManagedResponse,
   PutBucketDomainManagedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<PutBucketDomainManagedRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<PutBucketDomainManagedResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<PutBucketDomainManagedRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<PutBucketDomainManagedResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3201,15 +3537,15 @@ export type PutBucketEventNotificationError =
   | QueueNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Create Event Notification Rules Creates rules that send notifications for matching R2 object events to the specified Cloudflare Queue. Rules can filter objects by key prefix and suffix. New rules are added to any existing rules for the queue; a rule that overlaps an existing rule is rejected. */
+/** Creates rules that send notifications for matching R2 object events to the specified Cloudflare Queue. Rules can filter objects by key prefix and suffix. New rules are added to any existing rules for the queue; a rule that overlaps an existing rule is rejected. */
 export const putBucketEventNotification: API.OperationMethod<
   PutBucketEventNotificationRequest,
   PutBucketEventNotificationResponse,
   PutBucketEventNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1010, __c63, 2) as any as S.Schema<PutBucketEventNotificationRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<PutBucketEventNotificationResponse>,
+  input: __S(490, __c61, 2) as any as S.Schema<PutBucketEventNotificationRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketEventNotificationResponse>,
   errors: [
     BucketNotFound,
     InvalidEventNotificationConfig,
@@ -3228,15 +3564,15 @@ export const putBucketEventNotification: API.OperationMethod<
 }));
 
 export type PutBucketLifecycleError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Set Object Lifecycle Rules Replaces the object lifecycle rules for an R2 bucket. Rules match object-key prefixes and can expire objects, abort incomplete multipart uploads, or transition objects to Infrequent Access storage. */
+/** Replaces the object lifecycle rules for an R2 bucket. Rules match object-key prefixes and can expire objects, abort incomplete multipart uploads, or transition objects to Infrequent Access storage. */
 export const putBucketLifecycle: API.OperationMethod<
   PutBucketLifecycleRequest,
   PutBucketLifecycleResponse,
   PutBucketLifecycleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<PutBucketLifecycleRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<PutBucketLifecycleResponse>,
+  input: __S(500, __c62, 4) as any as S.Schema<PutBucketLifecycleRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketLifecycleResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3249,15 +3585,15 @@ export const putBucketLifecycle: API.OperationMethod<
 }));
 
 export type PutBucketLocalUploadsError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Set Local Uploads Configuration Enables or disables Local Uploads for an R2 bucket in the default jurisdiction. When enabled, object data is written near the client before being asynchronously copied to the bucket's primary region. Disabling Local Uploads allows existing replication to finish. */
+/** Enable or disable Local Uploads for a bucket. Upload data from clients outside the bucket's region is written near the client first, then replicated to the bucket. */
 export const putBucketLocalUploads: API.OperationMethod<
   PutBucketLocalUploadsRequest,
   PutBucketLocalUploadsResponse,
   PutBucketLocalUploadsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<PutBucketLocalUploadsRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<PutBucketLocalUploadsResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<PutBucketLocalUploadsRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<PutBucketLocalUploadsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3270,15 +3606,15 @@ export const putBucketLocalUploads: API.OperationMethod<
 }));
 
 export type PutBucketLockError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Set Bucket Lock Rules Replaces the lock rules for an R2 bucket. Enabled rules prevent matching objects from being overwritten or deleted for a duration, until a date, or indefinitely. Rules apply to existing and newly uploaded objects. */
+/** Replaces the lock rules for an R2 bucket. Enabled rules prevent matching objects from being overwritten or deleted for a duration, until a date, or indefinitely. Rules apply to existing and newly uploaded objects. */
 export const putBucketLock: API.OperationMethod<
   PutBucketLockRequest,
   PutBucketLockResponse,
   PutBucketLockError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<PutBucketLockRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<PutBucketLockResponse>,
+  input: __S(514, __c64, 2) as any as S.Schema<PutBucketLockRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketLockResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3291,15 +3627,15 @@ export const putBucketLock: API.OperationMethod<
 }));
 
 export type PutBucketSippyError = InvalidUpstreamCredentials | InvalidRoute | CloudflareOpError;
-/** Enable Sippy Configures and enables Sippy on-demand migration for an R2 bucket. When a requested object is missing from R2, Sippy serves it from the configured source storage provider and copies it to R2. */
+/** Configures and enables Sippy on-demand migration for an R2 bucket. When a requested object is missing from R2, Sippy serves it from the configured source storage provider and copies it to R2. */
 export const putBucketSippy: API.OperationMethod<
   PutBucketSippyRequest,
   PutBucketSippyResponse,
   PutBucketSippyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1074, __c67, 2) as any as S.Schema<PutBucketSippyRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<PutBucketSippyResponse>,
+  input: __S(526, __c65, 6) as any as S.Schema<PutBucketSippyRequest>,
+  output: __S(338, __c42, 2) as any as S.Schema<PutBucketSippyResponse>,
   errors: [InvalidUpstreamCredentials, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3312,15 +3648,15 @@ export const putBucketSippy: API.OperationMethod<
 }));
 
 export type ResumeSuperSlurperJobError = SuperSlurperJobOperationFailed | CloudflareOpError;
-/** Resume a job Resumes a paused R2 Super Slurper migration job, continuing the transfer from where it stopped. */
+/** Resumes a paused R2 Super Slurper migration job, continuing the transfer from where it stopped. */
 export const resumeSuperSlurperJob: API.OperationMethod<
   ResumeSuperSlurperJobRequest,
   ResumeSuperSlurperJobResponse,
   ResumeSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<ResumeSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ResumeSuperSlurperJobResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<ResumeSuperSlurperJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ResumeSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3330,15 +3666,15 @@ export const resumeSuperSlurperJob: API.OperationMethod<
 }));
 
 export type SourceSuperSlurperConnectivityPrecheckError = CloudflareOpError;
-/** Check source connectivity Check whether tokens are valid against the source bucket */
+/** Check whether tokens are valid against the source bucket */
 export const sourceSuperSlurperConnectivityPrecheck: API.OperationMethod<
   SourceSuperSlurperConnectivityPrecheckRequest,
   SourceSuperSlurperConnectivityPrecheckResponse,
   SourceSuperSlurperConnectivityPrecheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckRequest>,
-  output: __S(1120, __c70, 0) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckResponse>,
+  input: __S(537, __c67, 1) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3348,15 +3684,15 @@ export const sourceSuperSlurperConnectivityPrecheck: API.OperationMethod<
 }));
 
 export type TargetSuperSlurperConnectivityPrecheckError = CloudflareOpError;
-/** Check target connectivity Check whether tokens are valid against the target bucket */
+/** Check whether tokens are valid against the target bucket */
 export const targetSuperSlurperConnectivityPrecheck: API.OperationMethod<
   TargetSuperSlurperConnectivityPrecheckRequest,
   TargetSuperSlurperConnectivityPrecheckResponse,
   TargetSuperSlurperConnectivityPrecheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckRequest>,
-  output: __S(1120, __c70, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3366,15 +3702,15 @@ export const targetSuperSlurperConnectivityPrecheck: API.OperationMethod<
 }));
 
 export type UpdateBucketDomainCustomError = NoSuchBucket | CloudflareOpError;
-/** Configure Custom Domain Settings Edit the configuration for a custom domain on an existing R2 bucket. */
+/** Edit the configuration for a custom domain on an existing R2 bucket. */
 export const updateBucketDomainCustom: API.OperationMethod<
   UpdateBucketDomainCustomRequest,
   UpdateBucketDomainCustomResponse,
   UpdateBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<UpdateBucketDomainCustomRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<UpdateBucketDomainCustomResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<UpdateBucketDomainCustomRequest>,
+  output: __S(561, __c70, 1) as any as S.Schema<UpdateBucketDomainCustomResponse>,
   errors: [NoSuchBucket],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3387,15 +3723,15 @@ export const updateBucketDomainCustom: API.OperationMethod<
 }));
 
 export type UploadBucketObjectError = NoSuchBucket | CloudflareOpError;
-/** Upload Object Uploads an object to an R2 bucket. The object body is provided as the request body. Returns metadata about the uploaded object. The maximum upload size for this endpoint is 300 MB. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
+/** Uploads an object to an R2 bucket. The object body is provided as the request body. Returns metadata about the uploaded object. The maximum upload size for this endpoint is 300 MB. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
 export const uploadBucketObject: API.OperationMethod<
   UploadBucketObjectRequest,
   UploadBucketObjectResponse,
   UploadBucketObjectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<UploadBucketObjectRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<UploadBucketObjectResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<UploadBucketObjectRequest>,
+  output: __S(569, __c71, 1) as any as S.Schema<UploadBucketObjectResponse>,
   errors: [NoSuchBucket],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3409,6 +3745,30 @@ export const uploadBucketObject: API.OperationMethod<
     },
   },
 }));
+
+// Alias of deleteBucketObject (same route, alternate export name upstream).
+export const deleteObject = deleteBucketObject;
+export type DeleteObjectRequest = DeleteBucketObjectRequest;
+export type DeleteObjectResponse = DeleteBucketObjectResponse;
+export type DeleteObjectError = DeleteBucketObjectError;
+
+// Alias of getBucketObject (same route, alternate export name upstream).
+export const getObject = getBucketObject;
+export type GetObjectRequest = GetBucketObjectRequest;
+export type GetObjectResponse = GetBucketObjectResponse;
+export type GetObjectError = GetBucketObjectError;
+
+// Alias of listBucketObjects (same route, alternate export name upstream).
+export const listObjects = listBucketObjects;
+export type ListObjectsRequest = ListBucketObjectsRequest;
+export type ListObjectsResponse = ListBucketObjectsResponse;
+export type ListObjectsError = ListBucketObjectsError;
+
+// Alias of uploadBucketObject (same route, alternate export name upstream).
+export const putObject = uploadBucketObject;
+export type PutObjectRequest = UploadBucketObjectRequest;
+export type PutObjectResponse = UploadBucketObjectResponse;
+export type PutObjectError = UploadBucketObjectError;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -3464,42 +3824,6 @@ function __c3(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           cfR2Jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
-          cfR2StorageClass: S.optional(S.String.pipe(T.Header("cf-r2-storage-class"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/r2/buckets/{bucket_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.Jurisdiction())
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BucketsCreateByNameRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          creationDate: S.optional(S.NullOr(S.String).pipe(T.Body("creation_date"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          storageClass: S.optional(S.NullOr(S.String).pipe(T.Body("storage_class"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BucketsCreateByNameResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          bucketName: S.String.pipe(T.Label("bucket_name")),
-          cfR2Jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
           domain: S.String,
           zoneId: S.String,
         })
@@ -3515,7 +3839,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "BucketsDomainsCustomCreateLegacyRequest" });
   }
 }
-function __c6(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3525,7 +3849,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "BucketsDomainsCustomCreateLegacyResponse" });
   }
 }
-function __c7(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3547,7 +3871,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "BucketsDomainsCustomDeleteLegacyRequest" });
   }
 }
-function __c8(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3569,31 +3893,31 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ciphers: S.optional(S.NullOr(__S(144, __c9, 0))),
           domain: S.String,
+          status: __S(64, __c8, 0),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
-          status: __S(160, __c10, 0),
           zoneId: S.optional(S.NullOr(S.String)),
           zoneName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BucketsDomainsCustomListLegacyResponseDomainsItem" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(130, __c8, 2),
+          domains: __S(50, __c6, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BucketsDomainsCustomListLegacyResponse" });
   }
 }
-function __c9(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3604,14 +3928,14 @@ function __c10(j: number): any {
       ).annotate({ identifier: "BucketsDomainsCustomListLegacyResponseDomainsItemStatus" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          locationHint: S.optional(S.String),
           name: S.String,
+          locationHint: S.optional(S.String),
           storageClass: S.optional(S.String),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
@@ -3621,18 +3945,32 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateBucketRequest" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creationDate: S.optional(S.NullOr(S.String).pipe(T.Body("creation_date"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          storageClass: S.optional(S.NullOr(S.String).pipe(T.Body("storage_class"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBucketResponse" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          ciphers: S.optional(__S(144, __c9, 0)),
           domain: S.String,
           enabled: S.Boolean,
-          minTLS: S.optional(S.String),
           zoneId: S.String,
+          ciphers: S.optional(__S(56, __c7, 0)),
+          minTLS: S.optional(S.String),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -3648,16 +3986,16 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ciphers: S.optional(S.NullOr(__S(144, __c9, 0))),
           domain: S.String,
           enabled: S.Boolean,
-          minTLS: S.optional(S.NullOr(S.String)),
           zoneId: S.String,
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
+          minTLS: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBucketDomainCustomResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3665,7 +4003,7 @@ function __c13(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           cfR2DataCatalogCheck: S.optional(S.String.pipe(T.Header("cf-r2-data-catalog-check"))),
-          jobType: S.optional(S.String),
+          jobType: S.String,
           prefix: S.optional(S.String),
           destinationStorageClass: S.optional(S.String),
           sourceStorageClass: S.optional(S.String),
@@ -3683,12 +4021,64 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateBucketsJobRequest" });
   }
 }
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(116, __c14, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBucketsJobResponse" });
+  }
+}
 function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(244, __c15, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBucketsJobResponse" });
+        S.Struct({
+          deletedObjects: S.Number,
+          prefix: S.String,
+          isBucketClear: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreateBucketsJobResultPrefixDeletePrefixDelete" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          jobType: S.String,
+          prefixDelete: __S(112, __c14, 0),
+          startTime: S.String,
+          status: S.String,
+          endTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBucketsJobResultPrefixDelete" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          destinationStorageClass: S.String,
+          migratedObjects: S.Number,
+          sourceStorageClass: S.String,
+          failedBytes: S.optional(S.NullOr(S.Number)),
+          failedObjects: S.optional(S.NullOr(S.Number)),
+          migratedBytes: S.optional(S.NullOr(S.Number)),
+          migratedMetadataBytes: S.optional(S.NullOr(S.Number)),
+          skippedBytes: S.optional(S.NullOr(S.Number)),
+          skippedObjects: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier: "CreateBucketsJobResultStorageClassMigrationStorageClassMigration",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          jobType: S.String,
+          startTime: S.String,
+          status: S.String,
+          storageClassMigration: __S(114, __c14, 2),
+          endTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBucketsJobResultStorageClassMigration" });
+    case 4:
+      return S.Union([__S(113, __c14, 1), __S(115, __c14, 3)]);
   }
 }
 function __c15(j: number): any {
@@ -3696,49 +4086,64 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deletedObjects: S.Number,
-          isBucketClear: S.optional(S.NullOr(S.Boolean)),
-          prefix: S.String,
+          bucket: S.String,
+          secret: __S(136, __c17, 0),
+          vendor: S.String,
+          endpoint: S.optional(S.String),
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
+          region: S.optional(S.String),
         }),
-      ).annotate({ identifier: "R2PrefixDeleteJobPrefixDelete" });
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchema" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          jobType: S.String,
-          prefixDelete: __S(240, __c15, 0),
-          startTime: S.String,
-          status: S.String,
+          bucket: S.String,
+          secret: __S(128, __c16, 0),
+          vendor: S.String,
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
         }),
-      ).annotate({ identifier: "R2PrefixDeleteJob" });
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchema" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destinationStorageClass: S.String,
-          failedBytes: S.optional(S.NullOr(S.Number)),
-          failedObjects: S.optional(S.NullOr(S.Number)),
-          migratedBytes: S.optional(S.NullOr(S.Number)),
-          migratedMetadataBytes: S.optional(S.NullOr(S.Number)),
-          migratedObjects: S.Number,
-          skippedBytes: S.optional(S.NullOr(S.Number)),
-          skippedObjects: S.optional(S.NullOr(S.Number)),
-          sourceStorageClass: S.String,
+          bucket: S.String,
+          secret: __S(136, __c17, 0),
+          vendor: S.String,
+          jurisdiction: S.optional(S.String),
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
         }),
-      ).annotate({ identifier: "R2StorageClassMigrationJobStorageClassMigration" });
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchema" });
     case 3:
+      return S.Union([__S(120, __c15, 0), __S(121, __c15, 1), __S(122, __c15, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          jobType: S.String,
-          startTime: S.String,
-          status: S.String,
-          storageClassMigration: __S(242, __c15, 2),
+          bucket: S.String,
+          secret: __S(136, __c17, 0),
+          vendor: S.String,
+          jurisdiction: S.optional(S.String),
         }),
-      ).annotate({ identifier: "R2StorageClassMigrationJob" });
-    case 4:
-      return S.Union([__S(241, __c15, 1), __S(243, __c15, 3)]);
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestTarget" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          overwrite: S.optional(S.Boolean),
+          source: S.optional(__S(123, __c15, 3)),
+          target: S.optional(__S(124, __c15, 4)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/slurper/jobs", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSuperSlurperJobRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSuperSlurperJobResponse" });
   }
 }
 function __c16(j: number): any {
@@ -3746,71 +4151,12 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.String,
-          endpoint: S.optional(S.NullOr(S.String)),
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
-          pathPrefix: S.optional(S.NullOr(S.String)),
-          region: S.optional(S.NullOr(S.String)),
-          secret: __S(272, __c17, 0),
-          vendor: S.String,
-        }),
-      ).annotate({ identifier: "R2SlurperS3SourceSchema" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           clientEmail: S.String,
           privateKey: S.String.pipe(T.SensitiveValue({})),
         }),
-      ).annotate({ identifier: "R2SlurperGCSLikeCredsSchema" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
-          pathPrefix: S.optional(S.NullOr(S.String)),
-          secret: __S(257, __c16, 1),
-          vendor: S.String,
-        }),
-      ).annotate({ identifier: "R2SlurperGCSSourceSchema" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
-          pathPrefix: S.optional(S.NullOr(S.String)),
-          secret: __S(272, __c17, 0),
-          vendor: S.String,
-        }),
-      ).annotate({ identifier: "R2SlurperR2SourceSchema" });
-    case 4:
-      return S.Union([__S(256, __c16, 0), __S(258, __c16, 2), __S(259, __c16, 3)]);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          secret: __S(272, __c17, 0),
-          vendor: S.String,
-        }),
-      ).annotate({ identifier: "R2SlurperR2TargetSchema" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          overwrite: S.optional(S.Boolean),
-          source: S.optional(__S(260, __c16, 4)),
-          target: S.optional(__S(261, __c16, 5)),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/slurper/jobs", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSuperSlurperJobRequest" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSuperSlurperJobResponse" });
+      ).annotate({
+        identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaSecret",
+      });
   }
 }
 function __c17(j: number): any {
@@ -3821,7 +4167,9 @@ function __c17(j: number): any {
           accessKeyId: S.String.pipe(T.SensitiveValue({})),
           secretAccessKey: S.String.pipe(T.SensitiveValue({})),
         }),
-      ).annotate({ identifier: "R2SlurperS3LikeCredsSchema" });
+      ).annotate({
+        identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchemaSecret",
+      });
   }
 }
 function __c18(j: number): any {
@@ -3831,13 +4179,13 @@ function __c18(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cfR2Jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
-          actions: S.optional(__S(304, __c19, 0)),
           bucket: S.String,
-          objects: S.optional(__S(144, __c9, 0)),
           parentAccessKeyId: S.String,
-          permission: S.optional(S.String),
-          prefixes: S.optional(__S(144, __c9, 0)),
           ttlSeconds: S.Number,
+          actions: S.optional(__S(152, __c19, 0)),
+          objects: S.optional(__S(56, __c7, 0)),
+          permission: S.optional(S.String),
+          prefixes: S.optional(__S(56, __c7, 0)),
         })
           .pipe(
             T.Http({
@@ -3945,7 +4293,6 @@ function __c24(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          ruleIds: S.optional(__S(144, __c9, 0)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -4007,12 +4354,6 @@ function __c26(j: number): any {
           .pipe(T.Jurisdiction())
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteBucketSippyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBucketSippyResponse" });
   }
 }
 function __c27(j: number): any {
@@ -4020,20 +4361,9 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          bucketName: S.String.pipe(T.Label("bucket_name")),
-          cfR2Jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/r2/buckets/{bucket_name}/lock",
-              code: 200,
-            }),
-          )
-          .pipe(T.Jurisdiction())
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBucketsLockRequest" });
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBucketSippyResponse" });
   }
 }
 function __c28(j: number): any {
@@ -4044,8 +4374,7 @@ function __c28(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           prefix: S.optional(S.String.pipe(T.Query())),
-          cfR2DataCatalogCheck: S.optional(S.String.pipe(T.Header("cf-r2-data-catalog-check"))),
-          body: S.optional(__S(144, __c9, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(56, __c7, 0).pipe(T.HttpBody())),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -4066,25 +4395,6 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          jobId: S.String.pipe(T.Label("job_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/slurper/jobs/{job_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSuperSlurperJobRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
@@ -4100,7 +4410,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetBucketRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4122,35 +4432,31 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(S.NullOr(__S(514, __c32, 2))),
+          methods: __S(152, __c19, 0),
+          origins: __S(56, __c7, 0),
+          headers: S.optional(S.NullOr(__S(56, __c7, 0))),
+        }),
+      ).annotate({ identifier: "BucketsCorsGetResponseRulesItemAllowed" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowed: __S(241, __c30, 1),
+          id: S.optional(S.NullOr(S.String)),
+          exposeHeaders: S.optional(S.NullOr(__S(56, __c7, 0))),
+          maxAgeSeconds: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "BucketsCorsGetResponseRulesItem" });
+    case 3:
+      return S.Array(__S(242, __c30, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rules: S.optional(S.NullOr(__S(243, __c30, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketCorsResponse" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(S.NullOr(__S(144, __c9, 0))),
-          methods: __S(304, __c19, 0),
-          origins: __S(144, __c9, 0),
-        }),
-      ).annotate({ identifier: "R2CorsRuleAllowed" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allowed: __S(512, __c32, 0),
-          exposeHeaders: S.optional(S.NullOr(__S(144, __c9, 0))),
-          id: S.optional(S.NullOr(S.String)),
-          maxAgeSeconds: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "R2CorsRule" });
-    case 2:
-      return S.Array(__S(513, __c32, 1));
-  }
-}
-function __c33(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4173,18 +4479,18 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ciphers: S.optional(S.NullOr(__S(144, __c9, 0))),
           domain: S.String,
           enabled: S.Boolean,
+          status: __S(64, __c8, 0),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
-          status: __S(160, __c10, 0),
           zoneId: S.optional(S.NullOr(S.String)),
           zoneName: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketDomainCustomResponse" });
   }
 }
-function __c34(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4209,29 +4515,29 @@ function __c34(j: number): any {
         S.Struct({
           queueId: S.optional(S.NullOr(S.String)),
           queueName: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(561, __c35, 1))),
+          rules: S.optional(S.NullOr(__S(265, __c33, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketEventNotificationResponse" });
   }
 }
-function __c35(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(304, __c19, 0),
+          actions: __S(152, __c19, 0),
+          createdAt: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           prefix: S.optional(S.NullOr(S.String)),
-          suffix: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String)),
           ruleId: S.optional(S.NullOr(S.String)),
+          suffix: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetBucketEventNotificationResponseRulesItem" });
+      ).annotate({ identifier: "BucketsEventNotificationsGetResponseRulesItem" });
     case 1:
-      return S.Array(__S(560, __c35, 0));
+      return S.Array(__S(264, __c33, 0));
   }
 }
-function __c36(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4253,12 +4559,39 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(S.NullOr(__S(616, __c38, 8))),
+          condition: S.optional(S.NullOr(__S(289, __c36, 1))),
+        }),
+      ).annotate({
+        identifier: "BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransition",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(S.NullOr(__S(290, __c36, 2))),
+        }),
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemDeleteObjectsTransition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          conditions: __S(288, __c36, 0),
+          enabled: S.Boolean,
+          abortMultipartUploadsTransition: S.optional(S.NullOr(__S(273, __c34, 1))),
+          deleteObjectsTransition: S.optional(S.NullOr(__S(274, __c34, 2))),
+          storageClassTransitions: S.optional(S.NullOr(__S(292, __c36, 4))),
+        }),
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItem" });
+    case 4:
+      return S.Array(__S(275, __c34, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          rules: S.optional(S.NullOr(__S(276, __c34, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketLifecycleResponse" });
   }
 }
-function __c37(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4266,63 +4599,43 @@ function __c37(j: number): any {
           date: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "R2LifecycleDateCondition" });
+      ).annotate({
+        identifier:
+          "BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleDateCondition",
+      });
   }
 }
-function __c38(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prefix: S.String,
+        }),
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemConditions" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           maxAge: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "R2LifecycleAgeCondition" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          condition: S.optional(S.NullOr(__S(608, __c38, 0))),
-        }),
-      ).annotate({ identifier: "R2LifecycleRuleAbortMultipartUploadsTransition" });
+      ).annotate({
+        identifier: "BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransitionCondition",
+      });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          prefix: S.String,
-        }),
-      ).annotate({ identifier: "R2LifecycleRuleConditions" });
+      return S.Union([__S(289, __c36, 1), __S(280, __c35, 0)]);
     case 3:
-      return S.Union([__S(608, __c38, 0), __S(592, __c37, 0)]);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.NullOr(__S(611, __c38, 3))),
-        }),
-      ).annotate({ identifier: "R2LifecycleRuleDeleteObjectsTransition" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          condition: __S(611, __c38, 3),
+          condition: __S(290, __c36, 2),
           storageClass: S.String,
         }),
-      ).annotate({ identifier: "R2LifecycleStorageTransition" });
-    case 6:
-      return S.Array(__S(613, __c38, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          abortMultipartUploadsTransition: S.optional(S.NullOr(__S(609, __c38, 1))),
-          conditions: __S(610, __c38, 2),
-          deleteObjectsTransition: S.optional(S.NullOr(__S(612, __c38, 4))),
-          enabled: S.Boolean,
-          id: S.String,
-          storageClassTransitions: S.optional(S.NullOr(__S(614, __c38, 6))),
-        }),
-      ).annotate({ identifier: "R2LifecycleRule" });
-    case 8:
-      return S.Array(__S(615, __c38, 7));
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItem" });
+    case 4:
+      return S.Array(__S(291, __c36, 3));
   }
 }
-function __c39(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4347,7 +4660,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetBucketLocalUploadsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4369,12 +4682,23 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(S.NullOr(__S(660, __c41, 4))),
+          id: S.String,
+          condition: __S(314, __c39, 2),
+          enabled: S.Boolean,
+          prefix: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BucketsLocksGetResponseRulesItem" });
+    case 2:
+      return S.Array(__S(305, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          rules: S.optional(S.NullOr(__S(306, __c38, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketLockResponse" });
   }
 }
-function __c41(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4382,29 +4706,20 @@ function __c41(j: number): any {
           maxAgeSeconds: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "R2LockRuleAgeCondition" });
+      ).annotate({ identifier: "BucketsLocksGetResponseRulesItemConditionR2LockRuleAgeCondition" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "R2LockRuleIndefiniteCondition" });
+      ).annotate({
+        identifier: "BucketsLocksGetResponseRulesItemConditionR2LockRuleIndefiniteCondition",
+      });
     case 2:
-      return S.Union([__S(656, __c41, 0), __S(592, __c37, 0), __S(657, __c41, 1)]);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          condition: __S(658, __c41, 2),
-          enabled: S.Boolean,
-          id: S.String,
-          prefix: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "R2BucketLockRule" });
-    case 4:
-      return S.Array(__S(659, __c41, 3));
+      return S.Union([__S(312, __c39, 0), __S(280, __c35, 0), __S(313, __c39, 1)]);
   }
 }
-function __c42(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4443,7 +4758,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetBucketObjectResponse" });
   }
 }
-function __c43(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4464,7 +4779,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetBucketSippyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4474,7 +4789,7 @@ function __c44(j: number): any {
           bucket: S.optional(S.NullOr(S.String)),
           provider: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetBucketSippyResponseDestination" });
+      ).annotate({ identifier: "BucketsSippyGetResponseDestination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4484,18 +4799,18 @@ function __c44(j: number): any {
           provider: S.optional(S.NullOr(S.String)),
           region: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetBucketSippyResponseSource" });
+      ).annotate({ identifier: "BucketsSippyGetResponseSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(S.NullOr(__S(704, __c44, 0))),
+          destination: S.optional(S.NullOr(__S(336, __c42, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(705, __c44, 1))),
+          source: S.optional(S.NullOr(__S(337, __c42, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketSippyResponse" });
   }
 }
-function __c45(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4517,7 +4832,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetBucketsJobRequest" });
   }
 }
-function __c46(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4537,50 +4852,50 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String)),
           finishedAt: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           overwrite: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(755, __c47, 3))),
+          source: S.optional(S.NullOr(__S(363, __c45, 3))),
           status: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(756, __c47, 4))),
+          target: S.optional(S.NullOr(__S(364, __c45, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSuperSlurperJobResponse" });
   }
 }
-function __c47(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.NullOr(S.String)),
           endpoint: S.optional(S.NullOr(S.String)),
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
+          keys: S.optional(S.NullOr(__S(56, __c7, 0))),
           pathPrefix: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "R2SlurperJobResponseS3SourceResponseSchema" });
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseSourceS3SourceResponseSchema" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.NullOr(S.String)),
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
+          keys: S.optional(S.NullOr(__S(56, __c7, 0))),
           pathPrefix: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "R2SlurperJobResponseGCSSourceResponseSchema" });
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseSourceGcsSourceResponseSchema" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.NullOr(S.String)),
           jurisdiction: S.optional(S.NullOr(S.String)),
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
+          keys: S.optional(S.NullOr(__S(56, __c7, 0))),
           pathPrefix: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "R2SlurperJobResponseR2SourceResponseSchema" });
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseSourceR2SourceResponseSchema" });
     case 3:
-      return S.Union([__S(752, __c47, 0), __S(753, __c47, 1), __S(754, __c47, 2)]);
+      return S.Union([__S(360, __c45, 0), __S(361, __c45, 1), __S(362, __c45, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4588,10 +4903,10 @@ function __c47(j: number): any {
           jurisdiction: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetSuperSlurperJobResponseTarget" });
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseTarget" });
   }
 }
-function __c48(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4613,26 +4928,26 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ciphers: S.optional(S.NullOr(__S(144, __c9, 0))),
           domain: S.String,
           enabled: S.Boolean,
+          status: __S(64, __c8, 0),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
-          status: __S(160, __c10, 0),
           zoneId: S.optional(S.NullOr(S.String)),
           zoneName: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListBucketDomainCustomsResponseDomainsItem" });
+      ).annotate({ identifier: "BucketsDomainsCustomListResponseDomainsItem" });
     case 2:
-      return S.Array(__S(769, __c48, 1));
+      return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(770, __c48, 2),
+          domains: __S(370, __c46, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketDomainCustomsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4653,7 +4968,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ListBucketDomainManagedsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4665,7 +4980,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ListBucketDomainManagedsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4689,21 +5004,21 @@ function __c51(j: number): any {
         S.Struct({
           queueId: S.optional(S.NullOr(S.String)),
           queueName: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(561, __c35, 1))),
+          rules: S.optional(S.NullOr(__S(265, __c33, 1))),
         }),
-      ).annotate({ identifier: "R2QueuesConfig" });
+      ).annotate({ identifier: "BucketsEventNotificationsListResponseQueuesItem" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(393, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           bucketName: S.optional(S.NullOr(S.String)),
-          queues: S.optional(S.NullOr(__S(818, __c51, 2))),
+          queues: S.optional(S.NullOr(__S(394, __c49, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketEventNotificationsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4720,34 +5035,34 @@ function __c52(j: number): any {
           objects: S.optional(S.NullOr(S.Number)),
           payloadSize: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "R2ObjectSizeMetrics" });
+      ).annotate({ identifier: "BucketsMetricsListResponseInfrequentAccessPublished" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          published: S.optional(S.NullOr(__S(833, __c52, 1))),
-          uploaded: S.optional(S.NullOr(__S(833, __c52, 1))),
+          published: S.optional(S.NullOr(__S(401, __c50, 1))),
+          uploaded: S.optional(S.NullOr(__S(401, __c50, 1))),
         }),
-      ).annotate({ identifier: "R2ClassBasedMetrics" });
+      ).annotate({ identifier: "BucketsMetricsListResponseInfrequentAccess" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          infrequentAccess: S.optional(S.NullOr(__S(834, __c52, 2))),
-          standard: S.optional(S.NullOr(__S(834, __c52, 2))),
+          infrequentAccess: S.optional(S.NullOr(__S(402, __c50, 2))),
+          standard: S.optional(S.NullOr(__S(402, __c50, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketMetricsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          delimiter: S.optional(S.String.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           prefix: S.optional(S.String.pipe(T.Query())),
-          delimiter: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
           startAfter: S.optional(S.String.pipe(T.Query("start_after"))),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
@@ -4773,43 +5088,43 @@ function __c53(j: number): any {
           contentLanguage: S.optional(S.NullOr(S.String)),
           contentType: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "R2R2ObjectHttpMetadata" });
+      ).annotate({ identifier: "BucketsObjectsListResultItemHttpMetadata" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          customMetadata: S.optional(S.NullOr(__S(849, __c53, 1)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(409, __c51, 1)).pipe(T.Body("custom_metadata"))),
           etag: S.optional(S.NullOr(S.String)),
-          httpMetadata: S.optional(S.NullOr(__S(850, __c53, 2)).pipe(T.Body("http_metadata"))),
+          httpMetadata: S.optional(S.NullOr(__S(410, __c51, 2)).pipe(T.Body("http_metadata"))),
           key: S.optional(S.NullOr(S.String)),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           size: S.optional(S.NullOr(S.Number)),
           ssec: S.optional(S.NullOr(S.Boolean)),
           storageClass: S.optional(S.NullOr(S.String).pipe(T.Body("storage_class"))),
         }),
-      ).annotate({ identifier: "R2R2Object" });
+      ).annotate({ identifier: "BucketsObjectsListResultItem" });
     case 4:
-      return S.Array(__S(851, __c53, 3));
+      return S.Array(__S(411, __c51, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(852, __c53, 4).pipe(T.EnvelopePayload()),
+          result: __S(412, __c51, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketObjectsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          nameContains: S.optional(S.String.pipe(T.Query("name_contains"))),
-          startAfter: S.optional(S.String.pipe(T.Query("start_after"))),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          nameContains: S.optional(S.String.pipe(T.Query("name_contains"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          startAfter: S.optional(S.String.pipe(T.Query("start_after"))),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/r2/buckets", code: 200 }))
@@ -4825,29 +5140,29 @@ function __c54(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           storageClass: S.optional(S.NullOr(S.String).pipe(T.Body("storage_class"))),
         }),
-      ).annotate({ identifier: "R2Bucket" });
+      ).annotate({ identifier: "BucketsListResponseBucketsItem" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(417, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buckets: __S(866, __c54, 2),
+          buckets: __S(418, __c52, 2),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          jobType: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          maxKeys: S.optional(S.Number.pipe(T.Query())),
           continuationToken: S.optional(S.String.pipe(T.Query())),
+          jobType: S.optional(S.String.pipe(T.Query())),
+          maxKeys: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -4861,17 +5176,17 @@ function __c55(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsJobsRequest" });
     case 1:
-      return S.Array(__S(244, __c15, 4));
+      return S.Array(__S(116, __c14, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(881, __c55, 1),
+          jobs: __S(425, __c53, 1),
           nextContinuationToken: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsJobsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4899,19 +5214,19 @@ function __c56(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           objectKey: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "R2SlurperJobLogResponse" });
+      ).annotate({ identifier: "SuperSlurperJobsLogsListResultItem" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(433, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(898, __c56, 2).pipe(T.EnvelopePayload()),
+          result: __S(434, __c54, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuperSlurperJobLogsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4926,27 +5241,27 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String)),
           finishedAt: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           overwrite: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(755, __c47, 3))),
+          source: S.optional(S.NullOr(__S(363, __c45, 3))),
           status: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(756, __c47, 4))),
+          target: S.optional(S.NullOr(__S(364, __c45, 4))),
         }),
-      ).annotate({ identifier: "R2SlurperJobResponse" });
+      ).annotate({ identifier: "SuperSlurperJobsListResultItem" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(441, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(914, __c57, 2).pipe(T.EnvelopePayload()),
+          result: __S(442, __c55, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuperSlurperJobsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4968,7 +5283,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "PatchBucketRequest" });
   }
 }
-function __c59(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4987,7 +5302,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PauseSuperSlurperJobRequest" });
   }
 }
-function __c60(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5007,9 +5322,9 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String)),
           failedObjects: S.optional(S.NullOr(S.Number)),
-          id: S.optional(S.NullOr(S.String)),
           objects: S.optional(S.NullOr(S.Number)),
           skippedObjects: S.optional(S.NullOr(S.Number)),
           status: S.optional(S.NullOr(S.String)),
@@ -5018,14 +5333,33 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ProgressSuperSlurperJobResponse" });
   }
 }
-function __c61(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          methods: __S(152, __c19, 0),
+          origins: __S(56, __c7, 0),
+          headers: S.optional(__S(56, __c7, 0)),
+        }),
+      ).annotate({ identifier: "BucketsCorsUpdateRequestRulesItemAllowed" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allowed: __S(472, __c59, 0),
+          id: S.optional(S.String),
+          exposeHeaders: S.optional(__S(56, __c7, 0)),
+          maxAgeSeconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BucketsCorsUpdateRequestRulesItem" });
+    case 2:
+      return S.Array(__S(473, __c59, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          rules: S.optional(__S(514, __c32, 2)),
+          rules: S.optional(__S(474, __c59, 2)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5040,7 +5374,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "PutBucketCorsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5062,26 +5396,26 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PutBucketDomainManagedRequest" });
   }
 }
-function __c63(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(304, __c19, 0),
+          actions: __S(152, __c19, 0),
           description: S.optional(S.String),
           prefix: S.optional(S.String),
           suffix: S.optional(S.String),
         }),
-      ).annotate({ identifier: "R2Rule" });
+      ).annotate({ identifier: "BucketsEventNotificationsUpdateRequestRulesItem" });
     case 1:
-      return S.Array(__S(1008, __c63, 0));
+      return S.Array(__S(488, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          rules: __S(1009, __c63, 1),
+          rules: __S(489, __c61, 1),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5096,14 +5430,41 @@ function __c63(j: number): any {
       ).annotate({ identifier: "PutBucketEventNotificationRequest" });
   }
 }
-function __c64(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          condition: S.optional(__S(289, __c36, 1)),
+        }),
+      ).annotate({
+        identifier: "BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransition",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(290, __c36, 2)),
+        }),
+      ).annotate({ identifier: "BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransition" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          conditions: __S(288, __c36, 0),
+          enabled: S.Boolean,
+          abortMultipartUploadsTransition: S.optional(__S(496, __c62, 0)),
+          deleteObjectsTransition: S.optional(__S(497, __c62, 1)),
+          storageClassTransitions: S.optional(__S(292, __c36, 4)),
+        }),
+      ).annotate({ identifier: "BucketsLifecycleUpdateRequestRulesItem" });
+    case 3:
+      return S.Array(__S(498, __c62, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          rules: S.optional(__S(616, __c38, 8)),
+          rules: S.optional(__S(499, __c62, 3)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5118,7 +5479,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "PutBucketLifecycleRequest" });
   }
 }
-function __c65(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5138,14 +5499,25 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PutBucketLocalUploadsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          condition: __S(314, __c39, 2),
+          enabled: S.Boolean,
+          prefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BucketsLocksUpdateRequestRulesItem" });
+    case 1:
+      return S.Array(__S(512, __c64, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          rules: S.optional(__S(660, __c41, 4)),
+          rules: S.optional(__S(513, __c64, 1)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5160,7 +5532,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "PutBucketLockRequest" });
   }
 }
-function __c67(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5169,7 +5541,7 @@ function __c67(j: number): any {
           provider: S.optional(S.String),
           secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "PutBucketSippyRequestDestination" });
+      ).annotate({ identifier: "BucketsSippyUpdateRequestDestination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -5179,14 +5551,49 @@ function __c67(j: number): any {
           region: S.optional(S.String),
           secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "PutBucketSippyRequestSource" });
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyAws" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.String),
+          clientEmail: S.optional(S.String),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          provider: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyGcs" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bucketUrl: S.optional(S.String),
+          provider: S.optional(S.String),
+          secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyS3" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accountName: S.optional(S.String),
+          container: S.optional(S.String),
+          provider: S.optional(S.String),
+          sasToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyAzure" });
+    case 5:
+      return S.Union([
+        __S(521, __c65, 1),
+        __S(522, __c65, 2),
+        __S(523, __c65, 3),
+        __S(524, __c65, 4),
+      ]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          destination: S.optional(__S(1072, __c67, 0)),
-          source: S.optional(__S(1073, __c67, 1)),
+          destination: S.optional(__S(520, __c65, 0)),
+          source: S.optional(__S(525, __c65, 5)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5201,7 +5608,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "PutBucketSippyRequest" });
   }
 }
-function __c68(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5220,20 +5627,22 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ResumeSuperSlurperJobRequest" });
   }
 }
-function __c69(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([__S(136, __c17, 0), __S(128, __c16, 0)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          bucket: S.optional(S.String),
-          endpoint: S.optional(S.NullOr(S.String)),
-          keys: S.optional(S.NullOr(__S(144, __c9, 0))),
-          pathPrefix: S.optional(S.NullOr(S.String)),
-          region: S.optional(S.NullOr(S.String)),
-          secret: S.optional(__S(272, __c17, 0)),
-          vendor: S.optional(S.String),
-          jurisdiction: S.optional(S.NullOr(S.String)),
+          bucket: S.String,
+          secret: __S(536, __c67, 0),
+          vendor: S.String,
+          endpoint: S.optional(S.String),
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
+          region: S.optional(S.String),
+          jurisdiction: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -5246,7 +5655,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "SourceSuperSlurperConnectivityPrecheckRequest" });
   }
 }
-function __c70(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5256,16 +5665,16 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SourceSuperSlurperConnectivityPrecheckResponse" });
   }
 }
-function __c71(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucket: S.String,
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          secret: __S(272, __c17, 0),
+          secret: __S(136, __c17, 0),
           vendor: S.String,
+          jurisdiction: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -5278,7 +5687,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "TargetSuperSlurperConnectivityPrecheckRequest" });
   }
 }
-function __c72(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5286,7 +5695,7 @@ function __c72(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           domain: S.String.pipe(T.Label()),
-          ciphers: S.optional(__S(144, __c9, 0)),
+          ciphers: S.optional(__S(56, __c7, 0)),
           enabled: S.optional(S.Boolean),
           minTLS: S.optional(S.String),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
@@ -5304,32 +5713,30 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ciphers: S.optional(S.NullOr(__S(144, __c9, 0))),
           domain: S.String,
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           minTLS: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateBucketDomainCustomResponse" });
   }
 }
-function __c73(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          contentType: S.optional(S.String.pipe(T.Header("Content-Type"))),
-          contentLength: S.optional(S.Number.pipe(T.Header("Content-Length"))),
           cfR2StorageClass: S.optional(S.String.pipe(T.Header("cf-r2-storage-class"))),
           objectName: S.String.pipe(T.Label("object_name")),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
           body: S.optional(RawBody.pipe(T.HttpBody())),
-          content_type: S.optional(S.String.pipe(T.Header("Content-Type"))),
+          contentType: S.optional(S.String.pipe(T.Header("Content-Type"))),
           contentDisposition: S.optional(S.String.pipe(T.Header("Content-Disposition"))),
           contentEncoding: S.optional(S.String.pipe(T.Header("Content-Encoding"))),
           contentLanguage: S.optional(S.String.pipe(T.Header("Content-Language"))),
-          content_length: S.optional(S.String.pipe(T.Header("Content-Length"))),
+          contentLength: S.optional(S.String.pipe(T.Header("Content-Length"))),
           cacheControl: S.optional(S.String.pipe(T.Header("Cache-Control"))),
           expires: S.optional(S.String.pipe(T.Header("Expires"))),
         })

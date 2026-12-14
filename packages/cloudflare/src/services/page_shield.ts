@@ -137,24 +137,36 @@ export class PolicyQuotaExceeded
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The action to take if the expression matches */
-export type ClientSideSecurityPolicyAction = "allow" | "log" | "add_reporting_directives";
+export type PoliciesCreateRequestAction = "allow" | "log" | "add_reporting_directives";
 export interface CreatePolicyRequest {
   /** Identifier */
   zoneId: string;
-  action: ClientSideSecurityPolicyAction | (string & {});
+  /** The action to take if the expression matches */
+  action: PoliciesCreateRequestAction | (string & {});
+  /** A description for the policy */
   description: string;
+  /** Whether the policy is enabled */
   enabled: boolean;
+  /** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax */
   expression: string;
+  /** The policy which will be applied */
   value: string;
 }
+export type PoliciesCreateResponseAction = "allow" | "log" | "add_reporting_directives";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreatePolicyResponse {
-  action: ClientSideSecurityPolicyAction;
-  description: string;
-  enabled: boolean;
-  expression: string;
-  value: string;
+  /** Identifier */
   id: string;
+  /** The action to take if the expression matches */
+  action: PoliciesCreateResponseAction;
+  /** A description for the policy */
+  description: string;
+  /** Whether the policy is enabled */
+  enabled: boolean;
+  /** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax */
+  expression: string;
+  /** The policy which will be applied */
+  value: string;
 }
 export interface DeletePolicyRequest {
   /** Identifier */
@@ -169,22 +181,27 @@ export interface GetConnectionRequest {
   /** Identifier */
   connectionId: string;
 }
-export type GetConnectionResponseMaliciousDomainCategoriesList = Array<string>;
-export type GetConnectionResponseMaliciousUrlCategoriesList = Array<string>;
-export type GetConnectionResponsePageUrlsList = Array<string>;
+export type ConnectionsGetResponseMaliciousDomainCategoriesList = Array<string>;
+export type ConnectionsGetResponseMaliciousUrlCategoriesList = Array<string>;
+export type ConnectionsGetResponsePageUrlsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConnectionResponse {
+  /** Identifier */
+  id: string;
   addedAt: string;
-  domainReportedMalicious?: boolean | null | undefined;
-  firstPageUrl?: string | null | undefined;
   firstSeenAt: string;
   host: string;
-  id: string;
   lastSeenAt: string;
-  maliciousDomainCategories?: GetConnectionResponseMaliciousDomainCategoriesList | null | undefined;
-  maliciousUrlCategories?: GetConnectionResponseMaliciousUrlCategoriesList | null | undefined;
-  pageUrls?: GetConnectionResponsePageUrlsList | null | undefined;
   url: string;
   urlContainsCdnCgiPath: boolean;
+  domainReportedMalicious?: boolean | null | undefined;
+  firstPageUrl?: string | null | undefined;
+  maliciousDomainCategories?:
+    | ConnectionsGetResponseMaliciousDomainCategoriesList
+    | null
+    | undefined;
+  maliciousUrlCategories?: ConnectionsGetResponseMaliciousUrlCategoriesList | null | undefined;
+  pageUrls?: ConnectionsGetResponsePageUrlsList | null | undefined;
   urlReportedMalicious?: boolean | null | undefined;
 }
 export interface GetCookyRequest {
@@ -193,33 +210,40 @@ export interface GetCookyRequest {
   /** Identifier */
   cookieId: string;
 }
-export type GetCookyResponsePageUrlsList = Array<string>;
-export type GetCookyResponseSameSiteAttribute = "lax" | "strict" | "none";
-export type GetCookyResponseType = "first_party" | "unknown";
+export type CookiesGetResponseType = "first_party" | "unknown";
+export type CookiesGetResponsePageUrlsList = Array<string>;
+export type CookiesGetResponseSameSiteAttribute = "lax" | "strict" | "none";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCookyResponse {
-  domainAttribute?: string | null | undefined;
-  expiresAttribute?: string | null | undefined;
+  /** Identifier */
+  id: string;
   firstSeenAt: string;
   host: string;
-  httpOnlyAttribute?: boolean | null | undefined;
-  id: string;
   lastSeenAt: string;
-  maxAgeAttribute?: number | null | undefined;
   name: string;
-  pageUrls?: GetCookyResponsePageUrlsList | null | undefined;
+  type: CookiesGetResponseType;
+  domainAttribute?: string | null | undefined;
+  expiresAttribute?: string | null | undefined;
+  httpOnlyAttribute?: boolean | null | undefined;
+  maxAgeAttribute?: number | null | undefined;
+  pageUrls?: CookiesGetResponsePageUrlsList | null | undefined;
   pathAttribute?: string | null | undefined;
-  sameSiteAttribute?: GetCookyResponseSameSiteAttribute | null | undefined;
+  sameSiteAttribute?: CookiesGetResponseSameSiteAttribute | null | undefined;
   secureAttribute?: boolean | null | undefined;
-  type: GetCookyResponseType;
 }
 export interface GetPageShieldRequest {
   /** Identifier */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPageShieldResponse {
+  /** When true, indicates that Client-Side Security is enabled. */
   enabled: boolean;
+  /** The timestamp of when Client-Side Security was last updated. */
   updatedAt: string;
+  /** When true, CSP reports will be sent to https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report */
   useCloudflareReportingEndpoint: boolean;
+  /** When true, the paths associated with connections URLs will also be analyzed. */
   useConnectionUrlPath: boolean;
 }
 export interface GetPolicyRequest {
@@ -228,13 +252,21 @@ export interface GetPolicyRequest {
   /** Identifier */
   policyId: string;
 }
+export type PoliciesGetResponseAction = "allow" | "log" | "add_reporting_directives";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPolicyResponse {
-  action: ClientSideSecurityPolicyAction;
-  description: string;
-  enabled: boolean;
-  expression: string;
-  value: string;
+  /** Identifier */
   id: string;
+  /** The action to take if the expression matches */
+  action: PoliciesGetResponseAction;
+  /** A description for the policy */
+  description: string;
+  /** Whether the policy is enabled */
+  enabled: boolean;
+  /** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax */
+  expression: string;
+  /** The policy which will be applied */
+  value: string;
 }
 export interface GetScriptRequest {
   /** Identifier */
@@ -242,177 +274,183 @@ export interface GetScriptRequest {
   /** Identifier */
   scriptId: string;
 }
-export type GetScriptResponseMaliciousDomainCategoriesList = Array<string>;
-export type GetScriptResponseMaliciousUrlCategoriesList = Array<string>;
-export type GetScriptResponsePageUrlsList = Array<string>;
-/** The version of the analyzed script. */
-export interface ClientSideSecurityVersion {
+export type ScriptsGetResponseMaliciousDomainCategoriesList = Array<string>;
+export type ScriptsGetResponseMaliciousUrlCategoriesList = Array<string>;
+export type ScriptsGetResponsePageUrlsList = Array<string>;
+export interface ScriptsGetResponseVersionsItem {
+  /** The cryptomining score of the JavaScript content. */
   cryptominingScore?: number | null | undefined;
   /** The dataflow score of the JavaScript content. This field has been deprecated in favour of js_integrity_score. */
   dataflowScore?: number | null | undefined;
+  /** The timestamp of when the script was last fetched. */
   fetchedAt?: string | null | undefined;
+  /** The computed hash of the analyzed script. */
   hash?: string | null | undefined;
+  /** The integrity score of the JavaScript content. */
   jsIntegrityScore?: number | null | undefined;
+  /** The magecart score of the JavaScript content. */
   magecartScore?: number | null | undefined;
+  /** The malware score of the JavaScript content. */
   malwareScore?: number | null | undefined;
   /** The obfuscation score of the JavaScript content. This field has been deprecated in favour of js_integrity_score. */
   obfuscationScore?: number | null | undefined;
 }
-export type GetScriptResponseVersionsList = Array<ClientSideSecurityVersion>;
+export type ScriptsGetResponseVersionsList = Array<ScriptsGetResponseVersionsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetScriptResponse {
+  /** Identifier */
+  id: string;
   addedAt: string;
+  firstSeenAt: string;
+  host: string;
+  lastSeenAt: string;
+  url: string;
+  urlContainsCdnCgiPath: boolean;
+  /** The cryptomining score of the JavaScript content. */
   cryptominingScore?: number | null | undefined;
   /** The dataflow score of the JavaScript content. This field has been deprecated in favour of js_integrity_score. */
   dataflowScore?: number | null | undefined;
   domainReportedMalicious?: boolean | null | undefined;
+  /** The timestamp of when the script was last fetched. */
   fetchedAt?: string | null | undefined;
   firstPageUrl?: string | null | undefined;
-  firstSeenAt: string;
+  /** The computed hash of the analyzed script. */
   hash?: string | null | undefined;
-  host: string;
-  id: string;
+  /** The integrity score of the JavaScript content. */
   jsIntegrityScore?: number | null | undefined;
-  lastSeenAt: string;
+  /** The magecart score of the JavaScript content. */
   magecartScore?: number | null | undefined;
-  maliciousDomainCategories?: GetScriptResponseMaliciousDomainCategoriesList | null | undefined;
-  maliciousUrlCategories?: GetScriptResponseMaliciousUrlCategoriesList | null | undefined;
+  maliciousDomainCategories?: ScriptsGetResponseMaliciousDomainCategoriesList | null | undefined;
+  maliciousUrlCategories?: ScriptsGetResponseMaliciousUrlCategoriesList | null | undefined;
+  /** The malware score of the JavaScript content. */
   malwareScore?: number | null | undefined;
   /** The obfuscation score of the JavaScript content. This field has been deprecated in favour of js_integrity_score. */
   obfuscationScore?: number | null | undefined;
-  pageUrls?: GetScriptResponsePageUrlsList | null | undefined;
-  url: string;
-  urlContainsCdnCgiPath: boolean;
+  pageUrls?: ScriptsGetResponsePageUrlsList | null | undefined;
   urlReportedMalicious?: boolean | null | undefined;
-  versions?: GetScriptResponseVersionsList | null | undefined;
+  versions?: ScriptsGetResponseVersionsList | null | undefined;
 }
-/** The field used to sort returned connections. */
-export type ListConnectionsRequestOrderBy = "first_seen_at" | "last_seen_at";
-/** The direction used to sort returned connections. */
-export type ListConnectionsRequestDirection = "asc" | "desc";
-/** Export the list of connections as a file, limited to 50000 entries. */
-export type ListConnectionsRequestExport = "csv";
+export type ConnectionsListRequestDirection = "asc" | "desc";
+export type ConnectionsListRequestExport = "csv";
+export type ConnectionsListRequestOrderBy = "first_seen_at" | "last_seen_at";
 export interface ListConnectionsRequest {
   /** Identifier */
   zoneId: string;
-  /** Excludes connections whose URL contains one of the URL-encoded URLs separated by commas. */
-  excludeUrls?: string | undefined;
-  /** Includes connections whose URL contain one or more URL-encoded URLs separated by commas. */
-  urls?: string | undefined;
-  /** Includes connections that match one or more URL-encoded hostnames separated by commas. Wildcards are supported at the start and end of each hostname to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match */
-  hosts?: string | undefined;
-  /** The current page number of the paginated results. We additionally support a special value "all". When "all" is used, the API will return all the connections with the applied filters in a single page. This feature is best-effort and it may only work for zones with a low number of connections */
-  page?: string | undefined;
-  /** The number of results per page. */
-  perPage?: number | undefined;
-  /** The field used to sort returned connections. */
-  orderBy?: ListConnectionsRequestOrderBy | (string & {}) | undefined;
   /** The direction used to sort returned connections. */
-  direction?: ListConnectionsRequestDirection | (string & {}) | undefined;
-  /** When true, malicious connections appear first in the returned connections. */
-  prioritizeMalicious?: boolean | undefined;
+  direction?: ConnectionsListRequestDirection | (string & {}) | undefined;
   /** When true, excludes connections seen in a `/cdn-cgi` path from the returned connections. The default value is true. */
   excludeCdnCgi?: boolean | undefined;
+  /** Excludes connections whose URL contains one of the URL-encoded URLs separated by commas. */
+  excludeUrls?: string | undefined;
+  /** Export the list of connections as a file, limited to 50000 entries. */
+  export?: ConnectionsListRequestExport | (string & {}) | undefined;
+  /** Includes connections that match one or more URL-encoded hostnames separated by commas. */
+  hosts?: string | undefined;
+  /** The field used to sort returned connections. */
+  orderBy?: ConnectionsListRequestOrderBy | (string & {}) | undefined;
+  /** The current page number of the paginated results. */
+  page?: string | undefined;
+  /** Includes connections that match one or more page URLs (separated by commas) where they were last seen */
+  pageUrl?: string | undefined;
+  /** The number of results per page. */
+  perPage?: number | undefined;
+  /** When true, malicious connections appear first in the returned connections. */
+  prioritizeMalicious?: boolean | undefined;
   /** Filters the returned connections using a comma-separated list of connection statuses. Accepted values: `active`, `infrequent`, and `inactive`. The default value is `active`. */
   status?: string | undefined;
-  /** Includes connections that match one or more page URLs (separated by commas) where they were last seen Wildcards are supported at the start and end of each page URL to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match */
-  pageUrl?: string | undefined;
-  /** Export the list of connections as a file, limited to 50000 entries. */
-  export?: ListConnectionsRequestExport | (string & {}) | undefined;
+  /** Includes connections whose URL contain one or more URL-encoded URLs separated by commas. */
+  urls?: string | undefined;
 }
-export type ClientSideSecurityConnectionMaliciousDomainCategoriesList = Array<string>;
-export type ClientSideSecurityConnectionMaliciousUrlCategoriesList = Array<string>;
-export type ClientSideSecurityConnectionPageUrlsList = Array<string>;
-export interface ClientSideSecurityConnection {
+export type ConnectionsListResultItemMaliciousDomainCategoriesList = Array<string>;
+export type ConnectionsListResultItemMaliciousUrlCategoriesList = Array<string>;
+export type ConnectionsListResultItemPageUrlsList = Array<string>;
+export interface ConnectionsListResultItem {
+  /** Identifier */
+  id: string;
   addedAt: string;
-  domainReportedMalicious?: boolean | null | undefined;
-  firstPageUrl?: string | null | undefined;
   firstSeenAt: string;
   host: string;
-  id: string;
   lastSeenAt: string;
-  maliciousDomainCategories?:
-    | ClientSideSecurityConnectionMaliciousDomainCategoriesList
-    | null
-    | undefined;
-  maliciousUrlCategories?:
-    | ClientSideSecurityConnectionMaliciousUrlCategoriesList
-    | null
-    | undefined;
-  pageUrls?: ClientSideSecurityConnectionPageUrlsList | null | undefined;
   url: string;
   urlContainsCdnCgiPath: boolean;
+  domainReportedMalicious?: boolean | null | undefined;
+  firstPageUrl?: string | null | undefined;
+  maliciousDomainCategories?:
+    | ConnectionsListResultItemMaliciousDomainCategoriesList
+    | null
+    | undefined;
+  maliciousUrlCategories?: ConnectionsListResultItemMaliciousUrlCategoriesList | null | undefined;
+  pageUrls?: ConnectionsListResultItemPageUrlsList | null | undefined;
   urlReportedMalicious?: boolean | null | undefined;
 }
-export type ListConnectionsResponseBodyList = Array<ClientSideSecurityConnection>;
+export type ConnectionsListResultList = Array<ConnectionsListResultItem>;
 export interface ListConnectionsResponse {
-  result: ListConnectionsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ConnectionsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** The field used to sort returned cookies. */
-export type ListCookiesRequestOrderBy = "first_seen_at" | "last_seen_at";
-/** The direction used to sort returned cookies.' */
-export type ListCookiesRequestDirection = "asc" | "desc";
-/** Export the list of cookies as a file, limited to 50000 entries. */
-export type ListCookiesRequestExport = "csv";
-/** Filters the returned cookies that match the specified same_site attribute */
-export type ListCookiesRequestSameSite = "lax" | "strict" | "none";
-/** Filters the returned cookies that match the specified type attribute */
-export type ListCookiesRequestType = "first_party" | "unknown";
+export type CookiesListRequestDirection = "asc" | "desc";
+export type CookiesListRequestExport = "csv";
+export type CookiesListRequestOrderBy = "first_seen_at" | "last_seen_at";
+export type CookiesListRequestSameSite = "lax" | "strict" | "none";
+export type CookiesListRequestType = "first_party" | "unknown";
 export interface ListCookiesRequest {
   /** Identifier */
   zoneId: string;
-  /** Includes cookies that match one or more URL-encoded hostnames separated by commas. Wildcards are supported at the start and end of each hostname to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match */
-  hosts?: string | undefined;
-  /** The current page number of the paginated results. We additionally support a special value "all". When "all" is used, the API will return all the cookies with the applied filters in a single page. This feature is best-effort and it may only work for zones with a low number of cookies */
-  page?: string | undefined;
-  /** The number of results per page. */
-  perPage?: number | undefined;
-  /** The field used to sort returned cookies. */
-  orderBy?: ListCookiesRequestOrderBy | (string & {}) | undefined;
   /** The direction used to sort returned cookies.' */
-  direction?: ListCookiesRequestDirection | (string & {}) | undefined;
-  /** Includes connections that match one or more page URLs (separated by commas) where they were last seen Wildcards are supported at the start and end of each page URL to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match */
-  pageUrl?: string | undefined;
-  /** Export the list of cookies as a file, limited to 50000 entries. */
-  export?: ListCookiesRequestExport | (string & {}) | undefined;
-  /** Filters the returned cookies that match the specified name. Wildcards are supported at the start and end to support starts with, ends with and contains. e.g. session* */
-  name?: string | undefined;
-  /** Filters the returned cookies that are set with Secure */
-  secure?: boolean | undefined;
-  /** Filters the returned cookies that are set with HttpOnly */
-  httpOnly?: boolean | undefined;
-  /** Filters the returned cookies that match the specified same_site attribute */
-  sameSite?: ListCookiesRequestSameSite | (string & {}) | undefined;
-  /** Filters the returned cookies that match the specified type attribute */
-  type?: ListCookiesRequestType | (string & {}) | undefined;
-  /** Filters the returned cookies that match the specified path attribute */
-  path?: string | undefined;
+  direction?: CookiesListRequestDirection | (string & {}) | undefined;
   /** Filters the returned cookies that match the specified domain attribute */
   domain?: string | undefined;
+  /** Export the list of cookies as a file, limited to 50000 entries. */
+  export?: CookiesListRequestExport | (string & {}) | undefined;
+  /** Includes cookies that match one or more URL-encoded hostnames separated by commas. */
+  hosts?: string | undefined;
+  /** Filters the returned cookies that are set with HttpOnly */
+  httpOnly?: boolean | undefined;
+  /** Filters the returned cookies that match the specified name. Wildcards are supported at the start and end to support starts with, ends with and contains. e.g. session* */
+  name?: string | undefined;
+  /** The field used to sort returned cookies. */
+  orderBy?: CookiesListRequestOrderBy | (string & {}) | undefined;
+  /** The current page number of the paginated results. */
+  page?: string | undefined;
+  /** Includes connections that match one or more page URLs (separated by commas) where they were last seen */
+  pageUrl?: string | undefined;
+  /** Filters the returned cookies that match the specified path attribute */
+  path?: string | undefined;
+  /** The number of results per page. */
+  perPage?: number | undefined;
+  /** Filters the returned cookies that match the specified same_site attribute */
+  sameSite?: CookiesListRequestSameSite | (string & {}) | undefined;
+  /** Filters the returned cookies that are set with Secure */
+  secure?: boolean | undefined;
+  /** Filters the returned cookies that match the specified type attribute */
+  type?: CookiesListRequestType | (string & {}) | undefined;
 }
-export type ClientSideSecurityCookiePageUrlsList = Array<string>;
-export type ClientSideSecurityCookieSameSiteAttribute = "lax" | "strict" | "none";
-export type ClientSideSecurityCookieType = "first_party" | "unknown";
-export interface ClientSideSecurityCookie {
-  domainAttribute?: string | null | undefined;
-  expiresAttribute?: string | null | undefined;
+export type CookiesListResultItemType = "first_party" | "unknown";
+export type CookiesListResultItemPageUrlsList = Array<string>;
+export type CookiesListResultItemSameSiteAttribute = "lax" | "strict" | "none";
+export interface CookiesListResultItem {
+  /** Identifier */
+  id: string;
   firstSeenAt: string;
   host: string;
-  httpOnlyAttribute?: boolean | null | undefined;
-  id: string;
   lastSeenAt: string;
-  maxAgeAttribute?: number | null | undefined;
   name: string;
-  pageUrls?: ClientSideSecurityCookiePageUrlsList | null | undefined;
+  type: CookiesListResultItemType;
+  domainAttribute?: string | null | undefined;
+  expiresAttribute?: string | null | undefined;
+  httpOnlyAttribute?: boolean | null | undefined;
+  maxAgeAttribute?: number | null | undefined;
+  pageUrls?: CookiesListResultItemPageUrlsList | null | undefined;
   pathAttribute?: string | null | undefined;
-  sameSiteAttribute?: ClientSideSecurityCookieSameSiteAttribute | null | undefined;
+  sameSiteAttribute?: CookiesListResultItemSameSiteAttribute | null | undefined;
   secureAttribute?: boolean | null | undefined;
-  type: ClientSideSecurityCookieType;
 }
-export type ListCookiesResponseBodyList = Array<ClientSideSecurityCookie>;
+export type CookiesListResultList = Array<CookiesListResultItem>;
 export interface ListCookiesResponse {
-  result: ListCookiesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: CookiesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -420,127 +458,159 @@ export interface ListPoliciesRequest {
   /** Identifier */
   zoneId: string;
 }
-export interface ClientSideSecurityPolicyWithId {
-  action: ClientSideSecurityPolicyAction;
-  description: string;
-  enabled: boolean;
-  expression: string;
-  value: string;
+export type PoliciesListResultItemAction = "allow" | "log" | "add_reporting_directives";
+export interface PoliciesListResultItem {
+  /** Identifier */
   id: string;
+  /** The action to take if the expression matches */
+  action: PoliciesListResultItemAction;
+  /** A description for the policy */
+  description: string;
+  /** Whether the policy is enabled */
+  enabled: boolean;
+  /** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax */
+  expression: string;
+  /** The policy which will be applied */
+  value: string;
 }
-export type ListPoliciesResponseBodyList = Array<ClientSideSecurityPolicyWithId>;
+export type PoliciesListResultList = Array<PoliciesListResultItem>;
 export interface ListPoliciesResponse {
-  result: ListPoliciesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: PoliciesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** The field used to sort returned scripts. */
-export type ListScriptsRequestOrderBy = "first_seen_at" | "last_seen_at";
-/** The direction used to sort returned scripts. */
-export type ListScriptsRequestDirection = "asc" | "desc";
-/** Export the list of scripts as a file, limited to 50000 entries. */
-export type ListScriptsRequestExport = "csv";
+export type ScriptsListRequestDirection = "asc" | "desc";
+export type ScriptsListRequestExport = "csv";
+export type ScriptsListRequestOrderBy = "first_seen_at" | "last_seen_at";
 export interface ListScriptsRequest {
   /** Identifier */
   zoneId: string;
-  /** Excludes scripts whose URL contains one of the URL-encoded URLs separated by commas. */
-  excludeUrls?: string | undefined;
-  /** Includes scripts whose URL contain one or more URL-encoded URLs separated by commas. */
-  urls?: string | undefined;
-  /** Includes scripts that match one or more URL-encoded hostnames separated by commas. Wildcards are supported at the start and end of each hostname to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match */
-  hosts?: string | undefined;
-  /** The current page number of the paginated results. We additionally support a special value "all". When "all" is used, the API will return all the scripts with the applied filters in a single page. This feature is best-effort and it may only work for zones with a low number of scripts */
-  page?: string | undefined;
-  /** The number of results per page. */
-  perPage?: number | undefined;
-  /** The field used to sort returned scripts. */
-  orderBy?: ListScriptsRequestOrderBy | (string & {}) | undefined;
   /** The direction used to sort returned scripts. */
-  direction?: ListScriptsRequestDirection | (string & {}) | undefined;
-  /** When true, malicious scripts appear first in the returned scripts. */
-  prioritizeMalicious?: boolean | undefined;
+  direction?: ScriptsListRequestDirection | (string & {}) | undefined;
   /** When true, excludes scripts seen in a `/cdn-cgi` path from the returned scripts. The default value is true. */
   excludeCdnCgi?: boolean | undefined;
   /** When true, excludes duplicate scripts. We consider a script duplicate of another if their javascript content matches and they share the same url host and zone hostname. In such case, we return the most recent script for the URL host and zone hostname combination. */
   excludeDuplicates?: boolean | undefined;
+  /** Excludes scripts whose URL contains one of the URL-encoded URLs separated by commas. */
+  excludeUrls?: string | undefined;
+  /** Export the list of scripts as a file, limited to 50000 entries. */
+  export?: ScriptsListRequestExport | (string & {}) | undefined;
+  /** Includes scripts that match one or more URL-encoded hostnames separated by commas. */
+  hosts?: string | undefined;
+  /** The field used to sort returned scripts. */
+  orderBy?: ScriptsListRequestOrderBy | (string & {}) | undefined;
+  /** The current page number of the paginated results. */
+  page?: string | undefined;
+  /** Includes scripts that match one or more page URLs (separated by commas) where they were last seen */
+  pageUrl?: string | undefined;
+  /** The number of results per page. */
+  perPage?: number | undefined;
+  /** When true, malicious scripts appear first in the returned scripts. */
+  prioritizeMalicious?: boolean | undefined;
   /** Filters the returned scripts using a comma-separated list of scripts statuses. Accepted values: `active`, `infrequent`, and `inactive`. The default value is `active`. */
   status?: string | undefined;
-  /** Includes scripts that match one or more page URLs (separated by commas) where they were last seen Wildcards are supported at the start and end of each page URL to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match */
-  pageUrl?: string | undefined;
-  /** Export the list of scripts as a file, limited to 50000 entries. */
-  export?: ListScriptsRequestExport | (string & {}) | undefined;
+  /** Includes scripts whose URL contain one or more URL-encoded URLs separated by commas. */
+  urls?: string | undefined;
 }
-export type ClientSideSecurityScriptMaliciousDomainCategoriesList = Array<string>;
-export type ClientSideSecurityScriptMaliciousUrlCategoriesList = Array<string>;
-export type ClientSideSecurityScriptPageUrlsList = Array<string>;
-export interface ClientSideSecurityScript {
+export type ScriptsListResultItemMaliciousDomainCategoriesList = Array<string>;
+export type ScriptsListResultItemMaliciousUrlCategoriesList = Array<string>;
+export type ScriptsListResultItemPageUrlsList = Array<string>;
+export interface ScriptsListResultItem {
+  /** Identifier */
+  id: string;
   addedAt: string;
+  firstSeenAt: string;
+  host: string;
+  lastSeenAt: string;
+  url: string;
+  urlContainsCdnCgiPath: boolean;
+  /** The cryptomining score of the JavaScript content. */
   cryptominingScore?: number | null | undefined;
   /** The dataflow score of the JavaScript content. This field has been deprecated in favour of js_integrity_score. */
   dataflowScore?: number | null | undefined;
   domainReportedMalicious?: boolean | null | undefined;
+  /** The timestamp of when the script was last fetched. */
   fetchedAt?: string | null | undefined;
   firstPageUrl?: string | null | undefined;
-  firstSeenAt: string;
+  /** The computed hash of the analyzed script. */
   hash?: string | null | undefined;
-  host: string;
-  id: string;
+  /** The integrity score of the JavaScript content. */
   jsIntegrityScore?: number | null | undefined;
-  lastSeenAt: string;
+  /** The magecart score of the JavaScript content. */
   magecartScore?: number | null | undefined;
-  maliciousDomainCategories?:
-    | ClientSideSecurityScriptMaliciousDomainCategoriesList
-    | null
-    | undefined;
-  maliciousUrlCategories?: ClientSideSecurityScriptMaliciousUrlCategoriesList | null | undefined;
+  maliciousDomainCategories?: ScriptsListResultItemMaliciousDomainCategoriesList | null | undefined;
+  maliciousUrlCategories?: ScriptsListResultItemMaliciousUrlCategoriesList | null | undefined;
+  /** The malware score of the JavaScript content. */
   malwareScore?: number | null | undefined;
   /** The obfuscation score of the JavaScript content. This field has been deprecated in favour of js_integrity_score. */
   obfuscationScore?: number | null | undefined;
-  pageUrls?: ClientSideSecurityScriptPageUrlsList | null | undefined;
-  url: string;
-  urlContainsCdnCgiPath: boolean;
+  pageUrls?: ScriptsListResultItemPageUrlsList | null | undefined;
   urlReportedMalicious?: boolean | null | undefined;
 }
-export type ListScriptsResponseBodyList = Array<ClientSideSecurityScript>;
+export type ScriptsListResultList = Array<ScriptsListResultItem>;
 export interface ListScriptsResponse {
-  result: ListScriptsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ScriptsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface PutPageShieldRequest {
   /** Identifier */
   zoneId: string;
+  /** When true, indicates that Client-Side Security is enabled. */
   enabled?: boolean | undefined;
+  /** When true, CSP reports will be sent to https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report */
   useCloudflareReportingEndpoint?: boolean | undefined;
+  /** When true, the paths associated with connections URLs will also be analyzed. */
   useConnectionUrlPath?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutPageShieldResponse {
+  /** When true, indicates that Client-Side Security is enabled. */
   enabled: boolean;
+  /** The timestamp of when Client-Side Security was last updated. */
   updatedAt: string;
+  /** When true, CSP reports will be sent to https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report */
   useCloudflareReportingEndpoint: boolean;
+  /** When true, the paths associated with connections URLs will also be analyzed. */
   useConnectionUrlPath: boolean;
 }
+export type PoliciesUpdateRequestAction = "allow" | "log" | "add_reporting_directives";
 export interface UpdatePolicyRequest {
   /** Identifier */
   zoneId: string;
   /** Identifier */
   policyId: string;
-  action?: ClientSideSecurityPolicyAction | (string & {}) | undefined;
+  /** The action to take if the expression matches */
+  action?: PoliciesUpdateRequestAction | (string & {}) | undefined;
+  /** A description for the policy */
   description?: string | undefined;
+  /** Whether the policy is enabled */
   enabled?: boolean | undefined;
+  /** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax */
   expression?: string | undefined;
+  /** The policy which will be applied */
   value?: string | undefined;
 }
+export type PoliciesUpdateResponseAction = "allow" | "log" | "add_reporting_directives";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdatePolicyResponse {
-  action: ClientSideSecurityPolicyAction;
-  description: string;
-  enabled: boolean;
-  expression: string;
-  value: string;
+  /** Identifier */
   id: string;
+  /** The action to take if the expression matches */
+  action: PoliciesUpdateResponseAction;
+  /** A description for the policy */
+  description: string;
+  /** Whether the policy is enabled */
+  enabled: boolean;
+  /** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax */
+  expression: string;
+  /** The policy which will be applied */
+  value: string;
 }
 export type CreatePolicyError = PolicyQuotaExceeded | Forbidden | CloudflareOpError;
-/** Create a content security rule Creates a rule that applies a client-side security action when its filter expression matches. */
+/** Creates a rule that applies a client-side security action when its filter expression matches. */
 export const createPolicy: API.OperationMethod<
   CreatePolicyRequest,
   CreatePolicyResponse,
@@ -558,7 +628,7 @@ export const createPolicy: API.OperationMethod<
 }));
 
 export type DeletePolicyError = PolicyNotFound | Forbidden | CloudflareOpError;
-/** Delete a content security rule Permanently deletes a content security rule by ID. */
+/** Permanently deletes a content security rule by ID. */
 export const deletePolicy: API.OperationMethod<
   DeletePolicyRequest,
   DeletePolicyResponse,
@@ -576,7 +646,7 @@ export const deletePolicy: API.OperationMethod<
 }));
 
 export type GetConnectionError = CloudflareOpError;
-/** Get a detected connection Returns a webpage connection detected on the zone by connection ID. */
+/** Returns a webpage connection detected on the zone by connection ID. */
 export const getConnection: API.OperationMethod<
   GetConnectionRequest,
   GetConnectionResponse,
@@ -594,7 +664,7 @@ export const getConnection: API.OperationMethod<
 }));
 
 export type GetCookyError = CloudflareOpError;
-/** Get a detected cookie Returns a cookie detected on the zone by cookie ID. */
+/** Returns a cookie detected on the zone by cookie ID. */
 export const getCooky: API.OperationMethod<
   GetCookyRequest,
   GetCookyResponse,
@@ -612,7 +682,7 @@ export const getCooky: API.OperationMethod<
 }));
 
 export type GetPageShieldError = Forbidden | CloudflareOpError;
-/** Get client-side security settings Returns the client-side security product enablement status and reporting behaviors. */
+/** Returns the client-side security product enablement status and reporting behaviors. */
 export const getPageShield: API.OperationMethod<
   GetPageShieldRequest,
   GetPageShieldResponse,
@@ -630,7 +700,7 @@ export const getPageShield: API.OperationMethod<
 }));
 
 export type GetPolicyError = PolicyNotFound | Forbidden | CloudflareOpError;
-/** Get a content security rule Returns a content security rule by ID. */
+/** Returns a content security rule by ID. */
 export const getPolicy: API.OperationMethod<
   GetPolicyRequest,
   GetPolicyResponse,
@@ -648,7 +718,7 @@ export const getPolicy: API.OperationMethod<
 }));
 
 export type GetScriptError = CloudflareOpError;
-/** Get a detected script Returns a script detected on the zone by script ID. */
+/** Returns a script detected on the zone by script ID. */
 export const getScript: API.OperationMethod<
   GetScriptRequest,
   GetScriptResponse,
@@ -666,13 +736,13 @@ export const getScript: API.OperationMethod<
 }));
 
 export type ListConnectionsError = CloudflareOpError;
-/** List detected connections Lists outbound connections made by webpages in the zone. */
+/** Lists outbound connections made by webpages in the zone. */
 export const listConnections: API.PaginatedOperationMethod<
   ListConnectionsRequest,
   ListConnectionsResponse,
   ListConnectionsError,
   CloudflareOpContext,
-  ClientSideSecurityConnection
+  ConnectionsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4, __c1, 0) as any as S.Schema<ListConnectionsRequest>,
@@ -689,13 +759,13 @@ export const listConnections: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCookiesError = CloudflareOpError;
-/** List detected cookies Lists cookies detected on the zone. */
+/** Lists cookies detected on the zone. */
 export const listCookies: API.PaginatedOperationMethod<
   ListCookiesRequest,
   ListCookiesResponse,
   ListCookiesError,
   CloudflareOpContext,
-  ClientSideSecurityCookie
+  CookiesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c2, 0) as any as S.Schema<ListCookiesRequest>,
@@ -712,13 +782,13 @@ export const listCookies: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPoliciesError = Forbidden | CloudflareOpError;
-/** List content security rules Lists content security rules configured for the zone. */
+/** Lists content security rules configured for the zone. */
 export const listPolicies: API.PaginatedOperationMethod<
   ListPoliciesRequest,
   ListPoliciesResponse,
   ListPoliciesError,
   CloudflareOpContext,
-  ClientSideSecurityPolicyWithId
+  PoliciesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(12, __c3, 0) as any as S.Schema<ListPoliciesRequest>,
@@ -735,13 +805,13 @@ export const listPolicies: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListScriptsError = CloudflareOpError;
-/** List detected scripts Lists scripts detected on webpages in the zone, with filtering and pagination. */
+/** Lists scripts detected on webpages in the zone, with filtering and pagination. */
 export const listScripts: API.PaginatedOperationMethod<
   ListScriptsRequest,
   ListScriptsResponse,
   ListScriptsError,
   CloudflareOpContext,
-  ClientSideSecurityScript
+  ScriptsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(16, __c4, 0) as any as S.Schema<ListScriptsRequest>,
@@ -758,7 +828,7 @@ export const listScripts: API.PaginatedOperationMethod<
 ) as any;
 
 export type PutPageShieldError = NotEntitled | Forbidden | CloudflareOpError;
-/** Update client-side security settings Updates client-side security enablement and reporting behaviors for the zone. */
+/** Updates client-side security enablement and reporting behaviors for the zone. */
 export const putPageShield: API.OperationMethod<
   PutPageShieldRequest,
   PutPageShieldResponse,
@@ -776,7 +846,7 @@ export const putPageShield: API.OperationMethod<
 }));
 
 export type UpdatePolicyError = PolicyNotFound | Forbidden | CloudflareOpError;
-/** Update a content security rule Updates the description, action, expression, enabled state, and policy value for a content security rule. */
+/** Updates the description, action, expression, enabled state, and policy value for a content security rule. */
 export const updatePolicy: API.OperationMethod<
   UpdatePolicyRequest,
   UpdatePolicyResponse,
@@ -823,13 +893,19 @@ function __c0(j: number): any {
           malwareScore: S.optional(S.NullOr(S.Number).pipe(T.Body("malware_score"))),
           obfuscationScore: S.optional(S.NullOr(S.Number).pipe(T.Body("obfuscation_score"))),
         }),
-      ).annotate({ identifier: "ClientSideSecurityVersion" });
+      ).annotate({ identifier: "ScriptsGetResponseVersionsItem" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           addedAt: S.String.pipe(T.Body("added_at")),
+          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
+          host: S.String,
+          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
+          url: S.String,
+          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           cryptominingScore: S.optional(S.NullOr(S.Number).pipe(T.Body("cryptomining_score"))),
           dataflowScore: S.optional(S.NullOr(S.Number).pipe(T.Body("dataflow_score"))),
           domainReportedMalicious: S.optional(
@@ -837,12 +913,8 @@ function __c0(j: number): any {
           ),
           fetchedAt: S.optional(S.NullOr(S.String).pipe(T.Body("fetched_at"))),
           firstPageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("first_page_url"))),
-          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
           hash: S.optional(S.NullOr(S.String)),
-          host: S.String,
-          id: S.String,
           jsIntegrityScore: S.optional(S.NullOr(S.Number).pipe(T.Body("js_integrity_score"))),
-          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
           magecartScore: S.optional(S.NullOr(S.Number).pipe(T.Body("magecart_score"))),
           maliciousDomainCategories: S.optional(
             S.NullOr(__S(44, __c11, 0)).pipe(T.Body("malicious_domain_categories")),
@@ -853,8 +925,6 @@ function __c0(j: number): any {
           malwareScore: S.optional(S.NullOr(S.Number).pipe(T.Body("malware_score"))),
           obfuscationScore: S.optional(S.NullOr(S.Number).pipe(T.Body("obfuscation_score"))),
           pageUrls: S.optional(S.NullOr(__S(44, __c11, 0)).pipe(T.Body("page_urls"))),
-          url: S.String,
-          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           urlReportedMalicious: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("url_reported_malicious")),
           ),
@@ -869,18 +939,18 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          excludeUrls: S.optional(S.String.pipe(T.Query("exclude_urls"))),
-          urls: S.optional(S.String.pipe(T.Query())),
-          hosts: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           direction: S.optional(S.String.pipe(T.Query())),
-          prioritizeMalicious: S.optional(S.Boolean.pipe(T.Query("prioritize_malicious"))),
           excludeCdnCgi: S.optional(S.Boolean.pipe(T.Query("exclude_cdn_cgi"))),
-          status: S.optional(S.String.pipe(T.Query())),
-          pageUrl: S.optional(S.String.pipe(T.Query("page_url"))),
+          excludeUrls: S.optional(S.String.pipe(T.Query("exclude_urls"))),
           export: S.optional(S.String.pipe(T.Query())),
+          hosts: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          page: S.optional(S.String.pipe(T.Query())),
+          pageUrl: S.optional(S.String.pipe(T.Query("page_url"))),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          prioritizeMalicious: S.optional(S.Boolean.pipe(T.Query("prioritize_malicious"))),
+          status: S.optional(S.String.pipe(T.Query())),
+          urls: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/zones/{zone_id}/page_shield/connections", code: 200 }),
@@ -890,15 +960,17 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           addedAt: S.String.pipe(T.Body("added_at")),
+          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
+          host: S.String,
+          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
+          url: S.String,
+          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           domainReportedMalicious: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("domain_reported_malicious")),
           ),
           firstPageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("first_page_url"))),
-          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
-          host: S.String,
-          id: S.String,
-          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
           maliciousDomainCategories: S.optional(
             S.NullOr(__S(44, __c11, 0)).pipe(T.Body("malicious_domain_categories")),
           ),
@@ -906,13 +978,11 @@ function __c1(j: number): any {
             S.NullOr(__S(44, __c11, 0)).pipe(T.Body("malicious_url_categories")),
           ),
           pageUrls: S.optional(S.NullOr(__S(44, __c11, 0)).pipe(T.Body("page_urls"))),
-          url: S.String,
-          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           urlReportedMalicious: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("url_reported_malicious")),
           ),
         }),
-      ).annotate({ identifier: "ClientSideSecurityConnection" });
+      ).annotate({ identifier: "ConnectionsListResultItem" });
     case 2:
       return S.Array(__S(5, __c1, 1));
     case 3:
@@ -930,20 +1000,20 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          hosts: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           direction: S.optional(S.String.pipe(T.Query())),
-          pageUrl: S.optional(S.String.pipe(T.Query("page_url"))),
-          export: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          secure: S.optional(S.Boolean.pipe(T.Query())),
-          httpOnly: S.optional(S.Boolean.pipe(T.Query("http_only"))),
-          sameSite: S.optional(S.String.pipe(T.Query("same_site"))),
-          type: S.optional(S.String.pipe(T.Query())),
-          path: S.optional(S.String.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
+          export: S.optional(S.String.pipe(T.Query())),
+          hosts: S.optional(S.String.pipe(T.Query())),
+          httpOnly: S.optional(S.Boolean.pipe(T.Query("http_only"))),
+          name: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          page: S.optional(S.String.pipe(T.Query())),
+          pageUrl: S.optional(S.String.pipe(T.Query("page_url"))),
+          path: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          sameSite: S.optional(S.String.pipe(T.Query("same_site"))),
+          secure: S.optional(S.Boolean.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/page_shield/cookies", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -951,22 +1021,22 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          domainAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("domain_attribute"))),
-          expiresAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("expires_attribute"))),
+          id: S.String,
           firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
           host: S.String,
-          httpOnlyAttribute: S.optional(S.NullOr(S.Boolean).pipe(T.Body("http_only_attribute"))),
-          id: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          maxAgeAttribute: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age_attribute"))),
           name: S.String,
+          type: S.String,
+          domainAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("domain_attribute"))),
+          expiresAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("expires_attribute"))),
+          httpOnlyAttribute: S.optional(S.NullOr(S.Boolean).pipe(T.Body("http_only_attribute"))),
+          maxAgeAttribute: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age_attribute"))),
           pageUrls: S.optional(S.NullOr(__S(44, __c11, 0)).pipe(T.Body("page_urls"))),
           pathAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("path_attribute"))),
           sameSiteAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("same_site_attribute"))),
           secureAttribute: S.optional(S.NullOr(S.Boolean).pipe(T.Body("secure_attribute"))),
-          type: S.String,
         }),
-      ).annotate({ identifier: "ClientSideSecurityCookie" });
+      ).annotate({ identifier: "CookiesListResultItem" });
     case 2:
       return S.Array(__S(9, __c2, 1));
     case 3:
@@ -991,14 +1061,14 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           action: S.String,
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
           value: S.String,
-          id: S.String,
         }),
-      ).annotate({ identifier: "ClientSideSecurityPolicyWithId" });
+      ).annotate({ identifier: "PoliciesListResultItem" });
     case 2:
       return S.Array(__S(13, __c3, 1));
     case 3:
@@ -1016,19 +1086,19 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          excludeUrls: S.optional(S.String.pipe(T.Query("exclude_urls"))),
-          urls: S.optional(S.String.pipe(T.Query())),
-          hosts: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           direction: S.optional(S.String.pipe(T.Query())),
-          prioritizeMalicious: S.optional(S.Boolean.pipe(T.Query("prioritize_malicious"))),
           excludeCdnCgi: S.optional(S.Boolean.pipe(T.Query("exclude_cdn_cgi"))),
           excludeDuplicates: S.optional(S.Boolean.pipe(T.Query("exclude_duplicates"))),
-          status: S.optional(S.String.pipe(T.Query())),
-          pageUrl: S.optional(S.String.pipe(T.Query("page_url"))),
+          excludeUrls: S.optional(S.String.pipe(T.Query("exclude_urls"))),
           export: S.optional(S.String.pipe(T.Query())),
+          hosts: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          page: S.optional(S.String.pipe(T.Query())),
+          pageUrl: S.optional(S.String.pipe(T.Query("page_url"))),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          prioritizeMalicious: S.optional(S.Boolean.pipe(T.Query("prioritize_malicious"))),
+          status: S.optional(S.String.pipe(T.Query())),
+          urls: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/page_shield/scripts", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1036,7 +1106,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           addedAt: S.String.pipe(T.Body("added_at")),
+          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
+          host: S.String,
+          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
+          url: S.String,
+          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           cryptominingScore: S.optional(S.NullOr(S.Number).pipe(T.Body("cryptomining_score"))),
           dataflowScore: S.optional(S.NullOr(S.Number).pipe(T.Body("dataflow_score"))),
           domainReportedMalicious: S.optional(
@@ -1044,12 +1120,8 @@ function __c4(j: number): any {
           ),
           fetchedAt: S.optional(S.NullOr(S.String).pipe(T.Body("fetched_at"))),
           firstPageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("first_page_url"))),
-          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
           hash: S.optional(S.NullOr(S.String)),
-          host: S.String,
-          id: S.String,
           jsIntegrityScore: S.optional(S.NullOr(S.Number).pipe(T.Body("js_integrity_score"))),
-          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
           magecartScore: S.optional(S.NullOr(S.Number).pipe(T.Body("magecart_score"))),
           maliciousDomainCategories: S.optional(
             S.NullOr(__S(44, __c11, 0)).pipe(T.Body("malicious_domain_categories")),
@@ -1060,13 +1132,11 @@ function __c4(j: number): any {
           malwareScore: S.optional(S.NullOr(S.Number).pipe(T.Body("malware_score"))),
           obfuscationScore: S.optional(S.NullOr(S.Number).pipe(T.Body("obfuscation_score"))),
           pageUrls: S.optional(S.NullOr(__S(44, __c11, 0)).pipe(T.Body("page_urls"))),
-          url: S.String,
-          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           urlReportedMalicious: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("url_reported_malicious")),
           ),
         }),
-      ).annotate({ identifier: "ClientSideSecurityScript" });
+      ).annotate({ identifier: "ScriptsListResultItem" });
     case 2:
       return S.Array(__S(17, __c4, 1));
     case 3:
@@ -1141,12 +1211,12 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           action: S.String,
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
           value: S.String,
-          id: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePolicyResponse" });
   }
@@ -1194,15 +1264,17 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           addedAt: S.String.pipe(T.Body("added_at")),
+          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
+          host: S.String,
+          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
+          url: S.String,
+          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           domainReportedMalicious: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("domain_reported_malicious")),
           ),
           firstPageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("first_page_url"))),
-          firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
-          host: S.String,
-          id: S.String,
-          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
           maliciousDomainCategories: S.optional(
             S.NullOr(__S(44, __c11, 0)).pipe(T.Body("malicious_domain_categories")),
           ),
@@ -1210,8 +1282,6 @@ function __c10(j: number): any {
             S.NullOr(__S(44, __c11, 0)).pipe(T.Body("malicious_url_categories")),
           ),
           pageUrls: S.optional(S.NullOr(__S(44, __c11, 0)).pipe(T.Body("page_urls"))),
-          url: S.String,
-          urlContainsCdnCgiPath: S.Boolean.pipe(T.Body("url_contains_cdn_cgi_path")),
           urlReportedMalicious: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("url_reported_malicious")),
           ),
@@ -1245,20 +1315,20 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          domainAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("domain_attribute"))),
-          expiresAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("expires_attribute"))),
+          id: S.String,
           firstSeenAt: S.String.pipe(T.Body("first_seen_at")),
           host: S.String,
-          httpOnlyAttribute: S.optional(S.NullOr(S.Boolean).pipe(T.Body("http_only_attribute"))),
-          id: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          maxAgeAttribute: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age_attribute"))),
           name: S.String,
+          type: S.String,
+          domainAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("domain_attribute"))),
+          expiresAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("expires_attribute"))),
+          httpOnlyAttribute: S.optional(S.NullOr(S.Boolean).pipe(T.Body("http_only_attribute"))),
+          maxAgeAttribute: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age_attribute"))),
           pageUrls: S.optional(S.NullOr(__S(44, __c11, 0)).pipe(T.Body("page_urls"))),
           pathAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("path_attribute"))),
           sameSiteAttribute: S.optional(S.NullOr(S.String).pipe(T.Body("same_site_attribute"))),
           secureAttribute: S.optional(S.NullOr(S.Boolean).pipe(T.Body("secure_attribute"))),
-          type: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCookyResponse" });
   }

@@ -2,9 +2,24 @@
   "description": "Align zero_trust#DlpDataTagCategoriesList with distilled cloudflare/zero-trust listDlpDataTagCategories",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DlpDataTagCategoriesList",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataTagCategories"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DlpDataTagCategoriesListRequest",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataTagCategoriesRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataTagCategories/input/target",
       "value": "com.cloudflare.zero_trust#ListDlpDataTagCategoriesRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DlpDataTagCategoriesListResponse",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataTagCategoriesResponse"
     },
     {
       "op": "replace",

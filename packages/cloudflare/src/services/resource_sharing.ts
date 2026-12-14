@@ -121,18 +121,6 @@ export class ShareResourceNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface CreateExcludedRecipientRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** Share identifier tag. */
-  shareId: string;
-}
-export interface CreateExcludedRecipientResponse {
-  accountId: string;
-  created: string;
-  id: string;
-  modified: string;
-}
 export interface CreateRecipientRequest {
   /** Account identifier. */
   accountId: string;
@@ -141,30 +129,37 @@ export interface CreateRecipientRequest {
   /** The account that will receive the share. */
   recipientAccountId?: string | undefined;
 }
-/** The current state of the recipient relative to the share. The `desired_association_status` (not exposed in the response) tracks the target state set by the API; the background reconciliation workflow drives `current_association_status` toward it. - `associating` -- The recipient was recently added; the workflow is pushing shared resources into the recipient account. - `associated` -- Shared resources have been successfully applied to the recipient account. - `disassociating` -- The recipient was removed (via DELETE or PUT replacement); the workflow is removing shared resources from the recipient account. - `disassociated` -- Shared resources have been removed from the recipient account. The recipient record remains in the database. */
-export type ResourceSharingRecipientAssociationStatus =
+export type RecipientsCreateResponseAssociationStatus =
   | "associating"
   | "associated"
   | "disassociating"
   | "disassociated";
-export interface ResourceSharingShareRecipientResourceObject {
+export interface RecipientsCreateResponseResourcesItem {
+  /** Error from the most recent attempt to apply the resource to the recipient. Empty string when no error has been recorded. */
   error: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceVersion: number | null;
-  terminal: boolean | null;
+  /** Resource version applied to the recipient, if reconciliation has occurred. */
+  resourceVersion: number;
+  /** Whether the error is terminal or will be continually retried. */
+  terminal: boolean;
 }
-export type CreateRecipientResponseResourcesList =
-  Array<ResourceSharingShareRecipientResourceObject>;
+export type RecipientsCreateResponseResourcesList = Array<RecipientsCreateResponseResourcesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateRecipientResponse {
-  accountId: string;
-  associationStatus: ResourceSharingRecipientAssociationStatus;
-  created: string;
+  /** Share Recipient identifier tag. */
   id: string;
+  /** Account identifier. */
+  accountId: string;
+  /** The current state of the recipient relative to the share. The `desired_association_status` (not exposed in the response) tracks the target state set by the API; the background reconciliation workflow drives `current_association_status` toward it. */
+  associationStatus: RecipientsCreateResponseAssociationStatus;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
   modified: string;
-  resources?: CreateRecipientResponseResourcesList | null | undefined;
+  resources?: RecipientsCreateResponseResourcesList | null | undefined;
 }
-/** Resource Type. */
-export type ResourceSharingResourceType =
+export type ResourcesCreateRequestResourceType =
   | "custom-ruleset"
   | "gateway-policy"
   | "gateway-destination-ip"
@@ -177,116 +172,156 @@ export interface CreateResourceRequest {
   accountId: string;
   /** Share identifier tag. */
   shareId: string;
+  /** Resource Metadata. */
   meta: unknown;
   /** The account that owns the resource. Must match the `account_id` in the path. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType | (string & {});
+  /** Resource Type. */
+  resourceType: ResourcesCreateRequestResourceType | (string & {});
 }
-/** Resource Status. */
-export type ResourceSharingResourceStatus = "active" | "deleting" | "deleted";
+export type ResourcesCreateResponseResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ResourcesCreateResponseStatus = "active" | "deleting" | "deleted";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateResourceResponse {
-  created: string;
+  /** Share Resource identifier. */
   id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
   meta: unknown;
+  /** When the object was last modified. */
   modified: string;
+  /** Account identifier. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType;
+  /** Resource Type. */
+  resourceType: ResourcesCreateResponseResourceType;
+  /** Resource Version. */
   resourceVersion: number;
-  status: ResourceSharingResourceStatus;
+  /** Resource Status. */
+  status: ResourcesCreateResponseStatus;
 }
-export interface ResourceSharingCreateShareExcludedRecipientRequest {
+export interface CreateRequestExcludedRecipientsItem {
   /** The account to exclude from the organization-targeted share. */
   accountId: string;
 }
-/** Accounts to exclude from an organization-targeted share. Only allowed when `recipients` contains no account entries. The share owner cannot be excluded. Duplicate entries are ignored. */
-export type CreateResourceSharingRequestExcludedRecipientsList =
-  Array<ResourceSharingCreateShareExcludedRecipientRequest>;
-/** Optionally specify `recipient_account_id` to target a specific account, or `organization_id` to target the caller's whole organization. If neither is provided, the caller's organization is used. The legacy field `account_id` is accepted as a synonym for `recipient_account_id` during the deprecation period (see `x-sunset` on that field). */
-export interface ResourceSharingCreateShareRecipientRequest {
-  /** Deprecated alias for `recipient_account_id`. Use `recipient_account_id` instead. The body field collided with the URL path parameter of the same name, which prevented SDK generators from distinguishing the source account (in the URL) from the recipient account (in the body). Both names will continue to be accepted until 2027-05-26 (see `x-sunset`). */
+export type CreateRequestExcludedRecipientsList = Array<CreateRequestExcludedRecipientsItem>;
+export interface CreateRequestRecipientsItem {
+  /** This field has been renamed to `recipient_account_id`. Both names are accepted during the deprecation period. */
   accountId?: string | undefined;
+  /** Organization identifier. */
   organizationId?: string | undefined;
   /** The account that will receive the share. */
   recipientAccountId?: string | undefined;
 }
-export type CreateResourceSharingRequestRecipientsList =
-  Array<ResourceSharingCreateShareRecipientRequest>;
-export interface ResourceSharingCreateShareResourceRequest {
+export type CreateRequestRecipientsList = Array<CreateRequestRecipientsItem>;
+export type CreateRequestResourcesItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export interface CreateRequestResourcesItem {
+  /** Resource Metadata. */
   meta: unknown;
   /** The account that owns the resource. Must match the `account_id` in the path. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType | (string & {});
+  /** Resource Type. */
+  resourceType: CreateRequestResourcesItemResourceType | (string & {});
 }
-export type CreateResourceSharingRequestResourcesList =
-  Array<ResourceSharingCreateShareResourceRequest>;
-/** Tags associated with the share. */
-export type ResourceSharingShareTags = { [key: string]: string | undefined };
+export type CreateRequestResourcesList = Array<CreateRequestResourcesItem>;
+export type CreateRequestTagsMap = { [key: string]: string | undefined };
 export interface CreateResourceSharingRequest {
   /** Account identifier. */
   accountId: string;
-  /** Accounts to exclude from an organization-targeted share. Only allowed when `recipients` contains no account entries. The share owner cannot be excluded. Duplicate entries are ignored. */
-  excludedRecipients?: CreateResourceSharingRequestExcludedRecipientsList | undefined;
+  /** The name of the share. */
   name: string;
-  recipients?: CreateResourceSharingRequestRecipientsList | undefined;
-  resources?: CreateResourceSharingRequestResourcesList | undefined;
-  tags?: ResourceSharingShareTags | undefined;
+  /** Accounts to exclude from an organization-targeted share. Only allowed when `recipients` contains no account entries. The share owner cannot be excluded. Duplicate entries are ignored. */
+  excludedRecipients?: CreateRequestExcludedRecipientsList | undefined;
+  recipients?: CreateRequestRecipientsList | undefined;
+  resources?: CreateRequestResourcesList | undefined;
+  /** Tags associated with the share. */
+  tags?: CreateRequestTagsMap | undefined;
 }
-export type ResourceSharingShareKind = "sent" | "received";
-export interface ResourceSharingShareResourceObject {
-  created: string;
+export type CreateResponseStatus = "active" | "deleting" | "deleted";
+export type CreateResponseTargetType = "account" | "organization";
+export type CreateResponseKind = "sent" | "received";
+export type CreateResponseResourcesItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type CreateResponseResourcesItemStatus = "active" | "deleting" | "deleted";
+export interface CreateResponseResourcesItem {
+  /** Share Resource identifier. */
   id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
   meta: unknown;
+  /** When the object was last modified. */
   modified: string;
+  /** Account identifier. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType;
+  /** Resource Type. */
+  resourceType: CreateResponseResourcesItemResourceType;
+  /** Resource Version. */
   resourceVersion: number;
-  status: ResourceSharingResourceStatus;
+  /** Resource Status. */
+  status: CreateResponseResourcesItemStatus;
 }
-/** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-export type CreateResourceSharingResponseResourcesList = Array<ResourceSharingShareResourceObject>;
-export type ResourceSharingShareStatus = "active" | "deleting" | "deleted";
-export type ResourceSharingShareTargetType = "account" | "organization";
+export type CreateResponseResourcesList = Array<CreateResponseResourcesItem>;
+export type CreateResponseTagsMap = { [key: string]: string | undefined };
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateResourceSharingResponse {
+  /** Share identifier tag. */
+  id: string;
+  /** Account identifier. */
   accountId: string;
+  /** The display name of an account. */
   accountName: string;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
+  modified: string;
+  /** The name of the share. */
+  name: string;
+  /** Organization identifier. */
+  organizationId: string;
+  status: CreateResponseStatus;
+  targetType: CreateResponseTargetType;
   /** The number of recipients in the 'associated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatingRecipientCount?: number | null | undefined;
-  created: string;
   /** The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatingRecipientCount?: number | null | undefined;
-  id: string;
-  kind?: ResourceSharingShareKind | null | undefined;
-  modified: string;
-  name: string;
-  organizationId: string;
+  kind?: CreateResponseKind | null | undefined;
   /** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-  resources?: CreateResourceSharingResponseResourcesList | null | undefined;
-  status: ResourceSharingShareStatus;
+  resources?: CreateResponseResourcesList | null | undefined;
   /** Tags associated with the share. Included in create and update responses when tags are supplied, and in read responses when the `include_tags_from` parameter is set. */
-  tags?: ResourceSharingShareTags | null | undefined;
-  targetType: ResourceSharingShareTargetType;
-}
-export interface DeleteExcludedRecipientRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** Share identifier tag. */
-  shareId: string;
-  /** Share Excluded Recipient identifier tag. */
-  excludedRecipientId: string;
-}
-export interface DeleteExcludedRecipientResponse {
-  accountId: string;
-  created: string;
-  id: string;
-  modified: string;
+  tags?: CreateResponseTagsMap | null | undefined;
 }
 export interface DeleteRecipientRequest {
   /** Account identifier. */
@@ -296,15 +331,26 @@ export interface DeleteRecipientRequest {
   /** Share Recipient identifier tag. */
   recipientId: string;
 }
-export type DeleteRecipientResponseResourcesList =
-  Array<ResourceSharingShareRecipientResourceObject>;
+export type RecipientsDeleteResponseAssociationStatus =
+  | "associating"
+  | "associated"
+  | "disassociating"
+  | "disassociated";
+export type RecipientsDeleteResponseResourcesItem = RecipientsCreateResponseResourcesItem;
+export type RecipientsDeleteResponseResourcesList = Array<RecipientsCreateResponseResourcesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRecipientResponse {
-  accountId: string;
-  associationStatus: ResourceSharingRecipientAssociationStatus;
-  created: string;
+  /** Share Recipient identifier tag. */
   id: string;
+  /** Account identifier. */
+  accountId: string;
+  /** The current state of the recipient relative to the share. The `desired_association_status` (not exposed in the response) tracks the target state set by the API; the background reconciliation workflow drives `current_association_status` toward it. */
+  associationStatus: RecipientsDeleteResponseAssociationStatus;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
   modified: string;
-  resources?: DeleteRecipientResponseResourcesList | null | undefined;
+  resources?: RecipientsDeleteResponseResourcesList | null | undefined;
 }
 export interface DeleteResourceRequest {
   /** Account identifier. */
@@ -314,16 +360,35 @@ export interface DeleteResourceRequest {
   /** Share Resource identifier. */
   shareResourceId: string;
 }
+export type ResourcesDeleteResponseResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ResourcesDeleteResponseStatus = "active" | "deleting" | "deleted";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteResourceResponse {
-  created: string;
+  /** Share Resource identifier. */
   id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
   meta: unknown;
+  /** When the object was last modified. */
   modified: string;
+  /** Account identifier. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType;
+  /** Resource Type. */
+  resourceType: ResourcesDeleteResponseResourceType;
+  /** Resource Version. */
   resourceVersion: number;
-  status: ResourceSharingResourceStatus;
+  /** Resource Status. */
+  status: ResourcesDeleteResponseStatus;
 }
 export interface DeleteResourceSharingRequest {
   /** Account identifier. */
@@ -331,45 +396,71 @@ export interface DeleteResourceSharingRequest {
   /** Share identifier tag. */
   shareId: string;
 }
-/** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-export type DeleteResourceSharingResponseResourcesList = Array<ResourceSharingShareResourceObject>;
+export type DeleteResponseStatus = "active" | "deleting" | "deleted";
+export type DeleteResponseTargetType = "account" | "organization";
+export type DeleteResponseKind = "sent" | "received";
+export type DeleteResponseResourcesItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type DeleteResponseResourcesItemStatus = "active" | "deleting" | "deleted";
+export interface DeleteResponseResourcesItem {
+  /** Share Resource identifier. */
+  id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
+  meta: unknown;
+  /** When the object was last modified. */
+  modified: string;
+  /** Account identifier. */
+  resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
+  resourceId: string;
+  /** Resource Type. */
+  resourceType: DeleteResponseResourcesItemResourceType;
+  /** Resource Version. */
+  resourceVersion: number;
+  /** Resource Status. */
+  status: DeleteResponseResourcesItemStatus;
+}
+export type DeleteResponseResourcesList = Array<DeleteResponseResourcesItem>;
+export type DeleteResponseTagsMap = { [key: string]: string | undefined };
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteResourceSharingResponse {
+  /** Share identifier tag. */
+  id: string;
+  /** Account identifier. */
   accountId: string;
+  /** The display name of an account. */
   accountName: string;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
+  modified: string;
+  /** The name of the share. */
+  name: string;
+  /** Organization identifier. */
+  organizationId: string;
+  status: DeleteResponseStatus;
+  targetType: DeleteResponseTargetType;
   /** The number of recipients in the 'associated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatingRecipientCount?: number | null | undefined;
-  created: string;
   /** The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatingRecipientCount?: number | null | undefined;
-  id: string;
-  kind?: ResourceSharingShareKind | null | undefined;
-  modified: string;
-  name: string;
-  organizationId: string;
+  kind?: DeleteResponseKind | null | undefined;
   /** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-  resources?: DeleteResourceSharingResponseResourcesList | null | undefined;
-  status: ResourceSharingShareStatus;
+  resources?: DeleteResponseResourcesList | null | undefined;
   /** Tags associated with the share. Included in create and update responses when tags are supplied, and in read responses when the `include_tags_from` parameter is set. */
-  tags?: ResourceSharingShareTags | null | undefined;
-  targetType: ResourceSharingShareTargetType;
-}
-export interface GetExcludedRecipientRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** Share identifier tag. */
-  shareId: string;
-  /** Share Excluded Recipient identifier tag. */
-  excludedRecipientId: string;
-}
-export interface GetExcludedRecipientResponse {
-  accountId: string;
-  created: string;
-  id: string;
-  modified: string;
+  tags?: DeleteResponseTagsMap | null | undefined;
 }
 export interface GetRecipientRequest {
   /** Account identifier. */
@@ -381,14 +472,26 @@ export interface GetRecipientRequest {
   /** Include resources in the response. */
   includeResources?: boolean | undefined;
 }
-export type GetRecipientResponseResourcesList = Array<ResourceSharingShareRecipientResourceObject>;
+export type RecipientsGetResponseAssociationStatus =
+  | "associating"
+  | "associated"
+  | "disassociating"
+  | "disassociated";
+export type RecipientsGetResponseResourcesItem = RecipientsCreateResponseResourcesItem;
+export type RecipientsGetResponseResourcesList = Array<RecipientsCreateResponseResourcesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRecipientResponse {
-  accountId: string;
-  associationStatus: ResourceSharingRecipientAssociationStatus;
-  created: string;
+  /** Share Recipient identifier tag. */
   id: string;
+  /** Account identifier. */
+  accountId: string;
+  /** The current state of the recipient relative to the share. The `desired_association_status` (not exposed in the response) tracks the target state set by the API; the background reconciliation workflow drives `current_association_status` toward it. */
+  associationStatus: RecipientsGetResponseAssociationStatus;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
   modified: string;
-  resources?: GetRecipientResponseResourcesList | null | undefined;
+  resources?: RecipientsGetResponseResourcesList | null | undefined;
 }
 export interface GetResourceRequest {
   /** Account identifier. */
@@ -398,78 +501,114 @@ export interface GetResourceRequest {
   /** Share Resource identifier. */
   shareResourceId: string;
 }
+export type ResourcesGetResponseResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ResourcesGetResponseStatus = "active" | "deleting" | "deleted";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetResourceResponse {
-  created: string;
+  /** Share Resource identifier. */
   id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
   meta: unknown;
+  /** When the object was last modified. */
   modified: string;
+  /** Account identifier. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType;
+  /** Resource Type. */
+  resourceType: ResourcesGetResponseResourceType;
+  /** Resource Version. */
   resourceVersion: number;
-  status: ResourceSharingResourceStatus;
+  /** Resource Status. */
+  status: ResourcesGetResponseStatus;
 }
-export type GetResourceSharingRequestIncludeTagsFrom = "api" | "mirror";
+export type GetRequestIncludeTagsFrom = "api" | "mirror";
 export interface GetResourceSharingRequest {
   /** Account identifier. */
   accountId: string;
   /** Share identifier tag. */
   shareId: string;
-  /** Include resources in the response. */
-  includeResources?: boolean | undefined;
   /** Include recipient counts in the response. */
   includeRecipientCounts?: boolean | undefined;
+  /** Include resources in the response. */
+  includeResources?: boolean | undefined;
   /** Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`. */
-  includeTagsFrom?: GetResourceSharingRequestIncludeTagsFrom | (string & {}) | undefined;
+  includeTagsFrom?: GetRequestIncludeTagsFrom | (string & {}) | undefined;
 }
-/** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-export type GetResourceSharingResponseResourcesList = Array<ResourceSharingShareResourceObject>;
+export type GetResponseStatus = "active" | "deleting" | "deleted";
+export type GetResponseTargetType = "account" | "organization";
+export type GetResponseKind = "sent" | "received";
+export type GetResponseResourcesItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type GetResponseResourcesItemStatus = "active" | "deleting" | "deleted";
+export interface GetResponseResourcesItem {
+  /** Share Resource identifier. */
+  id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
+  meta: unknown;
+  /** When the object was last modified. */
+  modified: string;
+  /** Account identifier. */
+  resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
+  resourceId: string;
+  /** Resource Type. */
+  resourceType: GetResponseResourcesItemResourceType;
+  /** Resource Version. */
+  resourceVersion: number;
+  /** Resource Status. */
+  status: GetResponseResourcesItemStatus;
+}
+export type GetResponseResourcesList = Array<GetResponseResourcesItem>;
+export type GetResponseTagsMap = { [key: string]: string | undefined };
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetResourceSharingResponse {
+  /** Share identifier tag. */
+  id: string;
+  /** Account identifier. */
   accountId: string;
+  /** The display name of an account. */
   accountName: string;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
+  modified: string;
+  /** The name of the share. */
+  name: string;
+  /** Organization identifier. */
+  organizationId: string;
+  status: GetResponseStatus;
+  targetType: GetResponseTargetType;
   /** The number of recipients in the 'associated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatingRecipientCount?: number | null | undefined;
-  created: string;
   /** The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatingRecipientCount?: number | null | undefined;
-  id: string;
-  kind?: ResourceSharingShareKind | null | undefined;
-  modified: string;
-  name: string;
-  organizationId: string;
+  kind?: GetResponseKind | null | undefined;
   /** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-  resources?: GetResourceSharingResponseResourcesList | null | undefined;
-  status: ResourceSharingShareStatus;
+  resources?: GetResponseResourcesList | null | undefined;
   /** Tags associated with the share. Included in create and update responses when tags are supplied, and in read responses when the `include_tags_from` parameter is set. */
-  tags?: ResourceSharingShareTags | null | undefined;
-  targetType: ResourceSharingShareTargetType;
-}
-export interface ListExcludedRecipientsRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** Share identifier tag. */
-  shareId: string;
-  /** Page number. Defaults to `1` when omitted. */
-  page?: number | undefined;
-  /** Number of objects to return per page. Defaults to `20` when omitted. */
-  perPage?: number | undefined;
-}
-export interface ResourceSharingShareExcludedRecipientObject {
-  accountId: string;
-  created: string;
-  id: string;
-  modified: string;
-}
-export type ListExcludedRecipientsResponseBodyList =
-  Array<ResourceSharingShareExcludedRecipientObject>;
-export interface ListExcludedRecipientsResponse {
-  result: ListExcludedRecipientsResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
+  tags?: GetResponseTagsMap | null | undefined;
 }
 export interface ListRecipientsRequest {
   /** Account identifier. */
@@ -483,137 +622,208 @@ export interface ListRecipientsRequest {
   /** Number of objects to return per page. Defaults to `20` when omitted. */
   perPage?: number | undefined;
 }
-export type ResourceSharingShareRecipientObjectResourcesList =
-  Array<ResourceSharingShareRecipientResourceObject>;
-/** A recipient of a share. The `association_status` field tracks the lifecycle of the shared resources in the recipient account. All recipients are returned by the list endpoint regardless of status; filter client-side if only active recipients are needed. */
-export interface ResourceSharingShareRecipientObject {
-  accountId: string;
-  associationStatus: ResourceSharingRecipientAssociationStatus;
-  created: string;
+export type RecipientsListResultItemAssociationStatus =
+  | "associating"
+  | "associated"
+  | "disassociating"
+  | "disassociated";
+export type RecipientsListResultItemResourcesItem = RecipientsCreateResponseResourcesItem;
+export type RecipientsListResultItemResourcesList = Array<RecipientsCreateResponseResourcesItem>;
+export interface RecipientsListResultItem {
+  /** Share Recipient identifier tag. */
   id: string;
+  /** Account identifier. */
+  accountId: string;
+  /** The current state of the recipient relative to the share. The `desired_association_status` (not exposed in the response) tracks the target state set by the API; the background reconciliation workflow drives `current_association_status` toward it. */
+  associationStatus: RecipientsListResultItemAssociationStatus;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
   modified: string;
-  resources?: ResourceSharingShareRecipientObjectResourcesList | null | undefined;
+  resources?: RecipientsListResultItemResourcesList | null | undefined;
 }
-export type ListRecipientsResponseBodyList = Array<ResourceSharingShareRecipientObject>;
+export type RecipientsListResultList = Array<RecipientsListResultItem>;
 export interface ListRecipientsResponse {
-  result: ListRecipientsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RecipientsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export type ResourcesListRequestResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ResourcesListRequestStatus = "active" | "deleting" | "deleted";
 export interface ListResourcesRequest {
   /** Account identifier. */
   accountId: string;
   /** Share identifier tag. */
   shareId: string;
-  /** Filter share resources by status. */
-  status?: ResourceSharingResourceStatus | (string & {}) | undefined;
-  /** Filter share resources by resource_type. */
-  resourceType?: ResourceSharingResourceType | (string & {}) | undefined;
   /** Page number. Defaults to `1` when omitted. */
   page?: number | undefined;
   /** Number of objects to return per page. Defaults to `20` when omitted. */
   perPage?: number | undefined;
+  /** Filter share resources by resource_type. */
+  resourceType?: ResourcesListRequestResourceType | (string & {}) | undefined;
+  /** Filter share resources by status. */
+  status?: ResourcesListRequestStatus | (string & {}) | undefined;
 }
-export type ListResourcesResponseBodyList = Array<ResourceSharingShareResourceObject>;
+export type ResourcesListResultItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ResourcesListResultItemStatus = "active" | "deleting" | "deleted";
+export interface ResourcesListResultItem {
+  /** Share Resource identifier. */
+  id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
+  meta: unknown;
+  /** When the object was last modified. */
+  modified: string;
+  /** Account identifier. */
+  resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
+  resourceId: string;
+  /** Resource Type. */
+  resourceType: ResourcesListResultItemResourceType;
+  /** Resource Version. */
+  resourceVersion: number;
+  /** Resource Status. */
+  status: ResourcesListResultItemStatus;
+}
+export type ResourcesListResultList = Array<ResourcesListResultItem>;
 export interface ListResourcesResponse {
-  result: ListResourcesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ResourcesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ListResourceSharingsRequestResourceTypesList = Array<
-  ResourceSharingResourceType | (string & {})
->;
-export type ListResourceSharingsRequestOrder = "name" | "created";
-export type ListResourceSharingsRequestDirection = "asc" | "desc";
-export type ListResourceSharingsRequestIncludeTagsFrom = "api" | "mirror";
-export type ListResourceSharingsRequestTagList = Array<string>;
+export type ListRequestDirection = "asc" | "desc";
+export type ListRequestIncludeTagsFrom = "api" | "mirror";
+export type ListRequestKind = "sent" | "received";
+export type ListRequestOrder = "name" | "created";
+export type ListRequestResourceTypes =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ListRequestResourceTypesList = Array<ListRequestResourceTypes | (string & {})>;
+export type ListRequestStatus = "active" | "deleting" | "deleted";
+export type ListRequestTagList = Array<string>;
+export type ListRequestTargetType = "account" | "organization";
 export interface ListResourceSharingsRequest {
   /** Account identifier. */
   accountId: string;
-  /** Filter shares by status. */
-  status?: ResourceSharingShareStatus | (string & {}) | undefined;
-  /** Filter shares by kind. */
-  kind?: ResourceSharingShareKind | (string & {}) | undefined;
-  /** Filter shares by target_type. */
-  targetType?: ResourceSharingShareTargetType | (string & {}) | undefined;
-  /** Filter share resources by resource_types. */
-  resourceTypes?: ListResourceSharingsRequestResourceTypesList | undefined;
-  /** Order shares by values in the given field. */
-  order?: ListResourceSharingsRequestOrder | (string & {}) | undefined;
   /** Direction to sort objects. */
-  direction?: ListResourceSharingsRequestDirection | (string & {}) | undefined;
+  direction?: ListRequestDirection | (string & {}) | undefined;
+  /** Include recipient counts in the response. */
+  includeRecipientCounts?: boolean | undefined;
+  /** Include resources in the response. */
+  includeResources?: boolean | undefined;
+  /** Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`. */
+  includeTagsFrom?: ListRequestIncludeTagsFrom | (string & {}) | undefined;
+  /** Filter shares by kind. */
+  kind?: ListRequestKind | (string & {}) | undefined;
+  /** Order shares by values in the given field. */
+  order?: ListRequestOrder | (string & {}) | undefined;
   /** Page number. Defaults to `1` when omitted. */
   page?: number | undefined;
   /** Number of objects to return per page. Defaults to `20` when omitted. */
   perPage?: number | undefined;
-  /** Include resources in the response. */
-  includeResources?: boolean | undefined;
-  /** Include recipient counts in the response. */
-  includeRecipientCounts?: boolean | undefined;
-  /** Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`. */
-  includeTagsFrom?: ListResourceSharingsRequestIncludeTagsFrom | (string & {}) | undefined;
+  /** Filter share resources by resource_types. */
+  resourceTypes?: ListRequestResourceTypesList | undefined;
+  /** Filter shares by status. */
+  status?: ListRequestStatus | (string & {}) | undefined;
   /** Filter shares by tag. Each value is either `key=value` (matches shares whose tags contain that key/value pair) or `key` alone (matches shares that have any value for that key). May be repeated; multiple `tag` parameters are ANDed together. Maximum 20 `tag` parameters per request. */
-  tag?: ListResourceSharingsRequestTagList | undefined;
+  tag?: ListRequestTagList | undefined;
+  /** Filter shares by target_type. */
+  targetType?: ListRequestTargetType | (string & {}) | undefined;
 }
-/** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-export type ResourceSharingShareObjectResourcesList = Array<ResourceSharingShareResourceObject>;
-export interface ResourceSharingShareObject {
+export type ListResultItemStatus = "active" | "deleting" | "deleted";
+export type ListResultItemTargetType = "account" | "organization";
+export type ListResultItemKind = "sent" | "received";
+export type ListResultItemResourcesItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ListResultItemResourcesItemStatus = "active" | "deleting" | "deleted";
+export interface ListResultItemResourcesItem {
+  /** Share Resource identifier. */
+  id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
+  meta: unknown;
+  /** When the object was last modified. */
+  modified: string;
+  /** Account identifier. */
+  resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
+  resourceId: string;
+  /** Resource Type. */
+  resourceType: ListResultItemResourcesItemResourceType;
+  /** Resource Version. */
+  resourceVersion: number;
+  /** Resource Status. */
+  status: ListResultItemResourcesItemStatus;
+}
+export type ListResultItemResourcesList = Array<ListResultItemResourcesItem>;
+export type ListResultItemTagsMap = { [key: string]: string | undefined };
+export interface ListResultItem {
+  /** Share identifier tag. */
+  id: string;
+  /** Account identifier. */
   accountId: string;
+  /** The display name of an account. */
   accountName: string;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
+  modified: string;
+  /** The name of the share. */
+  name: string;
+  /** Organization identifier. */
+  organizationId: string;
+  status: ListResultItemStatus;
+  targetType: ListResultItemTargetType;
   /** The number of recipients in the 'associated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatingRecipientCount?: number | null | undefined;
-  created: string;
   /** The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatingRecipientCount?: number | null | undefined;
-  id: string;
-  kind?: ResourceSharingShareKind | null | undefined;
-  modified: string;
-  name: string;
-  organizationId: string;
+  kind?: ListResultItemKind | null | undefined;
   /** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-  resources?: ResourceSharingShareObjectResourcesList | null | undefined;
-  status: ResourceSharingShareStatus;
+  resources?: ListResultItemResourcesList | null | undefined;
   /** Tags associated with the share. Included in create and update responses when tags are supplied, and in read responses when the `include_tags_from` parameter is set. */
-  tags?: ResourceSharingShareTags | null | undefined;
-  targetType: ResourceSharingShareTargetType;
+  tags?: ListResultItemTagsMap | null | undefined;
 }
-export type ListResourceSharingsResponseBodyList = Array<ResourceSharingShareObject>;
+export type ListResultList = Array<ListResultItem>;
 export interface ListResourceSharingsResponse {
-  result: ListResourceSharingsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ResourceSharingUpdateShareExcludedRecipientsRequest =
-  Array<ResourceSharingCreateShareExcludedRecipientRequest>;
-export interface ReplaceExcludedRecipientRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** Share identifier tag. */
-  shareId: string;
-  body: ResourceSharingUpdateShareExcludedRecipientsRequest;
-}
-export interface ReplaceExcludedRecipientResponse {}
-/** Specify the account receiving the share using `recipient_account_id`. The legacy field `account_id` is accepted as a synonym during the deprecation period (see `x-sunset` on that field). */
-export interface ResourceSharingShareRecipientMutationRequest {
-  /** Deprecated alias for `recipient_account_id`. Use `recipient_account_id` instead. The body field collided with the URL path parameter of the same name, which prevented SDK generators from distinguishing the source account (in the URL) from the recipient account (in the body). Both names will continue to be accepted until 2027-05-26 (see `x-sunset`). */
-  accountId?: string | undefined;
-  /** The account that will receive the share. */
-  recipientAccountId?: string | undefined;
-}
-export type ResourceSharingUpdateShareRecipientsRequest =
-  Array<ResourceSharingShareRecipientMutationRequest>;
-export interface ReplaceRecipientRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** Share identifier tag. */
-  shareId: string;
-  body: ResourceSharingUpdateShareRecipientsRequest;
-}
-export interface ReplaceRecipientResponse {}
 export interface UpdateResourceRequest {
   /** Account identifier. */
   accountId: string;
@@ -621,81 +831,126 @@ export interface UpdateResourceRequest {
   shareId: string;
   /** Share Resource identifier. */
   shareResourceId: string;
+  /** Resource Metadata. */
   meta: unknown;
 }
+export type ResourcesUpdateResponseResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type ResourcesUpdateResponseStatus = "active" | "deleting" | "deleted";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateResourceResponse {
-  created: string;
+  /** Share Resource identifier. */
   id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
   meta: unknown;
+  /** When the object was last modified. */
   modified: string;
+  /** Account identifier. */
   resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
   resourceId: string;
-  resourceType: ResourceSharingResourceType;
+  /** Resource Type. */
+  resourceType: ResourcesUpdateResponseResourceType;
+  /** Resource Version. */
   resourceVersion: number;
-  status: ResourceSharingResourceStatus;
+  /** Resource Status. */
+  status: ResourcesUpdateResponseStatus;
 }
+export type UpdateRequestTagsMap = { [key: string]: string | undefined };
 export interface UpdateResourceSharingRequest {
   /** Account identifier. */
   accountId: string;
   /** Share identifier tag. */
   shareId: string;
+  /** The name of the share. */
   name: string;
-  tags?: ResourceSharingShareTags | undefined;
+  /** Tags associated with the share. */
+  tags?: UpdateRequestTagsMap | undefined;
 }
-/** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-export type UpdateResourceSharingResponseResourcesList = Array<ResourceSharingShareResourceObject>;
+export type UpdateResponseStatus = "active" | "deleting" | "deleted";
+export type UpdateResponseTargetType = "account" | "organization";
+export type UpdateResponseKind = "sent" | "received";
+export type UpdateResponseResourcesItemResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+export type UpdateResponseResourcesItemStatus = "active" | "deleting" | "deleted";
+export interface UpdateResponseResourcesItem {
+  /** Share Resource identifier. */
+  id: string;
+  /** When the object was created. */
+  created: string;
+  /** Resource Metadata. */
+  meta: unknown;
+  /** When the object was last modified. */
+  modified: string;
+  /** Account identifier. */
+  resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
+  resourceId: string;
+  /** Resource Type. */
+  resourceType: UpdateResponseResourcesItemResourceType;
+  /** Resource Version. */
+  resourceVersion: number;
+  /** Resource Status. */
+  status: UpdateResponseResourcesItemStatus;
+}
+export type UpdateResponseResourcesList = Array<UpdateResponseResourcesItem>;
+export type UpdateResponseTagsMap = { [key: string]: string | undefined };
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateResourceSharingResponse {
+  /** Share identifier tag. */
+  id: string;
+  /** Account identifier. */
   accountId: string;
+  /** The display name of an account. */
   accountName: string;
+  /** When the object was created. */
+  created: string;
+  /** When the object was last modified. */
+  modified: string;
+  /** The name of the share. */
+  name: string;
+  /** Organization identifier. */
+  organizationId: string;
+  status: UpdateResponseStatus;
+  targetType: UpdateResponseTargetType;
   /** The number of recipients in the 'associated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   associatingRecipientCount?: number | null | undefined;
-  created: string;
   /** The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatedRecipientCount?: number | null | undefined;
   /** The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
   disassociatingRecipientCount?: number | null | undefined;
-  id: string;
-  kind?: ResourceSharingShareKind | null | undefined;
-  modified: string;
-  name: string;
-  organizationId: string;
+  kind?: UpdateResponseKind | null | undefined;
   /** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
-  resources?: UpdateResourceSharingResponseResourcesList | null | undefined;
-  status: ResourceSharingShareStatus;
+  resources?: UpdateResponseResourcesList | null | undefined;
   /** Tags associated with the share. Included in create and update responses when tags are supplied, and in read responses when the `include_tags_from` parameter is set. */
-  tags?: ResourceSharingShareTags | null | undefined;
-  targetType: ResourceSharingShareTargetType;
+  tags?: UpdateResponseTagsMap | null | undefined;
 }
-export type CreateExcludedRecipientError = CloudflareOpError;
-/** Trigger an account exclusion from a share Excludes a single account from an organization-targeted share. The share continues to target the entire organization, but the excluded account is skipped during reconciliation. */
-export const createExcludedRecipient: API.OperationMethod<
-  CreateExcludedRecipientRequest,
-  CreateExcludedRecipientResponse,
-  CreateExcludedRecipientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateExcludedRecipientRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CreateExcludedRecipientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateExcludedRecipient",
-}));
-
 export type CreateRecipientError = ShareNotFound | Forbidden | CloudflareOpError;
-/** Trigger a recipient addition to a share Adds a single recipient to an account-targeted resource share, granting them access to the shared resources. The recipient account must belong to the same organization as the share owner. To replace the entire recipient list in one call, use `PUT /accounts/{account_id}/shares/{share_id}/recipients` instead. */
+/** Adds a single recipient to an account-targeted resource share, granting them access to the shared resources. The recipient account must belong to the same organization as the share owner. To replace the entire recipient list in one call, use `PUT /accounts/{account_id}/shares/{share_id}/recipients` instead. */
 export const createRecipient: API.OperationMethod<
   CreateRecipientRequest,
   CreateRecipientResponse,
   CreateRecipientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateRecipientRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<CreateRecipientResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateRecipientRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<CreateRecipientResponse>,
   errors: [ShareNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -705,15 +960,15 @@ export const createRecipient: API.OperationMethod<
 }));
 
 export type CreateResourceError = ShareNotFound | Forbidden | CloudflareOpError;
-/** Trigger a resource addition to a share Adds a resource to an existing share, making it available to share recipients. */
+/** Adds a resource to an existing share, making it available to share recipients. */
 export const createResource: API.OperationMethod<
   CreateResourceRequest,
   CreateResourceResponse,
   CreateResourceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateResourceRequest>,
-  output: __S(168, __c21, 0) as any as S.Schema<CreateResourceResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateResourceRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<CreateResourceResponse>,
   errors: [ShareNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -723,15 +978,15 @@ export const createResource: API.OperationMethod<
 }));
 
 export type CreateResourceSharingError = Forbidden | CloudflareOpError;
-/** Trigger a share creation Creates a share that makes a resource available to specific accounts in the caller's organization, or to the whole organization. */
+/** Creates a share that makes a resource available to specific accounts in the caller's organization, or to the whole organization. */
 export const createResourceSharing: API.OperationMethod<
   CreateResourceSharingRequest,
   CreateResourceSharingResponse,
   CreateResourceSharingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(180, __c22, 4) as any as S.Schema<CreateResourceSharingRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<CreateResourceSharingResponse>,
+  input: __S(110, __c13, 6) as any as S.Schema<CreateResourceSharingRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<CreateResourceSharingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -740,34 +995,16 @@ export const createResourceSharing: API.OperationMethod<
   span: "CreateResourceSharing",
 }));
 
-export type DeleteExcludedRecipientError = CloudflareOpError;
-/** Trigger an account un-exclusion from a share Removes a single account from a share's excluded-recipient list. The account becomes eligible to receive the share again on the next reconciliation cycle. */
-export const deleteExcludedRecipient: API.OperationMethod<
-  DeleteExcludedRecipientRequest,
-  DeleteExcludedRecipientResponse,
-  DeleteExcludedRecipientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeleteExcludedRecipientRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteExcludedRecipientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteExcludedRecipient",
-}));
-
 export type DeleteRecipientError = ShareRecipientNotFound | Forbidden | CloudflareOpError;
-/** Trigger a recipient removal from a share Performs a **soft delete**: sets the recipient's `desired_association_status` to `disassociated`, which signals the background reconciliation workflow (Temporal) to remove the shared resources from the recipient account. The recipient record remains in the database for audit purposes and is still returned by `GET /accounts/{account_id}/shares/{share_id}/recipients` with its updated status. Resource access is not fully removed until the workflow completes and `current_association_status` transitions to `disassociated`. The recipient record itself is never physically deleted. */
+/** Performs a **soft delete**: sets the recipient's `desired_association_status` to `disassociated`, which signals the background reconciliation workflow (Temporal) to remove the shared resources from the recipient account. The recipient record remains in the database for audit purposes and is still returned by `GET /accounts/{account_id}/shares/{share_id}/recipients` with its updated status. Resource access is not fully removed until the workflow completes and `current_association_status` transitions to `disassociated`. The recipient record itself is never physically deleted. */
 export const deleteRecipient: API.OperationMethod<
   DeleteRecipientRequest,
   DeleteRecipientResponse,
   DeleteRecipientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeleteRecipientRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<DeleteRecipientResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<DeleteRecipientRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<DeleteRecipientResponse>,
   errors: [ShareRecipientNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -777,15 +1014,15 @@ export const deleteRecipient: API.OperationMethod<
 }));
 
 export type DeleteResourceError = ShareResourceNotFound | Forbidden | CloudflareOpError;
-/** Trigger a resource deletion from a share Deletion is not immediate, an updated share resource object with a new status will be returned. */
+/** Deletion is not immediate, an updated share resource object with a new status will be returned. */
 export const deleteResource: API.OperationMethod<
   DeleteResourceRequest,
   DeleteResourceResponse,
   DeleteResourceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteResourceRequest>,
-  output: __S(168, __c21, 0) as any as S.Schema<DeleteResourceResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteResourceRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<DeleteResourceResponse>,
   errors: [ShareResourceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -795,15 +1032,15 @@ export const deleteResource: API.OperationMethod<
 }));
 
 export type DeleteResourceSharingError = ShareNotFound | Forbidden | CloudflareOpError;
-/** Trigger a share deletion Deletion is not immediate, an updated share object with a new status will be returned. */
+/** Deletion is not immediate, an updated share object with a new status will be returned. */
 export const deleteResourceSharing: API.OperationMethod<
   DeleteResourceSharingRequest,
   DeleteResourceSharingResponse,
   DeleteResourceSharingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<DeleteResourceSharingRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<DeleteResourceSharingResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<DeleteResourceSharingRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteResourceSharingResponse>,
   errors: [ShareNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -812,34 +1049,16 @@ export const deleteResourceSharing: API.OperationMethod<
   span: "DeleteResourceSharing",
 }));
 
-export type GetExcludedRecipientError = CloudflareOpError;
-/** Get share excluded recipient by ID Gets a single excluded recipient of a share by its identifier tag. */
-export const getExcludedRecipient: API.OperationMethod<
-  GetExcludedRecipientRequest,
-  GetExcludedRecipientResponse,
-  GetExcludedRecipientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetExcludedRecipientRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<GetExcludedRecipientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetExcludedRecipient",
-}));
-
 export type GetRecipientError = ShareRecipientNotFound | Forbidden | CloudflareOpError;
-/** Get share recipient by ID Get share recipient by ID. */
+/** Get share recipient by ID. */
 export const getRecipient: API.OperationMethod<
   GetRecipientRequest,
   GetRecipientResponse,
   GetRecipientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetRecipientRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<GetRecipientResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetRecipientRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<GetRecipientResponse>,
   errors: [ShareRecipientNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -849,15 +1068,15 @@ export const getRecipient: API.OperationMethod<
 }));
 
 export type GetResourceError = ShareResourceNotFound | Forbidden | CloudflareOpError;
-/** Get share resource by ID Get share resource by ID. */
+/** Get share resource by ID. */
 export const getResource: API.OperationMethod<
   GetResourceRequest,
   GetResourceResponse,
   GetResourceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetResourceRequest>,
-  output: __S(168, __c21, 0) as any as S.Schema<GetResourceResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<GetResourceRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<GetResourceResponse>,
   errors: [ShareResourceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -867,15 +1086,15 @@ export const getResource: API.OperationMethod<
 }));
 
 export type GetResourceSharingError = ShareNotFound | Forbidden | CloudflareOpError;
-/** Get account share by ID Fetches share by ID. */
+/** Fetches share by ID. */
 export const getResourceSharing: API.OperationMethod<
   GetResourceSharingRequest,
   GetResourceSharingResponse,
   GetResourceSharingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetResourceSharingRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<GetResourceSharingResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetResourceSharingRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<GetResourceSharingResponse>,
   errors: [ShareNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -884,47 +1103,18 @@ export const getResourceSharing: API.OperationMethod<
   span: "GetResourceSharing",
 }));
 
-export type ListExcludedRecipientsError = CloudflareOpError;
-/** List share excluded recipients by share ID Lists the accounts excluded from an organization-targeted share. Returns an empty list for account-targeted shares. */
-export const listExcludedRecipients: API.PaginatedOperationMethod<
-  ListExcludedRecipientsRequest,
-  ListExcludedRecipientsResponse,
-  ListExcludedRecipientsError,
-  CloudflareOpContext,
-  ResourceSharingShareExcludedRecipientObject
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListExcludedRecipientsRequest>,
-    output: __S(51, __c6, 3) as any as S.Schema<ListExcludedRecipientsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListExcludedRecipients",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 export type ListRecipientsError = ShareNotFound | Forbidden | CloudflareOpError;
-/** List share recipients by share ID List share recipients by share ID. Returns **all** recipients regardless of their `association_status` (associating, associated, disassociating, disassociated). Callers that want only "active" recipients must filter client-side on the `association_status` field. */
+/** List share recipients by share ID. Returns **all** recipients regardless of their `association_status` (associating, associated, disassociating, disassociated). Callers that want only "active" recipients must filter client-side on the `association_status` field. */
 export const listRecipients: API.PaginatedOperationMethod<
   ListRecipientsRequest,
   ListRecipientsResponse,
   ListRecipientsError,
   CloudflareOpContext,
-  ResourceSharingShareRecipientObject
+  RecipientsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListRecipientsRequest>,
-    output: __S(59, __c7, 3) as any as S.Schema<ListRecipientsResponse>,
+    input: __S(24, __c3, 0) as any as S.Schema<ListRecipientsRequest>,
+    output: __S(27, __c3, 3) as any as S.Schema<ListRecipientsResponse>,
     errors: [ShareNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -943,17 +1133,17 @@ export const listRecipients: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListResourcesError = ShareNotFound | Forbidden | CloudflareOpError;
-/** List share resources by share ID List share resources by share ID. */
+/** List share resources by share ID. */
 export const listResources: API.PaginatedOperationMethod<
   ListResourcesRequest,
   ListResourcesResponse,
   ListResourcesError,
   CloudflareOpContext,
-  ResourceSharingShareResourceObject
+  ResourcesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListResourcesRequest>,
-    output: __S(65, __c8, 1) as any as S.Schema<ListResourcesResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<ListResourcesRequest>,
+    output: __S(33, __c4, 1) as any as S.Schema<ListResourcesResponse>,
     errors: [ShareNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -972,17 +1162,17 @@ export const listResources: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListResourceSharingsError = Forbidden | CloudflareOpError;
-/** List account shares Lists all account shares. */
+/** Lists all account shares. */
 export const listResourceSharings: API.PaginatedOperationMethod<
   ListResourceSharingsRequest,
   ListResourceSharingsResponse,
   ListResourceSharingsError,
   CloudflareOpContext,
-  ResourceSharingShareObject
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(74, __c9, 2) as any as S.Schema<ListResourceSharingsRequest>,
-    output: __S(77, __c9, 5) as any as S.Schema<ListResourceSharingsResponse>,
+    input: __S(42, __c5, 2) as any as S.Schema<ListResourceSharingsRequest>,
+    output: __S(45, __c5, 5) as any as S.Schema<ListResourceSharingsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1000,52 +1190,16 @@ export const listResourceSharings: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ReplaceExcludedRecipientError = CloudflareOpError;
-/** Trigger excluded-account reconciliation on a share Reconciles a share's excluded recipients to match the given list. Only valid for shares with `target_type=organization`. */
-export const replaceExcludedRecipient: API.OperationMethod<
-  ReplaceExcludedRecipientRequest,
-  ReplaceExcludedRecipientResponse,
-  ReplaceExcludedRecipientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ReplaceExcludedRecipientRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ReplaceExcludedRecipientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ReplaceExcludedRecipient",
-}));
-
-export type ReplaceRecipientError = CloudflareOpError;
-/** Trigger recipient reconciliation on a share Replaces the full recipient list for an account-targeted share. The server computes the diff between the current and desired recipients: new accounts are added, accounts no longer in the list are marked for disassociation, and unchanged accounts are left as-is. Returns an error if the share targets an organization (`target_type=organization`) and the list is non-empty; org-targeted shares derive their recipients dynamically from org membership and cannot be modified through this endpoint. */
-export const replaceRecipient: API.OperationMethod<
-  ReplaceRecipientRequest,
-  ReplaceRecipientResponse,
-  ReplaceRecipientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c12, 2) as any as S.Schema<ReplaceRecipientRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ReplaceRecipientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ReplaceRecipient",
-}));
-
 export type UpdateResourceError = ShareResourceNotFound | Forbidden | CloudflareOpError;
-/** Trigger a resource metadata update in a share Updates the resource's `meta`. Only resources with `status=active` can be updated. */
+/** Updates the resource's `meta`. Only resources with `status=active` can be updated. */
 export const updateResource: API.OperationMethod<
   UpdateResourceRequest,
   UpdateResourceResponse,
   UpdateResourceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateResourceRequest>,
-  output: __S(168, __c21, 0) as any as S.Schema<UpdateResourceResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateResourceRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<UpdateResourceResponse>,
   errors: [ShareResourceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1055,15 +1209,15 @@ export const updateResource: API.OperationMethod<
 }));
 
 export type UpdateResourceSharingError = ShareNotFound | Forbidden | CloudflareOpError;
-/** Trigger a share update Updates the share's display name and tags. Omitting `tags` leaves the existing tags unchanged. Recipients and resources are managed via their subresource endpoints. */
+/** Updates the share's display name and tags. Omitting `tags` leaves the existing tags unchanged. Recipients and resources are managed via their subresource endpoints. */
 export const updateResourceSharing: API.OperationMethod<
   UpdateResourceSharingRequest,
   UpdateResourceSharingResponse,
   UpdateResourceSharingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateResourceSharingRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<UpdateResourceSharingResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateResourceSharingRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<UpdateResourceSharingResponse>,
   errors: [ShareNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1074,65 +1228,6 @@ export const updateResourceSharing: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-          shareResourceId: S.String.pipe(T.Label("share_resource_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteResourceRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/shares/{share_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteResourceSharingRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-          excludedRecipientId: S.String.pipe(T.Label("excluded_recipient_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetExcludedRecipientRequest" });
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1153,7 +1248,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetRecipientRequest" });
   }
 }
-function __c4(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1173,15 +1268,15 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetResourceRequest" });
   }
 }
-function __c5(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           shareId: S.String.pipe(T.Label("share_id")),
-          includeResources: S.optional(S.Boolean.pipe(T.Query("include_resources"))),
           includeRecipientCounts: S.optional(S.Boolean.pipe(T.Query("include_recipient_counts"))),
+          includeResources: S.optional(S.Boolean.pipe(T.Query("include_resources"))),
           includeTagsFrom: S.optional(S.String.pipe(T.Query("include_tags_from"))),
         })
           .pipe(
@@ -1191,46 +1286,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetResourceSharingRequest" });
   }
 }
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/shares/{share_id}/excluded-recipients",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListExcludedRecipientsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Body("account_id")),
-          created: S.String,
-          id: S.String,
-          modified: S.String,
-        }),
-      ).annotate({ identifier: "ResourceSharingShareExcludedRecipientObject" });
-    case 2:
-      return S.Array(__S(49, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(50, __c6, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListExcludedRecipientsResponse" });
-  }
-}
-function __c7(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1253,36 +1309,36 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           accountId: S.String.pipe(T.Body("account_id")),
           associationStatus: S.String.pipe(T.Body("association_status")),
           created: S.String,
-          id: S.String,
           modified: S.String,
-          resources: S.optional(S.NullOr(__S(153, __c19, 1))),
+          resources: S.optional(S.NullOr(__S(81, __c10, 1))),
         }),
-      ).annotate({ identifier: "ResourceSharingShareRecipientObject" });
+      ).annotate({ identifier: "RecipientsListResultItem" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(25, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(58, __c7, 2).pipe(T.EnvelopePayload()),
+          result: __S(26, __c3, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRecipientsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           shareId: S.String.pipe(T.Label("share_id")),
-          status: S.optional(S.String.pipe(T.Query())),
-          resourceType: S.optional(S.String.pipe(T.Query("resource_type"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          resourceType: S.optional(S.String.pipe(T.Query("resource_type"))),
+          status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -1296,13 +1352,13 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(185, __c23, 1).pipe(T.EnvelopePayload()),
+          result: __S(113, __c14, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1312,18 +1368,18 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          status: S.optional(S.String.pipe(T.Query())),
-          kind: S.optional(S.String.pipe(T.Query())),
-          targetType: S.optional(S.String.pipe(T.Query("target_type"))),
-          resourceTypes: S.optional(__S(72, __c9, 0).pipe(T.Query("resource_types"))),
-          order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
+          includeRecipientCounts: S.optional(S.Boolean.pipe(T.Query("include_recipient_counts"))),
+          includeResources: S.optional(S.Boolean.pipe(T.Query("include_resources"))),
+          includeTagsFrom: S.optional(S.String.pipe(T.Query("include_tags_from"))),
+          kind: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          includeResources: S.optional(S.Boolean.pipe(T.Query("include_resources"))),
-          includeRecipientCounts: S.optional(S.Boolean.pipe(T.Query("include_recipient_counts"))),
-          includeTagsFrom: S.optional(S.String.pipe(T.Query("include_tags_from"))),
-          tag: S.optional(__S(73, __c9, 1).pipe(T.Query())),
+          resourceTypes: S.optional(__S(40, __c5, 0).pipe(T.Query("resource_types"))),
+          status: S.optional(S.String.pipe(T.Query())),
+          tag: S.optional(__S(41, __c5, 1).pipe(T.Query())),
+          targetType: S.optional(S.String.pipe(T.Query("target_type"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/shares", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1331,101 +1387,44 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           accountId: S.String.pipe(T.Body("account_id")),
           accountName: S.String.pipe(T.Body("account_name")),
+          created: S.String,
+          modified: S.String,
+          name: S.String,
+          organizationId: S.String.pipe(T.Body("organization_id")),
+          status: S.String,
+          targetType: S.String.pipe(T.Body("target_type")),
           associatedRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("associated_recipient_count")),
           ),
           associatingRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("associating_recipient_count")),
           ),
-          created: S.String,
           disassociatedRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("disassociated_recipient_count")),
           ),
           disassociatingRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("disassociating_recipient_count")),
           ),
-          id: S.String,
           kind: S.optional(S.NullOr(S.String)),
-          modified: S.String,
-          name: S.String,
-          organizationId: S.String.pipe(T.Body("organization_id")),
-          resources: S.optional(S.NullOr(__S(185, __c23, 1))),
-          status: S.String,
-          tags: S.optional(S.NullOr(__S(192, __c24, 0))),
-          targetType: S.String.pipe(T.Body("target_type")),
+          resources: S.optional(S.NullOr(__S(113, __c14, 1))),
+          tags: S.optional(S.NullOr(__S(120, __c15, 0))),
         }),
-      ).annotate({ identifier: "ResourceSharingShareObject" });
+      ).annotate({ identifier: "ListResultItem" });
     case 4:
-      return S.Array(__S(75, __c9, 3));
+      return S.Array(__S(43, __c5, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(76, __c9, 4).pipe(T.EnvelopePayload()),
+          result: __S(44, __c5, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourceSharingsResponse" });
   }
 }
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-          body: __S(209, __c26, 1).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/shares/{share_id}/excluded-recipients",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ReplaceExcludedRecipientRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "ReplaceExcludedRecipientResponse",
-      });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
-          recipientAccountId: S.optional(S.String.pipe(T.Body("recipient_account_id"))),
-        }),
-      ).annotate({ identifier: "ResourceSharingShareRecipientMutationRequest" });
-    case 1:
-      return S.Array(__S(96, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-          body: __S(97, __c12, 1).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/shares/{share_id}/recipients",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ReplaceRecipientRequest" });
-  }
-}
-function __c13(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1446,7 +1445,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateResourceRequest" });
   }
 }
-function __c14(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1454,7 +1453,7 @@ function __c14(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           shareId: S.String.pipe(T.Label("share_id")),
           name: S.String,
-          tags: S.optional(__S(192, __c24, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/shares/{share_id}", code: 200 }),
@@ -1463,39 +1462,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateResourceSharingRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/shares/{share_id}/excluded-recipients",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateExcludedRecipientRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Body("account_id")),
-          created: S.String,
-          id: S.String,
-          modified: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateExcludedRecipientResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1515,37 +1482,37 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateRecipientRequest" });
   }
 }
-function __c18(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           accountId: S.String.pipe(T.Body("account_id")),
           associationStatus: S.String.pipe(T.Body("association_status")),
           created: S.String,
-          id: S.String,
           modified: S.String,
-          resources: S.optional(S.NullOr(__S(153, __c19, 1))),
+          resources: S.optional(S.NullOr(__S(81, __c10, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRecipientResponse" });
   }
 }
-function __c19(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           error: S.String,
           resourceId: S.String.pipe(T.Body("resource_id")),
-          resourceVersion: S.NullOr(S.Number).pipe(T.Body("resource_version")),
-          terminal: S.NullOr(S.Boolean),
+          resourceVersion: S.Number.pipe(T.Body("resource_version")),
+          terminal: S.Boolean,
         }),
-      ).annotate({ identifier: "ResourceSharingShareRecipientResourceObject" });
+      ).annotate({ identifier: "RecipientsCreateResponseResourcesItem" });
     case 1:
-      return S.Array(__S(152, __c19, 0));
+      return S.Array(__S(80, __c10, 0));
   }
 }
-function __c20(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1568,13 +1535,13 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateResourceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.String,
           id: S.String,
+          created: S.String,
           meta: S.Unknown,
           modified: S.String,
           resourceAccountId: S.String.pipe(T.Body("resource_account_id")),
@@ -1586,19 +1553,27 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateResourceResponse" });
   }
 }
-function __c22(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+        }),
+      ).annotate({ identifier: "CreateRequestExcludedRecipientsItem" });
+    case 1:
+      return S.Array(__S(104, __c13, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(S.String.pipe(T.Body("account_id"))),
           organizationId: S.optional(S.String.pipe(T.Body("organization_id"))),
           recipientAccountId: S.optional(S.String.pipe(T.Body("recipient_account_id"))),
         }),
-      ).annotate({ identifier: "ResourceSharingCreateShareRecipientRequest" });
-    case 1:
-      return S.Array(__S(176, __c22, 0));
-    case 2:
+      ).annotate({ identifier: "CreateRequestRecipientsItem" });
+    case 3:
+      return S.Array(__S(106, __c13, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           meta: S.Unknown,
@@ -1606,31 +1581,31 @@ function __c22(j: number): any {
           resourceId: S.String.pipe(T.Body("resource_id")),
           resourceType: S.String.pipe(T.Body("resource_type")),
         }),
-      ).annotate({ identifier: "ResourceSharingCreateShareResourceRequest" });
-    case 3:
-      return S.Array(__S(178, __c22, 2));
-    case 4:
+      ).annotate({ identifier: "CreateRequestResourcesItem" });
+    case 5:
+      return S.Array(__S(108, __c13, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          excludedRecipients: S.optional(__S(209, __c26, 1).pipe(T.Body("excluded_recipients"))),
           name: S.String,
-          recipients: S.optional(__S(177, __c22, 1)),
-          resources: S.optional(__S(179, __c22, 3)),
-          tags: S.optional(__S(192, __c24, 0)),
+          excludedRecipients: S.optional(__S(105, __c13, 1).pipe(T.Body("excluded_recipients"))),
+          recipients: S.optional(__S(107, __c13, 3)),
+          resources: S.optional(__S(109, __c13, 5)),
+          tags: S.optional(__S(120, __c15, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/shares", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateResourceSharingRequest" });
   }
 }
-function __c23(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.String,
           id: S.String,
+          created: S.String,
           meta: S.Unknown,
           modified: S.String,
           resourceAccountId: S.String.pipe(T.Body("resource_account_id")),
@@ -1639,83 +1614,51 @@ function __c23(j: number): any {
           resourceVersion: S.Number.pipe(T.Body("resource_version")),
           status: S.String,
         }),
-      ).annotate({ identifier: "ResourceSharingShareResourceObject" });
+      ).annotate({ identifier: "CreateResponseResourcesItem" });
     case 1:
-      return S.Array(__S(184, __c23, 0));
+      return S.Array(__S(112, __c14, 0));
   }
 }
-function __c24(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c25(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           accountId: S.String.pipe(T.Body("account_id")),
           accountName: S.String.pipe(T.Body("account_name")),
+          created: S.String,
+          modified: S.String,
+          name: S.String,
+          organizationId: S.String.pipe(T.Body("organization_id")),
+          status: S.String,
+          targetType: S.String.pipe(T.Body("target_type")),
           associatedRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("associated_recipient_count")),
           ),
           associatingRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("associating_recipient_count")),
           ),
-          created: S.String,
           disassociatedRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("disassociated_recipient_count")),
           ),
           disassociatingRecipientCount: S.optional(
             S.NullOr(S.Number).pipe(T.Body("disassociating_recipient_count")),
           ),
-          id: S.String,
           kind: S.optional(S.NullOr(S.String)),
-          modified: S.String,
-          name: S.String,
-          organizationId: S.String.pipe(T.Body("organization_id")),
-          resources: S.optional(S.NullOr(__S(185, __c23, 1))),
-          status: S.String,
-          tags: S.optional(S.NullOr(__S(192, __c24, 0))),
-          targetType: S.String.pipe(T.Body("target_type")),
+          resources: S.optional(S.NullOr(__S(113, __c14, 1))),
+          tags: S.optional(S.NullOr(__S(120, __c15, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateResourceSharingResponse" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Body("account_id")),
-        }),
-      ).annotate({ identifier: "ResourceSharingCreateShareExcludedRecipientRequest" });
-    case 1:
-      return S.Array(__S(208, __c26, 0));
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          shareId: S.String.pipe(T.Label("share_id")),
-          excludedRecipientId: S.String.pipe(T.Label("excluded_recipient_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteExcludedRecipientRequest" });
-  }
-}
-function __c28(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1733,6 +1676,45 @@ function __c28(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRecipientRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          shareId: S.String.pipe(T.Label("share_id")),
+          shareResourceId: S.String.pipe(T.Label("share_resource_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteResourceRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          shareId: S.String.pipe(T.Label("share_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/shares/{share_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteResourceSharingRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

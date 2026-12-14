@@ -112,24 +112,39 @@ export class CertificateNotFound
 export interface CreateMtlsCertificateRequest {
   /** Identifier. */
   accountId: string;
+  /** Indicates whether the certificate is a CA or leaf certificate. */
   ca: boolean;
+  /** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. */
   certificates: string;
+  /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | undefined;
+  /** The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page. */
   privateKey?: string | Redacted.Redacted<string> | undefined;
 }
-/** The type of the certificate, indicating how it was created and who manages it. */
-export type TlsCertificatesAndHostnamesType3 = "custom" | "gateway_managed" | "access_managed";
+export type CreateResponseType = "custom" | "gateway_managed" | "access_managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateMtlsCertificateResponse {
-  ca?: boolean | null | undefined;
-  certificates?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+  /** Certificate identifier tag. */
   id?: string | null | undefined;
+  /** Indicates whether the certificate is a CA or leaf certificate. */
+  ca?: boolean | null | undefined;
+  /** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. */
+  certificates?: string | null | undefined;
+  /** When the certificate expires. */
+  expiresOn?: string | null | undefined;
+  /** The certificate authority that issued the certificate. */
   issuer?: string | null | undefined;
+  /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | null | undefined;
+  /** The certificate serial number. */
   serialNumber?: string | null | undefined;
+  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  type?: TlsCertificatesAndHostnamesType3 | null | undefined;
+  /** The type of the certificate, indicating how it was created and who manages it. */
+  type?: CreateResponseType | null | undefined;
+  /** This is the time the certificate was updated. */
   updatedAt?: string | null | undefined;
+  /** This is the time the certificate was uploaded. */
   uploadedOn?: string | null | undefined;
 }
 export interface DeleteMtlsCertificateRequest {
@@ -138,16 +153,28 @@ export interface DeleteMtlsCertificateRequest {
   /** Certificate identifier tag. */
   mtlsCertificateId: string;
 }
+export type DeleteResponseType = "custom" | "gateway_managed" | "access_managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteMtlsCertificateResponse {
-  ca?: boolean | null | undefined;
-  certificates?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+  /** Certificate identifier tag. */
   id?: string | null | undefined;
+  /** Indicates whether the certificate is a CA or leaf certificate. */
+  ca?: boolean | null | undefined;
+  /** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. */
+  certificates?: string | null | undefined;
+  /** When the certificate expires. */
+  expiresOn?: string | null | undefined;
+  /** The certificate authority that issued the certificate. */
   issuer?: string | null | undefined;
+  /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | null | undefined;
+  /** The certificate serial number. */
   serialNumber?: string | null | undefined;
+  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  type?: TlsCertificatesAndHostnamesType3 | null | undefined;
+  /** The type of the certificate, indicating how it was created and who manages it. */
+  type?: DeleteResponseType | null | undefined;
+  /** This is the time the certificate was uploaded. */
   uploadedOn?: string | null | undefined;
 }
 export interface GetAssociationRequest {
@@ -156,13 +183,16 @@ export interface GetAssociationRequest {
   /** Certificate identifier tag. */
   mtlsCertificateId: string;
 }
-export interface TlsCertificatesAndHostnamesAssociationObject {
+export interface AssociationsGetResultItem {
+  /** The service using the certificate. */
   service?: string | null | undefined;
+  /** Certificate deployment status for the given service. */
   status?: string | null | undefined;
 }
-export type GetAssociationResponseBodyList = Array<TlsCertificatesAndHostnamesAssociationObject>;
+export type AssociationsGetResultList = Array<AssociationsGetResultItem>;
 export interface GetAssociationResponse {
-  result: GetAssociationResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AssociationsGetResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -172,57 +202,78 @@ export interface GetMtlsCertificateRequest {
   /** Certificate identifier tag. */
   mtlsCertificateId: string;
 }
+export type GetResponseType = "custom" | "gateway_managed" | "access_managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetMtlsCertificateResponse {
-  ca?: boolean | null | undefined;
-  certificates?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+  /** Certificate identifier tag. */
   id?: string | null | undefined;
+  /** Indicates whether the certificate is a CA or leaf certificate. */
+  ca?: boolean | null | undefined;
+  /** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. */
+  certificates?: string | null | undefined;
+  /** When the certificate expires. */
+  expiresOn?: string | null | undefined;
+  /** The certificate authority that issued the certificate. */
   issuer?: string | null | undefined;
+  /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | null | undefined;
+  /** The certificate serial number. */
   serialNumber?: string | null | undefined;
+  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  type?: TlsCertificatesAndHostnamesType3 | null | undefined;
+  /** The type of the certificate, indicating how it was created and who manages it. */
+  type?: GetResponseType | null | undefined;
+  /** This is the time the certificate was uploaded. */
   uploadedOn?: string | null | undefined;
 }
-export type ListMtlsCertificatesRequestTypeItem = "custom" | "gateway_managed" | "access_managed";
-export type ListMtlsCertificatesRequestTypeList = Array<
-  ListMtlsCertificatesRequestTypeItem | (string & {})
->;
+export type ListRequestType = "custom" | "gateway_managed" | "access_managed";
+export type ListRequestTypeList = Array<ListRequestType | (string & {})>;
 export interface ListMtlsCertificatesRequest {
   /** Identifier. */
   accountId: string;
-  /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
-  page?: number | undefined;
-  /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
-  perPage?: number | undefined;
   /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
   limit?: number | undefined;
   /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
   offset?: number | undefined;
+  /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
+  page?: number | undefined;
+  /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
+  perPage?: number | undefined;
   /** Filters results by certificate type. Multiple types can be comma-separated. */
-  type?: ListMtlsCertificatesRequestTypeList | undefined;
+  type?: ListRequestTypeList | undefined;
 }
-export interface TlsCertificatesAndHostnamesCertificateObject3 {
-  ca?: boolean | null | undefined;
-  certificates?: string | null | undefined;
-  expiresOn?: string | null | undefined;
+export type ListResultItemType = "custom" | "gateway_managed" | "access_managed";
+export interface ListResultItem {
+  /** Certificate identifier tag. */
   id?: string | null | undefined;
+  /** Indicates whether the certificate is a CA or leaf certificate. */
+  ca?: boolean | null | undefined;
+  /** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. */
+  certificates?: string | null | undefined;
+  /** When the certificate expires. */
+  expiresOn?: string | null | undefined;
+  /** The certificate authority that issued the certificate. */
   issuer?: string | null | undefined;
+  /** Optional unique name for the certificate. Only used for human readability. */
   name?: string | null | undefined;
+  /** The certificate serial number. */
   serialNumber?: string | null | undefined;
+  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  type?: TlsCertificatesAndHostnamesType3 | null | undefined;
+  /** The type of the certificate, indicating how it was created and who manages it. */
+  type?: ListResultItemType | null | undefined;
+  /** This is the time the certificate was uploaded. */
   uploadedOn?: string | null | undefined;
 }
-export type ListMtlsCertificatesResponseBodyList =
-  Array<TlsCertificatesAndHostnamesCertificateObject3>;
+export type ListResultList = Array<ListResultItem>;
 export interface ListMtlsCertificatesResponse {
-  result: ListMtlsCertificatesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type CreateMtlsCertificateError = CertificateAlreadyExists | CloudflareOpError;
-/** Upload mTLS certificate Upload a certificate that you want to use with mTLS-enabled Cloudflare services, such as Bring Your Own CA (BYO-CA) for mTLS. To create certificates issued by the Cloudflare managed CA, use the [Create Client Certificate endpoint](/api/resources/client_certificates/methods/create/). */
+/** Upload a certificate that you want to use with mTLS-enabled Cloudflare services, such as Bring Your Own CA (BYO-CA) for mTLS. To create certificates issued by the Cloudflare managed CA, use the [Create Client Certificate endpoint](https://developers.cloudflare.com/api/resources/client_certificates/methods/create/). */
 export const createMtlsCertificate: API.OperationMethod<
   CreateMtlsCertificateRequest,
   CreateMtlsCertificateResponse,
@@ -244,7 +295,7 @@ export type DeleteMtlsCertificateError =
   | CertificateAlreadyDeleted
   | CertificateInUse
   | CloudflareOpError;
-/** Delete mTLS certificate Deletes the mTLS certificate unless the certificate is in use by one or more Cloudflare services. */
+/** Deletes the mTLS certificate unless the certificate is in use by one or more Cloudflare services. */
 export const deleteMtlsCertificate: API.OperationMethod<
   DeleteMtlsCertificateRequest,
   DeleteMtlsCertificateResponse,
@@ -262,13 +313,13 @@ export const deleteMtlsCertificate: API.OperationMethod<
 }));
 
 export type GetAssociationError = CloudflareOpError;
-/** List mTLS certificate associations Lists all active associations between the certificate and Cloudflare services. */
+/** Lists all active associations between the certificate and Cloudflare services. */
 export const getAssociation: API.PaginatedOperationMethod<
   GetAssociationRequest,
   GetAssociationResponse,
   GetAssociationError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesAssociationObject
+  AssociationsGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(24, __c3, 0) as any as S.Schema<GetAssociationRequest>,
@@ -285,7 +336,7 @@ export const getAssociation: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetMtlsCertificateError = CertificateNotFound | CloudflareOpError;
-/** Get mTLS certificate Fetches a single mTLS certificate uploaded to your account. To get a certificate issued by the Cloudflare managed CA, use the [Client Certificate Details endpoint](/api/resources/client_certificates/methods/get/). */
+/** Fetches a single mTLS certificate uploaded to your account. To get a certificate issued by the Cloudflare managed CA, use the [Client Certificate Details endpoint](https://developers.cloudflare.com/api/resources/client_certificates/methods/get/). */
 export const getMtlsCertificate: API.OperationMethod<
   GetMtlsCertificateRequest,
   GetMtlsCertificateResponse,
@@ -303,13 +354,13 @@ export const getMtlsCertificate: API.OperationMethod<
 }));
 
 export type ListMtlsCertificatesError = CloudflareOpError;
-/** List mTLS certificates Lists all mTLS certificates uploaded to your account, such as Bring Your Own CA (BYO-CA) for mTLS. To list certificates issued by the Cloudflare managed CA, use the [List Client Certificates endpoint](/api/resources/client_certificates/methods/list/). */
+/** Lists all mTLS certificates uploaded to your account, such as Bring Your Own CA (BYO-CA) for mTLS. To list certificates issued by the Cloudflare managed CA, use the [List Client Certificates endpoint](https://developers.cloudflare.com/api/resources/client_certificates/methods/list/). */
 export const listMtlsCertificates: API.PaginatedOperationMethod<
   ListMtlsCertificatesRequest,
   ListMtlsCertificatesResponse,
   ListMtlsCertificatesError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesCertificateObject3
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(41, __c5, 1) as any as S.Schema<ListMtlsCertificatesRequest>,
@@ -345,10 +396,10 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           ca: S.optional(S.NullOr(S.Boolean)),
           certificates: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          id: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
@@ -384,10 +435,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           ca: S.optional(S.NullOr(S.Boolean)),
           certificates: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          id: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
@@ -421,7 +472,7 @@ function __c3(j: number): any {
           service: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesAssociationObject" });
+      ).annotate({ identifier: "AssociationsGetResultItem" });
     case 2:
       return S.Array(__S(25, __c3, 1));
     case 3:
@@ -460,10 +511,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           type: S.optional(__S(40, __c5, 0).pipe(T.Query())),
         })
           .pipe(
@@ -474,10 +525,10 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           ca: S.optional(S.NullOr(S.Boolean)),
           certificates: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          id: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
@@ -485,7 +536,7 @@ function __c5(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCertificateObject3" });
+      ).annotate({ identifier: "ListResultItem" });
     case 3:
       return S.Array(__S(42, __c5, 2));
     case 4:

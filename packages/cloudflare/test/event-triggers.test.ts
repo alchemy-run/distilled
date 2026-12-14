@@ -43,7 +43,7 @@ describe("Worker event triggers", () => {
         triggers: [
           {
             type: "cf.artifacts.repo.pushed",
-            filter: { namespace: "ns", repo_name: "repo" },
+            filter: { namespace: "ns", repoName: "repo" },
             targets: [{ workflowName: "ci", scriptName: "ci-worker" }],
           },
         ],
@@ -59,7 +59,7 @@ describe("Worker event triggers", () => {
         body: [
           {
             type: "cf.artifacts.repo.pushed",
-            filter: { namespace: "ns", repo_name: "repo" },
+            filter: { namespace: "ns", repoName: "repo" },
             targets: [{ type: "workflow", workflowName: "ci", scriptName: "ci-worker" }],
           },
         ],

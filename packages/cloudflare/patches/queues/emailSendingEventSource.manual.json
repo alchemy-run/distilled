@@ -45,7 +45,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
+      "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateRequestSource/members/MqEventSourceEmailSending",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsCreateRequestSourceMqEventSourceEmailSending"
       }
@@ -94,7 +94,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
+      "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateResponseSource/members/MqEventSourceEmailSending",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsCreateResponseSourceMqEventSourceEmailSending"
       }
@@ -143,7 +143,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
+      "path": "/shapes/com.cloudflare.queues#SubscriptionsDeleteResponseSource/members/MqEventSourceEmailSending",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsDeleteResponseSourceMqEventSourceEmailSending"
       }
@@ -192,7 +192,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
+      "path": "/shapes/com.cloudflare.queues#SubscriptionsGetResponseSource/members/MqEventSourceEmailSending",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsGetResponseSourceMqEventSourceEmailSending"
       }
@@ -241,7 +241,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
+      "path": "/shapes/com.cloudflare.queues#SubscriptionsListResultItemSource/members/MqEventSourceEmailSending",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsListResultItemSourceMqEventSourceEmailSending"
       }
@@ -290,7 +290,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
+      "path": "/shapes/com.cloudflare.queues#SubscriptionsUpdateResponseSource/members/MqEventSourceEmailSending",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsUpdateResponseSourceMqEventSourceEmailSending"
       }

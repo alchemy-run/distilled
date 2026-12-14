@@ -2,9 +2,24 @@
   "description": "Align zones#HoldsEdit with distilled cloudflare/zones patchHold",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zones#HoldsEdit",
+      "path": "/shapes/com.cloudflare.zones#PatchHold"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zones#HoldsEditRequest",
+      "path": "/shapes/com.cloudflare.zones#PatchHoldRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zones#PatchHold/input/target",
       "value": "com.cloudflare.zones#PatchHoldRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zones#HoldsEditResponse",
+      "path": "/shapes/com.cloudflare.zones#PatchHoldResponse"
     },
     {
       "op": "replace",

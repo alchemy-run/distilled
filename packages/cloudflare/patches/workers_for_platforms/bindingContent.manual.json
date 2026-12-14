@@ -1,14 +1,14 @@
 {
-  "description": "A json binding's json and a service binding's props (read by the bound entrypoint as ctx.props, https://developers.cloudflare.com/workers/runtime-apis/context/#props) are the caller's own JSON, which the Worker reads back unchanged. An empty keyDictionary keeps their keys as written instead of renaming them through the fallback dictionary, on requests and responses. openapi.json omits props on service bindings (workers_binding_kind_service); Wrangler sends it (packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts) and modeling it keeps the response decoder from dropping it. openapi.json shares one workers_binding_kind_json / workers_binding_kind_service schema across every bindings list, so one shape each changes. Upload metadata shapes (putScript, putDispatchNamespaceScript, createScriptEdgePreview) carry the same marks in their own manual patches. Script settings `bindings` is `allOf: [workers_bindings, array of workers_binding_item]` in openapi.json, two spellings of the same list, which the converter cannot merge and leaves an untyped Document that renamed json content on decode; it now targets the bindings list.",
+  "description": "A json binding's json and a service binding's props (read by the bound entrypoint as ctx.props, https://developers.cloudflare.com/workers/runtime-apis/context/#props) are the caller's own JSON, which the Worker reads back unchanged. An empty keyDictionary keeps their keys as written instead of renaming them through the fallback dictionary, on requests and responses. The docs omit props on service bindings; Wrangler sends it (packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts) and modeling it keeps the response decoder from dropping it. Upload metadata shapes (putScript, putDispatchNamespaceScript, createScriptEdgePreview) carry the same marks in their own manual patches.",
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#WorkersBindingKindJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsBindingsGetResultItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#WorkersBindingKindService/members/props",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsBindingsGetResultItemService/members/props",
       "value": {
         "target": "smithy.api#Document",
         "traits": {
@@ -18,19 +18,52 @@
       }
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptSettingResponse/members/bindings/target",
-      "value": "com.cloudflare.workers_for_platforms#WorkersBindingsOutput"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsSettingsGetResponseBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
+      "value": {}
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#PatchDispatchNamespaceScriptSettingResponse/members/bindings/target",
-      "value": "com.cloudflare.workers_for_platforms#WorkersBindingsOutput"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsSettingsGetResponseBindingsItemService/members/props",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
+          "com.cloudflare.protocols#keyDictionary": {}
+        }
+      }
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#WorkersNamespaceScriptAndVersionSettingsItemInput/members/bindings/target",
-      "value": "com.cloudflare.workers_for_platforms#WorkersBindings"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsSettingsEditRequestSettingsBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsSettingsEditRequestSettingsBindingsItemService/members/props",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
+          "com.cloudflare.protocols#keyDictionary": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsSettingsEditResponseBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsSettingsEditResponseBindingsItemService/members/props",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
+          "com.cloudflare.protocols#keyDictionary": {}
+        }
+      }
     }
   ]
 }

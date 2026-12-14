@@ -6,9 +6,7 @@
       "path": "/shapes/com.cloudflare.ai#ModelsListResultList",
       "value": {
         "type": "list",
-        "member": {
-          "target": "smithy.api#Document"
-        }
+        "member": { "target": "smithy.api#Document" }
       }
     },
     {
@@ -21,6 +19,10 @@
           "smithy.api#documentation": "The unwrapped `result` payload of the v4 response envelope."
         }
       }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.ai#ListModelsResponse/traits/smithy.api#documentation"
     }
   ]
 }

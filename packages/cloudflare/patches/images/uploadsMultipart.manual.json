@@ -1,0 +1,15 @@
+{
+  "description": "Send createV1 and createV2DirectUpload as multipart/form-data. Measured: createV2DirectUpload sent as JSON answers 400 code 5415 \"Must be uploaded as a form, not as raw image data. Please use multipart/form-data format\"; Cloudflare's docs describe both uploads as a multipart/form-data POST.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#CreateV1/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#CreateV2DirectUpload/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    }
+  ]
+}

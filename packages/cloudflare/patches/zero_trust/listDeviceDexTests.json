@@ -2,9 +2,24 @@
   "description": "Align zero_trust#DevicesDexTestsList with distilled cloudflare/zero-trust listDeviceDexTests",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesDexTestsList",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDeviceDexTests"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesDexTestsListRequest",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDeviceDexTestsRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ListDeviceDexTests/input/target",
       "value": "com.cloudflare.zero_trust#ListDeviceDexTestsRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesDexTestsListResponse",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDeviceDexTestsResponse"
     },
     {
       "op": "replace",

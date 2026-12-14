@@ -127,7 +127,9 @@ export interface CreateDetectionRequest {
   /** Defines the ruleset expression to use in matching the username in a request. */
   username?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateDetectionResponse {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
@@ -140,6 +142,7 @@ export interface CreateLeakedCredentialCheckRequest {
   /** Determines whether or not Leaked Credential Checks are enabled. */
   enabled?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateLeakedCredentialCheckResponse {
   /** Determines whether or not Leaked Credential Checks are enabled. */
   enabled?: boolean | null | undefined;
@@ -150,16 +153,16 @@ export interface DeleteDetectionRequest {
   /** Defines the unique ID for this custom detection. */
   detectionId: string;
 }
-export type DeleteDetectionResponseBodyCase1List = Array<unknown>;
-export type DeleteDetectionResponseBody = unknown | DeleteDetectionResponseBodyCase1List | string;
-export type DeleteDetectionResponse = DeleteDetectionResponseBody;
+export type DeleteDetectionResponse = unknown;
 export interface GetDetectionRequest {
   /** Defines an identifier. */
   zoneId: string;
   /** Defines the unique ID for this custom detection. */
   detectionId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDetectionResponse {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
@@ -170,6 +173,7 @@ export interface GetLeakedCredentialCheckRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetLeakedCredentialCheckResponse {
   /** Determines whether or not Leaked Credential Checks are enabled. */
   enabled?: boolean | null | undefined;
@@ -178,17 +182,18 @@ export interface ListDetectionsRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
-/** Defines a custom set of username/password expressions to match Leaked Credential Checks on. */
-export interface WadPublicCustomDetection {
+export interface DetectionsListResultItem {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
   /** Defines the ruleset expression to use in matching the username in a request. */
   username?: string | null | undefined;
 }
-export type ListDetectionsResponseBodyList = Array<WadPublicCustomDetection>;
+export type DetectionsListResultList = Array<DetectionsListResultItem>;
 export interface ListDetectionsResponse {
-  result: ListDetectionsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: DetectionsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -202,7 +207,9 @@ export interface UpdateDetectionRequest {
   /** Defines the ruleset expression to use in matching the username in a request. */
   username?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateDetectionResponse {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
@@ -215,7 +222,7 @@ export type CreateDetectionError =
   | Forbidden
   | DetectionAlreadyExists
   | CloudflareOpError;
-/** Create a custom detection location for a zone. Create a detection location for credentials that the default scan locations do not cover, using Rules language expressions such as `lookup_json_string(http.request.body.raw, "user")`. Only the username expression is required, and Leaked Credential Checks must be enabled on the zone. */
+/** Create a detection location for credentials that the default scan locations do not cover, using Rules language expressions such as `lookup_json_string(http.request.body.raw, "user")`. Only the username expression is required, and Leaked Credential Checks must be enabled on the zone. */
 export const createDetection: API.OperationMethod<
   CreateDetectionRequest,
   CreateDetectionResponse,
@@ -238,7 +245,7 @@ export const createDetection: API.OperationMethod<
 }));
 
 export type CreateLeakedCredentialCheckError = Forbidden | CloudflareOpError;
-/** Update the Leaked Credential Checks status for a zone. Update the Leaked Credential Checks status for the zone, enabling or disabling the detection. While enabled, the detection populates the `cf.waf.credential_check.*` fields, which you can reference in custom rules and rate limiting rules to challenge or block requests carrying compromised credentials. */
+/** Update the Leaked Credential Checks status for the zone, enabling or disabling the detection. While enabled, the detection populates the `cf.waf.credential_check.*` fields, which you can reference in custom rules and rate limiting rules to challenge or block requests carrying compromised credentials. */
 export const createLeakedCredentialCheck: API.OperationMethod<
   CreateLeakedCredentialCheckRequest,
   CreateLeakedCredentialCheckResponse,
@@ -260,7 +267,7 @@ export type DeleteDetectionError =
   | LeakedCredentialChecksDisabled
   | Forbidden
   | CloudflareOpError;
-/** Delete a custom detection location from a zone. Delete a user-defined detection location, identified by its detection ID. Incoming requests are then scanned using only the default scan locations and the detection locations that remain. */
+/** Delete a user-defined detection location, identified by its detection ID. Incoming requests are then scanned using only the default scan locations and the detection locations that remain. */
 export const deleteDetection: API.OperationMethod<
   DeleteDetectionRequest,
   DeleteDetectionResponse,
@@ -268,7 +275,7 @@ export const deleteDetection: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<DeleteDetectionRequest>,
-  output: __S(27, __c6, 3) as any as S.Schema<DeleteDetectionResponse>,
+  output: __S(25, __c6, 1) as any as S.Schema<DeleteDetectionResponse>,
   errors: [DetectionNotFound, LeakedCredentialChecksDisabled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -282,7 +289,7 @@ export type GetDetectionError =
   | LeakedCredentialChecksDisabled
   | Forbidden
   | CloudflareOpError;
-/** Get a custom detection location of a zone. Get the username and password expressions of a single user-defined detection location, identified by its detection ID. */
+/** Get the username and password expressions of a single user-defined detection location, identified by its detection ID. */
 export const getDetection: API.OperationMethod<
   GetDetectionRequest,
   GetDetectionResponse,
@@ -300,7 +307,7 @@ export const getDetection: API.OperationMethod<
 }));
 
 export type GetLeakedCredentialCheckError = Forbidden | CloudflareOpError;
-/** Get the Leaked Credential Checks status for a zone. Get the current Leaked Credential Checks status for the zone. While enabled, Cloudflare scans incoming requests for usernames and passwords that were exposed in known data breaches. */
+/** Get the current Leaked Credential Checks status for the zone. While enabled, Cloudflare scans incoming requests for usernames and passwords that were exposed in known data breaches. */
 export const getLeakedCredentialCheck: API.OperationMethod<
   GetLeakedCredentialCheckRequest,
   GetLeakedCredentialCheckResponse,
@@ -318,13 +325,13 @@ export const getLeakedCredentialCheck: API.OperationMethod<
 }));
 
 export type ListDetectionsError = LeakedCredentialChecksDisabled | Forbidden | CloudflareOpError;
-/** List the custom detection locations of a zone. List the user-defined detection locations configured for Leaked Credential Checks, each with its own identifier. A custom detection location tells the WAF where to find the username and password in requests to your application. */
+/** List the user-defined detection locations configured for Leaked Credential Checks, each with its own identifier. A custom detection location tells the WAF where to find the username and password in requests to your application. */
 export const listDetections: API.PaginatedOperationMethod<
   ListDetectionsRequest,
   ListDetectionsResponse,
   ListDetectionsError,
   CloudflareOpContext,
-  WadPublicCustomDetection
+  DetectionsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListDetectionsRequest>,
@@ -346,7 +353,7 @@ export type UpdateDetectionError =
   | Forbidden
   | DetectionAlreadyExists
   | CloudflareOpError;
-/** Update a custom detection location of a zone. Update the username and password expressions of an existing detection location, identified by its detection ID. Both expressions are overwritten, so omitting the password expression clears it. */
+/** Update the username and password expressions of an existing detection location, identified by its detection ID. Both expressions are overwritten, so omitting the password expression clears it. */
 export const updateDetection: API.OperationMethod<
   UpdateDetectionRequest,
   UpdateDetectionResponse,
@@ -477,11 +484,7 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "DeleteDetectionRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.Union([S.Unknown, __S(25, __c6, 1), S.String]);
-    case 3:
-      return S.suspend(() => __S(26, __c6, 2).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => S.Unknown.pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "DeleteDetectionResponse",
       });
   }

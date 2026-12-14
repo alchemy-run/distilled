@@ -2,9 +2,24 @@
   "description": "Align r2#BucketsObjectsList with distilled cloudflare/r2 listBucketObjects, and type the missing-bucket rejection",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#BucketsObjectsList",
+      "path": "/shapes/com.cloudflare.r2#ListBucketObjects"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#BucketsObjectsListRequest",
+      "path": "/shapes/com.cloudflare.r2#ListBucketObjectsRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.r2#ListBucketObjects/input/target",
       "value": "com.cloudflare.r2#ListBucketObjectsRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#BucketsObjectsListResponse",
+      "path": "/shapes/com.cloudflare.r2#ListBucketObjectsResponse"
     },
     {
       "op": "replace",
@@ -33,7 +48,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.r2#ListBucketObjectsRequest/members/cfR2Jurisdiction",
+      "from": "/shapes/com.cloudflare.r2#ListBucketObjectsRequest/members/cf_r2_jurisdiction",
       "path": "/shapes/com.cloudflare.r2#ListBucketObjectsRequest/members/jurisdiction"
     }
   ]

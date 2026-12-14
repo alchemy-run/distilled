@@ -2,9 +2,24 @@
   "description": "Align workers#ScriptsVersionsList with distilled cloudflare/workers listScriptVersions",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#ScriptsVersionsList",
+      "path": "/shapes/com.cloudflare.workers#ListScriptVersions"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#ScriptsVersionsListRequest",
+      "path": "/shapes/com.cloudflare.workers#ListScriptVersionsRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.workers#ListScriptVersions/input/target",
       "value": "com.cloudflare.workers#ListScriptVersionsRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#ScriptsVersionsListResponse",
+      "path": "/shapes/com.cloudflare.workers#ListScriptVersionsResponse"
     },
     {
       "op": "replace",

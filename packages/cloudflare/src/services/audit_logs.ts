@@ -37,19 +37,18 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** Changes the direction of the chronological sorting. */
-export type ListAuditLogsRequestDirection = "desc" | "asc";
-export interface ListAuditLogsRequestAction {
+export interface ListRequestAction {
   /** Filters by the action type. */
   type?: string | undefined;
 }
-export interface ListAuditLogsRequestActor {
-  /** Filters by the IP address of the request that made the change by specific IP address or valid CIDR Range. */
-  ip?: string | undefined;
+export interface ListRequestActor {
   /** Filters by the email address of the actor that made the change. */
   email?: string | undefined;
+  /** Filters by the IP address of the request that made the change by specific IP address or valid CIDR Range. */
+  ip?: string | undefined;
 }
-export interface ListAuditLogsRequestZone {
+export type ListRequestDirection = "desc" | "asc";
+export interface ListRequestZone {
   /** Filters by the name of the zone associated to the change. */
   name?: string | undefined;
 }
@@ -58,59 +57,56 @@ export interface ListAuditLogsRequest {
   accountId: string;
   /** Finds a specific log by its ID. */
   id?: string | undefined;
-  /** Indicates that this request is an export of logs in CSV format. */
-  export?: boolean | undefined;
-  since?: string | undefined;
+  action?: ListRequestAction | undefined;
+  actor?: ListRequestActor | undefined;
+  /** Limits the returned results to logs older than the specified date. A `full-date` that conforms to RFC3339. */
   before?: string | undefined;
   /** Changes the direction of the chronological sorting. */
-  direction?: ListAuditLogsRequestDirection | (string & {}) | undefined;
-  /** Sets the number of results to return per page. */
-  perPage?: number | undefined;
-  /** Defines which page of results to return. */
-  page?: number | undefined;
+  direction?: ListRequestDirection | (string & {}) | undefined;
+  /** Indicates that this request is an export of logs in CSV format. */
+  export?: boolean | undefined;
   /** Indicates whether or not to hide user level audit logs. */
   hideUserLogs?: boolean | undefined;
-  action?: ListAuditLogsRequestAction | undefined;
-  actor?: ListAuditLogsRequestActor | undefined;
-  zone?: ListAuditLogsRequestZone | undefined;
+  /** Defines which page of results to return. */
+  page?: number | undefined;
+  /** Sets the number of results to return per page. */
+  perPage?: number | undefined;
+  /** Limits the returned results to logs newer than the specified date. A `full-date` that conforms to RFC3339. */
+  since?: string | undefined;
+  zone?: ListRequestZone | undefined;
 }
-export interface AaaMessagesItem {
-  code: number;
-  message: string;
-}
-export type AaaMessages = Array<AaaMessagesItem>;
-export interface AaaAuditLogsAction {
+export interface ListResultItemAction {
   /** A boolean that indicates if the action attempted was successful. */
   result?: boolean | null | undefined;
   /** A short string that describes the action that was performed. */
   type?: string | null | undefined;
 }
-/** The type of actor, whether a User, Cloudflare Admin, or an Automated System. */
-export type AaaAuditLogsActorType = "user" | "admin" | "Cloudflare";
-export interface AaaAuditLogsActor {
-  /** The email of the user that performed the action. */
-  email?: string | null | undefined;
+export type ListResultItemActorType = "user" | "admin" | "Cloudflare";
+export interface ListResultItemActor {
   /** The ID of the actor that performed the action. If a user performed the action, this will be their User ID. */
   id?: string | null | undefined;
+  /** The email of the user that performed the action. */
+  email?: string | null | undefined;
   /** The IP address of the request that performed the action. */
   ip?: string | null | undefined;
   /** The type of actor, whether a User, Cloudflare Admin, or an Automated System. */
-  type?: AaaAuditLogsActorType | null | undefined;
+  type?: ListResultItemActorType | null | undefined;
 }
-export interface AaaAuditLogsOwner {
+export interface ListResultItemOwner {
+  /** Identifier */
   id?: string | null | undefined;
 }
-export interface AaaAuditLogsResource {
+export interface ListResultItemResource {
   /** An identifier for the resource that was affected by the action. */
   id?: string | null | undefined;
   /** A short string that describes the resource that was affected by the action. */
   type?: string | null | undefined;
 }
-export interface AaaAuditLogs {
-  action?: AaaAuditLogsAction | null | undefined;
-  actor?: AaaAuditLogsActor | null | undefined;
+export interface ListResultItem {
   /** A string that uniquely identifies the audit log. */
   id?: string | null | undefined;
+  action?: ListResultItemAction | null | undefined;
+  actor?: ListResultItemActor | null | undefined;
   /** The source of the event. */
   interface?: string | null | undefined;
   /** An object which can lend more context to the action being logged. This is a flexible value and varies between different actions. */
@@ -119,43 +115,30 @@ export interface AaaAuditLogs {
   newValue?: string | null | undefined;
   /** The value of the resource before it was modified. */
   oldValue?: string | null | undefined;
-  owner?: AaaAuditLogsOwner | null | undefined;
-  resource?: AaaAuditLogsResource | null | undefined;
+  owner?: ListResultItemOwner | null | undefined;
+  resource?: ListResultItemResource | null | undefined;
   /** A UTC RFC3339 timestamp that specifies when the action being logged occured. */
   when?: string | null | undefined;
 }
-export type AaaAuditLogsResponseCollectionCase0ResultList = Array<AaaAuditLogs>;
-export interface AaaAuditLogsResponseCollectionCase0 {
-  errors?: AaaMessages | null | undefined;
-  messages?: AaaMessages | null | undefined;
-  result?: AaaAuditLogsResponseCollectionCase0ResultList | null | undefined;
-  success?: boolean | null | undefined;
-}
-export interface AaaApiResponseCommon {
-  errors: AaaMessages;
-  messages: AaaMessages;
-  /** Whether the API call was successful */
-  success: boolean;
-}
-export type AaaAuditLogsResponseCollection =
-  | AaaAuditLogsResponseCollectionCase0
-  | AaaApiResponseCommon;
+export type ListResultList = Array<ListResultItem>;
 export interface ListAuditLogsResponse {
-  result: AaaAuditLogsResponseCollection;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type ListAuditLogsError = CloudflareOpError;
-/** Get account audit logs Gets a list of audit logs for an account. Can be filtered by who made the change, on which zone, and the timeframe of the change. */
+/** Gets a list of audit logs for an account. Can be filtered by who made the change, on which zone, and the timeframe of the change. */
 export const listAuditLogs: API.PaginatedOperationMethod<
   ListAuditLogsRequest,
   ListAuditLogsResponse,
   ListAuditLogsError,
-  CloudflareOpContext
+  CloudflareOpContext,
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3, __c0, 3) as any as S.Schema<ListAuditLogsRequest>,
-    output: __S(15, __c0, 15) as any as S.Schema<ListAuditLogsResponse>,
+    output: __S(10, __c0, 10) as any as S.Schema<ListAuditLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -171,7 +154,7 @@ export const listAuditLogs: API.PaginatedOperationMethod<
     } as const,
   }),
   cloudflarePaginate,
-);
+) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -181,34 +164,34 @@ function __c0(j: number): any {
         S.Struct({
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListAuditLogsRequestAction" });
+      ).annotate({ identifier: "ListRequestAction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ip: S.optional(S.String),
           email: S.optional(S.String),
+          ip: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListAuditLogsRequestActor" });
+      ).annotate({ identifier: "ListRequestActor" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListAuditLogsRequestZone" });
+      ).annotate({ identifier: "ListRequestZone" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.optional(S.String.pipe(T.Query())),
-          export: S.optional(S.Boolean.pipe(T.Query())),
-          since: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          hideUserLogs: S.optional(S.Boolean.pipe(T.Query("hide_user_logs"))),
           action: S.optional(__S(0, __c0, 0).pipe(T.DeepQuery("action"))),
           actor: S.optional(__S(1, __c0, 1).pipe(T.DeepQuery("actor"))),
+          before: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          export: S.optional(S.Boolean.pipe(T.Query())),
+          hideUserLogs: S.optional(S.Boolean.pipe(T.Query("hide_user_logs"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          since: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(__S(2, __c0, 2).pipe(T.DeepQuery("zone"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/audit_logs", code: 200 }))
@@ -217,81 +200,53 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "AaaMessagesItem" });
-    case 5:
-      return S.Array(__S(4, __c0, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           result: S.optional(S.NullOr(S.Boolean)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsAction" });
-    case 7:
+      ).annotate({ identifier: "ListResultItemAction" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
           ip: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsActor" });
+      ).annotate({ identifier: "ListResultItemActor" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListResultItemOwner" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListResultItemResource" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AaaAuditLogsOwner" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AaaAuditLogsResource" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.NullOr(__S(6, __c0, 6))),
-          actor: S.optional(S.NullOr(__S(7, __c0, 7))),
-          id: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(__S(4, __c0, 4))),
+          actor: S.optional(S.NullOr(__S(5, __c0, 5))),
           interface: S.optional(S.NullOr(S.String)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           newValue: S.optional(S.NullOr(S.String)),
           oldValue: S.optional(S.NullOr(S.String)),
-          owner: S.optional(S.NullOr(__S(8, __c0, 8))),
-          resource: S.optional(S.NullOr(__S(9, __c0, 9))),
+          owner: S.optional(S.NullOr(__S(6, __c0, 6))),
+          resource: S.optional(S.NullOr(__S(7, __c0, 7))),
           when: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogs" });
-    case 11:
-      return S.Array(__S(10, __c0, 10));
-    case 12:
+      ).annotate({ identifier: "ListResultItem" });
+    case 9:
+      return S.Array(__S(8, __c0, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(5, __c0, 5))),
-          messages: S.optional(S.NullOr(__S(5, __c0, 5))),
-          result: S.optional(S.NullOr(__S(11, __c0, 11))),
-          success: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "AaaAuditLogsResponseCollectionCase0" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(5, __c0, 5),
-          messages: __S(5, __c0, 5),
-          success: S.Boolean,
-        }),
-      ).annotate({ identifier: "AaaApiResponseCommon" });
-    case 14:
-      return S.Union([__S(12, __c0, 12), __S(13, __c0, 13)]);
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(14, __c0, 14).pipe(T.EnvelopePayload()),
+          result: __S(9, __c0, 9).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAuditLogsResponse" });

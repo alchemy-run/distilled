@@ -55,40 +55,36 @@ export interface GetUrlNormalizationRequest {
   /** The unique ID of the zone. */
   zoneId: string;
 }
-/** The scope of the URL normalization. */
-export type GetUrlNormalizationResponseScope = "incoming" | "both" | "none";
-/** The type of URL normalization performed by Cloudflare. */
-export type GetUrlNormalizationResponseType = "cloudflare" | "rfc3986";
+export type GetResponseScope = "incoming" | "both" | "none";
+export type GetResponseType = "cloudflare" | "rfc3986";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUrlNormalizationResponse {
   /** The scope of the URL normalization. */
-  scope: GetUrlNormalizationResponseScope;
+  scope: GetResponseScope;
   /** The type of URL normalization performed by Cloudflare. */
-  type: GetUrlNormalizationResponseType;
+  type: GetResponseType;
 }
-/** The scope of the URL normalization. */
-export type PutUrlNormalizationRequestScope = "incoming" | "both" | "none";
-/** The type of URL normalization performed by Cloudflare. */
-export type PutUrlNormalizationRequestType = "cloudflare" | "rfc3986";
+export type UpdateRequestScope = "incoming" | "both" | "none";
+export type UpdateRequestType = "cloudflare" | "rfc3986";
 export interface PutUrlNormalizationRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The scope of the URL normalization. */
-  scope: PutUrlNormalizationRequestScope | (string & {});
+  scope: UpdateRequestScope | (string & {});
   /** The type of URL normalization performed by Cloudflare. */
-  type: PutUrlNormalizationRequestType | (string & {});
+  type: UpdateRequestType | (string & {});
 }
-/** The scope of the URL normalization. */
-export type PutUrlNormalizationResponseScope = "incoming" | "both" | "none";
-/** The type of URL normalization performed by Cloudflare. */
-export type PutUrlNormalizationResponseType = "cloudflare" | "rfc3986";
+export type UpdateResponseScope = "incoming" | "both" | "none";
+export type UpdateResponseType = "cloudflare" | "rfc3986";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutUrlNormalizationResponse {
   /** The scope of the URL normalization. */
-  scope: PutUrlNormalizationResponseScope;
+  scope: UpdateResponseScope;
   /** The type of URL normalization performed by Cloudflare. */
-  type: PutUrlNormalizationResponseType;
+  type: UpdateResponseType;
 }
 export type DeleteUrlNormalizationError = Forbidden | CloudflareOpError;
-/** Delete URL normalization settings for a zone Deletes the URL normalization settings for the zone. */
+/** Deletes the URL Normalization settings. */
 export const deleteUrlNormalization: API.OperationMethod<
   DeleteUrlNormalizationRequest,
   DeleteUrlNormalizationResponse,
@@ -106,7 +102,7 @@ export const deleteUrlNormalization: API.OperationMethod<
 }));
 
 export type GetUrlNormalizationError = Forbidden | CloudflareOpError;
-/** Get URL normalization settings for a zone Returns the URL normalization type and scope configured for the zone. */
+/** Fetches the current URL Normalization settings. */
 export const getUrlNormalization: API.OperationMethod<
   GetUrlNormalizationRequest,
   GetUrlNormalizationResponse,
@@ -124,7 +120,7 @@ export const getUrlNormalization: API.OperationMethod<
 }));
 
 export type PutUrlNormalizationError = Forbidden | CloudflareOpError;
-/** Update URL normalization settings for a zone Sets the URL normalization type and scope for the zone and returns the updated settings. The scope selects whether to normalize incoming URLs only, both incoming URLs and URLs sent to the origin, or neither. Cloudflare's baseline URL normalization still applies when the scope is none. */
+/** Updates the URL Normalization settings. */
 export const putUrlNormalization: API.OperationMethod<
   PutUrlNormalizationRequest,
   PutUrlNormalizationResponse,

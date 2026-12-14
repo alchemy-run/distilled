@@ -11,11 +11,11 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.rum#RumSite/members/site_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.rum#SiteInfoListResultItem/members/site_token/traits/smithy.api#sensitive"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.rum#UpdateSiteInfoResponse/members/site_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.rum#SiteInfoUpdateResponse/members/site_token/traits/smithy.api#sensitive"
     }
   ]
 }

@@ -120,77 +120,100 @@ export class ZoneNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
-export type TlsCertificatesAndHostnamesBundleMethod = "ubiquitous" | "optimal" | "force";
-/** The environment to deploy the certificate to, defaults to production. */
-export type TlsCertificatesAndHostnamesDeploy = "staging" | "production";
-export type TlsCertificatesAndHostnamesGeoRestrictionsLabel = "us" | "eu" | "highest_security";
-/** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
-export interface TlsCertificatesAndHostnamesGeoRestrictions {
-  label?: TlsCertificatesAndHostnamesGeoRestrictionsLabel | (string & {}) | null | undefined;
+export type CreateRequestBundleMethod = "ubiquitous" | "optimal" | "force";
+export type CreateRequestDeploy = "staging" | "production";
+export type CreateRequestGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface CreateRequestGeoRestrictions {
+  label?: CreateRequestGeoRestrictionsLabel | (string & {}) | undefined;
 }
-/** The type 'legacy_custom' enables support for legacy clients which do not include SNI in the TLS handshake. */
-export type TlsCertificatesAndHostnamesType = "legacy_custom" | "sni_custom";
+export type CreateRequestType = "legacy_custom" | "sni_custom";
 export interface CreateCustomCertificateRequest {
   /** Identifier. */
   zoneId: string;
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | (string & {}) | undefined;
+  /** The zone's SSL certificate or certificate and the intermediate(s). */
   certificate: string;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: CreateRequestBundleMethod | (string & {}) | undefined;
+  /** The identifier for the Custom CSR that was used. */
   customCsrId?: string | undefined;
-  deploy?: TlsCertificatesAndHostnamesDeploy | (string & {}) | undefined;
-  geoRestrictions?: TlsCertificatesAndHostnamesGeoRestrictions | undefined;
+  /** The environment to deploy the certificate to, defaults to production. */
+  deploy?: CreateRequestDeploy | (string & {}) | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: CreateRequestGeoRestrictions | undefined;
+  /** Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected. Note: The API accepts this field as either "policy" or "policy_restrictions" in requests. Responses return this field as "policy_restrictions". */
   policy?: string | undefined;
+  /** The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare. */
   privateKey?: string | Redacted.Redacted<string> | undefined;
-  type?: TlsCertificatesAndHostnamesType | (string & {}) | undefined;
+  /** The type 'legacy_custom' enables support for legacy clients which do not include SNI in the TLS handshake. */
+  type?: CreateRequestType | (string & {}) | undefined;
 }
-export type TlsCertificatesAndHostnamesHosts = Array<string>;
-/** Available permissions for the Keyless SSL for the current user requesting the item. */
-export type TlsCertificatesAndHostnamesBasePermissionsList = Array<string>;
-/** Status of the Keyless SSL. */
-export type TlsCertificatesAndHostnamesStatus2 = "active" | "deleted";
-/** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-export interface TlsCertificatesAndHostnamesKeylessTunnel {
+export type CreateResponseBundleMethod = "ubiquitous" | "optimal" | "force";
+export type CreateResponseGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface CreateResponseGeoRestrictions {
+  label?: CreateResponseGeoRestrictionsLabel | null | undefined;
+}
+export type CreateResponseHostsList = Array<string>;
+export type CreateResponseKeylessServerPermissionsList = Array<string>;
+export type CreateResponseKeylessServerStatus = "active" | "deleted";
+export interface CreateResponseKeylessServerTunnel {
+  /** Private IP of the Key Server Host. */
   privateIp: string;
+  /** Cloudflare Tunnel Virtual Network ID. */
   vnetId: string;
 }
-export interface TlsCertificatesAndHostnamesBase {
+export interface CreateResponseKeylessServer {
+  /** Keyless certificate identifier tag. */
+  id: string;
   /** When the Keyless SSL was created. */
   createdOn: string;
+  /** Whether or not the Keyless SSL is on or off. */
   enabled: boolean;
+  /** The keyless SSL name. */
   host: string;
-  id: string;
   /** When the Keyless SSL was last modified. */
   modifiedOn: string;
+  /** The keyless SSL name. */
   name: string;
   /** Available permissions for the Keyless SSL for the current user requesting the item. */
-  permissions: TlsCertificatesAndHostnamesBasePermissionsList;
+  permissions: CreateResponseKeylessServerPermissionsList;
+  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
   port: number;
-  status: TlsCertificatesAndHostnamesStatus2;
-  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | null | undefined;
+  /** Status of the Keyless SSL. */
+  status: CreateResponseKeylessServerStatus;
+  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
+  tunnel?: CreateResponseKeylessServerTunnel | null | undefined;
 }
-/** Status of the zone's custom SSL. */
-export type TlsCertificatesAndHostnamesStatus =
-  | "active"
-  | "expired"
-  | "deleted"
-  | "pending"
-  | "initializing";
+export type CreateResponseStatus = "active" | "expired" | "deleted" | "pending" | "initializing";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateCustomCertificateResponse {
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | null | undefined;
-  customCsrId?: string | null | undefined;
-  expiresOn?: string | null | undefined;
-  geoRestrictions?: TlsCertificatesAndHostnamesGeoRestrictions | null | undefined;
-  hosts?: TlsCertificatesAndHostnamesHosts | null | undefined;
+  /** Custom certificate identifier tag. */
   id: string;
-  issuer?: string | null | undefined;
-  keylessServer?: TlsCertificatesAndHostnamesBase | null | undefined;
-  modifiedOn?: string | null | undefined;
-  policyRestrictions?: string | null | undefined;
-  priority?: number | null | undefined;
-  signature?: string | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
-  uploadedOn?: string | null | undefined;
+  /** Identifier. */
   zoneId: string;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: CreateResponseBundleMethod | null | undefined;
+  /** The identifier for the Custom CSR that was used. */
+  customCsrId?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: CreateResponseGeoRestrictions | null | undefined;
+  hosts?: CreateResponseHostsList | null | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  keylessServer?: CreateResponseKeylessServer | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses. */
+  policyRestrictions?: string | null | undefined;
+  /** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** Status of the zone's custom SSL. */
+  status?: CreateResponseStatus | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
 }
 export interface DeleteCustomCertificateRequest {
   /** Identifier. */
@@ -198,7 +221,9 @@ export interface DeleteCustomCertificateRequest {
   /** Custom certificate identifier tag. */
   customCertificateId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteCustomCertificateResponse {
+  /** Custom certificate identifier tag. */
   id?: string | null | undefined;
 }
 export interface GetCustomCertificateRequest {
@@ -207,117 +232,331 @@ export interface GetCustomCertificateRequest {
   /** Custom certificate identifier tag. */
   customCertificateId: string;
 }
-export interface GetCustomCertificateResponse {
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | null | undefined;
-  customCsrId?: string | null | undefined;
-  expiresOn?: string | null | undefined;
-  geoRestrictions?: TlsCertificatesAndHostnamesGeoRestrictions | null | undefined;
-  hosts?: TlsCertificatesAndHostnamesHosts | null | undefined;
-  id: string;
-  issuer?: string | null | undefined;
-  keylessServer?: TlsCertificatesAndHostnamesBase | null | undefined;
-  modifiedOn?: string | null | undefined;
-  policyRestrictions?: string | null | undefined;
-  priority?: number | null | undefined;
-  signature?: string | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
-  uploadedOn?: string | null | undefined;
-  zoneId: string;
+export type GetResponseBundleMethod = "ubiquitous" | "optimal" | "force";
+export type GetResponseGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface GetResponseGeoRestrictions {
+  label?: GetResponseGeoRestrictionsLabel | null | undefined;
 }
-/** Whether to match all search requirements or at least one (any). */
-export type ListCustomCertificatesRequestMatch = "any" | "all";
-/** Status of the zone's custom SSL. */
-export type ListCustomCertificatesRequestStatus =
-  | "active"
-  | "expired"
-  | "deleted"
-  | "pending"
-  | "initializing";
+export type GetResponseHostsList = Array<string>;
+export type GetResponseKeylessServerPermissionsList = Array<string>;
+export type GetResponseKeylessServerStatus = "active" | "deleted";
+export type GetResponseKeylessServerTunnel = CreateResponseKeylessServerTunnel;
+export interface GetResponseKeylessServer {
+  /** Keyless certificate identifier tag. */
+  id: string;
+  /** When the Keyless SSL was created. */
+  createdOn: string;
+  /** Whether or not the Keyless SSL is on or off. */
+  enabled: boolean;
+  /** The keyless SSL name. */
+  host: string;
+  /** When the Keyless SSL was last modified. */
+  modifiedOn: string;
+  /** The keyless SSL name. */
+  name: string;
+  /** Available permissions for the Keyless SSL for the current user requesting the item. */
+  permissions: GetResponseKeylessServerPermissionsList;
+  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  port: number;
+  /** Status of the Keyless SSL. */
+  status: GetResponseKeylessServerStatus;
+  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
+  tunnel?: CreateResponseKeylessServerTunnel | null | undefined;
+}
+export type GetResponseStatus = "active" | "expired" | "deleted" | "pending" | "initializing";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetCustomCertificateResponse {
+  /** Custom certificate identifier tag. */
+  id: string;
+  /** Identifier. */
+  zoneId: string;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: GetResponseBundleMethod | null | undefined;
+  /** The identifier for the Custom CSR that was used. */
+  customCsrId?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: GetResponseGeoRestrictions | null | undefined;
+  hosts?: GetResponseHostsList | null | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  keylessServer?: GetResponseKeylessServer | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses. */
+  policyRestrictions?: string | null | undefined;
+  /** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** Status of the zone's custom SSL. */
+  status?: GetResponseStatus | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
+}
+export type ListRequestMatch = "any" | "all";
+export type ListRequestStatus = "active" | "expired" | "deleted" | "pending" | "initializing";
 export interface ListCustomCertificatesRequest {
   /** Identifier. */
   zoneId: string;
+  /** Whether to match all search requirements or at least one (any). */
+  match?: ListRequestMatch | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of zones per page. */
   perPage?: number | undefined;
-  /** Whether to match all search requirements or at least one (any). */
-  match?: ListCustomCertificatesRequestMatch | (string & {}) | undefined;
   /** Status of the zone's custom SSL. */
-  status?: ListCustomCertificatesRequestStatus | (string & {}) | undefined;
+  status?: ListRequestStatus | (string & {}) | undefined;
 }
-export interface TlsCertificatesAndHostnamesCustomCertificate {
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | null | undefined;
-  customCsrId?: string | null | undefined;
-  expiresOn?: string | null | undefined;
-  geoRestrictions?: TlsCertificatesAndHostnamesGeoRestrictions | null | undefined;
-  hosts?: TlsCertificatesAndHostnamesHosts | null | undefined;
+export type ListResultItemBundleMethod = "ubiquitous" | "optimal" | "force";
+export type ListResultItemGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface ListResultItemGeoRestrictions {
+  label?: ListResultItemGeoRestrictionsLabel | null | undefined;
+}
+export type ListResultItemHostsList = Array<string>;
+export type ListResultItemKeylessServerPermissionsList = Array<string>;
+export type ListResultItemKeylessServerStatus = "active" | "deleted";
+export type ListResultItemKeylessServerTunnel = CreateResponseKeylessServerTunnel;
+export interface ListResultItemKeylessServer {
+  /** Keyless certificate identifier tag. */
   id: string;
-  issuer?: string | null | undefined;
-  keylessServer?: TlsCertificatesAndHostnamesBase | null | undefined;
-  modifiedOn?: string | null | undefined;
-  policyRestrictions?: string | null | undefined;
-  priority?: number | null | undefined;
-  signature?: string | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
-  uploadedOn?: string | null | undefined;
-  zoneId: string;
+  /** When the Keyless SSL was created. */
+  createdOn: string;
+  /** Whether or not the Keyless SSL is on or off. */
+  enabled: boolean;
+  /** The keyless SSL name. */
+  host: string;
+  /** When the Keyless SSL was last modified. */
+  modifiedOn: string;
+  /** The keyless SSL name. */
+  name: string;
+  /** Available permissions for the Keyless SSL for the current user requesting the item. */
+  permissions: ListResultItemKeylessServerPermissionsList;
+  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  port: number;
+  /** Status of the Keyless SSL. */
+  status: ListResultItemKeylessServerStatus;
+  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
+  tunnel?: CreateResponseKeylessServerTunnel | null | undefined;
 }
-export type ListCustomCertificatesResponseBodyList =
-  Array<TlsCertificatesAndHostnamesCustomCertificate>;
+export type ListResultItemStatus = "active" | "expired" | "deleted" | "pending" | "initializing";
+export interface ListResultItem {
+  /** Custom certificate identifier tag. */
+  id: string;
+  /** Identifier. */
+  zoneId: string;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: ListResultItemBundleMethod | null | undefined;
+  /** The identifier for the Custom CSR that was used. */
+  customCsrId?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: ListResultItemGeoRestrictions | null | undefined;
+  hosts?: ListResultItemHostsList | null | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  keylessServer?: ListResultItemKeylessServer | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses. */
+  policyRestrictions?: string | null | undefined;
+  /** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** Status of the zone's custom SSL. */
+  status?: ListResultItemStatus | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
+}
+export type ListResultList = Array<ListResultItem>;
 export interface ListCustomCertificatesResponse {
-  result: ListCustomCertificatesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export type EditRequestBundleMethod = "ubiquitous" | "optimal" | "force";
+export type EditRequestDeploy = "staging" | "production";
+export type EditRequestGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface EditRequestGeoRestrictions {
+  label?: EditRequestGeoRestrictionsLabel | (string & {}) | undefined;
 }
 export interface PatchCustomCertificateRequest {
   /** Identifier. */
   zoneId: string;
   /** Custom certificate identifier tag. */
   customCertificateId: string;
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | (string & {}) | undefined;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: EditRequestBundleMethod | (string & {}) | undefined;
+  /** The zone's SSL certificate or certificate and the intermediate(s). */
   certificate?: string | undefined;
+  /** The identifier for the Custom CSR that was used. */
   customCsrId?: string | undefined;
-  deploy?: TlsCertificatesAndHostnamesDeploy | (string & {}) | undefined;
-  geoRestrictions?: TlsCertificatesAndHostnamesGeoRestrictions | undefined;
+  /** The environment to deploy the certificate to, defaults to production. */
+  deploy?: EditRequestDeploy | (string & {}) | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: EditRequestGeoRestrictions | undefined;
+  /** Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected. Note: The API accepts this field as either "policy" or "policy_restrictions" in requests. Responses return this field as "policy_restrictions". */
   policy?: string | undefined;
+  /** The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare. */
   privateKey?: string | Redacted.Redacted<string> | undefined;
 }
-export interface PatchCustomCertificateResponse {
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | null | undefined;
-  customCsrId?: string | null | undefined;
-  expiresOn?: string | null | undefined;
-  geoRestrictions?: TlsCertificatesAndHostnamesGeoRestrictions | null | undefined;
-  hosts?: TlsCertificatesAndHostnamesHosts | null | undefined;
-  id: string;
-  issuer?: string | null | undefined;
-  keylessServer?: TlsCertificatesAndHostnamesBase | null | undefined;
-  modifiedOn?: string | null | undefined;
-  policyRestrictions?: string | null | undefined;
-  priority?: number | null | undefined;
-  signature?: string | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
-  uploadedOn?: string | null | undefined;
-  zoneId: string;
+export type EditResponseBundleMethod = "ubiquitous" | "optimal" | "force";
+export type EditResponseGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface EditResponseGeoRestrictions {
+  label?: EditResponseGeoRestrictionsLabel | null | undefined;
 }
-export interface PutPrioritizeRequestCertificatesItem {
+export type EditResponseHostsList = Array<string>;
+export type EditResponseKeylessServerPermissionsList = Array<string>;
+export type EditResponseKeylessServerStatus = "active" | "deleted";
+export type EditResponseKeylessServerTunnel = CreateResponseKeylessServerTunnel;
+export interface EditResponseKeylessServer {
+  /** Keyless certificate identifier tag. */
+  id: string;
+  /** When the Keyless SSL was created. */
+  createdOn: string;
+  /** Whether or not the Keyless SSL is on or off. */
+  enabled: boolean;
+  /** The keyless SSL name. */
+  host: string;
+  /** When the Keyless SSL was last modified. */
+  modifiedOn: string;
+  /** The keyless SSL name. */
+  name: string;
+  /** Available permissions for the Keyless SSL for the current user requesting the item. */
+  permissions: EditResponseKeylessServerPermissionsList;
+  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  port: number;
+  /** Status of the Keyless SSL. */
+  status: EditResponseKeylessServerStatus;
+  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
+  tunnel?: CreateResponseKeylessServerTunnel | null | undefined;
+}
+export type EditResponseStatus = "active" | "expired" | "deleted" | "pending" | "initializing";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PatchCustomCertificateResponse {
+  /** Custom certificate identifier tag. */
+  id: string;
+  /** Identifier. */
+  zoneId: string;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: EditResponseBundleMethod | null | undefined;
+  /** The identifier for the Custom CSR that was used. */
+  customCsrId?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: EditResponseGeoRestrictions | null | undefined;
+  hosts?: EditResponseHostsList | null | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  keylessServer?: EditResponseKeylessServer | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses. */
+  policyRestrictions?: string | null | undefined;
+  /** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** Status of the zone's custom SSL. */
+  status?: EditResponseStatus | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
+}
+export interface PrioritizeUpdateRequestCertificatesItem {
+  /** Custom certificate identifier tag. */
+  id?: string | undefined;
+  /** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
   priority?: number | undefined;
 }
-/** Array of ordered certificates. */
-export type PutPrioritizeRequestCertificatesList = Array<PutPrioritizeRequestCertificatesItem>;
+export type PrioritizeUpdateRequestCertificatesList =
+  Array<PrioritizeUpdateRequestCertificatesItem>;
 export interface PutPrioritizeRequest {
   /** Identifier. */
   zoneId: string;
   /** Array of ordered certificates. */
-  certificates: PutPrioritizeRequestCertificatesList;
+  certificates: PrioritizeUpdateRequestCertificatesList;
 }
-export type PutPrioritizeResponseBodyList = Array<TlsCertificatesAndHostnamesCustomCertificate>;
+export type PrioritizeUpdateResultItemBundleMethod = "ubiquitous" | "optimal" | "force";
+export type PrioritizeUpdateResultItemGeoRestrictionsLabel = "us" | "eu" | "highest_security";
+export interface PrioritizeUpdateResultItemGeoRestrictions {
+  label?: PrioritizeUpdateResultItemGeoRestrictionsLabel | null | undefined;
+}
+export type PrioritizeUpdateResultItemHostsList = Array<string>;
+export type PrioritizeUpdateResultItemKeylessServerPermissionsList = Array<string>;
+export type PrioritizeUpdateResultItemKeylessServerStatus = "active" | "deleted";
+export type PrioritizeUpdateResultItemKeylessServerTunnel = CreateResponseKeylessServerTunnel;
+export interface PrioritizeUpdateResultItemKeylessServer {
+  /** Keyless certificate identifier tag. */
+  id: string;
+  /** When the Keyless SSL was created. */
+  createdOn: string;
+  /** Whether or not the Keyless SSL is on or off. */
+  enabled: boolean;
+  /** The keyless SSL name. */
+  host: string;
+  /** When the Keyless SSL was last modified. */
+  modifiedOn: string;
+  /** The keyless SSL name. */
+  name: string;
+  /** Available permissions for the Keyless SSL for the current user requesting the item. */
+  permissions: PrioritizeUpdateResultItemKeylessServerPermissionsList;
+  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  port: number;
+  /** Status of the Keyless SSL. */
+  status: PrioritizeUpdateResultItemKeylessServerStatus;
+  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
+  tunnel?: CreateResponseKeylessServerTunnel | null | undefined;
+}
+export type PrioritizeUpdateResultItemStatus =
+  | "active"
+  | "expired"
+  | "deleted"
+  | "pending"
+  | "initializing";
+export interface PrioritizeUpdateResultItem {
+  /** Custom certificate identifier tag. */
+  id: string;
+  /** Identifier. */
+  zoneId: string;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: PrioritizeUpdateResultItemBundleMethod | null | undefined;
+  /** The identifier for the Custom CSR that was used. */
+  customCsrId?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. */
+  geoRestrictions?: PrioritizeUpdateResultItemGeoRestrictions | null | undefined;
+  hosts?: PrioritizeUpdateResultItemHostsList | null | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  keylessServer?: PrioritizeUpdateResultItemKeylessServer | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses. */
+  policyRestrictions?: string | null | undefined;
+  /** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** Status of the zone's custom SSL. */
+  status?: PrioritizeUpdateResultItemStatus | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
+}
+export type PrioritizeUpdateResultList = Array<PrioritizeUpdateResultItem>;
 export interface PutPrioritizeResponse {
-  result: PutPrioritizeResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: PrioritizeUpdateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type CreateCustomCertificateError = PlanLevelNotAllowed | Forbidden | CloudflareOpError;
-/** Create SSL Configuration Upload a new SSL certificate for a zone. */
+/** Upload a new SSL certificate for a zone. */
 export const createCustomCertificate: API.OperationMethod<
   CreateCustomCertificateRequest,
   CreateCustomCertificateResponse,
@@ -339,15 +578,15 @@ export type DeleteCustomCertificateError =
   | PlanLevelNotAllowed
   | Forbidden
   | CloudflareOpError;
-/** Delete SSL Configuration Remove a SSL certificate from a zone. */
+/** Remove a SSL certificate from a zone. */
 export const deleteCustomCertificate: API.OperationMethod<
   DeleteCustomCertificateRequest,
   DeleteCustomCertificateResponse,
   DeleteCustomCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteCustomCertificateRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<DeleteCustomCertificateResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteCustomCertificateRequest>,
+  output: __S(17, __c4, 1) as any as S.Schema<DeleteCustomCertificateResponse>,
   errors: [CustomCertificateNotFound, PlanLevelNotAllowed, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -361,14 +600,14 @@ export type GetCustomCertificateError =
   | PlanLevelNotAllowed
   | Forbidden
   | CloudflareOpError;
-/** SSL Configuration Details Retrieves details for a specific custom SSL certificate, including certificate metadata, bundle method, geographic restrictions, and associated keyless server configuration. */
+/** Retrieves details for a specific custom SSL certificate, including certificate metadata, bundle method, geographic restrictions, and associated keyless server configuration. */
 export const getCustomCertificate: API.OperationMethod<
   GetCustomCertificateRequest,
   GetCustomCertificateResponse,
   GetCustomCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetCustomCertificateRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetCustomCertificateRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<GetCustomCertificateResponse>,
   errors: [CustomCertificateNotFound, PlanLevelNotAllowed, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -383,17 +622,17 @@ export type ListCustomCertificatesError =
   | ZoneNotFound
   | Forbidden
   | CloudflareOpError;
-/** List SSL Configurations List, search, and filter all of your custom SSL certificates. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
+/** List, search, and filter all of your custom SSL certificates. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates. */
 export const listCustomCertificates: API.PaginatedOperationMethod<
   ListCustomCertificatesRequest,
   ListCustomCertificatesResponse,
   ListCustomCertificatesError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesCustomCertificate
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<ListCustomCertificatesRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<ListCustomCertificatesResponse>,
+    input: __S(24, __c6, 0) as any as S.Schema<ListCustomCertificatesRequest>,
+    output: __S(30, __c7, 2) as any as S.Schema<ListCustomCertificatesResponse>,
     errors: [PlanLevelNotAllowed, ZoneNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -416,14 +655,14 @@ export type PatchCustomCertificateError =
   | PlanLevelNotAllowed
   | Forbidden
   | CloudflareOpError;
-/** Edit SSL Configuration Upload a new private key and/or PEM/CRT for the SSL certificate. Note: PATCHing a configuration for sni_custom certificates will result in a new resource id being returned, and the previous one being deleted. */
+/** Upload a new private key and/or PEM/CRT for the SSL certificate. Note: PATCHing a configuration for sni_custom certificates will result in a new resource id being returned, and the previous one being deleted. */
 export const patchCustomCertificate: API.OperationMethod<
   PatchCustomCertificateRequest,
   PatchCustomCertificateResponse,
   PatchCustomCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<PatchCustomCertificateRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<PatchCustomCertificateRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<PatchCustomCertificateResponse>,
   errors: [CustomCertificateNotFound, PlanLevelNotAllowed, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -434,17 +673,17 @@ export const patchCustomCertificate: API.OperationMethod<
 }));
 
 export type PutPrioritizeError = PlanLevelNotAllowed | Forbidden | CloudflareOpError;
-/** Re-prioritize SSL Certificates If a zone has multiple SSL certificates, you can set the order in which they should be used during a request. The higher priority will break ties across overlapping 'legacy_custom' certificates. */
+/** If a zone has multiple SSL certificates, you can set the order in which they should be used during a request. The higher priority will break ties across overlapping 'legacy_custom' certificates. */
 export const putPrioritize: API.PaginatedOperationMethod<
   PutPrioritizeRequest,
   PutPrioritizeResponse,
   PutPrioritizeError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesCustomCertificate
+  PrioritizeUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(34, __c8, 2) as any as S.Schema<PutPrioritizeRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<PutPrioritizeResponse>,
+    input: __S(38, __c9, 2) as any as S.Schema<PutPrioritizeRequest>,
+    output: __S(30, __c7, 2) as any as S.Schema<PutPrioritizeResponse>,
     errors: [PlanLevelNotAllowed, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -463,11 +702,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
           certificate: S.String,
+          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
           customCsrId: S.optional(S.String.pipe(T.Body("custom_csr_id"))),
           deploy: S.optional(S.String),
-          geoRestrictions: S.optional(__S(4, __c1, 0).pipe(T.Body("geo_restrictions"))),
+          geoRestrictions: S.optional(__S(12, __c3, 0).pipe(T.Body("geo_restrictions"))),
           policy: S.optional(S.String),
           privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
           type: S.optional(S.String),
@@ -484,7 +723,7 @@ function __c1(j: number): any {
         S.Struct({
           label: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesGeoRestrictions" });
+      ).annotate({ identifier: "CreateResponseGeoRestrictions" });
     case 1:
       return S.Array(S.String);
     case 2:
@@ -493,14 +732,14 @@ function __c1(j: number): any {
           privateIp: S.String.pipe(T.Body("private_ip")),
           vnetId: S.String.pipe(T.Body("vnet_id")),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesKeylessTunnel" });
+      ).annotate({ identifier: "CreateResponseKeylessServerTunnel" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           enabled: S.Boolean,
           host: S.String,
-          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
           permissions: __S(5, __c1, 1),
@@ -508,7 +747,7 @@ function __c1(j: number): any {
           status: S.String,
           tunnel: S.optional(S.NullOr(__S(6, __c1, 2))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesBase" });
+      ).annotate({ identifier: "CreateResponseKeylessServer" });
   }
 }
 function __c2(j: number): any {
@@ -516,12 +755,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          zoneId: S.String.pipe(T.Body("zone_id")),
           bundleMethod: S.optional(S.NullOr(S.String).pipe(T.Body("bundle_method"))),
           customCsrId: S.optional(S.NullOr(S.String).pipe(T.Body("custom_csr_id"))),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           geoRestrictions: S.optional(S.NullOr(__S(4, __c1, 0)).pipe(T.Body("geo_restrictions"))),
           hosts: S.optional(S.NullOr(__S(5, __c1, 1))),
-          id: S.String,
           issuer: S.optional(S.NullOr(S.String)),
           keylessServer: S.optional(S.NullOr(__S(7, __c1, 3)).pipe(T.Body("keyless_server"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
@@ -530,12 +770,21 @@ function __c2(j: number): any {
           signature: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
-          zoneId: S.String.pipe(T.Body("zone_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCustomCertificateResponse" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestGeoRestrictions" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -560,7 +809,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteCustomCertificateResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -579,15 +828,15 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetCustomCertificateRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          match: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          match: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/custom_certificates", code: 200 }))
@@ -595,17 +844,18 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ListCustomCertificatesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          zoneId: S.String.pipe(T.Body("zone_id")),
           bundleMethod: S.optional(S.NullOr(S.String).pipe(T.Body("bundle_method"))),
           customCsrId: S.optional(S.NullOr(S.String).pipe(T.Body("custom_csr_id"))),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           geoRestrictions: S.optional(S.NullOr(__S(4, __c1, 0)).pipe(T.Body("geo_restrictions"))),
           hosts: S.optional(S.NullOr(__S(5, __c1, 1))),
-          id: S.String,
           issuer: S.optional(S.NullOr(S.String)),
           keylessServer: S.optional(S.NullOr(__S(7, __c1, 3)).pipe(T.Body("keyless_server"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
@@ -614,21 +864,20 @@ function __c6(j: number): any {
           signature: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
-          zoneId: S.String.pipe(T.Body("zone_id")),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCustomCertificate" });
+      ).annotate({ identifier: "ListResultItem" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(28, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(25, __c6, 1).pipe(T.EnvelopePayload()),
+          result: __S(29, __c7, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomCertificatesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -639,7 +888,7 @@ function __c7(j: number): any {
           certificate: S.optional(S.String),
           customCsrId: S.optional(S.String.pipe(T.Body("custom_csr_id"))),
           deploy: S.optional(S.String),
-          geoRestrictions: S.optional(__S(4, __c1, 0).pipe(T.Body("geo_restrictions"))),
+          geoRestrictions: S.optional(__S(12, __c3, 0).pipe(T.Body("geo_restrictions"))),
           policy: S.optional(S.String),
           privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
         })
@@ -654,21 +903,22 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PatchCustomCertificateRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           priority: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PutPrioritizeRequestCertificatesItem" });
+      ).annotate({ identifier: "PrioritizeUpdateRequestCertificatesItem" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(36, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          certificates: __S(33, __c8, 1),
+          certificates: __S(37, __c9, 1),
         })
           .pipe(
             T.Http({

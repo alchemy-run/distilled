@@ -33,7 +33,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rum#RumSite/members/host",
+      "path": "/shapes/com.cloudflare.rum#SiteInfoListResultItem/members/host",
       "value": {
         "target": "smithy.api#String",
         "traits": {

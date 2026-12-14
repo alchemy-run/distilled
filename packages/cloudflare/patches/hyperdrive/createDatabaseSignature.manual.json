@@ -1,0 +1,95 @@
+{
+  "description": "Hand-authored: POST /accounts/{account_id}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature (create-hyperdrive-database-signature, beta) is in cloudflare/api-schemas openapi.json but not yet in the API reference. Request and result transcribed from that schema (hyperdrive_hyperdrive-database-signature-response); the signature is x-sensitive there. Wrangler calls it in `wrangler hyperdrive planetscale signature`. Delete this file when the docs gain the operation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateDatabaseSignatureRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The Cloudflare account ID."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateDatabaseSignatureResult",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The Cloudflare account the signature authorizes."
+            }
+          },
+          "timestamp": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unix timestamp, in seconds, at which the signature was issued. The integration partner rejects stale authorizations."
+            }
+          },
+          "signature": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "Hex-encoded signature authorizing the database creation."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateDatabaseSignatureResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "result": {
+            "target": "com.cloudflare.hyperdrive#CreateDatabaseSignatureResult",
+            "traits": {
+              "com.cloudflare.protocols#envelopePayload": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateDatabaseSignature",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.hyperdrive#CreateDatabaseSignatureRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.hyperdrive#CreateDatabaseSignatureResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/accounts/{account_id}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature",
+            "code": 200
+          },
+          "smithy.api#documentation": "Returns a short-lived signed authorization for creating a PlanetScale database billed through Cloudflare. Pass it to PlanetScale's create-database call, which verifies it. Requires the account to be entitled to Cloudflare-billed databases, and a token with Hyperdrive PlanetScale Setup and Billing Write."
+        }
+      }
+    }
+  ]
+}

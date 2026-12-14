@@ -77,47 +77,114 @@ export interface GetFraudRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** The type of criterion. Currently only `status_code` is supported. */
-export type FraudAuthCriteriaKind = "status_code";
-/** HTTP status codes to match against the origin response. - Maximum of 10 codes per criterion. - Each code must be a valid HTTP status code (100-599). - Codes are deduplicated and sorted on save. - Omit to leave unchanged on update. - Provide an empty array `[]` to clear codes on update. */
-export type FraudAuthCriteriaStatusCodesList = Array<number>;
-/** A criterion for determining authentication outcome. The `kind` field determines which other fields are used for matching. */
-export interface FraudAuthCriteria {
+export type GetResponseAuthenticationSettingsFailureCriteriaKind = "status_code";
+export type GetResponseAuthenticationSettingsFailureCriteriaStatusCodesList = Array<number>;
+export interface GetResponseAuthenticationSettingsFailureCriteria {
   /** The type of criterion. Currently only `status_code` is supported. */
-  kind: FraudAuthCriteriaKind | (string & {});
-  /** HTTP status codes to match against the origin response. - Maximum of 10 codes per criterion. - Each code must be a valid HTTP status code (100-599). - Codes are deduplicated and sorted on save. - Omit to leave unchanged on update. - Provide an empty array `[]` to clear codes on update. */
-  statusCodes?: FraudAuthCriteriaStatusCodesList | null | undefined;
+  kind: GetResponseAuthenticationSettingsFailureCriteriaKind;
+  /** HTTP status codes to match against the origin response. */
+  statusCodes?: GetResponseAuthenticationSettingsFailureCriteriaStatusCodesList | null | undefined;
 }
-/** Configuration for classifying login authentication outcomes based on the origin response. Requires `user_profiles` to be enabled. - Success and failure criteria are independently updatable -- sending only `success_criteria` leaves failure codes untouched, and vice versa. - Omit `authentication_settings` entirely to leave both unchanged. - Status codes must not overlap between success and failure criteria. */
-export interface FraudAuthenticationSettings {
+export type GetResponseAuthenticationSettingsSuccessCriteriaKind = "status_code";
+export type GetResponseAuthenticationSettingsSuccessCriteriaStatusCodesList = Array<number>;
+export interface GetResponseAuthenticationSettingsSuccessCriteria {
+  /** The type of criterion. Currently only `status_code` is supported. */
+  kind: GetResponseAuthenticationSettingsSuccessCriteriaKind;
+  /** HTTP status codes to match against the origin response. */
+  statusCodes?: GetResponseAuthenticationSettingsSuccessCriteriaStatusCodesList | null | undefined;
+}
+export interface GetResponseAuthenticationSettings {
   /** Criterion for identifying failed login responses. */
-  failureCriteria?: FraudAuthCriteria | null | undefined;
+  failureCriteria?: GetResponseAuthenticationSettingsFailureCriteria | null | undefined;
   /** Criterion for identifying successful login responses. */
-  successCriteria?: FraudAuthCriteria | null | undefined;
+  successCriteria?: GetResponseAuthenticationSettingsSuccessCriteria | null | undefined;
 }
-/** Whether Fraud User Profiles is enabled for the zone. */
-export type FraudUserProfilesStatus = "enabled" | "disabled";
-/** List of expressions to detect usernames in write HTTP requests. - Maximum of 10 expressions. - Omit or set to null to leave unchanged on update. - Provide an empty array `[]` to clear all expressions on update. - Invalid expressions will result in a 10400 Bad Request with details in the `messages` array. */
-export type FraudUsernameExpressions = Array<string>;
+export type GetResponseUserProfiles = "enabled" | "disabled";
+export type GetResponseUsernameExpressionsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetFraudResponse {
-  authenticationSettings?: FraudAuthenticationSettings | null | undefined;
-  userProfiles?: FraudUserProfilesStatus | null | undefined;
-  usernameExpressions?: FraudUsernameExpressions | null | undefined;
+  /** Configuration for classifying login authentication outcomes based on the origin response. Requires `user_profiles` to be enabled. */
+  authenticationSettings?: GetResponseAuthenticationSettings | null | undefined;
+  /** Whether Fraud User Profiles is enabled for the zone. */
+  userProfiles?: GetResponseUserProfiles | null | undefined;
+  /** List of expressions to detect usernames in write HTTP requests. */
+  usernameExpressions?: GetResponseUsernameExpressionsList | null | undefined;
 }
+export type UpdateRequestAuthenticationSettingsFailureCriteriaKind = "status_code";
+export type UpdateRequestAuthenticationSettingsFailureCriteriaStatusCodesList = Array<number>;
+export interface UpdateRequestAuthenticationSettingsFailureCriteria {
+  /** The type of criterion. Currently only `status_code` is supported. */
+  kind: UpdateRequestAuthenticationSettingsFailureCriteriaKind | (string & {});
+  /** HTTP status codes to match against the origin response. */
+  statusCodes?: UpdateRequestAuthenticationSettingsFailureCriteriaStatusCodesList | undefined;
+}
+export type UpdateRequestAuthenticationSettingsSuccessCriteriaKind = "status_code";
+export type UpdateRequestAuthenticationSettingsSuccessCriteriaStatusCodesList = Array<number>;
+export interface UpdateRequestAuthenticationSettingsSuccessCriteria {
+  /** The type of criterion. Currently only `status_code` is supported. */
+  kind: UpdateRequestAuthenticationSettingsSuccessCriteriaKind | (string & {});
+  /** HTTP status codes to match against the origin response. */
+  statusCodes?: UpdateRequestAuthenticationSettingsSuccessCriteriaStatusCodesList | undefined;
+}
+export interface UpdateRequestAuthenticationSettings {
+  /** Criterion for identifying failed login responses. */
+  failureCriteria?: UpdateRequestAuthenticationSettingsFailureCriteria | undefined;
+  /** Criterion for identifying successful login responses. */
+  successCriteria?: UpdateRequestAuthenticationSettingsSuccessCriteria | undefined;
+}
+export type UpdateRequestUserProfiles = "enabled" | "disabled";
+export type UpdateRequestUsernameExpressionsList = Array<string>;
 export interface PutFraudRequest {
   /** Identifier. */
   zoneId: string;
-  authenticationSettings?: FraudAuthenticationSettings | undefined;
-  userProfiles?: FraudUserProfilesStatus | (string & {}) | undefined;
-  usernameExpressions?: FraudUsernameExpressions | undefined;
+  /** Configuration for classifying login authentication outcomes based on the origin response. Requires `user_profiles` to be enabled. */
+  authenticationSettings?: UpdateRequestAuthenticationSettings | undefined;
+  /** Whether Fraud User Profiles is enabled for the zone. */
+  userProfiles?: UpdateRequestUserProfiles | (string & {}) | undefined;
+  /** List of expressions to detect usernames in write HTTP requests. */
+  usernameExpressions?: UpdateRequestUsernameExpressionsList | undefined;
 }
+export type UpdateResponseAuthenticationSettingsFailureCriteriaKind = "status_code";
+export type UpdateResponseAuthenticationSettingsFailureCriteriaStatusCodesList = Array<number>;
+export interface UpdateResponseAuthenticationSettingsFailureCriteria {
+  /** The type of criterion. Currently only `status_code` is supported. */
+  kind: UpdateResponseAuthenticationSettingsFailureCriteriaKind;
+  /** HTTP status codes to match against the origin response. */
+  statusCodes?:
+    | UpdateResponseAuthenticationSettingsFailureCriteriaStatusCodesList
+    | null
+    | undefined;
+}
+export type UpdateResponseAuthenticationSettingsSuccessCriteriaKind = "status_code";
+export type UpdateResponseAuthenticationSettingsSuccessCriteriaStatusCodesList = Array<number>;
+export interface UpdateResponseAuthenticationSettingsSuccessCriteria {
+  /** The type of criterion. Currently only `status_code` is supported. */
+  kind: UpdateResponseAuthenticationSettingsSuccessCriteriaKind;
+  /** HTTP status codes to match against the origin response. */
+  statusCodes?:
+    | UpdateResponseAuthenticationSettingsSuccessCriteriaStatusCodesList
+    | null
+    | undefined;
+}
+export interface UpdateResponseAuthenticationSettings {
+  /** Criterion for identifying failed login responses. */
+  failureCriteria?: UpdateResponseAuthenticationSettingsFailureCriteria | null | undefined;
+  /** Criterion for identifying successful login responses. */
+  successCriteria?: UpdateResponseAuthenticationSettingsSuccessCriteria | null | undefined;
+}
+export type UpdateResponseUserProfiles = "enabled" | "disabled";
+export type UpdateResponseUsernameExpressionsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutFraudResponse {
-  authenticationSettings?: FraudAuthenticationSettings | null | undefined;
-  userProfiles?: FraudUserProfilesStatus | null | undefined;
-  usernameExpressions?: FraudUsernameExpressions | null | undefined;
+  /** Configuration for classifying login authentication outcomes based on the origin response. Requires `user_profiles` to be enabled. */
+  authenticationSettings?: UpdateResponseAuthenticationSettings | null | undefined;
+  /** Whether Fraud User Profiles is enabled for the zone. */
+  userProfiles?: UpdateResponseUserProfiles | null | undefined;
+  /** List of expressions to detect usernames in write HTTP requests. */
+  usernameExpressions?: UpdateResponseUsernameExpressionsList | null | undefined;
 }
 export type GetFraudError = Forbidden | CloudflareOpError;
-/** Get Fraud Detection Settings Retrieve Fraud Detection settings for a zone. */
+/** Retrieve Fraud Detection settings for a zone. */
 export const getFraud: API.OperationMethod<
   GetFraudRequest,
   GetFraudResponse,
@@ -135,14 +202,14 @@ export const getFraud: API.OperationMethod<
 }));
 
 export type PutFraudError = Forbidden | FraudDetectionNotEntitled | CloudflareOpError;
-/** Update Fraud Detection Settings Update Fraud Detection settings for a zone. Notes on `username_expressions` behavior: - If omitted or set to null, expressions are not modified. - If provided as an empty array `[]`, all expressions will be cleared. */
+/** Update Fraud Detection settings for a zone. Notes on `username_expressions` behavior: - If omitted or set to null, expressions are not modified. - If provided as an empty array `[]`, all expressions will be cleared. */
 export const putFraud: API.OperationMethod<
   PutFraudRequest,
   PutFraudResponse,
   PutFraudError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<PutFraudRequest>,
+  input: __S(18, __c2, 2) as any as S.Schema<PutFraudRequest>,
   output: __S(12, __c1, 4) as any as S.Schema<PutFraudResponse>,
   errors: [Forbidden, FraudDetectionNotEntitled],
   serviceErrors: CloudflareServiceErrors,
@@ -177,14 +244,14 @@ function __c1(j: number): any {
           kind: S.String,
           statusCodes: S.optional(S.NullOr(__S(8, __c1, 0)).pipe(T.Body("status_codes"))),
         }),
-      ).annotate({ identifier: "FraudAuthCriteria" });
+      ).annotate({ identifier: "GetResponseAuthenticationSettingsFailureCriteria" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           failureCriteria: S.optional(S.NullOr(__S(9, __c1, 1)).pipe(T.Body("failure_criteria"))),
           successCriteria: S.optional(S.NullOr(__S(9, __c1, 1)).pipe(T.Body("success_criteria"))),
         }),
-      ).annotate({ identifier: "FraudAuthenticationSettings" });
+      ).annotate({ identifier: "GetResponseAuthenticationSettings" });
     case 3:
       return S.Array(S.String);
     case 4:
@@ -206,9 +273,23 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          statusCodes: S.optional(__S(8, __c1, 0).pipe(T.Body("status_codes"))),
+        }),
+      ).annotate({ identifier: "UpdateRequestAuthenticationSettingsFailureCriteria" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          failureCriteria: S.optional(__S(16, __c2, 0).pipe(T.Body("failure_criteria"))),
+          successCriteria: S.optional(__S(16, __c2, 0).pipe(T.Body("success_criteria"))),
+        }),
+      ).annotate({ identifier: "UpdateRequestAuthenticationSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           authenticationSettings: S.optional(
-            __S(10, __c1, 2).pipe(T.Body("authentication_settings")),
+            __S(17, __c2, 1).pipe(T.Body("authentication_settings")),
           ),
           userProfiles: S.optional(S.String.pipe(T.Body("user_profiles"))),
           usernameExpressions: S.optional(__S(11, __c1, 3).pipe(T.Body("username_expressions"))),

@@ -2,9 +2,24 @@
   "description": "Align waiting_rooms#ListForZone with distilled cloudflare/waiting-rooms listWaitingRoomsForZone",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.waiting_rooms#ListForZone",
+      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.waiting_rooms#ListForZoneRequest",
+      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZoneRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone/input/target",
       "value": "com.cloudflare.waiting_rooms#ListWaitingRoomsForZoneRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.waiting_rooms#ListForZoneResponse",
+      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZoneResponse"
     },
     {
       "op": "replace",

@@ -2,9 +2,24 @@
   "description": "Align logpush#DatasetsJobsGetForZone with distilled cloudflare/logpush getDatasetJobForZone",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DatasetsJobsGetForZone",
+      "path": "/shapes/com.cloudflare.logpush#GetDatasetJobForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DatasetsJobsGetForZoneRequest",
+      "path": "/shapes/com.cloudflare.logpush#GetDatasetJobForZoneRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.logpush#GetDatasetJobForZone/input/target",
       "value": "com.cloudflare.logpush#GetDatasetJobForZoneRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DatasetsJobsGetForZoneResponse",
+      "path": "/shapes/com.cloudflare.logpush#GetDatasetJobForZoneResponse"
     },
     {
       "op": "replace",

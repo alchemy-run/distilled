@@ -2,9 +2,24 @@
   "description": "Align token_validation#ConfigurationDelete with distilled cloudflare/token-validation deleteConfiguration",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.token_validation#ConfigurationDelete",
+      "path": "/shapes/com.cloudflare.token_validation#DeleteConfiguration"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.token_validation#ConfigurationDeleteRequest",
+      "path": "/shapes/com.cloudflare.token_validation#DeleteConfigurationRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.token_validation#DeleteConfiguration/input/target",
       "value": "com.cloudflare.token_validation#DeleteConfigurationRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.token_validation#ConfigurationDeleteResponse",
+      "path": "/shapes/com.cloudflare.token_validation#DeleteConfigurationResponse"
     },
     {
       "op": "replace",

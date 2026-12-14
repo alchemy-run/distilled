@@ -174,70 +174,90 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Specifies the type of metric to use calculating distance. */
-export type VectorizeIndexMetric = "cosine" | "euclidean" | "dot-product";
-export interface VectorizeIndexDimensionConfiguration {
+export type IndexesCreateRequestConfigIndexDimensionConfigurationMetric =
+  | "cosine"
+  | "euclidean"
+  | "dot-product";
+export interface IndexesCreateRequestConfigIndexDimensionConfiguration {
+  /** Specifies the number of dimensions for the index */
   dimensions: number;
-  metric: VectorizeIndexMetric | (string & {});
+  /** Specifies the type of metric to use calculating distance. */
+  metric: IndexesCreateRequestConfigIndexDimensionConfigurationMetric | (string & {});
 }
-/** Specifies the preset to use for the index. */
-export type VectorizeIndexPreset =
+export type IndexesCreateRequestConfigVectorizeIndexPresetConfigurationPreset =
   | "@cf/baai/bge-small-en-v1.5"
   | "@cf/baai/bge-base-en-v1.5"
   | "@cf/baai/bge-large-en-v1.5"
   | "openai/text-embedding-ada-002"
   | "cohere/embed-multilingual-v2.0";
-export interface VectorizeIndexPresetConfiguration {
-  preset: VectorizeIndexPreset | (string & {});
+export interface IndexesCreateRequestConfigVectorizeIndexPresetConfiguration {
+  /** Specifies the preset to use for the index. */
+  preset: IndexesCreateRequestConfigVectorizeIndexPresetConfigurationPreset | (string & {});
 }
-export type CreateIndexRequestConfig =
-  | VectorizeIndexDimensionConfiguration
-  | VectorizeIndexPresetConfiguration;
+export type IndexesCreateRequestConfig =
+  | IndexesCreateRequestConfigIndexDimensionConfiguration
+  | IndexesCreateRequestConfigVectorizeIndexPresetConfiguration;
 export interface CreateIndexRequest {
   /** Identifier */
   accountId: string;
-  config: CreateIndexRequestConfig;
-  description?: string | undefined;
+  /** Specifies the type of configuration to use for the index. */
+  config: IndexesCreateRequestConfig;
   name: string;
+  /** Specifies the description of the index. */
+  description?: string | undefined;
 }
-export interface CreateIndexResponseConfig {
+export type IndexesCreateResponseConfigMetric = "cosine" | "euclidean" | "dot-product";
+export type IndexesCreateResponseConfigPreset =
+  | "@cf/baai/bge-small-en-v1.5"
+  | "@cf/baai/bge-base-en-v1.5"
+  | "@cf/baai/bge-large-en-v1.5"
+  | "openai/text-embedding-ada-002"
+  | "cohere/embed-multilingual-v2.0";
+export interface IndexesCreateResponseConfig {
+  /** Specifies the number of dimensions for the index */
   dimensions: number;
-  metric: VectorizeIndexMetric;
-  preset?: VectorizeIndexPreset | null | undefined;
+  /** Specifies the type of metric to use calculating distance. */
+  metric: IndexesCreateResponseConfigMetric;
+  /** Specifies the preset to use for the index. */
+  preset?: IndexesCreateResponseConfigPreset | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateIndexResponse {
-  config?: CreateIndexResponseConfig | null | undefined;
+  config?: IndexesCreateResponseConfig | null | undefined;
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdOn?: string | null | undefined;
+  /** Specifies the description of the index. */
   description?: string | null | undefined;
   /** Specifies the timestamp the resource was modified as an ISO8601 string. */
   modifiedOn?: string | null | undefined;
   name?: string | null | undefined;
 }
-/** Specifies the type of metadata property to index. */
-export type CreateIndexMetadataIndexRequestIndexType = "string" | "number" | "boolean";
+export type IndexesMetadataIndexCreateRequestIndexType = "string" | "number" | "boolean";
 export interface CreateIndexMetadataIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** Specifies the type of metadata property to index. */
-  indexType: CreateIndexMetadataIndexRequestIndexType | (string & {});
+  indexType: IndexesMetadataIndexCreateRequestIndexType | (string & {});
   /** Specifies the metadata property to index. */
   propertyName: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateIndexMetadataIndexResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
-/** A list of vector identifiers to delete from the index indicated by the path. */
-export type DeleteByIdsIndexRequestIdsList = Array<string>;
+export type IndexesDeleteByIdsRequestIdsList = Array<string>;
 export interface DeleteByIdsIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** A list of vector identifiers to delete from the index indicated by the path. */
-  ids?: DeleteByIdsIndexRequestIdsList | undefined;
+  ids?: IndexesDeleteByIdsRequestIdsList | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteByIdsIndexResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
 export interface DeleteIndexRequest {
@@ -245,7 +265,7 @@ export interface DeleteIndexRequest {
   accountId: string;
   indexName: string;
 }
-export type DeleteIndexResponse = unknown | null;
+export type DeleteIndexResponse = unknown;
 export interface DeleteIndexMetadataIndexRequest {
   /** Identifier */
   accountId: string;
@@ -253,38 +273,55 @@ export interface DeleteIndexMetadataIndexRequest {
   /** Specifies the metadata property for which the index must be deleted. */
   propertyName: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteIndexMetadataIndexResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
-/** A list of vector identifiers to retrieve from the index indicated by the path. */
-export type GetByIdsIndexRequestIdsList = Array<string>;
+export type IndexesGetByIdsRequestIdsList = Array<string>;
 export interface GetByIdsIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** A list of vector identifiers to retrieve from the index indicated by the path. */
-  ids?: GetByIdsIndexRequestIdsList | undefined;
+  ids?: IndexesGetByIdsRequestIdsList | undefined;
 }
-export type VectorizeIndexGetVectorsByIdResponseItemValuesList = Array<number>;
-export interface VectorizeIndexGetVectorsByIdResponseItem {
+export type IndexesGetByIdsResultItemValuesList = Array<number>;
+export interface IndexesGetByIdsResultItem {
+  /** Identifier for a Vector */
   id?: string | null | undefined;
   metadata?: unknown | null | undefined;
   namespace?: string | null | undefined;
-  values?: VectorizeIndexGetVectorsByIdResponseItemValuesList | null | undefined;
+  values?: IndexesGetByIdsResultItemValuesList | null | undefined;
 }
-/** Array of vectors with matching ids. */
-export type VectorizeIndexGetVectorsByIdResponse = Array<VectorizeIndexGetVectorsByIdResponseItem>;
-export type GetByIdsIndexResponse = VectorizeIndexGetVectorsByIdResponse;
+export type IndexesGetByIdsResultList = Array<IndexesGetByIdsResultItem>;
+export type GetByIdsIndexResponse = IndexesGetByIdsResultList;
 export interface GetIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
 }
-export type GetIndexResponseConfig = CreateIndexResponseConfig;
+export type IndexesGetResponseConfigMetric = "cosine" | "euclidean" | "dot-product";
+export type IndexesGetResponseConfigPreset =
+  | "@cf/baai/bge-small-en-v1.5"
+  | "@cf/baai/bge-base-en-v1.5"
+  | "@cf/baai/bge-large-en-v1.5"
+  | "openai/text-embedding-ada-002"
+  | "cohere/embed-multilingual-v2.0";
+export interface IndexesGetResponseConfig {
+  /** Specifies the number of dimensions for the index */
+  dimensions: number;
+  /** Specifies the type of metric to use calculating distance. */
+  metric: IndexesGetResponseConfigMetric;
+  /** Specifies the preset to use for the index. */
+  preset?: IndexesGetResponseConfigPreset | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetIndexResponse {
-  config?: CreateIndexResponseConfig | null | undefined;
+  config?: IndexesGetResponseConfig | null | undefined;
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdOn?: string | null | undefined;
+  /** Specifies the description of the index. */
   description?: string | null | undefined;
   /** Specifies the timestamp the resource was modified as an ISO8601 string. */
   modifiedOn?: string | null | undefined;
@@ -295,7 +332,9 @@ export interface GetIndexInfoRequest {
   accountId: string;
   indexName: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetIndexInfoResponse {
+  /** Specifies the number of dimensions for the index */
   dimensions?: number | null | undefined;
   /** Specifies the timestamp the last mutation batch was processed as an ISO8601 string. */
   processedUpToDatetime?: string | null | undefined;
@@ -304,37 +343,54 @@ export interface GetIndexInfoResponse {
   /** Specifies the number of vectors present in the index */
   vectorCount?: number | null | undefined;
 }
-/** Behavior for ndjson parse failures. */
-export type InsertIndexRequestUnparsableBehavior = "error" | "discard";
+export type IndexesInsertRequestUnparsableBehavior = "error" | "discard";
 export interface InsertIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** Behavior for ndjson parse failures. */
-  unparsableBehavior?: InsertIndexRequestUnparsableBehavior | (string & {}) | undefined;
+  unparsableBehavior?: IndexesInsertRequestUnparsableBehavior | (string & {}) | undefined;
   /** Vectors as newline-delimited JSON (application/x-ndjson), one vector object per line. */
   body: RawBody;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface InsertIndexResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
 export interface ListIndexesRequest {
   /** Identifier */
   accountId: string;
 }
-export type VectorizeCreateIndexResponseConfig = CreateIndexResponseConfig;
-export interface VectorizeCreateIndexResponse {
-  config?: CreateIndexResponseConfig | null | undefined;
+export type IndexesListResultItemConfigMetric = "cosine" | "euclidean" | "dot-product";
+export type IndexesListResultItemConfigPreset =
+  | "@cf/baai/bge-small-en-v1.5"
+  | "@cf/baai/bge-base-en-v1.5"
+  | "@cf/baai/bge-large-en-v1.5"
+  | "openai/text-embedding-ada-002"
+  | "cohere/embed-multilingual-v2.0";
+export interface IndexesListResultItemConfig {
+  /** Specifies the number of dimensions for the index */
+  dimensions: number;
+  /** Specifies the type of metric to use calculating distance. */
+  metric: IndexesListResultItemConfigMetric;
+  /** Specifies the preset to use for the index. */
+  preset?: IndexesListResultItemConfigPreset | null | undefined;
+}
+export interface IndexesListResultItem {
+  config?: IndexesListResultItemConfig | null | undefined;
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdOn?: string | null | undefined;
+  /** Specifies the description of the index. */
   description?: string | null | undefined;
   /** Specifies the timestamp the resource was modified as an ISO8601 string. */
   modifiedOn?: string | null | undefined;
   name?: string | null | undefined;
 }
-export type ListIndexesResponseBodyList = Array<VectorizeCreateIndexResponse>;
+export type IndexesListResultList = Array<IndexesListResultItem>;
 export interface ListIndexesResponse {
-  result: ListIndexesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: IndexesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -343,23 +399,22 @@ export interface ListIndexMetadataIndexesRequest {
   accountId: string;
   indexName: string;
 }
-/** Specifies the type of indexed metadata property. */
-export type ListIndexMetadataIndexesResponseMetadataIndexesItemIndexType =
+export type IndexesMetadataIndexListResponseMetadataIndexesItemIndexType =
   | "string"
   | "number"
   | "boolean";
-export interface ListIndexMetadataIndexesResponseMetadataIndexesItem {
+export interface IndexesMetadataIndexListResponseMetadataIndexesItem {
   /** Specifies the type of indexed metadata property. */
-  indexType?: ListIndexMetadataIndexesResponseMetadataIndexesItemIndexType | null | undefined;
+  indexType?: IndexesMetadataIndexListResponseMetadataIndexesItemIndexType | null | undefined;
   /** Specifies the indexed metadata property. */
   propertyName?: string | null | undefined;
 }
-/** Array of indexed metadata properties. */
-export type ListIndexMetadataIndexesResponseMetadataIndexesList =
-  Array<ListIndexMetadataIndexesResponseMetadataIndexesItem>;
+export type IndexesMetadataIndexListResponseMetadataIndexesList =
+  Array<IndexesMetadataIndexListResponseMetadataIndexesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListIndexMetadataIndexesResponse {
   /** Array of indexed metadata properties. */
-  metadataIndexes?: ListIndexMetadataIndexesResponseMetadataIndexesList | null | undefined;
+  metadataIndexes?: IndexesMetadataIndexListResponseMetadataIndexesList | null | undefined;
 }
 export interface ListVectorsIndexRequest {
   /** Identifier */
@@ -370,73 +425,74 @@ export interface ListVectorsIndexRequest {
   /** Cursor for pagination to get the next page of results */
   cursor?: string | undefined;
 }
-export interface VectorizeVectorListItem {
+export interface IndexesListVectorsResponseVectorsItem {
+  /** Identifier for a Vector */
   id: string;
 }
-/** Array of vector items */
-export type ListVectorsIndexResponseVectorsList = Array<VectorizeVectorListItem>;
+export type IndexesListVectorsResponseVectorsList = Array<IndexesListVectorsResponseVectorsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListVectorsIndexResponse {
   /** Number of vectors returned in this response */
   count: number;
-  /** When the cursor expires as an ISO8601 string */
-  cursorExpirationTimestamp?: string | null | undefined;
   /** Whether there are more vectors available beyond this response */
   isTruncated: boolean;
-  /** Cursor for the next page of results */
-  nextCursor?: string | null | undefined;
   /** Total number of vectors in the index */
   totalCount: number;
   /** Array of vector items */
-  vectors: ListVectorsIndexResponseVectorsList;
+  vectors: IndexesListVectorsResponseVectorsList;
+  /** When the cursor expires as an ISO8601 string */
+  cursorExpirationTimestamp?: string | null | undefined;
+  /** Cursor for the next page of results */
+  nextCursor?: string | null | undefined;
 }
-/** Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors. */
-export type QueryIndexRequestReturnMetadata = "none" | "indexed" | "all";
-/** The search vector that will be used to find the nearest neighbors. */
-export type QueryIndexRequestVectorList = Array<number>;
+export type IndexesQueryRequestVectorList = Array<number>;
+export type IndexesQueryRequestReturnMetadata = "none" | "indexed" | "all";
 export interface QueryIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
+  /** The search vector that will be used to find the nearest neighbors. */
+  vector: IndexesQueryRequestVectorList;
   /** A metadata filter expression used to limit nearest neighbor results. */
   filter?: unknown | undefined;
   /** Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors. */
-  returnMetadata?: QueryIndexRequestReturnMetadata | (string & {}) | undefined;
+  returnMetadata?: IndexesQueryRequestReturnMetadata | (string & {}) | undefined;
   /** Whether to return the values associated with the closest vectors. */
   returnValues?: boolean | undefined;
   /** The number of nearest neighbors to find. */
   topK?: number | undefined;
-  /** The search vector that will be used to find the nearest neighbors. */
-  vector: QueryIndexRequestVectorList;
 }
-export type QueryIndexResponseMatchesItemValuesList = Array<number>;
-export interface QueryIndexResponseMatchesItem {
+export type IndexesQueryResponseMatchesItemValuesList = Array<number>;
+export interface IndexesQueryResponseMatchesItem {
+  /** Identifier for a Vector */
   id?: string | null | undefined;
   metadata?: unknown | null | undefined;
   namespace?: string | null | undefined;
   /** The score of the vector according to the index's distance metric */
   score?: number | null | undefined;
-  values?: QueryIndexResponseMatchesItemValuesList | null | undefined;
+  values?: IndexesQueryResponseMatchesItemValuesList | null | undefined;
 }
-/** Array of vectors matched by the search */
-export type QueryIndexResponseMatchesList = Array<QueryIndexResponseMatchesItem>;
+export type IndexesQueryResponseMatchesList = Array<IndexesQueryResponseMatchesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface QueryIndexResponse {
   /** Specifies the count of vectors returned by the search */
   count?: number | null | undefined;
   /** Array of vectors matched by the search */
-  matches?: QueryIndexResponseMatchesList | null | undefined;
+  matches?: IndexesQueryResponseMatchesList | null | undefined;
 }
-/** Behavior for ndjson parse failures. */
-export type UpsertIndexRequestUnparsableBehavior = "error" | "discard";
+export type IndexesUpsertRequestUnparsableBehavior = "error" | "discard";
 export interface UpsertIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** Behavior for ndjson parse failures. */
-  unparsableBehavior?: UpsertIndexRequestUnparsableBehavior | (string & {}) | undefined;
+  unparsableBehavior?: IndexesUpsertRequestUnparsableBehavior | (string & {}) | undefined;
   /** Vectors as newline-delimited JSON (application/x-ndjson), one vector object per line. */
   body: RawBody;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpsertIndexResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
 export type CreateIndexError =
@@ -444,7 +500,7 @@ export type CreateIndexError =
   | IndexInvalidName
   | IndexInvalidConfig
   | CloudflareOpError;
-/** Create Vectorize Index Creates and returns a new Vectorize Index. */
+/** Creates and returns a new Vectorize Index. */
 export const createIndex: API.OperationMethod<
   CreateIndexRequest,
   CreateIndexResponse,
@@ -466,7 +522,7 @@ export type CreateIndexMetadataIndexError =
   | MetadataIndexAlreadyExists
   | MetadataIndexInvalidType
   | CloudflareOpError;
-/** Create Metadata Index Enable metadata filtering based on metadata property. Limited to 10 properties. */
+/** Enable metadata filtering based on metadata property. Limited to 10 properties. */
 export const createIndexMetadataIndex: API.OperationMethod<
   CreateIndexMetadataIndexRequest,
   CreateIndexMetadataIndexResponse,
@@ -484,7 +540,7 @@ export const createIndexMetadataIndex: API.OperationMethod<
 }));
 
 export type DeleteByIdsIndexError = CloudflareOpError;
-/** Delete Vectors By Identifier Delete a set of vectors from an index by their vector identifiers. */
+/** Delete a set of vectors from an index by their vector identifiers. */
 export const deleteByIdsIndex: API.OperationMethod<
   DeleteByIdsIndexRequest,
   DeleteByIdsIndexResponse,
@@ -502,7 +558,7 @@ export const deleteByIdsIndex: API.OperationMethod<
 }));
 
 export type DeleteIndexError = NotFound | Gone | CloudflareOpError;
-/** Delete Vectorize Index Deletes the specified Vectorize Index. */
+/** Deletes the specified Vectorize Index. */
 export const deleteIndex: API.OperationMethod<
   DeleteIndexRequest,
   DeleteIndexResponse,
@@ -524,7 +580,7 @@ export type DeleteIndexMetadataIndexError =
   | Gone
   | MetadataIndexNotFound
   | CloudflareOpError;
-/** Delete Metadata Index Allow Vectorize to delete the specified metadata index. */
+/** Allow Vectorize to delete the specified metadata index. */
 export const deleteIndexMetadataIndex: API.OperationMethod<
   DeleteIndexMetadataIndexRequest,
   DeleteIndexMetadataIndexResponse,
@@ -542,7 +598,7 @@ export const deleteIndexMetadataIndex: API.OperationMethod<
 }));
 
 export type GetByIdsIndexError = CloudflareOpError;
-/** Get Vectors By Identifier Get a set of vectors from an index by their vector identifiers. */
+/** Get a set of vectors from an index by their vector identifiers. */
 export const getByIdsIndex: API.OperationMethod<
   GetByIdsIndexRequest,
   GetByIdsIndexResponse,
@@ -560,7 +616,7 @@ export const getByIdsIndex: API.OperationMethod<
 }));
 
 export type GetIndexError = NotFound | Gone | CloudflareOpError;
-/** Get Vectorize Index Returns the specified Vectorize Index. */
+/** Returns the specified Vectorize Index. */
 export const getIndex: API.OperationMethod<
   GetIndexRequest,
   GetIndexResponse,
@@ -578,7 +634,7 @@ export const getIndex: API.OperationMethod<
 }));
 
 export type GetIndexInfoError = CloudflareOpError;
-/** Get Vectorize Index Info Get information about a vectorize index. */
+/** Get information about a vectorize index. */
 export const getIndexInfo: API.OperationMethod<
   GetIndexInfoRequest,
   GetIndexInfoResponse,
@@ -596,7 +652,7 @@ export const getIndexInfo: API.OperationMethod<
 }));
 
 export type InsertIndexError = CloudflareOpError;
-/** Insert Vectors Inserts vectors into the specified index and returns a mutation id corresponding to the vectors enqueued for insertion. */
+/** Inserts vectors into the specified index and returns a mutation id corresponding to the vectors enqueued for insertion. */
 export const insertIndex: API.OperationMethod<
   InsertIndexRequest,
   InsertIndexResponse,
@@ -614,13 +670,13 @@ export const insertIndex: API.OperationMethod<
 }));
 
 export type ListIndexesError = NotFound | Gone | CloudflareOpError;
-/** List Vectorize Indexes Returns a list of Vectorize Indexes */
+/** Returns a list of Vectorize Indexes */
 export const listIndexes: API.PaginatedOperationMethod<
   ListIndexesRequest,
   ListIndexesResponse,
   ListIndexesError,
   CloudflareOpContext,
-  VectorizeCreateIndexResponse
+  IndexesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(36, __c9, 0) as any as S.Schema<ListIndexesRequest>,
@@ -637,7 +693,7 @@ export const listIndexes: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListIndexMetadataIndexesError = NotFound | Gone | CloudflareOpError;
-/** List Metadata Indexes List Metadata Indexes for the specified Vectorize Index. */
+/** List Metadata Indexes for the specified Vectorize Index. */
 export const listIndexMetadataIndexes: API.OperationMethod<
   ListIndexMetadataIndexesRequest,
   ListIndexMetadataIndexesResponse,
@@ -655,7 +711,7 @@ export const listIndexMetadataIndexes: API.OperationMethod<
 }));
 
 export type ListVectorsIndexError = CloudflareOpError;
-/** List Vectors Returns a paginated list of vector identifiers from the specified index. */
+/** Returns a paginated list of vector identifiers from the specified index. */
 export const listVectorsIndex: API.OperationMethod<
   ListVectorsIndexRequest,
   ListVectorsIndexResponse,
@@ -673,7 +729,7 @@ export const listVectorsIndex: API.OperationMethod<
 }));
 
 export type QueryIndexError = CloudflareOpError;
-/** Query Vectors Finds vectors closest to a given vector in an index. */
+/** Finds vectors closest to a given vector in an index. */
 export const queryIndex: API.OperationMethod<
   QueryIndexRequest,
   QueryIndexResponse,
@@ -691,7 +747,7 @@ export const queryIndex: API.OperationMethod<
 }));
 
 export type UpsertIndexError = CloudflareOpError;
-/** Upsert Vectors Upserts vectors into the specified index, creating them if they do not exist and returns a mutation id corresponding to the vectors enqueued for upsertion. */
+/** Upserts vectors into the specified index, creating them if they do not exist and returns a mutation id corresponding to the vectors enqueued for upsertion. */
 export const upsertIndex: API.OperationMethod<
   UpsertIndexRequest,
   UpsertIndexResponse,
@@ -754,7 +810,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteIndexRequest" });
     case 1:
       return S.suspend(() =>
-        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteIndexResponse" });
   }
 }
@@ -804,7 +860,7 @@ function __c4(j: number): any {
           namespace: S.optional(S.NullOr(S.String)),
           values: S.optional(S.NullOr(__S(20, __c5, 0))),
         }),
-      ).annotate({ identifier: "VectorizeIndexGetVectorsByIdResponseItem" });
+      ).annotate({ identifier: "IndexesGetByIdsResultItem" });
     case 2:
       return S.Array(__S(17, __c4, 1));
     case 3:
@@ -913,7 +969,7 @@ function __c9(j: number): any {
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "VectorizeCreateIndexResponse" });
+      ).annotate({ identifier: "IndexesListResultItem" });
     case 2:
       return S.Array(__S(37, __c9, 1));
     case 3:
@@ -948,7 +1004,7 @@ function __c10(j: number): any {
           indexType: S.optional(S.NullOr(S.String)),
           propertyName: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListIndexMetadataIndexesResponseMetadataIndexesItem" });
+      ).annotate({ identifier: "IndexesMetadataIndexListResponseMetadataIndexesItem" });
     case 2:
       return S.Array(__S(41, __c10, 1));
     case 3:
@@ -983,18 +1039,18 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "VectorizeVectorListItem" });
+      ).annotate({ identifier: "IndexesListVectorsResponseVectorsItem" });
     case 2:
       return S.Array(__S(45, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          cursorExpirationTimestamp: S.optional(S.NullOr(S.String)),
           isTruncated: S.Boolean,
-          nextCursor: S.optional(S.NullOr(S.String)),
           totalCount: S.Number,
           vectors: __S(46, __c11, 2),
+          cursorExpirationTimestamp: S.optional(S.NullOr(S.String)),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVectorsIndexResponse" });
   }
@@ -1006,11 +1062,11 @@ function __c12(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           indexName: S.String.pipe(T.Label("index_name")),
+          vector: __S(20, __c5, 0),
           filter: S.optional(S.Unknown),
           returnMetadata: S.optional(S.String),
           returnValues: S.optional(S.Boolean),
           topK: S.optional(S.Number),
-          vector: __S(20, __c5, 0),
         })
           .pipe(
             T.Http({
@@ -1030,7 +1086,7 @@ function __c12(j: number): any {
           score: S.optional(S.NullOr(S.Number)),
           values: S.optional(S.NullOr(__S(20, __c5, 0))),
         }),
-      ).annotate({ identifier: "QueryIndexResponseMatchesItem" });
+      ).annotate({ identifier: "IndexesQueryResponseMatchesItem" });
     case 2:
       return S.Array(__S(49, __c12, 1));
     case 3:
@@ -1072,13 +1128,13 @@ function __c14(j: number): any {
           dimensions: S.Number,
           metric: S.String,
         }),
-      ).annotate({ identifier: "VectorizeIndexDimensionConfiguration" });
+      ).annotate({ identifier: "IndexesCreateRequestConfigIndexDimensionConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           preset: S.String,
         }),
-      ).annotate({ identifier: "VectorizeIndexPresetConfiguration" });
+      ).annotate({ identifier: "IndexesCreateRequestConfigVectorizeIndexPresetConfiguration" });
     case 2:
       return S.Union([__S(56, __c14, 0), __S(57, __c14, 1)]);
     case 3:
@@ -1086,8 +1142,8 @@ function __c14(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           config: __S(58, __c14, 2),
-          description: S.optional(S.String),
           name: S.String,
+          description: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -1123,7 +1179,7 @@ function __c16(j: number): any {
           metric: S.String,
           preset: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateIndexResponseConfig" });
+      ).annotate({ identifier: "IndexesCreateResponseConfig" });
   }
 }
 function __c17(j: number): any {

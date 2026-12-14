@@ -29,66 +29,39 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface GetSqlRequest {
-  /** Cloudflare account identifier. */
+export interface SqlQueryRequest {
   accountId: string;
   /** Supply a SQL query to run against your Analytics Engine datasets. Use only SELECT statements. The service validates the query against a restricted SQL grammar before execution. */
-  query: string;
+  body: string;
 }
-export type AnalyticsEngineJsonFormatResponseDataItemMap = { [key: string]: unknown | undefined };
-/** Array of result rows. Each row is an object with keys corresponding to the selected columns. */
-export type AnalyticsEngineJsonFormatResponseDataList =
-  Array<AnalyticsEngineJsonFormatResponseDataItemMap>;
-export interface AnalyticsEngineJsonFormatResponseMetaItem {
+export type SqlQueryResponseDataItemMap = { [key: string]: unknown | undefined };
+export type SqlQueryResponseDataList = Array<SqlQueryResponseDataItemMap>;
+export interface SqlQueryResponseMetaItem {
   /** Column name. */
   name: string;
   /** Column data type. */
   type: string;
 }
-/** Column metadata describing the name and type of each column in the result set. */
-export type AnalyticsEngineJsonFormatResponseMetaList =
-  Array<AnalyticsEngineJsonFormatResponseMetaItem>;
-/** Response structure when FORMAT JSON is specified in the query. Contains the query result rows, column metadata, and a row count. */
-export interface AnalyticsEngineJsonFormatResponse {
+export type SqlQueryResponseMetaList = Array<SqlQueryResponseMetaItem>;
+/** Raw response payload (operation does not use the standard v4 result envelope). */
+export interface SqlQueryResponse {
   /** Array of result rows. Each row is an object with keys corresponding to the selected columns. */
-  data: AnalyticsEngineJsonFormatResponseDataList;
+  data: SqlQueryResponseDataList;
   /** Column metadata describing the name and type of each column in the result set. */
-  meta: AnalyticsEngineJsonFormatResponseMetaList;
+  meta: SqlQueryResponseMetaList;
   /** Total number of rows in the result set. */
   rows: number;
 }
-export interface SqlQueryRequest {
-  /** Cloudflare account identifier. */
-  accountId: string;
-}
-export type GetSqlError = CloudflareOpError;
-/** Execute an Analytics Engine SQL query via query parameter Executes a SQL query against Workers Analytics Engine data. Pass the SQL query as a query parameter. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Use the POST method for longer queries that may exceed URL length limits. */
-export const getSql: API.OperationMethod<
-  GetSqlRequest,
-  AnalyticsEngineJsonFormatResponse,
-  GetSqlError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetSqlRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<AnalyticsEngineJsonFormatResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSql",
-}));
-
 export type SqlQueryError = CloudflareOpError;
-/** Execute an Analytics Engine SQL query via request body Executes a SQL query against Workers Analytics Engine data. Pass the SQL query in the request body as plain text. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Prefer this method for longer queries that may exceed URL length limits. */
+/** Executes a SQL query against Workers Analytics Engine data. Pass the SQL query in the request body as plain text. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Prefer this method for longer queries that may exceed URL length limits. */
 export const sqlQuery: API.OperationMethod<
   SqlQueryRequest,
-  AnalyticsEngineJsonFormatResponse,
+  SqlQueryResponse,
   SqlQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<SqlQueryRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<AnalyticsEngineJsonFormatResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<SqlQueryRequest>,
+  output: __S(5, __c0, 5) as any as S.Schema<SqlQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -104,48 +77,32 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          query: S.String.pipe(T.Query()),
+          body: S.String.pipe(T.HttpBody()),
         }).pipe(
-          T.Http({ method: "GET", uri: "/accounts/{account_id}/analytics_engine/sql", code: 200 }),
+          T.Http({ method: "POST", uri: "/accounts/{account_id}/analytics_engine/sql", code: 200 }),
         ),
-      ).annotate({ identifier: "GetSqlRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
+      ).annotate({ identifier: "SqlQueryRequest" });
     case 1:
-      return S.Array(__S(8, __c1, 0));
+      return S.Record(S.String, S.Unknown);
     case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsEngineJsonFormatResponseMetaItem" });
-    case 3:
-      return S.Array(__S(10, __c1, 2));
+      ).annotate({ identifier: "SqlQueryResponseMetaItem" });
     case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(9, __c1, 1),
-          meta: __S(11, __c1, 3),
+          data: __S(2, __c0, 2),
+          meta: __S(4, __c0, 4),
           rows: S.Number,
         }),
-      ).annotate({ identifier: "AnalyticsEngineJsonFormatResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/accounts/{account_id}/analytics_engine/sql", code: 200 }),
-        ),
-      ).annotate({ identifier: "SqlQueryRequest" });
+      ).annotate({ identifier: "SqlQueryResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

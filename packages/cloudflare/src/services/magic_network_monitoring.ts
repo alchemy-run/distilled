@@ -164,9 +164,8 @@ export class MnmRuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type MagicVisibilityMnmMnmConfigRouterIps = Array<string>;
-/** Object representing a warp device with an ID and name. */
-export interface MagicVisibilityMnmMnmConfigWarpDevice {
+export type ConfigsCreateRequestRouterIpsList = Array<string>;
+export interface ConfigsCreateRequestWarpDevicesItem {
   /** Unique identifier for the warp device. */
   id: string;
   /** Name of the warp device. */
@@ -174,22 +173,31 @@ export interface MagicVisibilityMnmMnmConfigWarpDevice {
   /** IPv4 CIDR of the router sourcing flow data associated with this warp device. Only /32 addresses are currently supported. */
   routerIp: string;
 }
-export type MagicVisibilityMnmMnmConfigWarpDevices = Array<MagicVisibilityMnmMnmConfigWarpDevice>;
+export type ConfigsCreateRequestWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
 export interface CreateConfigRequest {
   accountId: string;
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps?: MagicVisibilityMnmMnmConfigRouterIps | undefined;
-  warpDevices?: MagicVisibilityMnmMnmConfigWarpDevices | undefined;
+  routerIps?: ConfigsCreateRequestRouterIpsList | undefined;
+  warpDevices?: ConfigsCreateRequestWarpDevicesList | undefined;
 }
+export type ConfigsCreateResponseRouterIpsList = Array<string>;
+export type ConfigsCreateResponseWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsCreateResponseWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateConfigResponse {
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps: MagicVisibilityMnmMnmConfigRouterIps;
-  warpDevices: MagicVisibilityMnmMnmConfigWarpDevices;
+  routerIps: ConfigsCreateResponseRouterIpsList;
+  warpDevices: ConfigsCreateResponseWarpDevicesList;
 }
-/** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
-export type MagicVisibilityMnmMnmRuleDuration =
+export type RulesCreateRequestPrefixesList = Array<string>;
+export type RulesCreateRequestType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesCreateRequestDuration =
   | "1m"
   | "5m"
   | "10m"
@@ -198,40 +206,68 @@ export type MagicVisibilityMnmMnmRuleDuration =
   | "30m"
   | "45m"
   | "60m";
-/** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
-export type MagicVisibilityMnmMnmRulePrefixMatch = "exact" | "subnet" | "supernet";
-export type MagicVisibilityMnmMnmRuleIpPrefixes = Array<string>;
-/** MNM rule type. */
-export type MagicVisibilityMnmMnmRuleType = "threshold" | "zscore" | "advanced_ddos";
-/** Level of sensitivity set for zscore rules. */
-export type MagicVisibilityMnmMnmRuleZscoreSensitivity = "low" | "medium" | "high";
-/** Target of the zscore rule analysis. */
-export type MagicVisibilityMnmMnmRuleZscoreTarget = "bits" | "packets";
+export type RulesCreateRequestPrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesCreateRequestZscoreSensitivity = "low" | "medium" | "high";
+export type RulesCreateRequestZscoreTarget = "bits" | "packets";
 export interface CreateRuleRequest {
   accountId: string;
-  automaticAdvertisement: boolean | null;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
+  name: string;
+  prefixes: RulesCreateRequestPrefixesList;
+  /** MNM rule type. */
+  type: RulesCreateRequestType | (string & {});
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   bandwidthThreshold?: number | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | (string & {}) | undefined;
-  name: string;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesCreateRequestDuration | (string & {}) | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | (string & {}) | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType | (string & {});
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | (string & {}) | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | (string & {}) | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesCreateRequestPrefixMatch | (string & {}) | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesCreateRequestZscoreSensitivity | (string & {}) | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesCreateRequestZscoreTarget | (string & {}) | undefined;
 }
+export type RulesCreateResponsePrefixesList = Array<string>;
+export type RulesCreateResponseType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesCreateResponseDuration =
+  | "1m"
+  | "5m"
+  | "10m"
+  | "15m"
+  | "20m"
+  | "30m"
+  | "45m"
+  | "60m";
+export type RulesCreateResponsePrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesCreateResponseZscoreSensitivity = "low" | "medium" | "high";
+export type RulesCreateResponseZscoreTarget = "bits" | "packets";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateRuleResponse {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | null | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | null | undefined;
+  /** The id of the rule. Must be unique. */
   id: string;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
   name: string;
+  prefixes: RulesCreateResponsePrefixesList;
+  /** MNM rule type. */
+  type: RulesCreateResponseType;
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
+  bandwidthThreshold?: number | null | undefined;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesCreateResponseDuration | null | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | null | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType;
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesCreateResponsePrefixMatch | null | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesCreateResponseZscoreSensitivity | null | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesCreateResponseZscoreTarget | null | undefined;
 }
 export interface CreateVpcFlowTokenRequest {
   accountId: string;
@@ -240,216 +276,379 @@ export type CreateVpcFlowTokenResponse = string;
 export interface DeleteConfigRequest {
   accountId: string;
 }
+export type ConfigsDeleteResponseRouterIpsList = Array<string>;
+export type ConfigsDeleteResponseWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsDeleteResponseWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteConfigResponse {
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps: MagicVisibilityMnmMnmConfigRouterIps;
-  warpDevices: MagicVisibilityMnmMnmConfigWarpDevices;
+  routerIps: ConfigsDeleteResponseRouterIpsList;
+  warpDevices: ConfigsDeleteResponseWarpDevicesList;
 }
 export interface DeleteRuleRequest {
   accountId: string;
   /** The id of the rule. Must be unique. */
   ruleId: string;
 }
+export type RulesDeleteResponsePrefixesList = Array<string>;
+export type RulesDeleteResponseType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesDeleteResponseDuration =
+  | "1m"
+  | "5m"
+  | "10m"
+  | "15m"
+  | "20m"
+  | "30m"
+  | "45m"
+  | "60m";
+export type RulesDeleteResponsePrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesDeleteResponseZscoreSensitivity = "low" | "medium" | "high";
+export type RulesDeleteResponseZscoreTarget = "bits" | "packets";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRuleResponse {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | null | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | null | undefined;
+  /** The id of the rule. Must be unique. */
   id: string;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
   name: string;
+  prefixes: RulesDeleteResponsePrefixesList;
+  /** MNM rule type. */
+  type: RulesDeleteResponseType;
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
+  bandwidthThreshold?: number | null | undefined;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesDeleteResponseDuration | null | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | null | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType;
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesDeleteResponsePrefixMatch | null | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesDeleteResponseZscoreSensitivity | null | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesDeleteResponseZscoreTarget | null | undefined;
 }
 export interface GetConfigRequest {
   accountId: string;
 }
+export type ConfigsGetResponseRouterIpsList = Array<string>;
+export type ConfigsGetResponseWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsGetResponseWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigResponse {
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps: MagicVisibilityMnmMnmConfigRouterIps;
-  warpDevices: MagicVisibilityMnmMnmConfigWarpDevices;
+  routerIps: ConfigsGetResponseRouterIpsList;
+  warpDevices: ConfigsGetResponseWarpDevicesList;
 }
 export interface GetConfigFullRequest {
   accountId: string;
 }
+export type ConfigsFullGetResponseRouterIpsList = Array<string>;
+export type ConfigsFullGetResponseWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsFullGetResponseWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigFullResponse {
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps: MagicVisibilityMnmMnmConfigRouterIps;
-  warpDevices: MagicVisibilityMnmMnmConfigWarpDevices;
+  routerIps: ConfigsFullGetResponseRouterIpsList;
+  warpDevices: ConfigsFullGetResponseWarpDevicesList;
 }
 export interface GetRuleRequest {
   accountId: string;
   /** The id of the rule. Must be unique. */
   ruleId: string;
 }
+export type RulesGetResponsePrefixesList = Array<string>;
+export type RulesGetResponseType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesGetResponseDuration = "1m" | "5m" | "10m" | "15m" | "20m" | "30m" | "45m" | "60m";
+export type RulesGetResponsePrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesGetResponseZscoreSensitivity = "low" | "medium" | "high";
+export type RulesGetResponseZscoreTarget = "bits" | "packets";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRuleResponse {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | null | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | null | undefined;
+  /** The id of the rule. Must be unique. */
   id: string;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
   name: string;
+  prefixes: RulesGetResponsePrefixesList;
+  /** MNM rule type. */
+  type: RulesGetResponseType;
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
+  bandwidthThreshold?: number | null | undefined;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesGetResponseDuration | null | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | null | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType;
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesGetResponsePrefixMatch | null | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesGetResponseZscoreSensitivity | null | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesGetResponseZscoreTarget | null | undefined;
 }
 export interface ListRulesRequest {
   accountId: string;
 }
-export interface MagicVisibilityMnmMnmRule {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | null | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | null | undefined;
+export type RulesListResultItemPrefixesList = Array<string>;
+export type RulesListResultItemType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesListResultItemDuration =
+  | "1m"
+  | "5m"
+  | "10m"
+  | "15m"
+  | "20m"
+  | "30m"
+  | "45m"
+  | "60m";
+export type RulesListResultItemPrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesListResultItemZscoreSensitivity = "low" | "medium" | "high";
+export type RulesListResultItemZscoreTarget = "bits" | "packets";
+export interface RulesListResultItem {
+  /** The id of the rule. Must be unique. */
   id: string;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
   name: string;
+  prefixes: RulesListResultItemPrefixesList;
+  /** MNM rule type. */
+  type: RulesListResultItemType;
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
+  bandwidthThreshold?: number | null | undefined;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesListResultItemDuration | null | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | null | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType;
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesListResultItemPrefixMatch | null | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesListResultItemZscoreSensitivity | null | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesListResultItemZscoreTarget | null | undefined;
 }
-export type ListRulesResponseBodyList = Array<MagicVisibilityMnmMnmRule | null>;
+export type RulesListResultList = Array<RulesListResultItem>;
 export interface ListRulesResponse {
-  result: ListRulesResponseBodyList | null;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RulesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export type ConfigsEditRequestRouterIpsList = Array<string>;
+export type ConfigsEditRequestWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsEditRequestWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
 export interface PatchConfigRequest {
   accountId: string;
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling?: number | undefined;
+  /** The account name. */
   name?: string | undefined;
-  routerIps?: MagicVisibilityMnmMnmConfigRouterIps | undefined;
-  warpDevices?: MagicVisibilityMnmMnmConfigWarpDevices | undefined;
+  routerIps?: ConfigsEditRequestRouterIpsList | undefined;
+  warpDevices?: ConfigsEditRequestWarpDevicesList | undefined;
 }
+export type ConfigsEditResponseRouterIpsList = Array<string>;
+export type ConfigsEditResponseWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsEditResponseWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchConfigResponse {
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps: MagicVisibilityMnmMnmConfigRouterIps;
-  warpDevices: MagicVisibilityMnmMnmConfigWarpDevices;
+  routerIps: ConfigsEditResponseRouterIpsList;
+  warpDevices: ConfigsEditResponseWarpDevicesList;
 }
+export type RulesEditRequestPrefixesList = Array<string>;
+export type RulesEditRequestType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesEditRequestDuration = "1m" | "5m" | "10m" | "15m" | "20m" | "30m" | "45m" | "60m";
+export type RulesEditRequestPrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesEditRequestZscoreSensitivity = "low" | "medium" | "high";
+export type RulesEditRequestZscoreTarget = "bits" | "packets";
 export interface PatchRuleRequest {
   accountId: string;
   /** The id of the rule. Must be unique. */
   ruleId: string;
-  automaticAdvertisement: boolean | null;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
+  name: string;
+  prefixes: RulesEditRequestPrefixesList;
+  /** MNM rule type. */
+  type: RulesEditRequestType | (string & {});
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   bandwidthThreshold?: number | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | (string & {}) | undefined;
-  name: string;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesEditRequestDuration | (string & {}) | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | (string & {}) | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType | (string & {});
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | (string & {}) | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | (string & {}) | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesEditRequestPrefixMatch | (string & {}) | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesEditRequestZscoreSensitivity | (string & {}) | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesEditRequestZscoreTarget | (string & {}) | undefined;
 }
+export type RulesEditResponsePrefixesList = Array<string>;
+export type RulesEditResponseType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesEditResponseDuration = "1m" | "5m" | "10m" | "15m" | "20m" | "30m" | "45m" | "60m";
+export type RulesEditResponsePrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesEditResponseZscoreSensitivity = "low" | "medium" | "high";
+export type RulesEditResponseZscoreTarget = "bits" | "packets";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchRuleResponse {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | null | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | null | undefined;
+  /** The id of the rule. Must be unique. */
   id: string;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
   name: string;
+  prefixes: RulesEditResponsePrefixesList;
+  /** MNM rule type. */
+  type: RulesEditResponseType;
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
+  bandwidthThreshold?: number | null | undefined;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesEditResponseDuration | null | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | null | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType;
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesEditResponsePrefixMatch | null | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesEditResponseZscoreSensitivity | null | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesEditResponseZscoreTarget | null | undefined;
 }
 export interface PatchRuleAdvertisementRequest {
   accountId: string;
   /** The id of the rule. Must be unique. */
   ruleId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchRuleAdvertisementResponse {
-  automaticAdvertisement: boolean | null;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
 }
-export interface MagicVisibilityMnmMnmRuleCreate {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | (string & {}) | undefined;
-  name: string;
-  packetThreshold?: number | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | (string & {}) | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType | (string & {});
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | (string & {}) | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | (string & {}) | null | undefined;
-}
-export type RulesBulkCreateRequestBodyList = Array<MagicVisibilityMnmMnmRuleCreate | null>;
-export interface RulesBulkCreateRequest {
-  accountId: string;
-  body: RulesBulkCreateRequestBodyList;
-}
-export type RulesBulkCreateResponseBodyList = Array<MagicVisibilityMnmMnmRule | null>;
-export type RulesBulkCreateResponse = RulesBulkCreateResponseBodyList | null;
-export type RulesBulkUpdateRequestBodyList = Array<MagicVisibilityMnmMnmRuleCreate | null>;
-export interface RulesBulkUpdateRequest {
-  accountId: string;
-  body: RulesBulkUpdateRequestBodyList;
-}
-export type RulesBulkUpdateResponseBodyList = Array<MagicVisibilityMnmMnmRule | null>;
-export type RulesBulkUpdateResponse = RulesBulkUpdateResponseBodyList | null;
+export type ConfigsUpdateRequestRouterIpsList = Array<string>;
+export type ConfigsUpdateRequestWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsUpdateRequestWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
 export interface UpdateConfigRequest {
   accountId: string;
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps?: MagicVisibilityMnmMnmConfigRouterIps | undefined;
-  warpDevices?: MagicVisibilityMnmMnmConfigWarpDevices | undefined;
+  routerIps?: ConfigsUpdateRequestRouterIpsList | undefined;
+  warpDevices?: ConfigsUpdateRequestWarpDevicesList | undefined;
 }
+export type ConfigsUpdateResponseRouterIpsList = Array<string>;
+export type ConfigsUpdateResponseWarpDevicesItem = ConfigsCreateRequestWarpDevicesItem;
+export type ConfigsUpdateResponseWarpDevicesList = Array<ConfigsCreateRequestWarpDevicesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateConfigResponse {
+  /** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. */
   defaultSampling: number;
+  /** The account name. */
   name: string;
-  routerIps: MagicVisibilityMnmMnmConfigRouterIps;
-  warpDevices: MagicVisibilityMnmMnmConfigWarpDevices;
+  routerIps: ConfigsUpdateResponseRouterIpsList;
+  warpDevices: ConfigsUpdateResponseWarpDevicesList;
 }
+export type RulesUpdateRequestPrefixesList = Array<string>;
+export type RulesUpdateRequestType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesUpdateRequestDuration =
+  | "1m"
+  | "5m"
+  | "10m"
+  | "15m"
+  | "20m"
+  | "30m"
+  | "45m"
+  | "60m";
+export type RulesUpdateRequestPrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesUpdateRequestZscoreSensitivity = "low" | "medium" | "high";
+export type RulesUpdateRequestZscoreTarget = "bits" | "packets";
 export interface UpdateRuleRequest {
   accountId: string;
-  automaticAdvertisement: boolean | null;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
+  name: string;
+  prefixes: RulesUpdateRequestPrefixesList;
+  /** MNM rule type. */
+  type: RulesUpdateRequestType | (string & {});
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   bandwidthThreshold?: number | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | (string & {}) | undefined;
-  name: string;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesUpdateRequestDuration | (string & {}) | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | (string & {}) | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType | (string & {});
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | (string & {}) | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | (string & {}) | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesUpdateRequestPrefixMatch | (string & {}) | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesUpdateRequestZscoreSensitivity | (string & {}) | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesUpdateRequestZscoreTarget | (string & {}) | undefined;
 }
+export type RulesUpdateResponsePrefixesList = Array<string>;
+export type RulesUpdateResponseType = "threshold" | "zscore" | "advanced_ddos";
+export type RulesUpdateResponseDuration =
+  | "1m"
+  | "5m"
+  | "10m"
+  | "15m"
+  | "20m"
+  | "30m"
+  | "45m"
+  | "60m";
+export type RulesUpdateResponsePrefixMatch = "exact" | "subnet" | "supernet";
+export type RulesUpdateResponseZscoreSensitivity = "low" | "medium" | "high";
+export type RulesUpdateResponseZscoreTarget = "bits" | "packets";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateRuleResponse {
-  automaticAdvertisement: boolean | null;
-  bandwidthThreshold?: number | null | undefined;
-  duration?: MagicVisibilityMnmMnmRuleDuration | null | undefined;
+  /** The id of the rule. Must be unique. */
   id: string;
+  /** Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit. */
+  automaticAdvertisement: boolean;
+  /** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can't have a space in the rule name. Max 256 characters. */
   name: string;
+  prefixes: RulesUpdateResponsePrefixesList;
+  /** MNM rule type. */
+  type: RulesUpdateResponseType;
+  /** The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
+  bandwidthThreshold?: number | null | undefined;
+  /** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"]. */
+  duration?: RulesUpdateResponseDuration | null | undefined;
+  /** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum. */
   packetThreshold?: number | null | undefined;
-  prefixMatch?: MagicVisibilityMnmMnmRulePrefixMatch | null | undefined;
-  prefixes: MagicVisibilityMnmMnmRuleIpPrefixes;
-  type: MagicVisibilityMnmMnmRuleType;
-  zscoreSensitivity?: MagicVisibilityMnmMnmRuleZscoreSensitivity | null | undefined;
-  zscoreTarget?: MagicVisibilityMnmMnmRuleZscoreTarget | null | undefined;
+  /** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. */
+  prefixMatch?: RulesUpdateResponsePrefixMatch | null | undefined;
+  /** Level of sensitivity set for zscore rules. */
+  zscoreSensitivity?: RulesUpdateResponseZscoreSensitivity | null | undefined;
+  /** Target of the zscore rule analysis. */
+  zscoreTarget?: RulesUpdateResponseZscoreTarget | null | undefined;
 }
 export type CreateConfigError =
   | MnmConfigAlreadyExists
   | InvalidMnmConfig
   | Forbidden
   | CloudflareOpError;
-/** Create account configuration Create a new network monitoring configuration. */
+/** Create a new network monitoring configuration. */
 export const createConfig: API.OperationMethod<
   CreateConfigRequest,
   CreateConfigResponse,
   CreateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<CreateConfigRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<CreateConfigResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<CreateConfigRequest>,
+  output: __S(50, __c12, 2) as any as S.Schema<CreateConfigResponse>,
   errors: [MnmConfigAlreadyExists, InvalidMnmConfig, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -463,15 +662,15 @@ export type CreateRuleError =
   | MnmConfigMissing
   | Forbidden
   | CloudflareOpError;
-/** Create rules Create network monitoring rules for account. Currently only supports creating a single rule per API request. */
+/** Create network monitoring rules for account. Currently only supports creating a single rule per API request. */
 export const createRule: API.OperationMethod<
   CreateRuleRequest,
   CreateRuleResponse,
   CreateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<CreateRuleRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<CreateRuleResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<CreateRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<CreateRuleResponse>,
   errors: [DuplicateMnmRuleName, MnmConfigMissing, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -481,15 +680,15 @@ export const createRule: API.OperationMethod<
 }));
 
 export type CreateVpcFlowTokenError = CloudflareOpError;
-/** Generate authentication token for VPC flow logs export. Generate authentication token for VPC flow logs export. */
+/** Generate authentication token for VPC flow logs export. */
 export const createVpcFlowToken: API.OperationMethod<
   CreateVpcFlowTokenRequest,
   CreateVpcFlowTokenResponse,
   CreateVpcFlowTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<CreateVpcFlowTokenRequest>,
-  output: __S(81, __c20, 1) as any as S.Schema<CreateVpcFlowTokenResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<CreateVpcFlowTokenRequest>,
+  output: __S(65, __c16, 1) as any as S.Schema<CreateVpcFlowTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -499,7 +698,7 @@ export const createVpcFlowToken: API.OperationMethod<
 }));
 
 export type DeleteConfigError = MnmConfigNotFound | Forbidden | CloudflareOpError;
-/** Delete account configuration Delete an existing network monitoring configuration. */
+/** Delete an existing network monitoring configuration. */
 export const deleteConfig: API.OperationMethod<
   DeleteConfigRequest,
   DeleteConfigResponse,
@@ -507,7 +706,7 @@ export const deleteConfig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteConfigRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<DeleteConfigResponse>,
+  output: __S(50, __c12, 2) as any as S.Schema<DeleteConfigResponse>,
   errors: [MnmConfigNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -517,7 +716,7 @@ export const deleteConfig: API.OperationMethod<
 }));
 
 export type DeleteRuleError = MnmRuleNotFound | Forbidden | CloudflareOpError;
-/** Delete rule Delete a network monitoring rule for account. */
+/** Delete a network monitoring rule for account. */
 export const deleteRule: API.OperationMethod<
   DeleteRuleRequest,
   DeleteRuleResponse,
@@ -525,7 +724,7 @@ export const deleteRule: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<DeleteRuleResponse>,
+  output: __S(60, __c15, 0) as any as S.Schema<DeleteRuleResponse>,
   errors: [MnmRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -535,7 +734,7 @@ export const deleteRule: API.OperationMethod<
 }));
 
 export type GetConfigError = Forbidden | CloudflareOpError;
-/** List account configuration Lists default sampling, router IPs and warp devices for account. */
+/** Lists default sampling, router IPs and warp devices for account. */
 export const getConfig: API.OperationMethod<
   GetConfigRequest,
   GetConfigResponse,
@@ -543,7 +742,7 @@ export const getConfig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<GetConfigResponse>,
+  output: __S(50, __c12, 2) as any as S.Schema<GetConfigResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -553,7 +752,7 @@ export const getConfig: API.OperationMethod<
 }));
 
 export type GetConfigFullError = CloudflareOpError;
-/** List rules and account configuration Lists default sampling, router IPs, warp devices, and rules for account. */
+/** Lists default sampling, router IPs, warp devices, and rules for account. */
 export const getConfigFull: API.OperationMethod<
   GetConfigFullRequest,
   GetConfigFullResponse,
@@ -561,7 +760,7 @@ export const getConfigFull: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<GetConfigFullRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<GetConfigFullResponse>,
+  output: __S(50, __c12, 2) as any as S.Schema<GetConfigFullResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -571,7 +770,7 @@ export const getConfigFull: API.OperationMethod<
 }));
 
 export type GetRuleError = MnmRuleNotFound | Forbidden | CloudflareOpError;
-/** Get rule List a single network monitoring rule for account. */
+/** List a single network monitoring rule for account. */
 export const getRule: API.OperationMethod<
   GetRuleRequest,
   GetRuleResponse,
@@ -579,7 +778,7 @@ export const getRule: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<GetRuleResponse>,
+  output: __S(60, __c15, 0) as any as S.Schema<GetRuleResponse>,
   errors: [MnmRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -589,17 +788,17 @@ export const getRule: API.OperationMethod<
 }));
 
 export type ListRulesError = Forbidden | CloudflareOpError;
-/** List rules Lists network monitoring rules for account. */
+/** Lists network monitoring rules for account. */
 export const listRules: API.PaginatedOperationMethod<
   ListRulesRequest,
   ListRulesResponse,
   ListRulesError,
   CloudflareOpContext,
-  MagicVisibilityMnmMnmRule
+  RulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListRulesRequest>,
-    output: __S(21, __c5, 1) as any as S.Schema<ListRulesResponse>,
+    output: __S(23, __c5, 3) as any as S.Schema<ListRulesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -612,15 +811,15 @@ export const listRules: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchConfigError = CloudflareOpError;
-/** Update account configuration fields Update fields in an existing network monitoring configuration. */
+/** Update fields in an existing network monitoring configuration. */
 export const patchConfig: API.OperationMethod<
   PatchConfigRequest,
   PatchConfigResponse,
   PatchConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<PatchConfigRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<PatchConfigResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<PatchConfigRequest>,
+  output: __S(50, __c12, 2) as any as S.Schema<PatchConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -630,15 +829,15 @@ export const patchConfig: API.OperationMethod<
 }));
 
 export type PatchRuleError = MnmRuleNotFound | Forbidden | CloudflareOpError;
-/** Update rule Update a network monitoring rule for account. */
+/** Update a network monitoring rule for account. */
 export const patchRule: API.OperationMethod<
   PatchRuleRequest,
   PatchRuleResponse,
   PatchRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<PatchRuleRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<PatchRuleResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<PatchRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<PatchRuleResponse>,
   errors: [MnmRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -648,15 +847,15 @@ export const patchRule: API.OperationMethod<
 }));
 
 export type PatchRuleAdvertisementError = CloudflareOpError;
-/** Update advertisement for rule Update advertisement for rule. */
+/** Update advertisement for rule. */
 export const patchRuleAdvertisement: API.OperationMethod<
   PatchRuleAdvertisementRequest,
   PatchRuleAdvertisementResponse,
   PatchRuleAdvertisementError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<PatchRuleAdvertisementRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<PatchRuleAdvertisementResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<PatchRuleAdvertisementRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<PatchRuleAdvertisementResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -665,52 +864,16 @@ export const patchRuleAdvertisement: API.OperationMethod<
   span: "PatchRuleAdvertisement",
 }));
 
-export type RulesBulkCreateError = CloudflareOpError;
-/** Create rules in bulk Create multiple network monitoring rules for account in a single request. Supports up to 100 rules per request. All rules in a single request must be of the same type. */
-export const rulesBulkCreate: API.OperationMethod<
-  RulesBulkCreateRequest,
-  RulesBulkCreateResponse,
-  RulesBulkCreateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<RulesBulkCreateRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<RulesBulkCreateResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RulesBulkCreate",
-}));
-
-export type RulesBulkUpdateError = CloudflareOpError;
-/** Update rules in bulk Update multiple network monitoring rules for account in a single request. Supports up to 100 rules per request. All rules in a single request must be of the same type. */
-export const rulesBulkUpdate: API.OperationMethod<
-  RulesBulkUpdateRequest,
-  RulesBulkUpdateResponse,
-  RulesBulkUpdateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<RulesBulkUpdateRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<RulesBulkUpdateResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RulesBulkUpdate",
-}));
-
 export type UpdateConfigError = Forbidden | InvalidMnmConfig | CloudflareOpError;
-/** Update an entire account configuration Update an existing network monitoring configuration, requires the entire configuration to be updated at once. */
+/** Update an existing network monitoring configuration, requires the entire configuration to be updated at once. */
 export const updateConfig: API.OperationMethod<
   UpdateConfigRequest,
   UpdateConfigResponse,
   UpdateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<UpdateConfigRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<UpdateConfigResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<UpdateConfigRequest>,
+  output: __S(50, __c12, 2) as any as S.Schema<UpdateConfigResponse>,
   errors: [Forbidden, InvalidMnmConfig],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -720,15 +883,15 @@ export const updateConfig: API.OperationMethod<
 }));
 
 export type UpdateRuleError = CloudflareOpError;
-/** Update rules Update network monitoring rules for account. */
+/** Update network monitoring rules for account. */
 export const updateRule: API.OperationMethod<
   UpdateRuleRequest,
   UpdateRuleResponse,
   UpdateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<UpdateRuleRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<UpdateRuleResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<UpdateRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -821,7 +984,25 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(25, __c6, 1)).pipe(T.EnvelopePayload()),
+          id: S.String,
+          automaticAdvertisement: S.Boolean.pipe(T.Body("automatic_advertisement")),
+          name: S.String,
+          prefixes: __S(52, __c13, 0),
+          type: S.String,
+          bandwidthThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("bandwidth_threshold"))),
+          duration: S.optional(S.NullOr(S.String)),
+          packetThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("packet_threshold"))),
+          prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
+          zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
+          zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
+        }),
+      ).annotate({ identifier: "RulesListResultItem" });
+    case 2:
+      return S.Array(__S(21, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(22, __c5, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRulesResponse" });
@@ -832,21 +1013,15 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
-          bandwidthThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("bandwidth_threshold"))),
-          duration: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          name: S.String,
-          packetThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("packet_threshold"))),
-          prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
-          prefixes: __S(68, __c17, 0),
-          type: S.String,
-          zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
-          zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
-        }),
-      ).annotate({ identifier: "MagicVisibilityMnmMnmRule" });
-    case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(24, __c6, 0)));
+          accountId: S.String.pipe(T.Label("account_id")),
+          defaultSampling: S.optional(S.Number.pipe(T.Body("default_sampling"))),
+          name: S.optional(S.String),
+          routerIps: S.optional(__S(52, __c13, 0).pipe(T.Body("router_ips"))),
+          warpDevices: S.optional(__S(49, __c12, 1).pipe(T.Body("warp_devices"))),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/mnm/config", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchConfigRequest" });
   }
 }
 function __c7(j: number): any {
@@ -855,33 +1030,17 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          defaultSampling: S.optional(S.Number.pipe(T.Body("default_sampling"))),
-          name: S.optional(S.String),
-          routerIps: S.optional(__S(68, __c17, 0).pipe(T.Body("router_ips"))),
-          warpDevices: S.optional(__S(65, __c16, 1).pipe(T.Body("warp_devices"))),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/mnm/config", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchConfigRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
+          automaticAdvertisement: S.Boolean.pipe(T.Body("automatic_advertisement")),
+          name: S.String,
+          prefixes: __S(52, __c13, 0),
+          type: S.String,
           bandwidthThreshold: S.optional(S.Number.pipe(T.Body("bandwidth_threshold"))),
           duration: S.optional(S.String),
-          name: S.String,
           packetThreshold: S.optional(S.Number.pipe(T.Body("packet_threshold"))),
-          prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
-          prefixes: __S(68, __c17, 0),
-          type: S.String,
-          zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
-          zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
+          prefixMatch: S.optional(S.String.pipe(T.Body("prefix_match"))),
+          zscoreSensitivity: S.optional(S.String.pipe(T.Body("zscore_sensitivity"))),
+          zscoreTarget: S.optional(S.String.pipe(T.Body("zscore_target"))),
         })
           .pipe(
             T.Http({
@@ -894,7 +1053,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PatchRuleRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -914,9 +1073,25 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
+          automaticAdvertisement: S.Boolean.pipe(T.Body("automatic_advertisement")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchRuleAdvertisementResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          defaultSampling: S.Number.pipe(T.Body("default_sampling")),
+          name: S.String,
+          routerIps: S.optional(__S(52, __c13, 0).pipe(T.Body("router_ips"))),
+          warpDevices: S.optional(__S(49, __c12, 1).pipe(T.Body("warp_devices"))),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/mnm/config", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateConfigRequest" });
   }
 }
 function __c10(j: number): any {
@@ -925,11 +1100,20 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(45, __c11, 1).pipe(T.HttpBody()),
+          automaticAdvertisement: S.Boolean.pipe(T.Body("automatic_advertisement")),
+          name: S.String,
+          prefixes: __S(52, __c13, 0),
+          type: S.String,
+          bandwidthThreshold: S.optional(S.Number.pipe(T.Body("bandwidth_threshold"))),
+          duration: S.optional(S.String),
+          packetThreshold: S.optional(S.Number.pipe(T.Body("packet_threshold"))),
+          prefixMatch: S.optional(S.String.pipe(T.Body("prefix_match"))),
+          zscoreSensitivity: S.optional(S.String.pipe(T.Body("zscore_sensitivity"))),
+          zscoreTarget: S.optional(S.String.pipe(T.Body("zscore_target"))),
         })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/mnm/rules/bulk", code: 200 }))
+          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/mnm/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RulesBulkCreateRequest" });
+      ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
 function __c11(j: number): any {
@@ -937,94 +1121,18 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
-          bandwidthThreshold: S.optional(S.Number.pipe(T.Body("bandwidth_threshold"))),
-          duration: S.optional(S.String),
-          name: S.String,
-          packetThreshold: S.optional(S.Number.pipe(T.Body("packet_threshold"))),
-          prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
-          prefixes: __S(68, __c17, 0),
-          type: S.String,
-          zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
-          zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
-        }),
-      ).annotate({ identifier: "MagicVisibilityMnmMnmRuleCreate" });
-    case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(44, __c11, 0)));
-    case 2:
-      return S.suspend(() =>
-        S.NullOr(__S(25, __c6, 1)).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RulesBulkCreateResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(45, __c11, 1).pipe(T.HttpBody()),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/mnm/rules/bulk", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RulesBulkUpdateRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           defaultSampling: S.Number.pipe(T.Body("default_sampling")),
           name: S.String,
-          routerIps: S.optional(__S(68, __c17, 0).pipe(T.Body("router_ips"))),
-          warpDevices: S.optional(__S(65, __c16, 1).pipe(T.Body("warp_devices"))),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/mnm/config", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateConfigRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
-          bandwidthThreshold: S.optional(S.Number.pipe(T.Body("bandwidth_threshold"))),
-          duration: S.optional(S.String),
-          name: S.String,
-          packetThreshold: S.optional(S.Number.pipe(T.Body("packet_threshold"))),
-          prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
-          prefixes: __S(68, __c17, 0),
-          type: S.String,
-          zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
-          zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/mnm/rules", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateRuleRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          defaultSampling: S.Number.pipe(T.Body("default_sampling")),
-          name: S.String,
-          routerIps: S.optional(__S(68, __c17, 0).pipe(T.Body("router_ips"))),
-          warpDevices: S.optional(__S(65, __c16, 1).pipe(T.Body("warp_devices"))),
+          routerIps: S.optional(__S(52, __c13, 0).pipe(T.Body("router_ips"))),
+          warpDevices: S.optional(__S(49, __c12, 1).pipe(T.Body("warp_devices"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/mnm/config", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateConfigRequest" });
   }
 }
-function __c16(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1033,69 +1141,69 @@ function __c16(j: number): any {
           name: S.String,
           routerIp: S.String.pipe(T.Body("router_ip")),
         }),
-      ).annotate({ identifier: "MagicVisibilityMnmMnmConfigWarpDevice" });
+      ).annotate({ identifier: "ConfigsCreateRequestWarpDevicesItem" });
     case 1:
-      return S.Array(__S(64, __c16, 0));
+      return S.Array(__S(48, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           defaultSampling: S.Number.pipe(T.Body("default_sampling")),
           name: S.String,
-          routerIps: __S(68, __c17, 0).pipe(T.Body("router_ips")),
-          warpDevices: __S(65, __c16, 1).pipe(T.Body("warp_devices")),
+          routerIps: __S(52, __c13, 0).pipe(T.Body("router_ips")),
+          warpDevices: __S(49, __c12, 1).pipe(T.Body("warp_devices")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateConfigResponse" });
   }
 }
-function __c17(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c18(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
+          automaticAdvertisement: S.Boolean.pipe(T.Body("automatic_advertisement")),
+          name: S.String,
+          prefixes: __S(52, __c13, 0),
+          type: S.String,
           bandwidthThreshold: S.optional(S.Number.pipe(T.Body("bandwidth_threshold"))),
           duration: S.optional(S.String),
-          name: S.String,
           packetThreshold: S.optional(S.Number.pipe(T.Body("packet_threshold"))),
-          prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
-          prefixes: __S(68, __c17, 0),
-          type: S.String,
-          zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
-          zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
+          prefixMatch: S.optional(S.String.pipe(T.Body("prefix_match"))),
+          zscoreSensitivity: S.optional(S.String.pipe(T.Body("zscore_sensitivity"))),
+          zscoreTarget: S.optional(S.String.pipe(T.Body("zscore_target"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/mnm/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleRequest" });
   }
 }
-function __c19(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automaticAdvertisement: S.NullOr(S.Boolean).pipe(T.Body("automatic_advertisement")),
+          id: S.String,
+          automaticAdvertisement: S.Boolean.pipe(T.Body("automatic_advertisement")),
+          name: S.String,
+          prefixes: __S(52, __c13, 0),
+          type: S.String,
           bandwidthThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("bandwidth_threshold"))),
           duration: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          name: S.String,
           packetThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("packet_threshold"))),
           prefixMatch: S.optional(S.NullOr(S.String).pipe(T.Body("prefix_match"))),
-          prefixes: __S(68, __c17, 0),
-          type: S.String,
           zscoreSensitivity: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_sensitivity"))),
           zscoreTarget: S.optional(S.NullOr(S.String).pipe(T.Body("zscore_target"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
-function __c20(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

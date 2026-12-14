@@ -2,9 +2,24 @@
   "description": "Align pages#ProjectsEdit with distilled cloudflare/pages patchProject",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.pages#ProjectsEdit",
+      "path": "/shapes/com.cloudflare.pages#PatchProject"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.pages#ProjectsEditRequest",
+      "path": "/shapes/com.cloudflare.pages#PatchProjectRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.pages#PatchProject/input/target",
       "value": "com.cloudflare.pages#PatchProjectRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.pages#ProjectsEditResponse",
+      "path": "/shapes/com.cloudflare.pages#PatchProjectResponse"
     },
     {
       "op": "replace",

@@ -2,9 +2,24 @@
   "description": "Align magic_transit#SitesAclsDelete with distilled cloudflare/magic-transit deleteSiteAcl",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.magic_transit#SitesAclsDelete",
+      "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteAcl"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.magic_transit#SitesAclsDeleteRequest",
+      "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteAclRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteAcl/input/target",
       "value": "com.cloudflare.magic_transit#DeleteSiteAclRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.magic_transit#SitesAclsDeleteResponse",
+      "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteAclResponse"
     },
     {
       "op": "replace",

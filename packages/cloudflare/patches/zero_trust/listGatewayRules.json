@@ -2,9 +2,24 @@
   "description": "Align zero_trust#GatewayRulesList with distilled cloudflare/zero-trust listGatewayRules",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#GatewayRulesList",
+      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRules"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#GatewayRulesListRequest",
+      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRulesRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRules/input/target",
       "value": "com.cloudflare.zero_trust#ListGatewayRulesRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#GatewayRulesListResponse",
+      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRulesResponse"
     },
     {
       "op": "replace",

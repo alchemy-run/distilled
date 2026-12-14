@@ -2,9 +2,24 @@
   "description": "Align images#V1VariantsGet with distilled cloudflare/images getV1Variant",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.images#V1VariantsGet",
+      "path": "/shapes/com.cloudflare.images#GetV1Variant"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.images#V1VariantsGetRequest",
+      "path": "/shapes/com.cloudflare.images#GetV1VariantRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.images#GetV1Variant/input/target",
       "value": "com.cloudflare.images#GetV1VariantRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.images#V1VariantsGetResponse",
+      "path": "/shapes/com.cloudflare.images#GetV1VariantResponse"
     },
     {
       "op": "replace",

@@ -1,5 +1,5 @@
 {
-  "description": "PUT /zones/{zone_id}/origin/cloud_regions/{origin_ip} takes origin_ip both as the path parameter and as a required body field (cache-settings_origin_cloud_region_v2_request in openapi.json: \"this field must match the path parameter or the request will be rejected with a 400 error\"). The converter keeps only the label, so the body field cannot be sent and Cloudflare rejects the call with 'Invalid or missing origin IP address'. Add the body field as originIp and rename the label to originIP, the SDK's names before the OpenAPI move; GET and DELETE use the same label name. The URI placeholder is renamed with the label member (labels bind by member name).",
+  "description": "Member naming: PUT /zones/{zone_id}/origin/cloud_regions/{origin_ip} declares origin_ip BOTH as path param and required body field, so the docs-derived members collide and the body one gets mangled to originIp2 — callers passing distilled's names (originIP for the path, originIp for the body) leave the body field undefined and Cloudflare rejects with 'Invalid or missing origin IP address'. Rename to distilled's members; the URI placeholder is renamed with the label member (labels bind by member name).",
   "patches": [
     {
       "op": "move",
@@ -10,6 +10,11 @@
       "op": "replace",
       "path": "/shapes/com.cloudflare.cache#PutOriginCloudRegion/traits/smithy.api#http/uri",
       "value": "/zones/{zone_id}/origin/cloud_regions/{originIP}"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cache#PutOriginCloudRegionRequest/members/origin_ip_2",
+      "path": "/shapes/com.cloudflare.cache#PutOriginCloudRegionRequest/members/originIp"
     },
     {
       "op": "move",
@@ -30,18 +35,6 @@
       "op": "replace",
       "path": "/shapes/com.cloudflare.cache#DeleteOriginCloudRegion/traits/smithy.api#http/uri",
       "value": "/zones/{zone_id}/origin/cloud_regions/{originIP}"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.cache#PutOriginCloudRegionRequest/members/originIp",
-      "value": {
-        "target": "smithy.api#String",
-        "traits": {
-          "smithy.api#documentation": "Origin IP address (IPv4 or IPv6). For the single PUT endpoint (`PUT /origin/cloud_regions/{origin_ip}`), this field must match the path parameter or the request will be rejected with a 400 error.",
-          "smithy.api#required": {},
-          "smithy.api#jsonName": "origin_ip"
-        }
-      }
     }
   ]
 }

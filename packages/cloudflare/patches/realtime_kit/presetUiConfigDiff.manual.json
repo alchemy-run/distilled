@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.realtime_kit#GetPresetByIdPresetResponseDataUi/members/config_diff",
+      "path": "/shapes/com.cloudflare.realtime_kit#PresetsGetPresetByIdResponseDataUi/members/config_diff",
       "value": {
         "target": "smithy.api#Document",
         "traits": {

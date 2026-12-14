@@ -60,7 +60,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceRequestSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesCreateRequestSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -70,7 +70,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesCreateResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -80,7 +80,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#DeleteInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesDeleteResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -90,7 +90,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstancesResponseBodyItemSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesListResultItemSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -100,7 +100,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#ReadInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesReadResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -110,7 +110,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateInstanceRequestSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesUpdateRequestSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -120,7 +120,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#InstancesUpdateResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -130,7 +130,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstanceRequestSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesCreateRequestSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -140,7 +140,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesCreateResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -150,7 +150,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#DeleteNamespaceInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesDeleteResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -160,7 +160,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#ListNamespaceInstancesResponseBodyItemSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesListResultItemSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -170,7 +170,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#ReadNamespaceInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesReadResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -180,7 +180,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateNamespaceInstanceRequestSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesUpdateRequestSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {
@@ -190,7 +190,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateNamespaceInstanceResponseSourceParamsWebCrawler/members/crawl_options",
+      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesUpdateResponseSourceParamsWebCrawler/members/crawl_options",
       "value": {
         "target": "com.cloudflare.ai_search#WebCrawlerCrawlOptions",
         "traits": {

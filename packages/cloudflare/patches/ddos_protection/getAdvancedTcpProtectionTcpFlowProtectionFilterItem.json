@@ -2,9 +2,24 @@
   "description": "Align ddos_protection#AdvancedTcpProtectionTcpFlowProtectionFiltersItemsGet with distilled cloudflare/ddos-protection getAdvancedTcpProtectionTcpFlowProtectionFilterItem",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ddos_protection#AdvancedTcpProtectionTcpFlowProtectionFiltersItemsGet",
+      "path": "/shapes/com.cloudflare.ddos_protection#GetAdvancedTcpProtectionTcpFlowProtectionFilterItem"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ddos_protection#AdvancedTcpProtectionTcpFlowProtectionFiltersItemsGetRequest",
+      "path": "/shapes/com.cloudflare.ddos_protection#GetAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ddos_protection#GetAdvancedTcpProtectionTcpFlowProtectionFilterItem/input/target",
       "value": "com.cloudflare.ddos_protection#GetAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ddos_protection#AdvancedTcpProtectionTcpFlowProtectionFiltersItemsGetResponse",
+      "path": "/shapes/com.cloudflare.ddos_protection#GetAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse"
     },
     {
       "op": "replace",

@@ -68,53 +68,91 @@ export interface ListRulesRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Parameters of Cloud Connector Rule */
-export interface CloudConnectorRuleParameters {
+export interface RulesListResultItemParameters {
   /** Host to perform Cloud Connection to */
   host?: string | null | undefined;
 }
-/** Cloud Provider type */
-export type CloudConnectorProvider =
+export type RulesListResultItemProvider =
   | "aws_s3"
   | "cloudflare_r2"
   | "gcp_storage"
   | "azure_storage"
   | "oci_storage";
-export interface CloudConnectorRule {
+export interface RulesListResultItem {
+  id?: string | null | undefined;
   description?: string | null | undefined;
   enabled?: boolean | null | undefined;
   expression?: string | null | undefined;
-  id?: string | null | undefined;
   /** Parameters of Cloud Connector Rule */
-  parameters?: CloudConnectorRuleParameters | null | undefined;
-  provider?: CloudConnectorProvider | (string & {}) | null | undefined;
+  parameters?: RulesListResultItemParameters | null | undefined;
+  /** Cloud Provider type */
+  provider?: RulesListResultItemProvider | null | undefined;
 }
-/** List of Cloud Connector rules */
-export type CloudConnectorRules = Array<CloudConnectorRule>;
+export type RulesListResultList = Array<RulesListResultItem>;
 export interface ListRulesResponse {
-  result: CloudConnectorRules;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RulesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type PutRuleRequestBodyList = Array<CloudConnectorRule>;
+export interface RulesUpdateRequestRulesItemParameters {
+  /** Host to perform Cloud Connection to */
+  host?: string | undefined;
+}
+export type RulesUpdateRequestRulesItemProvider =
+  | "aws_s3"
+  | "cloudflare_r2"
+  | "gcp_storage"
+  | "azure_storage"
+  | "oci_storage";
+export interface RulesUpdateRequestRulesItem {
+  id?: string | undefined;
+  description?: string | undefined;
+  enabled?: boolean | undefined;
+  expression?: string | undefined;
+  /** Parameters of Cloud Connector Rule */
+  parameters?: RulesUpdateRequestRulesItemParameters | undefined;
+  /** Cloud Provider type */
+  provider?: RulesUpdateRequestRulesItemProvider | (string & {}) | undefined;
+}
+export type RulesUpdateRequestRulesList = Array<RulesUpdateRequestRulesItem>;
 export interface PutRuleRequest {
   /** Identifier. */
   zoneId: string;
-  body: PutRuleRequestBodyList;
+  rules?: RulesUpdateRequestRulesList | undefined;
 }
+export type RulesUpdateResultItemParameters = RulesListResultItemParameters;
+export type RulesUpdateResultItemProvider =
+  | "aws_s3"
+  | "cloudflare_r2"
+  | "gcp_storage"
+  | "azure_storage"
+  | "oci_storage";
+export interface RulesUpdateResultItem {
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+  expression?: string | null | undefined;
+  /** Parameters of Cloud Connector Rule */
+  parameters?: RulesListResultItemParameters | null | undefined;
+  /** Cloud Provider type */
+  provider?: RulesUpdateResultItemProvider | null | undefined;
+}
+export type RulesUpdateResultList = Array<RulesUpdateResultItem>;
 export interface PutRuleResponse {
-  result: CloudConnectorRules;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RulesUpdateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type ListRulesError = Forbidden | CloudConnectorRulesNotFound | CloudflareOpError;
-/** Rules Retrieves the Cloud Connector rules configured for a zone. Rules define how traffic is routed to cloud services. */
+/** Retrieves the Cloud Connector rules configured for a zone. Rules define how traffic is routed to cloud services. */
 export const listRules: API.PaginatedOperationMethod<
   ListRulesRequest,
   ListRulesResponse,
   ListRulesError,
   CloudflareOpContext,
-  CloudConnectorRule
+  RulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListRulesRequest>,
@@ -131,16 +169,16 @@ export const listRules: API.PaginatedOperationMethod<
 ) as any;
 
 export type PutRuleError = Forbidden | CloudflareOpError;
-/** Put Rules Updates Cloud Connector rules for a zone, replacing the existing rule configuration. */
+/** Updates Cloud Connector rules for a zone, replacing the existing rule configuration. */
 export const putRule: API.PaginatedOperationMethod<
   PutRuleRequest,
   PutRuleResponse,
   PutRuleError,
   CloudflareOpContext,
-  CloudConnectorRule
+  RulesUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<PutRuleRequest>,
+    input: __S(11, __c2, 3) as any as S.Schema<PutRuleRequest>,
     output: __S(7, __c1, 3) as any as S.Schema<PutRuleResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
@@ -173,18 +211,18 @@ function __c1(j: number): any {
         S.Struct({
           host: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CloudConnectorRuleParameters" });
+      ).annotate({ identifier: "RulesListResultItemParameters" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
           expression: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           parameters: S.optional(S.NullOr(__S(4, __c1, 0))),
           provider: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CloudConnectorRule" });
+      ).annotate({ identifier: "RulesListResultItem" });
     case 2:
       return S.Array(__S(5, __c1, 1));
     case 3:
@@ -201,8 +239,27 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          host: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesUpdateRequestRulesItemParameters" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          expression: S.optional(S.String),
+          parameters: S.optional(__S(8, __c2, 0)),
+          provider: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesUpdateRequestRulesItem" });
+    case 2:
+      return S.Array(__S(9, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(6, __c1, 2).pipe(T.HttpBody()),
+          rules: S.optional(__S(10, __c2, 2).pipe(T.HttpBody())),
         }).pipe(
           T.Http({ method: "PUT", uri: "/zones/{zone_id}/cloud_connector/rules", code: 200 }),
         ),

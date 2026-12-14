@@ -136,40 +136,42 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
-export type TlsCertificatesAndHostnamesBundleMethod = "ubiquitous" | "optimal" | "force";
+export type AnalyzeCreateRequestBundleMethod = "ubiquitous" | "optimal" | "force";
 export interface CreateAnalyzeRequest {
   /** Identifier. */
   zoneId: string;
-  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | (string & {}) | undefined;
+  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+  bundleMethod?: AnalyzeCreateRequestBundleMethod | (string & {}) | undefined;
+  /** The zone's SSL certificate or certificate and the intermediate(s). */
   certificate?: string | undefined;
 }
 export type CreateAnalyzeResponse = unknown;
-/** Certificate Authority selected for the order. For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
-export type TlsCertificatesAndHostnamesCertificateAuthority2 =
+export type CertificatePacksCreateRequestCertificateAuthority =
   | "google"
   | "lets_encrypt"
   | "ssl_com";
-/** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty. */
-export type TlsCertificatesAndHostnamesHosts2 = Array<string>;
-/** Type of certificate pack. */
-export type TlsCertificatesAndHostnamesAdvancedType = "advanced";
-/** Validation Method selected for the order. */
-export type TlsCertificatesAndHostnamesValidationMethod = "txt" | "http" | "email" | "cname";
-/** Validity Days selected for the order. */
-export type TlsCertificatesAndHostnamesValidityDays = 14 | 30 | 90 | 365;
+export type CertificatePacksCreateRequestHostsList = Array<string>;
+export type CertificatePacksCreateRequestType = "advanced";
+export type CertificatePacksCreateRequestValidationMethod = "txt" | "http" | "email";
+export type CertificatePacksCreateRequestValidityDays = 14 | 30 | 90 | 365;
 export interface CreateCertificatePackRequest {
   /** Identifier. */
   zoneId: string;
-  certificateAuthority: TlsCertificatesAndHostnamesCertificateAuthority2 | (string & {});
+  /** Certificate Authority selected for the order. For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
+  certificateAuthority: CertificatePacksCreateRequestCertificateAuthority | (string & {});
+  /** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty. */
+  hosts: CertificatePacksCreateRequestHostsList;
+  /** Type of certificate pack. */
+  type: CertificatePacksCreateRequestType | (string & {});
+  /** Validation Method selected for the order. */
+  validationMethod: CertificatePacksCreateRequestValidationMethod | (string & {});
+  /** Validity Days selected for the order. */
+  validityDays: CertificatePacksCreateRequestValidityDays | (number & {});
+  /** Whether or not to add Cloudflare Branding for the order. This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
   cloudflareBranding?: boolean | undefined;
-  hosts: TlsCertificatesAndHostnamesHosts2;
-  type: TlsCertificatesAndHostnamesAdvancedType | (string & {});
-  validationMethod: TlsCertificatesAndHostnamesValidationMethod | (string & {});
-  validityDays: TlsCertificatesAndHostnamesValidityDays | (number & {});
 }
-/** Status of certificate pack. */
-export type TlsCertificatesAndHostnamesStatus5 =
+export type CertificatePacksCreateResponseHostsList = Array<string>;
+export type CertificatePacksCreateResponseStatus =
   | "initializing"
   | "pending_validation"
   | "deleted"
@@ -191,8 +193,7 @@ export type TlsCertificatesAndHostnamesStatus5 =
   | "inactive"
   | "backup_issued"
   | "holding_deployment";
-/** Type of certificate pack. */
-export type TlsCertificatesAndHostnamesType2 =
+export type CertificatePacksCreateResponseType =
   | "mh_custom"
   | "managed_hostname"
   | "sni_custom"
@@ -201,14 +202,28 @@ export type TlsCertificatesAndHostnamesType2 =
   | "total_tls"
   | "keyless"
   | "legacy_custom";
+export type CertificatePacksCreateResponseCertificateAuthority =
+  | "google"
+  | "lets_encrypt"
+  | "ssl_com";
+export type CertificatePacksCreateResponseValidationMethod = "txt" | "http" | "email";
+export type CertificatePacksCreateResponseValidityDays = 14 | 30 | 90 | 365;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateCertificatePackResponse {
-  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority2 | null | undefined;
-  hosts: TlsCertificatesAndHostnamesHosts2;
+  /** The unique identifier for a certificate_pack. */
   id: string;
-  status: TlsCertificatesAndHostnamesStatus5;
-  type: TlsCertificatesAndHostnamesType2;
-  validationMethod?: TlsCertificatesAndHostnamesValidationMethod | null | undefined;
-  validityDays?: TlsCertificatesAndHostnamesValidityDays | null | undefined;
+  /** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty. */
+  hosts: CertificatePacksCreateResponseHostsList;
+  /** Status of certificate pack. */
+  status: CertificatePacksCreateResponseStatus;
+  /** Type of certificate pack. */
+  type: CertificatePacksCreateResponseType;
+  /** Certificate Authority selected for the order. For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
+  certificateAuthority?: CertificatePacksCreateResponseCertificateAuthority | null | undefined;
+  /** Validation Method selected for the order. */
+  validationMethod?: CertificatePacksCreateResponseValidationMethod | null | undefined;
+  /** Validity Days selected for the order. */
+  validityDays?: CertificatePacksCreateResponseValidityDays | null | undefined;
 }
 export interface DeleteCertificatePackRequest {
   /** Identifier. */
@@ -216,32 +231,35 @@ export interface DeleteCertificatePackRequest {
   /** The unique identifier for a certificate_pack. */
   certificatePackId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteCertificatePackResponse {
+  /** The unique identifier for a certificate_pack. */
   id?: string | null | undefined;
 }
 export interface GetAutomaticUpgraderRequest {
   zoneId: string;
 }
-/** Current setting of the automatic SSL/TLS. */
 export type GetAutomaticUpgraderResponseValue = "auto" | "custom";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAutomaticUpgraderResponse {
+  id: string;
   /** Whether this setting can be updated or not. */
   editable: boolean;
-  id: string;
   /** Last time this setting was modified. */
   modifiedOn: string;
-  /** Next time this zone will be scanned by the Automatic SSL/TLS. */
-  nextScheduledScan?: string | null | undefined;
   /** Current setting of the automatic SSL/TLS. */
   value: GetAutomaticUpgraderResponseValue;
+  /** Next time this zone will be scanned by the Automatic SSL/TLS. */
+  nextScheduledScan?: string | null | undefined;
 }
 export interface GetAutoOriginTlsKexRequest {
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAutoOriginTlsKexResponse {
+  id: string;
   /** Whether Auto-Origin TLS KEX selection is enabled for the zone. */
   enabled: boolean;
-  id: string;
   /** Last time this setting was modified. */
   modifiedOn: string;
 }
@@ -251,34 +269,27 @@ export interface GetCertificatePackRequest {
   /** The unique identifier for a certificate_pack. */
   certificatePackId: string;
 }
-export type TlsCertificatesAndHostnamesCertificatePackCertificateGeoRestrictionsLabel =
+export type CertificatePacksGetResponseCertificatesItemHostsList = Array<string>;
+export type CertificatePacksGetResponseCertificatesItemGeoRestrictionsLabel =
   | "us"
   | "eu"
   | "highest_security";
-/** Specify the region where your private key can be held locally. */
-export interface TlsCertificatesAndHostnamesCertificatePackCertificateGeoRestrictions {
-  label?:
-    | TlsCertificatesAndHostnamesCertificatePackCertificateGeoRestrictionsLabel
-    | null
-    | undefined;
+export interface CertificatePacksGetResponseCertificatesItemGeoRestrictions {
+  label?: CertificatePacksGetResponseCertificatesItemGeoRestrictionsLabel | null | undefined;
 }
-/** Hostnames covered by this certificate. */
-export type TlsCertificatesAndHostnamesCertificatePackCertificateHostsList = Array<string>;
-/** An individual certificate within a certificate pack. */
-export interface TlsCertificatesAndHostnamesCertificatePackCertificate {
+export interface CertificatePacksGetResponseCertificatesItem {
+  /** Certificate identifier. */
+  id: string;
+  /** Hostnames covered by this certificate. */
+  hosts: CertificatePacksGetResponseCertificatesItemHostsList;
+  /** Certificate status. */
+  status: string;
   /** Certificate bundle method. */
   bundleMethod?: string | null | undefined;
   /** When the certificate from the authority expires. */
   expiresOn?: string | null | undefined;
   /** Specify the region where your private key can be held locally. */
-  geoRestrictions?:
-    | TlsCertificatesAndHostnamesCertificatePackCertificateGeoRestrictions
-    | null
-    | undefined;
-  /** Hostnames covered by this certificate. */
-  hosts: TlsCertificatesAndHostnamesCertificatePackCertificateHostsList;
-  /** Certificate identifier. */
-  id: string;
+  geoRestrictions?: CertificatePacksGetResponseCertificatesItemGeoRestrictions | null | undefined;
   /** The certificate authority that issued the certificate. */
   issuer?: string | null | undefined;
   /** When the certificate was last modified. */
@@ -287,25 +298,54 @@ export interface TlsCertificatesAndHostnamesCertificatePackCertificate {
   priority?: number | null | undefined;
   /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  /** Certificate status. */
-  status: string;
   /** When the certificate was uploaded to Cloudflare. */
   uploadedOn?: string | null | undefined;
+  /** Identifier. */
   zoneId?: string | null | undefined;
 }
-/** Array of certificates in this pack. */
-export type GetCertificatePackResponseCertificatesList =
-  Array<TlsCertificatesAndHostnamesCertificatePackCertificate>;
-/** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
-export type TlsCertificatesAndHostnamesValidationRecordEmailsList = Array<string>;
-/** Certificate's required validation record. */
-export interface TlsCertificatesAndHostnamesValidationRecord {
+export type CertificatePacksGetResponseCertificatesList =
+  Array<CertificatePacksGetResponseCertificatesItem>;
+export type CertificatePacksGetResponseHostsList = Array<string>;
+export type CertificatePacksGetResponseStatus =
+  | "initializing"
+  | "pending_validation"
+  | "deleted"
+  | "pending_issuance"
+  | "pending_deployment"
+  | "pending_deletion"
+  | "pending_expiration"
+  | "expired"
+  | "active"
+  | "initializing_timed_out"
+  | "validation_timed_out"
+  | "issuance_timed_out"
+  | "deployment_timed_out"
+  | "deletion_timed_out"
+  | "pending_cleanup"
+  | "staging_deployment"
+  | "staging_active"
+  | "deactivating"
+  | "inactive"
+  | "backup_issued"
+  | "holding_deployment";
+export type CertificatePacksGetResponseType =
+  | "mh_custom"
+  | "managed_hostname"
+  | "sni_custom"
+  | "universal"
+  | "advanced"
+  | "total_tls"
+  | "keyless"
+  | "legacy_custom";
+export type CertificatePacksGetResponseCertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
+export type CertificatePacksGetResponseDcvDelegationRecordsItemEmailsList = Array<string>;
+export interface CertificatePacksGetResponseDcvDelegationRecordsItem {
   /** The CNAME record hostname for DCV delegation. */
   cname?: string | null | undefined;
   /** The CNAME record target value for DCV delegation. */
   cnameTarget?: string | null | undefined;
   /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
-  emails?: TlsCertificatesAndHostnamesValidationRecordEmailsList | null | undefined;
+  emails?: CertificatePacksGetResponseDcvDelegationRecordsItemEmailsList | null | undefined;
   /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
   httpBody?: string | null | undefined;
   /** The url that will be checked during domain validation. */
@@ -317,72 +357,103 @@ export interface TlsCertificatesAndHostnamesValidationRecord {
   /** The TXT record that the certificate authority (CA) will check during domain validation. */
   txtValue?: string | null | undefined;
 }
-/** DCV Delegation records for domain validation. */
-export type GetCertificatePackResponseDcvDelegationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
-export interface GetCertificatePackResponseValidationErrorsItem {
+export type CertificatePacksGetResponseDcvDelegationRecordsList =
+  Array<CertificatePacksGetResponseDcvDelegationRecordsItem>;
+export interface CertificatePacksGetResponseValidationErrorsItem {
   /** A domain validation error. */
   message?: string | null | undefined;
 }
-/** Domain validation errors that have been received by the certificate authority (CA). */
-export type GetCertificatePackResponseValidationErrorsList =
-  Array<GetCertificatePackResponseValidationErrorsItem>;
-/** Certificates' validation records. */
-export type GetCertificatePackResponseValidationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
+export type CertificatePacksGetResponseValidationErrorsList =
+  Array<CertificatePacksGetResponseValidationErrorsItem>;
+export type CertificatePacksGetResponseValidationMethod = "txt" | "http" | "email" | "cname";
+export type CertificatePacksGetResponseValidationRecordsItemEmailsList = Array<string>;
+export interface CertificatePacksGetResponseValidationRecordsItem {
+  /** The CNAME record hostname for DCV delegation. */
+  cname?: string | null | undefined;
+  /** The CNAME record target value for DCV delegation. */
+  cnameTarget?: string | null | undefined;
+  /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
+  emails?: CertificatePacksGetResponseValidationRecordsItemEmailsList | null | undefined;
+  /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
+  httpBody?: string | null | undefined;
+  /** The url that will be checked during domain validation. */
+  httpUrl?: string | null | undefined;
+  /** Status of the validation record. */
+  status?: string | null | undefined;
+  /** The hostname that the certificate authority (CA) will check for a TXT record during domain validation . */
+  txtName?: string | null | undefined;
+  /** The TXT record that the certificate authority (CA) will check during domain validation. */
+  txtValue?: string | null | undefined;
+}
+export type CertificatePacksGetResponseValidationRecordsList =
+  Array<CertificatePacksGetResponseValidationRecordsItem>;
+export type CertificatePacksGetResponseValidityDays = 14 | 30 | 90 | 365;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCertificatePackResponse {
-  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority2 | null | undefined;
+  /** The unique identifier for a certificate_pack. */
+  id: string;
   /** Array of certificates in this pack. */
-  certificates: GetCertificatePackResponseCertificatesList;
+  certificates: CertificatePacksGetResponseCertificatesList;
+  /** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty. */
+  hosts: CertificatePacksGetResponseHostsList;
+  /** Status of certificate pack. */
+  status: CertificatePacksGetResponseStatus;
+  /** Type of certificate pack. */
+  type: CertificatePacksGetResponseType;
+  /** Certificate Authority selected for the order. For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
+  certificateAuthority?: CertificatePacksGetResponseCertificateAuthority | null | undefined;
+  /** Whether or not to add Cloudflare Branding for the order. This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
   cloudflareBranding?: boolean | null | undefined;
   /** DCV Delegation records for domain validation. */
-  dcvDelegationRecords?: GetCertificatePackResponseDcvDelegationRecordsList | null | undefined;
-  hosts: TlsCertificatesAndHostnamesHosts2;
-  id: string;
+  dcvDelegationRecords?: CertificatePacksGetResponseDcvDelegationRecordsList | null | undefined;
+  /** Identifier of the primary certificate in a pack. */
   primaryCertificate?: string | null | undefined;
-  status: TlsCertificatesAndHostnamesStatus5;
-  type: TlsCertificatesAndHostnamesType2;
   /** Domain validation errors that have been received by the certificate authority (CA). */
-  validationErrors?: GetCertificatePackResponseValidationErrorsList | null | undefined;
-  validationMethod?: TlsCertificatesAndHostnamesValidationMethod | null | undefined;
+  validationErrors?: CertificatePacksGetResponseValidationErrorsList | null | undefined;
+  /** Validation Method selected for the order. */
+  validationMethod?: CertificatePacksGetResponseValidationMethod | null | undefined;
   /** Certificates' validation records. */
-  validationRecords?: GetCertificatePackResponseValidationRecordsList | null | undefined;
-  validityDays?: TlsCertificatesAndHostnamesValidityDays | null | undefined;
+  validationRecords?: CertificatePacksGetResponseValidationRecordsList | null | undefined;
+  /** Validity Days selected for the order. */
+  validityDays?: CertificatePacksGetResponseValidityDays | null | undefined;
 }
 export interface GetCertificatePackQuotaRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface TlsCertificatesAndHostnamesQuota {
+export interface CertificatePacksQuotaGetResponseAdvanced {
   /** Quantity Allocated. */
   allocated?: number | null | undefined;
   /** Quantity Used. */
   used?: number | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCertificatePackQuotaResponse {
-  advanced?: TlsCertificatesAndHostnamesQuota | null | undefined;
+  advanced?: CertificatePacksQuotaGetResponseAdvanced | null | undefined;
 }
 export interface GetRecommendationRequest {
   zoneId: string;
 }
-/** Current setting of the automatic SSL/TLS. */
 export type GetRecommendationResponseValue = "auto" | "custom";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRecommendationResponse {
+  id: string;
   /** Whether this setting can be updated or not. */
   editable: boolean;
-  id: string;
   /** Last time this setting was modified. */
   modifiedOn: string;
-  /** Next time this zone will be scanned by the Automatic SSL/TLS. */
-  nextScheduledScan?: string | null | undefined;
   /** Current setting of the automatic SSL/TLS. */
   value: GetRecommendationResponseValue;
+  /** Next time this zone will be scanned by the Automatic SSL/TLS. */
+  nextScheduledScan?: string | null | undefined;
 }
 export interface GetUniversalSettingRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUniversalSettingResponse {
+  /** Disabling Universal SSL removes any currently active Universal SSL certificates for your zone from the edge and prevents any future Universal SSL certificates from being ordered. If there are no advanced certificates or custom certificates uploaded for the domain, visitors will be unable to access the domain over HTTPS. */
   enabled?: boolean | null | undefined;
 }
 export interface GetVerificationRequest {
@@ -391,8 +462,7 @@ export interface GetVerificationRequest {
   /** Immediately retry SSL Verification. */
   retry?: boolean | undefined;
 }
-/** Current status of certificate. */
-export type TlsCertificatesAndHostnamesCertificateStatus =
+export type VerificationGetResultItemCertificateStatus =
   | "initializing"
   | "authorizing"
   | "active"
@@ -400,139 +470,249 @@ export type TlsCertificatesAndHostnamesCertificateStatus =
   | "issuing"
   | "timing_out"
   | "pending_deployment";
-/** Certificate's signature algorithm. */
-export type TlsCertificatesAndHostnamesSignature2 =
+export type VerificationGetResultItemSignature =
   | "ECDSAWithSHA256"
   | "SHA1WithRSA"
   | "SHA256WithRSA";
-/** Validation method in use for a certificate pack order. */
-export type TlsCertificatesAndHostnamesValidationMethod2 = "http" | "cname" | "txt";
-/** Name of CNAME record. */
-export type TlsCertificatesAndHostnamesVerificationInfoRecordName =
+export type VerificationGetResultItemValidationMethod = "http" | "cname" | "txt";
+export type VerificationGetResultItemVerificationInfoRecordName =
   | "record_name"
   | "http_url"
   | "cname"
   | "txt_name";
-/** Target of CNAME record. */
-export type TlsCertificatesAndHostnamesVerificationInfoRecordTarget =
+export type VerificationGetResultItemVerificationInfoRecordTarget =
   | "record_value"
   | "http_body"
   | "cname_target"
   | "txt_value";
-/** Certificate's required verification information. */
-export interface TlsCertificatesAndHostnamesVerificationInfo {
+export interface VerificationGetResultItemVerificationInfo {
   /** Name of CNAME record. */
-  recordName?: TlsCertificatesAndHostnamesVerificationInfoRecordName | null | undefined;
+  recordName?: VerificationGetResultItemVerificationInfoRecordName | null | undefined;
   /** Target of CNAME record. */
-  recordTarget?: TlsCertificatesAndHostnamesVerificationInfoRecordTarget | null | undefined;
+  recordTarget?: VerificationGetResultItemVerificationInfoRecordTarget | null | undefined;
 }
-/** Method of verification. */
-export type TlsCertificatesAndHostnamesVerificationType = "cname" | "meta tag";
-export interface TlsCertificatesAndHostnamesVerification {
+export type VerificationGetResultItemVerificationType = "cname" | "meta tag";
+export interface VerificationGetResultItem {
+  /** Current status of certificate. */
+  certificateStatus: VerificationGetResultItemCertificateStatus;
+  /** Certificate Authority is manually reviewing the order. */
   brandCheck?: boolean | null | undefined;
+  /** Certificate Pack UUID. */
   certPackUuid?: string | null | undefined;
-  certificateStatus: TlsCertificatesAndHostnamesCertificateStatus;
-  signature?: TlsCertificatesAndHostnamesSignature2 | null | undefined;
-  validationMethod?: TlsCertificatesAndHostnamesValidationMethod2 | null | undefined;
-  verificationInfo?: TlsCertificatesAndHostnamesVerificationInfo | null | undefined;
+  /** Certificate's signature algorithm. */
+  signature?: VerificationGetResultItemSignature | null | undefined;
+  /** Validation method in use for a certificate pack order. */
+  validationMethod?: VerificationGetResultItemValidationMethod | null | undefined;
+  /** Certificate's required verification information. */
+  verificationInfo?: VerificationGetResultItemVerificationInfo | null | undefined;
+  /** Status of the required verification information, omitted if verification status is unknown. */
   verificationStatus?: boolean | null | undefined;
-  verificationType?: TlsCertificatesAndHostnamesVerificationType | null | undefined;
+  /** Method of verification. */
+  verificationType?: VerificationGetResultItemVerificationType | null | undefined;
 }
-export type GetVerificationResponseBodyList = Array<TlsCertificatesAndHostnamesVerification>;
-export type GetVerificationResponse = GetVerificationResponseBodyList;
-/** Include Certificate Packs of all statuses, not just active ones. */
-export type ListCertificatePacksRequestStatus = "all";
-/** Specify the deployment environment for the certificate packs. */
-export type ListCertificatePacksRequestDeploy = "staging" | "production";
+export type VerificationGetResultList = Array<VerificationGetResultItem>;
+export type GetVerificationResponse = VerificationGetResultList;
+export type CertificatePacksListRequestDeploy = "staging" | "production";
+export type CertificatePacksListRequestStatus = "all";
 export interface ListCertificatePacksRequest {
   /** Identifier. */
   zoneId: string;
+  /** Specify the deployment environment for the certificate packs. */
+  deploy?: CertificatePacksListRequestDeploy | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of certificate packs per page. */
   perPage?: number | undefined;
   /** Include Certificate Packs of all statuses, not just active ones. */
-  status?: ListCertificatePacksRequestStatus | (string & {}) | undefined;
-  /** Specify the deployment environment for the certificate packs. */
-  deploy?: ListCertificatePacksRequestDeploy | (string & {}) | undefined;
+  status?: CertificatePacksListRequestStatus | (string & {}) | undefined;
 }
-/** Array of certificates in this pack. */
-export type TlsCertificatesAndHostnamesCertificatePackCertificatesList =
-  Array<TlsCertificatesAndHostnamesCertificatePackCertificate>;
-/** DCV Delegation records for domain validation. */
-export type TlsCertificatesAndHostnamesCertificatePackDcvDelegationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
-export type TlsCertificatesAndHostnamesCertificatePackValidationErrorsItem =
-  GetCertificatePackResponseValidationErrorsItem;
-/** Domain validation errors that have been received by the certificate authority (CA). */
-export type TlsCertificatesAndHostnamesCertificatePackValidationErrorsList =
-  Array<GetCertificatePackResponseValidationErrorsItem>;
-/** Certificates' validation records. */
-export type TlsCertificatesAndHostnamesCertificatePackValidationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
-/** A certificate pack with all its properties. */
-export interface TlsCertificatesAndHostnamesCertificatePack {
-  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority2 | null | undefined;
+export type CertificatePacksListResultItemCertificatesItemHostsList = Array<string>;
+export type CertificatePacksListResultItemCertificatesItemGeoRestrictionsLabel =
+  | "us"
+  | "eu"
+  | "highest_security";
+export interface CertificatePacksListResultItemCertificatesItemGeoRestrictions {
+  label?: CertificatePacksListResultItemCertificatesItemGeoRestrictionsLabel | null | undefined;
+}
+export interface CertificatePacksListResultItemCertificatesItem {
+  /** Certificate identifier. */
+  id: string;
+  /** Hostnames covered by this certificate. */
+  hosts: CertificatePacksListResultItemCertificatesItemHostsList;
+  /** Certificate status. */
+  status: string;
+  /** Certificate bundle method. */
+  bundleMethod?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally. */
+  geoRestrictions?:
+    | CertificatePacksListResultItemCertificatesItemGeoRestrictions
+    | null
+    | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The order/priority in which the certificate will be used. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
+  /** Identifier. */
+  zoneId?: string | null | undefined;
+}
+export type CertificatePacksListResultItemCertificatesList =
+  Array<CertificatePacksListResultItemCertificatesItem>;
+export type CertificatePacksListResultItemHostsList = Array<string>;
+export type CertificatePacksListResultItemStatus =
+  | "initializing"
+  | "pending_validation"
+  | "deleted"
+  | "pending_issuance"
+  | "pending_deployment"
+  | "pending_deletion"
+  | "pending_expiration"
+  | "expired"
+  | "active"
+  | "initializing_timed_out"
+  | "validation_timed_out"
+  | "issuance_timed_out"
+  | "deployment_timed_out"
+  | "deletion_timed_out"
+  | "pending_cleanup"
+  | "staging_deployment"
+  | "staging_active"
+  | "deactivating"
+  | "inactive"
+  | "backup_issued"
+  | "holding_deployment";
+export type CertificatePacksListResultItemType =
+  | "mh_custom"
+  | "managed_hostname"
+  | "sni_custom"
+  | "universal"
+  | "advanced"
+  | "total_tls"
+  | "keyless"
+  | "legacy_custom";
+export type CertificatePacksListResultItemCertificateAuthority =
+  | "google"
+  | "lets_encrypt"
+  | "ssl_com";
+export type CertificatePacksListResultItemDcvDelegationRecordsItemEmailsList = Array<string>;
+export interface CertificatePacksListResultItemDcvDelegationRecordsItem {
+  /** The CNAME record hostname for DCV delegation. */
+  cname?: string | null | undefined;
+  /** The CNAME record target value for DCV delegation. */
+  cnameTarget?: string | null | undefined;
+  /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
+  emails?: CertificatePacksListResultItemDcvDelegationRecordsItemEmailsList | null | undefined;
+  /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
+  httpBody?: string | null | undefined;
+  /** The url that will be checked during domain validation. */
+  httpUrl?: string | null | undefined;
+  /** Status of the validation record. */
+  status?: string | null | undefined;
+  /** The hostname that the certificate authority (CA) will check for a TXT record during domain validation . */
+  txtName?: string | null | undefined;
+  /** The TXT record that the certificate authority (CA) will check during domain validation. */
+  txtValue?: string | null | undefined;
+}
+export type CertificatePacksListResultItemDcvDelegationRecordsList =
+  Array<CertificatePacksListResultItemDcvDelegationRecordsItem>;
+export type CertificatePacksListResultItemValidationErrorsItem =
+  CertificatePacksGetResponseValidationErrorsItem;
+export type CertificatePacksListResultItemValidationErrorsList =
+  Array<CertificatePacksGetResponseValidationErrorsItem>;
+export type CertificatePacksListResultItemValidationMethod = "txt" | "http" | "email";
+export type CertificatePacksListResultItemValidationRecordsItemEmailsList = Array<string>;
+export interface CertificatePacksListResultItemValidationRecordsItem {
+  /** The CNAME record hostname for DCV delegation. */
+  cname?: string | null | undefined;
+  /** The CNAME record target value for DCV delegation. */
+  cnameTarget?: string | null | undefined;
+  /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
+  emails?: CertificatePacksListResultItemValidationRecordsItemEmailsList | null | undefined;
+  /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
+  httpBody?: string | null | undefined;
+  /** The url that will be checked during domain validation. */
+  httpUrl?: string | null | undefined;
+  /** Status of the validation record. */
+  status?: string | null | undefined;
+  /** The hostname that the certificate authority (CA) will check for a TXT record during domain validation . */
+  txtName?: string | null | undefined;
+  /** The TXT record that the certificate authority (CA) will check during domain validation. */
+  txtValue?: string | null | undefined;
+}
+export type CertificatePacksListResultItemValidationRecordsList =
+  Array<CertificatePacksListResultItemValidationRecordsItem>;
+export type CertificatePacksListResultItemValidityDays = 14 | 30 | 90 | 365;
+export interface CertificatePacksListResultItem {
+  /** The unique identifier for a certificate_pack. */
+  id: string;
   /** Array of certificates in this pack. */
-  certificates: TlsCertificatesAndHostnamesCertificatePackCertificatesList;
+  certificates: CertificatePacksListResultItemCertificatesList;
+  /** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty. */
+  hosts: CertificatePacksListResultItemHostsList;
+  /** Status of certificate pack. */
+  status: CertificatePacksListResultItemStatus;
+  /** Type of certificate pack. */
+  type: CertificatePacksListResultItemType;
+  /** Certificate Authority selected for the order. For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
+  certificateAuthority?: CertificatePacksListResultItemCertificateAuthority | null | undefined;
+  /** Whether or not to add Cloudflare Branding for the order. This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
   cloudflareBranding?: boolean | null | undefined;
   /** DCV Delegation records for domain validation. */
-  dcvDelegationRecords?:
-    | TlsCertificatesAndHostnamesCertificatePackDcvDelegationRecordsList
-    | null
-    | undefined;
-  hosts: TlsCertificatesAndHostnamesHosts2;
-  id: string;
+  dcvDelegationRecords?: CertificatePacksListResultItemDcvDelegationRecordsList | null | undefined;
+  /** Identifier of the primary certificate in a pack. */
   primaryCertificate?: string | null | undefined;
-  status: TlsCertificatesAndHostnamesStatus5;
-  type: TlsCertificatesAndHostnamesType2;
   /** Domain validation errors that have been received by the certificate authority (CA). */
-  validationErrors?:
-    | TlsCertificatesAndHostnamesCertificatePackValidationErrorsList
-    | null
-    | undefined;
-  validationMethod?: TlsCertificatesAndHostnamesValidationMethod | null | undefined;
+  validationErrors?: CertificatePacksListResultItemValidationErrorsList | null | undefined;
+  /** Validation Method selected for the order. */
+  validationMethod?: CertificatePacksListResultItemValidationMethod | null | undefined;
   /** Certificates' validation records. */
-  validationRecords?:
-    | TlsCertificatesAndHostnamesCertificatePackValidationRecordsList
-    | null
-    | undefined;
-  validityDays?: TlsCertificatesAndHostnamesValidityDays | null | undefined;
+  validationRecords?: CertificatePacksListResultItemValidationRecordsList | null | undefined;
+  /** Validity Days selected for the order. */
+  validityDays?: CertificatePacksListResultItemValidityDays | null | undefined;
 }
-export type ListCertificatePacksResponseBodyList =
-  Array<TlsCertificatesAndHostnamesCertificatePack>;
+export type CertificatePacksListResultList = Array<CertificatePacksListResultItem>;
 export interface ListCertificatePacksResponse {
-  result: ListCertificatePacksResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: CertificatePacksListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Controls enablement of Automatic SSL/TLS. */
-export type CacheSchemasValue = "auto" | "custom";
+export type PatchAutomaticUpgraderRequestValue = "auto" | "custom";
 export interface PatchAutomaticUpgraderRequest {
   zoneId: string;
-  value: CacheSchemasValue | (string & {});
+  /** Controls enablement of Automatic SSL/TLS. */
+  value: PatchAutomaticUpgraderRequestValue | (string & {});
 }
-/** Current setting of the automatic SSL/TLS. */
 export type PatchAutomaticUpgraderResponseValue = "auto" | "custom";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAutomaticUpgraderResponse {
+  id: string;
   /** Whether this setting can be updated or not. */
   editable: boolean;
-  id: string;
   /** Last time this setting was modified. */
   modifiedOn: string;
-  /** Next time this zone will be scanned by the Automatic SSL/TLS. */
-  nextScheduledScan?: string | null | undefined;
   /** Current setting of the automatic SSL/TLS. */
   value: PatchAutomaticUpgraderResponseValue;
+  /** Next time this zone will be scanned by the Automatic SSL/TLS. */
+  nextScheduledScan?: string | null | undefined;
 }
 export interface PatchAutoOriginTlsKexRequest {
   zoneId: string;
+  /** Controls enablement of Auto-Origin TLS KEX selection for the zone. */
   enabled: boolean;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAutoOriginTlsKexResponse {
+  id: string;
   /** Whether Auto-Origin TLS KEX selection is enabled for the zone. */
   enabled: boolean;
-  id: string;
   /** Last time this setting was modified. */
   modifiedOn: string;
 }
@@ -541,71 +721,188 @@ export interface PatchCertificatePackRequest {
   zoneId: string;
   /** The unique identifier for a certificate_pack. */
   certificatePackId: string;
+  /** Whether or not to add Cloudflare Branding for the order. This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
   cloudflareBranding?: boolean | undefined;
 }
-/** Array of certificates in this pack. */
-export type PatchCertificatePackResponseCertificatesList =
-  Array<TlsCertificatesAndHostnamesCertificatePackCertificate>;
-/** DCV Delegation records for domain validation. */
-export type PatchCertificatePackResponseDcvDelegationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
-export type PatchCertificatePackResponseValidationErrorsItem =
-  GetCertificatePackResponseValidationErrorsItem;
-/** Domain validation errors that have been received by the certificate authority (CA). */
-export type PatchCertificatePackResponseValidationErrorsList =
-  Array<GetCertificatePackResponseValidationErrorsItem>;
-/** Certificates' validation records. */
-export type PatchCertificatePackResponseValidationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
+export type CertificatePacksEditResponseCertificatesItemHostsList = Array<string>;
+export type CertificatePacksEditResponseCertificatesItemGeoRestrictionsLabel =
+  | "us"
+  | "eu"
+  | "highest_security";
+export interface CertificatePacksEditResponseCertificatesItemGeoRestrictions {
+  label?: CertificatePacksEditResponseCertificatesItemGeoRestrictionsLabel | null | undefined;
+}
+export interface CertificatePacksEditResponseCertificatesItem {
+  /** Certificate identifier. */
+  id: string;
+  /** Hostnames covered by this certificate. */
+  hosts: CertificatePacksEditResponseCertificatesItemHostsList;
+  /** Certificate status. */
+  status: string;
+  /** Certificate bundle method. */
+  bundleMethod?: string | null | undefined;
+  /** When the certificate from the authority expires. */
+  expiresOn?: string | null | undefined;
+  /** Specify the region where your private key can be held locally. */
+  geoRestrictions?: CertificatePacksEditResponseCertificatesItemGeoRestrictions | null | undefined;
+  /** The certificate authority that issued the certificate. */
+  issuer?: string | null | undefined;
+  /** When the certificate was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The order/priority in which the certificate will be used. */
+  priority?: number | null | undefined;
+  /** The type of hash used for the certificate. */
+  signature?: string | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn?: string | null | undefined;
+  /** Identifier. */
+  zoneId?: string | null | undefined;
+}
+export type CertificatePacksEditResponseCertificatesList =
+  Array<CertificatePacksEditResponseCertificatesItem>;
+export type CertificatePacksEditResponseHostsList = Array<string>;
+export type CertificatePacksEditResponseStatus =
+  | "initializing"
+  | "pending_validation"
+  | "deleted"
+  | "pending_issuance"
+  | "pending_deployment"
+  | "pending_deletion"
+  | "pending_expiration"
+  | "expired"
+  | "active"
+  | "initializing_timed_out"
+  | "validation_timed_out"
+  | "issuance_timed_out"
+  | "deployment_timed_out"
+  | "deletion_timed_out"
+  | "pending_cleanup"
+  | "staging_deployment"
+  | "staging_active"
+  | "deactivating"
+  | "inactive"
+  | "backup_issued"
+  | "holding_deployment";
+export type CertificatePacksEditResponseType =
+  | "mh_custom"
+  | "managed_hostname"
+  | "sni_custom"
+  | "universal"
+  | "advanced"
+  | "total_tls"
+  | "keyless"
+  | "legacy_custom";
+export type CertificatePacksEditResponseCertificateAuthority =
+  | "google"
+  | "lets_encrypt"
+  | "ssl_com";
+export type CertificatePacksEditResponseDcvDelegationRecordsItemEmailsList = Array<string>;
+export interface CertificatePacksEditResponseDcvDelegationRecordsItem {
+  /** The CNAME record hostname for DCV delegation. */
+  cname?: string | null | undefined;
+  /** The CNAME record target value for DCV delegation. */
+  cnameTarget?: string | null | undefined;
+  /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
+  emails?: CertificatePacksEditResponseDcvDelegationRecordsItemEmailsList | null | undefined;
+  /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
+  httpBody?: string | null | undefined;
+  /** The url that will be checked during domain validation. */
+  httpUrl?: string | null | undefined;
+  /** Status of the validation record. */
+  status?: string | null | undefined;
+  /** The hostname that the certificate authority (CA) will check for a TXT record during domain validation . */
+  txtName?: string | null | undefined;
+  /** The TXT record that the certificate authority (CA) will check during domain validation. */
+  txtValue?: string | null | undefined;
+}
+export type CertificatePacksEditResponseDcvDelegationRecordsList =
+  Array<CertificatePacksEditResponseDcvDelegationRecordsItem>;
+export type CertificatePacksEditResponseValidationErrorsItem =
+  CertificatePacksGetResponseValidationErrorsItem;
+export type CertificatePacksEditResponseValidationErrorsList =
+  Array<CertificatePacksGetResponseValidationErrorsItem>;
+export type CertificatePacksEditResponseValidationMethod = "txt" | "http" | "email";
+export type CertificatePacksEditResponseValidationRecordsItemEmailsList = Array<string>;
+export interface CertificatePacksEditResponseValidationRecordsItem {
+  /** The CNAME record hostname for DCV delegation. */
+  cname?: string | null | undefined;
+  /** The CNAME record target value for DCV delegation. */
+  cnameTarget?: string | null | undefined;
+  /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
+  emails?: CertificatePacksEditResponseValidationRecordsItemEmailsList | null | undefined;
+  /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
+  httpBody?: string | null | undefined;
+  /** The url that will be checked during domain validation. */
+  httpUrl?: string | null | undefined;
+  /** Status of the validation record. */
+  status?: string | null | undefined;
+  /** The hostname that the certificate authority (CA) will check for a TXT record during domain validation . */
+  txtName?: string | null | undefined;
+  /** The TXT record that the certificate authority (CA) will check during domain validation. */
+  txtValue?: string | null | undefined;
+}
+export type CertificatePacksEditResponseValidationRecordsList =
+  Array<CertificatePacksEditResponseValidationRecordsItem>;
+export type CertificatePacksEditResponseValidityDays = 14 | 30 | 90 | 365;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchCertificatePackResponse {
-  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority2 | null | undefined;
+  /** The unique identifier for a certificate_pack. */
+  id: string;
   /** Array of certificates in this pack. */
-  certificates: PatchCertificatePackResponseCertificatesList;
+  certificates: CertificatePacksEditResponseCertificatesList;
+  /** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty. */
+  hosts: CertificatePacksEditResponseHostsList;
+  /** Status of certificate pack. */
+  status: CertificatePacksEditResponseStatus;
+  /** Type of certificate pack. */
+  type: CertificatePacksEditResponseType;
+  /** Certificate Authority selected for the order. For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
+  certificateAuthority?: CertificatePacksEditResponseCertificateAuthority | null | undefined;
+  /** Whether or not to add Cloudflare Branding for the order. This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
   cloudflareBranding?: boolean | null | undefined;
   /** DCV Delegation records for domain validation. */
-  dcvDelegationRecords?: PatchCertificatePackResponseDcvDelegationRecordsList | null | undefined;
-  hosts: TlsCertificatesAndHostnamesHosts2;
-  id: string;
+  dcvDelegationRecords?: CertificatePacksEditResponseDcvDelegationRecordsList | null | undefined;
+  /** Identifier of the primary certificate in a pack. */
   primaryCertificate?: string | null | undefined;
-  status: TlsCertificatesAndHostnamesStatus5;
-  type: TlsCertificatesAndHostnamesType2;
   /** Domain validation errors that have been received by the certificate authority (CA). */
-  validationErrors?: PatchCertificatePackResponseValidationErrorsList | null | undefined;
-  validationMethod?: TlsCertificatesAndHostnamesValidationMethod | null | undefined;
+  validationErrors?: CertificatePacksEditResponseValidationErrorsList | null | undefined;
+  /** Validation Method selected for the order. */
+  validationMethod?: CertificatePacksEditResponseValidationMethod | null | undefined;
   /** Certificates' validation records. */
-  validationRecords?: PatchCertificatePackResponseValidationRecordsList | null | undefined;
-  validityDays?: TlsCertificatesAndHostnamesValidityDays | null | undefined;
+  validationRecords?: CertificatePacksEditResponseValidationRecordsList | null | undefined;
+  /** Validity Days selected for the order. */
+  validityDays?: CertificatePacksEditResponseValidityDays | null | undefined;
 }
 export interface PatchUniversalSettingRequest {
   /** Identifier. */
   zoneId: string;
+  /** Disabling Universal SSL removes any currently active Universal SSL certificates for your zone from the edge and prevents any future Universal SSL certificates from being ordered. If there are no advanced certificates or custom certificates uploaded for the domain, visitors will be unable to access the domain over HTTPS. */
   enabled?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchUniversalSettingResponse {
+  /** Disabling Universal SSL removes any currently active Universal SSL certificates for your zone from the edge and prevents any future Universal SSL certificates from being ordered. If there are no advanced certificates or custom certificates uploaded for the domain, visitors will be unable to access the domain over HTTPS. */
   enabled?: boolean | null | undefined;
 }
-/** SSL validation method. */
-export type TlsCertificatesAndHostnamesValidationMethodDefinition =
-  | "http"
-  | "cname"
-  | "txt"
-  | "email";
+export type VerificationEditRequestValidationMethod = "http" | "cname" | "txt" | "email";
 export interface PatchVerificationRequest {
   /** Identifier. */
   zoneId: string;
   /** Certificate Pack UUID. */
   certificatePackId: string;
-  validationMethod?:
-    | TlsCertificatesAndHostnamesValidationMethodDefinition
-    | (string & {})
-    | undefined;
+  /** SSL validation method. */
+  validationMethod?: VerificationEditRequestValidationMethod | (string & {}) | undefined;
 }
+export type VerificationEditResponseValidationMethod = "http" | "cname" | "txt" | "email";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchVerificationResponse {
+  /** Result status. */
   status?: string | null | undefined;
-  validationMethod?: TlsCertificatesAndHostnamesValidationMethodDefinition | null | undefined;
+  /** SSL validation method. */
+  validationMethod?: VerificationEditResponseValidationMethod | null | undefined;
 }
 export type CreateAnalyzeError = CloudflareOpError;
-/** Analyze Certificate Returns the set of hostnames, the signature algorithm, and the expiration date of the certificate. */
+/** Returns the set of hostnames, the signature algorithm, and the expiration date of the certificate. */
 export const createAnalyze: API.OperationMethod<
   CreateAnalyzeRequest,
   CreateAnalyzeResponse,
@@ -626,7 +923,7 @@ export type CreateCertificatePackError =
   | AdvancedCertificateManagerRequired
   | Forbidden
   | CloudflareOpError;
-/** Order Advanced Certificate Manager Certificate Pack For a given zone, order an advanced certificate pack. */
+/** For a given zone, order an advanced certificate pack. */
 export const createCertificatePack: API.OperationMethod<
   CreateCertificatePackRequest,
   CreateCertificatePackResponse,
@@ -648,7 +945,7 @@ export type DeleteCertificatePackError =
   | Forbidden
   | CertificatePackNotDeletable
   | CloudflareOpError;
-/** Delete Advanced Certificate Manager Certificate Pack For a given zone, delete an advanced certificate pack. */
+/** For a given zone, delete an advanced certificate pack. */
 export const deleteCertificatePack: API.OperationMethod<
   DeleteCertificatePackRequest,
   DeleteCertificatePackResponse,
@@ -666,7 +963,7 @@ export const deleteCertificatePack: API.OperationMethod<
 }));
 
 export type GetAutomaticUpgraderError = CloudflareOpError;
-/** Get Automatic SSL/TLS enrollment status for the given zone If the system is enabled, the response will include next_scheduled_scan, representing the next time this zone will be scanned and the zone's ssl/tls encryption mode is potentially upgraded by the system. If the system is disabled, next_scheduled_scan will not be present in the response body. */
+/** If the system is enabled, the response will include next_scheduled_scan, representing the next time this zone will be scanned and the zone's ssl/tls encryption mode is potentially upgraded by the system. If the system is disabled, next_scheduled_scan will not be present in the response body. */
 export const getAutomaticUpgrader: API.OperationMethod<
   GetAutomaticUpgraderRequest,
   GetAutomaticUpgraderResponse,
@@ -684,7 +981,7 @@ export const getAutomaticUpgrader: API.OperationMethod<
 }));
 
 export type GetAutoOriginTlsKexError = CloudflareOpError;
-/** Get Auto-Origin TLS KEX enrollment status for the given zone When enabled, Cloudflare automatically selects the preferred TLS key-exchange algorithm to use when establishing the TLS connection to the zone's origin, picking from the algorithms permitted by the zone's `origin_tls_compliance_modes` setting. When disabled, the default key-exchange ordering is used. */
+/** When enabled, Cloudflare automatically selects the preferred TLS key-exchange algorithm to use when establishing the TLS connection to the zone's origin, picking from the algorithms permitted by the zone's `origin_tls_compliance_modes` setting. When disabled, the default key-exchange ordering is used. */
 export const getAutoOriginTlsKex: API.OperationMethod<
   GetAutoOriginTlsKexRequest,
   GetAutoOriginTlsKexResponse,
@@ -702,7 +999,7 @@ export const getAutoOriginTlsKex: API.OperationMethod<
 }));
 
 export type GetCertificatePackError = CertificatePackNotFound | Forbidden | CloudflareOpError;
-/** Get Certificate Pack For a given zone, get a certificate pack. */
+/** For a given zone, get a certificate pack. */
 export const getCertificatePack: API.OperationMethod<
   GetCertificatePackRequest,
   GetCertificatePackResponse,
@@ -720,7 +1017,7 @@ export const getCertificatePack: API.OperationMethod<
 }));
 
 export type GetCertificatePackQuotaError = CloudflareOpError;
-/** Get Certificate Pack Quotas For a given zone, list certificate pack quotas. */
+/** For a given zone, list certificate pack quotas. */
 export const getCertificatePackQuota: API.OperationMethod<
   GetCertificatePackQuotaRequest,
   GetCertificatePackQuotaResponse,
@@ -738,7 +1035,7 @@ export const getCertificatePackQuota: API.OperationMethod<
 }));
 
 export type GetRecommendationError = CloudflareOpError;
-/** SSL/TLS Recommendation Retrieve the SSL/TLS Recommender's recommendation for a zone. */
+/** Retrieve the SSL/TLS Recommender's recommendation for a zone. */
 export const getRecommendation: API.OperationMethod<
   GetRecommendationRequest,
   GetRecommendationResponse,
@@ -756,7 +1053,7 @@ export const getRecommendation: API.OperationMethod<
 }));
 
 export type GetUniversalSettingError = Forbidden | CloudflareOpError;
-/** Universal SSL Settings Details Get Universal SSL Settings for a Zone. */
+/** Get Universal SSL Settings for a Zone. */
 export const getUniversalSetting: API.OperationMethod<
   GetUniversalSettingRequest,
   GetUniversalSettingResponse,
@@ -774,7 +1071,7 @@ export const getUniversalSetting: API.OperationMethod<
 }));
 
 export type GetVerificationError = CloudflareOpError;
-/** SSL Verification Details Get SSL Verification Info for a Zone. */
+/** Get SSL Verification Info for a Zone. */
 export const getVerification: API.OperationMethod<
   GetVerificationRequest,
   GetVerificationResponse,
@@ -792,13 +1089,13 @@ export const getVerification: API.OperationMethod<
 }));
 
 export type ListCertificatePacksError = Forbidden | CloudflareOpError;
-/** List Certificate Packs For a given zone, list all active certificate packs. */
+/** For a given zone, list all active certificate packs. */
 export const listCertificatePacks: API.PaginatedOperationMethod<
   ListCertificatePacksRequest,
   ListCertificatePacksResponse,
   ListCertificatePacksError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesCertificatePack
+  CertificatePacksListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(40, __c5, 0) as any as S.Schema<ListCertificatePacksRequest>,
@@ -821,7 +1118,7 @@ export const listCertificatePacks: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchAutomaticUpgraderError = CloudflareOpError;
-/** Patch Automatic SSL/TLS Enrollment status for given zone The automatic system is enabled when this endpoint is hit with value in the request body is set to "auto", and disabled when the request body value is set to "custom". */
+/** The automatic system is enabled when this endpoint is hit with value in the request body is set to "auto", and disabled when the request body value is set to "custom". */
 export const patchAutomaticUpgrader: API.OperationMethod<
   PatchAutomaticUpgraderRequest,
   PatchAutomaticUpgraderResponse,
@@ -839,7 +1136,7 @@ export const patchAutomaticUpgrader: API.OperationMethod<
 }));
 
 export type PatchAutoOriginTlsKexError = CloudflareOpError;
-/** Patch Auto-Origin TLS KEX enrollment status for the given zone Enable or disable Auto-Origin TLS KEX selection for the zone by sending `{"enabled": true}` or `{"enabled": false}`. When enabled, Cloudflare runs a periodic scan of the zone's origins to determine the preferred key-exchange algorithm and writes that preference to the edge so it is sent first in the TLS ClientHello to the origin. */
+/** Enable or disable Auto-Origin TLS KEX selection for the zone by sending `{"enabled": true}` or `{"enabled": false}`. When enabled, Cloudflare runs a periodic scan of the zone's origins to determine the preferred key-exchange algorithm and writes that preference to the edge so it is sent first in the TLS ClientHello to the origin. */
 export const patchAutoOriginTlsKex: API.OperationMethod<
   PatchAutoOriginTlsKexRequest,
   PatchAutoOriginTlsKexResponse,
@@ -857,7 +1154,7 @@ export const patchAutoOriginTlsKex: API.OperationMethod<
 }));
 
 export type PatchCertificatePackError = CertificatePackNotFound | Forbidden | CloudflareOpError;
-/** Restart Validation or Update Advanced Certificate Manager Certificate Pack For a given zone, restart validation or add cloudflare branding for an advanced certificate pack. The former is only a validation operation for a Certificate Pack in a validation_timed_out status. */
+/** For a given zone, restart validation or add cloudflare branding for an advanced certificate pack. The former is only a validation operation for a Certificate Pack in a validation_timed_out status. */
 export const patchCertificatePack: API.OperationMethod<
   PatchCertificatePackRequest,
   PatchCertificatePackResponse,
@@ -875,7 +1172,7 @@ export const patchCertificatePack: API.OperationMethod<
 }));
 
 export type PatchUniversalSettingError = Forbidden | CloudflareOpError;
-/** Edit Universal SSL Settings Patch Universal SSL Settings for a Zone. */
+/** Patch Universal SSL Settings for a Zone. */
 export const patchUniversalSetting: API.OperationMethod<
   PatchUniversalSettingRequest,
   PatchUniversalSettingResponse,
@@ -893,7 +1190,7 @@ export const patchUniversalSetting: API.OperationMethod<
 }));
 
 export type PatchVerificationError = CloudflareOpError;
-/** Update SSL Certificate Pack Validation Method Update the configured SSL validation method for a Universal SSL certificate pack, or request another validation attempt for a pack in pending_validation. This endpoint does not change the validation method for advanced certificates. For an active certificate pack, a method-only update saves the method without rerunning validation or replacing the active certificate. For a pack pending validation, changing the method initializes validation using the requested method. Cloudflare may select a different method during automatic renewal. Omit validation_method, send an empty JSON object, or omit the request body to use the current or default method. For a pack in pending_validation, keeping the current method requests another validation attempt. Cloudflare may queue this attempt rather than complete validation before returning. For an active pack, an empty JSON object or a request without a body does not rerun DCV. The response returns the current status and does not guarantee that validation has completed. Available methods depend on the DNS setup and certificate authority. For Google Trust Services, Let's Encrypt, and SSL.com, full DNS setups support txt only, while partial DNS setups support txt or http. HTTP validation does not support wildcard certificates. This endpoint allows four PATCH requests per zone per 60 seconds. */
+/** Update the configured SSL validation method for a Universal SSL certificate pack, or request another validation attempt for a pack in pending_validation. This endpoint does not change the validation method for advanced certificates. For an active certificate pack, a method-only update saves the method without rerunning validation or replacing the active certificate. For a pack pending validation, changing the method initializes validation using the requested method. Cloudflare may select a different method during automatic renewal. Omit validation_method, send an empty JSON object, or omit the request body to use the current or default method. For a pack in pending_validation, keeping the current method requests another validation attempt. Cloudflare may queue this attempt rather than complete validation before returning. For an active pack, an empty JSON object or a request without a body does not rerun DCV. The response returns the current status and does not guarantee that validation has completed. Available methods depend on the DNS setup and certificate authority. For Google Trust Services, Let's Encrypt, and SSL.com, full DNS setups support txt only, while partial DNS setups support txt or http. HTTP validation does not support wildcard certificates. This endpoint allows four PATCH requests per zone per 60 seconds. */
 export const patchVerification: API.OperationMethod<
   PatchVerificationRequest,
   PatchVerificationResponse,
@@ -933,7 +1230,7 @@ function __c0(j: number): any {
           allocated: S.optional(S.NullOr(S.Number)),
           used: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesQuota" });
+      ).annotate({ identifier: "CertificatePacksQuotaGetResponseAdvanced" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -995,13 +1292,13 @@ function __c4(j: number): any {
           recordName: S.optional(S.NullOr(S.String).pipe(T.Body("record_name"))),
           recordTarget: S.optional(S.NullOr(S.String).pipe(T.Body("record_target"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesVerificationInfo" });
+      ).annotate({ identifier: "VerificationGetResultItemVerificationInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          certificateStatus: S.String.pipe(T.Body("certificate_status")),
           brandCheck: S.optional(S.NullOr(S.Boolean).pipe(T.Body("brand_check"))),
           certPackUuid: S.optional(S.NullOr(S.String).pipe(T.Body("cert_pack_uuid"))),
-          certificateStatus: S.String.pipe(T.Body("certificate_status")),
           signature: S.optional(S.NullOr(S.String)),
           validationMethod: S.optional(S.NullOr(S.String).pipe(T.Body("validation_method"))),
           verificationInfo: S.optional(
@@ -1010,7 +1307,7 @@ function __c4(j: number): any {
           verificationStatus: S.optional(S.NullOr(S.Boolean).pipe(T.Body("verification_status"))),
           verificationType: S.optional(S.NullOr(S.String).pipe(T.Body("verification_type"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesVerification" });
+      ).annotate({ identifier: "VerificationGetResultItem" });
     case 3:
       return S.Array(__S(34, __c4, 2));
     case 4:
@@ -1025,10 +1322,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          deploy: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           status: S.optional(S.String.pipe(T.Query())),
-          deploy: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/ssl/certificate_packs", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1036,19 +1333,19 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          certificates: __S(162, __c20, 2),
+          hosts: __S(104, __c13, 0),
+          status: S.String,
+          type: S.String,
           certificateAuthority: S.optional(
             S.NullOr(S.String).pipe(T.Body("certificate_authority")),
           ),
-          certificates: __S(162, __c20, 2),
           cloudflareBranding: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_branding"))),
           dcvDelegationRecords: S.optional(
             S.NullOr(__S(164, __c20, 4)).pipe(T.Body("dcv_delegation_records")),
           ),
-          hosts: __S(104, __c13, 0),
-          id: S.String,
           primaryCertificate: S.optional(S.NullOr(S.String).pipe(T.Body("primary_certificate"))),
-          status: S.String,
-          type: S.String,
           validationErrors: S.optional(
             S.NullOr(__S(166, __c20, 6)).pipe(T.Body("validation_errors")),
           ),
@@ -1058,7 +1355,7 @@ function __c5(j: number): any {
           ),
           validityDays: S.optional(S.NullOr(S.Number).pipe(T.Body("validity_days"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCertificatePack" });
+      ).annotate({ identifier: "CertificatePacksListResultItem" });
     case 2:
       return S.Array(__S(41, __c5, 1));
     case 3:
@@ -1195,11 +1492,11 @@ function __c12(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           certificateAuthority: S.String.pipe(T.Body("certificate_authority")),
-          cloudflareBranding: S.optional(S.Boolean.pipe(T.Body("cloudflare_branding"))),
           hosts: __S(104, __c13, 0),
           type: S.String,
           validationMethod: S.String.pipe(T.Body("validation_method")),
           validityDays: S.Number.pipe(T.Body("validity_days")),
+          cloudflareBranding: S.optional(S.Boolean.pipe(T.Body("cloudflare_branding"))),
         })
           .pipe(
             T.Http({
@@ -1213,13 +1510,13 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          hosts: __S(104, __c13, 0),
+          status: S.String,
+          type: S.String,
           certificateAuthority: S.optional(
             S.NullOr(S.String).pipe(T.Body("certificate_authority")),
           ),
-          hosts: __S(104, __c13, 0),
-          id: S.String,
-          status: S.String,
-          type: S.String,
           validationMethod: S.optional(S.NullOr(S.String).pipe(T.Body("validation_method"))),
           validityDays: S.optional(S.NullOr(S.Number).pipe(T.Body("validity_days"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1280,11 +1577,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editable: S.Boolean,
           id: S.String,
+          editable: S.Boolean,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
-          nextScheduledScan: S.optional(S.NullOr(S.String).pipe(T.Body("next_scheduled_scan"))),
           value: S.String,
+          nextScheduledScan: S.optional(S.NullOr(S.String).pipe(T.Body("next_scheduled_scan"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAutomaticUpgraderResponse" });
   }
@@ -1312,8 +1609,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
           id: S.String,
+          enabled: S.Boolean,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAutoOriginTlsKexResponse" });
@@ -1345,28 +1642,26 @@ function __c20(j: number): any {
         S.Struct({
           label: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "TlsCertificatesAndHostnamesCertificatePackCertificateGeoRestrictions",
-      });
+      ).annotate({ identifier: "CertificatePacksGetResponseCertificatesItemGeoRestrictions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          hosts: __S(104, __c13, 0),
+          status: S.String,
           bundleMethod: S.optional(S.NullOr(S.String).pipe(T.Body("bundle_method"))),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           geoRestrictions: S.optional(
             S.NullOr(__S(160, __c20, 0)).pipe(T.Body("geo_restrictions")),
           ),
-          hosts: __S(104, __c13, 0),
-          id: S.String,
           issuer: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           priority: S.optional(S.NullOr(S.Number)),
           signature: S.optional(S.NullOr(S.String)),
-          status: S.String,
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
           zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCertificatePackCertificate" });
+      ).annotate({ identifier: "CertificatePacksGetResponseCertificatesItem" });
     case 2:
       return S.Array(__S(161, __c20, 1));
     case 3:
@@ -1381,7 +1676,7 @@ function __c20(j: number): any {
           txtName: S.optional(S.NullOr(S.String).pipe(T.Body("txt_name"))),
           txtValue: S.optional(S.NullOr(S.String).pipe(T.Body("txt_value"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesValidationRecord" });
+      ).annotate({ identifier: "CertificatePacksGetResponseDcvDelegationRecordsItem" });
     case 4:
       return S.Array(__S(163, __c20, 3));
     case 5:
@@ -1389,7 +1684,7 @@ function __c20(j: number): any {
         S.Struct({
           message: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetCertificatePackResponseValidationErrorsItem" });
+      ).annotate({ identifier: "CertificatePacksGetResponseValidationErrorsItem" });
     case 6:
       return S.Array(__S(165, __c20, 5));
   }
@@ -1399,19 +1694,19 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          certificates: __S(162, __c20, 2),
+          hosts: __S(104, __c13, 0),
+          status: S.String,
+          type: S.String,
           certificateAuthority: S.optional(
             S.NullOr(S.String).pipe(T.Body("certificate_authority")),
           ),
-          certificates: __S(162, __c20, 2),
           cloudflareBranding: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_branding"))),
           dcvDelegationRecords: S.optional(
             S.NullOr(__S(164, __c20, 4)).pipe(T.Body("dcv_delegation_records")),
           ),
-          hosts: __S(104, __c13, 0),
-          id: S.String,
           primaryCertificate: S.optional(S.NullOr(S.String).pipe(T.Body("primary_certificate"))),
-          status: S.String,
-          type: S.String,
           validationErrors: S.optional(
             S.NullOr(__S(166, __c20, 6)).pipe(T.Body("validation_errors")),
           ),

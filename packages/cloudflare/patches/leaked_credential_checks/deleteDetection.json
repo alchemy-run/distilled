@@ -2,9 +2,24 @@
   "description": "Align leaked_credential_checks#DetectionsDelete with distilled cloudflare/leaked-credential-checks deleteDetection",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.leaked_credential_checks#DetectionsDelete",
+      "path": "/shapes/com.cloudflare.leaked_credential_checks#DeleteDetection"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.leaked_credential_checks#DetectionsDeleteRequest",
+      "path": "/shapes/com.cloudflare.leaked_credential_checks#DeleteDetectionRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.leaked_credential_checks#DeleteDetection/input/target",
       "value": "com.cloudflare.leaked_credential_checks#DeleteDetectionRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.leaked_credential_checks#DetectionsDeleteResponse",
+      "path": "/shapes/com.cloudflare.leaked_credential_checks#DeleteDetectionResponse"
     },
     {
       "op": "replace",

@@ -2,9 +2,24 @@
   "description": "Align zero_trust#DevicesPoliciesDefaultIncludesUpdate with distilled cloudflare/zero-trust putDevicePolicyDefaultInclude",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesPoliciesDefaultIncludesUpdate",
+      "path": "/shapes/com.cloudflare.zero_trust#PutDevicePolicyDefaultInclude"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesPoliciesDefaultIncludesUpdateRequest",
+      "path": "/shapes/com.cloudflare.zero_trust#PutDevicePolicyDefaultIncludeRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#PutDevicePolicyDefaultInclude/input/target",
       "value": "com.cloudflare.zero_trust#PutDevicePolicyDefaultIncludeRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#DevicesPoliciesDefaultIncludesUpdateResponse",
+      "path": "/shapes/com.cloudflare.zero_trust#PutDevicePolicyDefaultIncludeResponse"
     },
     {
       "op": "replace",

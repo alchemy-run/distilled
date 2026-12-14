@@ -48,22 +48,20 @@ const TELEMETRY = {
 } as const;
 
 export interface GetDmarcReportRequest {
-  /** Zone identifier. */
+  /** Identifier. */
   zoneId: string;
 }
-/** Resolved IP addresses from SPF */
-export type EmailAuthApprovedSourceResponseIpsList = Array<string>;
-/** A single approved sending source */
-export interface EmailAuthApprovedSourceResponse {
-  /** Deprecated, use created_at */
+export type DmarcReportsGetResponseApprovedSourcesItemIpsList = Array<string>;
+export interface DmarcReportsGetResponseApprovedSourcesItem {
+  /** Use `created_at` instead. */
   created?: string | null | undefined;
   /** Creation timestamp */
   createdAt?: string | null | undefined;
   /** The source domain */
   domain?: string | null | undefined;
   /** Resolved IP addresses from SPF */
-  ips?: EmailAuthApprovedSourceResponseIpsList | null | undefined;
-  /** Deprecated, use modified_at */
+  ips?: DmarcReportsGetResponseApprovedSourcesItemIpsList | null | undefined;
+  /** Use `modified_at` instead. */
   modified?: string | null | undefined;
   /** Last modification timestamp */
   modifiedAt?: string | null | undefined;
@@ -74,216 +72,424 @@ export interface EmailAuthApprovedSourceResponse {
   /** Source UUID */
   tag?: string | null | undefined;
 }
-/** List of approved sending sources (omitted when empty) */
-export type GetDmarcReportResponseApprovedSourcesList = Array<EmailAuthApprovedSourceResponse>;
-/** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
-export type EmailAuthDnsRecordInfoResolvedList = Array<string>;
-/** Summary of a single DNS record */
-export interface EmailAuthDnsRecordInfo {
-  /** Record content */
-  content?: string | null | undefined;
+export type DmarcReportsGetResponseApprovedSourcesList =
+  Array<DmarcReportsGetResponseApprovedSourcesItem>;
+export type DmarcReportsGetResponseRecordsBimiRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsBimiRecordsItem {
   /** DNS record ID */
   id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
   /** DNS record name */
   name?: string | null | undefined;
   /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
-  resolved?: EmailAuthDnsRecordInfoResolvedList | null | undefined;
+  resolved?: DmarcReportsGetResponseRecordsBimiRecordsItemResolvedList | null | undefined;
   /** Time to live in seconds */
   ttl?: number | null | undefined;
   /** Record type */
   type?: string | null | undefined;
 }
-/** BIMI TXT records */
-export type EmailAuthZoneDnsRecordsBimiRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** CNAME records for DKIM selectors. Each selector is resolved independently; when a selector's CNAME resolves to a DKIM TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-export type EmailAuthZoneDnsRecordsCnameDkimRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** CNAME records at _dmarc. When such a CNAME resolves to a DMARC TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-export type EmailAuthZoneDnsRecordsCnameDmarcRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** CNAME records at the zone apex. When such a CNAME resolves to an SPF TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-export type EmailAuthZoneDnsRecordsCnameSpfRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** DKIM TXT records */
-export type EmailAuthZoneDnsRecordsDkimRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** DMARC TXT records */
-export type EmailAuthZoneDnsRecordsDmarcRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** A DMARC TXT record that a recursive lookup of _dmarc.{zone} returned. Such a record usually lives in another zone outside this account's control, so this schema omits the DNS record ID. The API therefore treats such a record as read-only. */
-export interface EmailAuthResolvedDmarcRecord {
+export type DmarcReportsGetResponseRecordsBimiRecordsList =
+  Array<DmarcReportsGetResponseRecordsBimiRecordsItem>;
+export type DmarcReportsGetResponseRecordsCnameDkimRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsCnameDkimRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsGetResponseRecordsCnameDkimRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsGetResponseRecordsCnameDkimRecordsList =
+  Array<DmarcReportsGetResponseRecordsCnameDkimRecordsItem>;
+export type DmarcReportsGetResponseRecordsCnameDmarcRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsCnameDmarcRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsGetResponseRecordsCnameDmarcRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsGetResponseRecordsCnameDmarcRecordsList =
+  Array<DmarcReportsGetResponseRecordsCnameDmarcRecordsItem>;
+export type DmarcReportsGetResponseRecordsCnameSpfRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsCnameSpfRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsGetResponseRecordsCnameSpfRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsGetResponseRecordsCnameSpfRecordsList =
+  Array<DmarcReportsGetResponseRecordsCnameSpfRecordsItem>;
+export type DmarcReportsGetResponseRecordsDkimRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsDkimRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsGetResponseRecordsDkimRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsGetResponseRecordsDkimRecordsList =
+  Array<DmarcReportsGetResponseRecordsDkimRecordsItem>;
+export type DmarcReportsGetResponseRecordsDmarcRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsDmarcRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsGetResponseRecordsDmarcRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsGetResponseRecordsDmarcRecordsList =
+  Array<DmarcReportsGetResponseRecordsDmarcRecordsItem>;
+export interface DmarcReportsGetResponseRecordsResolvedDmarcRecordsItem {
   /** The TXT record value. The API joins all character-strings into a single string. */
   content?: string | null | undefined;
   /** The name the API queried. */
   name?: string | null | undefined;
 }
-/** DMARC records that a recursive lookup of _dmarc.{zone} returned. The API populates this only when the zone lacks a DMARC TXT record of its own, which usually means a CNAME delegates DMARC to another zone. */
-export type EmailAuthZoneDnsRecordsResolvedDmarcRecordsList = Array<EmailAuthResolvedDmarcRecord>;
-/** SPF TXT records */
-export type EmailAuthZoneDnsRecordsSpfRecordsList = Array<EmailAuthDnsRecordInfo>;
-/** Live DNS records for the zone, grouped by type */
-export interface EmailAuthZoneDnsRecords {
-  /** BIMI TXT records */
-  bimiRecords?: EmailAuthZoneDnsRecordsBimiRecordsList | null | undefined;
-  /** CNAME records for DKIM selectors. Each selector is resolved independently; when a selector's CNAME resolves to a DKIM TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-  cnameDkimRecords?: EmailAuthZoneDnsRecordsCnameDkimRecordsList | null | undefined;
-  /** CNAME records at _dmarc. When such a CNAME resolves to a DMARC TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-  cnameDmarcRecords?: EmailAuthZoneDnsRecordsCnameDmarcRecordsList | null | undefined;
-  /** CNAME records at the zone apex. When such a CNAME resolves to an SPF TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-  cnameSpfRecords?: EmailAuthZoneDnsRecordsCnameSpfRecordsList | null | undefined;
-  /** DKIM TXT records */
-  dkimRecords?: EmailAuthZoneDnsRecordsDkimRecordsList | null | undefined;
-  /** DMARC TXT records */
-  dmarcRecords?: EmailAuthZoneDnsRecordsDmarcRecordsList | null | undefined;
-  /** DMARC records that a recursive lookup of _dmarc.{zone} returned. The API populates this only when the zone lacks a DMARC TXT record of its own, which usually means a CNAME delegates DMARC to another zone. */
-  resolvedDmarcRecords?: EmailAuthZoneDnsRecordsResolvedDmarcRecordsList | null | undefined;
-  /** SPF TXT records */
-  spfRecords?: EmailAuthZoneDnsRecordsSpfRecordsList | null | undefined;
+export type DmarcReportsGetResponseRecordsResolvedDmarcRecordsList =
+  Array<DmarcReportsGetResponseRecordsResolvedDmarcRecordsItem>;
+export type DmarcReportsGetResponseRecordsSpfRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsGetResponseRecordsSpfRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsGetResponseRecordsSpfRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
 }
-/** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
-export type EmailAuthDmarcStatus =
+export type DmarcReportsGetResponseRecordsSpfRecordsList =
+  Array<DmarcReportsGetResponseRecordsSpfRecordsItem>;
+export interface DmarcReportsGetResponseRecords {
+  /** BIMI TXT records */
+  bimiRecords?: DmarcReportsGetResponseRecordsBimiRecordsList | null | undefined;
+  /** CNAME records for DKIM selectors. Each selector is resolved independently; when a selector's CNAME resolves to a DKIM TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
+  cnameDkimRecords?: DmarcReportsGetResponseRecordsCnameDkimRecordsList | null | undefined;
+  /** CNAME records at _dmarc. When such a CNAME resolves to a DMARC TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
+  cnameDmarcRecords?: DmarcReportsGetResponseRecordsCnameDmarcRecordsList | null | undefined;
+  /** CNAME records at the zone apex. When such a CNAME resolves to an SPF TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
+  cnameSpfRecords?: DmarcReportsGetResponseRecordsCnameSpfRecordsList | null | undefined;
+  /** DKIM TXT records */
+  dkimRecords?: DmarcReportsGetResponseRecordsDkimRecordsList | null | undefined;
+  /** DMARC TXT records */
+  dmarcRecords?: DmarcReportsGetResponseRecordsDmarcRecordsList | null | undefined;
+  /** Use the `resolved` field on the corresponding entry in cname_dmarc_records instead. */
+  resolvedDmarcRecords?: DmarcReportsGetResponseRecordsResolvedDmarcRecordsList | null | undefined;
+  /** SPF TXT records */
+  spfRecords?: DmarcReportsGetResponseRecordsSpfRecordsList | null | undefined;
+}
+export type DmarcReportsGetResponseStatus =
   | "missing-dmarc-report"
   | "multiple-dmarc-reports"
   | "missing-dmarc-rua"
   | "cname-on-dmarc-record"
   | "unauthorized-reporting-domain";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDmarcReportResponse {
   /** List of approved sending sources (omitted when empty) */
-  approvedSources?: GetDmarcReportResponseApprovedSourcesList | null | undefined;
-  /** Deprecated, use created_at */
+  approvedSources?: DmarcReportsGetResponseApprovedSourcesList | null | undefined;
+  /** Use `created_at` instead. */
   created?: string | null | undefined;
   /** Creation timestamp */
   createdAt?: string | null | undefined;
   /** Whether DMARC reports are enabled */
   enabled?: boolean | null | undefined;
-  /** Deprecated, use modified_at */
+  /** Use `modified_at` instead. */
   modified?: string | null | undefined;
   /** Last modification timestamp */
   modifiedAt?: string | null | undefined;
-  records?: EmailAuthZoneDnsRecords | null | undefined;
+  /** Live DNS records for the zone, grouped by type */
+  records?: DmarcReportsGetResponseRecords | null | undefined;
   /** Prefix for DMARC RUA addresses (32-char hex string) */
   ruaPrefix?: string | null | undefined;
   /** Whether to skip the setup wizard */
   skipWizard?: boolean | null | undefined;
-  status?: EmailAuthDmarcStatus | null | undefined;
-  /** Use `zone_id` instead */
+  /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
+  status?: DmarcReportsGetResponseStatus | null | undefined;
+  /** Use `zone_id` instead. */
   tag?: string | null | undefined;
   /** Zone identifier */
   zoneId?: string | null | undefined;
 }
 export interface GetSpfInspectRequest {
-  /** Zone identifier. */
+  /** Identifier. */
   zoneId: string;
   /** DNS record ID (rec_tag) to inspect */
   id: string;
 }
-/** Parsed SPF components (mechanisms) */
-export type EmailAuthSpfTreeComponentsList = Array<EmailAuthSpfComponent>;
-/** An error encountered during SPF inspection */
-export interface EmailAuthInspectError {
-  /** Error code. Known values: - `lookup_failed` -- DNS TXT lookup failed - `spf_not_found` -- no SPF record found - `invalid_spf` -- record does not start with `v=spf1` - `invalid_domain` -- PSL validation failed - `loop_detected` -- include/redirect cycle detected - `invalid_mechanism` -- unrecognised or malformed mechanism - `resource_limit_exceeded` -- internal resource protection limits exceeded (recursion depth or query budget) - `max_lookups` -- RFC 7208 10-lookup limit exceeded */
+export type SpfInspectGetResponseComponentsList = Array<unknown>;
+export interface SpfInspectGetResponseErrorsItem {
+  /** Error code. Known values: */
   code: string;
-  /** Additional error-specific details (optional). - For `invalid_domain` errors: the invalid domain string - For `invalid_mechanism` errors: the invalid mechanism text (e.g., "invalidmech123") - For `loop_detected` errors: the domain that caused the loop - For other error types: not present */
-  details?: string | null | undefined;
   /** Domain where the error occurred */
   domain: string;
   /** Human-readable error message */
   message: string;
+  /** Additional error-specific details (optional). */
+  details?: string | null | undefined;
 }
-/** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-export type EmailAuthSpfTreeErrorsList = Array<EmailAuthInspectError>;
-/** Recursive SPF inspection tree */
-export interface EmailAuthSpfTree {
-  /** Parsed SPF components (mechanisms) */
-  components: EmailAuthSpfTreeComponentsList;
-  /** Domain being inspected */
-  domain: string;
-  /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-  errors?: EmailAuthSpfTreeErrorsList | null | undefined;
-  /** Raw SPF record content */
-  record: string;
-  /** Total number of DNS lookups performed across all includes */
-  totalLookups: number;
-}
-/** SPF mechanism result qualifier */
-export type EmailAuthSpfResult =
-  | "pass"
-  | "neutral"
-  | "fail"
-  | "soft_fail"
-  | "none"
-  | "temp_error"
-  | "perm_error";
-/** Component type (UPPERCASE) */
-export type EmailAuthSpfComponentType =
-  | "ALL"
-  | "A"
-  | "MX"
-  | "IP4"
-  | "IP6"
-  | "EXISTS"
-  | "INCLUDE"
-  | "PTR"
-  | "REDIRECT";
-/** A single SPF component (mechanism) in the inspection tree. The `value` field includes the qualifier prefix (e.g., "-all", "~mx:example.com") to match the raw SPF record syntax. The qualifier is also available separately in the `result` field for programmatic access. */
-export interface EmailAuthSpfComponent {
-  /** Number of DNS lookups this component requires (per RFC 7208). - MX, A, EXISTS, INCLUDE, REDIRECT, PTR: 1 - IP4, IP6, ALL: 0 */
-  lookupCount: number;
-  /** Nested SPF tree for INCLUDE or REDIRECT mechanisms. Only present for INCLUDE/REDIRECT components. */
-  nested?: EmailAuthSpfTree | null | undefined;
-  result: EmailAuthSpfResult;
-  /** Component type (UPPERCASE) */
-  type: EmailAuthSpfComponentType;
-  /** Component value with qualifier prefix. For IP4/IP6, stores just the IP address (no "ip4:" or "ip6:" prefix). Examples: "203.0.113.1", "203.0.113.0/24", "2001:db8::1/64", "-all", "~mx:example.com", "include:_spf.example.com" */
-  value: string;
-}
-/** Parsed SPF components (mechanisms) */
-export type GetSpfInspectResponseComponentsList = Array<EmailAuthSpfComponent>;
-/** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-export type GetSpfInspectResponseErrorsList = Array<EmailAuthInspectError>;
+export type SpfInspectGetResponseErrorsList = Array<SpfInspectGetResponseErrorsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSpfInspectResponse {
   /** Parsed SPF components (mechanisms) */
-  components: GetSpfInspectResponseComponentsList;
+  components: SpfInspectGetResponseComponentsList;
   /** Domain being inspected */
   domain: string;
-  /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-  errors?: GetSpfInspectResponseErrorsList | null | undefined;
   /** Raw SPF record content */
   record: string;
   /** Total number of DNS lookups performed across all includes */
   totalLookups: number;
+  /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
+  errors?: SpfInspectGetResponseErrorsList | null | undefined;
 }
 export interface PatchDmarcReportRequest {
-  /** Zone identifier. */
+  /** Identifier. */
   zoneId: string;
   /** Enable or disable DMARC reports for this zone */
-  enabled?: boolean | null | undefined;
+  enabled?: boolean | undefined;
   /** Skip the DMARC setup wizard */
-  skipWizard?: boolean | null | undefined;
+  skipWizard?: boolean | undefined;
 }
-/** List of approved sending sources (omitted when empty) */
-export type PatchDmarcReportResponseApprovedSourcesList = Array<EmailAuthApprovedSourceResponse>;
+export type DmarcReportsEditResponseApprovedSourcesItemIpsList = Array<string>;
+export interface DmarcReportsEditResponseApprovedSourcesItem {
+  /** Use `created_at` instead. */
+  created?: string | null | undefined;
+  /** Creation timestamp */
+  createdAt?: string | null | undefined;
+  /** The source domain */
+  domain?: string | null | undefined;
+  /** Resolved IP addresses from SPF */
+  ips?: DmarcReportsEditResponseApprovedSourcesItemIpsList | null | undefined;
+  /** Use `modified_at` instead. */
+  modified?: string | null | undefined;
+  /** Last modification timestamp */
+  modifiedAt?: string | null | undefined;
+  /** Source name (typically same as domain) */
+  name?: string | null | undefined;
+  /** URL-friendly identifier */
+  slug?: string | null | undefined;
+  /** Source UUID */
+  tag?: string | null | undefined;
+}
+export type DmarcReportsEditResponseApprovedSourcesList =
+  Array<DmarcReportsEditResponseApprovedSourcesItem>;
+export type DmarcReportsEditResponseRecordsBimiRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsBimiRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsBimiRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsBimiRecordsList =
+  Array<DmarcReportsEditResponseRecordsBimiRecordsItem>;
+export type DmarcReportsEditResponseRecordsCnameDkimRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsCnameDkimRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsCnameDkimRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsCnameDkimRecordsList =
+  Array<DmarcReportsEditResponseRecordsCnameDkimRecordsItem>;
+export type DmarcReportsEditResponseRecordsCnameDmarcRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsCnameDmarcRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsCnameDmarcRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsCnameDmarcRecordsList =
+  Array<DmarcReportsEditResponseRecordsCnameDmarcRecordsItem>;
+export type DmarcReportsEditResponseRecordsCnameSpfRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsCnameSpfRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsCnameSpfRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsCnameSpfRecordsList =
+  Array<DmarcReportsEditResponseRecordsCnameSpfRecordsItem>;
+export type DmarcReportsEditResponseRecordsDkimRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsDkimRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsDkimRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsDkimRecordsList =
+  Array<DmarcReportsEditResponseRecordsDkimRecordsItem>;
+export type DmarcReportsEditResponseRecordsDmarcRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsDmarcRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsDmarcRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsDmarcRecordsList =
+  Array<DmarcReportsEditResponseRecordsDmarcRecordsItem>;
+export type DmarcReportsEditResponseRecordsResolvedDmarcRecordsItem =
+  DmarcReportsGetResponseRecordsResolvedDmarcRecordsItem;
+export type DmarcReportsEditResponseRecordsResolvedDmarcRecordsList =
+  Array<DmarcReportsGetResponseRecordsResolvedDmarcRecordsItem>;
+export type DmarcReportsEditResponseRecordsSpfRecordsItemResolvedList = Array<string>;
+export interface DmarcReportsEditResponseRecordsSpfRecordsItem {
+  /** DNS record ID */
+  id?: string | null | undefined;
+  /** Record content */
+  content?: string | null | undefined;
+  /** DNS record name */
+  name?: string | null | undefined;
+  /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
+  resolved?: DmarcReportsEditResponseRecordsSpfRecordsItemResolvedList | null | undefined;
+  /** Time to live in seconds */
+  ttl?: number | null | undefined;
+  /** Record type */
+  type?: string | null | undefined;
+}
+export type DmarcReportsEditResponseRecordsSpfRecordsList =
+  Array<DmarcReportsEditResponseRecordsSpfRecordsItem>;
+export interface DmarcReportsEditResponseRecords {
+  /** BIMI TXT records */
+  bimiRecords?: DmarcReportsEditResponseRecordsBimiRecordsList | null | undefined;
+  /** CNAME records for DKIM selectors. Each selector is resolved independently; when a selector's CNAME resolves to a DKIM TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
+  cnameDkimRecords?: DmarcReportsEditResponseRecordsCnameDkimRecordsList | null | undefined;
+  /** CNAME records at _dmarc. When such a CNAME resolves to a DMARC TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
+  cnameDmarcRecords?: DmarcReportsEditResponseRecordsCnameDmarcRecordsList | null | undefined;
+  /** CNAME records at the zone apex. When such a CNAME resolves to an SPF TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
+  cnameSpfRecords?: DmarcReportsEditResponseRecordsCnameSpfRecordsList | null | undefined;
+  /** DKIM TXT records */
+  dkimRecords?: DmarcReportsEditResponseRecordsDkimRecordsList | null | undefined;
+  /** DMARC TXT records */
+  dmarcRecords?: DmarcReportsEditResponseRecordsDmarcRecordsList | null | undefined;
+  /** Use the `resolved` field on the corresponding entry in cname_dmarc_records instead. */
+  resolvedDmarcRecords?: DmarcReportsEditResponseRecordsResolvedDmarcRecordsList | null | undefined;
+  /** SPF TXT records */
+  spfRecords?: DmarcReportsEditResponseRecordsSpfRecordsList | null | undefined;
+}
+export type DmarcReportsEditResponseStatus =
+  | "missing-dmarc-report"
+  | "multiple-dmarc-reports"
+  | "missing-dmarc-rua"
+  | "cname-on-dmarc-record"
+  | "unauthorized-reporting-domain";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchDmarcReportResponse {
   /** List of approved sending sources (omitted when empty) */
-  approvedSources?: PatchDmarcReportResponseApprovedSourcesList | null | undefined;
-  /** Deprecated, use created_at */
+  approvedSources?: DmarcReportsEditResponseApprovedSourcesList | null | undefined;
+  /** Use `created_at` instead. */
   created?: string | null | undefined;
   /** Creation timestamp */
   createdAt?: string | null | undefined;
   /** Whether DMARC reports are enabled */
   enabled?: boolean | null | undefined;
-  /** Deprecated, use modified_at */
+  /** Use `modified_at` instead. */
   modified?: string | null | undefined;
   /** Last modification timestamp */
   modifiedAt?: string | null | undefined;
-  records?: EmailAuthZoneDnsRecords | null | undefined;
+  /** Live DNS records for the zone, grouped by type */
+  records?: DmarcReportsEditResponseRecords | null | undefined;
   /** Prefix for DMARC RUA addresses (32-char hex string) */
   ruaPrefix?: string | null | undefined;
   /** Whether to skip the setup wizard */
   skipWizard?: boolean | null | undefined;
-  status?: EmailAuthDmarcStatus | null | undefined;
-  /** Use `zone_id` instead */
+  /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
+  status?: DmarcReportsEditResponseStatus | null | undefined;
+  /** Use `zone_id` instead. */
   tag?: string | null | undefined;
   /** Zone identifier */
   zoneId?: string | null | undefined;
 }
 export type GetDmarcReportError = CloudflareOpError;
-/** Get DMARC Report Status Retrieves the current DMARC report configuration and status for a zone. Returns the RUA prefix, enabled status, approved sources, and DNS records. */
+/** Retrieves the current DMARC report configuration and status for a zone. Returns the RUA prefix, enabled status, approved sources, and DNS records. */
 export const getDmarcReport: API.OperationMethod<
   GetDmarcReportRequest,
   GetDmarcReportResponse,
@@ -301,7 +507,7 @@ export const getDmarcReport: API.OperationMethod<
 }));
 
 export type GetSpfInspectError = CloudflareOpError;
-/** Inspect SPF Record Inspects a specific SPF TXT record and returns a parsed tree structure in the spflimit-worker format. The record ID must be provided via the `id` query parameter. Returns a recursive tree showing: - Parsed components with their qualifiers and types - Nested includes recursively resolved within components - Per-component and total lookup counts - Detailed error information with context */
+/** Inspects a specific SPF TXT record and returns a parsed tree structure in the spflimit-worker format. The record ID must be provided via the `id` query parameter. Returns a recursive tree showing: - Parsed components with their qualifiers and types - Nested includes recursively resolved within components - Per-component and total lookup counts - Detailed error information with context */
 export const getSpfInspect: API.OperationMethod<
   GetSpfInspectRequest,
   GetSpfInspectResponse,
@@ -309,7 +515,7 @@ export const getSpfInspect: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetSpfInspectRequest>,
-  output: __S(39, __c2, 7) as any as S.Schema<GetSpfInspectResponse>,
+  output: __S(36, __c2, 4) as any as S.Schema<GetSpfInspectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -319,7 +525,7 @@ export const getSpfInspect: API.OperationMethod<
 }));
 
 export type PatchDmarcReportError = CloudflareOpError;
-/** Configure DMARC Reports Updates the DMARC report configuration for a zone. At least one of `enabled` or `skip_wizard` must be provided. When enabling, the handler will ensure the DMARC RUA record exists in DNS. */
+/** Updates the DMARC report configuration for a zone. At least one of `enabled` or `skip_wizard` must be provided. When enabling, the handler will ensure the DMARC RUA record exists in DNS. */
 export const patchDmarcReport: API.OperationMethod<
   PatchDmarcReportRequest,
   PatchDmarcReportResponse,
@@ -368,20 +574,20 @@ function __c1(j: number): any {
           slug: S.optional(S.NullOr(S.String)),
           tag: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthApprovedSourceResponse" });
+      ).annotate({ identifier: "DmarcReportsGetResponseApprovedSourcesItem" });
     case 2:
       return S.Array(__S(17, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          content: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           resolved: S.optional(S.NullOr(__S(16, __c1, 0))),
           ttl: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthDnsRecordInfo" });
+      ).annotate({ identifier: "DmarcReportsGetResponseRecordsBimiRecordsItem" });
     case 4:
       return S.Array(__S(19, __c1, 3));
     case 5:
@@ -390,7 +596,7 @@ function __c1(j: number): any {
           content: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthResolvedDmarcRecord" });
+      ).annotate({ identifier: "DmarcReportsGetResponseRecordsResolvedDmarcRecordsItem" });
     case 6:
       return S.Array(__S(21, __c1, 5));
     case 7:
@@ -411,7 +617,7 @@ function __c1(j: number): any {
           ),
           spfRecords: S.optional(S.NullOr(__S(20, __c1, 4)).pipe(T.Body("spf_records"))),
         }),
-      ).annotate({ identifier: "EmailAuthZoneDnsRecords" });
+      ).annotate({ identifier: "DmarcReportsGetResponseRecords" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -445,16 +651,16 @@ function __c2(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSpfInspectRequest" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(37, __c2, 5)));
+      return S.Array(S.Unknown);
     case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
-          details: S.optional(S.NullOr(S.String)),
           domain: S.String,
           message: S.String,
+          details: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthInspectError" });
+      ).annotate({ identifier: "SpfInspectGetResponseErrorsItem" });
     case 3:
       return S.Array(__S(34, __c2, 2));
     case 4:
@@ -462,31 +668,9 @@ function __c2(j: number): any {
         S.Struct({
           components: __S(33, __c2, 1),
           domain: S.String,
-          errors: S.optional(S.NullOr(__S(35, __c2, 3))),
           record: S.String,
           totalLookups: S.Number.pipe(T.Body("total_lookups")),
-        }),
-      ).annotate({ identifier: "EmailAuthSpfTree" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          lookupCount: S.Number.pipe(T.Body("lookup_count")),
-          nested: S.optional(S.NullOr(__S(36, __c2, 4))),
-          result: S.String,
-          type: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "EmailAuthSpfComponent" });
-    case 6:
-      return S.Array(__S(37, __c2, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          components: __S(38, __c2, 6),
-          domain: S.String,
           errors: S.optional(S.NullOr(__S(35, __c2, 3))),
-          record: S.String,
-          totalLookups: S.Number.pipe(T.Body("total_lookups")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSpfInspectResponse" });
   }
@@ -497,8 +681,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          skipWizard: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_wizard"))),
+          enabled: S.optional(S.Boolean),
+          skipWizard: S.optional(S.Boolean.pipe(T.Body("skip_wizard"))),
         })
           .pipe(
             T.Http({

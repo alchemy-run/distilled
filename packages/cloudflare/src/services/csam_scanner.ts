@@ -41,42 +41,35 @@ export interface GetCsamScannerRequest {
   /** Identifier for the zone. */
   zoneId: string;
 }
-/** The feature identifier. */
-export type GetCsamScannerResponseId = "csam_scanner";
-/** Current verification state of the notification email. */
-export type CsamConfigServiceCsamScannerValueEmailState = "valid" | "pending" | "unverified";
-/** Map of scanning sources and their enabled state. */
-export type CsamConfigServiceCsamScannerValueSourcesMap = { [key: string]: boolean | undefined };
-/** The CSAM Scanner feature configuration values. Contains the notification email and scanning enablement settings. */
-export interface CsamConfigServiceCsamScannerValue {
+export type GetResponseId = "csam_scanner";
+export type GetResponseValueEmailState = "valid" | "pending" | "unverified";
+export type GetResponseValueSourcesMap = { [key: string]: boolean | undefined };
+export interface GetResponseValue {
   /** Notification email address for CSAM scan results. Masked in responses unless explicitly unmasked via admin endpoint. */
   email?: string | null | undefined;
   /** Current verification state of the notification email. */
-  emailState?: CsamConfigServiceCsamScannerValueEmailState | null | undefined;
+  emailState?: GetResponseValueEmailState | null | undefined;
   /** Whether CSAM scanning is enabled for this zone. */
   enabled?: boolean | null | undefined;
   /** Map of scanning sources and their enabled state. */
-  sources?: CsamConfigServiceCsamScannerValueSourcesMap | null | undefined;
+  sources?: GetResponseValueSourcesMap | null | undefined;
   /** The zone's plan level. */
   zonePlan?: string | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCsamScannerResponse {
-  /** Whether the feature state can be changed. When false, the zone or account may be locked by Trust & Safety. */
-  editable?: boolean | null | undefined;
   /** The feature identifier. */
-  id?: GetCsamScannerResponseId | null | undefined;
+  id?: GetResponseId | null | undefined;
+  /** Whether the feature state can be changed. When false, the zone or account may be locked by Trust &amp; Safety. */
+  editable?: boolean | null | undefined;
   /** When the setting was last modified. Currently always null as the server does not populate this field. */
   modifiedOn?: string | null | undefined;
-  value?: CsamConfigServiceCsamScannerValue | null | undefined;
+  /** The CSAM Scanner feature configuration values. Contains the notification email and scanning enablement settings. */
+  value?: GetResponseValue | null | undefined;
 }
-/** The feature identifier. */
-export type PatchCsamScannerRequestId = "csam_scanner";
-/** Map of scanning sources and their enabled state. */
-export type CsamConfigServiceCsamScannerThirdPartyUpdateValueSourcesMap = {
-  [key: string]: boolean | undefined;
-};
-/** Writable CSAM Scanner feature configuration values. */
-export interface CsamConfigServiceCsamScannerThirdPartyUpdateValue {
+export type EditRequestId = "csam_scanner";
+export type EditRequestValueSourcesMap = { [key: string]: boolean | undefined };
+export interface EditRequestValue {
   /** Notification email address for CSAM scan results. When changed, email verification is triggered automatically. */
   email?: string | undefined;
   /** Whether CSAM scanning is enabled for this zone. */
@@ -84,28 +77,44 @@ export interface CsamConfigServiceCsamScannerThirdPartyUpdateValue {
   /** Set to true to trigger re-sending the email verification. Write-only; never appears in responses (omitted when false). */
   resendEmail?: boolean | undefined;
   /** Map of scanning sources and their enabled state. */
-  sources?: CsamConfigServiceCsamScannerThirdPartyUpdateValueSourcesMap | undefined;
+  sources?: EditRequestValueSourcesMap | undefined;
 }
 export interface PatchCsamScannerRequest {
   /** Identifier for the zone. */
   zoneId: string;
   /** The feature identifier. */
-  id?: PatchCsamScannerRequestId | (string & {}) | undefined;
-  value?: CsamConfigServiceCsamScannerThirdPartyUpdateValue | undefined;
+  id?: EditRequestId | (string & {}) | undefined;
+  /** Writable CSAM Scanner feature configuration values. */
+  value?: EditRequestValue | undefined;
 }
-/** The feature identifier. */
-export type PatchCsamScannerResponseId = "csam_scanner";
+export type EditResponseId = "csam_scanner";
+export type EditResponseValueEmailState = "valid" | "pending" | "unverified";
+export type EditResponseValueSourcesMap = { [key: string]: boolean | undefined };
+export interface EditResponseValue {
+  /** Notification email address for CSAM scan results. Masked in responses unless explicitly unmasked via admin endpoint. */
+  email?: string | null | undefined;
+  /** Current verification state of the notification email. */
+  emailState?: EditResponseValueEmailState | null | undefined;
+  /** Whether CSAM scanning is enabled for this zone. */
+  enabled?: boolean | null | undefined;
+  /** Map of scanning sources and their enabled state. */
+  sources?: EditResponseValueSourcesMap | null | undefined;
+  /** The zone's plan level. */
+  zonePlan?: string | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchCsamScannerResponse {
-  /** Whether the feature state can be changed. When false, the zone or account may be locked by Trust & Safety. */
-  editable?: boolean | null | undefined;
   /** The feature identifier. */
-  id?: PatchCsamScannerResponseId | null | undefined;
+  id?: EditResponseId | null | undefined;
+  /** Whether the feature state can be changed. When false, the zone or account may be locked by Trust &amp; Safety. */
+  editable?: boolean | null | undefined;
   /** When the setting was last modified. Currently always null as the server does not populate this field. */
   modifiedOn?: string | null | undefined;
-  value?: CsamConfigServiceCsamScannerValue | null | undefined;
+  /** The CSAM Scanner feature configuration values. Contains the notification email and scanning enablement settings. */
+  value?: EditResponseValue | null | undefined;
 }
 export type GetCsamScannerError = CloudflareOpError;
-/** Get CSAM Scanner setting Retrieve the current CSAM Scanner configuration for a zone. The notification email is masked by default in responses. */
+/** Retrieve the current CSAM Scanner configuration for a zone. The notification email is masked by default in responses. */
 export const getCsamScanner: API.OperationMethod<
   GetCsamScannerRequest,
   GetCsamScannerResponse,
@@ -123,7 +132,7 @@ export const getCsamScanner: API.OperationMethod<
 }));
 
 export type PatchCsamScannerError = CloudflareOpError;
-/** Update CSAM Scanner setting Update the CSAM Scanner configuration for a zone. Allows enabling or disabling CSAM scanning, updating the notification email, and configuring scanning sources. This is a partial update: fields omitted from `value` keep their current setting, and `sources` is merged per source (`null` clears all sources). Send an empty `email` to clear the notification address. When a new email is provided, email verification is triggered automatically. The `enabled` field is a toggle; the server may adjust it based on whether the notification email is verified. Returns 403 if the zone or account is locked by Trust & Safety. */
+/** Update the CSAM Scanner configuration for a zone. Allows enabling or disabling CSAM scanning, updating the notification email, and configuring scanning sources. This is a partial update: fields omitted from `value` keep their current setting, and `sources` is merged per source (`null` clears all sources). Send an empty `email` to clear the notification address. When a new email is provided, email verification is triggered automatically. The `enabled` field is a toggle; the server may adjust it based on whether the notification email is verified. Returns 403 if the zone or account is locked by Trust & Safety. */
 export const patchCsamScanner: API.OperationMethod<
   PatchCsamScannerRequest,
   PatchCsamScannerResponse,
@@ -172,12 +181,12 @@ function __c1(j: number): any {
           sources: S.optional(S.NullOr(__S(4, __c1, 0))),
           zonePlan: S.optional(S.NullOr(S.String).pipe(T.Body("zone_plan"))),
         }),
-      ).annotate({ identifier: "CsamConfigServiceCsamScannerValue" });
+      ).annotate({ identifier: "GetResponseValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          editable: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
+          editable: S.optional(S.NullOr(S.Boolean)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.optional(S.NullOr(__S(5, __c1, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -194,7 +203,7 @@ function __c2(j: number): any {
           resendEmail: S.optional(S.Boolean.pipe(T.Body("resend_email"))),
           sources: S.optional(__S(4, __c1, 0)),
         }),
-      ).annotate({ identifier: "CsamConfigServiceCsamScannerThirdPartyUpdateValue" });
+      ).annotate({ identifier: "EditRequestValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({

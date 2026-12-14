@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#CreateObservabilityDestinationResponseConfiguration/members/destinationConf",
+      "path": "/shapes/com.cloudflare.workers#ObservabilityDestinationsCreateResponseConfiguration/members/destinationConf",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -14,7 +14,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#DeleteObservabilityDestinationResponseConfiguration/members/destinationConf",
+      "path": "/shapes/com.cloudflare.workers#ObservabilityDestinationsDeleteResponseConfiguration/members/destinationConf",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -25,7 +25,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ListObservabilityDestinationsResponseBodyItemConfiguration/members/destinationConf",
+      "path": "/shapes/com.cloudflare.workers#ObservabilityDestinationsListResultItemConfiguration/members/destinationConf",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -36,7 +36,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#PatchObservabilityDestinationResponseConfiguration/members/destinationConf",
+      "path": "/shapes/com.cloudflare.workers#ObservabilityDestinationsUpdateResponseConfiguration/members/destinationConf",
       "value": {
         "target": "smithy.api#String",
         "traits": {

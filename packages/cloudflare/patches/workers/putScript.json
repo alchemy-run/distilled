@@ -2,9 +2,24 @@
   "description": "Align workers#ScriptsUpdate with distilled cloudflare/workers putScript",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#ScriptsUpdate",
+      "path": "/shapes/com.cloudflare.workers#PutScript"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#ScriptsUpdateRequest",
+      "path": "/shapes/com.cloudflare.workers#PutScriptRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.workers#PutScript/input/target",
       "value": "com.cloudflare.workers#PutScriptRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#ScriptsUpdateResponse",
+      "path": "/shapes/com.cloudflare.workers#PutScriptResponse"
     },
     {
       "op": "replace",

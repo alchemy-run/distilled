@@ -73,101 +73,70 @@ export interface DeleteSecurityTxtRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface SecurityCenterMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface SecurityCenterMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: SecurityCenterMessagesItemSource | null | undefined;
-}
-export type SecurityCenterMessages = Array<SecurityCenterMessagesItem>;
-export interface DeleteSecurityTxtResponse {
-  errors: SecurityCenterMessages;
-  messages: SecurityCenterMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
+export interface DeleteSecurityTxtResponse {}
 export interface GetSecurityTxtRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Link(s) to a page where security researchers are recognised for their reports. */
-export type GetSecurityTxtResponseAcknowledgmentsList = Array<string>;
-/** Canonical URI where the security.txt file is located. */
-export type GetSecurityTxtResponseCanonicalList = Array<string>;
-/** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL. */
-export type GetSecurityTxtResponseContactList = Array<string>;
-/** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. */
-export type GetSecurityTxtResponseEncryptionList = Array<string>;
-/** Link(s) to any security-related job positions. */
-export type GetSecurityTxtResponseHiringList = Array<string>;
-/** Link(s) to where a vulnerability disclosure policy is located. */
-export type GetSecurityTxtResponsePolicyList = Array<string>;
+export type GetResponseContactList = Array<string>;
+export type GetResponseAcknowledgmentsList = Array<string>;
+export type GetResponseCanonicalList = Array<string>;
+export type GetResponseEncryptionList = Array<string>;
+export type GetResponseHiringList = Array<string>;
+export type GetResponsePolicyList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SecurityTxtFile {
-  /** Link(s) to a page where security researchers are recognised for their reports. */
-  acknowledgments?: GetSecurityTxtResponseAcknowledgmentsList | null | undefined;
-  /** Canonical URI where the security.txt file is located. */
-  canonical?: GetSecurityTxtResponseCanonicalList | null | undefined;
   /** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL. */
-  contact: GetSecurityTxtResponseContactList;
+  contact: GetResponseContactList;
+  /** RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future. */
+  expires: string;
+  /** Link(s) to a page where security researchers are recognised for their reports. */
+  acknowledgments?: GetResponseAcknowledgmentsList | null | undefined;
+  /** Canonical URI where the security.txt file is located. */
+  canonical?: GetResponseCanonicalList | null | undefined;
   /** Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server. */
   enabled?: boolean | null | undefined;
   /** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. */
-  encryption?: GetSecurityTxtResponseEncryptionList | null | undefined;
-  /** RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future. */
-  expires: string;
+  encryption?: GetResponseEncryptionList | null | undefined;
   /** Link(s) to any security-related job positions. */
-  hiring?: GetSecurityTxtResponseHiringList | null | undefined;
+  hiring?: GetResponseHiringList | null | undefined;
   /** Link(s) to where a vulnerability disclosure policy is located. */
-  policy?: GetSecurityTxtResponsePolicyList | null | undefined;
+  policy?: GetResponsePolicyList | null | undefined;
   /** Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646. */
   preferredLanguages?: string | null | undefined;
 }
 export type GetSecurityTxtResponse = SecurityTxtFile;
-/** Link(s) to a page where security researchers are recognised for their reports. */
-export type PutSecurityTxtRequestAcknowledgmentsList = Array<string>;
-/** Canonical URI where the security.txt file is located. */
-export type PutSecurityTxtRequestCanonicalList = Array<string>;
-/** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL. */
-export type PutSecurityTxtRequestContactList = Array<string>;
-/** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. */
-export type PutSecurityTxtRequestEncryptionList = Array<string>;
-/** Link(s) to any security-related job positions. */
-export type PutSecurityTxtRequestHiringList = Array<string>;
-/** Link(s) to where a vulnerability disclosure policy is located. */
-export type PutSecurityTxtRequestPolicyList = Array<string>;
+export type UpdateRequestContactList = Array<string>;
+export type UpdateRequestAcknowledgmentsList = Array<string>;
+export type UpdateRequestCanonicalList = Array<string>;
+export type UpdateRequestEncryptionList = Array<string>;
+export type UpdateRequestHiringList = Array<string>;
+export type UpdateRequestPolicyList = Array<string>;
 export interface PutSecurityTxtRequest {
   /** Identifier. */
   zoneId: string;
-  /** Link(s) to a page where security researchers are recognised for their reports. */
-  acknowledgments?: PutSecurityTxtRequestAcknowledgmentsList | undefined;
-  /** Canonical URI where the security.txt file is located. */
-  canonical?: PutSecurityTxtRequestCanonicalList | undefined;
   /** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL. */
-  contact: PutSecurityTxtRequestContactList;
+  contact: UpdateRequestContactList;
+  /** RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future. */
+  expires: string;
+  /** Link(s) to a page where security researchers are recognised for their reports. */
+  acknowledgments?: UpdateRequestAcknowledgmentsList | undefined;
+  /** Canonical URI where the security.txt file is located. */
+  canonical?: UpdateRequestCanonicalList | undefined;
   /** Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server. */
   enabled?: boolean | undefined;
   /** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. */
-  encryption?: PutSecurityTxtRequestEncryptionList | undefined;
-  /** RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future. */
-  expires: string;
+  encryption?: UpdateRequestEncryptionList | undefined;
   /** Link(s) to any security-related job positions. */
-  hiring?: PutSecurityTxtRequestHiringList | undefined;
+  hiring?: UpdateRequestHiringList | undefined;
   /** Link(s) to where a vulnerability disclosure policy is located. */
-  policy?: PutSecurityTxtRequestPolicyList | undefined;
+  policy?: UpdateRequestPolicyList | undefined;
   /** Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646. */
   preferredLanguages?: string | undefined;
 }
-export interface PutSecurityTxtResponse {
-  errors: SecurityCenterMessages;
-  messages: SecurityCenterMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
+export interface PutSecurityTxtResponse {}
 export type DeleteSecurityTxtError = Forbidden | CloudflareOpError;
-/** Deletes security.txt Removes the security.txt file configuration for a zone. The /.well-known/security.txt endpoint will no longer be served. */
+/** Removes the security.txt file configuration for a zone. The /.well-known/security.txt endpoint will no longer be served. */
 export const deleteSecurityTxt: API.OperationMethod<
   DeleteSecurityTxtRequest,
   DeleteSecurityTxtResponse,
@@ -175,7 +144,7 @@ export const deleteSecurityTxt: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityTxtRequest>,
-  output: __S(7, __c1, 3) as any as S.Schema<DeleteSecurityTxtResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteSecurityTxtResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -185,7 +154,7 @@ export const deleteSecurityTxt: API.OperationMethod<
 }));
 
 export type GetSecurityTxtError = Forbidden | CloudflareOpError;
-/** Retrieves security.txt Retrieves the current security.txt file configuration for a zone, used for security vulnerability reporting. */
+/** Retrieves the current security.txt file configuration for a zone, used for security vulnerability reporting. */
 export const getSecurityTxt: API.OperationMethod<
   GetSecurityTxtRequest,
   GetSecurityTxtResponse,
@@ -203,7 +172,7 @@ export const getSecurityTxt: API.OperationMethod<
 }));
 
 export type PutSecurityTxtError = Forbidden | SecurityTxtInvalid | CloudflareOpError;
-/** Updates security.txt Updates the security.txt file configuration for a zone, which provides security researchers with vulnerability reporting information. */
+/** Updates the security.txt file configuration for a zone, which provides security researchers with vulnerability reporting information. */
 export const putSecurityTxt: API.OperationMethod<
   PutSecurityTxtRequest,
   PutSecurityTxtResponse,
@@ -211,7 +180,7 @@ export const putSecurityTxt: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<PutSecurityTxtRequest>,
-  output: __S(7, __c1, 3) as any as S.Schema<PutSecurityTxtResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<PutSecurityTxtResponse>,
   errors: [Forbidden, SecurityTxtInvalid],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -242,30 +211,9 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SecurityCenterMessagesItemSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(4, __c1, 0))),
-        }),
-      ).annotate({ identifier: "SecurityCenterMessagesItem" });
-    case 2:
-      return S.Array(__S(5, __c1, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(6, __c1, 2),
-          messages: __S(6, __c1, 2),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSecurityTxtResponse" });
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "DeleteSecurityTxtResponse",
+      });
   }
 }
 function __c2(j: number): any {
@@ -287,12 +235,12 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          contact: __S(12, __c3, 0),
+          expires: S.String,
           acknowledgments: S.optional(S.NullOr(__S(12, __c3, 0))),
           canonical: S.optional(S.NullOr(__S(12, __c3, 0))),
-          contact: __S(12, __c3, 0),
           enabled: S.optional(S.NullOr(S.Boolean)),
           encryption: S.optional(S.NullOr(__S(12, __c3, 0))),
-          expires: S.String,
           hiring: S.optional(S.NullOr(__S(12, __c3, 0))),
           policy: S.optional(S.NullOr(__S(12, __c3, 0))),
           preferredLanguages: S.optional(S.NullOr(S.String).pipe(T.Body("preferred_languages"))),
@@ -316,12 +264,12 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          contact: __S(12, __c3, 0),
+          expires: S.String,
           acknowledgments: S.optional(__S(12, __c3, 0)),
           canonical: S.optional(__S(12, __c3, 0)),
-          contact: __S(12, __c3, 0),
           enabled: S.optional(S.Boolean),
           encryption: S.optional(__S(12, __c3, 0)),
-          expires: S.String,
           hiring: S.optional(__S(12, __c3, 0)),
           policy: S.optional(__S(12, __c3, 0)),
           preferredLanguages: S.optional(S.String.pipe(T.Body("preferred_languages"))),

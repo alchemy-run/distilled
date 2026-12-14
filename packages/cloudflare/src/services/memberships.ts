@@ -54,15 +54,17 @@ export interface DeleteMembershipRequest {
   /** Membership identifier tag. */
   membershipId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteMembershipResponse {
+  /** Membership identifier tag. */
   id?: string | null | undefined;
 }
 export interface GetMembershipRequest {
   /** Membership identifier tag. */
   membershipId: string;
 }
-/** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-export interface IamAccountLegacyFlagsEnterpriseZoneQuota {
+export type GetResponseAccountType = "standard" | "enterprise";
+export interface GetResponseAccountLegacyFlagsEnterpriseZoneQuota {
   /** Number of additional Enterprise zones available. Returns 0 if the quota is not allocated or is exhausted. */
   available?: number | null | undefined;
   /** Current number of Enterprise zones. */
@@ -70,13 +72,11 @@ export interface IamAccountLegacyFlagsEnterpriseZoneQuota {
   /** Maximum number of Enterprise zones allowed. */
   maximum?: number | null | undefined;
 }
-/** Legacy account flags. */
-export interface IamAccountLegacyFlags {
+export interface GetResponseAccountLegacyFlags {
   /** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
-  enterpriseZoneQuota?: IamAccountLegacyFlagsEnterpriseZoneQuota | null | undefined;
+  enterpriseZoneQuota?: GetResponseAccountLegacyFlagsEnterpriseZoneQuota | null | undefined;
 }
-/** Parent container details */
-export interface IamAccountManagedBy {
+export interface GetResponseAccountManagedBy {
   /** ID of the parent Organization, if one exists */
   parentOrgId?: string | null | undefined;
   /** Name of the parent Organization, if one exists */
@@ -86,50 +86,58 @@ export interface IamAccountManagedBy {
   /** Indicates whether the parent Organization hierarchy should be displayed */
   shouldDisplayParentOrgs?: boolean | null | undefined;
 }
-/** Account settings */
-export interface IamAccountSettings {
+export interface GetResponseAccountSettings {
   /** Sets an abuse contact email to notify for abuse reports. */
   abuseContactEmail?: string | null | undefined;
   /** Indicates whether membership in this account requires that Two-Factor Authentication is enabled */
   enforceTwofactor?: boolean | null | undefined;
 }
-export type IamAccountType = "standard" | "enterprise";
-export interface IamAccount {
-  /** Timestamp for the creation of the account */
-  createdOn?: string | null | undefined;
+export interface GetResponseAccount {
+  /** Identifier */
   id: string;
-  /** Legacy account flags. */
-  legacyFlags?: IamAccountLegacyFlags | null | undefined;
-  /** Parent container details */
-  managedBy?: IamAccountManagedBy | null | undefined;
   /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
   name: string;
+  type: GetResponseAccountType;
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Legacy account flags. */
+  legacyFlags?: GetResponseAccountLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: GetResponseAccountManagedBy | null | undefined;
   /** Account settings */
-  settings?: IamAccountSettings | null | undefined;
-  type: IamAccountType;
+  settings?: GetResponseAccountSettings | null | undefined;
 }
-export interface IamGrants {
+export interface GetResponsePermissionsAnalytics {
   read?: boolean | null | undefined;
   write?: boolean | null | undefined;
 }
-export interface IamPermissions {
-  analytics?: IamGrants | null | undefined;
-  billing?: IamGrants | null | undefined;
-  cachePurge?: IamGrants | null | undefined;
-  dns?: IamGrants | null | undefined;
-  dnsRecords?: IamGrants | null | undefined;
-  lb?: IamGrants | null | undefined;
-  logs?: IamGrants | null | undefined;
-  organization?: IamGrants | null | undefined;
-  ssl?: IamGrants | null | undefined;
-  waf?: IamGrants | null | undefined;
-  zoneSettings?: IamGrants | null | undefined;
-  zones?: IamGrants | null | undefined;
+export type GetResponsePermissionsBilling = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsCachePurge = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsDns = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsDnsRecords = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsLb = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsLogs = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsOrganization = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsSsl = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsWaf = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsZoneSettings = GetResponsePermissionsAnalytics;
+export type GetResponsePermissionsZones = GetResponsePermissionsAnalytics;
+export interface GetResponsePermissions {
+  analytics?: GetResponsePermissionsAnalytics | null | undefined;
+  billing?: GetResponsePermissionsAnalytics | null | undefined;
+  cachePurge?: GetResponsePermissionsAnalytics | null | undefined;
+  dns?: GetResponsePermissionsAnalytics | null | undefined;
+  dnsRecords?: GetResponsePermissionsAnalytics | null | undefined;
+  lb?: GetResponsePermissionsAnalytics | null | undefined;
+  logs?: GetResponsePermissionsAnalytics | null | undefined;
+  organization?: GetResponsePermissionsAnalytics | null | undefined;
+  ssl?: GetResponsePermissionsAnalytics | null | undefined;
+  waf?: GetResponsePermissionsAnalytics | null | undefined;
+  zoneSettings?: GetResponsePermissionsAnalytics | null | undefined;
+  zones?: GetResponsePermissionsAnalytics | null | undefined;
 }
-/** Allow or deny operations against the resources. */
-export type IamAccess = "allow" | "deny";
-/** Attributes associated to the permission group. */
-export interface IamPermissionGroupMeta {
+export type GetResponsePoliciesItemAccess = "allow" | "deny";
+export interface GetResponsePoliciesItemPermissionGroupsItemMeta {
   /** A category used to group permission groups. */
   category?: string | null | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -147,204 +155,254 @@ export interface IamPermissionGroupMeta {
   /** Indicates the permission group's availability or visibility. */
   visibility?: string | null | undefined;
 }
-/** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroup {
+export interface GetResponsePoliciesItemPermissionGroupsItem {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupMeta | null | undefined;
+  meta?: GetResponsePoliciesItemPermissionGroupsItemMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
-/** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroups = Array<IamPermissionGroup>;
-/** Attributes associated to the resource group. */
-export interface IamResourceGroupMeta {
+export type GetResponsePoliciesItemPermissionGroupsList =
+  Array<GetResponsePoliciesItemPermissionGroupsItem>;
+export interface GetResponsePoliciesItemResourceGroupsItemScopeObjectsItem {
+  /** This is a combination of pre-defined resource name and identifier (like Zone ID etc.) */
+  key: string;
+}
+export type GetResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<GetResponsePoliciesItemResourceGroupsItemScopeObjectsItem>;
+export interface GetResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: GetResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export interface GetResponsePoliciesItemResourceGroupsItemMeta {
   key?: string | null | undefined;
   value?: string | null | undefined;
 }
-/** A scope object represents any resource that can have actions applied against invite. */
-export interface IamScopeObject {
-  key: string;
-}
-/** A list of scope objects for additional context. */
-export type IamScopeObjectsList = Array<IamScopeObject>;
-/** A scope is a combination of scope objects which provides additional context. */
-export interface IamScope {
-  key: string;
-  /** A list of scope objects for additional context. */
-  objects: IamScopeObjectsList;
-}
-/** A group of scoped resources. */
-export interface IamResourceGroup {
+export interface GetResponsePoliciesItemResourceGroupsItem {
   /** Identifier of the resource group. */
   id: string;
+  /** The scope associated to the resource group */
+  scope: GetResponsePoliciesItemResourceGroupsItemScope;
   /** Attributes associated to the resource group. */
-  meta?: IamResourceGroupMeta | null | undefined;
+  meta?: GetResponsePoliciesItemResourceGroupsItemMeta | null | undefined;
   /** Name of the resource group. */
   name?: string | null | undefined;
-  /** The scope associated to the resource group */
-  scope: IamScope;
 }
-/** A list of resource groups that the policy applies to. */
-export type IamResourceGroups = Array<IamResourceGroup>;
-export interface IamListMemberPolicy {
-  access?: IamAccess | null | undefined;
+export type GetResponsePoliciesItemResourceGroupsList =
+  Array<GetResponsePoliciesItemResourceGroupsItem>;
+export interface GetResponsePoliciesItem {
+  /** Policy identifier. */
   id?: string | null | undefined;
-  permissionGroups?: IamPermissionGroups | null | undefined;
-  resourceGroups?: IamResourceGroups | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: GetResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: GetResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: GetResponsePoliciesItemResourceGroupsList | null | undefined;
 }
-/** Access policy for the membership */
-export type GetMembershipResponsePoliciesList = Array<IamListMemberPolicy>;
-/** List of role names the membership has for this account. */
-export type IamRoleNames = Array<string>;
-/** Status of this membership. */
-export type IamSchemasStatus = "accepted" | "pending" | "rejected";
+export type GetResponsePoliciesList = Array<GetResponsePoliciesItem>;
+export type GetResponseRolesList = Array<string>;
+export type GetResponseStatus = "accepted" | "pending" | "rejected";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetMembershipResponse {
-  account?: IamAccount | null | undefined;
-  apiAccessEnabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  /** All access permissions for the user at the account. */
-  permissions?: IamPermissions | null | undefined;
-  /** Access policy for the membership */
-  policies?: GetMembershipResponsePoliciesList | null | undefined;
-  roles?: IamRoleNames | null | undefined;
-  status?: IamSchemasStatus | null | undefined;
-}
-export interface GetMembershipForUserRequest {
   /** Membership identifier tag. */
-  membershipId: string;
-}
-/** Access policy for the membership */
-export type GetMembershipForUserResponsePoliciesList = Array<IamListMemberPolicy>;
-export interface GetMembershipForUserResponse {
-  account?: IamAccount | null | undefined;
-  apiAccessEnabled?: boolean | null | undefined;
   id?: string | null | undefined;
+  account?: GetResponseAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
+  apiAccessEnabled?: boolean | null | undefined;
   /** All access permissions for the user at the account. */
-  permissions?: IamPermissions | null | undefined;
+  permissions?: GetResponsePermissions | null | undefined;
   /** Access policy for the membership */
-  policies?: GetMembershipForUserResponsePoliciesList | null | undefined;
-  roles?: IamRoleNames | null | undefined;
-  status?: IamSchemasStatus | null | undefined;
+  policies?: GetResponsePoliciesList | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: GetResponseRolesList | null | undefined;
+  /** Status of this membership. */
+  status?: GetResponseStatus | null | undefined;
 }
-/** Field to order memberships by. */
-export type ListMembershipsRequestOrder = "id" | "account.name" | "status";
-/** Direction to order memberships. */
-export type ListMembershipsRequestDirection = "asc" | "desc";
-/** Status of this membership. */
-export type ListMembershipsRequestStatus = "accepted" | "pending" | "rejected";
-export interface ListMembershipsRequestAccount {
+export interface ListRequestAccount {
   /** Account name */
   name?: string | undefined;
 }
+export type ListRequestDirection = "asc" | "desc";
+export type ListRequestOrder = "id" | "account.name" | "status";
+export type ListRequestStatus = "accepted" | "pending" | "rejected";
 export interface ListMembershipsRequest {
+  account?: ListRequestAccount | undefined;
+  /** Direction to order memberships. */
+  direction?: ListRequestDirection | (string & {}) | undefined;
+  /** Account name */
+  name?: string | undefined;
+  /** Field to order memberships by. */
+  order?: ListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of memberships per page. */
   perPage?: number | undefined;
-  /** Field to order memberships by. */
-  order?: ListMembershipsRequestOrder | (string & {}) | undefined;
-  /** Direction to order memberships. */
-  direction?: ListMembershipsRequestDirection | (string & {}) | undefined;
-  /** Account name */
-  name?: string | undefined;
   /** Status of this membership. */
-  status?: ListMembershipsRequestStatus | (string & {}) | undefined;
-  account?: ListMembershipsRequestAccount | undefined;
+  status?: ListRequestStatus | (string & {}) | undefined;
 }
-export interface IamMessagesItemSource {
-  pointer?: string | null | undefined;
+export type ListResultItemAccountType = "standard" | "enterprise";
+export type ListResultItemAccountLegacyFlagsEnterpriseZoneQuota =
+  GetResponseAccountLegacyFlagsEnterpriseZoneQuota;
+export type ListResultItemAccountLegacyFlags = GetResponseAccountLegacyFlags;
+export type ListResultItemAccountManagedBy = GetResponseAccountManagedBy;
+export type ListResultItemAccountSettings = GetResponseAccountSettings;
+export interface ListResultItemAccount {
+  /** Identifier */
+  id: string;
+  /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
+  name: string;
+  type: ListResultItemAccountType;
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Legacy account flags. */
+  legacyFlags?: GetResponseAccountLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: GetResponseAccountManagedBy | null | undefined;
+  /** Account settings */
+  settings?: GetResponseAccountSettings | null | undefined;
 }
-export interface IamMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: IamMessagesItemSource | null | undefined;
-}
-export type IamMessages = Array<IamMessagesItem>;
-export interface IamResultInfo {
-  /** Total number of results for the requested service */
-  count?: number | null | undefined;
-  /** Current page within paginated list of results */
-  page?: number | null | undefined;
-  /** Number of results per page of results */
-  perPage?: number | null | undefined;
-  /** Total results available without any search parameters */
-  totalCount?: number | null | undefined;
-}
-export interface IamMembership {
-  account?: IamAccount | null | undefined;
-  apiAccessEnabled?: boolean | null | undefined;
+export type ListResultItemPermissionsAnalytics = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsBilling = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsCachePurge = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsDns = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsDnsRecords = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsLb = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsLogs = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsOrganization = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsSsl = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsWaf = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsZoneSettings = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissionsZones = GetResponsePermissionsAnalytics;
+export type ListResultItemPermissions = GetResponsePermissions;
+export type ListResultItemRolesList = Array<string>;
+export type ListResultItemStatus = "accepted" | "pending" | "rejected";
+export interface ListResultItem {
+  /** Membership identifier tag. */
   id?: string | null | undefined;
-  /** All access permissions for the user at the account. */
-  permissions?: IamPermissions | null | undefined;
-  roles?: IamRoleNames | null | undefined;
-  status?: IamSchemasStatus | null | undefined;
-}
-export type IamCollectionMembershipResponseResultList = Array<IamMembership>;
-export interface IamCollectionMembershipResponse {
-  errors: IamMessages;
-  messages: IamMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-  resultInfo?: IamResultInfo | null | undefined;
-  result?: IamCollectionMembershipResponseResultList | null | undefined;
-}
-/** Access policy for the membership */
-export type IamMembershipWithPoliciesPoliciesList = Array<IamListMemberPolicy>;
-export interface IamMembershipWithPolicies {
-  account?: IamAccount | null | undefined;
+  account?: ListResultItemAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
   apiAccessEnabled?: boolean | null | undefined;
-  id?: string | null | undefined;
   /** All access permissions for the user at the account. */
-  permissions?: IamPermissions | null | undefined;
-  /** Access policy for the membership */
-  policies?: IamMembershipWithPoliciesPoliciesList | null | undefined;
-  roles?: IamRoleNames | null | undefined;
-  status?: IamSchemasStatus | null | undefined;
+  permissions?: GetResponsePermissions | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: ListResultItemRolesList | null | undefined;
+  /** Status of this membership. */
+  status?: ListResultItemStatus | null | undefined;
 }
-export type IamCollectionMembershipResponseWithPoliciesResultList =
-  Array<IamMembershipWithPolicies>;
-export interface IamCollectionMembershipResponseWithPolicies {
-  errors: IamMessages;
-  messages: IamMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-  resultInfo?: IamResultInfo | null | undefined;
-  result?: IamCollectionMembershipResponseWithPoliciesResultList | null | undefined;
-}
-export type ListMembershipsResponseBody =
-  | IamCollectionMembershipResponse
-  | IamCollectionMembershipResponseWithPolicies;
+export type ListResultList = Array<ListResultItem>;
 export interface ListMembershipsResponse {
-  result: ListMembershipsResponseBody;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Whether to accept or reject this account invitation. */
-export type PutMembershipRequestStatus = "accepted" | "rejected";
+export type UpdateRequestStatus = "accepted" | "rejected";
 export interface PutMembershipRequest {
   /** Membership identifier tag. */
   membershipId: string;
   /** Whether to accept or reject this account invitation. */
-  status: PutMembershipRequestStatus | (string & {});
+  status: UpdateRequestStatus | (string & {});
 }
-/** Access policy for the membership */
-export type PutMembershipResponsePoliciesList = Array<IamListMemberPolicy>;
-export interface PutMembershipResponse {
-  account?: IamAccount | null | undefined;
-  apiAccessEnabled?: boolean | null | undefined;
+export type UpdateResponseAccountType = "standard" | "enterprise";
+export type UpdateResponseAccountLegacyFlagsEnterpriseZoneQuota =
+  GetResponseAccountLegacyFlagsEnterpriseZoneQuota;
+export type UpdateResponseAccountLegacyFlags = GetResponseAccountLegacyFlags;
+export type UpdateResponseAccountManagedBy = GetResponseAccountManagedBy;
+export type UpdateResponseAccountSettings = GetResponseAccountSettings;
+export interface UpdateResponseAccount {
+  /** Identifier */
+  id: string;
+  /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
+  name: string;
+  type: UpdateResponseAccountType;
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Legacy account flags. */
+  legacyFlags?: GetResponseAccountLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: GetResponseAccountManagedBy | null | undefined;
+  /** Account settings */
+  settings?: GetResponseAccountSettings | null | undefined;
+}
+export type UpdateResponsePermissionsAnalytics = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsBilling = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsCachePurge = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsDns = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsDnsRecords = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsLb = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsLogs = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsOrganization = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsSsl = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsWaf = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsZoneSettings = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissionsZones = GetResponsePermissionsAnalytics;
+export type UpdateResponsePermissions = GetResponsePermissions;
+export type UpdateResponsePoliciesItemAccess = "allow" | "deny";
+export type UpdateResponsePoliciesItemPermissionGroupsItemMeta =
+  GetResponsePoliciesItemPermissionGroupsItemMeta;
+export type UpdateResponsePoliciesItemPermissionGroupsItem =
+  GetResponsePoliciesItemPermissionGroupsItem;
+export type UpdateResponsePoliciesItemPermissionGroupsList =
+  Array<GetResponsePoliciesItemPermissionGroupsItem>;
+export type UpdateResponsePoliciesItemResourceGroupsItemScopeObjectsItem =
+  GetResponsePoliciesItemResourceGroupsItemScopeObjectsItem;
+export type UpdateResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<GetResponsePoliciesItemResourceGroupsItemScopeObjectsItem>;
+export interface UpdateResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: UpdateResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type UpdateResponsePoliciesItemResourceGroupsItemMeta =
+  GetResponsePoliciesItemResourceGroupsItemMeta;
+export interface UpdateResponsePoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: UpdateResponsePoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: GetResponsePoliciesItemResourceGroupsItemMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type UpdateResponsePoliciesItemResourceGroupsList =
+  Array<UpdateResponsePoliciesItemResourceGroupsItem>;
+export interface UpdateResponsePoliciesItem {
+  /** Policy identifier. */
   id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: UpdateResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: UpdateResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: UpdateResponsePoliciesItemResourceGroupsList | null | undefined;
+}
+export type UpdateResponsePoliciesList = Array<UpdateResponsePoliciesItem>;
+export type UpdateResponseRolesList = Array<string>;
+export type UpdateResponseStatus = "accepted" | "pending" | "rejected";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PutMembershipResponse {
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  account?: UpdateResponseAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
+  apiAccessEnabled?: boolean | null | undefined;
   /** All access permissions for the user at the account. */
-  permissions?: IamPermissions | null | undefined;
+  permissions?: GetResponsePermissions | null | undefined;
   /** Access policy for the membership */
-  policies?: PutMembershipResponsePoliciesList | null | undefined;
-  roles?: IamRoleNames | null | undefined;
-  status?: IamSchemasStatus | null | undefined;
+  policies?: UpdateResponsePoliciesList | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: UpdateResponseRolesList | null | undefined;
+  /** Status of this membership. */
+  status?: UpdateResponseStatus | null | undefined;
 }
 export type DeleteMembershipError = CloudflareOpError;
-/** Delete Membership Remove the associated member from an account. */
+/** Remove the associated member from an account. */
 export const deleteMembership: API.OperationMethod<
   DeleteMembershipRequest,
   DeleteMembershipResponse,
@@ -362,15 +420,15 @@ export const deleteMembership: API.OperationMethod<
 }));
 
 export type GetMembershipError = CloudflareOpError;
-/** Membership Details Get a specific membership. */
+/** Get a specific membership. */
 export const getMembership: API.OperationMethod<
   GetMembershipRequest,
   GetMembershipResponse,
   GetMembershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetMembershipRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<GetMembershipResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetMembershipRequest>,
+  output: __S(59, __c3, 11) as any as S.Schema<GetMembershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -379,35 +437,18 @@ export const getMembership: API.OperationMethod<
   span: "GetMembership",
 }));
 
-export type GetMembershipForUserError = CloudflareOpError;
-/** Get User Membership Get a specific membership for the currently authenticated user. */
-export const getMembershipForUser: API.OperationMethod<
-  GetMembershipForUserRequest,
-  GetMembershipForUserResponse,
-  GetMembershipForUserError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetMembershipForUserRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<GetMembershipForUserResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetMembershipForUser",
-}));
-
 export type ListMembershipsError = CloudflareOpError;
-/** List Memberships List memberships of accounts the user can access. */
+/** List memberships of accounts the user can access. */
 export const listMemberships: API.PaginatedOperationMethod<
   ListMembershipsRequest,
   ListMembershipsResponse,
   ListMembershipsError,
-  CloudflareOpContext
+  CloudflareOpContext,
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(161, __c5, 1) as any as S.Schema<ListMembershipsRequest>,
-    output: __S(173, __c5, 13) as any as S.Schema<ListMembershipsResponse>,
+    input: __S(65, __c4, 1) as any as S.Schema<ListMembershipsRequest>,
+    output: __S(68, __c4, 4) as any as S.Schema<ListMembershipsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -423,18 +464,18 @@ export const listMemberships: API.PaginatedOperationMethod<
     } as const,
   }),
   cloudflarePaginate,
-);
+) as any;
 
 export type PutMembershipError = CloudflareOpError;
-/** Update Membership Accept or reject this account invitation. */
+/** Accept or reject this account invitation. */
 export const putMembership: API.OperationMethod<
   PutMembershipRequest,
   PutMembershipResponse,
   PutMembershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PutMembershipRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<PutMembershipResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<PutMembershipRequest>,
+  output: __S(59, __c3, 11) as any as S.Schema<PutMembershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -483,15 +524,15 @@ function __c2(j: number): any {
           current: S.optional(S.NullOr(S.Number)),
           maximum: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "IamAccountLegacyFlagsEnterpriseZoneQuota" });
+      ).annotate({ identifier: "GetResponseAccountLegacyFlagsEnterpriseZoneQuota" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           enterpriseZoneQuota: S.optional(
-            S.NullOr(__S(64, __c2, 0)).pipe(T.Body("enterprise_zone_quota")),
+            S.NullOr(__S(32, __c2, 0)).pipe(T.Body("enterprise_zone_quota")),
           ),
         }),
-      ).annotate({ identifier: "IamAccountLegacyFlags" });
+      ).annotate({ identifier: "GetResponseAccountLegacyFlags" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -502,51 +543,57 @@ function __c2(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("should_display_parent_orgs")),
           ),
         }),
-      ).annotate({ identifier: "IamAccountManagedBy" });
+      ).annotate({ identifier: "GetResponseAccountManagedBy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           abuseContactEmail: S.optional(S.NullOr(S.String).pipe(T.Body("abuse_contact_email"))),
           enforceTwofactor: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_twofactor"))),
         }),
-      ).annotate({ identifier: "IamAccountSettings" });
+      ).annotate({ identifier: "GetResponseAccountSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
-          legacyFlags: S.optional(S.NullOr(__S(65, __c2, 1)).pipe(T.Body("legacy_flags"))),
-          managedBy: S.optional(S.NullOr(__S(66, __c2, 2)).pipe(T.Body("managed_by"))),
           name: S.String,
-          settings: S.optional(S.NullOr(__S(67, __c2, 3))),
           type: S.String,
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          legacyFlags: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("legacy_flags"))),
+          managedBy: S.optional(S.NullOr(__S(34, __c2, 2)).pipe(T.Body("managed_by"))),
+          settings: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
-      ).annotate({ identifier: "IamAccount" });
+      ).annotate({ identifier: "GetResponseAccount" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           read: S.optional(S.NullOr(S.Boolean)),
           write: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "IamGrants" });
+      ).annotate({ identifier: "GetResponsePermissionsAnalytics" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          analytics: S.optional(S.NullOr(__S(69, __c2, 5))),
-          billing: S.optional(S.NullOr(__S(69, __c2, 5))),
-          cachePurge: S.optional(S.NullOr(__S(69, __c2, 5)).pipe(T.Body("cache_purge"))),
-          dns: S.optional(S.NullOr(__S(69, __c2, 5))),
-          dnsRecords: S.optional(S.NullOr(__S(69, __c2, 5)).pipe(T.Body("dns_records"))),
-          lb: S.optional(S.NullOr(__S(69, __c2, 5))),
-          logs: S.optional(S.NullOr(__S(69, __c2, 5))),
-          organization: S.optional(S.NullOr(__S(69, __c2, 5))),
-          ssl: S.optional(S.NullOr(__S(69, __c2, 5))),
-          waf: S.optional(S.NullOr(__S(69, __c2, 5))),
-          zoneSettings: S.optional(S.NullOr(__S(69, __c2, 5)).pipe(T.Body("zone_settings"))),
-          zones: S.optional(S.NullOr(__S(69, __c2, 5))),
+          analytics: S.optional(S.NullOr(__S(37, __c2, 5))),
+          billing: S.optional(S.NullOr(__S(37, __c2, 5))),
+          cachePurge: S.optional(S.NullOr(__S(37, __c2, 5)).pipe(T.Body("cache_purge"))),
+          dns: S.optional(S.NullOr(__S(37, __c2, 5))),
+          dnsRecords: S.optional(S.NullOr(__S(37, __c2, 5)).pipe(T.Body("dns_records"))),
+          lb: S.optional(S.NullOr(__S(37, __c2, 5))),
+          logs: S.optional(S.NullOr(__S(37, __c2, 5))),
+          organization: S.optional(S.NullOr(__S(37, __c2, 5))),
+          ssl: S.optional(S.NullOr(__S(37, __c2, 5))),
+          waf: S.optional(S.NullOr(__S(37, __c2, 5))),
+          zoneSettings: S.optional(S.NullOr(__S(37, __c2, 5)).pipe(T.Body("zone_settings"))),
+          zones: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
-      ).annotate({ identifier: "IamPermissions" });
+      ).annotate({ identifier: "GetResponsePermissions" });
     case 7:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.NullOr(S.String)),
@@ -558,78 +605,72 @@ function __c2(j: number): any {
           scopes: S.optional(S.NullOr(S.String)),
           visibility: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroupMeta" });
-    case 8:
+      ).annotate({ identifier: "GetResponsePoliciesItemPermissionGroupsItemMeta" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(71, __c2, 7))),
+          meta: S.optional(S.NullOr(__S(48, __c3, 0))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroup" });
-    case 9:
-      return S.Array(__S(72, __c2, 8));
-    case 10:
+      ).annotate({ identifier: "GetResponsePoliciesItemPermissionGroupsItem" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+        }),
+      ).annotate({ identifier: "GetResponsePoliciesItemResourceGroupsItemScopeObjectsItem" });
+    case 4:
+      return S.Array(__S(51, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          objects: __S(52, __c3, 4),
+        }),
+      ).annotate({ identifier: "GetResponsePoliciesItemResourceGroupsItemScope" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamResourceGroupMeta" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-        }),
-      ).annotate({ identifier: "IamScopeObject" });
-    case 12:
-      return S.Array(__S(75, __c2, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          objects: __S(76, __c2, 12),
-        }),
-      ).annotate({ identifier: "IamScope" });
-    case 14:
+      ).annotate({ identifier: "GetResponsePoliciesItemResourceGroupsItemMeta" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(74, __c2, 10))),
+          scope: __S(53, __c3, 5),
+          meta: S.optional(S.NullOr(__S(54, __c3, 6))),
           name: S.optional(S.NullOr(S.String)),
-          scope: __S(77, __c2, 13),
         }),
-      ).annotate({ identifier: "IamResourceGroup" });
-    case 15:
-      return S.Array(__S(78, __c2, 14));
-    case 16:
+      ).annotate({ identifier: "GetResponsePoliciesItemResourceGroupsItem" });
+    case 8:
+      return S.Array(__S(55, __c3, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           access: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           permissionGroups: S.optional(
-            S.NullOr(__S(73, __c2, 9)).pipe(T.Body("permission_groups")),
+            S.NullOr(__S(50, __c3, 2)).pipe(T.Body("permission_groups")),
           ),
-          resourceGroups: S.optional(S.NullOr(__S(79, __c2, 15)).pipe(T.Body("resource_groups"))),
+          resourceGroups: S.optional(S.NullOr(__S(56, __c3, 8)).pipe(T.Body("resource_groups"))),
         }),
-      ).annotate({ identifier: "IamListMemberPolicy" });
-    case 17:
-      return S.Array(__S(80, __c2, 16));
-    case 18:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "GetResponsePoliciesItem" });
+    case 10:
+      return S.Array(__S(57, __c3, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(S.NullOr(__S(68, __c2, 4))),
-          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
           id: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(70, __c2, 6))),
-          policies: S.optional(S.NullOr(__S(81, __c2, 17))),
-          roles: S.optional(S.NullOr(__S(82, __c2, 18))),
+          account: S.optional(S.NullOr(__S(36, __c2, 4))),
+          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
+          permissions: S.optional(S.NullOr(__S(38, __c2, 6))),
+          policies: S.optional(S.NullOr(__S(58, __c3, 10))),
+          roles: S.optional(S.NullOr(__S(39, __c2, 7))),
           status: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMembershipResponse" });
@@ -640,31 +681,19 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          membershipId: S.String.pipe(T.Label("membership_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/user/memberships/{membership_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMembershipForUserRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListMembershipsRequestAccount" });
+      ).annotate({ identifier: "ListRequestAccount" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
+          account: S.optional(__S(64, __c4, 0).pipe(T.DeepQuery("account"))),
           direction: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           status: S.optional(S.String.pipe(T.Query())),
-          account: S.optional(__S(160, __c5, 0).pipe(T.DeepQuery("account"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/memberships", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -672,88 +701,26 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          account: S.optional(S.NullOr(__S(36, __c2, 4))),
+          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
+          permissions: S.optional(S.NullOr(__S(38, __c2, 6))),
+          roles: S.optional(S.NullOr(__S(39, __c2, 7))),
+          status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamMessagesItemSource" });
+      ).annotate({ identifier: "ListResultItem" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(162, __c5, 2))),
-        }),
-      ).annotate({ identifier: "IamMessagesItem" });
+      return S.Array(__S(66, __c4, 2));
     case 4:
-      return S.Array(__S(163, __c5, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
-        }),
-      ).annotate({ identifier: "IamResultInfo" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.optional(S.NullOr(__S(68, __c2, 4))),
-          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
-          id: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(70, __c2, 6))),
-          roles: S.optional(S.NullOr(__S(82, __c2, 18))),
-          status: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IamMembership" });
-    case 7:
-      return S.Array(__S(166, __c5, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(164, __c5, 4),
-          messages: __S(164, __c5, 4),
-          success: S.Boolean,
-          resultInfo: S.optional(S.NullOr(__S(165, __c5, 5)).pipe(T.Body("result_info"))),
-          result: S.optional(S.NullOr(__S(167, __c5, 7))),
-        }),
-      ).annotate({ identifier: "IamCollectionMembershipResponse" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.optional(S.NullOr(__S(68, __c2, 4))),
-          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
-          id: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(70, __c2, 6))),
-          policies: S.optional(S.NullOr(__S(81, __c2, 17))),
-          roles: S.optional(S.NullOr(__S(82, __c2, 18))),
-          status: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IamMembershipWithPolicies" });
-    case 10:
-      return S.Array(__S(169, __c5, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(164, __c5, 4),
-          messages: __S(164, __c5, 4),
-          success: S.Boolean,
-          resultInfo: S.optional(S.NullOr(__S(165, __c5, 5)).pipe(T.Body("result_info"))),
-          result: S.optional(S.NullOr(__S(170, __c5, 10))),
-        }),
-      ).annotate({ identifier: "IamCollectionMembershipResponseWithPolicies" });
-    case 12:
-      return S.Union([__S(168, __c5, 8), __S(171, __c5, 11)]);
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(172, __c5, 12).pipe(T.EnvelopePayload()),
+          result: __S(67, __c4, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListMembershipsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

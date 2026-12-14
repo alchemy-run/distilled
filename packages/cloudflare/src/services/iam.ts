@@ -193,142 +193,137 @@ export interface BeginVerificationSsoRequest {
   /** SSO Connector identifier tag. */
   ssoConnectorId: string;
 }
-export interface IamMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface IamMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: IamMessagesItemSource | null | undefined;
-}
-export type IamMessages = Array<IamMessagesItem>;
-export interface BeginVerificationSsoResponse {
-  errors: IamMessages;
-  messages: IamMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
-/** Array of allowed CORS origins. */
-export type CreateOauthClientRequestAllowedCorsOriginsList = Array<string>;
-export type IamOauthClientGrantTypesItem = "authorization_code" | "refresh_token";
-/** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
-export type IamOauthClientGrantTypes = Array<IamOauthClientGrantTypesItem | (string & {})>;
-/** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type CreateOauthClientRequestOptionalScopesList = Array<string>;
-/** Array of allowed post-logout redirect URIs. */
-export type CreateOauthClientRequestPostLogoutRedirectUrisList = Array<string>;
-/** Array of allowed redirect URIs for the client. */
-export type CreateOauthClientRequestRedirectUrisList = Array<string>;
-export type IamOauthClientResponseTypesItem = "token" | "id_token" | "code";
-/** Array of OAuth response types the client is allowed to use. */
-export type IamOauthClientResponseTypes = Array<IamOauthClientResponseTypesItem | (string & {})>;
-/** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type CreateOauthClientRequestScopesList = Array<string>;
-/** The authentication method the client uses at the token endpoint. */
-export type IamOauthClientTokenEndpointAuthMethod =
+export interface BeginVerificationSsoResponse {}
+export type OauthClientsCreateRequestGrantTypesItem = "authorization_code" | "refresh_token";
+export type OauthClientsCreateRequestGrantTypesList = Array<
+  OauthClientsCreateRequestGrantTypesItem | (string & {})
+>;
+export type OauthClientsCreateRequestRedirectUrisList = Array<string>;
+export type OauthClientsCreateRequestResponseTypesItem = "token" | "id_token" | "code";
+export type OauthClientsCreateRequestResponseTypesList = Array<
+  OauthClientsCreateRequestResponseTypesItem | (string & {})
+>;
+export type OauthClientsCreateRequestScopesList = Array<string>;
+export type OauthClientsCreateRequestTokenEndpointAuthMethod =
   | "none"
   | "client_secret_basic"
   | "client_secret_post";
+export type OauthClientsCreateRequestAllowedCorsOriginsList = Array<string>;
+export type OauthClientsCreateRequestOptionalScopesList = Array<string>;
+export type OauthClientsCreateRequestPostLogoutRedirectUrisList = Array<string>;
 export interface CreateOauthClientRequest {
   /** Account identifier tag. */
   accountId: string;
-  /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: CreateOauthClientRequestAllowedCorsOriginsList | undefined;
   /** Human-readable name of the OAuth client. */
   clientName: string;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes: OauthClientsCreateRequestGrantTypesList;
+  /** Array of allowed redirect URIs for the client. */
+  redirectUris: OauthClientsCreateRequestRedirectUrisList;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes: OauthClientsCreateRequestResponseTypesList;
+  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
+  scopes: OauthClientsCreateRequestScopesList;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod: OauthClientsCreateRequestTokenEndpointAuthMethod | (string & {});
+  /** Array of allowed CORS origins. */
+  allowedCorsOrigins?: OauthClientsCreateRequestAllowedCorsOriginsList | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | undefined;
-  grantTypes: IamOauthClientGrantTypes;
   /** URL of the client's logo. */
   logoUri?: string | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: CreateOauthClientRequestOptionalScopesList | undefined;
+  optionalScopes?: OauthClientsCreateRequestOptionalScopesList | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: CreateOauthClientRequestPostLogoutRedirectUrisList | undefined;
-  /** Array of allowed redirect URIs for the client. */
-  redirectUris: CreateOauthClientRequestRedirectUrisList;
-  responseTypes: IamOauthClientResponseTypes;
-  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes: CreateOauthClientRequestScopesList;
-  tokenEndpointAuthMethod: IamOauthClientTokenEndpointAuthMethod | (string & {});
+  postLogoutRedirectUris?: OauthClientsCreateRequestPostLogoutRedirectUrisList | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | undefined;
 }
-/** Array of allowed CORS origins. */
-export type CreateOauthClientResponseAllowedCorsOriginsList = Array<string>;
-/** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type CreateOauthClientResponseOptionalScopesList = Array<string>;
-/** Array of allowed post-logout redirect URIs. */
-export type CreateOauthClientResponsePostLogoutRedirectUrisList = Array<string>;
-/** Array of allowed redirect URIs for the client. */
-export type CreateOauthClientResponseRedirectUrisList = Array<string>;
-/** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type CreateOauthClientResponseScopesList = Array<string>;
-/** Current verification status for the client URI host. */
-export type IamOauthClientUriVerificationStatus = "pending" | "in_progress" | "verified" | "failed";
-/** Client URI domain control verification state. */
-export interface IamOauthClientUriVerification {
+export type OauthClientsCreateResponseVisibility = "public" | "private";
+export type OauthClientsCreateResponseAllowedCorsOriginsList = Array<string>;
+export type OauthClientsCreateResponseClientUriVerificationStatus =
+  | "pending"
+  | "in_progress"
+  | "verified"
+  | "failed";
+export interface OauthClientsCreateResponseClientUriVerification {
   /** Current verification status for the client URI host. */
-  status?: IamOauthClientUriVerificationStatus | null | undefined;
+  status?: OauthClientsCreateResponseClientUriVerificationStatus | null | undefined;
   /** Exact TXT record value that must be added to DNS to prove ownership of the client URI host. */
   text?: string | null | undefined;
 }
-/** Visibility of the OAuth client. */
-export type CreateOauthClientResponseVisibility = "public" | "private";
+export type OauthClientsCreateResponseGrantTypesItem = "authorization_code" | "refresh_token";
+export type OauthClientsCreateResponseGrantTypesList =
+  Array<OauthClientsCreateResponseGrantTypesItem>;
+export type OauthClientsCreateResponseOptionalScopesList = Array<string>;
+export type OauthClientsCreateResponsePostLogoutRedirectUrisList = Array<string>;
+export type OauthClientsCreateResponseRedirectUrisList = Array<string>;
+export type OauthClientsCreateResponseResponseTypesItem = "token" | "id_token" | "code";
+export type OauthClientsCreateResponseResponseTypesList =
+  Array<OauthClientsCreateResponseResponseTypesItem>;
+export type OauthClientsCreateResponseScopesList = Array<string>;
+export type OauthClientsCreateResponseTokenEndpointAuthMethod =
+  | "none"
+  | "client_secret_basic"
+  | "client_secret_post";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateOauthClientResponse {
+  /** The unique identifier for an OAuth client. */
+  clientId: string;
+  /** Visibility of the OAuth client. */
+  visibility: OauthClientsCreateResponseVisibility;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: CreateOauthClientResponseAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: OauthClientsCreateResponseAllowedCorsOriginsList | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
+  /** The client secret. This is the only time the secret is returned in a response. */
+  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientsCreateResponseClientUriVerification | null | undefined;
+  /** Timestamp when the OAuth client was created. */
+  createdAt?: string | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientsCreateResponseGrantTypesList | null | undefined;
+  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
+  hasRotatedSecret?: boolean | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: CreateOauthClientResponseOptionalScopesList | null | undefined;
+  optionalScopes?: OauthClientsCreateResponseOptionalScopesList | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: CreateOauthClientResponsePostLogoutRedirectUrisList | null | undefined;
-  /** Array of allowed redirect URIs for the client. */
-  redirectUris?: CreateOauthClientResponseRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
-  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: CreateOauthClientResponseScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
-  /** URL that points to a terms of service document. */
-  tosUri?: string | null | undefined;
-  /** The unique identifier for an OAuth client. */
-  clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
-  /** Timestamp when the OAuth client was created. */
-  createdAt?: string | null | undefined;
-  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
-  hasRotatedSecret?: boolean | null | undefined;
+  postLogoutRedirectUris?: OauthClientsCreateResponsePostLogoutRedirectUrisList | null | undefined;
   /** Timestamp when the OAuth client was promoted to public visibility. */
   promotedAt?: string | null | undefined;
+  /** Array of allowed redirect URIs for the client. */
+  redirectUris?: OauthClientsCreateResponseRedirectUrisList | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientsCreateResponseResponseTypesList | null | undefined;
+  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
+  scopes?: OauthClientsCreateResponseScopesList | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientsCreateResponseTokenEndpointAuthMethod | null | undefined;
+  /** URL that points to a terms of service document. */
+  tosUri?: string | null | undefined;
   /** Timestamp when the OAuth client was last updated. */
   updatedAt?: string | null | undefined;
-  /** Visibility of the OAuth client. */
-  visibility: CreateOauthClientResponseVisibility;
-  /** The client secret. This is the only time the secret is returned in a response. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
 }
-/** A scope object represents any resource that can have actions applied against invite. */
-export interface IamCreateResourceGroupScopeScopeObject {
+export interface ResourceGroupsCreateRequestScopeObjectsItem {
+  /** This is a combination of pre-defined resource name and identifier (like Zone ID etc.) */
   key: string;
 }
-/** A list of scope objects for additional context. The number of Scope objects should not be zero. */
-export type IamCreateScopeObjectsList = Array<IamCreateResourceGroupScopeScopeObject>;
-/** A scope is a combination of scope objects which provides additional context. */
-export interface IamCreateScope {
+export type ResourceGroupsCreateRequestScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface ResourceGroupsCreateRequestScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
   key: string;
   /** A list of scope objects for additional context. The number of Scope objects should not be zero. */
-  objects: IamCreateScopeObjectsList;
+  objects: ResourceGroupsCreateRequestScopeObjectsList;
 }
 export interface CreateResourceGroupRequest {
   /** Account identifier tag. */
@@ -336,89 +331,96 @@ export interface CreateResourceGroupRequest {
   /** Name of the resource group */
   name: string;
   /** The scope associated to the resource group */
-  scope: IamCreateScope;
+  scope: ResourceGroupsCreateRequestScope;
 }
-/** Attributes associated to the resource group. */
-export interface CreateResourceGroupResponseMeta {
+export type ResourceGroupsCreateResponseScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type ResourceGroupsCreateResponseScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface ResourceGroupsCreateResponseScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: ResourceGroupsCreateResponseScopeObjectsList;
+}
+export interface ResourceGroupsCreateResponseMeta {
   key?: string | null | undefined;
   value?: string | null | undefined;
 }
-/** A scope object represents any resource that can have actions applied against invite. */
-export type IamScopeObject = IamCreateResourceGroupScopeScopeObject;
-/** A list of scope objects for additional context. */
-export type IamScopeObjectsList = Array<IamCreateResourceGroupScopeScopeObject>;
-/** A scope is a combination of scope objects which provides additional context. */
-export interface IamScope {
-  key: string;
-  /** A list of scope objects for additional context. */
-  objects: IamScopeObjectsList;
-}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateResourceGroupResponse {
   /** Identifier of the resource group. */
   id: string;
+  /** The scope associated to the resource group */
+  scope: ResourceGroupsCreateResponseScope;
   /** Attributes associated to the resource group. */
-  meta?: CreateResourceGroupResponseMeta | null | undefined;
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
   /** Name of the resource group. */
   name?: string | null | undefined;
-  /** The scope associated to the resource group */
-  scope: IamScope;
 }
 export interface CreateSsoRequest {
   /** Account identifier tag. */
   accountId: string;
-  /** Begin the verification process after creation */
-  beginVerification?: boolean | undefined;
   /** Email domain of the new SSO connector */
   emailDomain: string;
+  /** Begin the verification process after creation */
+  beginVerification?: boolean | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | undefined;
 }
-/** The status of the verification code from the verification process. */
-export type IamSsoConnectorVerificationInfoStatus = "awaiting" | "pending" | "failed" | "verified";
-export interface IamSsoConnectorVerificationInfo {
+export type SsoCreateResponseVerificationStatus = "awaiting" | "pending" | "failed" | "verified";
+export interface SsoCreateResponseVerification {
+  /** DNS verification code. Add this entire string to the DNS TXT record of the email domain to validate ownership. */
   code?: string | null | undefined;
   /** The status of the verification code from the verification process. */
-  status?: IamSsoConnectorVerificationInfoStatus | null | undefined;
+  status?: SsoCreateResponseVerificationStatus | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSsoResponse {
+  /** SSO Connector identifier tag. */
+  id?: string | null | undefined;
   /** Timestamp for the creation of the SSO connector */
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoCreateResponseVerification | null | undefined;
 }
-/** Allow or deny operations against the resources. */
-export type IamAccess = "allow" | "deny";
-/** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroupIdsItem {
+export type UserGroupsCreateRequestPoliciesItemAccess = "allow" | "deny";
+export interface UserGroupsCreateRequestPoliciesItemPermissionGroupsItem {
+  /** Permission Group identifier tag. */
   id: string;
 }
-/** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroupIds = Array<IamPermissionGroupIdsItem>;
-/** A group of scoped resources. */
-export type IamResourceGroupIdsItem = IamPermissionGroupIdsItem;
-/** A set of resource groups that are specified to the policy. */
-export type IamResourceGroupIds = Array<IamPermissionGroupIdsItem>;
-export interface IamUserGroupPolicyWriteBody {
-  access: IamAccess | (string & {});
-  permissionGroups: IamPermissionGroupIds;
-  resourceGroups: IamResourceGroupIds;
+export type UserGroupsCreateRequestPoliciesItemPermissionGroupsList =
+  Array<UserGroupsCreateRequestPoliciesItemPermissionGroupsItem>;
+export interface UserGroupsCreateRequestPoliciesItemResourceGroupsItem {
+  /** Resource Group identifier tag. */
+  id: string;
 }
-/** Policies attached to the User group */
-export type CreateUserGroupRequestPoliciesList = Array<IamUserGroupPolicyWriteBody>;
+export type UserGroupsCreateRequestPoliciesItemResourceGroupsList =
+  Array<UserGroupsCreateRequestPoliciesItemResourceGroupsItem>;
+export interface UserGroupsCreateRequestPoliciesItem {
+  /** Allow or deny operations against the resources. */
+  access: UserGroupsCreateRequestPoliciesItemAccess | (string & {});
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: UserGroupsCreateRequestPoliciesItemPermissionGroupsList;
+  /** A set of resource groups that are specified to the policy. */
+  resourceGroups: UserGroupsCreateRequestPoliciesItemResourceGroupsList;
+}
+export type UserGroupsCreateRequestPoliciesList = Array<UserGroupsCreateRequestPoliciesItem>;
 export interface CreateUserGroupRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Name of the User group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: CreateUserGroupRequestPoliciesList | undefined;
+  policies?: UserGroupsCreateRequestPoliciesList | undefined;
 }
-/** Attributes associated to the permission group. */
-export interface IamPermissionGroupMeta {
+export type UserGroupsCreateResponsePoliciesItemAccess = "allow" | "deny";
+export interface UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta {
   /** A category used to group permission groups. */
   category?: string | null | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -436,75 +438,90 @@ export interface IamPermissionGroupMeta {
   /** Indicates the permission group's availability or visibility. */
   visibility?: string | null | undefined;
 }
-/** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroup {
+export interface UserGroupsCreateResponsePoliciesItemPermissionGroupsItem {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupMeta | null | undefined;
+  meta?: UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
-/** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroups = Array<IamPermissionGroup>;
-/** Attributes associated to the resource group. */
-export type IamResourceGroupMeta = CreateResourceGroupResponseMeta;
-/** A group of scoped resources. */
-export interface IamResourceGroup {
+export type UserGroupsCreateResponsePoliciesItemPermissionGroupsList =
+  Array<UserGroupsCreateResponsePoliciesItemPermissionGroupsItem>;
+export type UserGroupsCreateResponsePoliciesItemResourceGroupsItemScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type UserGroupsCreateResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface UserGroupsCreateResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: UserGroupsCreateResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type UserGroupsCreateResponsePoliciesItemResourceGroupsItemMeta =
+  ResourceGroupsCreateResponseMeta;
+export interface UserGroupsCreateResponsePoliciesItemResourceGroupsItem {
   /** Identifier of the resource group. */
   id: string;
+  /** The scope associated to the resource group */
+  scope: UserGroupsCreateResponsePoliciesItemResourceGroupsItemScope;
   /** Attributes associated to the resource group. */
-  meta?: CreateResourceGroupResponseMeta | null | undefined;
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
   /** Name of the resource group. */
   name?: string | null | undefined;
-  /** The scope associated to the resource group */
-  scope: IamScope;
 }
-/** A list of resource groups that the policy applies to. */
-export type IamResourceGroups = Array<IamResourceGroup>;
-/** Policy */
-export interface CreateUserGroupResponsePoliciesItem {
-  access?: IamAccess | null | undefined;
+export type UserGroupsCreateResponsePoliciesItemResourceGroupsList =
+  Array<UserGroupsCreateResponsePoliciesItemResourceGroupsItem>;
+export interface UserGroupsCreateResponsePoliciesItem {
+  /** Policy identifier. */
   id?: string | null | undefined;
-  permissionGroups?: IamPermissionGroups | null | undefined;
-  resourceGroups?: IamResourceGroups | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: UserGroupsCreateResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: UserGroupsCreateResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: UserGroupsCreateResponsePoliciesItemResourceGroupsList | null | undefined;
 }
-/** Policies attached to the User group */
-export type CreateUserGroupResponsePoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type UserGroupsCreateResponsePoliciesList = Array<UserGroupsCreateResponsePoliciesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateUserGroupResponse {
-  /** Timestamp for the creation of the user group */
-  createdOn: string;
   /** Identifier of the user group. */
   id: string;
+  /** Timestamp for the creation of the user group */
+  createdOn: string;
   /** Last time the user group was modified. */
   modifiedOn: string;
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: CreateUserGroupResponsePoliciesList | null | undefined;
+  policies?: UserGroupsCreateResponsePoliciesList | null | undefined;
 }
-export type CreateUserGroupMemberRequestBodyItem = IamPermissionGroupIdsItem;
-export type CreateUserGroupMemberRequestBodyList = Array<IamPermissionGroupIdsItem>;
+export interface UserGroupsMembersCreateRequestMembersItem {
+  /** The identifier of an existing account Member. */
+  id: string;
+}
+export type UserGroupsMembersCreateRequestMembersList =
+  Array<UserGroupsMembersCreateRequestMembersItem>;
 export interface CreateUserGroupMemberRequest {
   /** Account identifier tag. */
   accountId: string;
   /** User Group identifier tag. */
   userGroupId: string;
-  body: CreateUserGroupMemberRequestBodyList;
+  members: UserGroupsMembersCreateRequestMembersList;
 }
-/** The member's status in the account. */
-export type IamUserGroupMemberStatus = "accepted" | "pending";
-/** Member attached to a User Group. */
-export interface IamUserGroupMember {
-  email?: string | null | undefined;
+export type UserGroupsMembersCreateResultItemStatus = "accepted" | "pending";
+export interface UserGroupsMembersCreateResultItem {
   /** Account member identifier. */
   id: string;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
   /** The member's status in the account. */
-  status?: IamUserGroupMemberStatus | null | undefined;
+  status?: UserGroupsMembersCreateResultItemStatus | null | undefined;
 }
-export type CreateUserGroupMemberResponseBodyList = Array<IamUserGroupMember>;
+export type UserGroupsMembersCreateResultList = Array<UserGroupsMembersCreateResultItem>;
 export interface CreateUserGroupMemberResponse {
-  result: CreateUserGroupMemberResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserGroupsMembersCreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -514,7 +531,9 @@ export interface DeleteOauthClientRequest {
   /** The unique identifier for an OAuth client. */
   oauthClientId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteOauthClientResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteResourceGroupRequest {
@@ -523,7 +542,9 @@ export interface DeleteResourceGroupRequest {
   /** Resource Group identifier tag. */
   resourceGroupId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteResourceGroupResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteRotatedSecretOauthClientRequest {
@@ -532,7 +553,9 @@ export interface DeleteRotatedSecretOauthClientRequest {
   /** The unique identifier for an OAuth client. */
   oauthClientId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRotatedSecretOauthClientResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteSsoRequest {
@@ -541,7 +564,9 @@ export interface DeleteSsoRequest {
   /** SSO Connector identifier tag. */
   ssoConnectorId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSsoResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteUserGroupRequest {
@@ -550,7 +575,9 @@ export interface DeleteUserGroupRequest {
   /** User Group identifier tag. */
   userGroupId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteUserGroupResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteUserGroupMemberRequest {
@@ -561,14 +588,15 @@ export interface DeleteUserGroupMemberRequest {
   /** The identifier of an existing account Member. */
   memberId: string;
 }
-/** The member's status in the account. */
-export type DeleteUserGroupMemberResponseStatus = "accepted" | "pending";
+export type UserGroupsMembersDeleteResponseStatus = "accepted" | "pending";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteUserGroupMemberResponse {
-  email?: string | null | undefined;
   /** Account member identifier. */
   id: string;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
   /** The member's status in the account. */
-  status?: DeleteUserGroupMemberResponseStatus | null | undefined;
+  status?: UserGroupsMembersDeleteResponseStatus | null | undefined;
 }
 export interface GetOauthClientRequest {
   /** Account identifier tag. */
@@ -576,55 +604,74 @@ export interface GetOauthClientRequest {
   /** The unique identifier for an OAuth client. */
   oauthClientId: string;
 }
-/** Array of allowed CORS origins. */
-export type GetOauthClientResponseAllowedCorsOriginsList = Array<string>;
-/** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type GetOauthClientResponseOptionalScopesList = Array<string>;
-/** Array of allowed post-logout redirect URIs. */
-export type GetOauthClientResponsePostLogoutRedirectUrisList = Array<string>;
-/** Array of allowed redirect URIs for the client. */
-export type GetOauthClientResponseRedirectUrisList = Array<string>;
-/** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type GetOauthClientResponseScopesList = Array<string>;
-/** Visibility of the OAuth client. */
-export type GetOauthClientResponseVisibility = "public" | "private";
+export type OauthClientsGetResponseVisibility = "public" | "private";
+export type OauthClientsGetResponseAllowedCorsOriginsList = Array<string>;
+export type OauthClientsGetResponseClientUriVerificationStatus =
+  | "pending"
+  | "in_progress"
+  | "verified"
+  | "failed";
+export interface OauthClientsGetResponseClientUriVerification {
+  /** Current verification status for the client URI host. */
+  status?: OauthClientsGetResponseClientUriVerificationStatus | null | undefined;
+  /** Exact TXT record value that must be added to DNS to prove ownership of the client URI host. */
+  text?: string | null | undefined;
+}
+export type OauthClientsGetResponseGrantTypesItem = "authorization_code" | "refresh_token";
+export type OauthClientsGetResponseGrantTypesList = Array<OauthClientsGetResponseGrantTypesItem>;
+export type OauthClientsGetResponseOptionalScopesList = Array<string>;
+export type OauthClientsGetResponsePostLogoutRedirectUrisList = Array<string>;
+export type OauthClientsGetResponseRedirectUrisList = Array<string>;
+export type OauthClientsGetResponseResponseTypesItem = "token" | "id_token" | "code";
+export type OauthClientsGetResponseResponseTypesList =
+  Array<OauthClientsGetResponseResponseTypesItem>;
+export type OauthClientsGetResponseScopesList = Array<string>;
+export type OauthClientsGetResponseTokenEndpointAuthMethod =
+  | "none"
+  | "client_secret_basic"
+  | "client_secret_post";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetOauthClientResponse {
+  /** The unique identifier for an OAuth client. */
+  clientId: string;
+  /** Visibility of the OAuth client. */
+  visibility: OauthClientsGetResponseVisibility;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: GetOauthClientResponseAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: OauthClientsGetResponseAllowedCorsOriginsList | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientsGetResponseClientUriVerification | null | undefined;
+  /** Timestamp when the OAuth client was created. */
+  createdAt?: string | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientsGetResponseGrantTypesList | null | undefined;
+  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
+  hasRotatedSecret?: boolean | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: GetOauthClientResponseOptionalScopesList | null | undefined;
+  optionalScopes?: OauthClientsGetResponseOptionalScopesList | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: GetOauthClientResponsePostLogoutRedirectUrisList | null | undefined;
-  /** Array of allowed redirect URIs for the client. */
-  redirectUris?: GetOauthClientResponseRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
-  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: GetOauthClientResponseScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
-  /** URL that points to a terms of service document. */
-  tosUri?: string | null | undefined;
-  /** The unique identifier for an OAuth client. */
-  clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
-  /** Timestamp when the OAuth client was created. */
-  createdAt?: string | null | undefined;
-  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
-  hasRotatedSecret?: boolean | null | undefined;
+  postLogoutRedirectUris?: OauthClientsGetResponsePostLogoutRedirectUrisList | null | undefined;
   /** Timestamp when the OAuth client was promoted to public visibility. */
   promotedAt?: string | null | undefined;
+  /** Array of allowed redirect URIs for the client. */
+  redirectUris?: OauthClientsGetResponseRedirectUrisList | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientsGetResponseResponseTypesList | null | undefined;
+  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
+  scopes?: OauthClientsGetResponseScopesList | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientsGetResponseTokenEndpointAuthMethod | null | undefined;
+  /** URL that points to a terms of service document. */
+  tosUri?: string | null | undefined;
   /** Timestamp when the OAuth client was last updated. */
   updatedAt?: string | null | undefined;
-  /** Visibility of the OAuth client. */
-  visibility: GetOauthClientResponseVisibility;
 }
 export interface GetPermissionGroupRequest {
   /** Account identifier tag. */
@@ -632,13 +679,14 @@ export interface GetPermissionGroupRequest {
   /** Permission Group identifier tag. */
   permissionGroupId: string;
 }
-/** Attributes associated to the permission group. */
-export type GetPermissionGroupResponseMeta = IamPermissionGroupMeta;
+export type PermissionGroupsGetResponseMeta =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPermissionGroupResponse {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupMeta | null | undefined;
+  meta?: UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
@@ -648,17 +696,26 @@ export interface GetResourceGroupRequest {
   /** Resource Group identifier tag. */
   resourceGroupId: string;
 }
-/** Attributes associated to the resource group. */
-export type GetResourceGroupResponseMeta = CreateResourceGroupResponseMeta;
+export type ResourceGroupsGetResponseScopeObjectsItem = ResourceGroupsCreateRequestScopeObjectsItem;
+export type ResourceGroupsGetResponseScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface ResourceGroupsGetResponseScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: ResourceGroupsGetResponseScopeObjectsList;
+}
+export type ResourceGroupsGetResponseMeta = ResourceGroupsCreateResponseMeta;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetResourceGroupResponse {
   /** Identifier of the resource group. */
   id: string;
+  /** The scope associated to the resource group */
+  scope: ResourceGroupsGetResponseScope;
   /** Attributes associated to the resource group. */
-  meta?: CreateResourceGroupResponseMeta | null | undefined;
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
   /** Name of the resource group. */
   name?: string | null | undefined;
-  /** The scope associated to the resource group */
-  scope: IamScope;
 }
 export interface GetSsoRequest {
   /** Account identifier tag. */
@@ -666,16 +723,26 @@ export interface GetSsoRequest {
   /** SSO Connector identifier tag. */
   ssoConnectorId: string;
 }
+export type SsoGetResponseVerificationStatus = "awaiting" | "pending" | "failed" | "verified";
+export interface SsoGetResponseVerification {
+  /** DNS verification code. Add this entire string to the DNS TXT record of the email domain to validate ownership. */
+  code?: string | null | undefined;
+  /** The status of the verification code from the verification process. */
+  status?: SsoGetResponseVerificationStatus | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSsoResponse {
+  /** SSO Connector identifier tag. */
+  id?: string | null | undefined;
   /** Timestamp for the creation of the SSO connector */
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoGetResponseVerification | null | undefined;
 }
 export interface GetUserGroupRequest {
   /** Account identifier tag. */
@@ -683,21 +750,60 @@ export interface GetUserGroupRequest {
   /** User Group identifier tag. */
   userGroupId: string;
 }
-/** Policy */
-export type GetUserGroupResponsePoliciesItem = CreateUserGroupResponsePoliciesItem;
-/** Policies attached to the User group */
-export type GetUserGroupResponsePoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type UserGroupsGetResponsePoliciesItemAccess = "allow" | "deny";
+export type UserGroupsGetResponsePoliciesItemPermissionGroupsItemMeta =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type UserGroupsGetResponsePoliciesItemPermissionGroupsItem =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItem;
+export type UserGroupsGetResponsePoliciesItemPermissionGroupsList =
+  Array<UserGroupsCreateResponsePoliciesItemPermissionGroupsItem>;
+export type UserGroupsGetResponsePoliciesItemResourceGroupsItemScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type UserGroupsGetResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface UserGroupsGetResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: UserGroupsGetResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type UserGroupsGetResponsePoliciesItemResourceGroupsItemMeta =
+  ResourceGroupsCreateResponseMeta;
+export interface UserGroupsGetResponsePoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: UserGroupsGetResponsePoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type UserGroupsGetResponsePoliciesItemResourceGroupsList =
+  Array<UserGroupsGetResponsePoliciesItemResourceGroupsItem>;
+export interface UserGroupsGetResponsePoliciesItem {
+  /** Policy identifier. */
+  id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: UserGroupsGetResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: UserGroupsGetResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: UserGroupsGetResponsePoliciesItemResourceGroupsList | null | undefined;
+}
+export type UserGroupsGetResponsePoliciesList = Array<UserGroupsGetResponsePoliciesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUserGroupResponse {
-  /** Timestamp for the creation of the user group */
-  createdOn: string;
   /** Identifier of the user group. */
   id: string;
+  /** Timestamp for the creation of the user group */
+  createdOn: string;
   /** Last time the user group was modified. */
   modifiedOn: string;
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: GetUserGroupResponsePoliciesList | null | undefined;
+  policies?: UserGroupsGetResponsePoliciesList | null | undefined;
 }
 export interface GetUserGroupMemberRequest {
   /** Account identifier tag. */
@@ -707,107 +813,126 @@ export interface GetUserGroupMemberRequest {
   /** The identifier of an existing account Member. */
   memberId: string;
 }
-/** The member's status in the account. */
-export type GetUserGroupMemberResponseStatus = "accepted" | "pending";
-/** Details of the user associated with this membership. */
-export interface GetUserGroupMemberResponseUser {
+export type UserGroupsMembersGetResponseStatus = "accepted" | "pending";
+export interface UserGroupsMembersGetResponseUser {
+  /** User identifier tag. */
+  id?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
   /** User's first name. */
   firstName?: string | null | undefined;
-  /** User identifier tag. */
-  id?: string | null | undefined;
   /** User's last name. */
   lastName?: string | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUserGroupMemberResponse {
-  /** When the member was added to the user group. */
-  createdAt?: string | null | undefined;
-  email?: string | null | undefined;
   /** Account member identifier. */
   id: string;
+  /** When the member was added to the user group. */
+  createdAt?: string | null | undefined;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
   /** The member's status in the account. */
-  status?: GetUserGroupMemberResponseStatus | null | undefined;
+  status?: UserGroupsMembersGetResponseStatus | null | undefined;
   /** Details of the user associated with this membership. */
-  user?: GetUserGroupMemberResponseUser | null | undefined;
+  user?: UserGroupsMembersGetResponseUser | null | undefined;
 }
 export interface ListOauthClientsRequest {
   /** Account identifier tag. */
   accountId: string;
 }
-/** Array of allowed CORS origins. */
-export type IamOauthClientAllowedCorsOriginsList = Array<string>;
-/** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type IamOauthClientOptionalScopesList = Array<string>;
-/** Array of allowed post-logout redirect URIs. */
-export type IamOauthClientPostLogoutRedirectUrisList = Array<string>;
-/** Array of allowed redirect URIs for the client. */
-export type IamOauthClientRedirectUrisList = Array<string>;
-/** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type IamOauthClientScopesList = Array<string>;
-/** Visibility of the OAuth client. */
-export type IamOauthClientVisibility = "public" | "private";
-/** An OAuth 2.0 client registration. */
-export interface IamOauthClient {
+export type OauthClientsListResultItemVisibility = "public" | "private";
+export type OauthClientsListResultItemAllowedCorsOriginsList = Array<string>;
+export type OauthClientsListResultItemClientUriVerificationStatus =
+  | "pending"
+  | "in_progress"
+  | "verified"
+  | "failed";
+export interface OauthClientsListResultItemClientUriVerification {
+  /** Current verification status for the client URI host. */
+  status?: OauthClientsListResultItemClientUriVerificationStatus | null | undefined;
+  /** Exact TXT record value that must be added to DNS to prove ownership of the client URI host. */
+  text?: string | null | undefined;
+}
+export type OauthClientsListResultItemGrantTypesItem = "authorization_code" | "refresh_token";
+export type OauthClientsListResultItemGrantTypesList =
+  Array<OauthClientsListResultItemGrantTypesItem>;
+export type OauthClientsListResultItemOptionalScopesList = Array<string>;
+export type OauthClientsListResultItemPostLogoutRedirectUrisList = Array<string>;
+export type OauthClientsListResultItemRedirectUrisList = Array<string>;
+export type OauthClientsListResultItemResponseTypesItem = "token" | "id_token" | "code";
+export type OauthClientsListResultItemResponseTypesList =
+  Array<OauthClientsListResultItemResponseTypesItem>;
+export type OauthClientsListResultItemScopesList = Array<string>;
+export type OauthClientsListResultItemTokenEndpointAuthMethod =
+  | "none"
+  | "client_secret_basic"
+  | "client_secret_post";
+export interface OauthClientsListResultItem {
+  /** The unique identifier for an OAuth client. */
+  clientId: string;
+  /** Visibility of the OAuth client. */
+  visibility: OauthClientsListResultItemVisibility;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: IamOauthClientAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: OauthClientsListResultItemAllowedCorsOriginsList | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientsListResultItemClientUriVerification | null | undefined;
+  /** Timestamp when the OAuth client was created. */
+  createdAt?: string | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientsListResultItemGrantTypesList | null | undefined;
+  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
+  hasRotatedSecret?: boolean | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: IamOauthClientOptionalScopesList | null | undefined;
+  optionalScopes?: OauthClientsListResultItemOptionalScopesList | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: IamOauthClientPostLogoutRedirectUrisList | null | undefined;
-  /** Array of allowed redirect URIs for the client. */
-  redirectUris?: IamOauthClientRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
-  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: IamOauthClientScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
-  /** URL that points to a terms of service document. */
-  tosUri?: string | null | undefined;
-  /** The unique identifier for an OAuth client. */
-  clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
-  /** Timestamp when the OAuth client was created. */
-  createdAt?: string | null | undefined;
-  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
-  hasRotatedSecret?: boolean | null | undefined;
+  postLogoutRedirectUris?: OauthClientsListResultItemPostLogoutRedirectUrisList | null | undefined;
   /** Timestamp when the OAuth client was promoted to public visibility. */
   promotedAt?: string | null | undefined;
+  /** Array of allowed redirect URIs for the client. */
+  redirectUris?: OauthClientsListResultItemRedirectUrisList | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientsListResultItemResponseTypesList | null | undefined;
+  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
+  scopes?: OauthClientsListResultItemScopesList | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientsListResultItemTokenEndpointAuthMethod | null | undefined;
+  /** URL that points to a terms of service document. */
+  tosUri?: string | null | undefined;
   /** Timestamp when the OAuth client was last updated. */
   updatedAt?: string | null | undefined;
-  /** Visibility of the OAuth client. */
-  visibility: IamOauthClientVisibility;
 }
-export type ListOauthClientsResponseBodyList = Array<IamOauthClient>;
+export type OauthClientsListResultList = Array<OauthClientsListResultItem>;
 export interface ListOauthClientsResponse {
-  result: ListOauthClientsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OauthClientsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListOauthScopesRequest {}
-/** The underlying resource scopes (Bach scopes) that define which resources this OAuth scope can act upon. */
-export type IamOauthScopeScopesList = Array<string>;
-/** An available OAuth scope that can be assigned to an OAuth client. */
-export interface IamOauthScope {
-  /** Category for grouping scopes in the UI. */
-  category?: string | null | undefined;
+export type OauthScopesListResultItemScopesList = Array<string>;
+export interface OauthScopesListResultItem {
   /** The scope label to use in the scopes array when creating or updating an OAuth client. */
   id: string;
   /** Human-readable name of the OAuth scope. */
   name: string;
+  /** Category for grouping scopes in the UI. */
+  category?: string | null | undefined;
   /** The underlying resource scopes (Bach scopes) that define which resources this OAuth scope can act upon. */
-  scopes?: IamOauthScopeScopesList | null | undefined;
+  scopes?: OauthScopesListResultItemScopesList | null | undefined;
 }
-export type ListOauthScopesResponseBodyList = Array<IamOauthScope>;
+export type OauthScopesListResultList = Array<OauthScopesListResultItem>;
 export interface ListOauthScopesResponse {
-  result: ListOauthScopesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OauthScopesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -816,17 +941,24 @@ export interface ListPermissionGroupsRequest {
   accountId: string;
   /** ID of the permission group to be fetched. */
   id?: string | undefined;
-  /** Name of the permission group to be fetched. */
-  name?: string | undefined;
   /** Label of the permission group to be fetched. */
   label?: string | undefined;
+  /** Name of the permission group to be fetched. */
+  name?: string | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
 }
+export type PermissionGroupsListResultItemMeta =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type PermissionGroupsListResultItem =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItem;
+export type PermissionGroupsListResultList =
+  Array<UserGroupsCreateResponsePoliciesItemPermissionGroupsItem>;
 export interface ListPermissionGroupsResponse {
-  result: IamPermissionGroups;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: PermissionGroupsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -838,9 +970,31 @@ export interface ListResourceGroupsRequest {
   /** Name of the resource group to be fetched. */
   name?: string | undefined;
 }
-export type ListResourceGroupsResponseBodyList = Array<IamResourceGroup>;
+export type ResourceGroupsListResultItemScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type ResourceGroupsListResultItemScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface ResourceGroupsListResultItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: ResourceGroupsListResultItemScopeObjectsList;
+}
+export type ResourceGroupsListResultItemMeta = ResourceGroupsCreateResponseMeta;
+export interface ResourceGroupsListResultItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: ResourceGroupsListResultItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type ResourceGroupsListResultList = Array<ResourceGroupsListResultItem>;
 export interface ListResourceGroupsResponse {
-  result: ListResourceGroupsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ResourceGroupsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -848,179 +1002,266 @@ export interface ListSsosRequest {
   /** Account identifier tag. */
   accountId: string;
 }
-export interface IamSsoConnector {
+export type SsoListResultItemVerificationStatus = "awaiting" | "pending" | "failed" | "verified";
+export interface SsoListResultItemVerification {
+  /** DNS verification code. Add this entire string to the DNS TXT record of the email domain to validate ownership. */
+  code?: string | null | undefined;
+  /** The status of the verification code from the verification process. */
+  status?: SsoListResultItemVerificationStatus | null | undefined;
+}
+export interface SsoListResultItem {
+  /** SSO Connector identifier tag. */
+  id?: string | null | undefined;
   /** Timestamp for the creation of the SSO connector */
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoListResultItemVerification | null | undefined;
 }
-export type ListSsosResponseBodyList = Array<IamSsoConnector>;
+export type SsoListResultList = Array<SsoListResultItem>;
 export interface ListSsosResponse {
-  result: ListSsosResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SsoListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** The sort order of returned user group members by email. */
-export type ListUserGroupMembersRequestDirection = "asc" | "desc";
+export type UserGroupsMembersListRequestDirection = "asc" | "desc";
 export interface ListUserGroupMembersRequest {
   /** Account identifier tag. */
   accountId: string;
   /** User Group identifier tag. */
   userGroupId: string;
+  /** The sort order of returned user group members by email. */
+  direction?: UserGroupsMembersListRequestDirection | (string & {}) | undefined;
+  /** A string used for filtering members by partial email match. */
+  fuzzyEmail?: string | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** A string used for filtering members by partial email match. */
-  fuzzyEmail?: string | undefined;
-  /** The sort order of returned user group members by email. */
-  direction?: ListUserGroupMembersRequestDirection | (string & {}) | undefined;
 }
-export type ListUserGroupMembersResponseBodyList = Array<IamUserGroupMember>;
+export type UserGroupsMembersListResultItemStatus = "accepted" | "pending";
+export interface UserGroupsMembersListResultItem {
+  /** Account member identifier. */
+  id: string;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
+  /** The member's status in the account. */
+  status?: UserGroupsMembersListResultItemStatus | null | undefined;
+}
+export type UserGroupsMembersListResultList = Array<UserGroupsMembersListResultItem>;
 export interface ListUserGroupMembersResponse {
-  result: ListUserGroupMembersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserGroupsMembersListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** The sort order of returned user groups by name (ascending or descending). */
-export type ListUserGroupsRequestDirection = "asc" | "desc";
+export type UserGroupsListRequestDirection = "asc" | "desc";
 export interface ListUserGroupsRequest {
   /** Account identifier tag. */
   accountId: string;
   /** ID of the user group to be fetched. */
   id?: string | undefined;
-  /** Name of the user group to be fetched. */
-  name?: string | undefined;
+  /** The sort order of returned user groups by name (ascending or descending). */
+  direction?: UserGroupsListRequestDirection | (string & {}) | undefined;
   /** A string used for searching for user groups containing that substring. */
   fuzzyName?: string | undefined;
+  /** Name of the user group to be fetched. */
+  name?: string | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** The sort order of returned user groups by name (ascending or descending). */
-  direction?: ListUserGroupsRequestDirection | (string & {}) | undefined;
 }
-/** Policy */
-export type IamUserGroupPoliciesItem = CreateUserGroupResponsePoliciesItem;
-/** Policies attached to the User group */
-export type IamUserGroupPoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
-/** A group of policies resources. */
-export interface IamUserGroup {
-  /** Timestamp for the creation of the user group */
-  createdOn: string;
+export type UserGroupsListResultItemPoliciesItemAccess = "allow" | "deny";
+export type UserGroupsListResultItemPoliciesItemPermissionGroupsItemMeta =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type UserGroupsListResultItemPoliciesItemPermissionGroupsItem =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItem;
+export type UserGroupsListResultItemPoliciesItemPermissionGroupsList =
+  Array<UserGroupsCreateResponsePoliciesItemPermissionGroupsItem>;
+export type UserGroupsListResultItemPoliciesItemResourceGroupsItemScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type UserGroupsListResultItemPoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface UserGroupsListResultItemPoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: UserGroupsListResultItemPoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type UserGroupsListResultItemPoliciesItemResourceGroupsItemMeta =
+  ResourceGroupsCreateResponseMeta;
+export interface UserGroupsListResultItemPoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: UserGroupsListResultItemPoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type UserGroupsListResultItemPoliciesItemResourceGroupsList =
+  Array<UserGroupsListResultItemPoliciesItemResourceGroupsItem>;
+export interface UserGroupsListResultItemPoliciesItem {
+  /** Policy identifier. */
+  id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: UserGroupsListResultItemPoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: UserGroupsListResultItemPoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: UserGroupsListResultItemPoliciesItemResourceGroupsList | null | undefined;
+}
+export type UserGroupsListResultItemPoliciesList = Array<UserGroupsListResultItemPoliciesItem>;
+export interface UserGroupsListResultItem {
   /** Identifier of the user group. */
   id: string;
+  /** Timestamp for the creation of the user group */
+  createdOn: string;
   /** Last time the user group was modified. */
   modifiedOn: string;
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: IamUserGroupPoliciesList | null | undefined;
+  policies?: UserGroupsListResultItemPoliciesList | null | undefined;
 }
-/** A list of user groups for the account. */
-export type IamUserGroups = Array<IamUserGroup>;
+export type UserGroupsListResultList = Array<UserGroupsListResultItem>;
 export interface ListUserGroupsResponse {
-  result: IamUserGroups;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserGroupsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Array of allowed CORS origins. */
-export type PatchOauthClientRequestAllowedCorsOriginsList = Array<string>;
-/** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type PatchOauthClientRequestOptionalScopesList = Array<string>;
-/** Array of allowed post-logout redirect URIs. */
-export type PatchOauthClientRequestPostLogoutRedirectUrisList = Array<string>;
-/** Array of allowed redirect URIs for the client. */
-export type PatchOauthClientRequestRedirectUrisList = Array<string>;
-/** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type PatchOauthClientRequestScopesList = Array<string>;
-/** Promote the OAuth client from private to public visibility. Only `public` is accepted; demotion to `private` is not supported. Promotion requires a non-empty client name, logo URI, verified client URI host, and at least one non-identity scope. */
-export type PatchOauthClientRequestVisibility = "public";
+export type OauthClientsUpdateRequestAllowedCorsOriginsList = Array<string>;
+export type OauthClientsUpdateRequestGrantTypesItem = "authorization_code" | "refresh_token";
+export type OauthClientsUpdateRequestGrantTypesList = Array<
+  OauthClientsUpdateRequestGrantTypesItem | (string & {})
+>;
+export type OauthClientsUpdateRequestOptionalScopesList = Array<string>;
+export type OauthClientsUpdateRequestPostLogoutRedirectUrisList = Array<string>;
+export type OauthClientsUpdateRequestRedirectUrisList = Array<string>;
+export type OauthClientsUpdateRequestResponseTypesItem = "token" | "id_token" | "code";
+export type OauthClientsUpdateRequestResponseTypesList = Array<
+  OauthClientsUpdateRequestResponseTypesItem | (string & {})
+>;
+export type OauthClientsUpdateRequestScopesList = Array<string>;
+export type OauthClientsUpdateRequestTokenEndpointAuthMethod =
+  | "none"
+  | "client_secret_basic"
+  | "client_secret_post";
+export type OauthClientsUpdateRequestVisibility = "public";
 export interface PatchOauthClientRequest {
   /** Account identifier tag. */
   accountId: string;
   /** The unique identifier for an OAuth client. */
   oauthClientId: string;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: PatchOauthClientRequestAllowedCorsOriginsList | undefined;
+  allowedCorsOrigins?: OauthClientsUpdateRequestAllowedCorsOriginsList | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | undefined;
-  grantTypes?: IamOauthClientGrantTypes | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientsUpdateRequestGrantTypesList | undefined;
   /** URL of the client's logo. */
   logoUri?: string | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: PatchOauthClientRequestOptionalScopesList | undefined;
+  optionalScopes?: OauthClientsUpdateRequestOptionalScopesList | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: PatchOauthClientRequestPostLogoutRedirectUrisList | undefined;
+  postLogoutRedirectUris?: OauthClientsUpdateRequestPostLogoutRedirectUrisList | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris?: PatchOauthClientRequestRedirectUrisList | undefined;
-  responseTypes?: IamOauthClientResponseTypes | undefined;
+  redirectUris?: OauthClientsUpdateRequestRedirectUrisList | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientsUpdateRequestResponseTypesList | undefined;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: PatchOauthClientRequestScopesList | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | (string & {}) | undefined;
+  scopes?: OauthClientsUpdateRequestScopesList | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?:
+    | OauthClientsUpdateRequestTokenEndpointAuthMethod
+    | (string & {})
+    | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | undefined;
   /** Promote the OAuth client from private to public visibility. Only `public` is accepted; demotion to `private` is not supported. Promotion requires a non-empty client name, logo URI, verified client URI host, and at least one non-identity scope. */
-  visibility?: PatchOauthClientRequestVisibility | (string & {}) | undefined;
+  visibility?: OauthClientsUpdateRequestVisibility | (string & {}) | undefined;
 }
-/** Array of allowed CORS origins. */
-export type PatchOauthClientResponseAllowedCorsOriginsList = Array<string>;
-/** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type PatchOauthClientResponseOptionalScopesList = Array<string>;
-/** Array of allowed post-logout redirect URIs. */
-export type PatchOauthClientResponsePostLogoutRedirectUrisList = Array<string>;
-/** Array of allowed redirect URIs for the client. */
-export type PatchOauthClientResponseRedirectUrisList = Array<string>;
-/** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type PatchOauthClientResponseScopesList = Array<string>;
-/** Visibility of the OAuth client. */
-export type PatchOauthClientResponseVisibility = "public" | "private";
+export type OauthClientsUpdateResponseVisibility = "public" | "private";
+export type OauthClientsUpdateResponseAllowedCorsOriginsList = Array<string>;
+export type OauthClientsUpdateResponseClientUriVerificationStatus =
+  | "pending"
+  | "in_progress"
+  | "verified"
+  | "failed";
+export interface OauthClientsUpdateResponseClientUriVerification {
+  /** Current verification status for the client URI host. */
+  status?: OauthClientsUpdateResponseClientUriVerificationStatus | null | undefined;
+  /** Exact TXT record value that must be added to DNS to prove ownership of the client URI host. */
+  text?: string | null | undefined;
+}
+export type OauthClientsUpdateResponseGrantTypesItem = "authorization_code" | "refresh_token";
+export type OauthClientsUpdateResponseGrantTypesList =
+  Array<OauthClientsUpdateResponseGrantTypesItem>;
+export type OauthClientsUpdateResponseOptionalScopesList = Array<string>;
+export type OauthClientsUpdateResponsePostLogoutRedirectUrisList = Array<string>;
+export type OauthClientsUpdateResponseRedirectUrisList = Array<string>;
+export type OauthClientsUpdateResponseResponseTypesItem = "token" | "id_token" | "code";
+export type OauthClientsUpdateResponseResponseTypesList =
+  Array<OauthClientsUpdateResponseResponseTypesItem>;
+export type OauthClientsUpdateResponseScopesList = Array<string>;
+export type OauthClientsUpdateResponseTokenEndpointAuthMethod =
+  | "none"
+  | "client_secret_basic"
+  | "client_secret_post";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchOauthClientResponse {
+  /** The unique identifier for an OAuth client. */
+  clientId: string;
+  /** Visibility of the OAuth client. */
+  visibility: OauthClientsUpdateResponseVisibility;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: PatchOauthClientResponseAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: OauthClientsUpdateResponseAllowedCorsOriginsList | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientsUpdateResponseClientUriVerification | null | undefined;
+  /** Timestamp when the OAuth client was created. */
+  createdAt?: string | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientsUpdateResponseGrantTypesList | null | undefined;
+  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
+  hasRotatedSecret?: boolean | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: PatchOauthClientResponseOptionalScopesList | null | undefined;
+  optionalScopes?: OauthClientsUpdateResponseOptionalScopesList | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: PatchOauthClientResponsePostLogoutRedirectUrisList | null | undefined;
-  /** Array of allowed redirect URIs for the client. */
-  redirectUris?: PatchOauthClientResponseRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
-  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: PatchOauthClientResponseScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
-  /** URL that points to a terms of service document. */
-  tosUri?: string | null | undefined;
-  /** The unique identifier for an OAuth client. */
-  clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
-  /** Timestamp when the OAuth client was created. */
-  createdAt?: string | null | undefined;
-  /** Indicates whether the client has a rotated secret that has not yet been deleted. */
-  hasRotatedSecret?: boolean | null | undefined;
+  postLogoutRedirectUris?: OauthClientsUpdateResponsePostLogoutRedirectUrisList | null | undefined;
   /** Timestamp when the OAuth client was promoted to public visibility. */
   promotedAt?: string | null | undefined;
+  /** Array of allowed redirect URIs for the client. */
+  redirectUris?: OauthClientsUpdateResponseRedirectUrisList | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientsUpdateResponseResponseTypesList | null | undefined;
+  /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
+  scopes?: OauthClientsUpdateResponseScopesList | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientsUpdateResponseTokenEndpointAuthMethod | null | undefined;
+  /** URL that points to a terms of service document. */
+  tosUri?: string | null | undefined;
   /** Timestamp when the OAuth client was last updated. */
   updatedAt?: string | null | undefined;
-  /** Visibility of the OAuth client. */
-  visibility: PatchOauthClientResponseVisibility;
 }
 export interface PatchSsoRequest {
   /** Account identifier tag. */
@@ -1029,18 +1270,29 @@ export interface PatchSsoRequest {
   ssoConnectorId: string;
   /** SSO Connector enabled state */
   enabled?: boolean | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | undefined;
 }
+export type SsoUpdateResponseVerificationStatus = "awaiting" | "pending" | "failed" | "verified";
+export interface SsoUpdateResponseVerification {
+  /** DNS verification code. Add this entire string to the DNS TXT record of the email domain to validate ownership. */
+  code?: string | null | undefined;
+  /** The status of the verification code from the verification process. */
+  status?: SsoUpdateResponseVerificationStatus | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSsoResponse {
+  /** SSO Connector identifier tag. */
+  id?: string | null | undefined;
   /** Timestamp for the creation of the SSO connector */
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoUpdateResponseVerification | null | undefined;
 }
 export interface RotateSecretOauthClientRequest {
   /** Account identifier tag. */
@@ -1048,9 +1300,20 @@ export interface RotateSecretOauthClientRequest {
   /** The unique identifier for an OAuth client. */
   oauthClientId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface RotateSecretOauthClientResponse {
   /** The new client secret. */
   clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+}
+export type ResourceGroupsUpdateRequestScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type ResourceGroupsUpdateRequestScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface ResourceGroupsUpdateRequestScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. The number of Scope objects should not be zero. */
+  objects: ResourceGroupsUpdateRequestScopeObjectsList;
 }
 export interface UpdateResourceGroupRequest {
   /** Account identifier tag. */
@@ -1060,29 +1323,50 @@ export interface UpdateResourceGroupRequest {
   /** Name of the resource group */
   name?: string | undefined;
   /** The scope associated to the resource group */
-  scope?: IamCreateScope | undefined;
+  scope?: ResourceGroupsUpdateRequestScope | undefined;
 }
-/** Attributes associated to the resource group. */
-export type UpdateResourceGroupResponseMeta = CreateResourceGroupResponseMeta;
+export type ResourceGroupsUpdateResponseScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type ResourceGroupsUpdateResponseScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface ResourceGroupsUpdateResponseScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: ResourceGroupsUpdateResponseScopeObjectsList;
+}
+export type ResourceGroupsUpdateResponseMeta = ResourceGroupsCreateResponseMeta;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateResourceGroupResponse {
   /** Identifier of the resource group. */
   id: string;
+  /** The scope associated to the resource group */
+  scope: ResourceGroupsUpdateResponseScope;
   /** Attributes associated to the resource group. */
-  meta?: CreateResourceGroupResponseMeta | null | undefined;
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
   /** Name of the resource group. */
   name?: string | null | undefined;
-  /** The scope associated to the resource group */
-  scope: IamScope;
 }
-export interface UpdateUserGroupRequestPoliciesItem {
+export type UserGroupsUpdateRequestPoliciesItemAccess = "allow" | "deny";
+export type UserGroupsUpdateRequestPoliciesItemPermissionGroupsItem =
+  UserGroupsCreateRequestPoliciesItemPermissionGroupsItem;
+export type UserGroupsUpdateRequestPoliciesItemPermissionGroupsList =
+  Array<UserGroupsCreateRequestPoliciesItemPermissionGroupsItem>;
+export type UserGroupsUpdateRequestPoliciesItemResourceGroupsItem =
+  UserGroupsCreateRequestPoliciesItemResourceGroupsItem;
+export type UserGroupsUpdateRequestPoliciesItemResourceGroupsList =
+  Array<UserGroupsCreateRequestPoliciesItemResourceGroupsItem>;
+export interface UserGroupsUpdateRequestPoliciesItem {
   /** Policy identifier. */
   id?: string | undefined;
-  access: IamAccess | (string & {});
-  permissionGroups: IamPermissionGroupIds;
-  resourceGroups: IamResourceGroupIds;
+  /** Allow or deny operations against the resources. */
+  access: UserGroupsUpdateRequestPoliciesItemAccess | (string & {});
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: UserGroupsUpdateRequestPoliciesItemPermissionGroupsList;
+  /** A set of resource groups that are specified to the policy. */
+  resourceGroups: UserGroupsUpdateRequestPoliciesItemResourceGroupsList;
 }
-/** Policies attached to the User group */
-export type UpdateUserGroupRequestPoliciesList = Array<UpdateUserGroupRequestPoliciesItem>;
+export type UserGroupsUpdateRequestPoliciesList = Array<UserGroupsUpdateRequestPoliciesItem>;
 export interface UpdateUserGroupRequest {
   /** Account identifier tag. */
   accountId: string;
@@ -1091,50 +1375,100 @@ export interface UpdateUserGroupRequest {
   /** Name of the User group. */
   name?: string | undefined;
   /** Policies attached to the User group */
-  policies?: UpdateUserGroupRequestPoliciesList | undefined;
+  policies?: UserGroupsUpdateRequestPoliciesList | undefined;
 }
-/** Policy */
-export type UpdateUserGroupResponsePoliciesItem = CreateUserGroupResponsePoliciesItem;
-/** Policies attached to the User group */
-export type UpdateUserGroupResponsePoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type UserGroupsUpdateResponsePoliciesItemAccess = "allow" | "deny";
+export type UserGroupsUpdateResponsePoliciesItemPermissionGroupsItemMeta =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta;
+export type UserGroupsUpdateResponsePoliciesItemPermissionGroupsItem =
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItem;
+export type UserGroupsUpdateResponsePoliciesItemPermissionGroupsList =
+  Array<UserGroupsCreateResponsePoliciesItemPermissionGroupsItem>;
+export type UserGroupsUpdateResponsePoliciesItemResourceGroupsItemScopeObjectsItem =
+  ResourceGroupsCreateRequestScopeObjectsItem;
+export type UserGroupsUpdateResponsePoliciesItemResourceGroupsItemScopeObjectsList =
+  Array<ResourceGroupsCreateRequestScopeObjectsItem>;
+export interface UserGroupsUpdateResponsePoliciesItemResourceGroupsItemScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: UserGroupsUpdateResponsePoliciesItemResourceGroupsItemScopeObjectsList;
+}
+export type UserGroupsUpdateResponsePoliciesItemResourceGroupsItemMeta =
+  ResourceGroupsCreateResponseMeta;
+export interface UserGroupsUpdateResponsePoliciesItemResourceGroupsItem {
+  /** Identifier of the resource group. */
+  id: string;
+  /** The scope associated to the resource group */
+  scope: UserGroupsUpdateResponsePoliciesItemResourceGroupsItemScope;
+  /** Attributes associated to the resource group. */
+  meta?: ResourceGroupsCreateResponseMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+}
+export type UserGroupsUpdateResponsePoliciesItemResourceGroupsList =
+  Array<UserGroupsUpdateResponsePoliciesItemResourceGroupsItem>;
+export interface UserGroupsUpdateResponsePoliciesItem {
+  /** Policy identifier. */
+  id?: string | null | undefined;
+  /** Allow or deny operations against the resources. */
+  access?: UserGroupsUpdateResponsePoliciesItemAccess | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: UserGroupsUpdateResponsePoliciesItemPermissionGroupsList | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: UserGroupsUpdateResponsePoliciesItemResourceGroupsList | null | undefined;
+}
+export type UserGroupsUpdateResponsePoliciesList = Array<UserGroupsUpdateResponsePoliciesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateUserGroupResponse {
-  /** Timestamp for the creation of the user group */
-  createdOn: string;
   /** Identifier of the user group. */
   id: string;
+  /** Timestamp for the creation of the user group */
+  createdOn: string;
   /** Last time the user group was modified. */
   modifiedOn: string;
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: UpdateUserGroupResponsePoliciesList | null | undefined;
+  policies?: UserGroupsUpdateResponsePoliciesList | null | undefined;
 }
-export type UpdateUserGroupMemberRequestBodyItem = IamPermissionGroupIdsItem;
-/** Set/Replace members to a user group. */
-export type UpdateUserGroupMemberRequestBodyList = Array<IamPermissionGroupIdsItem>;
+export type UserGroupsMembersUpdateRequestMembersItem = UserGroupsMembersCreateRequestMembersItem;
+export type UserGroupsMembersUpdateRequestMembersList =
+  Array<UserGroupsMembersCreateRequestMembersItem>;
 export interface UpdateUserGroupMemberRequest {
   /** Account identifier tag. */
   accountId: string;
   /** User Group identifier tag. */
   userGroupId: string;
-  body: UpdateUserGroupMemberRequestBodyList;
+  /** Set/Replace members to a user group. */
+  members: UserGroupsMembersUpdateRequestMembersList;
 }
-export type UpdateUserGroupMemberResponseBodyList = Array<IamUserGroupMember>;
+export type UserGroupsMembersUpdateResultItemStatus = "accepted" | "pending";
+export interface UserGroupsMembersUpdateResultItem {
+  /** Account member identifier. */
+  id: string;
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
+  /** The member's status in the account. */
+  status?: UserGroupsMembersUpdateResultItemStatus | null | undefined;
+}
+export type UserGroupsMembersUpdateResultList = Array<UserGroupsMembersUpdateResultItem>;
 export interface UpdateUserGroupMemberResponse {
-  result: UpdateUserGroupMemberResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserGroupsMembersUpdateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type BeginVerificationSsoError = CloudflareOpError;
-/** Begin SSO connector verification Validates the user has added the DNS TXT record required for validating ownership of the domain they are trying to set up a connector for. */
+/** Validates the user has added the DNS TXT record required for validating ownership of the domain they are trying to set up a connector for. */
 export const beginVerificationSso: API.OperationMethod<
   BeginVerificationSsoRequest,
   BeginVerificationSsoResponse,
   BeginVerificationSsoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<BeginVerificationSsoRequest>,
-  output: __S(316, __c39, 4) as any as S.Schema<BeginVerificationSsoResponse>,
+  input: __S(156, __c39, 0) as any as S.Schema<BeginVerificationSsoRequest>,
+  output: __S(157, __c39, 1) as any as S.Schema<BeginVerificationSsoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1144,15 +1478,15 @@ export const beginVerificationSso: API.OperationMethod<
 }));
 
 export type CreateOauthClientError = CloudflareOpError;
-/** Create OAuth Client Create a new OAuth client for an account. */
+/** Create a new OAuth client for an account. */
 export const createOauthClient: API.OperationMethod<
   CreateOauthClientRequest,
   CreateOauthClientResponse,
   CreateOauthClientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<CreateOauthClientRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<CreateOauthClientResponse>,
+  input: __S(160, __c40, 0) as any as S.Schema<CreateOauthClientRequest>,
+  output: __S(161, __c40, 1) as any as S.Schema<CreateOauthClientResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1162,15 +1496,15 @@ export const createOauthClient: API.OperationMethod<
 }));
 
 export type CreateResourceGroupError = CloudflareOpError;
-/** Create Resource Group Create a new Resource Group under the specified account. */
+/** Create a new Resource Group under the specified account. */
 export const createResourceGroup: API.OperationMethod<
   CreateResourceGroupRequest,
   CreateResourceGroupResponse,
   CreateResourceGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<CreateResourceGroupRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<CreateResourceGroupResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<CreateResourceGroupRequest>,
+  output: __S(180, __c45, 0) as any as S.Schema<CreateResourceGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1180,7 +1514,7 @@ export const createResourceGroup: API.OperationMethod<
 }));
 
 export type CreateSsoError = CloudflareOpError;
-/** Initialize new SSO connector Creates a new SSO connector for logging into Cloudflare through an identity provider. */
+/** Creates a new SSO connector for logging into Cloudflare through an identity provider. */
 export const createSso: API.OperationMethod<
   CreateSsoRequest,
   CreateSsoResponse,
@@ -1188,7 +1522,7 @@ export const createSso: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateSsoRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<CreateSsoResponse>,
+  output: __S(8, __c2, 0) as any as S.Schema<CreateSsoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1198,15 +1532,15 @@ export const createSso: API.OperationMethod<
 }));
 
 export type CreateUserGroupError = UserGroupNameInUse | CloudflareOpError;
-/** Create User Group Create a new user group under the specified account. */
+/** Create a new user group under the specified account. */
 export const createUserGroup: API.OperationMethod<
   CreateUserGroupRequest,
   CreateUserGroupResponse,
   CreateUserGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c3, 2) as any as S.Schema<CreateUserGroupRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<CreateUserGroupResponse>,
+  input: __S(14, __c3, 2) as any as S.Schema<CreateUserGroupRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<CreateUserGroupResponse>,
   errors: [UserGroupNameInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1216,17 +1550,17 @@ export const createUserGroup: API.OperationMethod<
 }));
 
 export type CreateUserGroupMemberError = InvalidMember | UserGroupNotFound | CloudflareOpError;
-/** Add User Group Members Add members to a User Group. */
+/** Add members to a User Group. */
 export const createUserGroupMember: API.PaginatedOperationMethod<
   CreateUserGroupMemberRequest,
   CreateUserGroupMemberResponse,
   CreateUserGroupMemberError,
   CloudflareOpContext,
-  IamUserGroupMember
+  UserGroupsMembersCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<CreateUserGroupMemberRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<CreateUserGroupMemberResponse>,
+    input: __S(40, __c10, 0) as any as S.Schema<CreateUserGroupMemberRequest>,
+    output: __S(46, __c11, 2) as any as S.Schema<CreateUserGroupMemberResponse>,
     errors: [InvalidMember, UserGroupNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1239,15 +1573,15 @@ export const createUserGroupMember: API.PaginatedOperationMethod<
 ) as any;
 
 export type DeleteOauthClientError = CloudflareOpError;
-/** Delete OAuth Client Delete an OAuth client. */
+/** Delete an OAuth client. */
 export const deleteOauthClient: API.OperationMethod<
   DeleteOauthClientRequest,
   DeleteOauthClientResponse,
   DeleteOauthClientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DeleteOauthClientRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DeleteOauthClientResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<DeleteOauthClientRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteOauthClientResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1257,15 +1591,15 @@ export const deleteOauthClient: API.OperationMethod<
 }));
 
 export type DeleteResourceGroupError = ResourceGroupNotFound | CloudflareOpError;
-/** Remove Resource Group Remove a resource group from an account. */
+/** Remove a resource group from an account. */
 export const deleteResourceGroup: API.OperationMethod<
   DeleteResourceGroupRequest,
   DeleteResourceGroupResponse,
   DeleteResourceGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteResourceGroupRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DeleteResourceGroupResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<DeleteResourceGroupRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteResourceGroupResponse>,
   errors: [ResourceGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1275,15 +1609,15 @@ export const deleteResourceGroup: API.OperationMethod<
 }));
 
 export type DeleteRotatedSecretOauthClientError = CloudflareOpError;
-/** Delete Rotated OAuth Client Secret Removes the old client secret after a rotation, keeping only the new one. Use this after you have updated your client configuration to use the new secret. The `has_rotated_secret` field on the client indicates whether there is an old secret to delete. */
+/** Removes the old client secret after a rotation, keeping only the new one. Use this after you have updated your client configuration to use the new secret. The `has_rotated_secret` field on the client indicates whether there is an old secret to delete. */
 export const deleteRotatedSecretOauthClient: API.OperationMethod<
   DeleteRotatedSecretOauthClientRequest,
   DeleteRotatedSecretOauthClientResponse,
   DeleteRotatedSecretOauthClientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteRotatedSecretOauthClientRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DeleteRotatedSecretOauthClientResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<DeleteRotatedSecretOauthClientRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteRotatedSecretOauthClientResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1293,15 +1627,15 @@ export const deleteRotatedSecretOauthClient: API.OperationMethod<
 }));
 
 export type DeleteSsoError = CloudflareOpError;
-/** Delete SSO connector Deletes an SSO connector from the account. */
+/** Deletes an SSO connector from the account. */
 export const deleteSso: API.OperationMethod<
   DeleteSsoRequest,
   DeleteSsoResponse,
   DeleteSsoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteSsoRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DeleteSsoResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<DeleteSsoRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteSsoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1311,15 +1645,15 @@ export const deleteSso: API.OperationMethod<
 }));
 
 export type DeleteUserGroupError = UserGroupNotFound | CloudflareOpError;
-/** Remove User Group Remove a user group from an account. */
+/** Remove a user group from an account. */
 export const deleteUserGroup: API.OperationMethod<
   DeleteUserGroupRequest,
   DeleteUserGroupResponse,
   DeleteUserGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteUserGroupRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DeleteUserGroupResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<DeleteUserGroupRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteUserGroupResponse>,
   errors: [UserGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1333,15 +1667,15 @@ export type DeleteUserGroupMemberError =
   | UserGroupMemberNotFound
   | UserGroupNotFound
   | CloudflareOpError;
-/** Remove User Group Member Remove a member from User Group */
+/** Remove a member from User Group */
 export const deleteUserGroupMember: API.OperationMethod<
   DeleteUserGroupMemberRequest,
   DeleteUserGroupMemberResponse,
   DeleteUserGroupMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteUserGroupMemberRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<DeleteUserGroupMemberResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<DeleteUserGroupMemberRequest>,
+  output: __S(73, __c18, 1) as any as S.Schema<DeleteUserGroupMemberResponse>,
   errors: [InvalidMember, UserGroupMemberNotFound, UserGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1351,15 +1685,15 @@ export const deleteUserGroupMember: API.OperationMethod<
 }));
 
 export type GetOauthClientError = CloudflareOpError;
-/** OAuth Client Details Get details of a specific OAuth client. */
+/** Get details of a specific OAuth client. */
 export const getOauthClient: API.OperationMethod<
   GetOauthClientRequest,
   GetOauthClientResponse,
   GetOauthClientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetOauthClientRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<GetOauthClientResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<GetOauthClientRequest>,
+  output: __S(80, __c20, 0) as any as S.Schema<GetOauthClientResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1369,15 +1703,15 @@ export const getOauthClient: API.OperationMethod<
 }));
 
 export type GetPermissionGroupError = CloudflareOpError;
-/** Permission Group Details Get information about a specific permission group in an account. */
+/** Get information about a specific permission group in an account. */
 export const getPermissionGroup: API.OperationMethod<
   GetPermissionGroupRequest,
   GetPermissionGroupResponse,
   GetPermissionGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetPermissionGroupRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<GetPermissionGroupResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<GetPermissionGroupRequest>,
+  output: __S(85, __c21, 1) as any as S.Schema<GetPermissionGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1387,15 +1721,15 @@ export const getPermissionGroup: API.OperationMethod<
 }));
 
 export type GetResourceGroupError = ResourceGroupNotFound | Forbidden | CloudflareOpError;
-/** Resource Group Details Get information about a specific resource group in an account. */
+/** Get information about a specific resource group in an account. */
 export const getResourceGroup: API.OperationMethod<
   GetResourceGroupRequest,
   GetResourceGroupResponse,
   GetResourceGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetResourceGroupRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<GetResourceGroupResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<GetResourceGroupRequest>,
+  output: __S(180, __c45, 0) as any as S.Schema<GetResourceGroupResponse>,
   errors: [ResourceGroupNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1405,15 +1739,15 @@ export const getResourceGroup: API.OperationMethod<
 }));
 
 export type GetSsoError = CloudflareOpError;
-/** Get single SSO connector Retrieves details for a specific SSO connector. */
+/** Retrieves details for a specific SSO connector. */
 export const getSso: API.OperationMethod<
   GetSsoRequest,
   GetSsoResponse,
   GetSsoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetSsoRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetSsoResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<GetSsoRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetSsoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1423,15 +1757,15 @@ export const getSso: API.OperationMethod<
 }));
 
 export type GetUserGroupError = UserGroupNotFound | Forbidden | CloudflareOpError;
-/** User Group Details Get information about a specific user group in an account. */
+/** Get information about a specific user group in an account. */
 export const getUserGroup: API.OperationMethod<
   GetUserGroupRequest,
   GetUserGroupResponse,
   GetUserGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetUserGroupRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<GetUserGroupResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<GetUserGroupRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetUserGroupResponse>,
   errors: [UserGroupNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1445,15 +1779,15 @@ export type GetUserGroupMemberError =
   | UserGroupNotFound
   | Forbidden
   | CloudflareOpError;
-/** Get User Group Member Get details of a specific member in a user group. */
+/** Get details of a specific member in a user group. */
 export const getUserGroupMember: API.OperationMethod<
   GetUserGroupMemberRequest,
   GetUserGroupMemberResponse,
   GetUserGroupMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetUserGroupMemberRequest>,
-  output: __S(202, __c25, 2) as any as S.Schema<GetUserGroupMemberResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<GetUserGroupMemberRequest>,
+  output: __S(102, __c25, 2) as any as S.Schema<GetUserGroupMemberResponse>,
   errors: [UserGroupMemberNotFound, UserGroupNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1463,17 +1797,17 @@ export const getUserGroupMember: API.OperationMethod<
 }));
 
 export type ListOauthClientsError = CloudflareOpError;
-/** List OAuth Clients List all OAuth clients for an account. */
+/** List all OAuth clients for an account. */
 export const listOauthClients: API.PaginatedOperationMethod<
   ListOauthClientsRequest,
   ListOauthClientsResponse,
   ListOauthClientsError,
   CloudflareOpContext,
-  IamOauthClient
+  OauthClientsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c26, 0) as any as S.Schema<ListOauthClientsRequest>,
-    output: __S(211, __c26, 3) as any as S.Schema<ListOauthClientsResponse>,
+    input: __S(104, __c26, 0) as any as S.Schema<ListOauthClientsRequest>,
+    output: __S(107, __c26, 3) as any as S.Schema<ListOauthClientsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1486,17 +1820,17 @@ export const listOauthClients: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListOauthScopesError = CloudflareOpError;
-/** List OAuth Scopes List all available OAuth scopes. This endpoint requires authentication but has no authorization role requirements. */
+/** List all available OAuth scopes. This endpoint requires authentication but has no authorization role requirements. */
 export const listOauthScopes: API.PaginatedOperationMethod<
   ListOauthScopesRequest,
   ListOauthScopesResponse,
   ListOauthScopesError,
   CloudflareOpContext,
-  IamOauthScope
+  OauthScopesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(216, __c27, 0) as any as S.Schema<ListOauthScopesRequest>,
-    output: __S(219, __c27, 3) as any as S.Schema<ListOauthScopesResponse>,
+    input: __S(108, __c27, 0) as any as S.Schema<ListOauthScopesRequest>,
+    output: __S(111, __c27, 3) as any as S.Schema<ListOauthScopesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1509,17 +1843,17 @@ export const listOauthScopes: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPermissionGroupsError = CloudflareOpError;
-/** List Account Permission Groups List all the permissions groups for an account. */
+/** List all the permissions groups for an account. */
 export const listPermissionGroups: API.PaginatedOperationMethod<
   ListPermissionGroupsRequest,
   ListPermissionGroupsResponse,
   ListPermissionGroupsError,
   CloudflareOpContext,
-  IamPermissionGroup
+  UserGroupsCreateResponsePoliciesItemPermissionGroupsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c28, 0) as any as S.Schema<ListPermissionGroupsRequest>,
-    output: __S(225, __c28, 1) as any as S.Schema<ListPermissionGroupsResponse>,
+    input: __S(112, __c28, 0) as any as S.Schema<ListPermissionGroupsRequest>,
+    output: __S(113, __c28, 1) as any as S.Schema<ListPermissionGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1538,17 +1872,17 @@ export const listPermissionGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListResourceGroupsError = CloudflareOpError;
-/** List Resource Groups List all the resource groups for an account. */
+/** List all the resource groups for an account. */
 export const listResourceGroups: API.PaginatedOperationMethod<
   ListResourceGroupsRequest,
   ListResourceGroupsResponse,
   ListResourceGroupsError,
   CloudflareOpContext,
-  IamResourceGroup
+  ResourceGroupsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(232, __c29, 0) as any as S.Schema<ListResourceGroupsRequest>,
-    output: __S(233, __c29, 1) as any as S.Schema<ListResourceGroupsResponse>,
+    input: __S(116, __c29, 0) as any as S.Schema<ListResourceGroupsRequest>,
+    output: __S(117, __c29, 1) as any as S.Schema<ListResourceGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1561,17 +1895,17 @@ export const listResourceGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSsosError = CloudflareOpError;
-/** Get all SSO connectors Lists all SSO connectors configured for the account. */
+/** Lists all SSO connectors configured for the account. */
 export const listSsos: API.PaginatedOperationMethod<
   ListSsosRequest,
   ListSsosResponse,
   ListSsosError,
   CloudflareOpContext,
-  IamSsoConnector
+  SsoListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ListSsosRequest>,
-    output: __S(243, __c30, 3) as any as S.Schema<ListSsosResponse>,
+    input: __S(120, __c30, 0) as any as S.Schema<ListSsosRequest>,
+    output: __S(123, __c30, 3) as any as S.Schema<ListSsosResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1587,17 +1921,17 @@ export type ListUserGroupMembersError =
   | UserGroupNotFound
   | PolicyValidationFailed
   | CloudflareOpError;
-/** List User Group Members List all the members attached to a user group. */
+/** List all the members attached to a user group. */
 export const listUserGroupMembers: API.PaginatedOperationMethod<
   ListUserGroupMembersRequest,
   ListUserGroupMembersResponse,
   ListUserGroupMembersError,
   CloudflareOpContext,
-  IamUserGroupMember
+  UserGroupsMembersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(248, __c31, 0) as any as S.Schema<ListUserGroupMembersRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<ListUserGroupMembersResponse>,
+    input: __S(124, __c31, 0) as any as S.Schema<ListUserGroupMembersRequest>,
+    output: __S(46, __c11, 2) as any as S.Schema<ListUserGroupMembersResponse>,
     errors: [UserGroupNotFound, PolicyValidationFailed],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1616,17 +1950,17 @@ export const listUserGroupMembers: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListUserGroupsError = CloudflareOpError;
-/** List User Groups List all the user groups for an account. */
+/** List all the user groups for an account. */
 export const listUserGroups: API.PaginatedOperationMethod<
   ListUserGroupsRequest,
   ListUserGroupsResponse,
   ListUserGroupsError,
   CloudflareOpContext,
-  IamUserGroup
+  UserGroupsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c32, 0) as any as S.Schema<ListUserGroupsRequest>,
-    output: __S(259, __c32, 3) as any as S.Schema<ListUserGroupsResponse>,
+    input: __S(128, __c32, 0) as any as S.Schema<ListUserGroupsRequest>,
+    output: __S(131, __c32, 3) as any as S.Schema<ListUserGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1645,15 +1979,15 @@ export const listUserGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchOauthClientError = CloudflareOpError;
-/** Update OAuth Client Update an existing OAuth client. Only include fields you want to update. */
+/** Update an existing OAuth client. Only include fields you want to update. */
 export const patchOauthClient: API.OperationMethod<
   PatchOauthClientRequest,
   PatchOauthClientResponse,
   PatchOauthClientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<PatchOauthClientRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<PatchOauthClientResponse>,
+  input: __S(132, __c33, 0) as any as S.Schema<PatchOauthClientRequest>,
+  output: __S(80, __c20, 0) as any as S.Schema<PatchOauthClientResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1663,15 +1997,15 @@ export const patchOauthClient: API.OperationMethod<
 }));
 
 export type PatchSsoError = CloudflareOpError;
-/** Update SSO connector state Updates the state or configuration of an SSO connector. */
+/** Updates the state or configuration of an SSO connector. */
 export const patchSso: API.OperationMethod<
   PatchSsoRequest,
   PatchSsoResponse,
   PatchSsoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<PatchSsoRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<PatchSsoResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<PatchSsoRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<PatchSsoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1681,15 +2015,15 @@ export const patchSso: API.OperationMethod<
 }));
 
 export type RotateSecretOauthClientError = CloudflareOpError;
-/** Rotate OAuth Client Secret Creates a second client secret so you can update your client configuration before deleting the old one. The `has_rotated_secret` field on the client will be set to `true`. */
+/** Creates a second client secret so you can update your client configuration before deleting the old one. The `has_rotated_secret` field on the client will be set to `true`. */
 export const rotateSecretOauthClient: API.OperationMethod<
   RotateSecretOauthClientRequest,
   RotateSecretOauthClientResponse,
   RotateSecretOauthClientError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<RotateSecretOauthClientRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<RotateSecretOauthClientResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<RotateSecretOauthClientRequest>,
+  output: __S(141, __c35, 1) as any as S.Schema<RotateSecretOauthClientResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1699,15 +2033,15 @@ export const rotateSecretOauthClient: API.OperationMethod<
 }));
 
 export type UpdateResourceGroupError = ResourceGroupNotFound | CloudflareOpError;
-/** Update Resource Group Modify an existing resource group. */
+/** Modify an existing resource group. */
 export const updateResourceGroup: API.OperationMethod<
   UpdateResourceGroupRequest,
   UpdateResourceGroupResponse,
   UpdateResourceGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<UpdateResourceGroupRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<UpdateResourceGroupResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<UpdateResourceGroupRequest>,
+  output: __S(180, __c45, 0) as any as S.Schema<UpdateResourceGroupResponse>,
   errors: [ResourceGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1717,15 +2051,15 @@ export const updateResourceGroup: API.OperationMethod<
 }));
 
 export type UpdateUserGroupError = UserGroupNotFound | UserGroupNameInUse | CloudflareOpError;
-/** Update User Group Modify an existing user group. */
+/** Modify an existing user group. */
 export const updateUserGroup: API.OperationMethod<
   UpdateUserGroupRequest,
   UpdateUserGroupResponse,
   UpdateUserGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(298, __c37, 2) as any as S.Schema<UpdateUserGroupRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<UpdateUserGroupResponse>,
+  input: __S(150, __c37, 2) as any as S.Schema<UpdateUserGroupRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<UpdateUserGroupResponse>,
   errors: [UserGroupNotFound, UserGroupNameInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1735,17 +2069,17 @@ export const updateUserGroup: API.OperationMethod<
 }));
 
 export type UpdateUserGroupMemberError = InvalidMember | UserGroupNotFound | CloudflareOpError;
-/** Update User Group Members Replace the set of members attached to a User Group. */
+/** Replace the set of members attached to a User Group. */
 export const updateUserGroupMember: API.PaginatedOperationMethod<
   UpdateUserGroupMemberRequest,
   UpdateUserGroupMemberResponse,
   UpdateUserGroupMemberError,
   CloudflareOpContext,
-  IamUserGroupMember
+  UserGroupsMembersUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<UpdateUserGroupMemberRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<UpdateUserGroupMemberResponse>,
+    input: __S(152, __c38, 0) as any as S.Schema<UpdateUserGroupMemberRequest>,
+    output: __S(46, __c11, 2) as any as S.Schema<UpdateUserGroupMemberResponse>,
     errors: [InvalidMember, UserGroupNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1764,8 +2098,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          beginVerification: S.optional(S.Boolean.pipe(T.Body("begin_verification"))),
           emailDomain: S.String.pipe(T.Body("email_domain")),
+          beginVerification: S.optional(S.Boolean.pipe(T.Body("begin_verification"))),
           useFedrampLanguage: S.optional(S.Boolean.pipe(T.Body("use_fedramp_language"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/sso_connectors", code: 200 }))
@@ -1781,7 +2115,7 @@ function __c1(j: number): any {
           code: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamSsoConnectorVerificationInfo" });
+      ).annotate({ identifier: "SsoCreateResponseVerification" });
   }
 }
 function __c2(j: number): any {
@@ -1789,13 +2123,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           emailDomain: S.optional(S.NullOr(S.String).pipe(T.Body("email_domain"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
           updatedOn: S.optional(S.NullOr(S.String).pipe(T.Body("updated_on"))),
           useFedrampLanguage: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_fedramp_language"))),
-          verification: S.optional(S.NullOr(__S(8, __c1, 0))),
+          verification: S.optional(S.NullOr(__S(4, __c1, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSsoResponse" });
   }
@@ -1806,18 +2140,18 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           access: S.String,
-          permissionGroups: __S(33, __c4, 1).pipe(T.Body("permission_groups")),
-          resourceGroups: __S(33, __c4, 1).pipe(T.Body("resource_groups")),
+          permissionGroups: __S(17, __c4, 1).pipe(T.Body("permission_groups")),
+          resourceGroups: __S(17, __c4, 1).pipe(T.Body("resource_groups")),
         }),
-      ).annotate({ identifier: "IamUserGroupPolicyWriteBody" });
+      ).annotate({ identifier: "UserGroupsCreateRequestPoliciesItem" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(12, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          policies: S.optional(__S(25, __c3, 1)),
+          policies: S.optional(__S(13, __c3, 1)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/iam/user_groups", code: 200 }),
@@ -1833,9 +2167,9 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "IamPermissionGroupIdsItem" });
+      ).annotate({ identifier: "UserGroupsCreateRequestPoliciesItemPermissionGroupsItem" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(16, __c4, 0));
   }
 }
 function __c5(j: number): any {
@@ -1852,7 +2186,7 @@ function __c5(j: number): any {
           scopes: S.optional(S.NullOr(S.String)),
           visibility: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroupMeta" });
+      ).annotate({ identifier: "UserGroupsCreateResponsePoliciesItemPermissionGroupsItemMeta" });
   }
 }
 function __c6(j: number): any {
@@ -1861,12 +2195,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(40, __c5, 0))),
+          meta: S.optional(S.NullOr(__S(20, __c5, 0))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroup" });
+      ).annotate({ identifier: "UserGroupsCreateResponsePoliciesItemPermissionGroupsItem" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(24, __c6, 0));
   }
 }
 function __c7(j: number): any {
@@ -1875,13 +2209,13 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(355, __c44, 3))),
+          scope: __S(178, __c44, 2),
+          meta: S.optional(S.NullOr(__S(179, __c44, 3))),
           name: S.optional(S.NullOr(S.String)),
-          scope: __S(354, __c44, 2),
         }),
-      ).annotate({ identifier: "IamResourceGroup" });
+      ).annotate({ identifier: "UserGroupsCreateResponsePoliciesItemResourceGroupsItem" });
     case 1:
-      return S.Array(__S(56, __c7, 0));
+      return S.Array(__S(28, __c7, 0));
   }
 }
 function __c8(j: number): any {
@@ -1889,16 +2223,16 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          access: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          access: S.optional(S.NullOr(S.String)),
           permissionGroups: S.optional(
-            S.NullOr(__S(49, __c6, 1)).pipe(T.Body("permission_groups")),
+            S.NullOr(__S(25, __c6, 1)).pipe(T.Body("permission_groups")),
           ),
-          resourceGroups: S.optional(S.NullOr(__S(57, __c7, 1)).pipe(T.Body("resource_groups"))),
+          resourceGroups: S.optional(S.NullOr(__S(29, __c7, 1)).pipe(T.Body("resource_groups"))),
         }),
-      ).annotate({ identifier: "CreateUserGroupResponsePoliciesItem" });
+      ).annotate({ identifier: "UserGroupsCreateResponsePoliciesItem" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(32, __c8, 0));
   }
 }
 function __c9(j: number): any {
@@ -1906,11 +2240,11 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          policies: S.optional(S.NullOr(__S(65, __c8, 1))),
+          policies: S.optional(S.NullOr(__S(33, __c8, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateUserGroupResponse" });
   }
@@ -1922,7 +2256,7 @@ function __c10(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           userGroupId: S.String.pipe(T.Label("user_group_id")),
-          body: __S(33, __c4, 1).pipe(T.HttpBody()),
+          members: __S(17, __c4, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1940,17 +2274,17 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.NullOr(S.String)),
           id: S.String,
+          email: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamUserGroupMember" });
+      ).annotate({ identifier: "UserGroupsMembersCreateResultItem" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(44, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(89, __c11, 1).pipe(T.EnvelopePayload()),
+          result: __S(45, __c11, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateUserGroupMemberResponse" });
@@ -2082,8 +2416,8 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.NullOr(S.String)),
           id: S.String,
+          email: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteUserGroupMemberResponse" });
@@ -2113,34 +2447,34 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          clientId: S.String.pipe(T.Body("client_id")),
+          visibility: S.String,
           allowedCorsOrigins: S.optional(
-            S.NullOr(__S(328, __c41, 0)).pipe(T.Body("allowed_cors_origins")),
+            S.NullOr(__S(164, __c41, 0)).pipe(T.Body("allowed_cors_origins")),
           ),
           clientName: S.optional(S.NullOr(S.String).pipe(T.Body("client_name"))),
           clientUri: S.optional(S.NullOr(S.String).pipe(T.Body("client_uri"))),
-          grantTypes: S.optional(S.NullOr(__S(336, __c42, 0)).pipe(T.Body("grant_types"))),
+          clientUriVerification: S.optional(
+            S.NullOr(__S(169, __c42, 1)).pipe(T.Body("client_uri_verification")),
+          ),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          grantTypes: S.optional(S.NullOr(__S(168, __c42, 0)).pipe(T.Body("grant_types"))),
+          hasRotatedSecret: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_rotated_secret"))),
           logoUri: S.optional(S.NullOr(S.String).pipe(T.Body("logo_uri"))),
-          optionalScopes: S.optional(S.NullOr(__S(328, __c41, 0)).pipe(T.Body("optional_scopes"))),
+          optionalScopes: S.optional(S.NullOr(__S(164, __c41, 0)).pipe(T.Body("optional_scopes"))),
           policyUri: S.optional(S.NullOr(S.String).pipe(T.Body("policy_uri"))),
           postLogoutRedirectUris: S.optional(
-            S.NullOr(__S(328, __c41, 0)).pipe(T.Body("post_logout_redirect_uris")),
+            S.NullOr(__S(164, __c41, 0)).pipe(T.Body("post_logout_redirect_uris")),
           ),
-          redirectUris: S.optional(S.NullOr(__S(328, __c41, 0)).pipe(T.Body("redirect_uris"))),
-          responseTypes: S.optional(S.NullOr(__S(336, __c42, 0)).pipe(T.Body("response_types"))),
-          scopes: S.optional(S.NullOr(__S(328, __c41, 0))),
+          promotedAt: S.optional(S.NullOr(S.String).pipe(T.Body("promoted_at"))),
+          redirectUris: S.optional(S.NullOr(__S(164, __c41, 0)).pipe(T.Body("redirect_uris"))),
+          responseTypes: S.optional(S.NullOr(__S(168, __c42, 0)).pipe(T.Body("response_types"))),
+          scopes: S.optional(S.NullOr(__S(164, __c41, 0))),
           tokenEndpointAuthMethod: S.optional(
             S.NullOr(S.String).pipe(T.Body("token_endpoint_auth_method")),
           ),
           tosUri: S.optional(S.NullOr(S.String).pipe(T.Body("tos_uri"))),
-          clientId: S.String.pipe(T.Body("client_id")),
-          clientUriVerification: S.optional(
-            S.NullOr(__S(337, __c42, 1)).pipe(T.Body("client_uri_verification")),
-          ),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          hasRotatedSecret: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_rotated_secret"))),
-          promotedAt: S.optional(S.NullOr(S.String).pipe(T.Body("promoted_at"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          visibility: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOauthClientResponse" });
   }
@@ -2166,7 +2500,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(40, __c5, 0))),
+          meta: S.optional(S.NullOr(__S(20, __c5, 0))),
           name: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPermissionGroupResponse" });
@@ -2250,20 +2584,20 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
           firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
-          id: S.optional(S.NullOr(S.String)),
           lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
         }),
-      ).annotate({ identifier: "GetUserGroupMemberResponseUser" });
+      ).annotate({ identifier: "UserGroupsMembersGetResponseUser" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           email: S.optional(S.NullOr(S.String)),
-          id: S.String,
           status: S.optional(S.NullOr(S.String)),
-          user: S.optional(S.NullOr(__S(201, __c25, 1))),
+          user: S.optional(S.NullOr(__S(101, __c25, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUserGroupMemberResponse" });
   }
@@ -2281,42 +2615,42 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          clientId: S.String.pipe(T.Body("client_id")),
+          visibility: S.String,
           allowedCorsOrigins: S.optional(
-            S.NullOr(__S(328, __c41, 0)).pipe(T.Body("allowed_cors_origins")),
+            S.NullOr(__S(164, __c41, 0)).pipe(T.Body("allowed_cors_origins")),
           ),
           clientName: S.optional(S.NullOr(S.String).pipe(T.Body("client_name"))),
           clientUri: S.optional(S.NullOr(S.String).pipe(T.Body("client_uri"))),
-          grantTypes: S.optional(S.NullOr(__S(336, __c42, 0)).pipe(T.Body("grant_types"))),
+          clientUriVerification: S.optional(
+            S.NullOr(__S(169, __c42, 1)).pipe(T.Body("client_uri_verification")),
+          ),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          grantTypes: S.optional(S.NullOr(__S(168, __c42, 0)).pipe(T.Body("grant_types"))),
+          hasRotatedSecret: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_rotated_secret"))),
           logoUri: S.optional(S.NullOr(S.String).pipe(T.Body("logo_uri"))),
-          optionalScopes: S.optional(S.NullOr(__S(328, __c41, 0)).pipe(T.Body("optional_scopes"))),
+          optionalScopes: S.optional(S.NullOr(__S(164, __c41, 0)).pipe(T.Body("optional_scopes"))),
           policyUri: S.optional(S.NullOr(S.String).pipe(T.Body("policy_uri"))),
           postLogoutRedirectUris: S.optional(
-            S.NullOr(__S(328, __c41, 0)).pipe(T.Body("post_logout_redirect_uris")),
+            S.NullOr(__S(164, __c41, 0)).pipe(T.Body("post_logout_redirect_uris")),
           ),
-          redirectUris: S.optional(S.NullOr(__S(328, __c41, 0)).pipe(T.Body("redirect_uris"))),
-          responseTypes: S.optional(S.NullOr(__S(336, __c42, 0)).pipe(T.Body("response_types"))),
-          scopes: S.optional(S.NullOr(__S(328, __c41, 0))),
+          promotedAt: S.optional(S.NullOr(S.String).pipe(T.Body("promoted_at"))),
+          redirectUris: S.optional(S.NullOr(__S(164, __c41, 0)).pipe(T.Body("redirect_uris"))),
+          responseTypes: S.optional(S.NullOr(__S(168, __c42, 0)).pipe(T.Body("response_types"))),
+          scopes: S.optional(S.NullOr(__S(164, __c41, 0))),
           tokenEndpointAuthMethod: S.optional(
             S.NullOr(S.String).pipe(T.Body("token_endpoint_auth_method")),
           ),
           tosUri: S.optional(S.NullOr(S.String).pipe(T.Body("tos_uri"))),
-          clientId: S.String.pipe(T.Body("client_id")),
-          clientUriVerification: S.optional(
-            S.NullOr(__S(337, __c42, 1)).pipe(T.Body("client_uri_verification")),
-          ),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          hasRotatedSecret: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_rotated_secret"))),
-          promotedAt: S.optional(S.NullOr(S.String).pipe(T.Body("promoted_at"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          visibility: S.String,
         }),
-      ).annotate({ identifier: "IamOauthClient" });
+      ).annotate({ identifier: "OauthClientsListResultItem" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(105, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(210, __c26, 2).pipe(T.EnvelopePayload()),
+          result: __S(106, __c26, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOauthClientsResponse" });
@@ -2333,18 +2667,18 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.NullOr(S.String)),
           id: S.String,
           name: S.String,
-          scopes: S.optional(S.NullOr(__S(328, __c41, 0))),
+          category: S.optional(S.NullOr(S.String)),
+          scopes: S.optional(S.NullOr(__S(164, __c41, 0))),
         }),
-      ).annotate({ identifier: "IamOauthScope" });
+      ).annotate({ identifier: "OauthScopesListResultItem" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(109, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(218, __c27, 2).pipe(T.EnvelopePayload()),
+          result: __S(110, __c27, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOauthScopesResponse" });
@@ -2357,8 +2691,8 @@ function __c28(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
           label: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
@@ -2374,7 +2708,7 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(49, __c6, 1).pipe(T.EnvelopePayload()),
+          result: __S(25, __c6, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPermissionGroupsResponse" });
@@ -2397,7 +2731,7 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(57, __c7, 1).pipe(T.EnvelopePayload()),
+          result: __S(29, __c7, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourceGroupsResponse" });
@@ -2416,21 +2750,21 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           emailDomain: S.optional(S.NullOr(S.String).pipe(T.Body("email_domain"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
           updatedOn: S.optional(S.NullOr(S.String).pipe(T.Body("updated_on"))),
           useFedrampLanguage: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_fedramp_language"))),
-          verification: S.optional(S.NullOr(__S(8, __c1, 0))),
+          verification: S.optional(S.NullOr(__S(4, __c1, 0))),
         }),
-      ).annotate({ identifier: "IamSsoConnector" });
+      ).annotate({ identifier: "SsoListResultItem" });
     case 2:
-      return S.Array(__S(241, __c30, 1));
+      return S.Array(__S(121, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(242, __c30, 2).pipe(T.EnvelopePayload()),
+          result: __S(122, __c30, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSsosResponse" });
@@ -2443,10 +2777,10 @@ function __c31(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           userGroupId: S.String.pipe(T.Label("user_group_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          fuzzyEmail: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          fuzzyEmail: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2466,11 +2800,11 @@ function __c32(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
           fuzzyName: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/iam/user_groups", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2478,19 +2812,19 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          policies: S.optional(S.NullOr(__S(65, __c8, 1))),
+          policies: S.optional(S.NullOr(__S(33, __c8, 1))),
         }),
-      ).annotate({ identifier: "IamUserGroup" });
+      ).annotate({ identifier: "UserGroupsListResultItem" });
     case 2:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(129, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(258, __c32, 2).pipe(T.EnvelopePayload()),
+          result: __S(130, __c32, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserGroupsResponse" });
@@ -2503,19 +2837,19 @@ function __c33(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           oauthClientId: S.String.pipe(T.Label("oauth_client_id")),
-          allowedCorsOrigins: S.optional(__S(328, __c41, 0).pipe(T.Body("allowed_cors_origins"))),
+          allowedCorsOrigins: S.optional(__S(164, __c41, 0).pipe(T.Body("allowed_cors_origins"))),
           clientName: S.optional(S.String.pipe(T.Body("client_name"))),
           clientUri: S.optional(S.String.pipe(T.Body("client_uri"))),
-          grantTypes: S.optional(__S(336, __c42, 0).pipe(T.Body("grant_types"))),
+          grantTypes: S.optional(__S(168, __c42, 0).pipe(T.Body("grant_types"))),
           logoUri: S.optional(S.String.pipe(T.Body("logo_uri"))),
-          optionalScopes: S.optional(__S(328, __c41, 0).pipe(T.Body("optional_scopes"))),
+          optionalScopes: S.optional(__S(164, __c41, 0).pipe(T.Body("optional_scopes"))),
           policyUri: S.optional(S.String.pipe(T.Body("policy_uri"))),
           postLogoutRedirectUris: S.optional(
-            __S(328, __c41, 0).pipe(T.Body("post_logout_redirect_uris")),
+            __S(164, __c41, 0).pipe(T.Body("post_logout_redirect_uris")),
           ),
-          redirectUris: S.optional(__S(328, __c41, 0).pipe(T.Body("redirect_uris"))),
-          responseTypes: S.optional(__S(336, __c42, 0).pipe(T.Body("response_types"))),
-          scopes: S.optional(__S(328, __c41, 0)),
+          redirectUris: S.optional(__S(164, __c41, 0).pipe(T.Body("redirect_uris"))),
+          responseTypes: S.optional(__S(168, __c42, 0).pipe(T.Body("response_types"))),
+          scopes: S.optional(__S(164, __c41, 0)),
           tokenEndpointAuthMethod: S.optional(S.String.pipe(T.Body("token_endpoint_auth_method"))),
           tosUri: S.optional(S.String.pipe(T.Body("tos_uri"))),
           visibility: S.optional(S.String),
@@ -2587,7 +2921,7 @@ function __c36(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           resourceGroupId: S.String.pipe(T.Label("resource_group_id")),
           name: S.optional(S.String),
-          scope: S.optional(__S(354, __c44, 2)),
+          scope: S.optional(__S(178, __c44, 2)),
         })
           .pipe(
             T.Http({
@@ -2607,19 +2941,19 @@ function __c37(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           access: S.String,
-          permissionGroups: __S(33, __c4, 1).pipe(T.Body("permission_groups")),
-          resourceGroups: __S(33, __c4, 1).pipe(T.Body("resource_groups")),
+          permissionGroups: __S(17, __c4, 1).pipe(T.Body("permission_groups")),
+          resourceGroups: __S(17, __c4, 1).pipe(T.Body("resource_groups")),
         }),
-      ).annotate({ identifier: "UpdateUserGroupRequestPoliciesItem" });
+      ).annotate({ identifier: "UserGroupsUpdateRequestPoliciesItem" });
     case 1:
-      return S.Array(__S(296, __c37, 0));
+      return S.Array(__S(148, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           userGroupId: S.String.pipe(T.Label("user_group_id")),
           name: S.optional(S.String),
-          policies: S.optional(__S(297, __c37, 1)),
+          policies: S.optional(__S(149, __c37, 1)),
         })
           .pipe(
             T.Http({
@@ -2639,7 +2973,7 @@ function __c38(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           userGroupId: S.String.pipe(T.Label("user_group_id")),
-          body: __S(33, __c4, 1).pipe(T.HttpBody()),
+          members: __S(17, __c4, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2670,30 +3004,9 @@ function __c39(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BeginVerificationSsoRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IamMessagesItemSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(313, __c39, 1))),
-        }),
-      ).annotate({ identifier: "IamMessagesItem" });
-    case 3:
-      return S.Array(__S(314, __c39, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(315, __c39, 3),
-          messages: __S(315, __c39, 3),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BeginVerificationSsoResponse" });
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "BeginVerificationSsoResponse",
+      });
   }
 }
 function __c40(j: number): any {
@@ -2702,20 +3015,20 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          allowedCorsOrigins: S.optional(__S(328, __c41, 0).pipe(T.Body("allowed_cors_origins"))),
           clientName: S.String.pipe(T.Body("client_name")),
+          grantTypes: __S(168, __c42, 0).pipe(T.Body("grant_types")),
+          redirectUris: __S(164, __c41, 0).pipe(T.Body("redirect_uris")),
+          responseTypes: __S(168, __c42, 0).pipe(T.Body("response_types")),
+          scopes: __S(164, __c41, 0),
+          tokenEndpointAuthMethod: S.String.pipe(T.Body("token_endpoint_auth_method")),
+          allowedCorsOrigins: S.optional(__S(164, __c41, 0).pipe(T.Body("allowed_cors_origins"))),
           clientUri: S.optional(S.String.pipe(T.Body("client_uri"))),
-          grantTypes: __S(336, __c42, 0).pipe(T.Body("grant_types")),
           logoUri: S.optional(S.String.pipe(T.Body("logo_uri"))),
-          optionalScopes: S.optional(__S(328, __c41, 0).pipe(T.Body("optional_scopes"))),
+          optionalScopes: S.optional(__S(164, __c41, 0).pipe(T.Body("optional_scopes"))),
           policyUri: S.optional(S.String.pipe(T.Body("policy_uri"))),
           postLogoutRedirectUris: S.optional(
-            __S(328, __c41, 0).pipe(T.Body("post_logout_redirect_uris")),
+            __S(164, __c41, 0).pipe(T.Body("post_logout_redirect_uris")),
           ),
-          redirectUris: __S(328, __c41, 0).pipe(T.Body("redirect_uris")),
-          responseTypes: __S(336, __c42, 0).pipe(T.Body("response_types")),
-          scopes: __S(328, __c41, 0),
-          tokenEndpointAuthMethod: S.String.pipe(T.Body("token_endpoint_auth_method")),
           tosUri: S.optional(S.String.pipe(T.Body("tos_uri"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/oauth_clients", code: 200 }))
@@ -2724,37 +3037,37 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          clientId: S.String.pipe(T.Body("client_id")),
+          visibility: S.String,
           allowedCorsOrigins: S.optional(
-            S.NullOr(__S(328, __c41, 0)).pipe(T.Body("allowed_cors_origins")),
+            S.NullOr(__S(164, __c41, 0)).pipe(T.Body("allowed_cors_origins")),
           ),
           clientName: S.optional(S.NullOr(S.String).pipe(T.Body("client_name"))),
+          clientSecret: S.optional(
+            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          ),
           clientUri: S.optional(S.NullOr(S.String).pipe(T.Body("client_uri"))),
-          grantTypes: S.optional(S.NullOr(__S(336, __c42, 0)).pipe(T.Body("grant_types"))),
+          clientUriVerification: S.optional(
+            S.NullOr(__S(169, __c42, 1)).pipe(T.Body("client_uri_verification")),
+          ),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          grantTypes: S.optional(S.NullOr(__S(168, __c42, 0)).pipe(T.Body("grant_types"))),
+          hasRotatedSecret: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_rotated_secret"))),
           logoUri: S.optional(S.NullOr(S.String).pipe(T.Body("logo_uri"))),
-          optionalScopes: S.optional(S.NullOr(__S(328, __c41, 0)).pipe(T.Body("optional_scopes"))),
+          optionalScopes: S.optional(S.NullOr(__S(164, __c41, 0)).pipe(T.Body("optional_scopes"))),
           policyUri: S.optional(S.NullOr(S.String).pipe(T.Body("policy_uri"))),
           postLogoutRedirectUris: S.optional(
-            S.NullOr(__S(328, __c41, 0)).pipe(T.Body("post_logout_redirect_uris")),
+            S.NullOr(__S(164, __c41, 0)).pipe(T.Body("post_logout_redirect_uris")),
           ),
-          redirectUris: S.optional(S.NullOr(__S(328, __c41, 0)).pipe(T.Body("redirect_uris"))),
-          responseTypes: S.optional(S.NullOr(__S(336, __c42, 0)).pipe(T.Body("response_types"))),
-          scopes: S.optional(S.NullOr(__S(328, __c41, 0))),
+          promotedAt: S.optional(S.NullOr(S.String).pipe(T.Body("promoted_at"))),
+          redirectUris: S.optional(S.NullOr(__S(164, __c41, 0)).pipe(T.Body("redirect_uris"))),
+          responseTypes: S.optional(S.NullOr(__S(168, __c42, 0)).pipe(T.Body("response_types"))),
+          scopes: S.optional(S.NullOr(__S(164, __c41, 0))),
           tokenEndpointAuthMethod: S.optional(
             S.NullOr(S.String).pipe(T.Body("token_endpoint_auth_method")),
           ),
           tosUri: S.optional(S.NullOr(S.String).pipe(T.Body("tos_uri"))),
-          clientId: S.String.pipe(T.Body("client_id")),
-          clientUriVerification: S.optional(
-            S.NullOr(__S(337, __c42, 1)).pipe(T.Body("client_uri_verification")),
-          ),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          hasRotatedSecret: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_rotated_secret"))),
-          promotedAt: S.optional(S.NullOr(S.String).pipe(T.Body("promoted_at"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          visibility: S.String,
-          clientSecret: S.optional(
-            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
-          ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOauthClientResponse" });
   }
@@ -2775,7 +3088,7 @@ function __c42(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamOauthClientUriVerification" });
+      ).annotate({ identifier: "OauthClientsCreateResponseClientUriVerification" });
   }
 }
 function __c43(j: number): any {
@@ -2785,7 +3098,7 @@ function __c43(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          scope: __S(354, __c44, 2),
+          scope: __S(178, __c44, 2),
         })
           .pipe(
             T.Http({
@@ -2805,23 +3118,23 @@ function __c44(j: number): any {
         S.Struct({
           key: S.String,
         }),
-      ).annotate({ identifier: "IamCreateResourceGroupScopeScopeObject" });
+      ).annotate({ identifier: "ResourceGroupsCreateRequestScopeObjectsItem" });
     case 1:
-      return S.Array(__S(352, __c44, 0));
+      return S.Array(__S(176, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          objects: __S(353, __c44, 1),
+          objects: __S(177, __c44, 1),
         }),
-      ).annotate({ identifier: "IamCreateScope" });
+      ).annotate({ identifier: "ResourceGroupsCreateRequestScope" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResourceGroupResponseMeta" });
+      ).annotate({ identifier: "ResourceGroupsCreateResponseMeta" });
   }
 }
 function __c45(j: number): any {
@@ -2830,9 +3143,9 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          meta: S.optional(S.NullOr(__S(355, __c44, 3))),
+          scope: __S(178, __c44, 2),
+          meta: S.optional(S.NullOr(__S(179, __c44, 3))),
           name: S.optional(S.NullOr(S.String)),
-          scope: __S(354, __c44, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateResourceGroupResponse" });
   }

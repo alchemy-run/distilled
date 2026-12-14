@@ -106,65 +106,80 @@ export interface GetSmartRoutingRequest {
   /** Specifies the zone associated with the API call. */
   zoneId: string;
 }
-/** Specifies the enablement value of Argo Smart Routing. */
-export type ArgoConfigSettingValue = "on" | "off";
+export type SmartRoutingGetResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSmartRoutingResponse {
-  editable: boolean;
+  /** Specifies the identifier of the Argo Smart Routing setting. */
   id: string;
+  /** Specifies if the setting is editable. */
+  editable: boolean;
+  /** Specifies the enablement value of Argo Smart Routing. */
+  value: SmartRoutingGetResponseValue;
+  /** Specifies the time when the setting was last modified. */
   modifiedOn?: string | null | undefined;
-  value: ArgoConfigSettingValue;
 }
 export interface GetTieredCachingRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Value of the Tiered Cache zone setting. */
-export type CacheSettingsTieredCacheValue = "on" | "off";
+export type TieredCachingGetResponseId = "tiered_caching";
+export type TieredCachingGetResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetTieredCachingResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: TieredCachingGetResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
+  /** Value of the Tiered Cache zone setting. */
+  value: TieredCachingGetResponseValue;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsTieredCacheValue;
 }
+export type SmartRoutingEditRequestValue = "on" | "off";
 export interface PatchSmartRoutingRequest {
   /** Specifies the zone associated with the API call. */
   zoneId: string;
-  value: ArgoConfigSettingValue | (string & {});
+  /** Specifies the enablement value of Argo Smart Routing. */
+  value: SmartRoutingEditRequestValue | (string & {});
 }
+export type SmartRoutingEditResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSmartRoutingResponse {
-  editable: boolean;
+  /** Specifies the identifier of the Argo Smart Routing setting. */
   id: string;
+  /** Specifies if the setting is editable. */
+  editable: boolean;
+  /** Specifies the enablement value of Argo Smart Routing. */
+  value: SmartRoutingEditResponseValue;
+  /** Specifies the time when the setting was last modified. */
   modifiedOn?: string | null | undefined;
-  value: ArgoConfigSettingValue;
 }
-/** Enables or disables Tiered Cache. */
-export type CacheSettingsValue = "on" | "off";
+export type TieredCachingEditRequestValue = "on" | "off";
 export interface PatchTieredCachingRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsValue | (string & {});
+  /** Enables or disables Tiered Cache. */
+  value: TieredCachingEditRequestValue | (string & {});
 }
+export type TieredCachingEditResponseId = "tiered_caching";
+export type TieredCachingEditResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchTieredCachingResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: TieredCachingEditResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
+  /** Value of the Tiered Cache zone setting. */
+  value: TieredCachingEditResponseValue;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsTieredCacheValue;
 }
-export interface SmartRoutingCountZonesEnabledForAccountRequest {
-  /** Identifier of the account. */
-  accountId: string;
-}
-export type SmartRoutingCountZonesEnabledForAccountResponse = number;
-export interface SmartRoutingCountZonesEnabledForUserRequest {}
-export type SmartRoutingCountZonesEnabledForUserResponse = number;
 export type GetSmartRoutingError =
   | InvalidObjectIdentifier
   | NotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Get Argo Smart Routing setting Retrieves the value of Argo Smart Routing enablement setting. */
+/** Retrieves the value of Argo Smart Routing enablement setting. */
 export const getSmartRouting: API.OperationMethod<
   GetSmartRoutingRequest,
   GetSmartRoutingResponse,
@@ -186,7 +201,7 @@ export type GetTieredCachingError =
   | ZoneNotFound
   | Forbidden
   | CloudflareOpError;
-/** Get Tiered Cache Retrieves whether Tiered Cache is enabled for a zone. Tiered Cache reduces origin traffic by serving lower-tier cache misses from upper-tier data centers before requesting content from your origin. */
+/** Retrieves whether Tiered Cache is enabled for a zone. Tiered Cache reduces origin traffic by serving lower-tier cache misses from upper-tier data centers before requesting content from your origin. */
 export const getTieredCaching: API.OperationMethod<
   GetTieredCachingRequest,
   GetTieredCachingResponse,
@@ -208,7 +223,7 @@ export type PatchSmartRoutingError =
   | NotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Patch Argo Smart Routing setting Configures the value of the Argo Smart Routing enablement setting. */
+/** Configures the value of the Argo Smart Routing enablement setting. */
 export const patchSmartRouting: API.OperationMethod<
   PatchSmartRoutingRequest,
   PatchSmartRoutingResponse,
@@ -226,7 +241,7 @@ export const patchSmartRouting: API.OperationMethod<
 }));
 
 export type PatchTieredCachingError = InvalidObjectIdentifier | Forbidden | CloudflareOpError;
-/** Update Tiered Cache Enables or disables Tiered Cache for a zone. Tiered Cache reduces origin traffic by serving lower-tier cache misses from upper-tier data centers before requesting content from your origin. */
+/** Enables or disables Tiered Cache for a zone. Tiered Cache reduces origin traffic by serving lower-tier cache misses from upper-tier data centers before requesting content from your origin. */
 export const patchTieredCaching: API.OperationMethod<
   PatchTieredCachingRequest,
   PatchTieredCachingResponse,
@@ -241,42 +256,6 @@ export const patchTieredCaching: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchTieredCaching",
-}));
-
-export type SmartRoutingCountZonesEnabledForAccountError = CloudflareOpError;
-/** Get count of zones with Argo Smart Routing enabled for account Returns the number of zones that have Argo Smart Routing enabled for the specified account. */
-export const smartRoutingCountZonesEnabledForAccount: API.OperationMethod<
-  SmartRoutingCountZonesEnabledForAccountRequest,
-  SmartRoutingCountZonesEnabledForAccountResponse,
-  SmartRoutingCountZonesEnabledForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c6, 0) as any as S.Schema<SmartRoutingCountZonesEnabledForAccountRequest>,
-  output: __S(14, __c7, 0) as any as S.Schema<SmartRoutingCountZonesEnabledForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SmartRoutingCountZonesEnabledForAccount",
-}));
-
-export type SmartRoutingCountZonesEnabledForUserError = CloudflareOpError;
-/** Get count of zones with Argo Smart Routing enabled for user Returns the number of zones that have Argo Smart Routing enabled for the authenticated user. */
-export const smartRoutingCountZonesEnabledForUser: API.OperationMethod<
-  SmartRoutingCountZonesEnabledForUserRequest,
-  SmartRoutingCountZonesEnabledForUserResponse,
-  SmartRoutingCountZonesEnabledForUserError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c8, 0) as any as S.Schema<SmartRoutingCountZonesEnabledForUserRequest>,
-  output: __S(14, __c7, 0) as any as S.Schema<SmartRoutingCountZonesEnabledForUserResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SmartRoutingCountZonesEnabledForUser",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -297,10 +276,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editable: S.Boolean,
           id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          editable: S.Boolean,
           value: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSmartRoutingResponse" });
   }
@@ -323,8 +302,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          editable: S.Boolean,
           value: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTieredCachingResponse" });
   }
@@ -353,42 +333,6 @@ function __c5(j: number): any {
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/argo/tiered_caching", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchTieredCachingRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/argo/count_zones_enabled",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SmartRoutingCountZonesEnabledForAccountRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Number.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SmartRoutingCountZonesEnabledForAccountResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({})
-          .pipe(T.Http({ method: "GET", uri: "/user/argo/count_zones_enabled", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SmartRoutingCountZonesEnabledForUserRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
