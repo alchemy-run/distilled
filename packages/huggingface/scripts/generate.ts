@@ -57,16 +57,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (access tokens, space secrets, webhook secrets):
-  // Redacted on the way out, `string | Redacted` accepted on the way in (the
+  // Sensitive strings (access tokens, space secrets, webhook secrets): Redacted
+  // both ways: decoded values arrive Redacted, and a caller sends Redacted (the
   // REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The Hub's oneOf/anyOf unions (repo-type variants, SCIM patch ops,
   // nullable alternates) are decoded passthrough: the TS type is the case

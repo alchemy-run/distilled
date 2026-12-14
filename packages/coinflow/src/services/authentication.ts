@@ -53,7 +53,7 @@ export interface GetSessionKeyResponse {
 }
 export interface VerifyTokenRequest {
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface VerifyTokenResponse {}
 export type GetMessageError = CoinflowOpError;

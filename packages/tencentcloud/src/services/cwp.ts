@@ -2968,7 +2968,7 @@ export interface DescribeBaselineWeakPasswordListRequest {
 }
 export interface BaselineWeakPassword {
   PasswordId: number;
-  WeakPassword: string | Redacted.Redacted<string>;
+  WeakPassword: Redacted.Redacted<string>;
   CreateTime?: string | undefined;
   ModifyTime?: string | undefined;
 }

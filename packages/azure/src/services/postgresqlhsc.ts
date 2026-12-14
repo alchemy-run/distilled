@@ -81,7 +81,7 @@ export interface MaintenanceWindow {
 /** Properties of the cluster. */
 export interface ClusterPropertiesInput {
   /** The password of the administrator login. Required for creation. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** The major PostgreSQL version on all cluster servers. */
   postgresqlVersion?: string | undefined;
   /** The Citus extension version on all cluster servers. */
@@ -285,7 +285,7 @@ export interface CreateClusterResponse {
 /** The properties of a cluster role. */
 export interface RolePropertiesInput {
   /** The password of the cluster role. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateRoleRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1106,7 +1106,7 @@ export interface StopClusterResponse {
 /** The properties used to update a cluster. */
 export interface ClusterPropertiesForUpdateInput {
   /** The password of the administrator login. Each cluster is created with pre-defined administrative role called 'citus'. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** The major PostgreSQL version on all cluster servers. */
   postgresqlVersion?: string | undefined;
   /** The Citus extension version on all cluster servers. */

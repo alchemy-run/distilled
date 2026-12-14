@@ -806,7 +806,7 @@ export interface WorkforceIntegrationEncryption {
   /** The possible values are: sharedSecret, unknownFutureValue. */
   protocol?: WorkforceIntegrationEncryptionProtocol | (string & {}) | null | undefined;
   /** Encryption shared secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 export type WorkforceIntegrationSupportedEntities =

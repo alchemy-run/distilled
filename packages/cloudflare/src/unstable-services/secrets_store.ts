@@ -240,7 +240,7 @@ export interface CreateSecretObject {
   /** The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret. */
   scopes?: SecretsStoreScopes | undefined;
   /** The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type CreateSecretRequestBody = Array<CreateSecretObject>;
 export interface CreateSecretRequest {
@@ -363,7 +363,7 @@ export interface EditSecretRequest {
   /** The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret. */
   scopes?: InheritableScopes | null | undefined;
   /** The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface EditSecretResponse {
   /** Freeform text describing the secret. */

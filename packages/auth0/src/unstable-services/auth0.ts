@@ -398,7 +398,7 @@ export interface ActionModuleSecretRequest {
   /** The name of the secret. */
   name: string;
   /** The value of the secret. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** The secrets to associate with the action module. */
 export type CreateActionModuleRequestSecretsList = Array<ActionModuleSecretRequest>;
@@ -848,7 +848,7 @@ export interface DatadogMetricStreamConfiguration {
   /** Datadog site. */
   site: string;
   /** Datadog API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 export interface DatadogMetricStreamDestination {
   type: DatadogDestinationTypeEnum;
@@ -882,7 +882,7 @@ export interface OtlpMetricStreamConfiguration {
   /** OTLP endpoint URL. */
   endpoint: string;
   /** OTLP API key. For AUTH_TYPE_BASIC, use "username:password" format. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   protocol?: OtlpProtocolEnum | (string & {}) | undefined;
   auth_type?: OtlpAuthTypeEnum | (string & {}) | undefined;
   /** HTTP header name for authentication (only for auth_type=api_key). Examples: "api-key" (New Relic), "dd-api-key" (Datadog), "X-SF-Token" (Splunk). */
@@ -910,7 +910,7 @@ export interface CloudWatchMetricStreamConfiguration {
   /** AWS commercial region for the CloudWatch endpoint (e.g., "us-east-1"). GovCloud, China and ISO regions are not supported. */
   region: string;
   /** CloudWatch API key (bearer token) for an IAM user with cloudwatch:PutMetricData and cloudwatch:CallWithBearerToken. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 export interface CloudWatchMetricStreamDestination {
   type: CloudWatchDestinationTypeEnum;
@@ -1219,7 +1219,7 @@ export interface OrganizationTemplate {
 export interface PortalClientSecretPostRequest {
   token_endpoint_auth_method: unknown;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface SidebarComponentAuth0ExternalLinkConfig {
   /** Text shown for the link. */

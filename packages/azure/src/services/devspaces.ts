@@ -39,7 +39,7 @@ export interface ControllerPropertiesInput {
   /** Resource ID of the target container host */
   targetContainerHostResourceId: string;
   /** Credentials of the target container host (base64). */
-  targetContainerHostCredentialsBase64: string | Redacted.Redacted<string>;
+  targetContainerHostCredentialsBase64: Redacted.Redacted<string>;
 }
 /** The name of the SKU for Azure Dev Spaces Controller. */
 export type SkuName = "S1";
@@ -253,7 +253,7 @@ export interface ResourceProviderOperationList {
 export type UpdateControllerRequestTagsMap = { [key: string]: string | undefined };
 export interface ControllerUpdateParametersProperties {
   /** Credentials of the target container host (base64). */
-  targetContainerHostCredentialsBase64?: string | Redacted.Redacted<string> | undefined;
+  targetContainerHostCredentialsBase64?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateControllerRequest {
   /** Azure subscription ID. */

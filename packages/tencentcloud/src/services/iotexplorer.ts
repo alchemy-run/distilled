@@ -843,7 +843,7 @@ export interface SeeCallbackCKafkaConfig {
 export interface CreateTWeSeeCallbackRequest {
   Type: string;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   CallbackCKafka?: SeeCallbackCKafkaConfig | undefined;
   ProductId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1035,7 +1035,7 @@ export interface TalkLLMConfig {
   Timeout?: number | undefined;
   BaseUrl?: string | undefined;
   Model?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ExtraBody?: string | undefined;
   ADP?: ADPConfig | undefined;
 }
@@ -1071,7 +1071,7 @@ export interface TalkWebhookAuth {
   Type: string;
   SignKey?: string | undefined;
   Headers?: string | undefined;
-  BearerToken?: string | Redacted.Redacted<string> | undefined;
+  BearerToken?: Redacted.Redacted<string> | undefined;
 }
 export interface TalkWebhookTool {
   Name: string;
@@ -3754,13 +3754,13 @@ export interface ModifyApplicationRequest {
   Description?: string | undefined;
   Products?: string | undefined;
   PushSecretID?: string | undefined;
-  PushSecretKey?: string | Redacted.Redacted<string> | undefined;
+  PushSecretKey?: Redacted.Redacted<string> | undefined;
   PushEnvironment?: string | undefined;
   TPNSiOSAccessID?: string | undefined;
-  TPNSiOSSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TPNSiOSSecretKey?: Redacted.Redacted<string> | undefined;
   TPNSiOSPushEnvironment?: string | undefined;
   TPNSAndroidAccessID?: string | undefined;
-  TPNSAndroidSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TPNSAndroidSecretKey?: Redacted.Redacted<string> | undefined;
   TPNSiOSRegion?: string | undefined;
   TPNSAndroidRegion?: string | undefined;
   TurnKeySwitch?: number | undefined;
@@ -3826,7 +3826,7 @@ export interface ModifyCloudStorageAIServiceCallbackRequest {
   ProductId: string;
   Type: string;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3985,7 +3985,7 @@ export interface ModifyTWeSeeCallbackRequest {
   CallbackId: string;
   Type: string;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   CallbackCKafka?: SeeCallbackCKafkaConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

@@ -582,7 +582,7 @@ export interface CreateIosInstanceRequestSpecInitialAssetsItem {
   url?: string | undefined;
   assetName?: string | undefined;
   assetId?: string | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   launchMode?: CreateIosInstanceRequestSpecInitialAssetsItemLaunchMode | (string & {}) | undefined;
 }
 export type CreateIosInstanceRequestSpecInitialAssetsList =

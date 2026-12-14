@@ -4208,7 +4208,7 @@ export interface TypesAnalysisShingleTokenFilter {
   version?: string | undefined;
   type: TypesAnalysisShingleTokenFilterType;
   /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
-  filler_token?: string | Redacted.Redacted<string> | undefined;
+  filler_token?: Redacted.Redacted<string> | undefined;
   /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
   max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
   /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
@@ -23831,7 +23831,7 @@ export interface InferenceTypesAi21ServiceSettings {
   /** The name of the model to use for the inference task. Refer to the AI21 models documentation for the list of supported models and versions. Service has been tested and confirmed to be working for `completion` and `chat_completion` tasks with the following models: * `jamba-mini` * `jamba-large` */
   model_id: string;
   /** A valid API key for accessing AI21 API. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** This setting helps to minimize the number of rate limit errors returned from the AI21 API. By default, the `ai21` service sets the number of requests allowed per minute to 200. Please refer to AI21 documentation for more details. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
 }
@@ -23870,7 +23870,7 @@ export type InferencePutAlibabacloudRequestTaskType =
 export type InferenceTypesAlibabaCloudServiceType = "alibabacloud-ai-search";
 export interface InferenceTypesAlibabaCloudServiceSettings {
   /** A valid API key for the AlibabaCloud AI Search API. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the host address used for the inference task. You can find the host address in the API keys section of the documentation. */
   host: string;
   /** This setting helps to minimize the number of rate limit errors returned from AlibabaCloud AI Search. By default, the `alibabacloud-ai-search` service sets the number of requests allowed per minute to `1000`. */
@@ -23938,7 +23938,7 @@ export interface InferenceTypesAmazonBedrockServiceSettings {
   /** This setting helps to minimize the number of rate limit errors returned from Amazon Bedrock. By default, the `amazonbedrock` service sets the number of requests allowed per minute to 240. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
   /** A valid AWS secret key that is paired with the `access_key`. For informationg about creating and managing access and secret keys, refer to the AWS documentation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface InferenceTypesAmazonBedrockTaskSettings {
   /** For `chat_completion` and `completion` tasks, it sets the maximum number for the output tokens to be generated. */
@@ -24004,7 +24004,7 @@ export interface InferenceTypesAmazonSageMakerServiceSettings {
   /** The region that your endpoint or Amazon Resource Name (ARN) is deployed in. The list of available regions per model can be found in the Amazon SageMaker documentation. */
   region: string;
   /** A valid AWS secret key that is paired with the `access_key`. For information about creating and managing access and secret keys, refer to the AWS documentation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
   /** Required when `api` is `elastic` and task type is `text_embedding`. The similarity measure used when invoking the `text_embedding` task type. */
   similarity?: InferenceTypesAmazonSageMakerSimilarity | (string & {}) | undefined;
   /** Required when `api` is `elastic` and task type is `text_embedding`. The data type returned by the text embedding model. This value is used when parsing the response back to Elasticsearch data structures. */
@@ -24072,7 +24072,7 @@ export type InferencePutAnthropicRequestTaskType = "completion" | "chat_completi
 export type InferenceTypesAnthropicServiceType = "anthropic";
 export interface InferenceTypesAnthropicServiceSettings {
   /** A valid API key for the Anthropic API. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Anthropic documentation for the list of supported models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Anthropic. By default, the `anthropic` service sets the number of requests allowed per minute to 50. */
@@ -24121,7 +24121,7 @@ export type InferencePutAzureaistudioRequestTaskType = "completion" | "rerank" |
 export type InferenceTypesAzureAiStudioServiceType = "azureaistudio";
 export interface InferenceTypesAzureAiStudioServiceSettings {
   /** A valid API key of your Azure AI Studio model deployment. This key can be found on the overview page for your deployment in the management section of your Azure AI Studio account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The type of endpoint that is available for deployment through Azure AI Studio: `token` or `realtime`. The `token` endpoint type is for "pay as you go" endpoints that are billed per token. The `realtime` endpoint type is for "real-time" endpoints that are billed per hour of usage. */
   endpoint_type: string;
   /** The target URL of your Azure AI Studio model deployment. This can be found on the overview page for your deployment in the management section of your Azure AI Studio account. */
@@ -24187,13 +24187,13 @@ export type InferenceTypesAzureOpenAIServiceType = "azureopenai";
 export type InferenceTypesAzureOpenAIServiceSettingsScopesList = Array<string>;
 export interface InferenceTypesAzureOpenAIServiceSettings {
   /** A valid API key for your Azure OpenAI account. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The Azure API version ID to use. It is recommended to use the latest supported non-preview version. */
   api_version: string;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application ID that's assigned to your app. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `tenant_id`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
   client_id?: string | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application secret that you created in the Microsoft app registration portal for your app. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `tenant_id`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The deployment name of your deployed models. Your Azure OpenAI deployments can be found though the Azure OpenAI Studio portal that is linked to your subscription. */
   deployment_id: string;
   /** A valid Microsoft Entra token. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
@@ -24252,7 +24252,7 @@ export type InferenceTypesCohereEmbeddingType = "binary" | "bit" | "byte" | "flo
 export type InferenceTypesCohereSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesCohereServiceSettings {
   /** A valid API key for your Cohere account. You can find or create your Cohere API keys on the Cohere API key settings page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** For a `text_embedding` task, the types of embeddings you want to get back. Use `binary` for binary embeddings, which are encoded as bytes with signed int8 precision. Use `bit` for binary embeddings, which are encoded as bytes with signed int8 precision (this is a synonym of `binary`). Use `byte` for signed int8 embeddings (this is a synonym of `int8`). Use `float` for the default float embeddings. Use `int8` for signed int8 embeddings. */
   embedding_type?: InferenceTypesCohereEmbeddingType | (string & {}) | undefined;
   /** For a `completion`, `rerank`, or `text_embedding` task, the name of the model to use for the inference task. * For the available `completion` models, refer to the [Cohere command docs](https://docs.cohere.com/docs/models#command). * For the available `rerank` models, refer to the [Cohere rerank docs](https://docs.cohere.com/reference/rerank-1). * For the available `text_embedding` models, refer to [Cohere embed docs](https://docs.cohere.com/reference/embed). */
@@ -24309,7 +24309,7 @@ export type InferencePutContextualaiRequestTaskType = "rerank";
 export type InferenceTypesContextualAIServiceType = "contextualai";
 export interface InferenceTypesContextualAIServiceSettings {
   /** A valid API key for your Contexutual AI account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Contextual AI documentation for the list of available rerank models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Contextual AI. The `contextualai` service sets a default number of requests allowed per minute depending on the task type. For `rerank`, it is set to `1000`. */
@@ -24442,7 +24442,7 @@ export type InferencePutDeepseekRequestTaskType = "completion" | "chat_completio
 export type InferenceTypesDeepSeekServiceType = "deepseek";
 export interface InferenceTypesDeepSeekServiceSettings {
   /** A valid API key for your DeepSeek account. You can find or create your DeepSeek API keys on the DeepSeek API key page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** For a `completion` or `chat_completion` task, the name of the model to use for the inference task. For the available `completion` and `chat_completion` models, refer to the [DeepSeek Models & Pricing docs](https://api-docs.deepseek.com/quick_start/pricing). */
   model_id: string;
   /** The URL endpoint to use for the requests. Defaults to `https://api.deepseek.com/chat/completions`. */
@@ -24547,7 +24547,7 @@ export type InferenceTypesFireworksAIServiceType = "fireworksai";
 export type InferenceTypesFireworksAISimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesFireworksAIServiceSettings {
   /** A valid API key for your Fireworks AI account. You can find or create your API keys in the Fireworks AI dashboard. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Fireworks AI documentation for the list of available models for chat completion, completion, and text embedding. For text embedding, supported models include the Qwen3 embedding family (e.g. `fireworks/qwen3-embedding-8b`) and other models in the Fireworks model library. */
   model_id: string;
   /** The URL endpoint to use for the requests. If not provided, the default Fireworks AI API endpoint is used. */
@@ -24602,7 +24602,7 @@ export type InferencePutGoogleaistudioRequestTaskType = "completion" | "text_emb
 export type InferenceTypesGoogleAiServiceType = "googleaistudio";
 export interface InferenceTypesGoogleAiStudioServiceSettings {
   /** A valid API key of your Google Gemini account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Google documentation for the list of supported models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Google AI Studio. By default, the `googleaistudio` service sets the number of requests allowed per minute to 360. */
@@ -24727,7 +24727,7 @@ export interface InferenceTypesGroqServiceSettings {
   /** The name of the model to use for the inference task. Refer to the Groq model documentation for the list of supported models and versions. Service has been tested and confirmed to be working for `completion` and `chat_completion` tasks with the following models: * `llama-3.3-70b-versatile` */
   model_id: string;
   /** A valid API key for accessing Groq API. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** This setting helps to minimize the number of rate limit errors returned from the Groq API. By default, the `groq` service sets the number of requests allowed per minute to 1000. Refer to Groq documentation for more details. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
 }
@@ -24766,7 +24766,7 @@ export type InferencePutHuggingFaceRequestTaskType =
 export type InferenceTypesHuggingFaceServiceType = "hugging_face";
 export interface InferenceTypesHuggingFaceServiceSettings {
   /** A valid access token for your HuggingFace account. You can create or find your access tokens on the HuggingFace settings page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** This setting helps to minimize the number of rate limit errors returned from Hugging Face. By default, the `hugging_face` service sets the number of requests allowed per minute to 3000 for all supported tasks. Hugging Face does not publish a universal rate limit -- actual limits may vary. It is recommended to adjust this value based on the capacity and limits of your specific deployment environment. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
   /** The URL endpoint to use for the requests. For `completion` and `chat_completion` tasks, the deployed model must be compatible with the Hugging Face Chat Completion interface (see the linked external documentation for details). The endpoint URL for the request must include `/v1/chat/completions`. If the model supports the OpenAI Chat Completion schema, a toggle should appear in the interface. Enabling this toggle doesn't change any model behavior, it reveals the full endpoint URL needed (which should include `/v1/chat/completions`) when configuring the inference endpoint in Elasticsearch. If the model doesn't support this schema, the toggle may not be shown. */
@@ -24821,7 +24821,7 @@ export type InferenceTypesJinaAISimilarityType = "cosine" | "dot_product" | "l2_
 export type InferenceTypesJinaAIElementType = "binary" | "bit" | "float";
 export interface InferenceTypesJinaAIServiceSettings {
   /** A valid API key of your JinaAI account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from JinaAI. By default, the `jinaai` service sets the number of requests allowed per minute to 2000 for all task types. */
@@ -24932,7 +24932,7 @@ export type InferencePutMistralRequestTaskType =
 export type InferenceTypesMistralServiceType = "mistral";
 export interface InferenceTypesMistralServiceSettings {
   /** A valid API key of your Mistral account. You can find your Mistral API keys or you can create a new one on the API Keys page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The maximum number of tokens per input before chunking occurs. */
   max_input_tokens?: number | undefined;
   /** The name of the model to use for the inference task. Refer to the Mistral models documentation for the list of available models. */
@@ -24978,7 +24978,7 @@ export type InferenceTypesNvidiaServiceType = "nvidia";
 export type InferenceTypesNvidiaSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesNvidiaServiceSettings {
   /** A valid API key for your Nvidia endpoint. Can be found in `API Keys` section of Nvidia account settings. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The URL of the Nvidia model endpoint. If not provided, the default endpoint URL is used depending on the task type: * For `text_embedding` task - `https://integrate.api.nvidia.com/v1/embeddings`. * For `completion` and `chat_completion` tasks - `https://integrate.api.nvidia.com/v1/chat/completions`. * For `rerank` task - `https://ai.api.nvidia.com/v1/retrieval/nvidia/reranking`. */
   url?: string | undefined;
   /** The name of the model to use for the inference task. Refer to the model's documentation for the name if needed. Service has been tested and confirmed to be working with the following models: * For `text_embedding` task - `nvidia/llama-3.2-nv-embedqa-1b-v2`. * For `completion` and `chat_completion` tasks - `microsoft/phi-3-mini-128k-instruct`. * For `rerank` task - `nv-rerank-qa-mistral-4b:1`. Service doesn't support `text_embedding` task `baai/bge-m3` and `nvidia/nvclip` models due to them not recognizing the `input_type` parameter. */
@@ -25043,11 +25043,11 @@ export type InferenceTypesOpenAIServiceSettingsScopesList = Array<string>;
 export type InferenceTypesOpenAISimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesOpenAIServiceSettings {
   /** A valid API key of your OpenAI account. You can find your OpenAI API keys in your OpenAI account under the API keys section. IMPORTANT: You must specify either `api_key` or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application ID that's assigned to your app. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
   client_id?: string | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application secret that you created for your app. IMPORTANT: You must specify either `api_key` or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** For a `text_embedding` or `embedding` task, the number of dimensions the resulting output embeddings should have. It is supported only in `text-embedding-3` and later models. If it is not set, the OpenAI defined default for the model is used. */
   dimensions?: number | undefined;
   /** The name of the model to use for the inference task. Refer to the OpenAI documentation for the list of available text embedding models. */
@@ -25117,7 +25117,7 @@ export type InferenceTypesOpenShiftAiServiceType = "openshift_ai";
 export type InferenceTypesOpenShiftAiSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesOpenShiftAiServiceSettings {
   /** A valid API key for your OpenShift AI endpoint. Can be found in `Token authentication` section of model related information. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The URL of the OpenShift AI hosted model endpoint. */
   url: string;
   /** The name of the model to use for the inference task. Refer to the hosted model's documentation for the name if needed. Service has been tested and confirmed to be working with the following models: * For `text_embedding` task - `gritlm-7b`. * For `completion` and `chat_completion` tasks - `llama-31-8b-instruct`. * For `rerank` task - `bge-reranker-v2-m3`. */
@@ -25237,7 +25237,7 @@ export type InferencePutWatsonxRequestTaskType =
 export type InferenceTypesWatsonxServiceType = "watsonxai";
 export interface InferenceTypesWatsonxServiceSettings {
   /** A valid API key of your Watsonx account. You can find your Watsonx API keys or you can create a new one on the API keys page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A version parameter that takes a version date in the format of `YYYY-MM-DD`. For the active version data parameters, refer to the Wastonx documentation. */
   api_version: string;
   /** The name of the model to use for the inference task. Refer to the IBM Embedding Models section in the Watsonx documentation for the list of available text embedding models. Refer to the IBM library - Foundation models in Watsonx.ai. */
@@ -27356,9 +27356,9 @@ export interface ListReindexResponse {
 }
 export interface LogoutSecurityOidcRequest {
   /** The access token to be invalidated. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token to be invalidated. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogoutSecurityOidcResponse {
   /** A URI that points to the end session endpoint of the OpenID Connect Provider with all the parameters of the logout request as HTTP GET parameters. */
@@ -27366,9 +27366,9 @@ export interface LogoutSecurityOidcResponse {
 }
 export interface LogoutSecuritySamlRequest {
   /** The access token that was returned as a response to calling the SAML authenticate API. Alternatively, the most recent token that was received after refreshing the original one by using a `refresh_token`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token that was returned as a response to calling the SAML authenticate API. Alternatively, the most recent refresh token that was received after refreshing the original access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogoutSecuritySamlResponse {
   /** A URL that contains a SAML logout request as a parameter. You can use this URL to be redirected back to the SAML IdP and to initiate Single Logout. */
@@ -30306,7 +30306,7 @@ export interface MlTypesZeroShotClassificationInferenceOptions {
 /** Fill mask inference options */
 export interface MlTypesFillMaskInferenceOptions {
   /** The string/token which will be removed from incoming documents and replaced with the inference prediction(s). In a response, this field contains the mask token for the specified model/tokenizer. Each model and tokenizer has a predefined mask token which cannot be changed. Thus, it is recommended not to set this value in requests. However, if this field is present in a request, its value must match the predefined value for that model/tokenizer, otherwise the request will fail. */
-  mask_token?: string | Redacted.Redacted<string> | undefined;
+  mask_token?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of top class predictions to return. Defaults to 0. */
   num_top_classes?: number | undefined;
   /** The tokenization options to update when inferring */
@@ -32948,7 +32948,7 @@ export interface NodesReloadSecureSettingsRequest {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** The password for the Elasticsearch keystore. */
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 /** The names of the secure settings that were reloaded. */
 export type NodesTypesNodeReloadResultSecureSettingNamesList = Array<string>;
@@ -32979,7 +32979,7 @@ export interface NodesReloadSecureSettings1Request {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** The password for the Elasticsearch keystore. */
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 export type NodesReloadSecureSettings1ResponseNodesMap = {
   [key: string]: NodesTypesNodeReloadResult | undefined;
@@ -34586,9 +34586,9 @@ export interface GlobalReindexRemoteSource {
   /** The username to use for authentication with the remote host (required when using basic auth). */
   username?: string | undefined;
   /** The password to use for authentication with the remote host (required when using basic auth). */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The API key to use for authentication with the remote host (as an alternative to basic auth when the remote cluster is in Elastic Cloud). (It is not permitted to set this and also to set an `Authorization` header via `headers`.) */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The remote socket read timeout. */
   socket_timeout?: TypesDuration | undefined;
 }
@@ -36183,11 +36183,11 @@ export interface SearchTemplate3Response {
 export type SecurityTypesGrantType = "password" | "access_token";
 export interface SecurityActivateUserProfileRequest {
   /** The user's Elasticsearch access token or JWT. Both `access` and `id` JWT token types are supported and they depend on the underlying JWT realm configuration. If you specify the `access_token` grant type, this parameter is required. It is not valid with other grant types. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of grant. */
   grant_type: SecurityTypesGrantType | (string & {});
   /** The user's password. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The username that identifies the user. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
   username?: string | undefined;
 }
@@ -36595,9 +36595,9 @@ export interface SecurityChangePasswordRequest {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePasswordResponse = unknown;
 export interface SecurityChangePassword1Request {
@@ -36606,27 +36606,27 @@ export interface SecurityChangePassword1Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword1Response = unknown;
 export interface SecurityChangePassword2Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword2Response = unknown;
 export interface SecurityChangePassword3Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword3Response = unknown;
 export interface SecurityClearApiKeyCacheRequest {
@@ -37520,13 +37520,13 @@ export interface SecurityGetTokenRequest {
   /** The scope of the token. Currently tokens are only issued for a scope of FULL regardless of the value sent with the request. */
   scope?: string | undefined;
   /** The user's password. If you specify the `password` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The base64 encoded kerberos ticket. If you specify the `_kerberos` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
   kerberos_ticket?: string | undefined;
   /** The string that was returned when you created the token, which enables you to extend its life. If you specify the `refresh_token` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The service account token of a user-managed service account, as returned by the create service account token API. If you specify the `_user_managed_service_account` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  service_account_token?: string | Redacted.Redacted<string> | undefined;
+  service_account_token?: Redacted.Redacted<string> | undefined;
   /** The username that identifies the user. If you specify the `password` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
   username?: string | undefined;
 }
@@ -37725,15 +37725,15 @@ export interface SecurityGrantApiKeyRequest {
   /** The type of grant. Supported grant types are: `access_token`, `password`, and `_user_managed_service_account`. */
   grant_type: SecurityGrantApiKeyApiKeyGrantType | (string & {});
   /** The user's access token. If you specify the `access_token` grant type, this parameter is required. It is not valid with other grant types. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The client authentication for a JWT that requires it, which is what is normally sent in the `ES-Client-Authentication` request header. It is valid only with the `access_token` grant type, when the access token is a JWT. */
   client_authentication?: SecurityGrantApiKeyGrantApiKeyClientAuthentication | undefined;
   /** The service account token of a user-managed service account, as returned by the create service account token API. If you specify the `_user_managed_service_account` grant type, this parameter is required. It is not valid with other grant types. */
-  service_account_token?: string | Redacted.Redacted<string> | undefined;
+  service_account_token?: Redacted.Redacted<string> | undefined;
   /** The user name that identifies the user. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
   username?: string | undefined;
   /** The user's password. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The name of the user to be impersonated. It is not valid with the `_user_managed_service_account` grant type. */
   run_as?: string | undefined;
 }
@@ -37955,9 +37955,9 @@ export interface SecurityInvalidateApiKeyResponse {
 }
 export interface SecurityInvalidateTokenRequest {
   /** An access token. This parameter cannot be used if any of `refresh_token`, `realm_name`, or `username` are used. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A refresh token. This parameter cannot be used if any of `refresh_token`, `realm_name`, or `username` are used. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The name of an authentication realm. This parameter cannot be used with either `refresh_token` or `token`. */
   realm_name?: string | undefined;
   /** The username of a user. This parameter cannot be used with either `refresh_token` or `token`. */
@@ -38191,9 +38191,9 @@ export interface SecurityPutUserRequest {
   /** Arbitrary metadata that you want to associate with the user. */
   metadata?: TypesMetadata | undefined;
   /** The user's password. Passwords must be at least 6 characters long. When adding a user, one of `password` or `password_hash` is required. When updating an existing user, the password is optional, so that other fields on the user (such as their roles) may be updated without modifying the user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting in the user cache and password hash algorithm documentation. Using this parameter allows the client to pre-hash the password for performance and/or confidentiality reasons. The `password` parameter and the `password_hash` parameter cannot be used in the same request. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** A set of roles the user has. The roles determine the user's access permissions. To create a user without any roles, specify an empty list (`[]`). */
   roles?: SecurityPutUserRequestRolesList | undefined;
   /** Specifies whether the user is enabled. */
@@ -38217,9 +38217,9 @@ export interface SecurityPutUser1Request {
   /** Arbitrary metadata that you want to associate with the user. */
   metadata?: TypesMetadata | undefined;
   /** The user's password. Passwords must be at least 6 characters long. When adding a user, one of `password` or `password_hash` is required. When updating an existing user, the password is optional, so that other fields on the user (such as their roles) may be updated without modifying the user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting in the user cache and password hash algorithm documentation. Using this parameter allows the client to pre-hash the password for performance and/or confidentiality reasons. The `password` parameter and the `password_hash` parameter cannot be used in the same request. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** A set of roles the user has. The roles determine the user's access permissions. To create a user without any roles, specify an empty list (`[]`). */
   roles?: SecurityPutUser1RequestRolesList | undefined;
   /** Specifies whether the user is enabled. */
@@ -41269,7 +41269,7 @@ export type WatcherTypesEmailActionReplyTo = string | WatcherTypesEmailActionRep
 export type WatcherTypesEmailActionToCase1List = Array<string>;
 export type WatcherTypesEmailActionTo = string | WatcherTypesEmailActionToCase1List;
 export interface WatcherTypesHttpInputBasicAuthentication {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export interface WatcherTypesHttpInputAuthentication {

@@ -92,7 +92,7 @@ export interface CustomPromConfig {
   IsPublicAddr?: boolean | null | undefined;
   VpcId?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface PrometheusConfig {
   VpcId?: string | undefined;

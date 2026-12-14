@@ -477,7 +477,7 @@ export interface CreateInstanceRequestExperimentalFeaturesPrometheusMetricsSink 
   url?: string | undefined;
   bearerTokenSecretRef?: string | undefined;
   basicAuthUsername?: string | undefined;
-  basicAuthPasswordSecretRef?: string | Redacted.Redacted<string> | undefined;
+  basicAuthPasswordSecretRef?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateInstanceRequestExperimentalFeatures {
   /** A list of private features used to enable experimental behavior in a instance. For more details chat with the Namespace team. */
@@ -542,7 +542,7 @@ export interface HttpCallbackEndpoint {
 }
 export interface AdditionalRegistryAuthenticatorBasic {
   username?: string | undefined;
-  passwordSecretRef?: string | Redacted.Redacted<string> | undefined;
+  passwordSecretRef?: Redacted.Redacted<string> | undefined;
 }
 export interface AdditionalRegistryAuthenticatorOpenIDFederation {
   /** Required. */
@@ -753,7 +753,7 @@ export interface InstanceExtendedMetadataSshMetadata {
   /** The proxy endpoint to connect to for SSH access. */
   sshProxyEndpoint: string;
   /** A short-lived private key that can be used for SSH authentication. Access is restricted to this specific instance. */
-  sshPrivateKey: Redacted.Redacted<string>;
+  sshPrivateKey: string;
 }
 export interface InstanceExtendedMetadataKubernetesInstanceMetadata {
   /** The Kubernetes API server endpoint address. */
@@ -763,7 +763,7 @@ export interface InstanceExtendedMetadataKubernetesInstanceMetadata {
   /** PEM-encoded client certificate for authenticating to the API server. */
   clientCertificateData: string;
   /** PEM-encoded client key for authenticating to the API server. */
-  clientKeyData: Redacted.Redacted<string>;
+  clientKeyData: string;
   /** The Kubernetes distribution running in the instance, e.g. "k3s". */
   kubernetesDistribution: string;
 }
@@ -1027,7 +1027,7 @@ export interface GetSSHConfigRequest {
 export type BlobList = Array<string>;
 export interface GetSSHConfigResponse {
   /** If set, this private key can be used to establish an SSH session to the instance. Any private key returned here has limited access rights, restricted to a single instance. */
-  sshPrivateKey: Redacted.Redacted<string>;
+  sshPrivateKey: string;
   /** Which username to use when establishing an SSH session. E.g. You can start a session from a terminal using `ssh <username>@<endpoint>`. */
   username: string;
   /** This SSH endpoint can be used to establish an SSH session with the instance. Make sure to also configure the corresponding username. */

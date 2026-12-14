@@ -558,7 +558,7 @@ export interface UninstallAppRequest {
   /** Issued when you created your application. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface UninstallAppResponse {
   /** Always `true` (a failed call raises a typed error instead). */

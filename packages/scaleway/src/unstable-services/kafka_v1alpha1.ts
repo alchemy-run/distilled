@@ -75,7 +75,7 @@ export interface CreateClusterRequest {
   /** Username for the kafka user. */
   user_name?: string | null | undefined;
   /** Password for the kafka user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** MultiAZ tell the cluster is deployed on multiple availability zones in the region. Precisely one of multi_az, mono_az can be set. */
   multi_az?: unknown | null | undefined;
   /** MonoAZ details. Precisely one of multi_az, mono_az can be set. */
@@ -441,7 +441,7 @@ export interface UpdateUserRequest {
   /** Username of the Kafka cluster user. */
   username: string;
   /** New password for the Kafka cluster user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type CreateClusterError = ScalewayOpError;
 /** Create a Kafka cluster Create a new Kafka cluster. */

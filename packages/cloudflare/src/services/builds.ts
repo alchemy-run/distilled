@@ -287,7 +287,7 @@ export interface CreateTokenRequest {
   /** Account identifier. */
   accountId: string;
   buildTokenName: string;
-  buildTokenSecret: string | Redacted.Redacted<string>;
+  buildTokenSecret: Redacted.Redacted<string>;
   cloudflareTokenId: string;
 }
 export interface CreateTokenResponse {

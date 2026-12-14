@@ -3524,7 +3524,7 @@ export interface CreatePlaidProcessorTokenRequest {
   /** The owner type of the bank account */
   owner_type: CreatePlaidProcessorTokenRequestOwnerType | (string & {});
   /** The Plaid processor token */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
 }
 export interface CreateProvisionRequestCompanyAddressesItem {
   city?: string | undefined;
@@ -8985,12 +8985,12 @@ export interface OauthAccessTokenRequestBodyCase0 {
   /** Your client ID */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set system_access to create a system access token, refresh_token to refresh an existing token */
   grant_type: OauthAccessTokenRequestBodyCase0GrantType;
   /** The redirect URI you set up via the Developer Portal */
   redirect_uri?: string | undefined;
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 /** Set system_access to create a system access token, refresh_token to refresh an existing token */
 export type OauthAccessTokenRequestBodyCase1GrantType = "system_access";
@@ -8998,7 +8998,7 @@ export interface OauthAccessTokenRequestBodyCase1 {
   /** Your client ID */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set system_access to create a system access token, refresh_token to refresh an existing token */
   grant_type: OauthAccessTokenRequestBodyCase1GrantType;
 }
@@ -11228,7 +11228,7 @@ export interface PutV1VerifyWebhookSubscriptionUuidRequest {
   /** The webhook subscription UUID. */
   webhook_subscription_uuid: string;
   /** The verification token received at the webhook subscription URL. */
-  verification_token: string | Redacted.Redacted<string>;
+  verification_token: Redacted.Redacted<string>;
 }
 export type PutWebhookSubscriptionUuidRequestSubscriptionTypesItem =
   | "BankAccount"
@@ -11289,9 +11289,9 @@ export interface RevokeAccessTokenRequest {
   /** Your client id */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The access token that will be revoked. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeAccessTokenResponse {}
 /** Payment method for the employee */

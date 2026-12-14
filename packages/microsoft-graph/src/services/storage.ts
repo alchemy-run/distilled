@@ -794,7 +794,7 @@ export interface SharePointMigrationContainerInfo {
   /** A valid URL with a SAS token for accessing the Azure blob storage container that contains the file content. Read-only. */
   dataContainerUri?: string | undefined;
   /** Provides the AES-256-CBC encryption key if files stored in Azure blob containers are encrypted. The key is Base64-encoded. Read-only. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** A valid URL with a SAS token for accessing the Azure blob storage container that contains the file metadata. Read-only. */
   metadataContainerUri?: string | undefined;
   odataType?: string | undefined;

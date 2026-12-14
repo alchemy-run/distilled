@@ -1976,7 +1976,7 @@ export interface GoogleCloudAiplatformV1beta1ApiAuthApiKeyConfig {
   /** Required. The SecretManager secret version resource name storing API key. e.g. projects/{project}/secrets/{secret}/versions/{version} */
   apiKeySecretVersion?: string | undefined;
   /** The API key string. Either this or `api_key_secret_version` must be set. */
-  apiKeyString?: string | Redacted.Redacted<string> | undefined;
+  apiKeyString?: Redacted.Redacted<string> | undefined;
 }
 /** The generic reusable api auth config. Deprecated. Please use AuthConfig (google/cloud/aiplatform/master/auth.proto) instead. */
 export interface GoogleCloudAiplatformV1beta1ApiAuth {
@@ -1994,7 +1994,7 @@ export type GoogleCloudAiplatformV1beta1AuthConfigAuthTypeEnum =
 /** Config for user oauth. */
 export interface GoogleCloudAiplatformV1beta1AuthConfigOauthConfig {
   /** Access token for extension endpoint. Only used to propagate token from [[ExecuteExtensionRequest.runtime_auth_config]] at request time. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The service account used to generate access tokens for executing the Extension. - If the service account is specified, the `iam.serviceAccounts.getAccessToken` permission should be granted to Vertex AI Extension Service Agent (https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the provided service account. */
   serviceAccount?: string | undefined;
 }
@@ -2013,7 +2013,7 @@ export type GoogleCloudAiplatformV1beta1AuthConfigApiKeyConfigHttpElementLocatio
 /** Config for authentication with API key. */
 export interface GoogleCloudAiplatformV1beta1AuthConfigApiKeyConfig {
   /** Optional. The API key to be used in the request directly. */
-  apiKeyString?: string | Redacted.Redacted<string> | undefined;
+  apiKeyString?: Redacted.Redacted<string> | undefined;
   /** Optional. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secrete}/versions/{version}` - If both `api_key_secret` and `api_key_string` are specified, this field takes precedence over `api_key_string`. - If specified, the `secretmanager.versions.access` permission should be granted to Vertex AI Extension Service Agent (https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the specified resource. */
   apiKeySecret?: string | undefined;
   /** Optional. The parameter name of the API key. E.g. If the API request is "https://example.com/act?api_key=", "api_key" would be the parameter name. */
@@ -2032,7 +2032,7 @@ export interface GoogleCloudAiplatformV1beta1AuthConfigHttpBasicAuthConfig {
 /** Config for user OIDC auth. */
 export interface GoogleCloudAiplatformV1beta1AuthConfigOidcConfig {
   /** OpenID Connect formatted ID token for extension endpoint. Only used to propagate token from [[ExecuteExtensionRequest.runtime_auth_config]] at request time. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The service account used to generate an OpenID Connect (OIDC)-compatible JWT token signed by the Google OIDC Provider (accounts.google.com) for extension endpoint (https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc). - The audience for the token will be set to the URL in the server url defined in the OpenApi spec. - If the service account is provided, the service account should grant `iam.serviceAccounts.getOpenIdToken` permission to Vertex AI Extension Service Agent (https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents). */
   serviceAccount?: string | undefined;
 }
@@ -2120,7 +2120,7 @@ export interface GoogleCloudAiplatformV1beta1Retrieval {
 /** ExaAiSearch tool type. A tool that uses the Exa.ai search engine for grounding. */
 export interface GoogleCloudAiplatformV1beta1ToolExaAiSearch {
   /** Required. The API key for ExaAiSearch. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Optional. This field can be used to pass any parameter from the Exa.ai Search API. */
   customConfigs?: DocumentMap | undefined;
 }
@@ -2130,7 +2130,7 @@ export type GoogleCloudAiplatformV1beta1UrlContext =
 /** ParallelAiSearch tool type. A tool that uses the Parallel.ai search engine for grounding. */
 export interface GoogleCloudAiplatformV1beta1ToolParallelAiSearch {
   /** Optional. The API key for ParallelAiSearch. If an API key is not provided, the system will attempt to verify access by checking for an active Parallel.ai subscription through the Google Cloud Marketplace. See https://docs.parallel.ai/search/search-quickstart for more details. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Optional. Custom configs for ParallelAiSearch. This field can be used to pass any parameter from the Parallel.ai Search API. See the Parallel.ai documentation for the full list of available parameters and their usage: https://docs.parallel.ai/api-reference/search-beta/search Currently only `source_policy`, `excerpts`, `max_results`, `mode`, `fetch_policy` can be set via this field. For example: { "source_policy": { "include_domains": ["google.com", "wikipedia.org"], "exclude_domains": ["example.com"] }, "fetch_policy": { "max_age_seconds": 3600 } } */
   customConfigs?: DocumentMap | undefined;
   /** Optional. Instructs Vertex Grounding to use Parallel's Zero Data Retention Marketplace product. If this value is "false" or omitted, the Parallel Web Search for Grounding standard subscription will be used. If this value is "true", the Parallel Web Search for Grounding - ZDR subscription will be used. */
@@ -5015,12 +5015,12 @@ export interface GenaiVertexV1beta1ExaAISearchConfig {
   /** Optional. This field can be used to pass any parameter from the Exa.ai Search API. */
   customConfig?: DocumentMap | undefined;
   /** Required. The API key for ExaAiSearch. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Used to specify configuration for ParallelAISearch. */
 export interface GenaiVertexV1beta1ParallelAISearchConfig {
   /** Optional. The API key for ParallelAiSearch. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Optional. Custom configs for ParallelAiSearch. */
   customConfig?: DocumentMap | undefined;
 }
@@ -6878,7 +6878,7 @@ export interface GenaiMcpServer {
   /** Optional: Fields for authentication headers, timeouts, etc., if needed. */
   headers?: StringMap | undefined;
   /** Optional reference to a server-managed Credential resource by ID. */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
   /** The allowed tools. */
   allowedTools?: GenaiAllowedToolsList | undefined;
   /** If true, loading of tools on this MCP server is deferred. */
@@ -6953,7 +6953,7 @@ export type GenaiVertexAISearchConfig = GenaiVertexV1beta1VertexAISearchConfig;
 /** Used to specify configuration for ExaAISearch. */
 export interface GenaiExaAISearchConfig {
   /** Required. The API key for ExaAiSearch. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Optional. This field can be used to pass any parameter from the Exa.ai Search API. */
   customConfig?: DocumentMap | undefined;
 }
@@ -6962,7 +6962,7 @@ export interface GenaiParallelAISearchConfig {
   /** Optional. Custom configs for ParallelAiSearch. */
   customConfig?: DocumentMap | undefined;
   /** Optional. The API key for ParallelAiSearch. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Config for Hybrid Search. */
 export type GenaiRagStoreConfigRagRetrievalConfigHybridSearch =
@@ -15630,7 +15630,7 @@ export interface GoogleCloudAiplatformV1beta1SandboxEnvironmentConnectionInfo {
   /** Output only. The IP address of the load balancer. */
   loadBalancerIp?: string | undefined;
   /** Output only. The routing token for the SandboxEnvironment. */
-  routingToken?: string | Redacted.Redacted<string> | undefined;
+  routingToken?: Redacted.Redacted<string> | undefined;
   /** Output only. The name of the PSC-E service attachment created for private ingress to this SandboxEnvironment. Only populated when the template enables private ingress (see SandboxEnvironmentTemplate.ingress_control_config). VPC-SC customers use this to create a PSC endpoint in their VPC. */
   serviceAttachment?: string | undefined;
 }
@@ -19645,7 +19645,7 @@ export interface GoogleCloudAiplatformV1beta1DeployRequestModelConfig {
   /** Optional. The user-specified display name of the uploaded model. If not set, a default name will be used. */
   modelDisplayName?: string | undefined;
   /** Optional. The Hugging Face read access token used to access the model artifacts of gated models. */
-  huggingFaceAccessToken?: string | Redacted.Redacted<string> | undefined;
+  huggingFaceAccessToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The ID to use for the uploaded Model, which will become the final component of the model resource name. When not provided, Vertex AI will generate a value for this ID. When Model Registry model is provided, this field will be ignored. This value may be up to 63 characters, and valid characters are `[a-z0-9_-]`. The first character cannot be a number or hyphen. */
   modelUserId?: string | undefined;
   /** Optional. Whether the user accepts the End User License Agreement (EULA) for the model. */
@@ -19683,7 +19683,7 @@ export interface GoogleCloudAiplatformV1beta1DeployPublisherModelRequest {
   /** Required. The model to deploy. Format: 1. `publishers/{publisher}/models/{publisher_model}@{version_id}`, or `publishers/hf-{hugging-face-author}/models/{hugging-face-model-name}@001`. 2. Hugging Face model ID like `google/gemma-2-2b-it`. 3. Custom model Google Cloud Storage URI like `gs://bucket`. 4. Custom model zip file like `https://example.com/a.zip`. */
   model?: string | undefined;
   /** Optional. The Hugging Face read access token used to access the model artifacts of gated models. */
-  huggingFaceAccessToken?: string | Redacted.Redacted<string> | undefined;
+  huggingFaceAccessToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The dedicated resources to use for the endpoint. If not set, the default resources will be used. */
   dedicatedResources?: GoogleCloudAiplatformV1beta1DedicatedResources | undefined;
 }
@@ -22442,7 +22442,7 @@ export interface GoogleCloudAiplatformV1beta1FindNeighborsResponse {
 /** Request message for NotebookInternalService.GenerateAccessToken. */
 export interface GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest {
   /** Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity */
-  vmToken?: string | Redacted.Redacted<string> | undefined;
+  vmToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateAccessTokenProjectsLocationsNotebookExecutionJobsRequest extends GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -25514,7 +25514,7 @@ export interface GetPublishersModelsRequest {
   /** Optional. Boolean indicates whether the requested model is a Hugging Face model. */
   isHuggingFaceModel?: boolean | undefined;
   /** Optional. Token used to access Hugging Face gated models. */
-  huggingFaceToken?: string | Redacted.Redacted<string> | undefined;
+  huggingFaceToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Whether to cnclude the deployment configs from the equivalent Model Garden model if the requested model is a Hugging Face model. */
   includeEquivalentModelGardenModelDeploymentConfigs?: boolean | undefined;
 }
@@ -33501,7 +33501,7 @@ export interface GoogleCloudAiplatformV1beta1ReportExecutionEventRequest {
   /** Optional. The error details of the event. */
   status?: GoogleRpcStatus | undefined;
   /** Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity */
-  vmToken?: string | Redacted.Redacted<string> | undefined;
+  vmToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ReportEventProjectsLocationsNotebookExecutionJobsRequest extends GoogleCloudAiplatformV1beta1ReportExecutionEventRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -33554,7 +33554,7 @@ export interface GoogleCloudAiplatformV1beta1ReportRuntimeEventRequest {
     | GoogleCloudAiplatformV1beta1InternalOsServiceStateInstanceList
     | undefined;
   /** Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity */
-  vmToken?: string | Redacted.Redacted<string> | undefined;
+  vmToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The details of the request for debug. */
   eventDetails?: StringMap | undefined;
   /** Required. The type of the event. */

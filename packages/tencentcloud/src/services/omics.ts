@@ -164,7 +164,7 @@ export interface DescribeApplicationsRequest {
 export interface GitInfo {
   GitHttpPath: string;
   GitUserName?: string | undefined;
-  GitTokenOrPassword?: string | Redacted.Redacted<string> | undefined;
+  GitTokenOrPassword?: Redacted.Redacted<string> | undefined;
   Branch?: string | undefined;
   Tag?: string | undefined;
 }

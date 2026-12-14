@@ -84,7 +84,7 @@ export class NotFound
 
 export interface ChangePostgresPasswordRequest {
   postgresId: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type ChangePostgresPasswordResponse = unknown;
 export type ChangePostgresStatusRequestApplicationStatus = "idle" | "running" | "done" | "error";
@@ -98,7 +98,7 @@ export interface CreatePostgresRequest {
   appName?: string | undefined;
   databaseName: string;
   databaseUser: string;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   dockerImage?: string | undefined;
   environmentId: string;
   description?: string | null | undefined;
@@ -267,7 +267,7 @@ export interface UpdatePostgresRequest {
   appName?: string | undefined;
   databaseName?: string | undefined;
   databaseUser?: string | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
   description?: string | null | undefined;
   dockerImage?: string | undefined;
   command?: string | null | undefined;

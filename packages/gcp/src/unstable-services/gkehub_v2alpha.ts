@@ -157,7 +157,7 @@ export interface IdentityServiceIdentityServiceOptions {
 /** Configuration for the AzureAD Auth flow. */
 export interface IdentityServiceAzureADConfig {
   /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Format of the AzureAD groups that the client wants for auth. */
   groupFormat?: string | undefined;
   /** ID for the registered client application that makes authentication requests to the Azure AD identity provider. */
@@ -169,7 +169,7 @@ export interface IdentityServiceAzureADConfig {
   /** Optional. Claim in the AzureAD ID Token that holds the user details. */
   userClaim?: string | undefined;
   /** Output only. Encrypted AzureAD client secret. */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for OIDC Auth flow. */
 export interface IdentityServiceOidcConfig {
@@ -192,13 +192,13 @@ export interface IdentityServiceOidcConfig {
   /** ID for OIDC client application. */
   clientId?: string | undefined;
   /** Output only. Encrypted OIDC Client secret */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** Claim in OIDC ID token that holds username. */
   userClaim?: string | undefined;
   /** Prefix to prepend to user name. */
   userPrefix?: string | undefined;
   /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Comma-separated list of key-value pairs. */
   extraParams?: string | undefined;
 }
@@ -232,9 +232,9 @@ export interface IdentityServiceSimpleBindCredentials {
   /** Required. The distinguished name(DN) of the service account object/user. */
   dn?: string | undefined;
   /** Output only. The encrypted password of the service account object/user. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Input only. The password of the service account object/user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Contains the credentials of the service account which is authorized to perform the LDAP search in the directory. The credentials can be supplied by the combination of the DN and password or the client certificate. */
 export interface IdentityServiceServiceAccountConfig {

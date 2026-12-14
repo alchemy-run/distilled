@@ -114,7 +114,7 @@ export interface CheckDestinationExistsForAccountRequest {
   /** Identifier. */
   accountId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
 }
 export interface CheckDestinationExistsForAccountResponse {
   exists?: boolean | null | undefined;
@@ -123,7 +123,7 @@ export interface CheckDestinationExistsForZoneRequest {
   /** Identifier. */
   zoneId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
 }
 export interface CheckDestinationExistsForZoneResponse {
   exists?: boolean | null | undefined;
@@ -249,7 +249,7 @@ export interface CreateJobForAccountRequest {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | (string & {}) | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
   /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
   /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
@@ -273,7 +273,7 @@ export interface CreateJobForAccountRequest {
   /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
   outputOptions?: OutputOptions | null | undefined;
   /** Ownership challenge token to prove destination ownership. */
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateJobForAccountResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
@@ -317,7 +317,7 @@ export interface CreateJobForZoneRequest {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | (string & {}) | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
   /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
   /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
@@ -341,7 +341,7 @@ export interface CreateJobForZoneRequest {
   /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
   outputOptions?: OutputOptions | null | undefined;
   /** Ownership challenge token to prove destination ownership. */
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateJobForZoneResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
@@ -383,7 +383,7 @@ export interface CreateOwnershipChallengeForAccountRequest {
   /** Identifier. */
   accountId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
 }
 export interface CreateOwnershipChallengeForAccountResponse {
   filename?: string | null | undefined;
@@ -394,7 +394,7 @@ export interface CreateOwnershipChallengeForZoneRequest {
   /** Identifier. */
   zoneId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
 }
 export interface CreateOwnershipChallengeForZoneResponse {
   filename?: string | null | undefined;
@@ -931,7 +931,7 @@ export interface UpdateJobForAccountRequest {
   /** Unique id of the job. */
   jobId: number;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | undefined;
+  destinationConf?: Redacted.Redacted<string> | undefined;
   /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
   /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
@@ -955,7 +955,7 @@ export interface UpdateJobForAccountRequest {
   /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
   outputOptions?: OutputOptions | null | undefined;
   /** Ownership challenge token to prove destination ownership. */
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobForAccountResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
@@ -999,7 +999,7 @@ export interface UpdateJobForZoneRequest {
   /** Unique id of the job. */
   jobId: number;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | undefined;
+  destinationConf?: Redacted.Redacted<string> | undefined;
   /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
   /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
@@ -1023,7 +1023,7 @@ export interface UpdateJobForZoneRequest {
   /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
   outputOptions?: OutputOptions | null | undefined;
   /** Ownership challenge token to prove destination ownership. */
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobForZoneResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
@@ -1095,7 +1095,7 @@ export interface ValidateDestinationForAccountRequest {
   /** Identifier. */
   accountId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
 }
 export interface ValidateDestinationForAccountResponse {
   message?: string | null | undefined;
@@ -1105,7 +1105,7 @@ export interface ValidateDestinationForZoneRequest {
   /** Identifier. */
   zoneId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
 }
 export interface ValidateDestinationForZoneResponse {
   message?: string | null | undefined;
@@ -1135,9 +1135,9 @@ export interface ValidateOwnershipChallengeForAccountRequest {
   /** Identifier. */
   accountId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
   /** Ownership challenge token to prove destination ownership. */
-  ownershipChallenge: string | Redacted.Redacted<string>;
+  ownershipChallenge: Redacted.Redacted<string>;
 }
 export interface ValidateOwnershipChallengeForAccountResponse {
   valid?: boolean | null | undefined;
@@ -1146,9 +1146,9 @@ export interface ValidateOwnershipChallengeForZoneRequest {
   /** Identifier. */
   zoneId: string;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf: string | Redacted.Redacted<string>;
+  destinationConf: Redacted.Redacted<string>;
   /** Ownership challenge token to prove destination ownership. */
-  ownershipChallenge: string | Redacted.Redacted<string>;
+  ownershipChallenge: Redacted.Redacted<string>;
 }
 export interface ValidateOwnershipChallengeForZoneResponse {
   valid?: boolean | null | undefined;

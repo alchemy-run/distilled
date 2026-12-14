@@ -486,7 +486,7 @@ export interface CreateProjectResponse {
 export type CreateWebHookRequestCustomPropertiesMap = { [key: string]: string | undefined };
 export interface WebHookPropertiesInput {
   /** A secret that will be used to create a SHA256 hash of the payload with the secret as HMAC key. This hash will be set as X-MicrosoftSpeechServices-Signature header when calling back into the registered URL. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface WebHookEvents {
   datasetCreation?: boolean | undefined;

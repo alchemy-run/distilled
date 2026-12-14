@@ -34,7 +34,7 @@ export interface CompleteApprovalRequest {
   NodeId: string;
   Result: number;
   Opinion?: string | undefined;
-  UserToken?: string | Redacted.Redacted<string> | undefined;
+  UserToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

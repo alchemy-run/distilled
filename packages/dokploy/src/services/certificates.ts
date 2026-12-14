@@ -86,7 +86,7 @@ export interface CreateCertificateRequest {
   certificateId?: string | undefined;
   name: string;
   certificateData: string;
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   autoRenew?: boolean | null | undefined;
   organizationId: string;
   serverId?: string | null | undefined;
@@ -106,7 +106,7 @@ export interface UpdateCertificateRequest {
   certificateId: string;
   name?: string | undefined;
   certificateData?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateCertificateResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {

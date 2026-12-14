@@ -40,9 +40,9 @@ export interface ChangeUserPasswordRequest {
   /** ID of the user. (UUID format) */
   user_id: string;
   /** Used to set or update a new password. */
-  new_password?: string | Redacted.Redacted<string> | undefined;
+  new_password?: Redacted.Redacted<string> | undefined;
   /** Current user password to check. */
-  current_password?: string | Redacted.Redacted<string> | null | undefined;
+  current_password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ChangeUserPasswordResponse {}
 export interface ConfirmPhoneValidationRequest {
@@ -507,7 +507,7 @@ export interface ValidateMFAOTPRequest {
   /** ID of the MFA OTP. (UUID format) */
   mfa_otp_id: string;
   /** One time password of the MFA OTP. */
-  otp?: string | Redacted.Redacted<string> | undefined;
+  otp?: Redacted.Redacted<string> | undefined;
 }
 /** Backup codes of the MFA OTP. */
 export type ValidateMFAOTPResponseBackupCodesList = Array<string>;

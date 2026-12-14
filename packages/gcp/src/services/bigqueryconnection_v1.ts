@@ -143,7 +143,7 @@ export interface SparkProperties {
 /** Credential info for the Cloud SQL. */
 export interface CloudSqlCredential {
   /** The password for the credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The username for the credential. */
   username?: string | undefined;
 }
@@ -206,7 +206,7 @@ export type ConnectorConfigurationSecretSecretTypeEnum = "SECRET_TYPE_UNSPECIFIE
 /** Secret value parameter. */
 export interface ConnectorConfigurationSecret {
   /** Input only. Secret as plaintext. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates type of secret. Can be used to check type of stored secret value even if it's `INPUT_ONLY`. */
   secretType?: ConnectorConfigurationSecretSecretTypeEnum | (string & {}) | undefined;
 }
@@ -335,7 +335,7 @@ export interface OAuthConfig {
   /** Output only. The per-user OAuth 2.0 consent URL that the caller must visit in a browser to grant consent for this connection. This field is dynamically computed for the calling principal on `ConnectionService.GetConnection` and is not persisted on the connection. It is populated only when the connection's `grant_type` requires per-user consent. */
   consentUrl?: string | undefined;
   /** Optional. Input only. The plaintext OAuth 2.0 client secret corresponding to `client_id`. This value is write-only: it is securely stored for token exchanges and is never returned in read responses (see `client_secret_set` to check whether a secret has been configured). Required for third-party services unless `client_secret_version` is specified instead. Mutually exclusive with `client_secret_version`. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The OAuth 2.0 authorization endpoint URL of the external identity provider (for example, `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize` or `https://github.com/login/oauth/authorize?allow_signup=true`), where users are directed to grant consent. This URL can include query parameters required or supported by the identity provider (for example, `?prompt=consent`, `?access_type=offline`, or `?allow_signup=true`). Required when connecting to a third-party service with `grant_type` set to `AUTHORIZATION_CODE`. Omit for Google (`*.googleapis.com`) services or when `grant_type` is `CLIENT_CREDENTIALS`. Unlike `consent_url` (which is an output-only, per-user link containing dynamic session parameters), this field is the static endpoint URL configured by the connection administrator. */
   authorizationUrl?: string | undefined;
   /** Output only. Indicates whether a `client_secret` has been configured on this connection (since `client_secret` itself is input-only and omitted from read responses). */

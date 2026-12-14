@@ -219,7 +219,7 @@ export interface TargetOptions {
   ChannelId?: string | null | undefined;
   Url?: string | null | undefined;
   Headers?: HeaderList | null | undefined;
-  Secret?: string | Redacted.Redacted<string> | null | undefined;
+  Secret?: Redacted.Redacted<string> | null | undefined;
   RecipientIdSet?: StringList | null | undefined;
 }
 export interface DeliveryTarget {

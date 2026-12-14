@@ -2087,7 +2087,7 @@ export interface GoogleCloudDialogflowV2beta1TextToSpeechSettings {
 export interface GoogleCloudDialogflowV2beta1FulfillmentGenericWebService {
   uri?: string | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   requestHeaders?: StringMap | undefined;
   isCloudFunction?: boolean | undefined;
 }
@@ -2898,7 +2898,7 @@ export interface GoogleCloudDialogflowV2beta1ToolAuthenticationApiKeyConfig {
     | (string & {})
     | undefined;
   secretVersionForApiKey?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   keyName?: string | undefined;
 }
 export type GoogleCloudDialogflowV2beta1ToolAuthenticationOAuthConfigOauthGrantTypeEnum =
@@ -2910,7 +2910,7 @@ export interface GoogleCloudDialogflowV2beta1ToolAuthenticationOAuthConfig {
     | GoogleCloudDialogflowV2beta1ToolAuthenticationOAuthConfigOauthGrantTypeEnum
     | (string & {})
     | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   clientId?: string | undefined;
   tokenEndpoint?: string | undefined;
   secretVersionForClientSecret?: string | undefined;
@@ -2927,7 +2927,7 @@ export interface GoogleCloudDialogflowV2beta1ToolAuthenticationServiceAgentAuthC
 }
 export interface GoogleCloudDialogflowV2beta1ToolAuthenticationBearerTokenConfig {
   secretVersionForToken?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GoogleCloudDialogflowV2beta1ToolAuthentication {
   apiKeyConfig?: GoogleCloudDialogflowV2beta1ToolAuthenticationApiKeyConfig | undefined;

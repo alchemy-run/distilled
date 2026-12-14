@@ -2579,7 +2579,7 @@ export type CreateWebhookRequestSubscriptionsList = Array<
 >;
 export interface CreateWebhookRequest {
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: CreateWebhookRequestSubscriptionsList;
 }
@@ -21521,7 +21521,7 @@ export type PutWebhookRequestSubscriptionsList = Array<
 export interface PutWebhookRequest {
   id: string;
   name?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
   subscriptions?: PutWebhookRequestSubscriptionsList | undefined;
 }

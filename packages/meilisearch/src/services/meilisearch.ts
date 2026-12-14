@@ -1090,7 +1090,7 @@ export interface ExportRequest {
   /** URL of the destination Meilisearch instance */
   url: string;
   /** API key for authenticating with the destination instance */
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
   /** Maximum payload size per request */
   payloadSize?: string | null | undefined;
   /** Index patterns to export with their settings */
@@ -1228,7 +1228,7 @@ export interface SubEmbeddingSettings {
   revision?: string | null | undefined;
   pooling?: OverridePooling | (string & {}) | null | undefined;
   /** API key sent to the embedder. - If not set for source `openAi`, the key is read from the `OPENAI_API_KEY` then `MEILI_OPENAI_API_KEY` environment variables. - If not set for other sources, no bearer token is sent. - This setting is partially hidden when returned by the settings - U+1F331 Changing the value of this parameter never regenerates embeddings */
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
   /** Number of dimensions of the embedding vectors. - Available for `userProvided`, `openAi`, `ollama`, `rest`. - Mandatory for `userProvided`. - For `openAi`/`ollama`/`rest` inferred if omitted. - U+1F3D7 For `openAi`, changing the value of this parameter always regenerates embeddings - U+1F331 For other sources, changing the value of this parameter never regenerates embeddings */
   dimensions?: number | null | undefined;
   /** [Liquid template](https://shopify.github.io/liquid/) to build the text sent to the embedder for each document. - Only available for `indexingEmbedder`, not `searchEmbedder`. - Available for `openAi`, `huggingFace`, `ollama`, `rest`. - U+1F3D7 When modified, embeddings are regenerated for documents whose rendering through the template produces a different text. */
@@ -1264,7 +1264,7 @@ export interface EmbeddingSettings {
   revision?: string | null | undefined;
   pooling?: OverridePooling | (string & {}) | null | undefined;
   /** API key sent to the embedder. - If not set for source `openAi`, the key is read from the `OPENAI_API_KEY` then `MEILI_OPENAI_API_KEY` environment variables. - If not set for other sources, no bearer token is sent. - This setting is partially hidden when returned by the settings - U+1F331 Changing the value of this parameter never regenerates embeddings */
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
   /** Number of dimensions of the embedding vectors. - Available for `userProvided`, `openAi`, `ollama`, `rest`. - Mandatory for `userProvided`. - For `openAi`/`ollama`/`rest` inferred if omitted. - U+1F3D7 For `openAi`, changing the value of this parameter always regenerates embeddings - U+1F331 For other sources, changing the value of this parameter never regenerates embeddings */
   dimensions?: number | null | undefined;
   /** When true, vectors are stored as 1-bit (smaller, faster, less precise). - Available for all sources. - Irreversible once enabled. - U+1F3D7 When set to true, embeddings are not regenerated, but they are binary quantized, which takes time. */
@@ -1761,7 +1761,7 @@ export interface SettingEmbeddingSettingsInner {
   revision?: string | null | undefined;
   pooling?: OverridePooling | (string & {}) | null | undefined;
   /** API key sent to the embedder. - If not set for source `openAi`, the key is read from the `OPENAI_API_KEY` then `MEILI_OPENAI_API_KEY` environment variables. - If not set for other sources, no bearer token is sent. - This setting is partially hidden when returned by the settings - U+1F331 Changing the value of this parameter never regenerates embeddings */
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
   /** Number of dimensions of the embedding vectors. - Available for `userProvided`, `openAi`, `ollama`, `rest`. - Mandatory for `userProvided`. - For `openAi`/`ollama`/`rest` inferred if omitted. - U+1F3D7 For `openAi`, changing the value of this parameter always regenerates embeddings - U+1F331 For other sources, changing the value of this parameter never regenerates embeddings */
   dimensions?: number | null | undefined;
   /** When true, vectors are stored as 1-bit (smaller, faster, less precise). - Available for all sources. - Irreversible once enabled. - U+1F3D7 When set to true, embeddings are not regenerated, but they are binary quantized, which takes time. */
@@ -1924,9 +1924,9 @@ export interface Remote {
   /** URL of the remote instance - If the URL of the remote instance is resolving to a non-global IP, make sure that `--experimental-allowed-ip-networks` allows it. For details on how use this parameter, refer to [this documentation](https://www.meilisearch.com/docs/learn/self_hosted/configure_meilisearch_at_launch#allow-requests-to-private-networks). */
   url?: string | null | undefined;
   /** API key for search operations on this remote */
-  searchApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  searchApiKey?: Redacted.Redacted<string> | null | undefined;
   /** API key for write operations on this remote */
-  writeApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  writeApiKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Map of remote instance names to their configurations - Pass `null` as a value for a remote to remove it from the configuration. - Removing a remote will also remove it from all shards. - Remotes that don't appear in this list will be unmodified by the network call. */
 export type NetworkRemotesMap = { [key: string]: Remote | undefined };
@@ -3370,7 +3370,7 @@ export interface PatchSettingsRequest {
   /** Base URL for the LLM API */
   baseUrl?: string | null | undefined;
   /** API key for authentication with the LLM provider */
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
   /** Custom prompts for chat completions */
   prompts?: PatchSettingsRequestPrompts | null | undefined;
 }

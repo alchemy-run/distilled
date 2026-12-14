@@ -176,7 +176,7 @@ export interface CreateDrainRequestDeliveryCase0 {
   compression?: CreateDrainRequestDeliveryCase0Compression | (string & {}) | undefined;
   encoding: CreateDrainRequestDeliveryCase0Encoding | (string & {});
   headers: CreateDrainRequestDeliveryCase0HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   auth?: CreateDrainRequestDeliveryCase0Auth | undefined;
 }
 export interface CreateDrainRequestDeliveryCase1Endpoint {
@@ -194,7 +194,7 @@ export interface CreateDrainRequestDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: CreateDrainRequestDeliveryCase1Encoding | (string & {});
   headers: CreateDrainRequestDeliveryCase1HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   auth?: CreateDrainRequestDeliveryCase1Auth | undefined;
 }
 export type CreateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
@@ -1745,7 +1745,7 @@ export interface TestDrainRequestDeliveryCase0 {
   compression?: TestDrainRequestDeliveryCase0Compression | (string & {}) | undefined;
   encoding: TestDrainRequestDeliveryCase0Encoding | (string & {});
   headers: TestDrainRequestDeliveryCase0HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   auth?: TestDrainRequestDeliveryCase0Auth | undefined;
 }
 export type TestDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
@@ -1761,7 +1761,7 @@ export interface TestDrainRequestDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: TestDrainRequestDeliveryCase1Encoding | (string & {});
   headers: TestDrainRequestDeliveryCase1HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   auth?: TestDrainRequestDeliveryCase1Auth | undefined;
 }
 export type TestDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
@@ -1873,7 +1873,7 @@ export interface UpdateDrainRequestDeliveryCase0 {
   compression?: UpdateDrainRequestDeliveryCase0Compression | (string & {}) | undefined;
   encoding: UpdateDrainRequestDeliveryCase0Encoding | (string & {});
   headers: UpdateDrainRequestDeliveryCase0HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   auth?: UpdateDrainRequestDeliveryCase0Auth | undefined;
 }
 export type UpdateDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
@@ -1889,7 +1889,7 @@ export interface UpdateDrainRequestDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: UpdateDrainRequestDeliveryCase1Encoding | (string & {});
   headers: UpdateDrainRequestDeliveryCase1HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   auth?: UpdateDrainRequestDeliveryCase1Auth | undefined;
 }
 export type UpdateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";

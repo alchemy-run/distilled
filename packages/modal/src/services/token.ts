@@ -96,7 +96,7 @@ export interface GetTokenInfoResponse {
 export interface WaitTokenFlowRequest {
   timeout?: number | undefined;
   tokenFlowId?: string | undefined;
-  waitSecret?: string | Redacted.Redacted<string> | undefined;
+  waitSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface WaitTokenFlowResponse {
   tokenId: string;

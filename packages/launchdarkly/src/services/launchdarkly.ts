@@ -1585,7 +1585,7 @@ export interface NewMemberForm {
   /** The member's email */
   email: string;
   /** The member's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The member's first name */
   firstName?: string | undefined;
   /** The member's last name */
@@ -1963,7 +1963,7 @@ export interface CreateSubscriptionRequest {
   /** Slack webhook receiver URL. Only necessary for legacy Slack webhook integrations. */
   url?: string | undefined;
   /** Datadog API key. Only necessary for legacy Datadog webhook integrations. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** The location and content type of related resources */
 export type IntegrationLinksMap = { [key: string]: Link | undefined };
@@ -2694,9 +2694,9 @@ export interface CreateWebhookRequest {
   /** The URL of the remote webhook */
   url: string;
   /** If sign is true, and the secret attribute is omitted, LaunchDarkly automatically generates a secret for you. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** An optional token. If set, LaunchDarkly sends it in an Authorization: Bearer header with each request. It is write-only and is never returned. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** Represents a Custom role policy, defining a resource kinds filter the webhook should respond to. */
   statements?: StatementPostList | undefined;
   /** If sign is false, the webhook does not include a signature header, and the secret can be omitted. */
@@ -4553,7 +4553,7 @@ export interface GetAuditLogEntriesRequest {
   /** A member ID that lets you filter audit log listings by the member who made the change. Repeat the parameter to filter by multiple members. */
   member?: string | undefined;
   /** An access token ID that lets you filter audit log listings by the token that made the change. Repeat the parameter to filter by multiple tokens. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** The location and content type of related resources */
 export type AuditLogEntryListingRepLinksMap = { [key: string]: Link | undefined };
@@ -8229,7 +8229,7 @@ export interface PostAuditLogEntriesRequest {
   /** A member ID that lets you filter audit log listings by the member who made the change. Repeat the parameter to filter by multiple members. */
   member?: string | undefined;
   /** An access token ID that lets you filter audit log listings by the token that made the change. Repeat the parameter to filter by multiple tokens. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Set to 1 to return rolled-up audit log entries, which group related changes into one entry. By default, entries aren't rolled up. */
   rollup?: number | undefined;
   body?: StatementPostList | undefined;
@@ -8244,7 +8244,7 @@ export interface PostAuditLogEntryCountsRequest {
   /** A member ID that lets you filter counts to changes made by that member. Repeat the parameter to filter by multiple members. */
   member?: string | undefined;
   /** An access token ID that lets you filter counts to changes made by that token. Repeat the parameter to filter by multiple tokens. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   body: StatementPostList;
 }
 export interface CountBucket {
@@ -8529,7 +8529,7 @@ export interface PostGenerateWarehouseDestinationSetupScriptRequest {
   clickHouseS3BucketName?: string | undefined;
   clickHouseIncludeHostRestriction?: boolean | undefined;
   clickHouseServiceRoleArn?: string | undefined;
-  clickHousePassword?: string | Redacted.Redacted<string> | undefined;
+  clickHousePassword?: Redacted.Redacted<string> | undefined;
   s3BucketName?: string | undefined;
 }
 export interface WarehouseDestinationSetupScriptRep {

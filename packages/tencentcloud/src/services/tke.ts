@@ -115,7 +115,7 @@ export interface EnhancedService {
   AutomationService?: RunSecurityServiceEnabled | undefined;
 }
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | null | undefined;
   KeepImageLogin?: string | undefined;
 }
@@ -496,7 +496,7 @@ export interface CreateClusterReleaseRequest {
   ChartVersion?: string | undefined;
   ChartRepoURL?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ChartNamespace?: string | undefined;
   ClusterType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -570,7 +570,7 @@ export interface SubnetAllocationPolicy {
 export interface AgentPluginConfig {
   ChartVersion?: string | null | undefined;
   Host?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Port?: number | null | undefined;
   SSLMode?: string | null | undefined;
   ServiceDomain?: string | null | undefined;
@@ -614,7 +614,7 @@ export interface CreateECMInstancesRequest {
   ClusterID: string;
   ModuleId: string;
   ZoneInstanceCountISPSet: ECMZoneInstanceCountISPList;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   InternetMaxBandwidthOut?: number | undefined;
   ImageId?: string | undefined;
   InstanceName?: string | undefined;
@@ -762,7 +762,7 @@ export type ContainerList = Array<Container>;
 export interface ImageRegistryCredential {
   Server?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Name?: string | undefined;
 }
 export type ImageRegistryCredentialList = Array<ImageRegistryCredential>;
@@ -4617,7 +4617,7 @@ export interface RotateClusterTokenRequest {
   ClusterId: string;
   ClusterType?: string | undefined;
   Operation?: string | undefined;
-  ClusterToken?: string | Redacted.Redacted<string> | undefined;
+  ClusterToken?: Redacted.Redacted<string> | undefined;
   Force?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -4878,7 +4878,7 @@ export interface UpgradeClusterReleaseRequest {
   ChartVersion?: string | undefined;
   ChartRepoURL?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ChartNamespace?: string | undefined;
   ClusterType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

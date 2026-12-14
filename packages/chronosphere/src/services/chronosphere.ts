@@ -762,7 +762,7 @@ export interface LogScaleActionEmailAction {
 }
 export interface LogScaleActionHumioRepoAction {
   /** Ingest token for the repository that the action should ingest into. */
-  ingest_token?: string | Redacted.Redacted<string> | undefined;
+  ingest_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogScaleActionOpsGenieAction {
   /** OpsGenie webhook URL to send the request to. */
@@ -796,7 +796,7 @@ export type LogScaleActionSlackPostMessageActionChannelsList = Array<string>;
 export type LogScaleActionSlackPostMessageActionFieldsMap = { [key: string]: string | undefined };
 export interface LogScaleActionSlackPostMessageAction {
   /** API token to authenticate with Slack. */
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   /** List of Slack channels to message. */
   channels?: LogScaleActionSlackPostMessageActionChannelsList | undefined;
   /** Fields to include within the Slack message. Can be templated with values from the query result. */
@@ -1330,7 +1330,7 @@ export interface Configv1CreateNotificationPolicyResponse {
 }
 export interface HTTPConfigBasicAuth {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface HTTPConfigTLSConfig {
   /** Disables validation of the server certificate. */
@@ -1339,7 +1339,7 @@ export interface HTTPConfigTLSConfig {
 export interface NotifierHTTPConfig {
   basic_auth?: HTTPConfigBasicAuth | undefined;
   /** Bearer token authentication. Cannot be set if basic_auth is set. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Optional proxy URL. DEPRECATED: Custom proxies are unsupported. */
   proxy_url?: string | undefined;
   tls_config?: HTTPConfigTLSConfig | undefined;
@@ -1467,7 +1467,7 @@ export type NotifierOpsGenieConfigRespondersList = Array<OpsGenieConfigResponder
 export interface NotifierOpsGenieConfig {
   http_config?: NotifierHTTPConfig | undefined;
   /** Required OpsGenie API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required OpsGenie API URL to send requests to, e.g. "https://api.opsgenie.com/". */
   api_url?: string | undefined;
   /** Alert text. */
@@ -1491,7 +1491,7 @@ export type NotifierVictorOpsConfigCustomFieldsMap = { [key: string]: string | u
 export interface NotifierVictorOpsConfig {
   http_config?: NotifierHTTPConfig | undefined;
   /** Required VictorOps API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required VictorOps API URL. */
   api_url?: string | undefined;
   /** Required VictorOps routing key. */

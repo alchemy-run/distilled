@@ -439,7 +439,7 @@ export interface ExternalUserCreateOrUpdateRequest {
   /** Full name of the user to be created or updated */
   fullName?: string | undefined;
   /** Password of the user to be created or updated */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Email id of the user to be created or updated */
   emailId?: string | undefined;
   /** Roles to be assigned for created or updated user */
@@ -1131,7 +1131,7 @@ export interface OpenAIIntegrationPropertiesInput {
   /** The connector id of Open AI resource */
   openAIConnectorId?: string | undefined;
   /** Value of API key for Open AI resource */
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 export interface OpenAICreateOrUpdateRequest {
   /** The ID of the target subscription. The value must be an UUID. */

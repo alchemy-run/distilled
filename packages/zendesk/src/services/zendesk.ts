@@ -2001,7 +2001,7 @@ export interface CreateApprovalRequestRequestApprovalRequestsItem {
 export type CreateApprovalRequestRequestApprovalRequestsList =
   Array<CreateApprovalRequestRequestApprovalRequestsItem>;
 export interface CreateApprovalRequestRequestMetadataCallbackInfo {
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 /** Optional metadata used to determine the origination of the approval request */
 export interface CreateApprovalRequestRequestMetadata {
@@ -4666,7 +4666,7 @@ export interface UserCreateInput {
   /** The name of the user's organization (deprecated, use organization object instead) */
   organization_name?: string | null | undefined;
   /** The user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's primary phone number */
   phone?: string | null | undefined;
   /** A URL pointing to the user's profile picture */
@@ -4728,7 +4728,7 @@ export interface UserMergeInput {
   organization_ids?: UserMergeInputOrganizationIdsList | null | undefined;
   organization_name?: string | null | undefined;
   /** The user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   phone?: string | null | undefined;
   remote_photo_url?: string | null | undefined;
   role?: string | undefined;
@@ -7214,7 +7214,7 @@ export interface TrialAccountOwnerInput {
   /** The owner's full name. A missing or blank value returns `422 Unprocessable Entity` with "Owner name can't be blank" (`Zendesk::Accounts::CreationParamsValidator`). */
   name: string;
   /** Initial password for the owner. When omitted the owner is created without one and is expected to set it through the owner verification link returned in the response. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 /** Reseller/partner attribution for the new account. Corresponds to `Api::V2::AccountsController::PARTNER_PARAMETER`. */
 export interface TrialAccountPartnerInput {
@@ -9036,7 +9036,7 @@ export interface EmailSettingsResponse {
 }
 export interface GetAccountSettingsRequest {
   /** Legacy CSRF token. Ignored by API. */
-  authenticity_token?: string | Redacted.Redacted<string> | undefined;
+  authenticity_token?: Redacted.Redacted<string> | undefined;
 }
 /** The active features for an account. See [Active Features](#active-features) */
 export interface AccountSettingsActiveFeaturesObject {

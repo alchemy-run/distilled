@@ -165,7 +165,7 @@ export interface CollectorOutputInstance {
   Type: string;
   InstanceId: string;
   ESUserName?: string | undefined;
-  ESUserPasswd?: string | Redacted.Redacted<string> | undefined;
+  ESUserPasswd?: Redacted.Redacted<string> | undefined;
   EnableMonitoring?: number | undefined;
   EnableDashboard?: number | undefined;
   KafkaEndpoint?: string | undefined;
@@ -175,7 +175,7 @@ export interface CollectorOutputInstance {
   SesTopicName?: string | undefined;
   SesTopicAddress?: string | undefined;
   SesTopicUserName?: string | undefined;
-  SesTopicPasswd?: string | Redacted.Redacted<string> | undefined;
+  SesTopicPasswd?: Redacted.Redacted<string> | undefined;
   LogstashListenPort?: number | undefined;
   SesSpaceId?: string | undefined;
 }
@@ -258,7 +258,7 @@ export interface CreateIndexRequest {
   IndexName: string;
   IndexMetaJson: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -293,7 +293,7 @@ export interface CreateInstanceRequest {
   EsVersion: string;
   VpcId: string;
   SubnetId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   ChargeType?: string | undefined;
@@ -405,7 +405,7 @@ export interface CreateServerlessInstanceRequest {
   IndexMetaJson?: string | undefined;
   SpaceId?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ServerlessDi?: ServerlessDi | undefined;
   AutoGetIp?: number | undefined;
   TagList?: TagInfoList | undefined;
@@ -466,7 +466,7 @@ export interface DeleteIndexRequest {
   IndexType: string;
   IndexName: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   BackingIndexName?: string | undefined;
   IndexPhrase?: string | undefined;
   IndexNames?: StringList | undefined;
@@ -819,7 +819,7 @@ export interface DescribeIndexListRequest {
   InstanceId?: string | undefined;
   IndexName?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Offset?: number | undefined;
   Limit?: number | undefined;
   OrderBy?: string | undefined;
@@ -903,7 +903,7 @@ export interface DescribeIndexMetaRequest {
   IndexType: string;
   IndexName: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2131,7 +2131,7 @@ export interface RestoreClusterSnapshotRequest {
   RepositoryName: string;
   SnapshotName: string;
   TargetInstanceId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   IndexSettings?: string | undefined;
   IncludeGlobalState?: StringList | undefined;
   Indices?: string | undefined;
@@ -2226,7 +2226,7 @@ export interface UpdateIndexRequest {
   IndexName: string;
   UpdateMetaJson?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RolloverBackingIndex?: boolean | undefined;
   MountIndex?: boolean | undefined;
   IndexUuid?: string | undefined;
@@ -2254,7 +2254,7 @@ export interface UpdateInstanceRequest {
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   EsConfig?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EsAcl?: EsAcl | undefined;
   DiskSize?: number | undefined;
   NodeType?: string | undefined;
@@ -2310,7 +2310,7 @@ export interface UpdateInstancePublicAccessRequest {
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   EsConfig?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EsAcl?: EsAcl | undefined;
   DiskSize?: number | undefined;
   NodeType?: string | undefined;
@@ -2371,7 +2371,7 @@ export interface UpdateJdkResponse {
 export interface LogstashBindedES {
   ESInstanceId: string;
   ESUserName: string;
-  ESPassword: string | Redacted.Redacted<string>;
+  ESPassword: Redacted.Redacted<string>;
 }
 export interface UpdateLogstashInstanceRequest {
   InstanceId: string;
@@ -2429,7 +2429,7 @@ export interface KibanaPublicAcl {
 export interface UpdateServerlessInstanceRequest {
   InstanceId: string;
   UpdateMetaJson?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KibanaPrivateAccess?: string | undefined;
   KibanaPublicAccess?: string | undefined;
   KibanaPublicAcl?: KibanaPublicAcl | undefined;

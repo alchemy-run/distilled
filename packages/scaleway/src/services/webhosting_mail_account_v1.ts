@@ -37,7 +37,7 @@ export interface ChangeMailAccountPasswordRequest {
   /** Username part of the mail account address. */
   username?: string | undefined;
   /** New password for the mail account. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MailAccount {
   /** Domain part of the mail account address. */
@@ -56,7 +56,7 @@ export interface CreateMailAccountRequest {
   /** Username part address of the mail account address. */
   username?: string | undefined;
   /** Password for the new mail account. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ListMailAccountsRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 export type ListMailAccountsRequestOrderBy =

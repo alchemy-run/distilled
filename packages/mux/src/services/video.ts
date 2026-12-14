@@ -777,9 +777,9 @@ export interface CreateSimulcastTargetRequest {
   /** Arbitrary user-supplied metadata set by you when creating a simulcast target. */
   passthrough?: string | undefined;
   /** Stream Key represents a stream identifier on the third party live streaming service to send the parent live stream to. Only used for RTMP(s) simulcast destinations. */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** The RTMP(s) or SRT endpoint for a simulcast destination. * For RTMP(s) destinations, this should include the application name for the third party live streaming service, for example: `rtmp://live.example.com/app`. * For SRT destinations, this should be a fully formed SRT connection string, for example: `srt://srt-live.example.com:1234?streamid={stream_key}&passphrase={srt_passphrase}`. Note: SRT simulcast targets can only be used when an source is connected over SRT. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export type CreateLiveStreamRequestSimulcastTargetsList = Array<CreateSimulcastTargetRequest>;
 /** Customer provided metadata about this live stream. Note: This metadata may be publicly available via the video player. Do not include PII or sensitive information. */
@@ -951,9 +951,9 @@ export interface CreateLiveStreamSimulcastTargetRequest {
   /** Arbitrary user-supplied metadata set by you when creating a simulcast target. */
   passthrough?: string | undefined;
   /** Stream Key represents a stream identifier on the third party live streaming service to send the parent live stream to. Only used for RTMP(s) simulcast destinations. */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** The RTMP(s) or SRT endpoint for a simulcast destination. * For RTMP(s) destinations, this should include the application name for the third party live streaming service, for example: `rtmp://live.example.com/app`. * For SRT destinations, this should be a fully formed SRT connection string, for example: `srt://srt-live.example.com:1234?streamid={stream_key}&passphrase={srt_passphrase}`. Note: SRT simulcast targets can only be used when an source is connected over SRT. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface SimulcastTargetResponse {
   data: SimulcastTarget;
@@ -1364,7 +1364,7 @@ export interface ListLiveStreamsRequest {
   /** Offset by this many pages, of the size of `limit` */
   page?: number | undefined;
   /** Filter response to return live stream for this stream key only */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** Filter response to return live streams with the specified status only */
   status?: LiveStreamStatus | (string & {}) | undefined;
 }

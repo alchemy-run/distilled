@@ -296,7 +296,7 @@ export interface DiagnosticStorageProperties {
   /** Authentication Type */
   authenticationType: DiagnosticStoragePropertiesAuthenticationType | (string & {});
   /** ConnectionString of the diagnostic storage account */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** ResourceId of the diagnostic storage account */
   resourceId: string;
 }

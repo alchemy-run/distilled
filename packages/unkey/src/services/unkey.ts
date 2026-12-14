@@ -329,7 +329,7 @@ export interface CliExchangeTokenRequest {
   /** loginId from cli.startDeviceLogin. */
   loginId?: string | undefined;
   /** Refresh token from the previous login or token exchange. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
 }
 /** Session credentials returned by a successful token exchange. */
 export interface V2CliExchangeTokenResponseData {

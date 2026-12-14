@@ -79,7 +79,7 @@ export interface CreateDeploymentRequest {
   /** Number of shard for the deployment. */
   shard_count?: number | null | undefined;
   /** Password for the initial user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Minimum CPU count for the deployment. */
   cpu_min?: number | undefined;
   /** Maximum CPU count for the deployment. */
@@ -211,7 +211,7 @@ export interface CreateUserRequest {
   /** Name of the user. */
   name?: string | undefined;
   /** Password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Indicates if the user is an administrator. */
   is_admin?: boolean | undefined;
 }
@@ -464,7 +464,7 @@ export interface UpdateUserRequest {
   /** Name of the user. */
   name: string;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Updates the user administrator permissions. */
   is_admin?: boolean | null | undefined;
 }

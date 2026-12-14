@@ -3090,7 +3090,7 @@ export interface UploadFileRangeFromURLRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** If the file last write time should be preserved or overwritten */
   xMsFileLastWriteTime?:
     | UploadFileRangeFromURLRequestXMsFileLastWriteTime

@@ -4080,7 +4080,7 @@ export interface AzureTenant {
   /** The Client ID, also known as the Application ID in Azure, is a unique identifier for an application. It's used to identify the application during the authentication process. Your Application (client) ID is listed in the application's overview page. You can navigate to your application via the Azure Directory. */
   app_client_id: string;
   /** The Client Secret is a confidential piece of information known only to the application and Azure AD. It's used to prove the application's identity. Your Client Secret is available from the application's secrets page. You can navigate to your application via the Azure Directory. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** If provided, the custom scope to be requested from Microsoft when acquiring an OAuth 2 access token. This custom scope is used only in conjunction with the HTTP action. A resource's scope is constructed by using the identifier URI for the resource and .default, separated by a forward slash (/) as follows:{identifierURI}/.default. */
   custom_scopes?: string | undefined;
   /** The Tenant ID, also known as the Directory ID in Azure, is a unique identifier that represents an Azure AD instance. Your Tenant ID (Directory ID) is listed in your Active Directory overview page under the 'Tenant information' section. */
@@ -6192,9 +6192,9 @@ export type AWSAccountTags = Array<string>;
 /** AWS Authentication config to integrate your account using an access key pair. */
 export interface AWSAuthConfigKeys {
   /** AWS Access Key ID. */
-  access_key_id: string | Redacted.Redacted<string>;
+  access_key_id: Redacted.Redacted<string>;
   /** AWS Secret Access Key. */
-  secret_access_key?: string | Redacted.Redacted<string> | undefined;
+  secret_access_key?: Redacted.Redacted<string> | undefined;
 }
 /** AWS Authentication config to integrate your account using an IAM role. */
 export interface AWSAuthConfigRole {
@@ -7833,7 +7833,7 @@ export type CloudflareAccountCreateRequestAttributesZonesList = Array<string>;
 /** Attributes object for creating a Cloudflare account. */
 export interface CloudflareAccountCreateRequestAttributes {
   /** The API key (or token) for the Cloudflare account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The email associated with the Cloudflare account. If an API key is provided (and not a token), this field is also required. */
   email?: string | undefined;
   /** The name of the Cloudflare account. */
@@ -8125,9 +8125,9 @@ export type ConfluentAccountCreateRequestAttributesTagsList = Array<string>;
 /** Attributes associated with the account creation request. */
 export interface ConfluentAccountCreateRequestAttributes {
   /** The API key associated with your Confluent account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The API secret associated with your Confluent account. */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
   /** A list of Confluent resources associated with the Confluent account. */
   resources?: ConfluentAccountCreateRequestAttributesResourcesList | undefined;
   /** A list of strings representing tags. Can be a single key, or key-value pairs separated by a colon. */
@@ -11396,7 +11396,7 @@ export type FastlyAccountCreateRequestAttributesServicesList = Array<FastlyServi
 /** Attributes object for creating a Fastly account. */
 export interface FastlyAccountCreateRequestAttributes {
   /** The API key for the Fastly account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the Fastly account. */
   name: string;
   /** A list of services belonging to the parent account. */
@@ -13264,7 +13264,7 @@ export interface LogsArchiveEncryptionS3 {
 /** The S3 Archive's integration destination using an access key. */
 export interface LogsArchiveIntegrationS3AccessKey {
   /** The access key ID for the integration. */
-  access_key_id: string | Redacted.Redacted<string>;
+  access_key_id: Redacted.Redacted<string>;
 }
 /** The S3 Archive's integration destination using an IAM role. */
 export interface LogsArchiveIntegrationS3Role {
@@ -13392,7 +13392,7 @@ export type CustomDestinationHttpDestinationAuthBasicType = "basic";
 /** Basic access authentication. */
 export interface CustomDestinationHttpDestinationAuthBasic {
   /** The password of the authentication. This field is not returned by the API. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   type: CustomDestinationHttpDestinationAuthBasicType;
   /** The username of the authentication. This field is not returned by the API. */
   username: string;
@@ -13425,7 +13425,7 @@ export type CustomDestinationForwardDestinationSplunkType = "splunk_hec";
 /** The Splunk HTTP Event Collector (HEC) destination. */
 export interface CustomDestinationForwardDestinationSplunk {
   /** Access token of the Splunk HTTP Event Collector. This field is not returned by the API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The destination for which logs will be forwarded to. Must have HTTPS scheme and forwarding back to Datadog is not allowed. */
   endpoint: string;
   /** The Splunk sourcetype for the events sent to this Splunk destination. If the field is absent from the request and no sourcetype has been previously set on this destination, the default sourcetype `_json` is used. On update, if the field is absent from the request but a sourcetype was previously set, the previous value is kept. If set to `null`, the sourcetype field is omitted from the forwarded event entirely. Otherwise, the provided string value is used as the sourcetype. */
@@ -13435,7 +13435,7 @@ export interface CustomDestinationForwardDestinationSplunk {
 /** Basic access authentication. */
 export interface CustomDestinationElasticsearchDestinationAuth {
   /** The password of the authentication. This field is not returned by the API. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username of the authentication. This field is not returned by the API. */
   username: string;
 }
@@ -14789,7 +14789,7 @@ export interface WebhooksOAuth2ClientCredentialsCreateAttributes {
   /** The OAuth2 client ID issued by the authorization server. */
   client_id: string;
   /** The OAuth2 client secret issued by the authorization server. Write-only; never returned by the API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Human-readable name for this auth method. Must be unique within your organization. */
   name: string;
   /** Space-separated list of OAuth2 scopes to request. */
@@ -14835,13 +14835,13 @@ export interface WebhooksOAuth2ClientCredentialsResponse {
 /** Attributes object for an Okta account. */
 export interface OktaAccountAttributes {
   /** The API key of the Okta account. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The authorization method for an Okta account. */
   auth_method: string;
   /** The Client ID of an Okta app integration. */
   client_id?: string | undefined;
   /** The client secret of an Okta app integration. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The domain of the Okta account. */
   domain: string;
   /** The name of the Okta account. */
@@ -15437,7 +15437,7 @@ export type OpsgenieServiceRegionType = "us" | "eu" | "custom";
 /** The Opsgenie account attributes for a create request. */
 export interface OpsgenieAccountCreateAttributes {
   /** The Opsgenie API key for your Opsgenie account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   region: OpsgenieServiceRegionType | (string & {});
 }
 /** Opsgenie account resource type. */
@@ -15472,7 +15472,7 @@ export interface OpsgenieServiceCreateAttributes {
   /** The name for the Opsgenie service. */
   name: string;
   /** The Opsgenie API key for your Opsgenie service. */
-  opsgenie_api_key: string | Redacted.Redacted<string>;
+  opsgenie_api_key: Redacted.Redacted<string>;
   region: OpsgenieServiceRegionType | (string & {});
 }
 /** Opsgenie service resource type. */
@@ -16122,7 +16122,7 @@ export type ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy = "basi
 /** Authentication settings for the Elasticsearch destination. When `strategy` is `basic`, use `username_key` and `password_key` to reference credentials stored in environment variables or secrets. */
 export interface ObservabilityPipelineElasticsearchDestinationAuth {
   /** Name of the environment variable or secret that holds the Elasticsearch password (used when `strategy` is `basic`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   strategy: ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy | (string & {});
   /** Name of the environment variable or secret that holds the Elasticsearch username (used when `strategy` is `basic`). */
   username_key?: string | undefined;
@@ -16271,7 +16271,7 @@ export interface ObservabilityPipelineHttpClientDestination {
   /** A list of component IDs whose output is used as the input for this component. */
   inputs: ObservabilityPipelineHttpClientDestinationInputsList;
   /** Name of the environment variable or secret that holds the password (used when `auth_strategy` is `basic`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   tls?: ObservabilityPipelineClientTls | undefined;
   /** Name of the environment variable or secret that holds the bearer token (used when `auth_strategy` is `bearer`). */
   token_key?: string | undefined;
@@ -16290,7 +16290,7 @@ export interface ObservabilityPipelineAmazonOpenSearchDestinationAuth {
   /** External ID for the assumed role (used with `aws` strategy). */
   external_id?: string | undefined;
   /** Name of the environment variable or secret that holds the Amazon OpenSearch password (used when `strategy` is `basic`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   /** Session name for the assumed role (used with `aws` strategy). */
   session_name?: string | undefined;
   strategy: ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy | (string & {});
@@ -16551,7 +16551,7 @@ export interface ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecr
   /** The Microsoft Entra application (client) ID. */
   azure_client_id: string;
   /** Name of the environment variable or secret that holds the Microsoft Entra application client secret. */
-  azure_client_secret_key: string | Redacted.Redacted<string>;
+  azure_client_secret_key: Redacted.Redacted<string>;
   azure_credential_kind: ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecretKind;
   /** The Microsoft Entra tenant ID. */
   azure_tenant_id: string;
@@ -16567,7 +16567,7 @@ export interface ObservabilityPipelineAzureDataExplorerDestinationAuthClientCert
   /** The Microsoft Entra tenant ID. */
   azure_tenant_id: string;
   /** Name of the environment variable or secret that holds the password for the client certificate. */
-  certificate_password_key?: string | Redacted.Redacted<string> | null | undefined;
+  certificate_password_key?: Redacted.Redacted<string> | null | undefined;
   /** Path to the `.pfx` client certificate file on the Worker. */
   certificate_path: string;
 }
@@ -16673,7 +16673,7 @@ export type ObservabilityPipelineClickhouseDestinationAuthStrategy = "basic";
 /** HTTP Basic Authentication credentials for the ClickHouse destination. When `strategy` is `basic`, provide `username_key` and `password_key` that reference environment variables or secrets containing the credentials. */
 export interface ObservabilityPipelineClickhouseDestinationAuth {
   /** Name of the environment variable or secret that contains the ClickHouse password. */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   strategy: ObservabilityPipelineClickhouseDestinationAuthStrategy | (string & {});
   /** Name of the environment variable or secret that contains the ClickHouse username. */
   username_key?: string | undefined;
@@ -16969,7 +16969,7 @@ export type ObservabilityPipelineKafkaSaslMechanism = "PLAIN" | "SCRAM-SHA-256" 
 export interface ObservabilityPipelineKafkaSasl {
   mechanism?: ObservabilityPipelineKafkaSaslMechanism | (string & {}) | undefined;
   /** Name of the environment variable or secret that holds the SASL password. */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   /** Name of the environment variable or secret that holds the SASL username. */
   username_key?: string | undefined;
 }
@@ -17016,7 +17016,7 @@ export interface MicrosoftSentinelDestination {
   /** Azure AD client ID used for authentication. */
   client_id: string;
   /** Name of the environment variable or secret that holds the Azure AD client secret. */
-  client_secret_key?: string | Redacted.Redacted<string> | undefined;
+  client_secret_key?: Redacted.Redacted<string> | undefined;
   /** Name of the environment variable or secret that holds the Data Collection Endpoint (DCE) URI. */
   dce_uri_key?: string | undefined;
   /** The immutable ID of the Data Collection Rule (DCR). */
@@ -17260,7 +17260,7 @@ export interface ObservabilityPipelineDatabricksZerobusDestinationAuth {
   /** Your service principal application ID (UUID). */
   client_id: string;
   /** Name of the environment variable or secret that holds the OAuth client secret used to authenticate with the Databricks ingestion endpoint. */
-  client_secret_key?: string | Redacted.Redacted<string> | undefined;
+  client_secret_key?: Redacted.Redacted<string> | undefined;
 }
 /** A list of component IDs whose output is used as the `input` for this component. */
 export type ObservabilityPipelineDatabricksZerobusDestinationInputsList = Array<string>;
@@ -17320,7 +17320,7 @@ export interface ObservabilityPipelinePrometheusRemoteWriteDestination {
   /** A list of component IDs whose output is used as the `input` for this component. */
   inputs: ObservabilityPipelinePrometheusRemoteWriteDestinationInputsList;
   /** Name of the environment variable or secret that holds the password (used when `auth_strategy` is `basic`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   /** The tenant ID to include with outgoing requests. Used by multi-tenant Prometheus Remote Write receivers. */
   tenant_id?: string | undefined;
   tls?: ObservabilityPipelineClientTls | undefined;
@@ -17581,7 +17581,7 @@ export interface ObservabilityPipelineEnrichmentTableFieldVrlLookup {
 /** Looks up a value stored as a pipeline secret. */
 export interface ObservabilityPipelineEnrichmentTableFieldSecretLookup {
   /** The name of the secret containing the lookup key value. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Specifies the source of the key value used for enrichment table lookups. Can be a plain field path string or an object specifying `event`, `vrl`, or `secret`. */
 export type ObservabilityPipelineEnrichmentTableFileKeyItemField =
@@ -18875,7 +18875,7 @@ export interface ObservabilityPipelineHttpClientSource {
   /** The unique identifier for this component. Used in other parts of the pipeline to reference this component (for example, as the `input` to downstream components). */
   id: string;
   /** Name of the environment variable or secret that holds the password (used when `auth_strategy` is `basic`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   /** The interval (in seconds) between HTTP scrape requests. */
   scrape_interval_secs?: number | undefined;
   /** The timeout (in seconds) for each scrape request. */
@@ -18932,7 +18932,7 @@ export interface ObservabilityPipelineHttpServerSource {
   /** Unique ID for the HTTP server source. */
   id: string;
   /** Name of the environment variable or secret that holds the password (used when `auth_strategy` is `plain`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   tls?: ObservabilityPipelineMtlsServerTls | undefined;
   type: ObservabilityPipelineHttpServerSourceType;
   /** Name of the environment variable or secret that holds the username (used when `auth_strategy` is `plain`). */
@@ -19146,7 +19146,7 @@ export interface ObservabilityPipelineWebsocketSource {
   /** The unique identifier for this component. */
   id: string;
   /** Name of the environment variable or secret that holds the password. Used when `auth_strategy` is `basic`. */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   tls?: ObservabilityPipelineWebsocketSourceTls | undefined;
   /** Name of the environment variable or secret that holds the bearer token. Used when `auth_strategy` is `bearer`. */
   token_key?: string | undefined;
@@ -19179,7 +19179,7 @@ export interface ObservabilityPipelinePrometheusRemoteWriteSource {
   /** The unique identifier for this component. Used in other parts of the pipeline to reference this component (for example, as the `input` to downstream components). */
   id: string;
   /** Name of the environment variable or secret that holds the password (used when `auth_strategy` is `plain`). */
-  password_key?: string | Redacted.Redacted<string> | undefined;
+  password_key?: Redacted.Redacted<string> | undefined;
   /** The HTTP path on which the source listens for incoming Prometheus Remote Write requests. */
   path: string;
   tls?: ObservabilityPipelineMtlsServerTls | undefined;
@@ -22641,7 +22641,7 @@ export interface StatusPage {
 /** The Statuspage account attributes for a create request. */
 export interface StatuspageAccountCreateAttributes {
   /** The Statuspage API key for your Statuspage account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 /** Statuspage account resource type. */
 export type StatuspageAccountType = "statuspage-account";
@@ -24035,7 +24035,7 @@ export interface CreateTenancyConfigDataAttributesAuthCredentials {
   /** The fingerprint of the OCI API signing key used for authentication. */
   fingerprint?: string | undefined;
   /** The PEM-encoded private key corresponding to the OCI API signing key fingerprint. */
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
 }
 /** List of compartment tag filters to scope log collection to specific compartments. */
 export type CreateTenancyConfigDataAttributesLogsConfigCompartmentTagFiltersList = Array<string>;
@@ -25263,7 +25263,7 @@ export interface WorkflowDataAttributesInput {
   /** Tags of the workflow. */
   tags?: WorkflowDataAttributesInputTagsList | undefined;
   /** If a Webhook trigger is defined on this workflow, a webhookSecret is required and should be provided here. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
 }
 /** The definition of `WorkflowDataType` object. */
 export type WorkflowDataType = "workflows";
@@ -49638,7 +49638,7 @@ export interface AzureTenantUpdate {
   /** The Client ID, also known as the Application ID in Azure, is a unique identifier for an application. It's used to identify the application during the authentication process. Your Application (client) ID is listed in the application's overview page. You can navigate to your application via the Azure Directory. */
   app_client_id?: string | undefined;
   /** The Client Secret is a confidential piece of information known only to the application and Azure AD. It's used to prove the application's identity. Your Client Secret is available from the application's secrets page. You can navigate to your application via the Azure Directory. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** If provided, the custom scope to be requested from Microsoft when acquiring an OAuth 2 access token. This custom scope is used only in conjunction with the HTTP action. A resource's scope is constructed by using the identifier URI for the resource and .default, separated by a forward slash (/) as follows:{identifierURI}/.default. */
   custom_scopes?: string | undefined;
   /** The Tenant ID, also known as the Directory ID in Azure, is a unique identifier that represents an Azure AD instance. Your Tenant ID (Directory ID) is listed in your Active Directory overview page under the 'Tenant information' section. */
@@ -50651,7 +50651,7 @@ export type CloudflareAccountUpdateRequestAttributesZonesList = Array<string>;
 /** Attributes object for updating a Cloudflare account. */
 export interface CloudflareAccountUpdateRequestAttributes {
   /** The API key of the Cloudflare account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The email associated with the Cloudflare account. If an API key is provided (and not a token), this field is also required. */
   email?: string | undefined;
   /** The name of the Cloudflare account. */
@@ -50699,9 +50699,9 @@ export type ConfluentAccountUpdateRequestAttributesTagsList = Array<string>;
 /** Attributes object for updating a Confluent account. */
 export interface ConfluentAccountUpdateRequestAttributes {
   /** The API key associated with your Confluent account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The API secret associated with your Confluent account. */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
   /** A list of strings representing tags. Can be a single key, or key-value pairs separated by a colon. */
   tags?: ConfluentAccountUpdateRequestAttributesTagsList | undefined;
 }
@@ -51677,7 +51677,7 @@ export interface ExperimentsUpdateExposureSQLModelV2Response {
 /** Attributes object for updating a Fastly account. */
 export interface FastlyAccountUpdateRequestAttributes {
   /** The API key of the Fastly account. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The name of the Fastly account. */
   name?: string | undefined;
 }
@@ -52620,7 +52620,7 @@ export interface WebhooksOAuth2ClientCredentialsUpdateAttributes {
   /** The OAuth2 client ID issued by the authorization server. */
   client_id?: string | undefined;
   /** The OAuth2 client secret issued by the authorization server. Write-only; never returned by the API. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Human-readable name for this auth method. */
   name?: string | undefined;
   /** Space-separated list of OAuth2 scopes to request. */
@@ -52639,13 +52639,13 @@ export interface UpdateOAuth2ClientCredentialsRequest {
 /** Attributes object for updating an Okta account. */
 export interface OktaAccountUpdateRequestAttributes {
   /** The API key of the Okta account. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The authorization method for an Okta account. */
   auth_method: string;
   /** The Client ID of an Okta app integration. */
   client_id?: string | undefined;
   /** The client secret of an Okta app integration. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The domain associated with an Okta account. */
   domain: string;
 }
@@ -52767,7 +52767,7 @@ export interface UpdateOnCallScheduleRequest {
 /** The Opsgenie account attributes for an update request. */
 export interface OpsgenieAccountUpdateAttributes {
   /** The Opsgenie API key for your Opsgenie account. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   region?: OpsgenieServiceRegionType | (string & {}) | undefined;
 }
 /** Opsgenie account data for an update request. */
@@ -52789,7 +52789,7 @@ export interface OpsgenieServiceUpdateAttributes {
   /** The name for the Opsgenie service. */
   name?: string | undefined;
   /** The Opsgenie API key for your Opsgenie service. */
-  opsgenie_api_key?: string | Redacted.Redacted<string> | undefined;
+  opsgenie_api_key?: Redacted.Redacted<string> | undefined;
   region?: OpsgenieServiceRegionType | (string & {}) | undefined;
 }
 /** Opsgenie service for an update request. */
@@ -53842,7 +53842,7 @@ export interface UpdateStatusPageRequest {
 /** The Statuspage account attributes for an update request. */
 export interface StatuspageAccountUpdateAttributes {
   /** The Statuspage API key for your Statuspage account. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
 }
 /** Statuspage account data for an update request. */
 export interface StatuspageAccountUpdateData {
@@ -54309,7 +54309,7 @@ export interface WorkflowDataUpdateAttributesInput {
   /** Tags of the workflow. */
   tags?: WorkflowDataUpdateAttributesInputTagsList | undefined;
   /** If a Webhook trigger is defined on this workflow, a webhookSecret is required and should be provided here. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Data related to the workflow being updated. */
 export interface WorkflowDataUpdateInput {

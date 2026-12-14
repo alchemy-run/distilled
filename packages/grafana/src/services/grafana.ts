@@ -226,7 +226,7 @@ export interface AdminCreateUserRequest {
   login?: string | undefined;
   name?: string | undefined;
   orgId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AdminCreateUserResponse {
   id?: number | undefined;
@@ -309,7 +309,7 @@ export interface AdminRevokeUserAuthTokenRequest {
 }
 export interface AdminUpdateUserPasswordRequest {
   user_id: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AdminUpdateUserPermissionsRequest {
   user_id: string;
@@ -327,8 +327,8 @@ export interface CancelSnapshotRequest {
 }
 export interface CancelSnapshotResponse {}
 export interface ChangeUserPasswordRequest {
-  newPassword?: string | Redacted.Redacted<string> | undefined;
-  oldPassword?: string | Redacted.Redacted<string> | undefined;
+  newPassword?: Redacted.Redacted<string> | undefined;
+  oldPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckDatasourceHealthWithUIDRequest {
   uid: string;
@@ -521,7 +521,7 @@ export interface CreateOrgResponse {
 }
 export interface CreatePublicDashboardRequest {
   dashboardUid: string;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   annotationsEnabled?: boolean | undefined;
   isEnabled?: boolean | undefined;
   share?: string | undefined;
@@ -720,7 +720,7 @@ export interface ServiceAccountDTO {
   uid?: string | undefined;
 }
 export interface CreateSessionRequest {
-  authToken?: string | Redacted.Redacted<string> | undefined;
+  authToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CloudMigrationSessionResponseDTO {
   created?: string | undefined;
@@ -3369,7 +3369,7 @@ export interface UpdateProviderSettingsRequest {
 export interface UpdatePublicDashboardRequest {
   dashboardUid: string;
   uid: string;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   annotationsEnabled?: boolean | undefined;
   isEnabled?: boolean | undefined;
   share?: string | undefined;

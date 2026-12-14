@@ -27,7 +27,7 @@ const TELEMETRY = {
 
 export interface RotateTokenRequest {
   /** The `xoxe` refresh token that was issued along with the old app configuration token. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export interface RotateTokenResponse {
   /** Always `true` (a failed call raises a typed error instead). */

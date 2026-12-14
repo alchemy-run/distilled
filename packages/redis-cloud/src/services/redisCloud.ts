@@ -964,13 +964,13 @@ export interface CreateCloudAccountRequest {
   /** Optional. Cloud provider. Default: 'AWS' */
   provider?: CreateCloudAccountRequestProvider | (string & {}) | undefined;
   /** Cloud provider access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Cloud provider secret key. */
-  accessSecretKey: string | Redacted.Redacted<string>;
+  accessSecretKey: Redacted.Redacted<string>;
   /** Cloud provider management console username. */
   consoleUsername: string;
   /** Cloud provider management console password. */
-  consolePassword: string | Redacted.Redacted<string>;
+  consolePassword: Redacted.Redacted<string>;
   /** Cloud provider management console login URL. */
   signInLoginUrl: string;
 }
@@ -1176,11 +1176,11 @@ export interface CreateDatabaseRequest {
   /** Optional. When 'true', requires TLS authentication for all connections - mTLS with valid clientTlsCertificates, regular TLS when clientTlsCertificates is not provided. Default: 'false' */
   enableTls?: boolean | undefined;
   /** Optional. Password to access the database. If not set, a random 32-character alphanumeric password will be automatically generated. Can only be set if 'protocol' is 'redis'. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Memcached (SASL) Username to access the database. If not set, the username will be set to a 'mc-' prefix followed by a random 5 character long alphanumeric. Can only be set if 'protocol' is 'memcached'. */
   saslUsername?: string | undefined;
   /** Optional. Memcached (SASL) Password to access the database. If not set, a random 32 character long alphanumeric password will be automatically generated. Can only be set if 'protocol' is 'memcached'. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Redis database alert details. */
   alerts?: CreateDatabaseRequestAlertsList | undefined;
   /** Optional. Redis advanced capabilities (also known as modules) to be provisioned in the database. Use GET /database-modules to get a list of available advanced capabilities. Don't specify modules for database versions 8 and above. All capabilities are bundled in the database by default. */
@@ -1338,7 +1338,7 @@ export interface CreateFixedDatabaseRequest {
   /** Optional. When 'true', requires TLS authentication for all connections - mTLS with valid clientTlsCertificates, regular TLS when clientTlsCertificates is not provided. Default: 'false' */
   enableTls?: boolean | undefined;
   /** Optional. Password to access the database. If not set, a random 32-character alphanumeric password will be automatically generated. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Redis database alert details. */
   alerts?: CreateFixedDatabaseRequestAlertsList | undefined;
   /** Optional. Redis advanced capabilities (also known as modules) to be provisioned in the database. Use GET /database-modules to get a list of available advanced capabilities. Can only be set if 'protocol' is 'redis'. Don't specify modules for database versions 8 and above. All capabilities are bundled in the database by default. */
@@ -1356,7 +1356,7 @@ export interface MemoryStoreModelCredentials {
   /** How the supplied secret is interpreted. Required */
   type: MemoryStoreModelCredentialsType | (string & {});
   /** The provider API key. Required on create. On update an omitted or blank value keeps the current key, so only the key being rotated needs to be sent */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Requested model selection for one purpose (LLM or embedding). On create, llm and longTermMemory.embedding must be supplied together to opt the store into customer-selected models; supplying only one is rejected. Omitting both keeps the platform-owned configuration, and such a store cannot be moved onto customer-selected models later: an update with llm is rejected with /errors/model-config-immutable */
 export interface MemoryStoreModelConfig {
@@ -1860,7 +1860,7 @@ export interface CreateUserRequest {
   /** Name of the database access role to assign to this user. Use GET '/acl/roles' to get a list of database access roles. */
   role: string;
   /** The database password for this user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateUserResponse {}
 /** Optional. List of VPC CIDRs. */
@@ -2022,7 +2022,7 @@ export interface DeleteFixedDatabaseByIDRequest {
   /** Optional. When 'true', requires TLS authentication for all connections - mTLS with valid clientTlsCertificates, regular TLS when clientTlsCertificates is not provided. If enableTls is set to 'false' while mTLS is required, it will remove the mTLS requirement and erase previously provided clientTlsCertificates. */
   enableTls?: boolean | undefined;
   /** Optional. Changes the password used to access the database with the 'default' user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. When 'true', allows connecting to the database with the 'default' user. When 'false', only defined access control users can connect to the database. */
   enableDefaultUser?: boolean | undefined;
   /** Optional. Changes Redis database alert details. */
@@ -3278,13 +3278,13 @@ export interface UpdateCloudAccountRequest {
   /** name */
   name?: string | undefined;
   /** Cloud provider access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Cloud provider secret key. */
-  accessSecretKey: string | Redacted.Redacted<string>;
+  accessSecretKey: Redacted.Redacted<string>;
   /** Cloud provider management console username. */
   consoleUsername: string;
   /** Cloud provider management console password. */
-  consolePassword: string | Redacted.Redacted<string>;
+  consolePassword: Redacted.Redacted<string>;
   /** Optional. Cloud provider management console login URL. */
   signInLoginUrl?: string | undefined;
 }
@@ -3327,7 +3327,7 @@ export interface LocalRegionPropertiesInput {
   /** Optional. Type and rate of data persistence for this region. If set, 'globalDataPersistence' will not apply to this region. */
   dataPersistence?: LocalRegionPropertiesInputDataPersistence | (string & {}) | undefined;
   /** Optional. Changes the password used to access the database in this region. If set, 'globalPassword' will not apply to this region. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. List of source IP addresses or subnet masks to whitelist in this region. If set, Redis clients will be able to connect to the database in this region only from within the specified source IP addresses ranges, and 'globalSourceIp' will not apply to this region. Example: ['192.168.10.0/32', '192.168.12.0/24'] */
   sourceIp?: LocalRegionPropertiesInputSourceIpList | undefined;
   /** Optional. Redis database alert settings for this region. If set, 'glboalAlerts' will not apply to this region. */
@@ -3380,7 +3380,7 @@ export interface UpdateCrdbLocalPropertiesRequest {
     | (string & {})
     | undefined;
   /** Optional. Changes the password used to access the database in all regions that don't set a local 'password'. */
-  globalPassword?: string | Redacted.Redacted<string> | undefined;
+  globalPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. When 'true', allows connecting to the database with the 'default' user in all regions that don't set local 'enableDefaultUser'. When 'false', only defined access control users can connect to the database. */
   globalEnableDefaultUser?: boolean | undefined;
   /** Optional. List of source IP addresses or subnet masks to whitelist in all regions that don't set local 'sourceIp' settings. If set, Redis clients will be able to connect to this database only from within the specified source IP addresses ranges. Example: ['192.168.10.0/32', '192.168.12.0/24'] */
@@ -3461,11 +3461,11 @@ export interface UpdateDatabaseRequest {
   /** Optional. If set to 'true', the database will use the external endpoint for OSS Cluster API. This setting blocks the database's private endpoint. Can only be set if 'supportOSSClusterAPI' is 'true'. */
   useExternalEndpointForOSSClusterApi?: boolean | undefined;
   /** Optional. Changes the password used to access the database with the 'default' user. Can only be set if 'protocol' is 'redis'. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Changes the Memcached (SASL) username to access the database. Can only be set if 'protocol' is 'memcached'. */
   saslUsername?: string | undefined;
   /** Optional. Changes the Memcached (SASL) password to access the database. Can only be set if 'protocol' is 'memcached'. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. List of source IP addresses or subnet masks to allow. If specified, Redis clients will be able to connect to this database only from within the specified source IP addresses ranges. Example: '['192.168.10.0/32', '192.168.12.0/24']' */
   sourceIp?: UpdateDatabaseRequestSourceIpList | undefined;
   /** Optional. A public key client TLS/SSL certificate with new line characters replaced with '\n'. If specified, mTLS authentication will be required to authenticate user connections if it is not already required. If set to an empty string, TLS client certificates will be removed and mTLS will not be required. TLS connection may still apply, depending on the value of 'enableTls'. */
@@ -3738,7 +3738,7 @@ export interface UpdateUser1Request {
   /** Optional. Changes the ACL role assigned to the user. Use GET '/acl/roles' to get a list of database access roles. */
   role?: string | undefined;
   /** Optional. Changes the user's database password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Optional. List of VPC CIDRs. */
 export type UpdateVpcPeeringRequestVpcCidrsList = Array<string>;

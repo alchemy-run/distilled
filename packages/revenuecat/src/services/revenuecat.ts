@@ -1562,7 +1562,7 @@ export interface AmazonAppCreateAmazon {
   /** The package name of the app */
   package_name: string;
   /** Your Amazon Developer Identity Shared Key */
-  shared_secret?: string | Redacted.Redacted<string> | undefined;
+  shared_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface AmazonAppCreate {
   /** The name of the app */
@@ -1579,15 +1579,15 @@ export interface AppStoreAppCreateAppStore {
   /** The bundle ID of the app */
   bundle_id: string;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | undefined;
+  shared_secret?: Redacted.Redacted<string> | undefined;
   /** PKCS /#8 In App Key downloaded from App Store Connect in PEM format. Copy the contents of the file in this field. Mutually exclusive with copy_subscription_key_from_app_id. See instructions on how to get it in: https://www.revenuecat.com/docs/in-app-purchase-key-configuration */
-  subscription_private_key?: string | Redacted.Redacted<string> | undefined;
+  subscription_private_key?: Redacted.Redacted<string> | undefined;
   /** In App Key id. The ID of the downloaded in app key. You can get it from App Store Connect */
   subscription_key_id?: string | undefined;
   /** The key Issuer id. See instructions on how to obtain this in: https://www.revenuecat.com/docs/in-app-purchase-key-configuration#3-providing-the-issuer-id-to-revenuecat */
   subscription_key_issuer?: string | undefined;
   /** App Store Connect API Key downloaded from App Store Connect in PEM format. Copy the contents of the file in this field. Mutually exclusive with copy_app_store_connect_api_key_from_app_id. */
-  app_store_connect_api_key?: string | Redacted.Redacted<string> | undefined;
+  app_store_connect_api_key?: Redacted.Redacted<string> | undefined;
   /** App Store Connect API Key ID. The ID of the downloaded API key. You can get it from App Store Connect. */
   app_store_connect_api_key_id?: string | undefined;
   /** App Store Connect API Key Issuer ID. */
@@ -1614,7 +1614,7 @@ export interface MacAppStoreAppCreateMacAppStore {
   /** The bundle ID of the app */
   bundle_id: string;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | undefined;
+  shared_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface MacAppStoreAppCreate {
   /** The name of the app */
@@ -1631,7 +1631,7 @@ export interface PlayStoreAppCreatePlayStore {
   /** The package name of the app */
   package_name: string;
   /** Contents of the Google Cloud service account key JSON file. Copy the whole file into this field. See instructions on how to create it in: https://www.revenuecat.com/docs/creating-play-service-credentials */
-  play_service_account_credentials_json?: string | Redacted.Redacted<string> | undefined;
+  play_service_account_credentials_json?: Redacted.Redacted<string> | undefined;
 }
 export interface PlayStoreAppCreate {
   /** The name of the app */
@@ -1681,7 +1681,7 @@ export type RokuAppCreateType = "roku";
 /** Roku Channel Store details. Should only be used when type is roku. */
 export interface RokuAppCreateRoku {
   /** Roku Pay API key provided on the Roku Pay Web Services page. */
-  roku_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  roku_api_key?: Redacted.Redacted<string> | null | undefined;
   /** Channel ID provided on the Roku Channel page. */
   roku_channel_id?: string | null | undefined;
   /** Channel name that is displayed on the Roku Channel page. */
@@ -1700,7 +1700,7 @@ export type PaddleAppCreateType = "paddle";
 /** Paddle Billing details. Should only be used when type is paddle. */
 export interface PaddleAppCreatePaddle {
   /** Paddle Server-side API key provided on the Paddle dashboard. */
-  paddle_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  paddle_api_key?: Redacted.Redacted<string> | null | undefined;
   /** [Deprecated] Whether the app is tied to the sandbox environment. This field is deprecated and will be removed in the future. The environment is determined by the `paddle_api_key` format. */
   paddle_is_sandbox?: boolean | null | undefined;
 }
@@ -2492,7 +2492,7 @@ export interface CreateIAMOidcAuthenticationMethodRequest {
   /** Client id expected in the `aud` claim of the ID token. */
   client_id?: string | null | undefined;
   /** Client secret used for interactive login. It is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** OAuth scopes requested from the identity provider in addition to `openid`, which is always requested. */
   requested_scopes?: CreateIAMOidcAuthenticationMethodRequestRequestedScopesList | null | undefined;
   /** Dot-path selector of the ID token claim used as the app user id. When null, the `sub` claim is used. Cannot be changed after users signed in. */
@@ -2545,7 +2545,7 @@ export interface CreateIAMFacebookAuthenticationMethodRequest {
   /** Meta app id, matched against the token audience. */
   facebook_app_id: string;
   /** Meta app secret, used to verify Android access tokens. It is never returned. */
-  app_secret?: string | Redacted.Redacted<string> | null | undefined;
+  app_secret?: Redacted.Redacted<string> | null | undefined;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. When omitted, 5 seconds are used. */
   id_token_iat_freshness_seconds?: number | null | undefined;
 }
@@ -2559,7 +2559,7 @@ export interface CreateIAMFirebaseAuthenticationMethodRequest {
   /** Firebase project id, matched against the `aud` claim of the ID token. */
   firebase_project_id: string;
   /** Firebase web API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Firebase auth domain. */
   auth_domain: string;
 }
@@ -2804,7 +2804,7 @@ export interface AirbridgeIntegrationSettingsInput {
     | null
     | undefined;
   /** The Airbridge API token events are sent with. An active integration needs it. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateAirbridgeIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -2893,7 +2893,7 @@ export type AirshipIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Airship that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface AirshipIntegrationSettingsInput {
   /** The app key of the Airship project production events are sent to. Without it they are not sent. */
-  app_key?: string | Redacted.Redacted<string> | null | undefined;
+  app_key?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: AirshipIntegrationSettingsInputEvents | undefined;
   /** The cloud site of the Airship project, which decides where events are sent. `"US"` on create unless sent. */
@@ -2905,11 +2905,11 @@ export interface AirshipIntegrationSettingsInput {
     | null
     | undefined;
   /** The app key of the Airship project sandbox events are sent to. Without it they are not sent. */
-  sandbox_app_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_app_key?: Redacted.Redacted<string> | null | undefined;
   /** The bearer token sandbox events are sent with. Without it they are not sent. */
-  sandbox_token?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_token?: Redacted.Redacted<string> | null | undefined;
   /** The bearer token production events are sent with. Without it they are not sent. A token and an app key for at least one environment are required. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateAirshipIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -2991,15 +2991,15 @@ export interface AppsflyerIntegrationSettingsInput {
   /** The package name of the Android app, such as `com.example.app`. Production Android and Amazon Appstore events are sent to it; without it they are not sent. */
   android_app_id?: string | null | undefined;
   /** The dev key of the Android app. Production Android and Amazon Appstore events are sent with it; without it they are sent with `developer_key`. */
-  android_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  android_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** The dev key of the AppsFlyer account. Production events of the mobile apps are sent with it, for a platform that has no dev key of its own. They also need the app ID of their platform, `ios_app_id` or `android_app_id`. */
-  developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  developer_key?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
   events?: AppsflyerIntegrationSettingsInputEvents | undefined;
   /** The ID of the iOS app in AppsFlyer, with its `id` prefix, such as `id1150492051`. Production iOS events are sent to it; without it they are not sent. */
   ios_app_id?: string | null | undefined;
   /** The dev key of the iOS app. Production iOS events are sent with it; without it they are sent with `developer_key`. */
-  ios_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  ios_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** Whether the dev keys are S2S keys. Events of the mobile apps are then sent to the `api3.appsflyer.com` endpoint, which takes them. `false` on create unless sent. */
   is_server_to_server_key?: boolean | undefined;
   /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. `false` on create unless sent. */
@@ -3013,27 +3013,27 @@ export interface AppsflyerIntegrationSettingsInput {
   /** The package name of the Android app sandbox events are sent to. Without it sandbox Android and Amazon Appstore events are not sent. */
   sandbox_android_app_id?: string | null | undefined;
   /** The dev key sandbox Android and Amazon Appstore events are sent with; without it they are sent with `sandbox_developer_key`. */
-  sandbox_android_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_android_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** The dev key sandbox events of the mobile apps are sent with, for a platform that has no sandbox dev key of its own. They also need the sandbox app ID of their platform. */
-  sandbox_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** The ID of the iOS app sandbox events are sent to, with its `id` prefix. Without it sandbox iOS events are not sent. */
   sandbox_ios_app_id?: string | null | undefined;
   /** The dev key sandbox iOS events are sent with; without it they are sent with `sandbox_developer_key`. */
-  sandbox_ios_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_ios_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** The Web (PBA) bundle ID sandbox Stripe purchases are sent to, with `sandbox_web_developer_key`. */
   sandbox_web_bundle_id?: string | null | undefined;
   /** The Web (PBA) dev key sandbox Stripe purchases are sent with, along with `sandbox_web_bundle_id`; without both they are not sent there. */
-  sandbox_web_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_web_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** The S2S API token sandbox purchases from Stripe, Paddle and RevenueCat Web Billing are sent with, along with `sandbox_web_sdk_id`; without both they are not sent there. */
-  sandbox_web_s2s_api_token?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_web_s2s_api_token?: Redacted.Redacted<string> | null | undefined;
   /** The ID of the web app sandbox web purchases are sent to, with `sandbox_web_s2s_api_token`. */
   sandbox_web_sdk_id?: string | null | undefined;
   /** The Web (PBA) bundle ID of the web app. Production Stripe purchases are sent to it with `web_developer_key`. */
   web_bundle_id?: string | null | undefined;
   /** The Web (PBA) dev key. Production Stripe purchases are sent to AppsFlyer People-Based Attribution with it and `web_bundle_id`; without both they are not sent there. */
-  web_developer_key?: string | Redacted.Redacted<string> | null | undefined;
+  web_developer_key?: Redacted.Redacted<string> | null | undefined;
   /** An AppsFlyer S2S API token. Production purchases from Stripe, Paddle and RevenueCat Web Billing are sent to the web app with it and `web_sdk_id`; without both they are not sent there. */
-  web_s2s_api_token?: string | Redacted.Redacted<string> | null | undefined;
+  web_s2s_api_token?: Redacted.Redacted<string> | null | undefined;
   /** Where a web purchase is sent when the web credentials of its environment are set. `appsflyer_id_presence_prevails`: to the mobile app when the customer has the `$appsflyerId` attribute, and to the web app otherwise. `web_store_origin_prevails`: always to the web app. A purchase is never sent to both the mobile app and the web app. A Stripe purchase is sent to the web app twice when both sets of web credentials of its environment are set: once with `web_developer_key` and `web_bundle_id`, and once with `web_s2s_api_token` and `web_sdk_id`. Mobile store purchases are not affected. `"appsflyer_id_presence_prevails"` on create unless sent. */
   web_s2s_routing_mode?:
     | AppsflyerIntegrationSettingsInputWebS2sRoutingMode
@@ -3053,7 +3053,7 @@ export type CreateAppstackIntegrationRequestVendor = "appstack";
 /** The settings of an integration with Appstack that can be written. Sandbox events and redeemed purchases are sent only for the apps RevenueCat has turned them on for. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
 export interface AppstackIntegrationSettingsInput {
   /** The value of the Authorization header events are sent with. An active integration needs it. */
-  authorization_header?: string | Redacted.Redacted<string> | null | undefined;
+  authorization_header?: Redacted.Redacted<string> | null | undefined;
   /** The webhook URL Appstack gives for RevenueCat events. It starts with `https://api.event.appstack.tech/revenuecat/webhook/`. An active integration needs it. */
   webhook_url?: string | null | undefined;
 }
@@ -3111,7 +3111,7 @@ export type AsaptyIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Asapty that can be written. Only production App Store events of customers attributed to Apple Search Ads are sent. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface AsaptyIntegrationSettingsInput {
   /** The ID of the Asapty account events are sent to. An active integration needs it. */
-  asapty_id?: string | Redacted.Redacted<string> | null | undefined;
+  asapty_id?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: AirshipIntegrationSettingsInputEvents | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
@@ -3187,9 +3187,9 @@ export type BranchIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Branch that can be written. Only events that have a price are sent: from the App Store, the Play Store, the Amazon Appstore or the Galaxy Store, or from another store for a customer last seen on iOS or Android. A trial start is sent as the `START_TRIAL` event of Branch. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as its `PURCHASE` event, with their name as its alias. The other events are sent as custom events under their name. An event named like one of those is sent the way that one is. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface BranchIntegrationSettingsInput {
   /** The live key of the Branch app, which production events are sent with. Without it they are not sent. An active integration needs the key of at least one environment. */
-  branch_key_live?: string | Redacted.Redacted<string> | null | undefined;
+  branch_key_live?: Redacted.Redacted<string> | null | undefined;
   /** The test key of the Branch app, which sandbox events are sent with. Without it they are not sent. */
-  branch_key_test?: string | Redacted.Redacted<string> | null | undefined;
+  branch_key_test?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: BranchIntegrationSettingsInputEvents | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
@@ -3302,7 +3302,7 @@ export type BrazeIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Braze that can be written. An event that should have a price and has none is not sent, and a transfer is sent only for the customer it was transferred to. `event_format` says what events are sent as. With `custom_events` every event is a Braze custom event. With `purchase_events` an initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are Braze purchase objects. With `ecommerce_events`, which only the projects RevenueCat has turned it on for can choose, those and refunds are Braze eCommerce events. Every other event is a custom event. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface BrazeIntegrationSettingsInput {
   /** The REST API key production events are sent with. Without it they are not sent. A key for at least one environment is required. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** What events are sent to Braze as. `custom_events`: every event is a custom event. `purchase_events`: purchases are purchase objects. `ecommerce_events`: purchases and refunds are eCommerce events, only in the projects RevenueCat has turned them on for. An integration set to it in another project sends custom events. `"custom_events"` on create unless sent. One of `custom_events`, `purchase_events`. A project can have choices that are not listed here. Read the choices of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing one. */
   event_format?: string | undefined;
   /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
@@ -3316,7 +3316,7 @@ export interface BrazeIntegrationSettingsInput {
     | null
     | undefined;
   /** The REST API key sandbox events are sent with. Without it they are not sent. */
-  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateBrazeIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -3406,7 +3406,7 @@ export interface ClevertapIntegrationSettingsInput {
   /** The events this integration can send, each with its own settings. */
   events?: ClevertapIntegrationSettingsInputEvents | undefined;
   /** The passcode production events are sent with. Without it they are not sent. A passcode for at least one environment is required. */
-  passcode?: string | Redacted.Redacted<string> | null | undefined;
+  passcode?: Redacted.Redacted<string> | null | undefined;
   /** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
   region?: ClevertapIntegrationSettingsInputRegion | (string & {}) | null | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
@@ -3418,7 +3418,7 @@ export interface ClevertapIntegrationSettingsInput {
   /** The id of the CleverTap account sandbox events are sent to, when it is not the one in `account_id`. */
   sandbox_account_id?: string | null | undefined;
   /** The passcode sandbox events are sent with. Without it they are not sent. */
-  sandbox_passcode?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_passcode?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateClevertapIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -3478,7 +3478,7 @@ export type CustomerioIntegrationSettingsInputTimestampFormat = "iso" | "epoch_s
 /** The settings of an integration with Customer.io that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface CustomerioIntegrationSettingsInput {
   /** The Track API key production events are sent with. Without it they are not sent. A site id and an API key for at least one environment are required. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The region of the Customer.io account, which decides where events are sent. `"US"` on create unless sent. */
   domain?: CustomerioIntegrationSettingsInputDomain | (string & {}) | undefined;
   /** The events this integration can send, each with its own settings. */
@@ -3490,7 +3490,7 @@ export interface CustomerioIntegrationSettingsInput {
     | null
     | undefined;
   /** The Track API key sandbox events are sent with. Without it they are not sent. */
-  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The site id of the Customer.io workspace sandbox events are sent to. Without it they are not sent. */
   sandbox_site_id?: string | null | undefined;
   /** The site id of the Customer.io workspace production events are sent to. Without it they are not sent. */
@@ -3522,7 +3522,7 @@ export interface DiscordIntegrationSettingsInput {
   /** Whether sandbox events are posted too. `false` on create unless sent. */
   sandbox_enabled?: boolean | undefined;
   /** The URL of the Discord webhook events are posted to. It looks like `https://discord.com/api/webhooks/.../...`. An active integration needs it. */
-  webhook_url?: string | Redacted.Redacted<string> | null | undefined;
+  webhook_url?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDiscordIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -3540,13 +3540,13 @@ export type FirebaseIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Firebase that can be written. Google Analytics is sent an event only when its customer has the `$firebaseAppInstanceId` attribute set and the API secret and ID of its platform are set. The function at `extension_function_url` is sent events whatever those say. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
 export interface FirebaseIntegrationSettingsInput {
   /** The Measurement Protocol API secret of the Android app in Google Analytics. Events of Play Store and Amazon purchases are sent to Google Analytics with it and `android_firebase_app_id`, and are not sent there without both. */
-  android_api_secret?: string | Redacted.Redacted<string> | null | undefined;
+  android_api_secret?: Redacted.Redacted<string> | null | undefined;
   /** The Firebase app ID of the Android app. */
   android_firebase_app_id?: string | null | undefined;
   /** The HTTPS URL of the function that handles RevenueCat events in the Firebase project, deployed by the Firebase extension. When set, every event is also sent there, signed with a shared secret that RevenueCat generates and the dashboard shows. */
   extension_function_url?: string | null | undefined;
   /** The Measurement Protocol API secret of the iOS app in Google Analytics. Events of App Store purchases are sent to Google Analytics with it and `ios_firebase_app_id`, and are not sent there without both. */
-  ios_api_secret?: string | Redacted.Redacted<string> | null | undefined;
+  ios_api_secret?: Redacted.Redacted<string> | null | undefined;
   /** The Firebase app ID of the iOS app. */
   ios_firebase_app_id?: string | null | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
@@ -3562,7 +3562,7 @@ export interface FirebaseIntegrationSettingsInput {
   /** Whether Google Analytics is sent revenue in the currency of the purchase. When off it is sent in US dollars. `false` on create unless sent. */
   use_purchased_currency?: boolean | undefined;
   /** The Measurement Protocol API secret of the web stream in Google Analytics. Events of Stripe purchases are sent to Google Analytics with it and `web_measurement_id`, and are not sent there without both. */
-  web_api_secret?: string | Redacted.Redacted<string> | null | undefined;
+  web_api_secret?: Redacted.Redacted<string> | null | undefined;
   /** The measurement ID of the web stream in Google Analytics. */
   web_measurement_id?: string | null | undefined;
 }
@@ -3629,7 +3629,7 @@ export type IterableIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Iterable that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface IterableIntegrationSettingsInput {
   /** The API key production events are sent with. Without it they are not sent. An API key for at least one environment is required. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: AirshipIntegrationSettingsInputEvents | undefined;
   /** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
@@ -3646,7 +3646,7 @@ export interface IterableIntegrationSettingsInput {
     | null
     | undefined;
   /** The API key sandbox events are sent with. Without it they are not sent. */
-  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateIterableIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -3723,9 +3723,9 @@ export interface KochavaIntegrationSettingsInput {
   /** The Kochava app GUID sandbox Play Store and Amazon Appstore events are sent to. Without it they are not sent. */
   android_test_app_id?: string | null | undefined;
   /** The Kochava API key every event is sent with. An active integration needs it. */
-  app_key?: string | Redacted.Redacted<string> | null | undefined;
+  app_key?: Redacted.Redacted<string> | null | undefined;
   /** The Kochava secret key each request is signed with. Only an account with strict authentication turned on in Kochava needs it. */
-  app_secret?: string | Redacted.Redacted<string> | null | undefined;
+  app_secret?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: KochavaIntegrationSettingsInputEvents | undefined;
   /** The Kochava app GUID of the iOS app. Production App Store events are sent to it; without it they are not sent. An active integration needs at least one of the four app GUIDs. */
@@ -3816,9 +3816,9 @@ export interface MetaIntegrationSettingsInput {
   /** The Meta API events are sent to. `events`: the App Events API, with `client_token` and `meta_app_id`. `conversion` and `only_conversion`: the Conversions API, with `conversions_api_token` and `dataset_id`; with `only_conversion` the dashboard does not offer the App Events API. Meta no longer maintains the App Events API, so send `conversion` for a new integration. `null` is `events`. `"events"` on create unless sent. */
   api_version?: MetaIntegrationSettingsInputApiVersion | (string & {}) | null | undefined;
   /** The client token of the Meta app. Production events are sent to the App Events API with it and `meta_app_id`; without both they are not sent there. */
-  client_token?: string | Redacted.Redacted<string> | null | undefined;
+  client_token?: Redacted.Redacted<string> | null | undefined;
   /** A Conversions API access token of the dataset. Production events are sent to the Conversions API with it and `dataset_id`; without both they are not sent there. */
-  conversions_api_token?: string | Redacted.Redacted<string> | null | undefined;
+  conversions_api_token?: Redacted.Redacted<string> | null | undefined;
   /** The ID of the dataset (pixel), from Meta Events Manager. Production events are sent to it on the Conversions API. */
   dataset_id?: string | null | undefined;
   /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
@@ -3832,9 +3832,9 @@ export interface MetaIntegrationSettingsInput {
     | null
     | undefined;
   /** The client token sandbox events are sent to the App Events API with, along with `sandbox_meta_app_id`; without both they are not sent there. */
-  sandbox_client_token?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_client_token?: Redacted.Redacted<string> | null | undefined;
   /** The Conversions API access token sandbox events are sent with, along with `sandbox_dataset_id`; without both they are not sent there. */
-  sandbox_conversions_api_token?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_conversions_api_token?: Redacted.Redacted<string> | null | undefined;
   /** The ID of the dataset sandbox events are sent to on the Conversions API. */
   sandbox_dataset_id?: string | null | undefined;
   /** The ID of the Meta app sandbox events are sent to on the App Events API. */
@@ -3997,9 +3997,9 @@ export interface MixpanelIntegrationSettingsInput {
   /** The events this integration can send, each with its own settings. */
   events?: MixpanelIntegrationSettingsInputEvents | undefined;
   /** The project token sandbox events are sent with. Without it they are not sent. */
-  mixpanel_sandbox_token?: string | Redacted.Redacted<string> | null | undefined;
+  mixpanel_sandbox_token?: Redacted.Redacted<string> | null | undefined;
   /** The project token production events are sent with. Without it they are not sent. A token for at least one environment is required. */
-  mixpanel_token?: string | Redacted.Redacted<string> | null | undefined;
+  mixpanel_token?: Redacted.Redacted<string> | null | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
   revenue_reporting_mode?:
     | MixpanelIntegrationSettingsInputRevenueReportingMode
@@ -4031,17 +4031,17 @@ export type MparticleIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with mParticle that can be written. Only App Store, Play Store and Amazon Appstore events are sent, and only for customers that have the `$mparticleId` attribute or the device identifier of the platform: `$idfa` or `$idfv` on iOS, `$gpsAdId` on Android. Amazon Appstore events need `$mparticleId`. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
 export interface MparticleIntegrationSettingsInput {
   /** The server to server key of the Amazon feed in mParticle. Amazon Appstore events are sent with it and `amazon_api_secret`; without both they are not sent. */
-  amazon_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  amazon_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The server to server secret of the Amazon feed in mParticle. Amazon Appstore events are sent with it and `amazon_api_key`; without both they are not sent. */
-  amazon_api_secret?: string | Redacted.Redacted<string> | null | undefined;
+  amazon_api_secret?: Redacted.Redacted<string> | null | undefined;
   /** The server to server key of the Android feed in mParticle. Play Store events are sent with it and `android_api_secret`; without both they are not sent. */
-  android_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  android_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The server to server secret of the Android feed in mParticle. Play Store events are sent with it and `android_api_key`; without both they are not sent. */
-  android_api_secret?: string | Redacted.Redacted<string> | null | undefined;
+  android_api_secret?: Redacted.Redacted<string> | null | undefined;
   /** The server to server key of the iOS feed in mParticle. App Store events are sent with it and `ios_api_secret`; without both they are not sent. An active integration needs the key and the secret of at least one platform. */
-  ios_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  ios_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The server to server secret of the iOS feed in mParticle. App Store events are sent with it and `ios_api_key`; without both they are not sent. */
-  ios_api_secret?: string | Redacted.Redacted<string> | null | undefined;
+  ios_api_secret?: Redacted.Redacted<string> | null | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
   revenue_reporting_mode?:
     | MparticleIntegrationSettingsInputRevenueReportingMode
@@ -4062,7 +4062,7 @@ export interface OnesignalIntegrationSettingsInput {
   /** The name of the OneSignal tag that holds whether the customer has an active subscription: `true` after an initial purchase or a renewal, `false` after an expiration. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
   active_subscription_tag?: string | null | undefined;
   /** The REST API key of the OneSignal app production events are sent to. Without it they are not sent. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The name of the OneSignal tag that holds the app user ID of the customer. When not set it is left out. `"app_user_id"` on create unless sent. */
   app_user_id_tag?: string | null | undefined;
   /** The name of the OneSignal tag that holds when a paused subscription resumes, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"auto_resume_at"` on create unless sent. */
@@ -4090,7 +4090,7 @@ export interface OnesignalIntegrationSettingsInput {
   /** The name of the OneSignal tag that holds when the purchase was made, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"purchased_at"` on create unless sent. */
   purchased_at_tag?: string | null | undefined;
   /** The REST API key of the OneSignal app sandbox events are sent to. Without it they are not sent. */
-  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The ID of the OneSignal app sandbox events are sent to. It can be the same app as the production one. Without it they are not sent. */
   sandbox_onesignal_app_id?: string | null | undefined;
   /** Whether each event is also sent as a OneSignal custom event, named after its type, besides updating the tags of the user. `false` on create unless sent. */
@@ -4186,7 +4186,7 @@ export type PosthogIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with PostHog that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface PosthogIntegrationSettingsInput {
   /** The project API key production events are sent with. Without it they are not sent. A key for at least one environment is required. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The HTTPS URL of a self-hosted PostHog. When set, events are sent there instead of to the region in `domain`. An active integration needs `domain` or `custom_domain`. */
   custom_domain?: string | null | undefined;
   /** The PostHog Cloud region of the project, which decides where events are sent. Not used while `custom_domain` is set. An active integration needs `domain` or `custom_domain`. `"US"` on create unless sent. */
@@ -4200,7 +4200,7 @@ export interface PosthogIntegrationSettingsInput {
     | null
     | undefined;
   /** The project API key sandbox events are sent with. Without it they are not sent. */
-  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
   /** Whether the attributes of the customer, the reserved ones included, are also set as person properties in PostHog. They are not set with an event captured anonymously. `false` on create unless sent. */
   send_subscriber_attributes_as_person_properties?: boolean | undefined;
   /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
@@ -4354,7 +4354,7 @@ export type SegmentIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Segment that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface SegmentIntegrationSettingsInput {
   /** The write key of the Segment source events are sent to. An active integration needs it. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: SegmentIntegrationSettingsInputEvents | undefined;
   /** The region of the Segment workspace, which decides where events are sent. `"oregon"` on create unless sent. */
@@ -4428,7 +4428,7 @@ export type SingularIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Singular that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface SingularIntegrationSettingsInput {
   /** The SDK key production events are sent with. Without it they are not sent. An SDK key for at least one environment is required. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: AirshipIntegrationSettingsInputEvents | undefined;
   /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. `false` on create unless sent. */
@@ -4440,7 +4440,7 @@ export interface SingularIntegrationSettingsInput {
     | null
     | undefined;
   /** The SDK key sandbox events are sent with. Without it they are not sent. */
-  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateSingularIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -4468,7 +4468,7 @@ export interface SlackIntegrationSettingsInput {
   /** The name of the Slack channel events are posted to, without the `#`: lower case letters, digits, `-` and `_`. An active integration needs it. */
   slack_channel?: string | null | undefined;
   /** The URL of the Slack incoming webhook events are posted to. It looks like `https://hooks.slack.com/services/.../.../...`. An active integration needs it. */
-  webhook_url?: string | Redacted.Redacted<string> | null | undefined;
+  webhook_url?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateSlackIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -4524,11 +4524,11 @@ export type SolarengineIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with SolarEngine that can be written. Only App Store, Play Store and Galaxy Store events are sent, each with the app key of its platform. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as the `_appPur` event of SolarEngine, with their name in its `rc_event_name` property. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface SolarengineIntegrationSettingsInput {
   /** The app key of the Android app in SolarEngine. Play Store and Galaxy Store events are sent with it; without it they are not sent. An active integration needs the app key of at least one platform. */
-  android_app_key?: string | Redacted.Redacted<string> | null | undefined;
+  android_app_key?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: AirshipIntegrationSettingsInputEvents | undefined;
   /** The app key of the iOS app in SolarEngine. App Store events are sent with it; without it they are not sent. */
-  ios_app_key?: string | Redacted.Redacted<string> | null | undefined;
+  ios_app_key?: Redacted.Redacted<string> | null | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
   revenue_reporting_mode?:
     | SolarengineIntegrationSettingsInputRevenueReportingMode
@@ -4604,7 +4604,7 @@ export type SplitmetricsIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with SplitMetrics Acquire that can be written. Only App Store events of customers attributed to Apple Search Ads are sent, and only for an app that has its App Store ID set. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface SplitmetricsIntegrationSettingsInput {
   /** The client ID of the SplitMetrics Acquire account events are sent to. An active integration needs it. */
-  client_id?: string | Redacted.Redacted<string> | null | undefined;
+  client_id?: Redacted.Redacted<string> | null | undefined;
   /** The events this integration can send, each with its own settings. */
   events?: SplitmetricsIntegrationSettingsInputEvents | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
@@ -4625,7 +4625,7 @@ export type CreateStatsigIntegrationRequestVendor = "statsig";
 /** The settings of an integration with Statsig that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
 export interface StatsigIntegrationSettingsInput {
   /** The server secret key of the Statsig project. Events are sent with it. An active integration needs it. */
-  server_secret?: string | Redacted.Redacted<string> | null | undefined;
+  server_secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateStatsigIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
@@ -4651,11 +4651,11 @@ export type TenjinIntegrationSettingsInputRevenueReportingMode =
 /** The settings of an integration with Tenjin that can be written. Only production initial purchases, renewals and non-renewing purchases that have a price are sent: from the App Store or the Play Store, or from Stripe for a customer last seen on iOS or Android. The customer needs the advertising ID of that platform, `$idfa` or `$gpsAdId`. Refunds are sent only for the apps RevenueCat has turned them on for. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
 export interface TenjinIntegrationSettingsInput {
   /** The SDK key of the Android app in Tenjin. Android events are sent with it; without it they are sent with `api_key`. */
-  android_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  android_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The universal SDK key of the Tenjin account. Events of a platform that has no SDK key of its own are sent with it. An active integration needs at least one of the three SDK keys. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The SDK key of the iOS app in Tenjin. iOS events are sent with it; without it they are sent with `api_key`. */
-  ios_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  ios_api_key?: Redacted.Redacted<string> | null | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
   revenue_reporting_mode?:
     | TenjinIntegrationSettingsInputRevenueReportingMode
@@ -7138,7 +7138,7 @@ export interface CreateWebhookIntegrationRequest {
   /** The URL RevenueCat will send webhook notifications to */
   url: string;
   /** Optional authorization header that will be sent with webhook notifications */
-  authorization_header?: string | Redacted.Redacted<string> | null | undefined;
+  authorization_header?: Redacted.Redacted<string> | null | undefined;
   /** The environment the webhook integration is configured for */
   environment?: CreateWebhookIntegrationRequestEnvironment | (string & {}) | null | undefined;
   /** Event types that will trigger the webhook */
@@ -10315,22 +10315,22 @@ export interface UpdateAppRequestAmazon {
   /** The package name of the app */
   package_name?: string | undefined;
   /** Your Amazon Developer Identity Shared Key */
-  shared_secret?: string | Redacted.Redacted<string> | null | undefined;
+  shared_secret?: Redacted.Redacted<string> | null | undefined;
 }
 /** App Store type details. Should only be used when type is app_store. */
 export interface UpdateAppRequestAppStore {
   /** The bundle ID of the app */
   bundle_id?: string | undefined;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | null | undefined;
+  shared_secret?: Redacted.Redacted<string> | null | undefined;
   /** PKCS */
-  subscription_private_key?: string | Redacted.Redacted<string> | undefined;
+  subscription_private_key?: Redacted.Redacted<string> | undefined;
   /** In App Key id. The ID of the downloaded in app key. You can get it from App Store Connect */
   subscription_key_id?: string | undefined;
   /** The key Issuer id. See instructions on how to obtain this in https://www.revenuecat.com/docs/in-app-purchase-key-configuration#3-providing-the-issuer-id-to-revenuecat */
   subscription_key_issuer?: string | undefined;
   /** App Store Connect API Key downloaded from App Store Connect in PEM format. Copy the contents of the file in this field. Mutually exclusive with copy_app_store_connect_api_key_from_app_id. */
-  app_store_connect_api_key?: string | Redacted.Redacted<string> | undefined;
+  app_store_connect_api_key?: Redacted.Redacted<string> | undefined;
   /** App Store Connect API Key ID. The ID of the downloaded API key. You can get it from App Store Connect. */
   app_store_connect_api_key_id?: string | undefined;
   /** App Store Connect API Key Issuer ID. */
@@ -10347,14 +10347,14 @@ export interface UpdateAppRequestMacAppStore {
   /** The bundle ID of the app */
   bundle_id?: string | undefined;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | null | undefined;
+  shared_secret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Play Store type details. Should only be used when type is play_store. */
 export interface UpdateAppRequestPlayStore {
   /** The package name of the app */
   package_name?: string | undefined;
   /** Contents of the Google Cloud service account key JSON file. Copy the whole file into this field. See instructions on how to create it in https://www.revenuecat.com/docs/creating-play-service-credentials */
-  play_service_account_credentials_json?: string | Redacted.Redacted<string> | undefined;
+  play_service_account_credentials_json?: Redacted.Redacted<string> | undefined;
 }
 /** Stripe type details. Should only be used when type is stripe. */
 export interface UpdateAppRequestStripe {
@@ -10376,7 +10376,7 @@ export type UpdateAppRequestRoku = RokuAppCreateRoku;
 /** Paddle Billing type details. Should only be used when type is paddle. */
 export interface UpdateAppRequestPaddle {
   /** Paddle Server-side API key provided on the Paddle dashboard. */
-  paddle_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  paddle_api_key?: Redacted.Redacted<string> | null | undefined;
   /** Whether the app is tied to the sandbox environment. */
   paddle_is_sandbox?: boolean | undefined;
 }
@@ -10574,7 +10574,7 @@ export interface UpdateIamAuthenticationMethodRequest {
   /** OAuth client id (`oidc`, `google`). Matched against the `aud` claim of the ID token. For `google`, this is the web client ID. */
   client_id?: string | null | undefined;
   /** Client secret used for interactive login. It is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** OAuth scopes requested from the identity provider in addition to `openid`, which is always requested. */
   requested_scopes?: UpdateIamAuthenticationMethodRequestRequestedScopesList | null | undefined;
   /** Dot-path selector of the ID token claim used as the app user id. When null, the `sub` claim is used. Cannot be changed after users signed in. */
@@ -10595,11 +10595,11 @@ export interface UpdateIamAuthenticationMethodRequest {
   /** Meta app id, matched against the token audience. */
   facebook_app_id?: string | undefined;
   /** Meta app secret, used to verify Android access tokens. It is never returned. */
-  app_secret?: string | Redacted.Redacted<string> | null | undefined;
+  app_secret?: Redacted.Redacted<string> | null | undefined;
   /** Firebase project id, matched against the `aud` claim of the ID token. */
   firebase_project_id?: string | undefined;
   /** Firebase web API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Firebase auth domain. */
   auth_domain?: string | undefined;
 }
@@ -11075,7 +11075,7 @@ export interface UpdateWebhookIntegrationRequest {
   /** The URL RevenueCat will send webhook notifications to */
   url?: string | undefined;
   /** Optional authorization header that will be sent with webhook notifications */
-  authorization_header?: string | Redacted.Redacted<string> | null | undefined;
+  authorization_header?: Redacted.Redacted<string> | null | undefined;
   /** The environment the webhook integration is configured for */
   environment?: UpdateWebhookIntegrationRequestEnvironment | (string & {}) | null | undefined;
   /** Event types that will trigger the webhook */

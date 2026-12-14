@@ -2579,7 +2579,7 @@ export interface AWSV4Signature {
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
   accessKey?: string | undefined;
   /** The identifier of an access key used for s3 bucket authentication. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
 }
 /** The authentication and authorization settings for a BackendService. */
 export interface SecuritySettings {
@@ -2956,7 +2956,7 @@ export interface BackendServiceIAP {
   /** OAuth2 client ID to use for the authentication flow. */
   oauth2ClientId?: string | undefined;
   /** OAuth2 client secret to use for the authentication flow. For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2ClientSecretSha256 field. @InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
 }
 export type BackendServiceSessionAffinityEnum =
   | "CLIENT_IP"
@@ -12464,7 +12464,7 @@ export interface SslCertificateManagedSslCertificate {
 /** Configuration and status of a self-managed SSL certificate. */
 export interface SslCertificateSelfManagedSslCertificate {
   /** A write-only private key in PEM format. Only insert requests will include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** A local certificate file. The certificate must be in PEM format. The certificate chain must be no greater than 5 certs long. The chain must include at least one intermediate cert. */
   certificate?: string | undefined;
 }
@@ -12485,7 +12485,7 @@ export interface SslCertificate {
   /** Configuration and status of a managed SSL certificate. */
   managed?: SslCertificateManagedSslCertificate | undefined;
   /** A value read into memory from a write-only private key file. The private key file must be in PEM format. For security, only insert requests include this field. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#sslCertificate for SSL certificates. */
   kind?: string | undefined;
   /** [Output Only] The unique identifier for the resource. This identifier is defined by the server. */
@@ -15346,7 +15346,7 @@ export interface VpnTunnel {
   /** Input only. [Input Only] Additional params passed with the request, but not persisted as part of resource payload. */
   params?: InterconnectAttachmentParams | undefined;
   /** Shared secret used to set the secure session between the Cloud VPN gateway and the peer VPN gateway. */
-  sharedSecret?: string | Redacted.Redacted<string> | undefined;
+  sharedSecret?: Redacted.Redacted<string> | undefined;
   /** [Output Only] The status of the VPN tunnel, which can be one of the following: - PROVISIONING: Resource is being allocated for the VPN tunnel. - WAITING_FOR_FULL_CONFIG: Waiting to receive all VPN-related configs from the user. Network, TargetVpnGateway, VpnTunnel, ForwardingRule, and Route resources are needed to setup the VPN tunnel. - FIRST_HANDSHAKE: Successful first handshake with the peer VPN. - ESTABLISHED: Secure session is successfully established with the peer VPN. - NETWORK_ERROR: Deprecated, replaced by NO_INCOMING_PACKETS - AUTHORIZATION_ERROR: Auth error (for example, bad shared secret). - NEGOTIATION_FAILURE: Handshake failed. - DEPROVISIONING: Resources are being deallocated for the VPN tunnel. - FAILED: Tunnel creation has failed and the tunnel is not ready to be used. - NO_INCOMING_PACKETS: No incoming packets from peer. - REJECTED: Tunnel configuration was rejected, can be result of being denied access. - ALLOCATING_RESOURCES: Cloud VPN is in the process of allocating all required resources. - STOPPED: Tunnel is stopped due to its Forwarding Rules being deleted for Classic VPN tunnels or the project is in frozen state. - PEER_IDENTITY_MISMATCH: Peer identity does not match peer IP, probably behind NAT. - TS_NARROWING_NOT_ALLOWED: Traffic selector narrowing not allowed for an HA-VPN tunnel. */
   status?: VpnTunnelStatusEnum | (string & {}) | undefined;
   /** [Output Only] The unique identifier for the resource. This identifier is defined by the server. */

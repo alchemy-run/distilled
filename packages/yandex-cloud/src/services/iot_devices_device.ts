@@ -70,7 +70,7 @@ export interface AddPasswordRequest {
   /** ID of the device to add a password for. To get a device ID make a [DeviceService.List] request. */
   deviceId: string;
   /** Passwords for the device. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AddPasswordResponse {
   /** ID of the operation. */
@@ -111,7 +111,7 @@ export interface CreateDeviceRequest {
   /** Alias of a device topic. Alias is an alternate name of a device topic assigned by the user. Map alias to canonical topic name prefix, e.g. `my/custom/alias` match to `$device/{id}/events`. */
   topicAliases?: StringMap | undefined;
   /** Device password. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Resource labels as `key:value` pairs. */
   labels?: StringMap | undefined;
 }
@@ -189,7 +189,7 @@ export interface DeletePasswordRequest {
   /** ID of the device to delete a password for. To get a device ID make a [DeviceService.List] request. */
   deviceId: string;
   /** ID of the password to delete. To get a password ID make a [DeviceService.ListPasswords] request. */
-  passwordId: string | Redacted.Redacted<string>;
+  passwordId: Redacted.Redacted<string>;
 }
 export interface DeletePasswordResponse {
   /** ID of the operation. */
@@ -389,7 +389,7 @@ export interface DevicePassword {
 export type DevicePasswordList = Array<DevicePassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified device. */
-  passwords: Redacted.Redacted<DevicePasswordList>;
+  passwords: DevicePasswordList;
 }
 export interface UpdateDeviceRequest {
   /** ID of the device to update. To get a device ID make a [DeviceService.List] request. */

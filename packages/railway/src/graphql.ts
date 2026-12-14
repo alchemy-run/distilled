@@ -1261,7 +1261,7 @@ export interface CloudAgentTaskDispatchInput {
   readonly sessionId?: string | null | undefined;
   readonly source?: CloudAgentSourceInput | null | undefined;
   readonly webhookProgress?: boolean | null | undefined;
-  readonly webhookSecret?: string | Redacted.Redacted<string> | null | undefined;
+  readonly webhookSecret?: Redacted.Redacted<string> | null | undefined;
   readonly webhookUrl?: string | null | undefined;
 }
 
@@ -1440,7 +1440,7 @@ export interface EnvironmentClearanceDefaultUpdateInput {
 
 export interface EnvironmentConfigPlanCommentUpsertInput {
   readonly environmentId: string;
-  readonly githubOidcToken: string | Redacted.Redacted<string>;
+  readonly githubOidcToken: Redacted.Redacted<string>;
   readonly plan: unknown;
   readonly prNumber: number;
 }
@@ -1530,7 +1530,7 @@ export interface JobApplicationCreateInput {
   readonly email: string;
   readonly jobId: string;
   readonly name: string;
-  readonly turnstileToken?: string | Redacted.Redacted<string> | null | undefined;
+  readonly turnstileToken?: Redacted.Redacted<string> | null | undefined;
   readonly why: string;
 }
 
@@ -1652,7 +1652,7 @@ export interface PreferencesUpdateData {
   readonly marketingEmail?: boolean | null | undefined;
   readonly subprocessorUpdatesEmail?: boolean | null | undefined;
   readonly templateQueueEmail?: boolean | null | undefined;
-  readonly token?: string | Redacted.Redacted<string> | null | undefined;
+  readonly token?: Redacted.Redacted<string> | null | undefined;
   readonly usageEmail?: boolean | null | undefined;
 }
 
@@ -1849,7 +1849,7 @@ export interface ReferralInfoUpdateInput {
 
 /** Private Docker registry credentials. Only available for Pro plan deployments. */
 export interface RegistryCredentialsInput {
-  readonly password: string | Redacted.Redacted<string>;
+  readonly password: Redacted.Redacted<string>;
   readonly username: string;
 }
 
@@ -1864,7 +1864,7 @@ export interface SandboxCreateInput {
   readonly resources?: SandboxResourcesInput | null | undefined;
   readonly sourceSandboxId?: string | null | undefined;
   readonly template?: SandboxTemplateInput | null | undefined;
-  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
+  readonly variables?: Redacted.Redacted<unknown> | null | undefined;
 }
 
 export interface SandboxDomainInput {
@@ -1881,7 +1881,7 @@ export interface SandboxTemplateInput {
   readonly instructions?: ReadonlyArray<string> | null | undefined;
   readonly name?: string | null | undefined;
   readonly region?: string | null | undefined;
-  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
+  readonly variables?: Redacted.Redacted<unknown> | null | undefined;
 }
 
 export interface ServiceConnectInput {
@@ -1901,7 +1901,7 @@ export interface ServiceCreateInput {
   readonly source?: ServiceSourceInput | null | undefined;
   readonly templateId?: string | null | undefined;
   readonly templateServiceId?: string | null | undefined;
-  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
+  readonly variables?: Redacted.Redacted<unknown> | null | undefined;
 }
 
 export interface ServiceDomainCreateInput {
@@ -2138,7 +2138,7 @@ export interface TemplateDeployService {
   readonly tcpProxyApplicationPort?: number | null | undefined;
   readonly tcpProxyApplicationPorts?: ReadonlyArray<number> | null | undefined;
   readonly template: string;
-  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
+  readonly variables?: Redacted.Redacted<unknown> | null | undefined;
   readonly volumes?: ReadonlyArray<unknown> | null | undefined;
 }
 
@@ -2185,11 +2185,11 @@ export interface TemplateServiceSourceEjectInput {
 }
 
 export interface TwoFactorInfoCreateInput {
-  readonly token: string | Redacted.Redacted<string>;
+  readonly token: Redacted.Redacted<string>;
 }
 
 export interface TwoFactorInfoValidateInput {
-  readonly token: string | Redacted.Redacted<string>;
+  readonly token: Redacted.Redacted<string>;
   readonly twoFactorLinkingKey?: string | null | undefined;
 }
 
@@ -2253,7 +2253,7 @@ export interface VariableCollectionUpsertInput {
   readonly replace?: boolean | null | undefined;
   readonly serviceId?: string | null | undefined;
   readonly skipDeploys?: boolean | null | undefined;
-  readonly variables: unknown | Redacted.Redacted<unknown>;
+  readonly variables: Redacted.Redacted<unknown>;
 }
 
 export interface VariableDeleteInput {
@@ -2269,7 +2269,7 @@ export interface VariableUpsertInput {
   readonly projectId: string;
   readonly serviceId?: string | null | undefined;
   readonly skipDeploys?: boolean | null | undefined;
-  readonly value: string | Redacted.Redacted<string>;
+  readonly value: Redacted.Redacted<string>;
 }
 
 export interface VolumeCreateInput {
@@ -13830,7 +13830,7 @@ export const Railway = {
       globalErrors,
     ),
   preferences: (args?: {
-    readonly token?: string | Redacted.Redacted<string> | null | undefined;
+    readonly token?: Redacted.Redacted<string> | null | undefined;
   }): Query<Preferences, RailwayGlobalError> =>
     root("query", "preferences", Preferences, args, { token: "String" }, globalErrors),
   privateNetworkEndpoint: (args: {

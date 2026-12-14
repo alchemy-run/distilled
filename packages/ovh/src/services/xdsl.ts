@@ -204,7 +204,7 @@ export interface ChangeEmailPasswordRequest {
   /** Email */
   email: string;
   /** New email password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Status of an Email Pro task. */
 export type XdslEmailProTaskStatusEnum = "cancelled" | "doing" | "done" | "error" | "todo";

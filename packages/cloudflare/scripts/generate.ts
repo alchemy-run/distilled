@@ -82,19 +82,14 @@ const makeCfSpec = (keyDictionary?: Record<string, string | ReadonlyArray<string
     // (`account.id=…`) by core's buildRequest; value = wire base name.
     [DEEP_QUERY_TRAIT]: "T.DeepQuery",
     // Sensitive strings (tokens, credentials): the schema member carries
-    // T.SensitiveValue; the protocol delivers Redacted values and accepts
-    // string | Redacted on input.
+    // T.SensitiveValue; the protocol wraps decoded values in Redacted and
+    // unwraps the Redacted values a caller sends.
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
 
   // A body-bound Blob is a binary form part (e.g. the KV value). A whole-body
   // Blob (a raw object upload) is core's `RawBody`, set by the generator.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : m.target === "smithy.api#Blob"
-        ? "string | File | Blob"
-        : undefined,
+  memberTsType: (m) => (m.target === "smithy.api#Blob" ? "string | File | Blob" : undefined),
 
   // Sensitive member types reference Redacted; pull the import in when used.
   postProcess: (code) =>

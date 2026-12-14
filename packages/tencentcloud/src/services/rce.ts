@@ -30,7 +30,7 @@ const TELEMETRY = {
 } as const;
 
 export interface AssessDeviceRiskPremiumProRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -108,7 +108,7 @@ export interface AssessDeviceRiskPremiumProResponse {
   RequestId?: string | undefined;
 }
 export interface AssessDeviceRiskProRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -605,7 +605,7 @@ export interface AssessRiskRequest {
   EventCode: string;
   EventTime: string;
   SessionId: string;
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp: string;
   EventDetail?: EventDetail | undefined;
   UserId?: string | undefined;
@@ -639,7 +639,7 @@ export interface ReportEventRequest {
   EventCode: string;
   EventTime: string;
   SessionId: string;
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp: string;
   EventDetail?: EventDetail | undefined;
   UserId?: string | undefined;

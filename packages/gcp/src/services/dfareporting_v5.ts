@@ -3701,7 +3701,7 @@ export interface ThirdPartyAuthenticationToken {
   /** Name of the third-party authentication token. */
   name?: string | undefined;
   /** Value of the third-party authentication token. This is a read-only, auto-generated field. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type ThirdPartyAuthenticationTokenList = Array<ThirdPartyAuthenticationToken>;
 /** The attributes, like playtime and percent onscreen, that define the Custom Viewability Metric. */

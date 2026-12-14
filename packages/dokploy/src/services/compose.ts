@@ -277,7 +277,7 @@ export interface UpdateComposeRequest {
   description?: string | null | undefined;
   env?: string | null | undefined;
   composeFile?: string | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | null | undefined;
+  refreshToken?: Redacted.Redacted<string> | null | undefined;
   sourceType?: UpdateComposeRequestSourceType | (string & {}) | undefined;
   composeType?: UpdateComposeRequestComposeType | (string & {}) | undefined;
   repository?: string | null | undefined;

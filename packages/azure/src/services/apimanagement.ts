@@ -149,7 +149,7 @@ export interface AiGatewaySecretHeader {
   /** HTTP header name. */
   name: string;
   /** Secret HTTP header value. Omitted from ordinary read responses. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Secret HTTP headers injected when calling the hook endpoint. */
 export type AiGatewayAgentHookAuthenticationHeadersList = Array<AiGatewaySecretHeader>;
@@ -399,9 +399,9 @@ export interface AiGatewayApiKeyPropertiesInput {
   /** Optional expiration time. */
   expirationDate?: string | undefined;
   /** Primary key value. Omitted from ordinary read responses. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary key value. Omitted from ordinary read responses. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AiGatewayApiKeyResourcesCreateOrUpdateRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -467,7 +467,7 @@ export interface AiGatewayGitHubAppAuthentication {
   /** GitHub App installation identifier. */
   installationId?: string | undefined;
   /** GitHub App private key. Omitted from ordinary read responses. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Secret HTTP headers injected when calling the model provider. */
 export type AiGatewayModelProviderAuthenticationHeadersList = Array<AiGatewaySecretHeader>;
@@ -875,7 +875,7 @@ export type AiGatewayTelemetryExporterKind = "ApplicationInsights" | "OpenTeleme
 /** Application Insights export destination. */
 export interface AiGatewayApplicationInsightsConfiguration {
   /** Application Insights connection string. Required when creating this exporter kind. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Azure resource identifier of the Application Insights component. */
   resourceId?: string | undefined;
 }
@@ -1020,7 +1020,7 @@ export interface AiGatewayOpenApiSpecSource {
   /** Source type. */
   type: AiGatewayToolServerOpenApiSourceType | (string & {});
   /** Base64-encoded OpenAPI document. Required when type is inline. */
-  contentBase64?: string | Redacted.Redacted<string> | undefined;
+  contentBase64?: Redacted.Redacted<string> | undefined;
   /** URL of the OpenAPI document. Required when type is url. */
   url?: string | undefined;
 }
@@ -1088,7 +1088,7 @@ export interface AiGatewayToolServerOauth2AuthenticationInput {
   /** OAuth client identifier. */
   clientId?: string | undefined;
   /** OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes to request. */
   scopes?: AiGatewayToolServerOauth2AuthenticationInputScopesList | undefined;
   /** OAuth grant type. */
@@ -2046,7 +2046,7 @@ export interface HostnameConfiguration {
   /** Base64 Encoded certificate. */
   encodedCertificate?: string | undefined;
   /** Certificate Password. */
-  certificatePassword?: string | Redacted.Redacted<string> | undefined;
+  certificatePassword?: Redacted.Redacted<string> | undefined;
   /** Specify true to setup the certificate associated with this Hostname as the Default SSL Certificate. If a client does not send the SNI header, then this will be the certificate that will be challenged. The property is useful if a service has multiple custom hostname enabled and it needs to decide on the default ssl certificate. The setting only applied to gateway Hostname Type. */
   defaultSslBinding?: boolean | undefined;
   /** Specify true to always negotiate client certificate on the hostname. Default Value is false. */
@@ -2156,7 +2156,7 @@ export interface CertificateConfiguration {
   /** Base64 Encoded certificate. */
   encodedCertificate?: string | undefined;
   /** Certificate Password. */
-  certificatePassword?: string | Redacted.Redacted<string> | undefined;
+  certificatePassword?: Redacted.Redacted<string> | undefined;
   /** The System.Security.Cryptography.x509certificates.StoreName certificate store location. Only Root and CertificateAuthority are valid locations. */
   storeName: CertificateConfigurationStoreName | (string & {});
   /** Certificate information. */
@@ -3260,7 +3260,7 @@ export type AuthorizationProviderOAuth2GrantTypesAuthorizationCodeMap = {
 };
 /** OAuth2 client credential grant parameters */
 export type AuthorizationProviderOAuth2GrantTypesClientCredentialsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Authorization Provider oauth2 grant types settings */
 export interface AuthorizationProviderOAuth2GrantTypes {
@@ -3376,7 +3376,7 @@ export interface AuthorizationServerContractProperties {
   /** Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner username. */
   resourceOwnerUsername?: string | undefined;
   /** Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner password. */
-  resourceOwnerPassword?: string | Redacted.Redacted<string> | undefined;
+  resourceOwnerPassword?: Redacted.Redacted<string> | undefined;
   /** User-friendly authorization server name. */
   displayName: string;
   /** If true, the authorization server may be used in the developer portal test console. True by default if no value is provided. */
@@ -3392,7 +3392,7 @@ export interface AuthorizationServerContractProperties {
   /** Client or app id registered with this authorization server. */
   clientId: string;
   /** Client or app secret registered with this authorization server. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizationServerCreateOrUpdateRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -3492,7 +3492,7 @@ export interface BackendProxyContract {
   /** Username to connect to the WebProxy server */
   username?: string | undefined;
   /** Password to connect to the WebProxy Server */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Properties controlling TLS Certificate Validation. */
 export interface BackendTlsProperties {
@@ -3633,7 +3633,7 @@ export interface CacheContractProperties {
   /** Cache description */
   description?: string | undefined;
   /** Runtime connection string to cache */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Location identifier to use cache from (should be either 'default' or valid Azure region identifier) */
   useFromLocation: string;
   /** Original uri of entity in external system cache points to */
@@ -3673,7 +3673,7 @@ export interface CertificateCreateOrUpdateProperties {
   /** Base 64 encoded certificate using the application/x-pkcs12 representation. */
   data?: string | undefined;
   /** Password for the Certificate */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** KeyVault location details of the certificate. */
   keyVault?: KeyVaultContractCreateProperties | undefined;
 }
@@ -3921,9 +3921,9 @@ export interface AccessInformationCreateParameterProperties {
   /** Principal (User) Identifier. */
   principalId?: string | undefined;
   /** Primary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Determines whether direct access is enabled. */
   enabled?: boolean | undefined;
 }
@@ -7160,7 +7160,7 @@ export type LoggerContractPropertiesLoggerType =
   | "azureMonitor";
 /** The name and SendRule connection string of the event hub for azureEventHub logger. Instrumentation key for applicationInsights logger. */
 export type LoggerContractPropertiesCredentialsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** The Logger entity in API Management represents an event sink that you can use to log API Management events. Currently the Logger entity supports logging API Management events to Azure Event Hubs. */
 export interface LoggerContractProperties {
@@ -7291,7 +7291,7 @@ export interface OpenidConnectProviderContractProperties {
   /** Client ID of developer console which is the client application. */
   clientId: string;
   /** Client Secret of developer console which is the client application. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** If true, the Open ID Connect provider may be used in the developer portal test console. True by default if no value is provided. */
   useInTestConsole?: boolean | undefined;
   /** If true, the Open ID Connect provider will be used in the API documentation in the developer portal. False by default if no value is provided. */
@@ -7518,7 +7518,7 @@ export interface PortalConfigDelegationProperties {
   /** A delegation endpoint URL. */
   delegationUrl?: string | undefined;
   /** A base64-encoded validation key to ensure requests originate from Azure API Management service. */
-  validationKey?: string | Redacted.Redacted<string> | undefined;
+  validationKey?: Redacted.Redacted<string> | undefined;
 }
 /** Allowed origins, e.g. `https://trusted.com`. */
 export type PortalConfigCorsPropertiesAllowedOriginsList = Array<string>;
@@ -9026,13 +9026,13 @@ export interface IdentityProviderCreateContractProperties {
   /** Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. */
   profileEditingPolicyName?: string | undefined;
   /** Password Reset Policy Name. Only applies to AAD B2C Identity Provider. */
-  passwordResetPolicyName?: string | Redacted.Redacted<string> | undefined;
+  passwordResetPolicyName?: Redacted.Redacted<string> | undefined;
   /** The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. */
   clientLibrary?: string | undefined;
   /** Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. */
   clientId: string;
   /** Client secret of the Application in external Identity Provider, used to authenticate login request. For example, it is App Secret for Facebook login, API Key for Google login, Public Key for Microsoft. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 export interface IdentityProviderCreateOrUpdateRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -15949,7 +15949,7 @@ export interface AiGatewaySecretHeaderUpdate {
   /** HTTP header name. */
   name?: string | undefined;
   /** Secret HTTP header value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Secret HTTP headers injected when calling the hook endpoint. */
 export type AiGatewayAgentHookAuthenticationUpdateHeadersList = Array<AiGatewaySecretHeaderUpdate>;
@@ -16126,9 +16126,9 @@ export interface AiGatewayApiKeyUpdateProperties {
   /** Optional expiration time. */
   expirationDate?: string | undefined;
   /** Replacement primary key value. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Replacement secondary key value. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateAiGatewayApiKeyResourceRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -16495,7 +16495,7 @@ export interface AiGatewayOpenApiSpecSourceUpdate {
   /** Source type. */
   type?: AiGatewayToolServerOpenApiSourceType | (string & {}) | undefined;
   /** Base64-encoded OpenAPI document. */
-  contentBase64?: string | Redacted.Redacted<string> | undefined;
+  contentBase64?: Redacted.Redacted<string> | undefined;
   /** URL of the OpenAPI document. */
   url?: string | undefined;
 }
@@ -17245,7 +17245,7 @@ export interface AuthorizationServerUpdateContractProperties {
   /** Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner username. */
   resourceOwnerUsername?: string | undefined;
   /** Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner password. */
-  resourceOwnerPassword?: string | Redacted.Redacted<string> | undefined;
+  resourceOwnerPassword?: Redacted.Redacted<string> | undefined;
   /** User-friendly authorization server name. */
   displayName?: string | undefined;
   /** If true, the authorization server may be used in the developer portal test console. True by default if no value is provided. */
@@ -17261,7 +17261,7 @@ export interface AuthorizationServerUpdateContractProperties {
   /** Client or app id registered with this authorization server. */
   clientId?: string | undefined;
   /** Client or app secret registered with this authorization server. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateAuthorizationServerRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -17348,7 +17348,7 @@ export interface CacheUpdateProperties {
   /** Cache description */
   description?: string | undefined;
   /** Runtime connection string to cache */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Location identifier to use cache from (should be either 'default' or valid Azure region identifier) */
   useFromLocation?: string | undefined;
   /** Original uri of entity in external system cache points to */
@@ -17574,13 +17574,13 @@ export interface IdentityProviderUpdateProperties {
   /** Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. */
   profileEditingPolicyName?: string | undefined;
   /** Password Reset Policy Name. Only applies to AAD B2C Identity Provider. */
-  passwordResetPolicyName?: string | Redacted.Redacted<string> | undefined;
+  passwordResetPolicyName?: Redacted.Redacted<string> | undefined;
   /** The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. */
   clientLibrary?: string | undefined;
   /** Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. */
   clientId?: string | undefined;
   /** Client secret of the Application in external Identity Provider, used to authenticate login request. For example, it is App Secret for Facebook login, API Key for Google login, Public Key for Microsoft. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateIdentityProviderRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -17611,7 +17611,7 @@ export type LoggerUpdateParametersLoggerType =
   | "azureMonitor";
 /** Logger credentials. */
 export type LoggerUpdateParametersCredentialsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Parameters supplied to the Update Logger operation. */
 export interface LoggerUpdateParameters {
@@ -17698,7 +17698,7 @@ export interface OpenidConnectProviderUpdateContractProperties {
   /** Client ID of developer console which is the client application. */
   clientId?: string | undefined;
   /** Client Secret of developer console which is the client application. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** If true, the Open ID Connect provider may be used in the developer portal test console. True by default if no value is provided. */
   useInTestConsole?: boolean | undefined;
   /** If true, the Open ID Connect provider will be used in the API documentation in the developer portal. False by default if no value is provided. */
@@ -18028,7 +18028,7 @@ export interface UserUpdateParametersProperties {
   /** Email address. Must not be empty and must be unique within the service instance. */
   email?: string | undefined;
   /** User Password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** First name. */
   firstName?: string | undefined;
   /** Last name. */
@@ -18465,7 +18465,7 @@ export interface UserCreateParameterProperties {
   /** Last name. */
   lastName: string;
   /** User Password. If no value is provided, a default password is generated. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Determines the type of application which send the create user request. Default is legacy portal. */
   appType?: UserCreateParameterPropertiesAppType | (string & {}) | undefined;
   /** Determines the type of confirmation e-mail that will be sent to the newly created user. */

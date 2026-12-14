@@ -311,7 +311,7 @@ export interface AdministratorProperties {
   /** The administrator user name. */
   userName?: string | undefined;
   /** The administrator password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The status of the DocumentDB cluster resource. */
 export type MongoClusterStatus =

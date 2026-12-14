@@ -49,15 +49,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (secret values): Redacted on the way out,
-  // `string | Redacted` accepted on the way in.
+  // Sensitive strings (secret values): Redacted both ways: decoded values
+  // arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // A `oneOf` in the spec is a plain value alternative — the TS type is the
   // case union, the schema stays opaque.

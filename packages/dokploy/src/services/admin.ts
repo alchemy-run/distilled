@@ -70,7 +70,7 @@ export interface SetupAdminMonitoringRequestMetricsConfigServerThresholds {
 export interface SetupAdminMonitoringRequestMetricsConfigServer {
   refreshRate: number;
   port: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   urlCallback: string;
   retentionDays: number;
   cronJob: string;

@@ -223,7 +223,7 @@ export interface CorsConfig {
   AllowMethods?: StringList | undefined;
   AllowHeaders?: StringList | undefined;
   ExposeHeaders?: StringList | undefined;
-  AllowCredentials?: string | Redacted.Redacted<string> | undefined;
+  AllowCredentials?: Redacted.Redacted<string> | undefined;
   MaxAge?: number | undefined;
 }
 export interface RuleAction {

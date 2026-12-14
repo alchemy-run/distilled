@@ -279,7 +279,7 @@ export interface CreateProjectsLocationsCatalogsCatalogItemsRequest extends Goog
 /** Registered Api Key. */
 export interface GoogleCloudRecommendationengineV1beta1PredictionApiKeyRegistration {
   /** The API key. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Request message for the `CreatePredictionApiKeyRegistration` method. */
 export interface GoogleCloudRecommendationengineV1beta1CreatePredictionApiKeyRegistrationRequest {

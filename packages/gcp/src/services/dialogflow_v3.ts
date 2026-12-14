@@ -558,7 +558,7 @@ export interface GoogleCloudDialogflowCxV3TextToSpeechSettings {
   synthesizeSpeechConfigs?: GoogleCloudDialogflowCxV3SynthesizeSpeechConfigMap | undefined;
 }
 export interface GoogleCloudDialogflowCxV3AgentGitIntegrationSettingsGithubSettings {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   branches?: StringList | undefined;
   trackingBranch?: string | undefined;
   displayName?: string | undefined;
@@ -574,8 +574,8 @@ export interface GoogleCloudDialogflowCxV3AgentPersonalizationSettings {
   defaultEndUserMetadata?: DocumentMap | undefined;
 }
 export interface GoogleCloudDialogflowCxV3AgentClientCertificateSettings {
-  privateKey?: string | Redacted.Redacted<string> | undefined;
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   sslCertificate?: string | undefined;
 }
 export interface GoogleCloudDialogflowCxV3Agent {
@@ -672,7 +672,7 @@ export type GoogleCloudDialogflowCxV3WebhookGenericWebServiceWebhookTypeEnum =
 export interface GoogleCloudDialogflowCxV3WebhookGenericWebServiceOAuthConfig {
   scopes?: StringList | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   tokenEndpoint?: string | undefined;
   secretVersionForClientSecret?: string | undefined;
 }
@@ -720,7 +720,7 @@ export interface GoogleCloudDialogflowCxV3WebhookGenericWebService {
     | GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethodEnum
     | (string & {})
     | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GoogleCloudDialogflowCxV3WebhookServiceDirectoryConfig {
   genericWebService?: GoogleCloudDialogflowCxV3WebhookGenericWebService | undefined;
@@ -1304,7 +1304,7 @@ export type GoogleCloudDialogflowCxV3ToolAuthenticationOAuthConfigOauthGrantType
   | "CLIENT_CREDENTIAL";
 export interface GoogleCloudDialogflowCxV3ToolAuthenticationOAuthConfig {
   secretVersionForClientSecret?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   oauthGrantType?:
     | GoogleCloudDialogflowCxV3ToolAuthenticationOAuthConfigOauthGrantTypeEnum
     | (string & {})
@@ -1317,7 +1317,7 @@ export type GoogleCloudDialogflowCxV3ToolAuthenticationServiceAccountAuthConfig 
   GoogleCloudDialogflowCxV3WebhookGenericWebServiceServiceAccountAuthConfig;
 export interface GoogleCloudDialogflowCxV3ToolAuthenticationBearerTokenConfig {
   secretVersionForToken?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type GoogleCloudDialogflowCxV3ToolAuthenticationApiKeyConfigRequestLocationEnum =
   | "REQUEST_LOCATION_UNSPECIFIED"
@@ -1325,7 +1325,7 @@ export type GoogleCloudDialogflowCxV3ToolAuthenticationApiKeyConfigRequestLocati
   | "QUERY_STRING";
 export interface GoogleCloudDialogflowCxV3ToolAuthenticationApiKeyConfig {
   keyName?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   secretVersionForApiKey?: string | undefined;
   requestLocation?:
     | GoogleCloudDialogflowCxV3ToolAuthenticationApiKeyConfigRequestLocationEnum

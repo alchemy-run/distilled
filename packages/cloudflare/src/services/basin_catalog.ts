@@ -60,7 +60,7 @@ export interface CreateCredentialsRequest {
   /** Specifies the R2 bucket name. */
   bucketName: string;
   /** Provides the Cloudflare API token for accessing R2. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CreateCredentialsResponse = unknown | null;
 export type CreateNamespaceTableMaintenanceConfigQueueConfigurationType =
@@ -100,7 +100,7 @@ export interface DisableBasinCatalogResponse {}
 /** Contains request to store catalog credentials. */
 export interface CatalogCredentialRequest {
   /** Provides the Cloudflare API token for accessing R2. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface EnableBasinCatalogRequest {
   /** Identifies the account. */

@@ -1323,7 +1323,7 @@ export interface RevokeSshAccessRequest {
   /** ID or name of the sandbox */
   sandboxIdOrName: string;
   /** SSH access token to revoke. If not provided, all SSH access for the sandbox will be revoked. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
 }
@@ -1474,7 +1474,7 @@ export interface UpdateSandboxStateRequest {
 export interface UpdateSandboxStateResponse {}
 export interface ValidateSshAccessRequest {
   /** SSH access token to validate */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
 }

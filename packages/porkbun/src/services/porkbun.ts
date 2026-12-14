@@ -609,7 +609,7 @@ export interface AnsCheckResponse {
 }
 export interface ClaimApikeyRequest {
   /** The token from the share link (the part after /share/) or the handoff prompt. */
-  shareToken: string | Redacted.Redacted<string>;
+  shareToken: Redacted.Redacted<string>;
 }
 export interface ClaimApikeyResponse {
   status?: string | undefined;
@@ -1911,7 +1911,7 @@ export interface EmailCreateMailboxRequest {
   /** The part before the @ (`me`) or the whole address. 1-30 characters: letters, digits and + . - _ */
   address: string;
   /** Optional. 12-72 bytes with an upper case letter, a lower case letter, a number and a special character. Leave out to have a strong one generated and returned once */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Agree to DNS changes a DNS_CHANGE_CONFIRMATION_REQUIRED response described */
   confirmDnsChanges?: boolean | undefined;
   dryRun?: boolean | undefined;
@@ -2045,14 +2045,14 @@ export interface EmailSetPasswordRequest {
   /** The full email address (e.g. user@example.com) */
   emailAddress: string;
   /** The new password. Must pass Porkbun password validation rules. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface EmailSetupMailboxRequest {
   domain: string;
   /** The part before the @ (`me`) or the whole address. 1-30 characters: letters, digits and + . - _ */
   address: string;
   /** Optional. 12-72 bytes with an upper case letter, a lower case letter, a number and a special character. Leave out to have a strong one generated and returned once */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Agree to DNS changes a DNS_CHANGE_CONFIRMATION_REQUIRED response described */
   confirmDnsChanges?: boolean | undefined;
   dryRun?: boolean | undefined;
@@ -2097,7 +2097,7 @@ export interface EmailSetupMailboxResponse {
 }
 export interface GetAccountInviteStatusRequest {
   /** The `inviteToken` returned by `/account/invite` */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Current state of the invite */
 export type GetAccountInviteStatusResponseInviteStatus = "PENDING" | "ACCEPTED" | "EXPIRED";
@@ -3359,7 +3359,7 @@ export interface HostingSetStagingGateRequest {
   domain: string;
   enabled?: boolean | undefined;
   /** 4-64 characters. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface HostingSetStagingGateResponsePasswordProtection {
   enabled?: boolean | undefined;

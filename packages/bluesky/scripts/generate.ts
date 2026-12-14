@@ -41,15 +41,11 @@ const specFor = (protocol: string): SdkSpec => ({
     },
   ],
 
-  // Sensitive strings (session tokens, passwords): Redacted on the way
-  // out, `string | Redacted` accepted on the way in.
+  // Sensitive strings (session tokens, passwords): Redacted both ways: decoded
+  // values arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // A Lexicon union is told apart by the `$type` each value carries; the
   // TS type is the case union and the value passes through as sent (its

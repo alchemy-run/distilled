@@ -396,7 +396,7 @@ export interface ExportContextTdeExportOptions {
   /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have write access to the location. Applicable only for SQL Server instances. */
   privateKeyPath?: string | undefined;
   /** Required. Password that encrypts the private key. */
-  privateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have write access to the location. Applicable only for SQL Server instances. */
   certificatePath?: string | undefined;
 }
@@ -478,7 +478,7 @@ export interface ImportContextTdeImportOptions {
   /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
   privateKeyPath?: string | undefined;
   /** Required. Password that encrypts the private key. */
-  privateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
   certificatePath?: string | undefined;
 }
@@ -499,7 +499,7 @@ export interface ImportContextCsvImportOptions {
 }
 export interface ImportContextBakImportOptionsEncryptionOptions {
   /** Password that encrypts the private key */
-  pvkPassword?: string | Redacted.Redacted<string> | undefined;
+  pvkPassword?: Redacted.Redacted<string> | undefined;
   /** Path to the Certificate Private Key (.pvk) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
   pvkPath?: string | undefined;
   /** Optional. Whether the imported file remains encrypted. */
@@ -994,7 +994,7 @@ export interface MySqlReplicaConfiguration {
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
   clientKey?: string | undefined;
   /** The password for the replication connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Seconds to wait between connect retries. MySQL's default is 60 seconds. */
   connectRetryInterval?: number | undefined;
   /** Interval in milliseconds between replication heartbeats. */
@@ -1109,7 +1109,7 @@ export interface OnPremisesConfiguration {
   /** This is always `sql#onPremisesConfiguration`. */
   kind?: string | undefined;
   /** The password for connecting to on-premises instance. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether the resource is managed by Database Migration Service. */
   dmsManaged?: boolean | undefined;
   /** The reference to Cloud SQL instance if the source is Cloud SQL. */
@@ -1534,9 +1534,9 @@ export interface SqlServerPasswordValidationPolicy {
   /** Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers, and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true` also allows configuring custom password policy rules on the instance (such as history length, minimum age, and maximum age). Note: Password policies are already enforced by default for logins created directly within SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins created via Cloud SQL APIs. */
   enablePasswordPolicy?: boolean | undefined;
   /** Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMinimumAge?: string | Redacted.Redacted<string> | undefined;
+  passwordMinimumAge?: Redacted.Redacted<string> | undefined;
   /** Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMaximumAge?: string | Redacted.Redacted<string> | undefined;
+  passwordMaximumAge?: Redacted.Redacted<string> | undefined;
   /** Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
   passwordHistoryLength?: number | undefined;
   /** Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`. */
@@ -1880,7 +1880,7 @@ export interface DatabaseInstance {
   /** This field represents the report generated by the proactive database wellness job for OutOfDisk issues. * Writers: * the proactive database wellness job for OOD. * Readers: * the proactive database wellness job */
   outOfDiskReport?: SqlOutOfDiskReport | undefined;
   /** Initial root password. Use only on creation. You must set root passwords before you can connect to PostgreSQL instances. */
-  rootPassword?: string | Redacted.Redacted<string> | undefined;
+  rootPassword?: Redacted.Redacted<string> | undefined;
   /** The project ID of the project containing the Cloud SQL instance. The Google apps domain is prefixed if applicable. */
   project?: string | undefined;
   /** If the instance state is SUSPENDED, the reason for the suspension. */
@@ -2207,7 +2207,7 @@ export interface SslCertsCreateEphemeralRequest {
   /** PEM encoded public key to include in the signed certificate. */
   public_key?: string | undefined;
   /** Access token to include in the signed certificate. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateEphemeralSslCertsRequest extends SslCertsCreateEphemeralRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2342,7 +2342,7 @@ export interface DemoteMasterMySqlReplicaConfiguration {
   /** The username for the replication connection. */
   username?: string | undefined;
   /** The password for the replication connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Read-replica configuration for connecting to the on-premises primary instance. */
 export interface DemoteMasterConfiguration {
@@ -2491,7 +2491,7 @@ export interface ExecuteSqlReadOnlyPayload {
   /** Optional. The maximum number of rows returned per SQL statement. */
   rowLimit?: string | undefined;
   /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
-  passwordSecretVersion?: string | Redacted.Redacted<string> | undefined;
+  passwordSecretVersion?: Redacted.Redacted<string> | undefined;
   /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
   database?: string | undefined;
   /** Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database. */
@@ -2560,7 +2560,7 @@ export interface GenerateEphemeralCertRequest {
   /** PEM encoded public key to include in the signed certificate. */
   public_key?: string | undefined;
   /** Optional. Access token to include in the signed certificate. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Optional. Optional snapshot read timestamp to trade freshness for performance. */
   readTime?: string | undefined;
   /** Optional. The valid duration of the certificate. The maximum duration is 25 hours. */
@@ -2910,7 +2910,7 @@ export interface User {
   /** Optional. The full email for an IAM user. For normal database users, this will not be filled. Only applicable to MySQL database users. */
   iamEmail?: string | undefined;
   /** The password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Indicates if a group is active or inactive for IAM database authentication. */
   iamStatus?: UserIamStatusEnum | (string & {}) | undefined;
   /** This is always `sql#user`. */

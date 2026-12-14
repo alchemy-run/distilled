@@ -523,7 +523,7 @@ export type CreateRepositoryRequestBodyCase3Hardware =
 export interface CreateRepositoryRequestBodyCase3SecretsItem {
   key: string;
   description?: string | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type CreateRepositoryRequestBodyCase3SecretsList =
   Array<CreateRepositoryRequestBodyCase3SecretsItem>;

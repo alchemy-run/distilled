@@ -302,7 +302,7 @@ export interface CreatePayoutRequest {
   /** Whether the parent platform covers the payout fee instead of the account being paid out. Omit to use the platform's configured fee coverage policy; pass `false` to opt out of it. `true` is only accepted for accounts that belong to a platform, and requires the platform's policy to cover this payout method's category or a caller authorized to manage the platform's child account fees. */
   platform_covers_fees?: boolean | undefined;
   /** Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout. */
-  quote_token: string | Redacted.Redacted<string>;
+  quote_token: Redacted.Redacted<string>;
   /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected. */
   speed?: CreatePayoutRequestSpeed | (string & {}) | undefined;
   /** Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Set this value when creating the quote; the payout request may omit it but cannot add or change it. */
@@ -480,7 +480,7 @@ export interface CreatePayoutMethodRequest {
   /** A label for the payout method, unique per destination. */
   nickname?: string | undefined;
   /** The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal holder's name must match the name on the account's payout setup, and the PayPal email address must be confirmed. An account PayPal reports as unverified is saved and flagged on the method's log rather than refused. Single use. Expires 15 minutes after the login. */
-  paypal_link_token?: string | Redacted.Redacted<string> | undefined;
+  paypal_link_token?: Redacted.Redacted<string> | undefined;
   /** Creates a recipient payout account linked to the funding ledger as a non-default account, then saves the bank method on it. No Whop user, Whop account, or recipient ledger is created. A valid recipient email is required. Recipient methods cannot be default or recurring methods and cannot use Plaid. */
   recipient?: CreatePayoutMethodRequestRecipient | undefined;
   /** The supported payout method to save (a podst_ identifier from a previous listing). */

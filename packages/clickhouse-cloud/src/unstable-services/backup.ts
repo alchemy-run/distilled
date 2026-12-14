@@ -53,7 +53,7 @@ export interface GcpBackupBucketPostRequestV1 {
   /** Access Key ID (HMAC key) */
   accessKeyId?: string | undefined;
   /** Secret Access Key (HMAC secret key) */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 /** Bucket provider */
 export type AzureBackupBucketPostRequestV1BucketProvider = "AZURE";
@@ -63,7 +63,7 @@ export interface AzureBackupBucketPostRequestV1 {
   /** Container Name */
   containerName?: string | undefined;
   /** Connection String */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export type BackupBucketPostRequest =
   | AwsBackupBucketPostRequestV1
@@ -159,7 +159,7 @@ export interface GcpBackupBucketPatchRequestV1 {
   /** Access Key ID (HMAC key) */
   accessKeyId?: string | undefined;
   /** Secret Access Key (HMAC secret key) */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 /** Bucket provider */
 export type AzureBackupBucketPatchRequestV1BucketProvider = "AZURE";
@@ -169,7 +169,7 @@ export interface AzureBackupBucketPatchRequestV1 {
   /** Container Name */
   containerName?: string | undefined;
   /** Connection String */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export type BackupBucketPatchRequest =
   | AwsBackupBucketPatchRequestV1

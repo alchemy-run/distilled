@@ -63,7 +63,7 @@ export interface CreateAccountGroupResponse {
 export interface CreateAppAccountRequest {
   ApplicationId: string;
   AccountName: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -86,7 +86,7 @@ export interface CreateOrgNodeResponse {
 }
 export interface CreateUserRequest {
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   DisplayName?: string | undefined;
   Description?: string | undefined;
   UserGroupIds?: StringList | undefined;
@@ -652,7 +652,7 @@ export interface ModifyAccountGroupResponse {
 export interface ModifyAppAccountRequest {
   AccountId: string;
   AccountName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -681,7 +681,7 @@ export interface ModifyUserInfoRequest {
   UserId?: string | undefined;
   Phone?: string | undefined;
   ExpirationTime?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Email?: string | undefined;
   PwdNeedReset?: boolean | undefined;
   OrgNodeId?: string | undefined;

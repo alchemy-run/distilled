@@ -1587,7 +1587,7 @@ export interface ClientAddonAzureBlob {
   /** Your Azure storage account name. Usually first segment in your Azure storage URL. e.g. `https://acme-org.blob.core.windows.net` would be the account name `acme-org`. */
   accountName?: string | undefined;
   /** Access key associated with this storage account. */
-  storageAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccessKey?: Redacted.Redacted<string> | undefined;
   /** Container to request a token for. e.g. `my-container`. */
   containerName?: string | undefined;
   /** Entity to request a token for. e.g. `my-blob`. If blank the computed SAS will apply to the entire storage container. */
@@ -1675,11 +1675,11 @@ export interface ClientAddonEgnyte {
 /** Google Firebase addon configuration. */
 export interface ClientAddonFirebase {
   /** Google Firebase Secret. (SDK 2 only). */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Optional ID of the private key to obtain kid header in the issued token (SDK v3+ tokens only). */
   private_key_id?: string | undefined;
   /** Private Key for signing the token (SDK v3+ tokens only). */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** ID of the Service Account you have created (shown as `client_email` in the generated JSON file, SDK v3+ tokens only). */
   client_email?: string | undefined;
   /** Optional expiration in seconds for the generated token. Defaults to 3600 seconds (SDK v3+ tokens only). */
@@ -1749,7 +1749,7 @@ export interface ClientAddonLayer {
   /** Authentication Key identifier used to sign the Layer token. */
   keyId: string;
   /** Private key for signing the Layer token. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** Name of the property used as the unique user id in Layer. If not specified `user_id` is used. */
   principal?: string | undefined;
   /** Optional expiration in minutes for the generated token. Defaults to 5 minutes. */
@@ -1767,7 +1767,7 @@ export interface ClientAddonSAPAPI {
   /** Requested scope for SAP APIs. */
   scope?: string | undefined;
   /** Service account password to use to authenticate API calls to the token endpoint. */
-  servicePassword?: string | Redacted.Redacted<string> | undefined;
+  servicePassword?: Redacted.Redacted<string> | undefined;
   /** NameID element of the Subject which can be used to express the user's identity. Defaults to `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`. */
   nameIdentifierFormat?: string | undefined;
   [key: string]: unknown;
@@ -2885,7 +2885,7 @@ export interface ConnectionCustomScripts {
   login?: string | undefined;
   get_user?: string | undefined;
   delete?: string | undefined;
-  change_password?: string | Redacted.Redacted<string> | undefined;
+  change_password?: Redacted.Redacted<string> | undefined;
   verify?: string | undefined;
   create?: string | undefined;
   change_username?: string | undefined;
@@ -3014,7 +3014,7 @@ export interface ConnectionGatewayAuthentication {
   /** The audience to be added to the JWT payload. */
   audience: string;
   /** The secret to be used for signing tokens. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Set to true if the provided secret is base64 encoded. */
   secret_base64_encoded?: boolean | undefined;
   [key: string]: unknown;
@@ -3720,7 +3720,7 @@ export interface CreateDeviceCredentialsRequest {
   device_name: string;
   type: DeviceCredentialPublicKeyTypeEnum | (string & {});
   /** Base64 encoded string containing the credential. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Unique identifier for the device. Recommend using <a href="http://developer.android.com/reference/android/provider/Settings.Secure.html#ANDROID_ID">Android_ID</a> on Android and <a href="https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIDevice_Class/index.html#//apple_ref/occ/instp/UIDevice/identifierForVendor">identifierForVendor</a>. */
   device_id: string;
   /** client_id of the client (application) this credential is for. */
@@ -3801,7 +3801,7 @@ export interface EventStreamWebhookBasicAuth {
   /** Username */
   username: string;
   /** Password for Basic authorization. Write-only: required on create, never returned; a PATCH that leaves it out keeps the stored password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Type of authorization. */
 export type EventStreamWebhookBearerAuthMethodEnum = "bearer";
@@ -3809,7 +3809,7 @@ export type EventStreamWebhookBearerAuthMethodEnum = "bearer";
 export interface EventStreamWebhookBearerAuth {
   method: EventStreamWebhookBearerAuthMethodEnum;
   /** Bearer token Auth0 sends in the `Authorization` header. Write-only: required on create, never returned; a PATCH that leaves it out keeps the stored token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Type of authorization. */
 export type EventStreamWebhookCustomHeaderAuthMethodEnum = "custom_header";
@@ -3819,7 +3819,7 @@ export interface EventStreamWebhookCustomHeaderAuth {
   /** HTTP header name. */
   header_key: string;
   /** Value of the custom header. Write-only: required on create, never returned; a PATCH that leaves it out keeps the stored value. */
-  header_value?: string | Redacted.Redacted<string> | undefined;
+  header_value?: Redacted.Redacted<string> | undefined;
 }
 export type EventStreamWebhookAuthorizationResponse =
   | EventStreamWebhookBasicAuth
@@ -4454,7 +4454,7 @@ export type FlowActionHttpSendRequestParamsMethod = "GET" | "POST" | "PUT" | "PA
 export type FlowActionHttpSendRequestParamsHeaders = { [key: string]: unknown | undefined };
 export interface FlowActionHttpSendRequestParamsBasicAuth {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type FlowActionHttpSendRequestParamsQueryParamsValue = number | string;
 export type FlowActionHttpSendRequestParamsQueryParams = {
@@ -4596,7 +4596,7 @@ export type FlowActionJson =
 export type FlowActionJwtDecodeJwtType = "JWT";
 export type FlowActionJwtDecodeJwtAction = "DECODE_JWT";
 export interface FlowActionJwtDecodeJwtParams {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface FlowActionJwtDecodeJwt {
   id: string;
@@ -4631,7 +4631,7 @@ export type FlowActionJwtVerifyJwtType = "JWT";
 export type FlowActionJwtVerifyJwtAction = "VERIFY_JWT";
 export interface FlowActionJwtVerifyJwtParams {
   connection_id: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   audience?: string | undefined;
   issuer?: string | undefined;
 }
@@ -5269,18 +5269,18 @@ export type FlowsVaultConnectionAppIdEnum =
 export type FlowsVaultConnectioSetupTypeApiKeyEnum = "API_KEY";
 export interface FlowsVaultConnectioSetupApiKeyWithBaseUrl {
   type: FlowsVaultConnectioSetupTypeApiKeyEnum;
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   base_url: string;
 }
 export interface FlowsVaultConnectioSetupApiKey {
   type: FlowsVaultConnectioSetupTypeApiKeyEnum;
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 export type FlowsVaultConnectioSetupTypeOauthAppEnum = "OAUTH_APP";
 export interface FlowsVaultConnectioSetupOauthApp {
   type: FlowsVaultConnectioSetupTypeOauthAppEnum;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   domain: string;
   audience?: string | undefined;
 }
@@ -5288,12 +5288,12 @@ export type FlowsVaultConnectioSetupTypeOauthJwtEnum = "OAUTH_JWT";
 export interface FlowsVaultConnectioSetupBigqueryOauthJwt {
   type?: FlowsVaultConnectioSetupTypeOauthJwtEnum | (string & {}) | undefined;
   project_id?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   client_email?: string | undefined;
 }
 export interface FlowsVaultConnectioSetupSecretApiKey {
   type: FlowsVaultConnectioSetupTypeApiKeyEnum;
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export type FlowsVaultConnectioSetupTypeOauthCodeEnum = "OAUTH_CODE";
 export interface FlowsVaultConnectioSetupOauthCode {
@@ -5304,13 +5304,13 @@ export interface FlowsVaultConnectioSetupOauthCode {
 export type FlowsVaultConnectioSetupTypeBearerEnum = "BEARER";
 export interface FlowsVaultConnectioSetupHttpBearer {
   type: FlowsVaultConnectioSetupTypeBearerEnum;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type FlowsVaultConnectionSetupTypeBasicAuthEnum = "BASIC_AUTH";
 export interface FlowsVaultConnectionHttpBasicAuthSetup {
   type: FlowsVaultConnectionSetupTypeBasicAuthEnum;
   username: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type FlowsVaultConnectionSetupTypeApiKeyEnum = "API_KEY";
 export type FlowsVaultConnectionHttpApiKeySetupInEnum = "HEADER" | "QUERY";
@@ -5324,7 +5324,7 @@ export type FlowsVaultConnectionSetupTypeOauthClientCredentialsEnum = "OAUTH_CLI
 export interface FlowsVaultConnectionHttpOauthClientCredentialsSetup {
   type: FlowsVaultConnectionSetupTypeOauthClientCredentialsEnum;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   token_endpoint: string;
   audience?: string | undefined;
   resource?: string | undefined;
@@ -5351,13 +5351,13 @@ export interface FlowsVaultConnectioSetupJwt {
 }
 export interface FlowsVaultConnectioSetupMailjetApiKey {
   type: FlowsVaultConnectioSetupTypeApiKeyEnum;
-  api_key: string | Redacted.Redacted<string>;
-  secret_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export type FlowsVaultConnectioSetupTypeTokenEnum = "TOKEN";
 export interface FlowsVaultConnectioSetupToken {
   type: FlowsVaultConnectioSetupTypeTokenEnum;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type FlowsVaultConnectioSetupTypeWebhookEnum = "WEBHOOK";
 export interface FlowsVaultConnectioSetupWebhook {
@@ -5367,13 +5367,13 @@ export interface FlowsVaultConnectioSetupWebhook {
 export type FlowsVaultConnectioSetupTypeKeyPairEnum = "KEY_PAIR";
 export interface FlowsVaultConnectioSetupStripeKeyPair {
   type: FlowsVaultConnectioSetupTypeKeyPairEnum;
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
   public_key: string;
 }
 export interface FlowsVaultConnectioSetupTwilioApiKey {
   type: FlowsVaultConnectioSetupTypeApiKeyEnum;
   account_id: string;
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 /** Flows Vault Connection configuration. */
 export type UpdateFlowsVaultConnectionSetup =
@@ -5577,7 +5577,7 @@ export interface FormWidgetAuth0VerifiableCredentialsConfig {
   url: string;
   size?: number | undefined;
   alternate_text: string;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   verification_id: string;
   max_wait?: number | undefined;
 }
@@ -5593,7 +5593,7 @@ export interface FormWidgetAuth0VerifiableCredentials {
 }
 export type FormWidgetTypeGMapsAddressConst = "GMAPS_ADDRESS";
 export interface FormWidgetGMapsAddressConfig {
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   server_key?: string | undefined;
 }
 export interface FormWidgetGMapsAddress {
@@ -5609,7 +5609,7 @@ export interface FormWidgetGMapsAddress {
 export type FormWidgetTypeRecaptchaConst = "RECAPTCHA";
 export interface FormWidgetRecaptchaConfig {
   site_key: string;
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface FormWidgetRecaptcha {
   id: string;
@@ -5877,7 +5877,7 @@ export type FormFieldPaymentConfigCharge =
   | FormFieldPaymentConfigChargeCase1;
 export interface FormFieldPaymentConfigCredentials {
   public_key: string;
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
 }
 export type FormFieldPaymentConfigCustomer = { [key: string]: unknown | undefined };
 export interface FormFieldPaymentConfigFieldProperties {
@@ -6153,14 +6153,14 @@ export interface HttpCustomHeader {
   /** HTTP header name */
   header?: string | undefined;
   /** HTTP header value */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** custom HTTP headers */
 export type LogStreamHttpSinkHttpCustomHeadersList = Array<HttpCustomHeader>;
 export interface LogStreamHttpSink {
   /** HTTP Authorization header */
-  httpAuthorization?: string | Redacted.Redacted<string> | undefined;
+  httpAuthorization?: Redacted.Redacted<string> | undefined;
   httpContentFormat?: LogStreamHttpContentFormatEnum | (string & {}) | undefined;
   /** HTTP Content-Type header */
   httpContentType?: string | undefined;
@@ -6311,7 +6311,7 @@ export type CreateLogStreamDatadogRequestBodyFiltersList = Array<LogStreamFilter
 export type LogStreamDatadogRegionEnum = "us" | "eu" | "us3" | "us5";
 export interface LogStreamDatadogSink {
   /** Datadog API Key */
-  datadogApiKey: string | Redacted.Redacted<string>;
+  datadogApiKey: Redacted.Redacted<string>;
   datadogRegion: LogStreamDatadogRegionEnum | (string & {});
 }
 export interface CreateLogStreamDatadogRequestBody {
@@ -6336,7 +6336,7 @@ export interface LogStreamSplunkSink {
   /** Port */
   splunkPort: string;
   /** Splunk token */
-  splunkToken: string | Redacted.Redacted<string>;
+  splunkToken: Redacted.Redacted<string>;
   /** Verify TLS certificate */
   splunkSecure: boolean;
 }
@@ -6378,7 +6378,7 @@ export type LogStreamSegmentEnum = "segment";
 export type CreateLogStreamSegmentRequestBodyFiltersList = Array<LogStreamFilter>;
 export interface LogStreamSegmentSinkWriteKey {
   /** Segment write key */
-  segmentWriteKey: string | Redacted.Redacted<string>;
+  segmentWriteKey: Redacted.Redacted<string>;
 }
 export interface CreateLogStreamSegmentRequestBody {
   /** log stream name */
@@ -6405,7 +6405,7 @@ export interface LogStreamMixpanelSink {
   /** Mixpanel Service Account Username */
   mixpanelServiceAccountUsername: string;
   /** Mixpanel Service Account Password */
-  mixpanelServiceAccountPassword: string | Redacted.Redacted<string>;
+  mixpanelServiceAccountPassword: Redacted.Redacted<string>;
 }
 export interface CreateLogStreamMixpanelRequestBody {
   /** log stream name */
@@ -6803,7 +6803,7 @@ export interface CustomProviderConfiguration {
 }
 export type PhoneProviderConfiguration = TwilioProviderConfiguration | CustomProviderConfiguration;
 export interface TwilioProviderCredentials {
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
 }
 /** Provider credentials required to use authenticate to the provider. */
 export type PhoneProviderCredentials = TwilioProviderCredentials | unknown;
@@ -6990,7 +6990,7 @@ export interface CreateResourceServerRequest {
   scopes?: CreateResourceServerRequestScopesList | undefined;
   signing_alg?: SigningAlgorithmEnum | (string & {}) | undefined;
   /** Secret used to sign tokens when using symmetric algorithms (HS256). */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether refresh tokens can be issued for this API (true) or not (false). */
   allow_offline_access?: boolean | undefined;
   /** Whether Online Refresh Tokens can be issued for this API (true) or not (false). */
@@ -7278,7 +7278,7 @@ export interface CreateUserRequest {
   /** Name of the connection this user should be created in. */
   connection: string;
   /** Initial password for this user. Only valid for auth0 connection strategy. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Whether the user will receive a verification email after creation (true) or no email (false). Overrides behavior of `email_verified` parameter. */
   verify_email?: boolean | undefined;
   /** The user's username. Only valid if the connection requires a username. */
@@ -13783,7 +13783,7 @@ export interface ActionSecretRequest {
   /** The name of the particular secret, e.g. API_KEY. */
   name?: string | undefined;
   /** The value of the particular secret, e.g. secret123. A secret's value can only be set upon creation. A secret's value will never be returned by the API. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** The list of secrets that are included in an action or a version of an action. */
@@ -13852,7 +13852,7 @@ export interface UpdateActionResponseContent {
 export interface PatchApnsRequest {
   sandbox?: boolean | undefined;
   bundle_id?: string | null | undefined;
-  p12?: string | Redacted.Redacted<string> | null | undefined;
+  p12?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateGuardianFactorsProviderPushNotificationApnsResponseContent {
   sandbox?: boolean | undefined;
@@ -14217,7 +14217,7 @@ export interface AttackProtectionUpdateCaptchaArkose {
   /** The site key for the Arkose captcha provider. */
   site_key: string;
   /** The secret key for the Arkose captcha provider. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The subdomain used for client requests to the Arkose captcha provider. */
   client_subdomain?: string | undefined;
   /** The subdomain used for server-side verification requests to the Arkose captcha provider. */
@@ -14233,19 +14233,19 @@ export interface AttackProtectionUpdateCaptchaHcaptcha {
   /** The site key for the hCaptcha provider. */
   site_key: string;
   /** The secret key for the hCaptcha provider. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface AttackProtectionUpdateCaptchaFriendlyCaptcha {
   /** The site key for the Friendly Captcha provider. */
   site_key: string;
   /** The secret key for the Friendly Captcha provider. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface AttackProtectionUpdateCaptchaRecaptchaEnterprise {
   /** The site key for the reCAPTCHA Enterprise provider. */
   site_key: string;
   /** The API key for the reCAPTCHA Enterprise provider. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The project ID for the reCAPTCHA Enterprise provider. */
   project_id: string;
 }
@@ -14253,7 +14253,7 @@ export interface AttackProtectionUpdateCaptchaRecaptchaV2 {
   /** The site key for the reCAPTCHA v2 provider. */
   site_key: string;
   /** The secret key for the reCAPTCHA v2 provider. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface PatchCaptchaRequest {
   active_provider_id?: AttackProtectionCaptchaProviderId | (string & {}) | undefined;
@@ -14413,7 +14413,7 @@ export interface UpdateOrganizationConnectionResponseContent {
 }
 export interface PatchFactorDuoSettingsRequest {
   ikey?: string | undefined;
-  skey?: string | Redacted.Redacted<string> | undefined;
+  skey?: Redacted.Redacted<string> | undefined;
   host?: string | undefined;
 }
 export interface UpdateGuardianFactorDuoSettingsResponseContent {
@@ -14422,14 +14422,14 @@ export interface UpdateGuardianFactorDuoSettingsResponseContent {
   host?: string | undefined;
 }
 export interface PatchFcmRequest {
-  server_key?: string | Redacted.Redacted<string> | null | undefined;
+  server_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpdateGuardianFactorsProviderPushNotificationFcmResponseContent = {
   [key: string]: unknown | undefined;
 };
 export type PatchFcmResponse = UpdateGuardianFactorsProviderPushNotificationFcmResponseContent;
 export interface PatchFcmv1Request {
-  server_credentials?: string | Redacted.Redacted<string> | null | undefined;
+  server_credentials?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpdateGuardianFactorsProviderPushNotificationFcmv1ResponseContent = {
   [key: string]: unknown | undefined;
@@ -14464,13 +14464,13 @@ export type EmailProviderNameEnum =
   | "custom";
 export interface EmailProviderCredentialsSchemaCase0 {
   /** API Key */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
 }
 export interface EmailProviderCredentialsSchemaCase1 {
   /** AWS Access Key ID. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** AWS Secret Access Key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** AWS region. */
   region?: string | undefined;
 }
@@ -14487,21 +14487,21 @@ export interface EmailProviderCredentialsSchemaCase2 {
 export type EmailSparkPostRegionEnum = "eu";
 export interface EmailProviderCredentialsSchemaCase3 {
   /** API Key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   region?: EmailSparkPostRegionEnum | (string & {}) | undefined;
 }
 /** Set to <code>eu</code> if your domain is provisioned to use Mailgun's EU region. Otherwise, set to <code>null</code>. */
 export type EmailMailgunRegionEnum = "eu";
 export interface EmailProviderCredentialsSchemaCase4 {
   /** API Key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Domain */
   domain?: string | undefined;
   region?: EmailMailgunRegionEnum | (string & {}) | undefined;
 }
 export interface EmailProviderCredentialsSchemaCase5 {
   /** Azure Communication Services Connection String. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface EmailProviderCredentialsSchemaCase6 {
   /** Microsoft 365 Tenant ID. */
@@ -14509,7 +14509,7 @@ export interface EmailProviderCredentialsSchemaCase6 {
   /** Microsoft 365 Client ID. */
   clientId?: string | undefined;
   /** Microsoft 365 Client Secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Credentials required to use the provider. */
 export type EmailProviderCredentialsSchema =
@@ -15328,7 +15328,7 @@ export interface UpdateTenantSettingsResponseContent {
 }
 export interface PatchSnsRequest {
   aws_access_key_id?: string | null | undefined;
-  aws_secret_access_key?: string | Redacted.Redacted<string> | null | undefined;
+  aws_secret_access_key?: Redacted.Redacted<string> | null | undefined;
   aws_region?: string | null | undefined;
   sns_apns_platform_application_arn?: string | null | undefined;
   sns_gcm_platform_application_arn?: string | null | undefined;
@@ -15447,7 +15447,7 @@ export interface PostAuthenticationMethodsRequest {
   /** A human-readable label to identify the authentication method. */
   name?: string | undefined;
   /** Base32 encoded secret for TOTP generation. */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
   /** Applies to phone authentication methods only. The destination phone number used to send verification codes via text and voice. */
   phone_number?: string | undefined;
   /** Applies to email authentication methods only. The email address used to send verification messages. */
@@ -16809,7 +16809,7 @@ export interface VerifyCustomDomainResponseContent {
 export interface PutApnsRequest {
   sandbox?: boolean | undefined;
   bundle_id?: string | null | undefined;
-  p12?: string | Redacted.Redacted<string> | null | undefined;
+  p12?: Redacted.Redacted<string> | null | undefined;
 }
 export interface SetGuardianFactorsProviderPushNotificationApnsResponseContent {
   sandbox?: boolean | undefined;
@@ -16826,7 +16826,7 @@ export interface SetUserAuthenticationMethods {
   /** Applies to email authentication methods only. The email address used to send verification messages. */
   email?: string | undefined;
   /** Applies to totp authentication methods only. The base32 encoded secret for TOTP generation. */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
 }
 export type SetUserAuthenticationMethodsRequestContent = Array<SetUserAuthenticationMethods>;
 export interface PutAuthenticationMethodsRequest {
@@ -17072,7 +17072,7 @@ export interface SetEmailTemplateResponseContent {
 }
 export interface PutFactorDuoSettingsRequest {
   ikey?: string | undefined;
-  skey?: string | Redacted.Redacted<string> | undefined;
+  skey?: Redacted.Redacted<string> | undefined;
   host?: string | undefined;
 }
 export interface SetGuardianFactorDuoSettingsResponseContent {
@@ -17126,14 +17126,14 @@ export interface SetGuardianFactorSmsTemplatesResponseContent {
   verification_message: string;
 }
 export interface PutFcmRequest {
-  server_key?: string | Redacted.Redacted<string> | null | undefined;
+  server_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type SetGuardianFactorsProviderPushNotificationFcmResponseContent = {
   [key: string]: unknown | undefined;
 };
 export type PutFcmResponse = SetGuardianFactorsProviderPushNotificationFcmResponseContent;
 export interface PutFcmv1Request {
-  server_credentials?: string | Redacted.Redacted<string> | null | undefined;
+  server_credentials?: Redacted.Redacted<string> | null | undefined;
 }
 export type SetGuardianFactorsProviderPushNotificationFcmv1ResponseContent = {
   [key: string]: unknown | undefined;
@@ -17269,7 +17269,7 @@ export interface PutSmsTwilioFactorProviderRequest {
   /** Copilot SID */
   messaging_service_sid?: string | null | undefined;
   /** Twilio Authentication token */
-  auth_token?: string | Redacted.Redacted<string> | null | undefined;
+  auth_token?: Redacted.Redacted<string> | null | undefined;
   /** Twilio SID */
   sid?: string | null | undefined;
 }
@@ -17285,7 +17285,7 @@ export interface SetGuardianFactorsProviderSmsTwilioResponseContent {
 }
 export interface PutSnsRequest {
   aws_access_key_id?: string | null | undefined;
-  aws_secret_access_key?: string | Redacted.Redacted<string> | null | undefined;
+  aws_secret_access_key?: Redacted.Redacted<string> | null | undefined;
   aws_region?: string | null | undefined;
   sns_apns_platform_application_arn?: string | null | undefined;
   sns_gcm_platform_application_arn?: string | null | undefined;
@@ -17312,7 +17312,7 @@ export interface PutTwilioRequest {
   /** Copilot SID */
   messaging_service_sid?: string | null | undefined;
   /** Twilio Authentication token */
-  auth_token?: string | Redacted.Redacted<string> | null | undefined;
+  auth_token?: Redacted.Redacted<string> | null | undefined;
   /** Twilio SID */
   sid?: string | null | undefined;
 }
@@ -17769,7 +17769,7 @@ export interface UpdateClientRequest {
   /** Free text description of the purpose of the Client. (Max character length: <code>140</code>) */
   description?: string | undefined;
   /** The secret used to sign tokens for the client */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The URL of the client logo (recommended size: 150x150) */
   logo_uri?: string | undefined;
   /** A set of URLs that are valid to call back from Auth0 when authenticating users */
@@ -18442,7 +18442,7 @@ export interface UpdateHookResponseContent {
 export type UpdateLogStreamRequestFiltersList = Array<LogStreamFilter>;
 export interface LogStreamSegmentSink {
   /** Segment write key */
-  segmentWriteKey?: string | Redacted.Redacted<string> | undefined;
+  segmentWriteKey?: Redacted.Redacted<string> | undefined;
 }
 export interface LogStreamMixpanelSinkPatch {
   mixpanelRegion: LogStreamMixpanelRegionEnum | (string & {});
@@ -18451,7 +18451,7 @@ export interface LogStreamMixpanelSinkPatch {
   /** Mixpanel Service Account Username */
   mixpanelServiceAccountUsername: string;
   /** Mixpanel Service Account Password */
-  mixpanelServiceAccountPassword?: string | Redacted.Redacted<string> | undefined;
+  mixpanelServiceAccountPassword?: Redacted.Redacted<string> | undefined;
 }
 export type LogStreamSinkPatch =
   | LogStreamHttpSink
@@ -18639,7 +18639,7 @@ export interface UpdateResourceServerRequest {
   scopes?: UpdateResourceServerRequestScopesList | undefined;
   signing_alg?: SigningAlgorithmEnum | (string & {}) | undefined;
   /** Secret used to sign tokens when using symmetric algorithms (HS256). */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether to skip user consent for applications flagged as first party (true) or not (false). */
   skip_consent_for_verifiable_first_party_clients?: boolean | undefined;
   /** Whether refresh tokens can be issued for this API (true) or not (false). */
@@ -18885,7 +18885,7 @@ export interface UpdateUserRequest {
   /** Whether this user will receive a text after changing the phone number (true) or no text (false). Only valid when changing phone number for SMS connections. */
   verify_phone_number?: boolean | undefined;
   /** New password for this user. Only valid for database connections. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Name of the connection to target for this user update. */
   connection?: string | undefined;
   /** Auth0 client ID. Only valid when updating email address. */

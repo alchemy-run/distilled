@@ -40,14 +40,14 @@ export interface LocalizedMessage {
 }
 export interface ProviderRequestParametersMap {
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   RedirectUri?: string | undefined;
   RegisterUserRoleId?: string | undefined;
   RegisterUserAutoLicense?: string | undefined;
   AuthPosition?: string | undefined;
   GrantType?: string | undefined;
-  ClientCredentials?: string | Redacted.Redacted<string> | undefined;
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  ClientCredentials?: Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   ExpiresIn?: string | undefined;
   RegisterUserType?: string | undefined;
 }
@@ -64,7 +64,7 @@ export interface ProviderConfig {
   Issuer?: string | null | undefined;
   JwksUri?: string | null | undefined;
   ClientId?: string | null | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  ClientSecret?: Redacted.Redacted<string> | null | undefined;
   RedirectUri?: string | null | undefined;
   Scope?: string | null | undefined;
   AuthorizationEndpoint?: string | null | undefined;
@@ -167,8 +167,8 @@ export type AIModelList = Array<AIModel>;
 export interface AIModelSecret {
   SecretSource?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateAIModelRequest {
   EnvId: string;
@@ -214,7 +214,7 @@ export interface CreateAuthUserRequest {
   EnvId: string;
   Email?: string | undefined;
   Phone?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EmailConfirm?: boolean | undefined;
   PhoneConfirm?: boolean | undefined;
   UserMetadata?: string | undefined;
@@ -339,7 +339,7 @@ export interface BuildStep {
 export type BuildStepList = Array<BuildStep>;
 export interface BuildSecret {
   Name?: string | undefined;
-  Value?: string | Redacted.Redacted<string> | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
 }
 export type BuildSecretList = Array<BuildSecret>;
 export interface CloudAppWebHook {
@@ -409,7 +409,7 @@ export interface CreateCustomAuthProviderRequest {
   Identifier: string;
   Name?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   AcceptableClientIds?: StringList | undefined;
   Scopes?: StringList | undefined;
   AttributeMapping?: string | undefined;
@@ -795,7 +795,7 @@ export interface CreateUserRequest {
   Name: string;
   Uid?: string | undefined;
   Type?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   UserStatus?: string | undefined;
   NickName?: string | undefined;
   Phone?: string | undefined;
@@ -1007,7 +1007,7 @@ export interface AuthConfig {
   ExternalAppleAdditionalClientIds?: string | undefined;
   ExternalAppleClientId?: string | undefined;
   ExternalAppleEnabled?: boolean | undefined;
-  ExternalAppleSecret?: string | Redacted.Redacted<string> | undefined;
+  ExternalAppleSecret?: Redacted.Redacted<string> | undefined;
   ExternalEmailEnabled?: boolean | undefined;
   ExternalEmailMagicLinkEnabled?: boolean | undefined;
   ExternalPhoneEnabled?: boolean | undefined;
@@ -1026,7 +1026,7 @@ export interface AuthConfig {
   SmsOtpExp?: number | undefined;
   SmsOtpLength?: number | undefined;
   SmsProvider?: string | undefined;
-  SmsTestOtp?: string | Redacted.Redacted<string> | undefined;
+  SmsTestOtp?: Redacted.Redacted<string> | undefined;
   SmtpAdminEmail?: string | undefined;
   SmtpHeaders?: string | undefined;
   SmtpHost?: string | undefined;
@@ -1042,7 +1042,7 @@ export interface AuthConfig {
   SmsTestOtpValidUntil?: string | undefined;
   SmsBYOAuthType?: string | undefined;
   SmsBYOSecretId?: string | undefined;
-  SmsBYOSecretKey?: string | Redacted.Redacted<string> | undefined;
+  SmsBYOSecretKey?: Redacted.Redacted<string> | undefined;
   SmsBYOCredentialKeyId?: string | undefined;
   SmsBYOSdkAppId?: string | undefined;
   SmsBYOSignName?: string | undefined;
@@ -1053,7 +1053,7 @@ export interface AuthConfig {
   SmsBYOFunctionName?: string | undefined;
   ExternalGoogleEnabled?: boolean | undefined;
   ExternalGoogleClientId?: string | undefined;
-  ExternalGoogleSecret?: string | Redacted.Redacted<string> | undefined;
+  ExternalGoogleSecret?: Redacted.Redacted<string> | undefined;
   ExternalGoogleAdditionalClientIds?: string | undefined;
   ExternalGoogleSkipNonceCheck?: boolean | undefined;
 }
@@ -1589,7 +1589,7 @@ export interface AccessSourceSetting {
   SourceType: string;
   Action?: string | undefined;
   WOAAuth?: string | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
   VPCWhiteList?: VPCWhiteListConfig | undefined;
 }
 export type AccessSourceSettingList = Array<AccessSourceSetting>;
@@ -1906,7 +1906,7 @@ export interface SMSProviderTemplateConfig {
   SignName?: string | null | undefined;
   AuthType?: string | null | undefined;
   SecretId?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   SenderId?: string | null | undefined;
   TemplateExtendParam?: SMSTemplateParamsList | null | undefined;
   CredentialAuthKeyId?: string | null | undefined;
@@ -2541,7 +2541,7 @@ export interface EmailSmtpConfig {
   ServerHost?: string | undefined;
   ServerPort?: number | undefined;
   AccountUsername?: string | undefined;
-  AccountPassword?: string | Redacted.Redacted<string> | undefined;
+  AccountPassword?: Redacted.Redacted<string> | undefined;
   SecurityMode?: string | undefined;
 }
 export interface LocalizedTemplate {
@@ -2702,7 +2702,7 @@ export interface ModifyAuthUserRequest {
   Id: string;
   Email?: string | undefined;
   Phone?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EmailConfirm?: boolean | undefined;
   PhoneConfirm?: boolean | undefined;
   UserMetadata?: string | undefined;
@@ -2741,7 +2741,7 @@ export interface ModifyCustomAuthProviderRequest {
   Identifier: string;
   Name?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   AcceptableClientIds?: StringList | undefined;
   Scopes?: StringList | undefined;
   PKCEEnabled?: boolean | undefined;
@@ -2941,7 +2941,7 @@ export interface ModifyUserRequest {
   Uid: string;
   Name?: string | undefined;
   Type?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   UserStatus?: string | undefined;
   NickName?: string | undefined;
   Phone?: string | undefined;
@@ -3073,7 +3073,7 @@ export interface RepairPGUserMigrationHistoryResponse {
 }
 export interface ResetPGAccountPasswordRequest {
   EnvId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

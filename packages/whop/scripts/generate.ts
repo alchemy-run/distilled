@@ -54,16 +54,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys minted by the API-keys endpoints, app
-  // secrets, card PANs): Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings (API keys minted by the API-keys endpoints, app secrets,
+  // card PANs): Redacted both ways: decoded values arrive Redacted, and a
+  // caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Whop's oneOf/anyOf unions (polymorphic ledger `resource`, notification
   // targets, nullable alternates) are decoded passthrough: the TS type is

@@ -284,7 +284,7 @@ export interface CreateSqlFilterRequest {
   FilterKey: string;
   MaxConcurrency: number;
   Duration: number;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   Product?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -363,7 +363,7 @@ export interface DeleteSecurityAuditLogExportTasksResponse {
 export interface DeleteSqlFiltersRequest {
   InstanceId: string;
   FilterIds: LongList;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   Product?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2613,7 +2613,7 @@ export interface ModifySqlFiltersRequest {
   InstanceId: string;
   FilterIds: LongList;
   Status: string;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   Product?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2680,7 +2680,7 @@ export interface UpdateMonitorSwitchResponse {
 export interface VerifyUserAccountRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Product?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

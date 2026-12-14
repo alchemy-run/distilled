@@ -2364,7 +2364,7 @@ export type WithdrawSpeed =
 export interface CreateWithdrawalRequest {
   accountId: string;
   speed: WithdrawSpeed | (string & {});
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   amount: Cents;
 }
 export interface CreateWithdrawalResponse {}

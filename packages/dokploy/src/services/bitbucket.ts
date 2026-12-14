@@ -86,8 +86,8 @@ export interface CreateBitbucketRequest {
   bitbucketId?: string | undefined;
   bitbucketUsername?: string | undefined;
   bitbucketEmail?: string | undefined;
-  appPassword?: string | Redacted.Redacted<string> | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  appPassword?: Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   bitbucketWorkspaceName?: string | undefined;
   gitProviderId?: string | undefined;
   authId: string;
@@ -115,16 +115,16 @@ export interface TestBitbucketConnectionRequest {
   bitbucketUsername?: string | undefined;
   bitbucketEmail?: string | undefined;
   workspaceName?: string | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
-  appPassword?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
+  appPassword?: Redacted.Redacted<string> | undefined;
 }
 export type TestBitbucketConnectionResponse = unknown;
 export interface UpdateBitbucketRequest {
   bitbucketId: string;
   bitbucketUsername?: string | undefined;
   bitbucketEmail?: string | undefined;
-  appPassword?: string | Redacted.Redacted<string> | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  appPassword?: Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   bitbucketWorkspaceName?: string | undefined;
   gitProviderId: string;
   name: string;

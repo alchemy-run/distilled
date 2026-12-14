@@ -313,7 +313,7 @@ export interface CreateSinkholeRequest {
   /** The id of the R2 instance. Required if you want to store large request bodies in R2. */
   r2Id?: string | undefined;
   /** The secret key for the R2 API token. Required if you want to store large request bodies in R2. */
-  r2Secret?: string | Redacted.Redacted<string> | undefined;
+  r2Secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSinkholeResponse {
   /** The account tag that owns this sinkhole. */
@@ -1235,7 +1235,7 @@ export interface UpdateSinkholeRequest {
   /** The id of the R2 instance. Required if you want to store large request bodies in R2. */
   r2Id?: string | undefined;
   /** The secret key for the R2 API token. Required if you want to store large request bodies in R2. */
-  r2Secret?: string | Redacted.Redacted<string> | undefined;
+  r2Secret?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateSinkholeResponse = unknown;
 export interface UpdateSinkholeIngressRequest {

@@ -223,7 +223,7 @@ export interface CreateAzureIntegrationRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -7166,7 +7166,7 @@ export type SyntheticsBasicAuthWebType = "web";
 /** Object to handle basic authentication when performing the test. */
 export interface SyntheticsBasicAuthWeb {
   /** Password to use for the basic authentication. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   type?: SyntheticsBasicAuthWebType | (string & {}) | undefined;
   /** Username to use for the basic authentication. */
   username?: string | undefined;
@@ -7180,11 +7180,11 @@ export interface SyntheticsBasicAuthSigv4 {
   /** Region for the `SIGV4` authentication. */
   region?: string | undefined;
   /** Secret key for the `SIGV4` authentication. */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** Service name for the `SIGV4` authentication. */
   serviceName?: string | undefined;
   /** Session token for the `SIGV4` authentication. */
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   type: SyntheticsBasicAuthSigv4Type;
 }
 /** The type of authentication to use when performing the test. */
@@ -7194,7 +7194,7 @@ export interface SyntheticsBasicAuthNTLM {
   /** Domain for the authentication to use when performing the test. */
   domain?: string | undefined;
   /** Password for the authentication to use when performing the test. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   type: SyntheticsBasicAuthNTLMType;
   /** Username for the authentication to use when performing the test. */
   username?: string | undefined;
@@ -7206,7 +7206,7 @@ export type SyntheticsBasicAuthDigestType = "digest";
 /** Object to handle digest authentication when performing the test. */
 export interface SyntheticsBasicAuthDigest {
   /** Password to use for the digest authentication. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   type: SyntheticsBasicAuthDigestType;
   /** Username to use for the digest authentication. */
   username: string;
@@ -7224,7 +7224,7 @@ export interface SyntheticsBasicAuthOauthClient {
   /** Client ID to use when performing the authentication. */
   clientId: string;
   /** Client secret to use when performing the authentication. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Resource to use when performing the authentication. */
   resource?: string | undefined;
   /** Scope to use when performing the authentication. */
@@ -7243,9 +7243,9 @@ export interface SyntheticsBasicAuthOauthROP {
   /** Client ID to use when performing the authentication. */
   clientId?: string | undefined;
   /** Client secret to use when performing the authentication. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Password to use when performing the authentication. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Resource to use when performing the authentication. */
   resource?: string | undefined;
   /** Scope to use when performing the authentication. */
@@ -7277,7 +7277,7 @@ export interface SyntheticsBasicAuthJWT {
   /** JWT claims as a JSON string. */
   payload: string;
   /** Signing key for the JWT authentication. Use the shared secret for `HS256` or the private key (PEM format) for `RS256` and `ES256`. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Prefix added before the token in the `Authorization` header. Defaults to `Bearer`. */
   tokenPrefix?: string | undefined;
   type: SyntheticsBasicAuthJWTType;
@@ -8261,7 +8261,7 @@ export interface DeleteAzureIntegrationRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -11430,7 +11430,7 @@ export interface UpdateAzureHostFiltersRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -11474,7 +11474,7 @@ export interface UpdateAzureIntegrationRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */

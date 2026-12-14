@@ -1920,7 +1920,7 @@ export interface PasswordProfile {
   /** If true, at next sign-in, the user must perform a multifactor authentication (MFA) before being forced to change their password. The behavior is identical to forceChangePasswordNextSignIn except that the user is required to first perform a multifactor authentication before password change. After a password change, this property will be automatically reset to false. If not set, default is false. */
   forceChangePasswordNextSignInWithMfa?: boolean | null | undefined;
   /** The password for the user. This property is required when a user is created. It can be updated, but the user will be required to change the password on the next sign-in. The password must satisfy minimum requirements as specified by the user's passwordPolicies property. By default, a strong password is required. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 /** A list for the user to enumerate their past projects. Requires $select to retrieve. */
@@ -3003,8 +3003,8 @@ export interface CancelEventsEventResponse {}
 export interface ChangePasswordRequest {
   /** The unique identifier of user */
   userId: string;
-  currentPassword?: string | Redacted.Redacted<string> | null | undefined;
-  newPassword?: string | Redacted.Redacted<string> | null | undefined;
+  currentPassword?: Redacted.Redacted<string> | null | undefined;
+  newPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ChangePasswordResponse {}
 export interface ChannelCompleteMigrationRequest {
@@ -12100,7 +12100,7 @@ export interface CreatePasswordMethodsRequest {
   /** The date and time of the authentication method's latest successful use, when usage data is available. Read-only. Nullable. The timestamp uses ISO 8601 format and is always in UTC. For example, 2026-10-28T15:30:00Z. */
   lastUsedDateTime?: string | null | undefined;
   /** For security, the password is always returned as null from a LIST or GET operation. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreatePasswordMethodsResponse {
   /** The unique identifier for an entity. Read-only. */
@@ -45697,7 +45697,7 @@ export interface ResetPasswordRequest {
   userId: string;
   /** The unique identifier of authenticationMethod */
   authenticationMethodId: string;
-  newPassword?: string | Redacted.Redacted<string> | null | undefined;
+  newPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface PasswordResetResponse {
   /** The Microsoft Entra ID-generated password. */
@@ -57365,7 +57365,7 @@ export interface UpdateWindowsResponse {
   windowsDeviceId?: string | null | undefined;
 }
 export interface WindowsDeviceAccount {
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 export interface UpdateWindowsDeviceAccountActionParameter {

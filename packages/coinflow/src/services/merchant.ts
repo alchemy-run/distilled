@@ -2653,7 +2653,7 @@ export interface EditMerchantRequest {
     | undefined;
   checkoutSettings?: MerchantCheckoutSettings | undefined;
   colors?: MerchantTheme | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface ExternalMerchantResponseVerification {
   verificationUnassigned: boolean;

@@ -205,7 +205,7 @@ export type DrmOutputObjectList = Array<DrmOutputObject>;
 export interface StartEncryptionRequest {
   CosEndPoint: string;
   CosSecretId: string;
-  CosSecretKey: string | Redacted.Redacted<string>;
+  CosSecretKey: Redacted.Redacted<string>;
   DrmType: string;
   SourceObject: DrmSourceObject;
   OutputObjects: DrmOutputObjectList;

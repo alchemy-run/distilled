@@ -1514,7 +1514,7 @@ export interface AsWindowsWebAppResponse {
 /** Contains properties for file encryption information for the content version of a line-of-business app. */
 export interface FileEncryptionInfo {
   /** The key used to encrypt the file content. */
-  encryptionKey?: string | Redacted.Redacted<string> | null | undefined;
+  encryptionKey?: Redacted.Redacted<string> | null | undefined;
   /** The file digest prior to encryption. ProfileVersion1 requires a non-null FileDigest. */
   fileDigest?: string | null | undefined;
   /** The file digest algorithm. ProfileVersion1 currently only supports SHA256 for the FileDigestAlgorithm. */
@@ -1524,7 +1524,7 @@ export interface FileEncryptionInfo {
   /** The hash of the concatenation of the IV and encrypted file content. Must be 32 bytes. */
   mac?: string | null | undefined;
   /** The key used to compute the message authentication code of the concatenation of the IV and encrypted file content. Must be 32 bytes. */
-  macKey?: string | Redacted.Redacted<string> | null | undefined;
+  macKey?: Redacted.Redacted<string> | null | undefined;
   /** The profile identifier. Maps to the strategy used to encrypt the file. Currently, only ProfileVersion1 is supported. */
   profileIdentifier?: string | null | undefined;
   odataType?: string | undefined;
@@ -4878,7 +4878,7 @@ export interface CreateVppTokensRequest {
   organizationName?: string | null | undefined;
   state?: VppTokenState | (string & {}) | undefined;
   /** The Apple Volume Purchase Program Token string downloaded from the Apple Volume Purchase Program. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   vppTokenAccountType?: VppTokenAccountType | (string & {}) | undefined;
 }
 export interface CreateVppTokensResponse {
@@ -19858,7 +19858,7 @@ export interface UpdateVppTokensRequest {
   organizationName?: string | null | undefined;
   state?: VppTokenState | (string & {}) | undefined;
   /** The Apple Volume Purchase Program Token string downloaded from the Apple Volume Purchase Program. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   vppTokenAccountType?: VppTokenAccountType | (string & {}) | undefined;
 }
 export interface UpdateVppTokensResponse {

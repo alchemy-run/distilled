@@ -122,7 +122,7 @@ export type CreateCrawlRequestAllowResourceTypes = Array<
 >;
 /** Provide credentials for HTTP authentication. */
 export interface CreateCrawlRequestAuthenticate {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 /** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */

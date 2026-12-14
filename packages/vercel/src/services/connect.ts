@@ -381,7 +381,7 @@ export interface ConnectConnectorCreateDataCase0 {
   /** OAuth client name. */
   clientName?: string | undefined;
   /** OAuth client secret. On update, an empty string removes the stored secret. An update that changes the authorization server also removes it unless the same update sends a new one. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses client_secret_post. */
   tokenEndpointAuthMethod?: string | undefined;
   /** OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty string clears the configured type. */
@@ -467,11 +467,11 @@ export interface ConnectConnectorCreateDataCase2 {
   /** GitHub App owner. */
   owner?: ConnectConnectorCreateDataCase2Owner | undefined;
   /** GitHub App OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** GitHub App private key in PEM format. */
   privateKeyPem?: string | undefined;
   /** GitHub App webhook secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Additional provider metadata stored with the connector. */
   extras?: ConnectConnectorCreateDataCase2ExtrasMap | undefined;
 }
@@ -537,9 +537,9 @@ export interface ConnectConnectorCreateDataCase3 {
   /** OAuth client ID assigned by Linear. */
   clientId: string;
   /** Linear OAuth client secret. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Linear webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Linear application tokens. */
   appScopes?: ConnectConnectorCreateDataCase3AppScopesList | undefined;
   /** OAuth scopes requested for Linear user tokens. */
@@ -554,14 +554,14 @@ export interface ConnectConnectorCreateDataCase3 {
 export type ConnectConnectorCreateDataCase4PhoneNumbersList = Array<string>;
 export interface ConnectConnectorCreateDataCase4 {
   /** Linq partner API token for the shared line. */
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   phoneNumbers?: ConnectConnectorCreateDataCase4PhoneNumbersList | undefined;
 }
 export interface ConnectConnectorCreateDataCase5 {
   /** Salesforce connected app consumer key. */
   consumerKey: string;
   /** Salesforce connected app consumer secret. */
-  consumerSecret: string | Redacted.Redacted<string>;
+  consumerSecret: Redacted.Redacted<string>;
   /** Salesforce login host, such as login.salesforce.com. */
   loginHost: string;
 }
@@ -571,7 +571,7 @@ export interface ConnectConnectorCreateDataCase6 {
   /** Sendblue API key id (`sb-api-key-id`). */
   apiKeyId: string;
   /** Sendblue API secret key (`sb-api-secret-key`). */
-  apiSecretKey: string | Redacted.Redacted<string>;
+  apiSecretKey: Redacted.Redacted<string>;
   /** E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription. */
   phoneNumbers?: ConnectConnectorCreateDataCase6PhoneNumbersList | undefined;
 }
@@ -649,13 +649,13 @@ export interface ConnectConnectorCreateDataCase7 {
   /** OAuth client ID assigned by Slack. */
   clientId: string;
   /** Slack app OAuth client secret. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Slack workspace metadata. */
   slackTeam?: ConnectConnectorCreateDataCase7SlackTeam | undefined;
   /** Slack request signing secret. */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Legacy Slack webhook verification token. */
-  verificationToken?: string | Redacted.Redacted<string> | undefined;
+  verificationToken?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Slack bot tokens. */
   botScopes?: ConnectConnectorCreateDataCase7BotScopesList | undefined;
   /** OAuth scopes requested for Slack user tokens. */
@@ -699,9 +699,9 @@ export interface ConnectConnectorCreateDataCase10 {
   /** Photon project ID. */
   projectId: string;
   /** Photon project secret. */
-  projectSecret: string | Redacted.Redacted<string>;
+  projectSecret: Redacted.Redacted<string>;
   /** Photon webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
 }
 export type ConnectConnectorCreateDataCase11Map = { [key: string]: unknown | undefined };
 /** Provider configuration. With type, provide the complete configuration for that type. With service and connectionMethod, provide only credentials and preferences; Connect supplies the type, endpoints, templates, and defaults. Other connector types accept an arbitrary object. */
@@ -1092,7 +1092,7 @@ export interface CreateConnectorAuthorizationRequestRequestSubjectCase2 {
 export type CreateConnectorAuthorizationRequestRequestSubjectCase3Type = "token";
 export interface CreateConnectorAuthorizationRequestRequestSubjectCase3 {
   type: CreateConnectorAuthorizationRequestRequestSubjectCase3Type;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateConnectorAuthorizationRequestRequestSubjectCase4 {
   type: string;
@@ -1520,7 +1520,7 @@ export interface GetConnectorTokenRequestSubjectCase2 {
 export type GetConnectorTokenRequestSubjectCase3Type = "token";
 export interface GetConnectorTokenRequestSubjectCase3 {
   type: GetConnectorTokenRequestSubjectCase3Type;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetConnectorTokenRequestSubjectCase4 =
   CreateConnectorAuthorizationRequestRequestSubjectCase4;
@@ -1966,7 +1966,7 @@ export interface ConnectConnectorUpdateDataCase0 {
   /** OAuth client name. */
   clientName?: string | undefined;
   /** OAuth client secret. On update, an empty string removes the stored secret. An update that changes the authorization server also removes it unless the same update sends a new one. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses client_secret_post. */
   tokenEndpointAuthMethod?: string | undefined;
   /** OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty string clears the configured type. */
@@ -2058,11 +2058,11 @@ export interface ConnectConnectorUpdateDataCase2 {
   /** GitHub App owner. */
   owner?: ConnectConnectorUpdateDataCase2Owner | undefined;
   /** GitHub App OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** GitHub App private key in PEM format. */
   privateKeyPem?: string | undefined;
   /** GitHub App webhook secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Additional provider metadata stored with the connector. */
   extras?: ConnectConnectorUpdateDataCase2ExtrasMap | undefined;
 }
@@ -2120,9 +2120,9 @@ export interface ConnectConnectorUpdateDataCase3 {
   /** Linear OAuth client ID. */
   clientId?: string | undefined;
   /** Linear OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Linear webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Linear application tokens. */
   appScopes?: ConnectConnectorUpdateDataCase3AppScopesList | undefined;
   /** OAuth scopes requested for Linear user tokens. */
@@ -2138,7 +2138,7 @@ export interface ConnectConnectorUpdateDataCase4 {
   /** Salesforce connected app consumer key. */
   consumerKey?: string | undefined;
   /** Salesforce connected app consumer secret. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
+  consumerSecret?: Redacted.Redacted<string> | undefined;
   /** Salesforce login host, such as login.salesforce.com. */
   loginHost?: string | undefined;
 }
@@ -2192,13 +2192,13 @@ export interface ConnectConnectorUpdateDataCase5 {
   /** Slack app OAuth client ID. */
   clientId?: string | undefined;
   /** Slack app OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Slack workspace metadata. */
   slackTeam?: ConnectConnectorCreateDataCase7SlackTeam | undefined;
   /** Slack request signing secret. */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Legacy Slack webhook verification token. */
-  verificationToken?: string | Redacted.Redacted<string> | undefined;
+  verificationToken?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Slack bot tokens. */
   botScopes?: ConnectConnectorUpdateDataCase5BotScopesList | undefined;
   /** OAuth scopes requested for Slack user tokens. */
@@ -2229,7 +2229,7 @@ export interface ConnectConnectorUpdateDataCase7 {
 export type ConnectConnectorUpdateDataCase8PhoneNumbersList = Array<string>;
 export interface ConnectConnectorUpdateDataCase8 {
   /** Linq partner API token for the shared line. */
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   phoneNumbers?: ConnectConnectorUpdateDataCase8PhoneNumbersList | undefined;
 }
 /** E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription. */
@@ -2238,15 +2238,15 @@ export interface ConnectConnectorUpdateDataCase9 {
   /** Sendblue API key id (`sb-api-key-id`). */
   apiKeyId?: string | undefined;
   /** Sendblue API secret key (`sb-api-secret-key`). */
-  apiSecretKey?: string | Redacted.Redacted<string> | undefined;
+  apiSecretKey?: Redacted.Redacted<string> | undefined;
   /** E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription. */
   phoneNumbers?: ConnectConnectorUpdateDataCase9PhoneNumbersList | undefined;
 }
 export interface ConnectConnectorUpdateDataCase10 {
   /** Photon project secret. */
-  projectSecret?: string | Redacted.Redacted<string> | undefined;
+  projectSecret?: Redacted.Redacted<string> | undefined;
   /** Photon webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Whether Connect should recreate the Photon webhook. */
   repairWebhook?: boolean | undefined;
 }

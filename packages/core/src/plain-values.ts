@@ -53,7 +53,7 @@ export const setOwnKey = (out: Record<string, unknown>, key: string, value: unkn
 /**
  * Deep-unwrap `Redacted` values in an input (plain objects/arrays only --
  * class instances, files, and binary payloads pass through untouched).
- * Sensitive input members accept `string | Redacted<string>`; the wire wants
+ * Sensitive input members are `Redacted<string>`; the wire wants
  * the raw string.
  */
 export const unwrapRedactedDeep = (value: unknown): unknown => {

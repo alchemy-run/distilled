@@ -381,7 +381,7 @@ export interface UpdateDeviceWirelessRequest {
   deviceID: string;
   ssid: string;
   /** WPA2-PSK password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface UpdateDeviceWirelessResponse {}
 /** Machine-readable error code. */

@@ -515,7 +515,7 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** Mount path in the container. Defaults to `/workspace/<repo-name>`. */
   mount_path?: string | null | undefined;
   /** Branch or commit to check out. Defaults to the repository's default branch. */

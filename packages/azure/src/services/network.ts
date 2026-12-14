@@ -2699,7 +2699,7 @@ export interface ApplicationGatewaySslCertificatePropertiesFormatInput {
   /** Base-64 encoded pfx certificate. Only applicable in PUT Request. */
   data?: string | undefined;
   /** Password for the pfx file specified in data. Only applicable in PUT request. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Secret Id of (base-64 encoded unencrypted pfx) 'Secret' or 'Certificate' object stored in KeyVault. */
   keyVaultSecretId?: string | undefined;
   /** Managed HSM properties of the Application Gateway resource. */
@@ -5372,7 +5372,7 @@ export interface AuthenticationProviderProperties {
   /** The Application (client) ID for the related application registered in Microsoft Entra ID, formatted as a GUID. */
   clientId: string;
   /** The absolute HTTPS Key Vault secret URL identifying the client secret used for authentication. This property is required for user sign-in policies. It holds only the Key Vault reference; the secret value itself is never accepted or returned by this API and is read from Key Vault at runtime using the resource's user-assigned identity. The secret value stored in Key Vault can contain up to 4096 characters. Example: https://myvault.vault.azure.net/secrets/mysecret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The scopes used by an application during authentication to authorize access to a user's details. A maximum of 10 scopes is supported, each scope can contain up to 128 characters, and all scopes can contain up to 256 characters combined. */
   scope?: AuthenticationProviderPropertiesScopeList | undefined;
   /** The timeout of the session cookie used for user authentication. The service accepts and returns this value as a string containing a base-10 unsigned integer number of seconds with no sign, decimal point, unit suffix, or whitespace (for example `86400`). The supported range is 1 to 604800 seconds, and the default is 86400 seconds. Applicable to the Application Gateway post-OIDC workflow. */
@@ -13286,7 +13286,7 @@ export interface ExpressRouteCircuitPeeringPropertiesFormatInput {
   /** The secondary port. */
   secondaryAzurePort?: string | undefined;
   /** The shared key. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** The VLAN ID. */
   vlanId?: number | undefined;
   /** The Microsoft peering configuration. */
@@ -13877,7 +13877,7 @@ export interface ExpressRouteCrossConnectionPeeringPropertiesInput {
   /** The secondary address prefix. */
   secondaryPeerAddressPrefix?: string | undefined;
   /** The shared key. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** The VLAN ID. */
   vlanId?: number | undefined;
   /** The Microsoft peering configuration. */
@@ -34372,7 +34372,7 @@ export interface RadiusServer {
   /** The initial score assigned to this radius server. */
   radiusServerScore?: number | undefined;
   /** The secret used for this radius server. We will no longer return radiusServerSecret in VirtualNetworkGateway Create/Update/Get/List/UpdateTags APIs response. Please use VirtualNetworkGateway ListRadiusSecrets API to fetch radius server secrets. */
-  radiusServerSecret?: string | Redacted.Redacted<string> | undefined;
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
 }
 /** The radiusServers property for multiple radius server configuration. */
 export type VpnClientConfigurationRadiusServersList = Array<RadiusServer>;
@@ -37415,7 +37415,7 @@ export type SharedKeyPropertiesProvisioningState =
 /** Parameters for SharedKey. */
 export interface SharedKeyProperties {
   /** The value of the shared key for the vpn link connection. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** The length of the shared key for the vpn link connection. */
   sharedKeyLength?: number | undefined;
   /** Provisioning states of a resource. */
@@ -37614,17 +37614,9 @@ export interface VpnServerConfigurationPropertiesVpnClientIpsecPoliciesItem {
 export type VpnServerConfigurationPropertiesVpnClientIpsecPoliciesList =
   Array<VpnServerConfigurationPropertiesVpnClientIpsecPoliciesItem>;
 /** Radius Server Settings. */
-export interface VpnServerConfigurationPropertiesRadiusServersItem {
-  /** The address of this radius server. */
-  radiusServerAddress: string;
-  /** The initial score assigned to this radius server. */
-  radiusServerScore?: number | undefined;
-  /** The secret used for this radius server. We will no longer return radiusServerSecret in VirtualNetworkGateway Create/Update/Get/List/UpdateTags APIs response. Please use VirtualNetworkGateway ListRadiusSecrets API to fetch radius server secrets. */
-  radiusServerSecret?: Redacted.Redacted<string> | undefined;
-}
+export type VpnServerConfigurationPropertiesRadiusServersItem = RadiusServer;
 /** Multiple Radius Server configuration for VpnServerConfiguration. */
-export type VpnServerConfigurationPropertiesRadiusServersList =
-  Array<VpnServerConfigurationPropertiesRadiusServersItem>;
+export type VpnServerConfigurationPropertiesRadiusServersList = Array<RadiusServer>;
 /** AAD Vpn authentication type related parameters. */
 export interface AadAuthenticationParameters {
   /** AAD Vpn authentication parameter AAD tenant. */
@@ -52630,7 +52622,7 @@ export interface SetVirtualNetworkGatewayConnectionSharedKeyRequest {
   /** Resource ID. */
   id?: string | undefined;
   /** The virtual network connection shared key value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SetVirtualNetworkGatewayConnectionSharedKeyResponse {
   /** Resource ID. */
@@ -56755,7 +56747,7 @@ export interface VpnClientConfigurationInput {
   /** The radius server address property of the VirtualNetworkGateway resource for vpn client connection. */
   radiusServerAddress?: string | undefined;
   /** The radius secret property of the VirtualNetworkGateway resource for vpn client connection. We will no longer return radiusServerSecret in VirtualNetworkGateway Create/Update/Get/List/UpdateTags APIs response. Please use VirtualNetworkGateway ListRadiusSecrets API to fetch radius server secrets. */
-  radiusServerSecret?: string | Redacted.Redacted<string> | undefined;
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
   /** The radiusServers property for multiple radius server configuration. */
   radiusServers?: VpnClientConfigurationInputRadiusServersList | undefined;
   /** The AADTenant property of the VirtualNetworkGateway resource for vpn client connection used for AAD authentication. */
@@ -57072,7 +57064,7 @@ export interface VirtualNetworkGatewayConnectionPropertiesFormatInput {
     | VirtualNetworkGatewayConnectionPropertiesFormatInputTunnelPropertiesList
     | undefined;
   /** The IPSec shared key. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** Virtual Network Gateway connection status. */
   connectionStatus?:
     | VirtualNetworkGatewayConnectionPropertiesFormatInputConnectionStatus
@@ -58316,7 +58308,7 @@ export interface VpnSiteLinkConnectionPropertiesInput {
   /** Expected bandwidth in MBPS. */
   connectionBandwidth?: number | undefined;
   /** SharedKey for the vpn link connection. We will no longer return sharedKey in any Create/Update/Get/List/UpdateTags VpnGateway/VpnConnection/VpnLinkConnection APIs response. Please use 'Vpn Link Connections - List Default Shared Key' API to fetch Vpn link connection sharedKey. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** EnableBgp flag. */
   enableBgp?: boolean | undefined;
   /** vpnGatewayCustomBgpAddresses used by this connection. */
@@ -58372,7 +58364,7 @@ export interface VpnConnectionPropertiesInput {
   /** Expected bandwidth in MBPS. */
   connectionBandwidth?: number | undefined;
   /** Deprecated: SharedKey for the vpn connection. This is no more used. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** EnableBgp flag. */
   enableBgp?: boolean | undefined;
   /** Enable policy-based traffic selectors. */
@@ -58729,7 +58721,7 @@ export interface VpnServerConfigurationPropertiesInput {
   /** The radius server address property of the VpnServerConfiguration resource for point to site client connection. */
   radiusServerAddress?: string | undefined;
   /** The radius secret property of the VpnServerConfiguration resource for point to site client connection. We will no longer return radiusServerSecret in VpnServerConfiguration Create/Update/Get/List/UpdateTags APIs response. Please use VpnServerConfiguration ListRadiusSecrets API to fetch radius server secrets. */
-  radiusServerSecret?: string | Redacted.Redacted<string> | undefined;
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
   /** Multiple Radius Server configuration for VpnServerConfiguration. */
   radiusServers?: VpnServerConfigurationPropertiesInputRadiusServersList | undefined;
   /** The set of aad vpn authentication parameters. */

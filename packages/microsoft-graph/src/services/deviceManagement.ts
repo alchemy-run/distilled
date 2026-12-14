@@ -2636,7 +2636,7 @@ export interface CreateOnPremisesConnectionsRequest {
   /** The fully qualified domain name (FQDN) of the Active Directory domain you want to join. Maximum length is 255. Optional. */
   adDomainName?: string | null | undefined;
   /** The password associated with the username of an Active Directory account (adDomainUsername). */
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
   /** The username of an Active Directory account (user or service account) that has permission to create computer objects in Active Directory. Required format: admin@contoso.com. Optional. */
   adDomainUsername?: string | null | undefined;
   /** The interface URL of the partner service's resource that links to this Azure network connection. Requires $select to retrieve. */
@@ -15931,7 +15931,7 @@ export interface UpdateAcceptanceStatusesResponse {
 export interface UpdateAdDomainPasswordRequest {
   /** The unique identifier of cloudPcOnPremisesConnection */
   cloudPcOnPremisesConnectionId: string;
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateAdDomainPasswordResponse {}
 export interface UpdateApplePushNotificationCertificateRequest {
@@ -18132,7 +18132,7 @@ export interface UpdateOnPremisesConnectionsRequest {
   /** The fully qualified domain name (FQDN) of the Active Directory domain you want to join. Maximum length is 255. Optional. */
   adDomainName?: string | null | undefined;
   /** The password associated with the username of an Active Directory account (adDomainUsername). */
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
   /** The username of an Active Directory account (user or service account) that has permission to create computer objects in Active Directory. Required format: admin@contoso.com. Optional. */
   adDomainUsername?: string | null | undefined;
   /** The interface URL of the partner service's resource that links to this Azure network connection. Requires $select to retrieve. */
@@ -20266,7 +20266,7 @@ export interface UpdateWindowsAutopilotDeviceIdentitiesResponse {
   userPrincipalName?: string | null | undefined;
 }
 export interface WindowsDeviceAccount {
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 export interface UpdateWindowsDeviceAccountActionParameter {

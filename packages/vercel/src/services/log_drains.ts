@@ -123,7 +123,7 @@ export interface CreateLogDrainRequest {
   name: string;
   projectIds?: CreateLogDrainRequestProjectIdsList | undefined;
   /** A secret to sign log drain notification headers so a consumer can verify their authenticity */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The delivery log format */
   deliveryFormat?: CreateLogDrainRequestDeliveryFormat | (string & {}) | undefined;
   /** The url where you will receive logs. The protocol must be `https://` or `http://` when type is `json` and `ndjson`. */

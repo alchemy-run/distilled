@@ -85,7 +85,7 @@ export class NotFound
 export type ChangeMariadbPasswordRequestType = "user" | "root";
 export interface ChangeMariadbPasswordRequest {
   mariadbId: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   type?: ChangeMariadbPasswordRequestType | (string & {}) | undefined;
 }
 export type ChangeMariadbPasswordResponse = unknown;
@@ -99,12 +99,12 @@ export interface CreateMariadbRequest {
   name: string;
   appName?: string | undefined;
   dockerImage?: string | undefined;
-  databaseRootPassword?: string | Redacted.Redacted<string> | undefined;
+  databaseRootPassword?: Redacted.Redacted<string> | undefined;
   environmentId: string;
   description?: string | null | undefined;
   databaseName: string;
   databaseUser: string;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   serverId?: string | null | undefined;
 }
 export type CreateMariadbResponse = unknown;
@@ -271,8 +271,8 @@ export interface UpdateMariadbRequest {
   description?: string | null | undefined;
   databaseName?: string | undefined;
   databaseUser?: string | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
-  databaseRootPassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
+  databaseRootPassword?: Redacted.Redacted<string> | undefined;
   dockerImage?: string | undefined;
   command?: string | null | undefined;
   args?: UpdateMariadbRequestArgsList | null | undefined;

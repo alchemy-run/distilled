@@ -137,7 +137,7 @@ export interface CreateLdapSettingsRequest {
   /** Value of `account_disabled_attribute` meaning the account is enabled. */
   accountEnabledValue?: string | undefined;
   /** Name of the LDAP attribute the agent writes the new password to during password writeback. */
-  passwordAttribute?: string | Redacted.Redacted<string> | undefined;
+  passwordAttribute?: Redacted.Redacted<string> | undefined;
   /** Delta synchronization mode. */
   deltaSyncMode?: LdapDeltaSyncMode | (string & {}) | undefined;
   /** Enables the AD-extension matching rule 1.2.840.113556.1.4.1941 for the group-DN membership filter. */
@@ -163,7 +163,7 @@ export interface CreateSynchronizationSettingsRequest {
   /** Group attribute mappings. */
   groupAttributeMappings?: GroupAttributeMappingList | undefined;
   /** Enables password writeback feature. */
-  enablePasswordWriteback?: string | Redacted.Redacted<string> | undefined;
+  enablePasswordWriteback?: boolean | undefined;
   /** Settings for generic LDAP source. Empty for Active Directory source. */
   ldapSettings?: CreateLdapSettingsRequest | undefined;
 }
@@ -287,7 +287,7 @@ export interface GetSynchronizationSettingsResponse {
   /** Domain replacement configuration. */
   replacementDomain: string;
   /** Enables password writeback feature. */
-  enablePasswordWriteback: Redacted.Redacted<boolean>;
+  enablePasswordWriteback: boolean;
   /** Settings for generic LDAP synchronization source. Empty for Active Directory source. Required and fully populated for generic LDAP source. */
   ldapSettings?: LdapSettings | undefined;
 }
@@ -358,7 +358,7 @@ export interface SetReplicationTokenRequest {
   /** ID of the subject container. */
   subjectContainerId?: string | undefined;
   /** Replication token value. */
-  replicationToken?: string | Redacted.Redacted<string> | undefined;
+  replicationToken?: Redacted.Redacted<string> | undefined;
   /** Type of synchronization session. */
   sessionType?: SessionType | (string & {}) | undefined;
 }
@@ -405,7 +405,7 @@ export interface UpdateSynchronizationSettingsRequest {
   /** Field mask that specifies which fields are going to be updated. */
   updateMask?: string | undefined;
   /** Enables password writeback feature. */
-  enablePasswordWriteback?: string | Redacted.Redacted<string> | undefined;
+  enablePasswordWriteback?: boolean | undefined;
   /** Settings for generic LDAP source. Empty for Active Directory source. */
   ldapSettings?: CreateLdapSettingsRequest | undefined;
 }

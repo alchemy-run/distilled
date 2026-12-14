@@ -343,7 +343,7 @@ export interface CreateUserRequestMember {
   /** The member's username. */
   username?: string | undefined;
   /** The member's password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The member's first name. */
   first_name?: string | undefined;
   /** The member's last name. */
@@ -724,7 +724,7 @@ export interface JoinUserConnectionRequest {
   /** User ID. */
   user_id: string;
   /** A token returned by InitiateUserConnection. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface JoinUserConnectionResponse {}
 export type ListAPIKeysRequestOrderBy =
@@ -1328,7 +1328,7 @@ export interface UpdateUserPasswordRequest {
   /** ID of the user to update. */
   user_id: string;
   /** The new password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface UpdateUserUsernameRequest {
   /** ID of the user to update. */
@@ -1340,7 +1340,7 @@ export interface ValidateUserMFAOTPRequest {
   /** User ID of the MFA OTP. */
   user_id: string;
   /** A password generated using the OTP. */
-  one_time_password?: string | Redacted.Redacted<string> | undefined;
+  one_time_password?: Redacted.Redacted<string> | undefined;
 }
 /** List of recovery codes usable for this OTP method. */
 export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<string>;

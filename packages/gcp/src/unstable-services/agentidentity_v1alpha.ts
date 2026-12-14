@@ -127,7 +127,7 @@ export interface ThreeLeggedOAuth {
   /** Optional. The token endpoint for requesting tokens on behalf of an end user. For example, "https://auth.atlassian.com/oauth/token". */
   tokenUrl?: string | undefined;
   /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. The client ID of the OAuth client. */
   clientId?: string | undefined;
   /** Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail. */
@@ -140,7 +140,7 @@ export interface ThreeLeggedOAuth {
 /** Provides configuration for 2-legged OAuth (2LO) authentication. */
 export interface TwoLeggedOAuth {
   /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail. */
   clientSecretSecretVersion?: string | undefined;
   /** Optional. The token endpoint of the OAuth client. */
@@ -151,7 +151,7 @@ export interface TwoLeggedOAuth {
 /** Provides configuration for client ID and client secret authentication. */
 export interface ClientSecretAuth {
   /** Required. Input only. The client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Required. The client identifier. */
   clientId?: string | undefined;
 }
@@ -217,7 +217,7 @@ export type GeminiEnterpriseAuthProviderParams = GoogleAccount;
 /** Provides configuration for API key authentication. */
 export interface ApiKeyParams {
   /** Optional. Input only. The API key for this auth provider. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If both are provided, the request will fail. */
   apiKeySecretVersion?: string | undefined;
 }

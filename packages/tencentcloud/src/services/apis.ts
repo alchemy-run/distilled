@@ -108,7 +108,7 @@ export interface AgentCredentialContentHeaderDTO {
 }
 export type AgentCredentialContentHeaderDTOList = Array<AgentCredentialContentHeaderDTO>;
 export interface AgentCredentialApiKeyDTO {
-  Value?: string | Redacted.Redacted<string> | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
 }
 export type AgentCredentialApiKeyDTOList = Array<AgentCredentialApiKeyDTO>;
 export interface FaultToleranceDTO {

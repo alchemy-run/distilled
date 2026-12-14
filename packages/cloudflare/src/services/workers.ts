@@ -802,7 +802,7 @@ export interface BindingKindSecretText {
   /** A JavaScript variable name for the binding. */
   name: string;
   /** The secret value to use. */
-  text: string | Redacted.Redacted<string>;
+  text: Redacted.Redacted<string>;
   /** The kind of resource that the binding provides. */
   type: BindingKindSecretTextType;
 }
@@ -827,7 +827,7 @@ export interface BindingKindSecretKey {
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
   format: BindingKindSecretKeyFormat | (string & {});
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
-  keyBase64?: string | Redacted.Redacted<string> | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
   keyJwk?: unknown | undefined;
   /** A JavaScript variable name for the binding. */
@@ -2913,7 +2913,7 @@ export interface CreateVersionRequestAssets {
   /** Configuration for assets within a Worker. */
   config?: CreateVersionRequestAssetsConfig | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 /** A binding to allow the Worker to communicate with resources. */
 export type BindingItem =
@@ -4365,7 +4365,7 @@ export interface EditVersionLatestRequestAssets {
   /** Configuration for assets within a Worker. */
   config?: EditVersionLatestRequestAssetsConfig | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 /** Resource limits enforced at runtime. */
 export type EditVersionLatestRequestLimits = CreateVersionRequestLimits;
@@ -6502,7 +6502,7 @@ export interface UpdateSecretRequest {
   /** A JavaScript variable name for the binding. */
   name?: string | undefined;
   /** The secret value to use. */
-  text?: string | Redacted.Redacted<string> | undefined;
+  text?: Redacted.Redacted<string> | undefined;
   /** The kind of resource that the binding provides. */
   type?: UpdateSecretRequestType | (string & {}) | undefined;
   /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
@@ -6510,7 +6510,7 @@ export interface UpdateSecretRequest {
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
   format?: UpdateSecretRequestFormat | (string & {}) | undefined;
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
-  keyBase64?: string | Redacted.Redacted<string> | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
   keyJwk?: unknown | undefined;
   /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */

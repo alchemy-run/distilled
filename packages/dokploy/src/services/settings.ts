@@ -206,7 +206,7 @@ export interface ReloadSettingsTraefikRequest {
 }
 export type ReloadSettingsTraefikResponse = unknown;
 export interface SaveSettingsSSHPrivateKeyRequest {
-  sshPrivateKey: string | Redacted.Redacted<string>;
+  sshPrivateKey: Redacted.Redacted<string>;
 }
 export type SaveSettingsSSHPrivateKeyResponse = unknown;
 export interface SetupSettingsGPURequest {

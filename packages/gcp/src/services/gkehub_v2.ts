@@ -968,7 +968,7 @@ export interface IdentityServiceOidcConfig {
   /** Prefix to prepend to group name. */
   groupPrefix?: string | undefined;
   /** Output only. Encrypted OIDC Client secret */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** Flag to denote if reverse proxy is used to connect to auth provider. This flag should be set to true when provider is not reachable by Google Cloud Console. */
   deployCloudConsoleProxy?: boolean | undefined;
   /** Enable access token. */
@@ -978,7 +978,7 @@ export interface IdentityServiceOidcConfig {
   /** Comma-separated list of identifiers. */
   scopes?: string | undefined;
   /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** ID for OIDC client application. */
   clientId?: string | undefined;
   /** Claim in OIDC ID token that holds group information. */
@@ -997,9 +997,9 @@ export interface IdentityServiceAzureADConfig {
   /** Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant. */
   tenant?: string | undefined;
   /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Output only. Encrypted AzureAD client secret. */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional. Format of the AzureAD groups that the client wants for auth. */
   groupFormat?: string | undefined;
 }
@@ -1026,9 +1026,9 @@ export interface IdentityServiceServerConfig {
 /** The structure holds the LDAP simple binding credential. */
 export interface IdentityServiceSimpleBindCredentials {
   /** Output only. The encrypted password of the service account object/user. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Input only. The password of the service account object/user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. The distinguished name(DN) of the service account object/user. */
   dn?: string | undefined;
 }

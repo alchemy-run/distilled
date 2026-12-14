@@ -202,7 +202,7 @@ export interface CreateRabbitMQBindingResponse {
 export interface CreateRabbitMQUserRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   MaxConnections?: number | undefined;
@@ -337,7 +337,7 @@ export interface RocketMQGroupConfig {
 export type RocketMQGroupConfigList = Array<RocketMQGroupConfig>;
 export interface RocketMQRoleConfig {
   RoleName?: string | undefined;
-  RoleToken?: string | Redacted.Redacted<string> | undefined;
+  RoleToken?: Redacted.Redacted<string> | undefined;
   EnvironmentId?: string | undefined;
   Permissions?: StringList | undefined;
   Remark?: string | undefined;
@@ -377,7 +377,7 @@ export interface CreateRocketMQRoleRequest {
   PermType?: string | undefined;
   RoleGenerateMode?: string | undefined;
   AccessKey?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -394,7 +394,7 @@ export interface RouterRocketMQSource {
   FilterType: string | null;
   Group: string | null;
   NameServerAddressList: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   Topic: string | null;
   Namespace?: string | null | undefined;
   SourceConsumeConcurrentThreadCount?: number | null | undefined;
@@ -402,7 +402,7 @@ export interface RouterRocketMQSource {
 export interface RouterRocketMQTarget {
   AccessKey: string | null;
   NameServerAddressList: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   Topic: string | null;
   Namespace?: string | null | undefined;
   TargetProduceConcurrentThreadCount?: number | null | undefined;
@@ -411,7 +411,7 @@ export interface RouterMessageServiceSource {
   AccessKey: string | null;
   Endpoint: string | null;
   Queue: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   EnableDecodeBody?: string | null | undefined;
   SourceConsumeConcurrentThreadCount?: number | null | undefined;
   FilterFromTimestampMs?: number | undefined;
@@ -419,7 +419,7 @@ export interface RouterMessageServiceSource {
 export interface RouterMessageServiceTarget {
   AccessKey: string | null;
   Endpoint: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   Queue?: string | null | undefined;
   SendWithBase64?: string | null | undefined;
   TargetProduceConcurrentThreadCount?: number | null | undefined;
@@ -436,7 +436,7 @@ export interface RouterTencentRocketMQSource {
   SourceRegion?: string | null | undefined;
   RoleName?: string | null | undefined;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RouterTencentRocketMQTarget {
   Topic: string | null;
@@ -446,14 +446,14 @@ export interface RouterTencentRocketMQTarget {
   TargetRegion?: string | null | undefined;
   RoleName?: string | null | undefined;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RouterTencentMQTTSource {
   ClusterId: string | null;
   Topic: string | null;
   SourceRegion: string | null;
   UserName: string | null;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   SourceConsumeConcurrentThreadCount?: number | null | undefined;
   FilterFromTimestampMs?: number | null | undefined;
   Endpoint?: string | null | undefined;
@@ -463,7 +463,7 @@ export interface RouterTencentMQTTTarget {
   Topic: string | null;
   SourceRegion: string | null;
   UserName: string | null;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   TargetProduceConcurrentThreadCount?: number | null | undefined;
   FilterFromTimestampMs?: number | null | undefined;
   Endpoint?: string | null | undefined;
@@ -3031,7 +3031,7 @@ export interface ModifyRabbitMQPermissionResponse {
 export interface ModifyRabbitMQUserRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   MaxConnections?: number | undefined;
@@ -3287,7 +3287,7 @@ export interface RewindCmqQueueResponse {
 export interface SendBatchMessagesRequest {
   Topic: string;
   Payload: string;
-  StringToken?: string | Redacted.Redacted<string> | undefined;
+  StringToken?: Redacted.Redacted<string> | undefined;
   ProducerName?: string | undefined;
   SendTimeout?: number | undefined;
   MaxPendingMessages?: number | undefined;
@@ -3317,7 +3317,7 @@ export interface SendCmqMsgResponse {
 export interface SendMessagesRequest {
   Topic: string;
   Payload: string;
-  StringToken?: string | Redacted.Redacted<string> | undefined;
+  StringToken?: Redacted.Redacted<string> | undefined;
   ProducerName?: string | undefined;
   SendTimeout?: number | undefined;
   MaxPendingMessages?: number | undefined;

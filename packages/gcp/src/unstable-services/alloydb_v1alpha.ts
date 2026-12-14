@@ -546,7 +546,7 @@ export interface UserPassword {
   /** The database username. */
   user?: string | undefined;
   /** The initial password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The source CloudSQL backup resource. */
 export interface CloudSQLBackupRunSource {
@@ -1113,7 +1113,7 @@ export type UserUserTypeEnum =
 /** Message describing User object. */
 export interface User {
   /** Input only. Password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Type of this user. */
   userType?: UserUserTypeEnum | (string & {}) | undefined;
   /** Optional. List of database roles this user has. The database role strings are subject to the PostgreSQL naming conventions. */

@@ -233,7 +233,7 @@ export interface Permission {
   /** Output only. A link back to this permission. */
   selfLink?: string | undefined;
   /** Output only. Deprecated. */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** The time at which this permission will expire (RFC 3339 date-time). Expiration dates have the following restrictions: - They can only be set on user and group permissions - The date must be in the future - The date cannot be more than a year in the future - The date can only be set on drive.permissions.update or drive.permissions.patch requests */
   expirationDate?: string | undefined;
   /** Output only. A link to the profile photo, if available. */
@@ -2209,7 +2209,7 @@ export interface Channel {
   /** The address where notifications are delivered for this channel. */
   address?: string | undefined;
   /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface StopChannelsRequest extends Channel {
   /** Selector specifying which fields to include in a partial response. */

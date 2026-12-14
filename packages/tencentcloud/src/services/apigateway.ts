@@ -317,8 +317,8 @@ export interface CreateAPIDocResponse {
 export interface CreateApiKeyRequest {
   SecretName: string;
   AccessKeyType?: string | undefined;
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
-  AccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
+  AccessKeySecret?: Redacted.Redacted<string> | undefined;
   Tags?: TagList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -589,7 +589,7 @@ export interface DeleteAPIDocResponse {
   RequestId?: string | undefined;
 }
 export interface DeleteApiKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -941,7 +941,7 @@ export interface DescribeApiForApiAppResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeApiKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1725,7 +1725,7 @@ export interface DetachPluginResponse {
   RequestId?: string | undefined;
 }
 export interface DisableApiKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1734,7 +1734,7 @@ export interface DisableApiKeyResponse {
   RequestId?: string | undefined;
 }
 export interface EnableApiKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2102,7 +2102,7 @@ export interface UnReleaseServiceResponse {
 export interface UpdateApiAppKeyRequest {
   ApiAppId: string;
   ApiAppKey: string;
-  ApiAppSecret?: string | Redacted.Redacted<string> | undefined;
+  ApiAppSecret?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2111,8 +2111,8 @@ export interface UpdateApiAppKeyResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateApiKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
-  AccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId: Redacted.Redacted<string>;
+  AccessKeySecret?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

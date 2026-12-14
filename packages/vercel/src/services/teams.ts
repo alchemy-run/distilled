@@ -1627,7 +1627,7 @@ export interface UpdateTeamRequestDefaultDeploymentProtectionPasswordProtection 
     | UpdateTeamRequestDefaultDeploymentProtectionPasswordProtectionDeploymentType
     | (string & {});
   /** The password that will be used to protect Project Deployments */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 /** Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview */
 export type UpdateTeamRequestDefaultDeploymentProtectionSsoProtectionDeploymentType =

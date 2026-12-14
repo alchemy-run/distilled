@@ -139,7 +139,7 @@ export interface CheckProgramAccessPublicationsRequest {
   /** Required. The resource name of the publication. Format: publications/{publication} */
   name: string;
   /** Required. The encrypted site token string received from the Chrome HTTP header. */
-  swgUserToken?: string | Redacted.Redacted<string> | undefined;
+  swgUserToken?: Redacted.Redacted<string> | undefined;
   /** Required. The specific product ID being accessed. */
   productId?: string | undefined;
 }

@@ -154,7 +154,7 @@ export interface MysqlProfile {
   /** Required. Username for the MySQL connection. */
   username?: string | undefined;
   /** Required. Input only. Password for the MySQL connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Forward SSH Tunnel connectivity. */
 export interface ForwardSshTunnelConnectivity {
@@ -165,9 +165,9 @@ export interface ForwardSshTunnelConnectivity {
   /** Port for the SSH tunnel, default value is 22. */
   port?: number | undefined;
   /** Input only. SSH private key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Input only. SSH password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Cloud Storage bucket profile. */
 export interface GcsProfile {
@@ -196,7 +196,7 @@ export interface OracleProfile {
   /** Required. Database for the Oracle connection. */
   databaseService?: string | undefined;
   /** Required. Password for the Oracle connection. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Static IP address connectivity. */
 export type StaticServiceIpConnectivity = CancelOperationRequest;

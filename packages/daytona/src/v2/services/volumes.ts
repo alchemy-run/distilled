@@ -281,11 +281,11 @@ export class SearchUnavailable
 /** How the platform accesses an external bucket: either both secret names, or `role_arn` alone. */
 export interface BucketCredentials {
   /** The project secret containing the access key. */
-  access_key_secret?: string | Redacted.Redacted<string> | null | undefined;
+  access_key_secret?: Redacted.Redacted<string> | null | undefined;
   /** An IAM role in your AWS account that the platform assumes, with your organization ID as its `ExternalId`. Replaces the secret names; AWS buckets only. */
   role_arn?: string | null | undefined;
   /** The project secret containing the secret key. */
-  secret_key_secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret_key_secret?: Redacted.Redacted<string> | null | undefined;
 }
 export type ExternalBucketOrigin = "external";
 /** The customer's own bucket, for a bucket volume with origin `external`. */

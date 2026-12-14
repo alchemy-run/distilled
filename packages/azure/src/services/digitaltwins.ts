@@ -536,15 +536,15 @@ export interface ServiceBusInput {
     | (string & {})
     | undefined;
   /** Dead letter storage secret for key-based authentication. Will be obfuscated during read. */
-  deadLetterSecret?: string | Redacted.Redacted<string> | null | undefined;
+  deadLetterSecret?: Redacted.Redacted<string> | null | undefined;
   /** Dead letter storage URL for identity-based authentication. */
   deadLetterUri?: string | null | undefined;
   /** Managed identity properties for the endpoint. */
   identity?: ManagedIdentityReference | null | undefined;
   /** PrimaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read. */
-  primaryConnectionString?: string | Redacted.Redacted<string> | null | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | null | undefined;
   /** SecondaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read. */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | null | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | null | undefined;
   /** The URL of the ServiceBus namespace for identity-based authentication. It must include the protocol 'sb://'. */
   endpointUri?: string | null | undefined;
   /** The ServiceBus Topic name for identity-based authentication. */
@@ -562,15 +562,15 @@ export interface EventHubInput {
     | (string & {})
     | undefined;
   /** Dead letter storage secret for key-based authentication. Will be obfuscated during read. */
-  deadLetterSecret?: string | Redacted.Redacted<string> | null | undefined;
+  deadLetterSecret?: Redacted.Redacted<string> | null | undefined;
   /** Dead letter storage URL for identity-based authentication. */
   deadLetterUri?: string | null | undefined;
   /** Managed identity properties for the endpoint. */
   identity?: ManagedIdentityReference | null | undefined;
   /** PrimaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read. */
-  connectionStringPrimaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  connectionStringPrimaryKey?: Redacted.Redacted<string> | null | undefined;
   /** SecondaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read. */
-  connectionStringSecondaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  connectionStringSecondaryKey?: Redacted.Redacted<string> | null | undefined;
   /** The URL of the EventHub namespace for identity-based authentication. It must include the protocol 'sb://'. */
   endpointUri?: string | null | undefined;
   /** The EventHub name in the EventHub namespace for identity-based authentication. */
@@ -588,7 +588,7 @@ export interface EventGridInput {
     | (string & {})
     | undefined;
   /** Dead letter storage secret for key-based authentication. Will be obfuscated during read. */
-  deadLetterSecret?: string | Redacted.Redacted<string> | null | undefined;
+  deadLetterSecret?: Redacted.Redacted<string> | null | undefined;
   /** Dead letter storage URL for identity-based authentication. */
   deadLetterUri?: string | null | undefined;
   /** Managed identity properties for the endpoint. */
@@ -596,9 +596,9 @@ export interface EventGridInput {
   /** EventGrid Topic Endpoint. */
   TopicEndpoint: string;
   /** EventGrid secondary accesskey. Will be obfuscated during read. */
-  accessKey1: string | Redacted.Redacted<string> | null;
+  accessKey1: Redacted.Redacted<string> | null;
   /** EventGrid secondary accesskey. Will be obfuscated during read. */
-  accessKey2?: string | Redacted.Redacted<string> | null | undefined;
+  accessKey2?: Redacted.Redacted<string> | null | undefined;
 }
 /** Properties related to Digital Twins Endpoint */
 export type DigitalTwinsEndpointResourcePropertiesInput =

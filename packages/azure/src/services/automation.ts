@@ -1152,7 +1152,7 @@ export interface CredentialCreateOrUpdateProperties {
   /** Gets or sets the user name of the credential. */
   userName: string;
   /** Gets or sets the password of the credential. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Gets or sets the description of the credential. */
   description?: string | undefined;
 }
@@ -5224,9 +5224,9 @@ export interface ScheduleCreateOrUpdateResponse {
 export type TokenType = "PersonalAccessToken" | "Oauth";
 export interface SourceControlSecurityTokenProperties {
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The token type. Must be either PersonalAccessToken or Oauth. */
   tokenType?: TokenType | (string & {}) | undefined;
 }
@@ -5465,7 +5465,7 @@ export interface CredentialUpdateProperties {
   /** Gets or sets the user name of the credential. */
   userName?: string | undefined;
   /** Gets or sets the password of the credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the description of the credential. */
   description?: string | undefined;
 }

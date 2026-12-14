@@ -2493,7 +2493,7 @@ export interface CreateZoneTransferTsigRequest {
   /** TSIG key name. */
   name: string;
   /** TSIG secret. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface CreateZoneTransferTsigResponse {
   /** TSIG algorithm. */
@@ -3845,7 +3845,7 @@ export interface UpdateZoneTransferTsigRequest {
   /** TSIG key name. */
   name: string;
   /** TSIG secret. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface UpdateZoneTransferTsigResponse {
   /** TSIG algorithm. */

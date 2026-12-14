@@ -315,7 +315,7 @@ export interface SetSecretRequest {
   /** An optional user-facing description. */
   description?: string | null | undefined;
   /** The secret value (max 64 KiB). Write-only -- never echoed back. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** The replacement egress scope, in the same form as on create. Without `value`, every entry must already be covered by the stored scope: a request can remove hosts the value reaches, never add them. To add hosts, send `value` too. Omit it to keep the stored scope. */
 export type UpdateSecretRequestAllowedDomainsList = Array<string>;
@@ -327,7 +327,7 @@ export interface UpdateSecretRequest {
   /** The replacement description; `null` clears it. Omit it to keep the stored description. */
   description?: string | null | undefined;
   /** The replacement value (max 64 KiB). Write-only -- never echoed back. Omit it to keep the stored value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Stable machine-readable error codes, returned as `ErrorBody.code` when `source` is `DAYTONA_API`. */
 export type ApiErrorCode =

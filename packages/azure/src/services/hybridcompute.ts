@@ -2748,7 +2748,7 @@ export interface MachineRunCommandPropertiesInput {
   /** Specifies the user account on the machine when executing the run command. */
   runAsUser?: string | undefined;
   /** Specifies the user account password on the machine when executing the run command. */
-  runAsPassword?: string | Redacted.Redacted<string> | undefined;
+  runAsPassword?: Redacted.Redacted<string> | undefined;
   /** The timeout in seconds to execute the run command. */
   timeoutInSeconds?: number | undefined;
   /** Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer outputBlobManagedIdentity parameter. */

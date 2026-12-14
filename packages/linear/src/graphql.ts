@@ -867,7 +867,7 @@ export interface AgentSkillUpdateInput {
 
 /** Registers a key that Airbyte can use to export workspace data. Generate and keep the key before calling this mutation; Linear stores its hash and does not return the original key. */
 export interface AirbyteConfigurationInput {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
 }
 
 /** Customer approximate need count sorting options. */
@@ -1641,7 +1641,7 @@ export interface EmailIntakeAddressUpdateInput {
 /** An email category and the user ID and unsubscribe token from a Linear email. The token must match that user ID. This changes email preferences for the selected category; it does not remove workspace membership or change other notification channels. */
 export interface EmailUnsubscribeInput {
   readonly type: string;
-  readonly token: string | Redacted.Redacted<string>;
+  readonly token: Redacted.Redacted<string>;
   readonly userId: string;
 }
 
@@ -4090,7 +4090,7 @@ export interface PushSubscriptionCreateInput {
   readonly id?: string | null | undefined;
   readonly data: string;
   readonly type?: "web" | "apple" | "appleDevelopment" | "firebase" | null | undefined;
-  readonly encryptionKey?: string | Redacted.Redacted<string> | null | undefined;
+  readonly encryptionKey?: Redacted.Redacted<string> | null | undefined;
 }
 
 /** Conditions on a collection of reactions. Use some to require a matching item, every to check the whole collection, or length to check its size. Direct reaction fields act as some only when no and, or, some, every, or length clause is supplied. */
@@ -4987,7 +4987,7 @@ export interface TitleSort {
 /** Credentials for completing an email or SAML sign-in flow. For email sign-in, send the token from the email and the clientAuthCode used to request it. SAML sign-in uses the token issued by its own flow and does not use clientAuthCode. */
 export interface TokenUserAccountAuthInput {
   readonly email: string;
-  readonly token: string | Redacted.Redacted<string>;
+  readonly token: Redacted.Redacted<string>;
   readonly timezone: string;
   readonly inviteLink?: string | null | undefined;
   readonly clientAuthCode?: string | null | undefined;
@@ -5315,7 +5315,7 @@ export interface WebhookCreateInput {
   readonly label?: string | null | undefined;
   readonly id?: string | null | undefined;
   readonly enabled?: boolean | null | undefined;
-  readonly secret?: string | Redacted.Redacted<string> | null | undefined;
+  readonly secret?: Redacted.Redacted<string> | null | undefined;
   readonly url: string;
   readonly resourceTypes: ReadonlyArray<string>;
   readonly teamId?: string | null | undefined;
@@ -5325,7 +5325,7 @@ export interface WebhookCreateInput {
 /** Changes to an existing webhook's destination, event streams, delivery state, or signing secret. Omitted fields keep their current values. resourceTypes replaces the whole subscription list. The team scope cannot be changed through this input; create a separate webhook when you need a different scope. */
 export interface WebhookUpdateInput {
   readonly label?: string | null | undefined;
-  readonly secret?: string | Redacted.Redacted<string> | null | undefined;
+  readonly secret?: Redacted.Redacted<string> | null | undefined;
   readonly enabled?: boolean | null | undefined;
   readonly url?: string | null | undefined;
   readonly resourceTypes?: ReadonlyArray<string> | null | undefined;
@@ -21520,7 +21520,7 @@ export const Linear = {
     ),
   issueImportJqlCheck: (args: {
     readonly jiraHostname: string;
-    readonly jiraToken: string | Redacted.Redacted<string>;
+    readonly jiraToken: Redacted.Redacted<string>;
     readonly jiraEmail: string;
     readonly jiraProject: string;
     readonly jql: string;
@@ -24429,7 +24429,7 @@ export const Linear = {
       globalErrors,
     ),
   integrationGitlabConnect: (args: {
-    readonly accessToken: string | Redacted.Redacted<string>;
+    readonly accessToken: Redacted.Redacted<string>;
     readonly gitlabUrl: string;
     readonly validationProjectPath?: string | null | undefined;
     readonly readonly?: boolean | null | undefined;
@@ -24484,7 +24484,7 @@ export const Linear = {
       globalErrors,
     ),
   integrationGitlabUpdateToken: (args: {
-    readonly accessToken: string | Redacted.Redacted<string>;
+    readonly accessToken: Redacted.Redacted<string>;
     readonly integrationId: string;
     readonly expiresAt?: string | null | undefined;
     readonly readonly?: boolean | null | undefined;
@@ -24561,7 +24561,7 @@ export const Linear = {
   integrationJiraPersonal: (args?: {
     readonly workspaceIntegrationId?: string | null | undefined;
     readonly code?: string | null | undefined;
-    readonly accessToken?: string | Redacted.Redacted<string> | null | undefined;
+    readonly accessToken?: Redacted.Redacted<string> | null | undefined;
   }): Query<IntegrationPayload, LinearGlobalError> =>
     root(
       "mutation",
@@ -24820,7 +24820,7 @@ export const Linear = {
     readonly botUserRole?: string | null | undefined;
     readonly botUserId?: string | null | undefined;
     readonly customApiUrl?: string | null | undefined;
-    readonly accessToken?: string | Redacted.Redacted<string> | null | undefined;
+    readonly accessToken?: Redacted.Redacted<string> | null | undefined;
   }): Query<IntegrationPayload, LinearGlobalError> =>
     root(
       "mutation",
@@ -24921,7 +24921,7 @@ export const Linear = {
       globalErrors,
     ),
   issueImportCreateAsana: (args: {
-    readonly asanaToken: string | Redacted.Redacted<string>;
+    readonly asanaToken: Redacted.Redacted<string>;
     readonly asanaTeamName: string;
     readonly teamId?: string | null | undefined;
     readonly teamName?: string | null | undefined;
@@ -24948,7 +24948,7 @@ export const Linear = {
       globalErrors,
     ),
   issueImportCreateClubhouse: (args: {
-    readonly clubhouseToken: string | Redacted.Redacted<string>;
+    readonly clubhouseToken: Redacted.Redacted<string>;
     readonly clubhouseGroupName: string;
     readonly teamId?: string | null | undefined;
     readonly teamName?: string | null | undefined;
@@ -24977,7 +24977,7 @@ export const Linear = {
     readonly teamId?: string | null | undefined;
     readonly teamName?: string | null | undefined;
     readonly jiraHostname?: string | null | undefined;
-    readonly jiraToken?: string | Redacted.Redacted<string> | null | undefined;
+    readonly jiraToken?: Redacted.Redacted<string> | null | undefined;
     readonly jiraEmail?: string | null | undefined;
   }): Query<IssueImportPayload, LinearGlobalError> =>
     root(
@@ -25019,7 +25019,7 @@ export const Linear = {
       globalErrors,
     ),
   issueImportCreateJira: (args: {
-    readonly jiraToken: string | Redacted.Redacted<string>;
+    readonly jiraToken: Redacted.Redacted<string>;
     readonly jiraProject: string;
     readonly jiraEmail: string;
     readonly jiraHostname: string;

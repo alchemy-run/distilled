@@ -859,7 +859,7 @@ export interface GenerateVLEmbeddingResponse {
   RequestId?: string | undefined;
 }
 export interface GetOCRResultRequest {
-  OCRToken: string | Redacted.Redacted<string>;
+  OCRToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

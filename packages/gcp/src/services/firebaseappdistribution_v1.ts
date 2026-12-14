@@ -618,11 +618,11 @@ export interface GdataBlobstore2Info {
   /** The blob id, e.g., /blobstore/prod/playground/scotty */
   blobId?: string | undefined;
   /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
+  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
   /** Read handle passed from Bigstore -> Scotty for a GCS download. This is a signed, serialized blobstore2.ReadHandle proto which must never be set outside of Bigstore, and is not applicable to non-GCS media downloads. */
   downloadReadHandle?: string | undefined;
   /** The blob read token. Needed to read blobs that have not been replicated. Might not be available until the final call. */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
 }
 export type GdataCompositeMediaReferenceTypeEnum =
   | "PATH"

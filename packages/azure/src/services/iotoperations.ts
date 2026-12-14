@@ -197,7 +197,7 @@ export type AkriConnectorTemplateRuntimeImageConfigurationPersistentVolumeClaimT
 /** AkriConnectorsSecret properties. */
 export interface AkriConnectorsSecret {
   /** The key in the secret to be mounted. */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** The application-defined alias for the secret. */
   secretAlias: string;
   /** The name of the secret to be mounted. */

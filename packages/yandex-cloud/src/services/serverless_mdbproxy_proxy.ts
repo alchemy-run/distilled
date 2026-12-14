@@ -37,7 +37,7 @@ export interface TargetClickHouse {
   /** Clickhouse user. */
   user?: string | undefined;
   /** Clickhouse password, input only field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Clickhouse database name. */
   db?: string | undefined;
   /** Clickhouse proxy-host for connection, output only field. */
@@ -49,7 +49,7 @@ export interface TargetPostgreSQL {
   /** PostgreSQL user. */
   user?: string | undefined;
   /** PostgreSQL password, input only field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** PostgreSQL database name. */
   db?: string | undefined;
   /** PostgreSQL proxy-host for connection, output only field. */

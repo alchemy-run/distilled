@@ -1849,7 +1849,7 @@ export interface GuestCredential {
   /** The username to connect with the guest. */
   username?: string | undefined;
   /** The password to connect with the guest. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Defines the different types of operations for guest agent. */
 export type ProvisioningAction = "install" | "uninstall" | "repair";
@@ -4443,7 +4443,7 @@ export type WebProxyConfigurationBypassListList = Array<string>;
 /** Web proxy configuration. */
 export interface WebProxyConfiguration {
   /** Connection URI of the web proxy. */
-  connectionUri?: string | Redacted.Redacted<string> | undefined;
+  connectionUri?: Redacted.Redacted<string> | undefined;
   /** Port of the web proxy. */
   port?: string | undefined;
   /** Bypass list for the web proxy. */
@@ -5084,7 +5084,7 @@ export type OwnerKeyType = "MicrosoftManaged";
 /** Details for ownership voucher. */
 export interface OwnershipVoucherDetailsInput {
   /** Ownership voucher in base64 encoded format */
-  ownershipVoucher: string | Redacted.Redacted<string>;
+  ownershipVoucher: Redacted.Redacted<string>;
   /** Owner key type */
   ownerKeyType: OwnerKeyType | (string & {});
 }
@@ -5881,7 +5881,7 @@ export interface GalleryImagePropertiesInput {
   /** Storage ContainerID of the storage container to be used for gallery image */
   containerId?: string | undefined;
   /** location of the image the gallery image should be created from */
-  imagePath?: string | Redacted.Redacted<string> | undefined;
+  imagePath?: Redacted.Redacted<string> | undefined;
   /** Operating system type that the gallery image uses [Windows, Linux] */
   osType: GalleryImagePropertiesInputOsType | (string & {});
   /** Datasource for the gallery image when provisioning with cloud-init [NoCloud, Azure] */
@@ -7951,9 +7951,9 @@ export type HttpProxyConfigurationNoProxyList = Array<string>;
 /** HTTP Proxy configuration for the VM. */
 export interface HttpProxyConfiguration {
   /** The HTTP proxy server endpoint to use. */
-  httpProxy?: string | Redacted.Redacted<string> | undefined;
+  httpProxy?: Redacted.Redacted<string> | undefined;
   /** The HTTPS proxy server endpoint to use. */
-  httpsProxy?: string | Redacted.Redacted<string> | undefined;
+  httpsProxy?: Redacted.Redacted<string> | undefined;
   /** The endpoints that should not go through proxy. */
   noProxy?: HttpProxyConfigurationNoProxyList | undefined;
   /** Alternative CA cert to use for connecting to proxy servers. */
@@ -11039,18 +11039,8 @@ export type VirtualMachineInstancePropertiesInputOsProfileLinuxConfiguration =
 export type VirtualMachineInstancePropertiesInputOsProfileWindowsConfiguration =
   VirtualMachineInstancePropertiesOsProfileWindowsConfiguration;
 /** OsProfile - describes the configuration of the operating system and sets login data */
-export interface VirtualMachineInstancePropertiesInputOsProfile {
-  /** AdminPassword - admin password */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
-  /** AdminUsername - admin username */
-  adminUsername?: string | undefined;
-  /** ComputerName - name of the compute */
-  computerName?: string | undefined;
-  /** LinuxConfiguration - linux specific configuration values for the virtual machine instance */
-  linuxConfiguration?: VirtualMachineInstancePropertiesOsProfileLinuxConfiguration | undefined;
-  /** Windows Configuration for the virtual machine instance */
-  windowsConfiguration?: VirtualMachineInstancePropertiesOsProfileWindowsConfiguration | undefined;
-}
+export type VirtualMachineInstancePropertiesInputOsProfile =
+  VirtualMachineInstancePropertiesOsProfile;
 export type VirtualMachineInstancePropertiesInputSecurityProfileUefiSettings =
   VirtualMachineInstancePropertiesSecurityProfileUefiSettings;
 /** Specifies the SecurityType of the virtual machine. EnableTPM and SecureBootEnabled must be set to true for SecurityType to function. */
@@ -11107,7 +11097,7 @@ export interface VirtualMachineInstancePropertiesInput {
   /** NetworkProfile - describes the network configuration the virtual machine instance */
   networkProfile?: VirtualMachineInstancePropertiesInputNetworkProfile | undefined;
   /** OsProfile - describes the configuration of the operating system and sets login data */
-  osProfile?: VirtualMachineInstancePropertiesInputOsProfile | undefined;
+  osProfile?: VirtualMachineInstancePropertiesOsProfile | undefined;
   /** SecurityProfile - Specifies the security settings for the virtual machine instance. */
   securityProfile?: VirtualMachineInstancePropertiesInputSecurityProfile | undefined;
   /** StorageProfile - contains information about the disks and storage information for the virtual machine instance */

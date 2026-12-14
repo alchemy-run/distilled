@@ -1324,7 +1324,7 @@ export interface UpsertSecretRequest {
   repo: string;
   key: string;
   description?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface UpsertSecretResponse {}
 export interface UpsertVariableRequest {

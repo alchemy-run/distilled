@@ -284,7 +284,7 @@ export interface CreateProjectRequestEnvironmentVariablesItem {
   /** Type of the ENV variable */
   type?: CreateProjectRequestEnvironmentVariablesItemType | (string & {}) | undefined;
   /** Value for the ENV variable */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** Collection of ENV Variables the Project will use */
 export type CreateProjectRequestEnvironmentVariablesList =
@@ -4633,7 +4633,7 @@ export interface CreateProjectTransferRequestRequest {
   /** The URL to send a webhook to when the transfer is accepted. */
   callbackUrl?: string | undefined;
   /** The secret to use to sign the webhook payload with HMAC-SHA256. */
-  callbackSecret?: string | Redacted.Redacted<string> | undefined;
+  callbackSecret?: Redacted.Redacted<string> | undefined;
   /** The ID of the App that initiated the transfer. */
   appId?: string | undefined;
   /** Legacy alias for "appId". When both are provided they must be equal. */
@@ -8389,7 +8389,7 @@ export interface EditProjectEnvRequest {
   /** The type of environment variable */
   type?: EditProjectEnvRequestType | (string & {}) | undefined;
   /** The value of the environment variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The custom environments that the environment variable should be synced to */
   customEnvironmentIds?: EditProjectEnvRequestCustomEnvironmentIdsList | undefined;
   /** A comment to add context on what this env var is for */
@@ -25774,7 +25774,7 @@ export interface UpdateProjectRequestPasswordProtection {
   /** Specify if the password will apply to every Deployment Target or just Preview */
   deploymentType: UpdateProjectRequestPasswordProtectionDeploymentType | (string & {});
   /** The password that will be used to protect Project Deployments */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpdateProjectRequestPassportDeploymentType =
   | "all"
@@ -29734,21 +29734,21 @@ export interface UpdateProjectDomainResponse {
 /** Optional instructions for revoking and regenerating a automation bypass */
 export interface UpdateProjectProtectionBypassRequestRevoke {
   /** Automation bypass to revoked */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Whether or not a new automation bypass should be created after the provided secret is revoked */
   regenerate: boolean;
 }
 /** Generate a new secret. If neither generate or revoke are provided, a new random secret will be generated. */
 export interface UpdateProjectProtectionBypassRequestGenerate {
   /** Optional value of the secret to generate, don't send it for oauth2 tokens */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Note to be displayed in the UI for this bypass */
   note?: string | undefined;
 }
 /** Update an existing bypass */
 export interface UpdateProjectProtectionBypassRequestUpdate {
   /** Automation bypass to updated */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Whether or not this bypass is set as the VERCEL_AUTOMATION_BYPASS_SECRET environment variable on deployments */
   isEnvVar?: boolean | undefined;
   /** Note to be displayed in the UI for this bypass */

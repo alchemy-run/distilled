@@ -871,7 +871,7 @@ export interface SetManagedAppVirtualMachineRootPasswordV1Request {
   /** Virtual machine ID */
   virtualMachineId: string;
   /** Root password for the virtual machine. 12 to 50 latin letters, numbers and symbols, with an uppercase letter, a lowercase letter, a number and at least one of -().&@?'#;/,+ (no other symbols). Known compromised passwords are rejected. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface StartManagedAppApplicationV1Request {
   /** Virtual machine ID */

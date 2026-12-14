@@ -141,7 +141,7 @@ export interface CreateDBInstancesRequest {
   AutoScaleConfig?: AutoScalingConfig | undefined;
   SecurityGroupIds?: StringList | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EncryptionEnable?: number | undefined;
   AutoScaleConfigs?: AutoScalingConfigList | undefined;
   PasswordComplexity?: PasswordComplexity | undefined;
@@ -191,7 +191,7 @@ export interface CreateStandbyDBInstanceRequest {
   ResourceTags?: ResourceTagList | undefined;
   PrimaryInstanceRegion?: string | undefined;
   InstanceMode?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SecurityGroupIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -209,8 +209,8 @@ export type UserList = Array<User>;
 export interface CreateUsersRequest {
   InstanceId: string;
   Users?: UserList | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1334,8 +1334,8 @@ export interface ResetDbaAdminPrivilegesResponse {
 export interface ResetUserPasswordInfo {
   UserName?: string | undefined;
   Host?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
 }
 export type ResetUserPasswordInfoList = Array<ResetUserPasswordInfo>;
 export interface ResetUsersPasswordRequest {

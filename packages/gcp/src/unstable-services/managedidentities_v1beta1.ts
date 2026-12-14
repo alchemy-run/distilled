@@ -137,7 +137,7 @@ export interface Trust {
   /** Output only. Additional information about the current state of the trust, if available. */
   stateDescription?: string | undefined;
   /** Input only. The trust secret used for the handshake with the target domain. It will not be stored. */
-  trustHandshakeSecret?: string | Redacted.Redacted<string> | undefined;
+  trustHandshakeSecret?: Redacted.Redacted<string> | undefined;
   /** The target DNS server IP addresses which can resolve the remote domain involved in the trust. */
   targetDnsIpAddresses?: StringList | undefined;
   /** The trust direction, which decides if the current domain is trusted, trusting, or both. */
@@ -394,7 +394,7 @@ export interface DisableMigrationProjectsLocationsGlobalDomainsRequest {
 /** DomainJoinMachineRequest is the request message for DomainJoinMachine method */
 export interface DomainJoinMachineRequest {
   /** Required. Full instance id token of compute engine VM to verify instance identity. More about this: https://cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature */
-  vmIdToken?: string | Redacted.Redacted<string> | undefined;
+  vmIdToken?: Redacted.Redacted<string> | undefined;
   /** Optional. force if True, forces domain join even if the computer account already exists. */
   force?: boolean | undefined;
   /** Optional. OU name to which the VM needs to be domain joined. If the field is not provided, the VM is joined to the default OU which is created. The default OU for the domain join api is created as GCE Instances under the Cloud OU. Example - OU=GCE Instances,OU=Cloud,DC=ad,DC=test,DC=com If the field is provided, then the custom OU is searched for under GCE Instances OU. Example - if ou_name=test_ou then the VM is domain joined to the following OU: OU=test_ou,OU=GCE Instances,OU=Cloud,DC=ad,DC=test,DC=com if present. If OU is not present under GCE Instances, then error is returned. */
@@ -532,7 +532,7 @@ export interface LDAPSSettings {
   /** Input only. The uploaded PKCS12-formatted certificate to configure LDAPS with. It will enable the domain controllers in this domain to accept LDAPS connections (either LDAP over SSL/TLS or the StartTLS operation). A valid certificate chain must form a valid x.509 certificate chain (or be comprised of a single self-signed certificate. It must be encrypted with either: 1) PBES2 + PBKDF2 + AES256 encryption and SHA256 PRF; or 2) pbeWithSHA1And3-KeyTripleDES-CBC Private key must be included for the leaf / single self-signed certificate. Note: For a fqdn your-example-domain.com, the wildcard fqdn is *.your-example-domain.com. Specifically the leaf certificate must have: - Either a blank subject or a subject with CN matching the wildcard fqdn. - Exactly two SANs - the fqdn and wildcard fqdn. - Encipherment and digital key signature key usages. - Server authentication extended key usage (OID=1.3.6.1.5.5.7.3.1) - Private key must be in one of the following formats: RSA, ECDSA, ED25519. - Private key must have appropriate key length: 2048 for RSA, 256 for ECDSA - Signature algorithm of the leaf certificate cannot be MD2, MD5 or SHA1. */
   certificatePfx?: string | undefined;
   /** Input only. The password used to encrypt the uploaded pfx certificate. */
-  certificatePassword?: string | Redacted.Redacted<string> | undefined;
+  certificatePassword?: Redacted.Redacted<string> | undefined;
   /** Output only. The current state of this LDAPS settings. */
   state?: LDAPSSettingsStateEnum | (string & {}) | undefined;
 }

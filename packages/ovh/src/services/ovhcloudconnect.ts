@@ -59,7 +59,7 @@ export interface ConfirmOvhCloudConnectTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmOvhCloudConnectTerminationResponse = string;
 export interface CreateOvhCloudConnectChangeContactRequest {

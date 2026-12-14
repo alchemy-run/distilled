@@ -2450,7 +2450,7 @@ export interface RecurringExternalTransaction {
   /** The external transaction id of the first transaction of this recurring series of transactions. For example, for a subscription this would be the transaction id of the first payment. Required when creating recurring external transactions. */
   initialExternalTransactionId?: string | undefined;
   /** Input only. Provided during the call to Create. Retrieved from the client when the alternative billing flow is launched. Required only for the initial purchase. */
-  externalTransactionToken?: string | Redacted.Redacted<string> | undefined;
+  externalTransactionToken?: Redacted.Redacted<string> | undefined;
   /** Details of an external subscription. */
   externalSubscription?: ExternalSubscription | undefined;
   /** Details of a recurring external transaction product which doesn't belong to any other specific category. */
@@ -2459,7 +2459,7 @@ export interface RecurringExternalTransaction {
 /** Represents a one-time transaction. */
 export interface OneTimeExternalTransaction {
   /** Input only. Provided during the call to Create. Retrieved from the client when the alternative billing flow is launched. */
-  externalTransactionToken?: string | Redacted.Redacted<string> | undefined;
+  externalTransactionToken?: Redacted.Redacted<string> | undefined;
 }
 export type ExternalContentLinkDetailsExternalAppCategoryEnum =
   | "EXTERNAL_CONTENT_APP_CATEGORY_UNSPECIFIED"
@@ -5217,7 +5217,7 @@ export interface OrdersReviewRefundRequest {
   /** Optional. Percentage of the In-App purchase the customer consumed, in milliunits. Minimum: 0 Maximum: 100,000. For paid apps, this can be omitted. Example : 45200 represents 45.2%. */
   consumptionPercentageMilliunits?: number | undefined;
   /** Required. The pending refund token included in the pending refund review notification. */
-  pendingRefundToken?: string | Redacted.Redacted<string> | undefined;
+  pendingRefundToken?: Redacted.Redacted<string> | undefined;
   /** Required. Indicates whether you provided a free sample, trial, or information about the functionality prior to the purchase. */
   sampleContentProvided?: boolean | undefined;
   /** Required. Indicates your preference, based on your operational logic, as to whether the Play Store should grant the refund. */

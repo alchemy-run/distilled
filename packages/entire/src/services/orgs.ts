@@ -63,7 +63,7 @@ export class OrgNameInvalid
 }
 
 export interface AcceptInvitationRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type MembershipRole = "owner" | "admin" | "member";
 /** Membership lifecycle status. */
@@ -233,7 +233,7 @@ export interface Team {
   [key: string]: unknown;
 }
 export interface DeclineInvitationRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeclineInvitationResponse {}
 export interface DeleteOrgRequest {
@@ -665,7 +665,7 @@ export interface ListTeamsOutputBody {
 }
 export interface PreviewInvitationRequest {
   include_expired?: boolean | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type PreviewInvitationResponseRole = "owner" | "admin" | "member" | "reader" | "writer";
 export type PreviewInvitationResponseScope = "org" | "project" | "repo";

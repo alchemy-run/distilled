@@ -344,7 +344,7 @@ export interface DeepReviewRunConfig {
   /** Optional. Review execution topology profile to use. */
   topology?: DeepReviewRunConfigTopologyEnum | (string & {}) | undefined;
   /** Optional. Input only. Developer Bring-Your-Own-Key Gemini API key. When provided, requests are billed to the caller's Gemini API project. Input only; forwarded to the asynchronous review runner in the task payload and never persisted in database records or returned in review resources (see companion field `gemini_api_key_set`, AIP-147). */
-  geminiApiKey?: string | Redacted.Redacted<string> | undefined;
+  geminiApiKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether a developer Bring-Your-Own-Key Gemini API key was provided for this review run. */
   geminiApiKeySet?: boolean | undefined;
   /** Optional. Reasoning effort level for model calls in the review pipeline. Defaults to `THINKING_LEVEL_MEDIUM` when omitted or `THINKING_LEVEL_UNSPECIFIED`. Non-`THINKING_LEVEL_MEDIUM` thinking levels require `gemini_api_key` when calling `CreateReview`; otherwise `CreateReview` returns `INVALID_ARGUMENT`. */

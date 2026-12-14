@@ -348,7 +348,7 @@ export interface AccountInfo {
   /** Shopper's mobile phone number (including the country code). */
   mobilePhone?: string | undefined;
   /** Date when the shopper last changed their password. */
-  passwordChangeDate?: string | Redacted.Redacted<string> | undefined;
+  passwordChangeDate?: Redacted.Redacted<string> | undefined;
   /** Indicator when the shopper has changed their password. Allowed values: * notApplicable * thisTransaction * lessThan30Days * from30To60Days * moreThan60Days */
   passwordChangeIndicator?: AccountInfoPasswordChangeIndicator | (string & {}) | undefined;
   /** Number of all transactions (successful and abandoned) from this shopper in the past 24 hours. */
@@ -593,7 +593,7 @@ export type ApplePayDonationsSubtype = "express" | "sdk";
 export type ApplePayDonationsType = "applepay";
 export interface ApplePayDonations {
   /** The stringified and base64 encoded `paymentData` you retrieved from the Apple framework. */
-  applePayToken: string | Redacted.Redacted<string>;
+  applePayToken: Redacted.Redacted<string>;
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
@@ -638,7 +638,7 @@ export interface CardDonations {
   /** The encrypted card expiry year. */
   encryptedExpiryYear?: string | undefined;
   /** This field contains an encrypted, one-time password or an authentication code provided by the cardholder. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** The encrypted card verification code. */
   encryptedSecurityCode?: string | undefined;
   /** The card expiry month. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
@@ -692,7 +692,7 @@ export interface GooglePayDonations {
   /** The selected payment card network. */
   googlePayCardNetwork?: string | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
@@ -734,7 +734,7 @@ export interface PayWithGoogleDonations {
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
   fundingSource?: PayWithGoogleDonationsFundingSource | (string & {}) | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
@@ -1041,7 +1041,7 @@ export interface CreateDonationRequest {
   /** PSP reference of the transaction from which the donation token is generated. Required when `donationToken` is provided. */
   donationOriginalPspReference?: string | undefined;
   /** Donation token received in the `/payments` call. */
-  donationToken?: string | Redacted.Redacted<string> | undefined;
+  donationToken?: Redacted.Redacted<string> | undefined;
   /** Price and product information about the purchased items, to be included on the invoice sent to the shopper. > This field is required for 3x 4x Oney, Affirm, Afterpay, Clearpay, Klarna, Ratepay, and Riverty. */
   lineItems?: CreateDonationRequestLineItemsList | undefined;
   /** The merchant account identifier, with which you want to process the transaction. */
@@ -1628,7 +1628,7 @@ export interface CheckoutOutgoingForwardRequest {
   /** The request body that you want Adyen to forward to the third party on your behalf, in string format. Include key value pairs to specify the payment details, and use [placeholders](https://docs.adyen.com/online-payments/tokenization/forward-payment-details#placeholders) for the values. Adyen replaces the placeholders with the payment details when making the request to the third party. When forwarding a network token, include a [condition](https://docs.adyen.com/online-payments/tokenization/forward-payment-details#conditional-placeholders) that checks if the network token exists, and informs Adyen of which fields to send depending on the outcome. */
   body: string;
   /** Your credentials that are needed to authenticate with the third party. */
-  credentials?: string | Redacted.Redacted<string> | undefined;
+  credentials?: Redacted.Redacted<string> | undefined;
   /** The request headers that will be included in the request Adyen makes to the third party on your behalf. Supports the `{{credentials}}` [placeholder](https://docs.adyen.com/online-payments/tokenization/forward-payment-details#placeholders). */
   headers?: CheckoutOutgoingForwardRequestHeadersMap | undefined;
   /** The HTTP method to use for the request Adyen makes on your behalf to the third party. */
@@ -2144,7 +2144,7 @@ export interface CardDetails {
   /** The encrypted card expiry year. */
   encryptedExpiryYear?: string | undefined;
   /** This field contains an encrypted, one-time password or an authentication code provided by the cardholder. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** The encrypted card verification code. */
   encryptedSecurityCode?: string | undefined;
   /** The card expiry month. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
@@ -2395,7 +2395,7 @@ export interface AlmaDetails {
 export type AmazonPayDetailsType = "amazonpay";
 export interface AmazonPayDetails {
   /** This is the `amazonPayToken` that you obtained from the [Get Checkout Session](https://amazon-pay-acquirer-guide.s3-eu-west-1.amazonaws.com/v1/amazon-pay-api-v2/checkout-session.html#get-checkout-session) response. This token is used for API only integration specifically. */
-  amazonPayToken?: string | Redacted.Redacted<string> | undefined;
+  amazonPayToken?: Redacted.Redacted<string> | undefined;
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
   /** The `checkoutSessionId` is used to identify the checkout session at the Amazon Pay side. This field is required only for drop-in and components integration, where it replaces the amazonPayToken. */
@@ -2439,7 +2439,7 @@ export type ApplePayDetailsSubtype = "express" | "sdk";
 export type ApplePayDetailsType = "applepay";
 export interface ApplePayDetails {
   /** The stringified and base64 encoded `paymentData` you retrieved from the Apple framework. */
-  applePayToken: string | Redacted.Redacted<string>;
+  applePayToken: Redacted.Redacted<string>;
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
@@ -2768,7 +2768,7 @@ export interface GooglePayDetails {
   /** The selected payment card network. */
   googlePayCardNetwork?: string | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
@@ -2841,7 +2841,7 @@ export interface KlarnaNetworkDetails {
   /** The Klarna Network Payment Account identifier to use for the transaction. Required when `klarnaNetworkSessionToken` is provided. */
   klarnaNetworkPaymentAccountId?: string | undefined;
   /** The token obtained from the Klarna SDK during an Express Checkout flow. */
-  klarnaNetworkSessionToken?: string | Redacted.Redacted<string> | undefined;
+  klarnaNetworkSessionToken?: Redacted.Redacted<string> | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
@@ -3049,7 +3049,7 @@ export interface PayWithGoogleDetails {
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
   fundingSource?: PayWithGoogleDetailsFundingSource | (string & {}) | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
@@ -3330,7 +3330,7 @@ export interface SamsungPayDetails {
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** The payload you received from the Samsung Pay SDK response. */
-  samsungPayToken: string | Redacted.Redacted<string>;
+  samsungPayToken: Redacted.Redacted<string>;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
@@ -3657,7 +3657,7 @@ export interface RiskData {
 export type CreatePaymentRequestShopperInteraction = "Ecommerce" | "ContAuth" | "Moto" | "POS";
 export interface TokenizedShopperTaxIdentification {
   /** The `verifiedShopperTaxIdentificationToken` returned by `/verifyShopperTaxIdentification`. Treat the token as opaque: do not parse or modify it. */
-  verifiedShopperTaxIdentificationToken: string | Redacted.Redacted<string>;
+  verifiedShopperTaxIdentificationToken: Redacted.Redacted<string>;
 }
 export interface ShopperTaxInfo {
   /** The two-character [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code associated with the provided tax identification number. Currently used only for Indian PA-CB tax verification, when applicable. */
@@ -3732,7 +3732,7 @@ export interface Surcharge {
 }
 export interface TokenizedTaxCalculation {
   /** The `taxCalculationToken` returned by `/calculateTax`. Treat the token as opaque: do not parse or modify it. */
-  taxCalculationToken: string | Redacted.Redacted<string>;
+  taxCalculationToken: Redacted.Redacted<string>;
 }
 /** Request-specific parameter values to populate the template placeholders. Each key must match a placeholder defined in the template referenced by `requestTemplateCode`. */
 export type ThirdPartyTokenRedundancyInfoRequestParametersMap = {
@@ -4991,13 +4991,13 @@ export interface PaymentCompletionDetails {
   PaReq?: string | undefined;
   /** (3D) Payment Authentication Response data by the card issuer. */
   PaRes?: string | undefined;
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** PayPal-generated token for recurring payments. */
-  billingToken?: string | Redacted.Redacted<string> | undefined;
+  billingToken?: Redacted.Redacted<string> | undefined;
   /** The SMS verification code collected from the shopper. */
   cupsecureplus_smscode?: string | undefined;
   /** PayPal-generated third party access token. */
-  facilitatorAccessToken?: string | Redacted.Redacted<string> | undefined;
+  facilitatorAccessToken?: Redacted.Redacted<string> | undefined;
   /** A random number sent to the mobile phone number of the shopper to verify the payment. */
   oneTimePasscode?: string | undefined;
   /** PayPal-assigned ID for the order. */
@@ -5023,7 +5023,7 @@ export interface PaymentCompletionDetails {
   /** Base64-encoded string returned by the Component after the challenge flow. It contains the following parameter: `threeDSCompInd`. */
   threeds2_fingerprint?: string | undefined;
   /** PayPalv2-generated token for recurring payments. */
-  vaultToken?: string | Redacted.Redacted<string> | undefined;
+  vaultToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CreatePaymentsDetailRequest {
   /** A unique identifier for the message with a maximum of 64 characters (we recommend a UUID). */

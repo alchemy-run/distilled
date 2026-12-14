@@ -108,7 +108,7 @@ export interface CanvasesConnectorsCallRequest {
   /** A UUID string identifying this canvas. */
   id: string;
   /** Single-use token from a needs_approval response. Submit only after the viewer approves this exact call. Expires after 15 minutes. */
-  approval_token?: string | Redacted.Redacted<string> | undefined;
+  approval_token?: Redacted.Redacted<string> | undefined;
   /** Declared provider id, e.g. 'github'. */
   provider: string;
   /** Declared tool name, e.g. 'list_pull_requests'. */

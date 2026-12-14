@@ -73,8 +73,8 @@ export type AuthList = Array<Auth>;
 export interface CreateAccountUserRequest {
   InstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
-  MongoUserPassword?: string | Redacted.Redacted<string> | undefined;
+  Password: Redacted.Redacted<string>;
+  MongoUserPassword?: Redacted.Redacted<string> | undefined;
   UserDesc?: string | undefined;
   AuthRole?: AuthList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -158,7 +158,7 @@ export interface CreateDBInstanceRequest {
   ProjectId?: number | undefined;
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Tags?: TagInfoList | undefined;
   AutoRenewFlag?: number | undefined;
   AutoVoucher?: number | undefined;
@@ -200,7 +200,7 @@ export interface CreateDBInstanceHourRequest {
   Zone: string;
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ProjectId?: number | undefined;
   Tags?: TagInfoList | undefined;
   Clone?: number | undefined;
@@ -279,8 +279,8 @@ export interface CreateInstanceRoleResponse {
 export interface CreateInstanceUserRequest {
   InstanceId: string;
   UserName: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
   Database?: string | undefined;
   Roles?: RoleList | undefined;
   AuthRole?: AuthList | undefined;
@@ -326,7 +326,7 @@ export interface CreateSlowLogPatternDownloadTaskResponse {
 export interface DeleteAccountUserRequest {
   InstanceId: string;
   UserName: string;
-  MongoUserPassword?: string | Redacted.Redacted<string> | undefined;
+  MongoUserPassword?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1664,7 +1664,7 @@ export interface RenewDBInstancesResponse {
 export interface ResetDBInstancePasswordRequest {
   InstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1800,8 +1800,8 @@ export interface UpdateInstanceUserRequest {
   InstanceId: string;
   UserName: string;
   Database?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
   Roles?: RoleList | undefined;
   AuthRole?: AuthList | undefined;
   Description?: string | undefined;

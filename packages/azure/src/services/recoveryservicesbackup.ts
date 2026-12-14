@@ -8094,11 +8094,11 @@ export interface EncryptionDetails {
   /** Key Url. */
   kekUrl?: string | undefined;
   /** Secret Url. */
-  secretKeyUrl?: string | Redacted.Redacted<string> | undefined;
+  secretKeyUrl?: Redacted.Redacted<string> | undefined;
   /** ID of Key Vault where KEK is stored. */
   kekVaultId?: string | undefined;
   /** ID of Key Vault where Secret is stored. */
-  secretKeyVaultId?: string | Redacted.Redacted<string> | undefined;
+  secretKeyVaultId?: Redacted.Redacted<string> | undefined;
 }
 /** List of Disk LUNs for partial restore */
 export type IaasVMRestoreWithRehydrationRequestRestoreDiskLunListList = Array<number>;

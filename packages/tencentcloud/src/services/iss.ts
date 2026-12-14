@@ -182,10 +182,10 @@ export interface AddRecordTemplateResponse {
 export interface AddStreamAuthRequest {
   Id: string;
   PullState: number;
-  PullSecret: string | Redacted.Redacted<string>;
+  PullSecret: Redacted.Redacted<string>;
   PullExpired: number;
   PushState: number;
-  PushSecret: string | Redacted.Redacted<string>;
+  PushSecret: Redacted.Redacted<string>;
   PushExpired: number;
   ExcludePushDomainIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -213,7 +213,7 @@ export interface AddUserDeviceRequest {
   OrganizationId: string;
   ClusterId: string;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   GatewayId?: string | undefined;
   ProtocolType?: number | undefined;
@@ -452,7 +452,7 @@ export interface CreateVideoDownloadTaskResponse {
 }
 export interface CallbackURL {
   Url?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Enable?: boolean | undefined;
 }
 export interface CreateVideoSnapshotConfigRequest {
@@ -1771,7 +1771,7 @@ export interface UpdateUserDeviceRequest {
   DeviceId: string;
   Name?: string | undefined;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Ip?: string | undefined;
   Port?: number | undefined;

@@ -8498,7 +8498,7 @@ export interface GoogleAdsGoogleadsV26Common__BusinessProfileLocationSet {
   /** Used to filter Google Business Profile listings by labels. If entries exist in labelFilters, only listings that have any of the labels set are candidates to be synchronized into Assets. If no entries exist in labelFilters, then all listings are candidates for syncing. Label filters are OR'ed together. */
   labelFilters?: StringList | undefined;
   /** Required. Immutable. The HTTP authorization token used to obtain authorization. */
-  httpAuthorizationToken?: string | Redacted.Redacted<string> | undefined;
+  httpAuthorizationToken?: Redacted.Redacted<string> | undefined;
   /** Required. Immutable. Email address of a Google Business Profile account or email address of a manager of the Google Business Profile account. */
   emailAddress?: string | undefined;
 }
@@ -9308,7 +9308,7 @@ export type GoogleAdsGoogleadsV26Common__LeadFormCustomQuestionFieldList =
 /** Google notifies the advertiser of leads by making HTTP calls to an endpoint they specify. The requests contain JSON matching a schema that Google publishes as part of form ads documentation. */
 export interface GoogleAdsGoogleadsV26Common__WebhookDelivery {
   /** Anti-spoofing secret set by the advertiser as part of the webhook payload. */
-  googleSecret?: string | Redacted.Redacted<string> | undefined;
+  googleSecret?: Redacted.Redacted<string> | undefined;
   /** Webhook url specified by advertiser to send the lead. */
   advertiserWebhookUrl?: string | undefined;
   /** The schema version that this delivery instance will use. */

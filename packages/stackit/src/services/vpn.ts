@@ -360,7 +360,7 @@ export interface TunnelConfiguration {
   phase1: TunnelConfigurationPhase1;
   phase2: TunnelConfigurationPhase2;
   /** A Pre-Shared Key for authentication. Required in create-requests, optional in update-requests and omitted in every response. */
-  preSharedKey?: string | Redacted.Redacted<string> | undefined;
+  preSharedKey?: Redacted.Redacted<string> | undefined;
   remoteAddress: string;
 }
 export interface CreateGatewayConnectionRequest {

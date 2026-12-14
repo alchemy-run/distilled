@@ -96,7 +96,7 @@ export interface CreateLibsqlRequest {
   environmentId: string;
   description: string | null;
   databaseUser: string;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   sqldNode: CreateLibsqlRequestSqldNode | (string & {});
   sqldPrimaryUrl: string | null;
   enableNamespaces: boolean;
@@ -250,7 +250,7 @@ export interface UpdateLibsqlRequest {
   appName?: string | undefined;
   description?: string | null | undefined;
   databaseUser?: string | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
   sqldNode?: UpdateLibsqlRequestSqldNode | (string & {}) | undefined;
   sqldPrimaryUrl?: string | null | undefined;
   enableNamespaces?: boolean | undefined;

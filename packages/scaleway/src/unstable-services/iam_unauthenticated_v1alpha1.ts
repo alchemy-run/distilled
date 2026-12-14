@@ -29,7 +29,7 @@ export interface CheckLoginMFAOTPRequest {
   /** The ID of the login object for which to check MFA OTP. */
   login_id: string;
   /** Either a one time password or a recovery code for the OTP method registered. */
-  one_time_password?: string | Redacted.Redacted<string> | undefined;
+  one_time_password?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckLoginMFAOTPResponse {}
 export interface CommitLoginRequest {
@@ -95,7 +95,7 @@ export interface CreatePasswordLoginRequest {
   /** The username of the user that logs in. */
   username?: string | undefined;
   /** The password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ScalewayStdHeaderValuesValuesList = Array<string>;
 export interface ScalewayStdHeaderValues {
@@ -186,7 +186,7 @@ export interface RenewJWTRequest {
   /** The JWT ID of the JWT to renew. */
   jti: string;
   /** The renew token associated to the JWT to renew. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface EncodedJWT {
   /** The renewed JWT. */

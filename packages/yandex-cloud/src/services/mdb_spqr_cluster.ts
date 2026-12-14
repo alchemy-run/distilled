@@ -353,7 +353,7 @@ export interface UserSpec {
   /** Name of the SPQR user. */
   name?: string | undefined;
   /** Password of the SPQR user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: PermissionList | undefined;
   /** SPQR Settings for this user */

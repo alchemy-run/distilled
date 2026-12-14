@@ -4301,7 +4301,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicCustomAsset {
 /** Google notifies the advertiser of leads by making HTTP calls to an endpoint they specify. The requests contain JSON matching a schema that Google publishes as part of form ads documentation. */
 export interface GoogleAdsSearchads360V23Common__WebhookDelivery {
   /** Anti-spoofing secret set by the advertiser as part of the webhook payload. */
-  googleSecret?: string | Redacted.Redacted<string> | undefined;
+  googleSecret?: Redacted.Redacted<string> | undefined;
   /** Webhook url specified by advertiser to send the lead. */
   advertiserWebhookUrl?: string | undefined;
   /** The schema version that this delivery instance will use. */
@@ -9568,7 +9568,7 @@ export interface GoogleAdsSearchads360V23Resources_AssetSet_MerchantCenterFeed {
 /** Data used to configure a location set populated from Google Business Profile locations. Different types of filters are AND'ed together, if they are specified. */
 export interface GoogleAdsSearchads360V23Common__BusinessProfileLocationSet {
   /** Required. Immutable. The HTTP authorization token used to obtain authorization. */
-  httpAuthorizationToken?: string | Redacted.Redacted<string> | undefined;
+  httpAuthorizationToken?: Redacted.Redacted<string> | undefined;
   /** Used to filter Google Business Profile listings by labels. If entries exist in labelFilters, only listings that have any of the labels set are candidates to be synchronized into Assets. If no entries exist in labelFilters, then all listings are candidates for syncing. Label filters are OR'ed together. */
   labelFilters?: StringList | undefined;
   /** Used to filter Google Business Profile listings by listing id. If entries exist in listingIdFilters, only listings specified by the filters are candidates to be synchronized into Assets. If no entries exist in listingIdFilters, then all listings are candidates for syncing. Listing ID filters are OR'ed together. */

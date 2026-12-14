@@ -127,7 +127,7 @@ export interface GetServerDefaultCommandRequest {
 export type GetServerDefaultCommandResponse = unknown;
 export interface GetServerMetricsRequest {
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   dataPoints: string;
 }
 export type GetServerMetricsResponse = unknown;
@@ -164,7 +164,7 @@ export interface SetupServerMonitoringRequestMetricsConfigServerThresholds {
 export interface SetupServerMonitoringRequestMetricsConfigServer {
   refreshRate: number;
   port: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   urlCallback: string;
   retentionDays: number;
   cronJob: string;

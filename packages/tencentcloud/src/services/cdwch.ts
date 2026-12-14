@@ -32,9 +32,9 @@ const TELEMETRY = {
 export interface CkUserAlterInfo {
   InstanceId: string;
   UserName: string;
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   Describe?: string | undefined;
-  OriginalPassword?: string | Redacted.Redacted<string> | undefined;
+  OriginalPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ActionAlterCkUserRequest {
   UserInfo: CkUserAlterInfo;

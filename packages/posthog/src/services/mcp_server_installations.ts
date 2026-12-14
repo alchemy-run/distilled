@@ -282,10 +282,10 @@ export interface McpServerInstallationsInstallCustomCreateRequest {
   /** ID of a server already registered in this project's gateway, to connect to it without its URL. Send either url or gateway_server_id. */
   gateway_server_id?: string | undefined;
   auth_type?: InstallCustomAuthTypeEnum | (string & {}) | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   description?: string | undefined;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   install_source?: InstallSourceEnum | (string & {}) | undefined;
   posthog_code_callback_url?: string | undefined;
   /** 'personal' is per-user; 'shared' makes the credential available to project members. PostHog agents get access to the connection automatically; see agent_scope. * `personal` - personal * `shared` - shared */
@@ -304,7 +304,7 @@ export interface McpServerInstallationsInstallTemplateCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   template_id?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   install_source?: InstallSourceEnum | (string & {}) | undefined;
   posthog_code_callback_url?: string | undefined;
   /** 'personal' is per-user; 'shared' makes the credential available to project members. PostHog agents get access to the connection automatically; see agent_scope. * `personal` - personal * `shared` - shared */

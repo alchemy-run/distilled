@@ -131,15 +131,12 @@ const spec: SdkSpec = {
 
   sourceNote: ".generated-specs (specs/spec-mirror-viber)",
 
-  // Sensitive strings: the schema member carries T.SensitiveValue; the
-  // protocol delivers Redacted values and accepts string | Redacted on input.
+  // Sensitive strings: the schema member carries T.SensitiveValue; the protocol
+  // wraps decoded values in Redacted and unwraps the Redacted values a caller
+  // sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
   // Sensitive member types reference Redacted; pull the import in when used.
   postProcess: (code) =>
     (code.includes("Redacted.Redacted<")

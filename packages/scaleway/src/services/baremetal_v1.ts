@@ -324,11 +324,11 @@ export interface CreateServerRequestInstall {
   /** User for the installation. */
   user?: string | null | undefined;
   /** Password for the installation. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Regular user that runs the service to be installed on the server. */
   service_user?: string | null | undefined;
   /** Password used for the service to install. */
-  service_password?: string | Redacted.Redacted<string> | null | undefined;
+  service_password?: Redacted.Redacted<string> | null | undefined;
   /** Partitioning schema. */
   partitioning_schema?: Schema | undefined;
   /** URL of the network service to which the server should forward its boot request. */
@@ -841,11 +841,11 @@ export interface InstallServerRequest {
   /** User used for the installation. */
   user?: string | null | undefined;
   /** Password used for the installation. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** User used for the service to install. */
   service_user?: string | null | undefined;
   /** Password used for the service to install. */
-  service_password?: string | Redacted.Redacted<string> | null | undefined;
+  service_password?: Redacted.Redacted<string> | null | undefined;
   /** Partitioning schema. */
   partitioning_schema?: Schema | undefined;
   /** Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script. */

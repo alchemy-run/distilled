@@ -40,7 +40,7 @@ export interface ApplyCertificateRequest {
   ValidityPeriod?: string | undefined;
   CsrEncryptAlgo?: string | undefined;
   CsrKeyParameter?: string | undefined;
-  CsrKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  CsrKeyPassword?: Redacted.Redacted<string> | undefined;
   Alias?: string | undefined;
   OldCertificateId?: string | undefined;
   PackageId?: string | undefined;
@@ -276,7 +276,7 @@ export interface CreateCSRRequest {
   EncryptAlgo: string;
   KeyParameter: string;
   Generate: boolean;
-  KeyPassword?: string | Redacted.Redacted<string> | undefined;
+  KeyPassword?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   Tags?: TagsList | undefined;
   SubjectAltName?: StringList | undefined;
@@ -1759,7 +1759,7 @@ export interface ModifyCSRRequest {
   EncryptAlgo?: string | undefined;
   KeyParameter?: string | undefined;
   Remark?: string | undefined;
-  KeyPassword?: string | Redacted.Redacted<string> | undefined;
+  KeyPassword?: Redacted.Redacted<string> | undefined;
   SubjectAltName?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1773,7 +1773,7 @@ export interface ReplaceCertificateRequest {
   ValidType: string;
   CsrType?: string | undefined;
   CsrContent?: string | undefined;
-  CsrkeyPassword?: string | Redacted.Redacted<string> | undefined;
+  CsrkeyPassword?: Redacted.Redacted<string> | undefined;
   Reason?: string | undefined;
   CertCSREncryptAlgo?: string | undefined;
   CertCSRKeyParameter?: string | undefined;
@@ -1818,7 +1818,7 @@ export interface SubmitCertificateInformationRequest {
   CsrContent?: string | undefined;
   CertificateDomain?: string | undefined;
   DomainList?: StringList | undefined;
-  KeyPassword?: string | Redacted.Redacted<string> | undefined;
+  KeyPassword?: Redacted.Redacted<string> | undefined;
   OrganizationName?: string | undefined;
   OrganizationDivision?: string | undefined;
   OrganizationAddress?: string | undefined;
@@ -1858,7 +1858,7 @@ export interface UpdateCertificateInstanceRequest {
   CertificateId?: string | undefined;
   ResourceTypesRegions?: ResourceTypeRegionsList | undefined;
   CertificatePublicKey?: string | undefined;
-  CertificatePrivateKey?: string | Redacted.Redacted<string> | undefined;
+  CertificatePrivateKey?: Redacted.Redacted<string> | undefined;
   ExpiringNotificationSwitch?: number | undefined;
   Repeatable?: boolean | undefined;
   AllowDownload?: boolean | undefined;
@@ -1906,14 +1906,14 @@ export interface UpdateCertificateRecordRollbackResponse {
 }
 export interface UploadCertificateRequest {
   CertificatePublicKey: string;
-  CertificatePrivateKey?: string | Redacted.Redacted<string> | undefined;
+  CertificatePrivateKey?: Redacted.Redacted<string> | undefined;
   CertificateType?: string | undefined;
   Alias?: string | undefined;
   ProjectId?: number | undefined;
   CertificateUse?: string | undefined;
   Tags?: TagsList | undefined;
   Repeatable?: boolean | undefined;
-  KeyPassword?: string | Redacted.Redacted<string> | undefined;
+  KeyPassword?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1948,7 +1948,7 @@ export interface UploadUpdateCertificateInstanceRequest {
   OldCertificateId: string;
   ResourceTypes: StringList;
   CertificatePublicKey: string;
-  CertificatePrivateKey: string | Redacted.Redacted<string>;
+  CertificatePrivateKey: Redacted.Redacted<string>;
   ResourceTypesRegions?: ResourceTypeRegionsList | undefined;
   CertificateId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

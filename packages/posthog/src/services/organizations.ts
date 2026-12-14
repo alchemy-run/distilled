@@ -1274,7 +1274,7 @@ export interface CreateIdentityProviderConfigRequest {
   /** Client ID of the organization's OIDC application. */
   oidc_client_id?: string | undefined;
   /** OIDC client secret. Omit to keep the saved secret. Set to an empty string to remove it. Never returned in responses. */
-  oidc_client_secret?: string | Redacted.Redacted<string> | undefined;
+  oidc_client_secret?: Redacted.Redacted<string> | undefined;
   /** SAML IdP entity ID (issuer). */
   saml_entity_id?: string | null | undefined;
   /** SAML single sign-on (ACS) URL the IdP redirects to. */
@@ -5944,7 +5944,7 @@ export interface UpdateIdentityProviderConfigRequest {
   /** Client ID of the organization's OIDC application. */
   oidc_client_id?: string | undefined;
   /** OIDC client secret. Omit to keep the saved secret. Set to an empty string to remove it. Never returned in responses. */
-  oidc_client_secret?: string | Redacted.Redacted<string> | undefined;
+  oidc_client_secret?: Redacted.Redacted<string> | undefined;
   /** SAML IdP entity ID (issuer). */
   saml_entity_id?: string | null | undefined;
   /** SAML single sign-on (ACS) URL the IdP redirects to. */
@@ -5988,7 +5988,7 @@ export interface UpdateIdentityProviderConfigsPartialRequest {
   /** Client ID of the organization's OIDC application. */
   oidc_client_id?: string | undefined;
   /** OIDC client secret. Omit to keep the saved secret. Set to an empty string to remove it. Never returned in responses. */
-  oidc_client_secret?: string | Redacted.Redacted<string> | undefined;
+  oidc_client_secret?: Redacted.Redacted<string> | undefined;
   /** SAML IdP entity ID (issuer). */
   saml_entity_id?: string | null | undefined;
   /** SAML single sign-on (ACS) URL the IdP redirects to. */

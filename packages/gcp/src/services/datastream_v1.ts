@@ -131,7 +131,7 @@ export interface Empty {}
 /** A confidential piece of information where the actual value is either directly specified in the message as a raw string or stored in GCP secret manager. */
 export interface Secret {
   /** Optional. Input only. The actual raw value of the secret as plain text. */
-  rawValue?: string | Redacted.Redacted<string> | undefined;
+  rawValue?: Redacted.Redacted<string> | undefined;
   /** Optional. A Secret Manager resource name storing the actual value of the secret. Supported formats: * projects/{project}/locations/{location}/secrets/{secret}/versions/{version} * projects/{project}/secrets/{secret}/versions/{version} */
   secretVersion?: string | undefined;
 }
@@ -205,7 +205,7 @@ export interface PostgresqlProfile {
   /** Optional. A reference to a Secret Manager resource name storing the PostgreSQL connection password. Mutually exclusive with the `password` field. */
   secretManagerStoredPassword?: string | undefined;
   /** Optional. Password for the PostgreSQL connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. Database for the PostgreSQL connection. */
   database?: string | undefined;
 }
@@ -214,9 +214,9 @@ export interface ForwardSshTunnelConnectivity {
   /** Port for the SSH tunnel, default value is 22. */
   port?: number | undefined;
   /** Input only. SSH password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Input only. SSH private key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Required. Hostname for the SSH tunnel. */
   hostname?: string | undefined;
   /** Required. Username for the SSH tunnel. */
@@ -286,7 +286,7 @@ export interface OracleAsmConfig {
   /** Optional. Connection string attributes */
   connectionAttributes?: StringMap | undefined;
   /** Optional. Password for the Oracle ASM connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Profile for connecting to an Oracle source. */
 export interface OracleProfile {
@@ -305,7 +305,7 @@ export interface OracleProfile {
   /** Optional. SSL configuration for the Oracle connection. */
   oracleSslConfig?: OracleSslConfig | undefined;
   /** Optional. Password for the Oracle connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Connection string attributes */
   connectionAttributes?: StringMap | undefined;
 }
@@ -334,7 +334,7 @@ export interface SqlServerProfile {
   /** Port for the SQLServer connection, default value is 1433. */
   port?: number | undefined;
   /** Optional. Password for the SQLServer connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. Database for the SQLServer connection. */
   database?: string | undefined;
   /** Required. Hostname for the SQLServer connection. */
@@ -358,16 +358,16 @@ export interface Oauth2ClientCredentials {
   /** Optional. A reference to a Secret Manager resource name storing the Salesforce OAuth2 client_secret. Mutually exclusive with the `client_secret` field. */
   secretManagerStoredClientSecret?: string | undefined;
   /** Optional. Client secret for Salesforce OAuth2 Client Credentials. Mutually exclusive with the `secret_manager_stored_client_secret` field. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Deprecated: Salesforce is retiring Username-Password authentication. Use `Oauth2ClientCredentials` instead. */
 export interface UserCredentials {
   /** Optional. A reference to a Secret Manager resource name storing the Salesforce connection's security token. Mutually exclusive with the `security_token` field. */
   secretManagerStoredSecurityToken?: string | undefined;
   /** Optional. Password for the Salesforce connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Security token for the Salesforce connection. Mutually exclusive with the `secret_manager_stored_security_token` field. */
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   /** Required. Username for the Salesforce connection. */
   username?: string | undefined;
   /** Optional. A reference to a Secret Manager resource name storing the Salesforce connection's password. Mutually exclusive with the `password` field. */
@@ -433,7 +433,7 @@ export interface MongodbProfile {
   /** Optional. A reference to a Secret Manager resource name storing the SQLServer connection password. Mutually exclusive with the `password` field. */
   secretManagerStoredPassword?: string | undefined;
   /** Optional. Password for the MongoDB connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Name of the replica set. Only needed for self hosted replica set type MongoDB cluster. For SRV connection format, this field must be empty. For Standard connection format, this field must be specified. */
   replicaSet?: string | undefined;
 }
@@ -461,7 +461,7 @@ export interface MysqlProfile {
   /** Port for the MySQL connection, default value is 3306. */
   port?: number | undefined;
   /** Optional. Input only. Password for the MySQL connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. Hostname for the MySQL connection. */
   hostname?: string | undefined;
   /** Optional. A reference to a Secret Manager resource name storing the MySQL connection password. Mutually exclusive with the `password` field. */

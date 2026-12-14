@@ -2002,7 +2002,7 @@ export interface Channel {
   /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
   expiration?: string | undefined;
   /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A version-specific identifier for the watched resource. */
   resourceUri?: string | undefined;
   /** The address where notifications are delivered for this channel. */

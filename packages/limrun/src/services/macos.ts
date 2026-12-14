@@ -188,11 +188,11 @@ export type CreateExecRequestCommand = "run";
 export type CreateExecRequestEnvList = Array<string>;
 /** Environment variables resolved from Limrun secrets, by variable name. */
 export type CreateExecRequestEnvFromSecretMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Files written from Limrun secrets, by path. */
 export type CreateExecRequestFileFromSecretMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateExecRequest {
   /** The kind of execution. macOS instances run shell command lines only. */
@@ -350,7 +350,7 @@ export interface RestoreSnapshotRequest {
   /** Asset names, or name prefixes, to restore from, in order. Defaults to `key`. */
   restoreKeys?: RestoreSnapshotRequestRestoreKeysList | undefined;
   /** A base64 AES-256 key, 32 random bytes, that encrypts the save and decrypts the restore. Limrun stores no copy. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Guest paths the save under `key` leaves out, absolute or relative to the guest user's home, with `*`, `?`, `[...]` and `**` globs. Up to 100; they need `key`. */
   excludePaths?: RestoreSnapshotRequestExcludePathsList | undefined;
 }

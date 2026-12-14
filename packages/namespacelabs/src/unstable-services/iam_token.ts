@@ -248,7 +248,7 @@ export interface IssueTenantTokenWithOIDCRequest {
   /** Which tenant credentials should be produced for. */
   tenantId?: string | undefined;
   /** The OIDC token from a trusted external issuer. */
-  oidcToken?: string | Redacted.Redacted<string> | undefined;
+  oidcToken?: Redacted.Redacted<string> | undefined;
   /** For how long the resulting credentials should be valid. */
   duration?: string | undefined;
   /** Optional, nonempty subset of the matched trust's effective permissions. If omitted, uses the trust's permissions or tenant defaults. */

@@ -219,7 +219,7 @@ export interface CreateRuleForAccountRequestBodyBlockActionParameters {
 /** Configuration for exposed credential checking. */
 export interface RuleExposedCredentialCheck {
   /** An expression that selects the password used in the credentials check. */
-  passwordExpression: string | Redacted.Redacted<string>;
+  passwordExpression: Redacted.Redacted<string>;
   /** An expression that selects the user ID used in the credentials check. */
   usernameExpression: string;
 }

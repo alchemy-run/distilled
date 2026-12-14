@@ -278,7 +278,7 @@ export interface TextMessage {
   text: string;
   emojis?: TextMessageEmojisList | undefined;
   /** Quote token of the message you want to quote. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Type of message */
 export type TextMessageV2Type = "textV2";
@@ -326,7 +326,7 @@ export interface TextMessageV2 {
   /** A mapping that specifies substitutions for parts enclosed in {} within the `text` field. */
   substitution?: TextMessageV2SubstitutionMap | undefined;
   /** Quote token of the message you want to quote. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Type of message */
 export type StickerMessageType = "sticker";
@@ -338,7 +338,7 @@ export interface StickerMessage {
   packageId: string;
   stickerId: string;
   /** Quote token of the message you want to quote. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Type of message */
 export type ImageMessageType = "image";
@@ -1688,7 +1688,7 @@ export interface MarkMessagesAsReadRequest {
 export interface MarkMessagesAsReadResponse {}
 export interface MarkMessagesAsReadByTokenRequest {
   /** Token used to mark messages as read. */
-  markAsReadToken: string | Redacted.Redacted<string>;
+  markAsReadToken: Redacted.Redacted<string>;
 }
 export interface MarkMessagesAsReadByTokenResponse {}
 /** Messages to send */
@@ -2029,7 +2029,7 @@ export interface PushTemplatedMessagesByPhoneResponse {}
 export type ReplyMessageRequestMessagesList = Array<Message>;
 export interface ReplyMessageRequest {
   /** replyToken received via webhook. */
-  replyToken: string | Redacted.Redacted<string>;
+  replyToken: Redacted.Redacted<string>;
   /** List of messages. */
   messages: ReplyMessageRequestMessagesList;
   notificationDisabled?: boolean | undefined;

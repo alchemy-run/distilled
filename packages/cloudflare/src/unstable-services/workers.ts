@@ -430,7 +430,7 @@ export interface WorkersAssets {
   /** Configuration for assets within a Worker. */
   config?: WorkersAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** The kind of resource that the binding provides. */
 export type BindingKindAiType = "ai";
@@ -733,7 +733,7 @@ export interface BindingKindSecretText {
   /** A JavaScript variable name for the binding. */
   name: string;
   /** The secret value to use. */
-  text: string | Redacted.Redacted<string>;
+  text: Redacted.Redacted<string>;
   /** The kind of resource that the binding provides. */
   type: BindingKindSecretTextType;
 }
@@ -842,7 +842,7 @@ export interface BindingKindSecretKey {
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
   format: BindingKindSecretKeyFormat | (string & {});
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
-  keyBase64?: string | Redacted.Redacted<string> | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
   keyJwk?: unknown | undefined;
   /** A JavaScript variable name for the binding. */

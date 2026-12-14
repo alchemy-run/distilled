@@ -7439,7 +7439,7 @@ export type CatalogsRetailFeedsCreateRequestDefaultLocale = CatalogsLocale | str
 /** This field is **OPTIONAL**. Use this if your feed file requires username and password. */
 export interface CatalogsFeedCredentials {
   /** The required password for downloading a feed. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The required username for downloading a feed. */
   username: string;
 }
@@ -20905,11 +20905,11 @@ export interface PatchIntegrationsCommerceRequest {
   connected_lba_id?: string | undefined;
   connected_merchant_id?: string | undefined;
   connected_tag_id?: string | undefined;
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   partner_access_token_expiry?: number | undefined;
   partner_metadata?: string | undefined;
   partner_primary_email?: string | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   partner_refresh_token_expiry?: number | undefined;
   scopes?: string | undefined;
 }
@@ -20925,9 +20925,9 @@ export interface PostAdAccountsSubscriptionRequest {
   /** Standard HTTPS webhook URL. */
   webhook_url: string;
   /** Partner access token. Only for clients that requires authentication. We recommend to avoid this param. */
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   /** Partner refresh token. Only for clients that requires authentication. We recommend to avoid this param. */
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   /** Partner metadata. Only for clients that requires special handling. We recommend to avoid this param. */
   partner_metadata?: PartnerMetadata | undefined;
 }
@@ -20997,11 +20997,11 @@ export interface PostIntegrationsCommerceRequest {
   connected_lba_id?: string | undefined;
   connected_merchant_id?: string | undefined;
   connected_tag_id?: string | undefined;
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   partner_access_token_expiry?: number | undefined;
   partner_metadata?: string | undefined;
   partner_primary_email?: string | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   partner_refresh_token_expiry?: number | undefined;
   scopes?: string | undefined;
 }

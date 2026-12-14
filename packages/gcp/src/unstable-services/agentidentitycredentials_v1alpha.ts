@@ -136,7 +136,7 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsR
     | (string & {})
     | undefined;
   /** Required. The incoming identity or assertion token to be exchanged. */
-  sourceCredential?: string | Redacted.Redacted<string> | undefined;
+  sourceCredential?: Redacted.Redacted<string> | undefined;
   /** Optional. The desired downstream OAuth scopes to request for the exchanged token. */
   scopes?: StringList | undefined;
 }
@@ -181,7 +181,7 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_RetrieveCredentialsR
   /** Optional. The URI to redirect the user to after consent is completed. This field is required for auth providers using the 3-legged OAuth flow. For other auth provider types, this field is unused but not rejected. */
   continueUri?: string | undefined;
   /** Optional. Input only. Set this field only if the previous token was expired or invalid. This value must be the full, previously returned token string. Setting this field triggers a refresh of the access token with a stored refresh token, if possible, or a new consent flow. */
-  forceRefreshToken?: string | Redacted.Redacted<string> | undefined;
+  forceRefreshToken?: Redacted.Redacted<string> | undefined;
   /** Required. The identity of the end user. */
   userId?: string | undefined;
 }

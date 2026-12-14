@@ -2119,7 +2119,7 @@ export interface CreateNamespaceInstanceJobResponse {
 export interface CreateTokenRequest {
   accountId: string;
   cfApiId: string;
-  cfApiKey: string | Redacted.Redacted<string>;
+  cfApiKey: Redacted.Redacted<string>;
   legacy?: boolean | undefined;
   name: string;
 }
@@ -5911,7 +5911,7 @@ export interface UpdateTokenRequest {
   accountId: string;
   id: string;
   cfApiId: string;
-  cfApiKey: string | Redacted.Redacted<string>;
+  cfApiKey: Redacted.Redacted<string>;
   legacy?: boolean | undefined;
   name: string;
 }

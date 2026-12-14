@@ -101,7 +101,7 @@ export interface UpdateWhitelabelingRequestWhitelabelingConfig {
   errorPageDescription: string | null;
   footerText: string | null;
   ogImageUrl: string | null;
-  passwordResetGuide: string | Redacted.Redacted<string> | null;
+  passwordResetGuide: Redacted.Redacted<string> | null;
   supportEmail: string | null;
   logoLightUrl: string | null;
   loginLogoLightUrl: string | null;

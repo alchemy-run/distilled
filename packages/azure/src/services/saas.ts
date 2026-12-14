@@ -463,7 +463,7 @@ export interface SaasResourcePropertiesInput {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the SaaS subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */
@@ -668,7 +668,7 @@ export interface SaasPurchaseValidationPropertiesInput {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the SaaS subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */

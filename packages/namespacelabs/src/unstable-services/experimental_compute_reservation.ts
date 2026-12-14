@@ -504,7 +504,7 @@ export interface CreateInstanceRequestExperimentalFeaturesPrometheusMetricsSink 
   url?: string | undefined;
   bearerTokenSecretRef?: string | undefined;
   basicAuthUsername?: string | undefined;
-  basicAuthPasswordSecretRef?: string | Redacted.Redacted<string> | undefined;
+  basicAuthPasswordSecretRef?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateInstanceRequestExperimentalFeatures {
   /** A list of private features used to enable experimental behavior in a instance. For more details chat with the Namespace team. */
@@ -569,7 +569,7 @@ export interface HttpCallbackEndpoint {
 }
 export interface AdditionalRegistryAuthenticatorBasic {
   username?: string | undefined;
-  passwordSecretRef?: string | Redacted.Redacted<string> | undefined;
+  passwordSecretRef?: Redacted.Redacted<string> | undefined;
 }
 export interface AdditionalRegistryAuthenticatorOpenIDFederation {
   /** Required. */

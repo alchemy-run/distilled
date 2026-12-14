@@ -4561,7 +4561,7 @@ export interface QueryWorkflowResponse {
 export interface RecordActivityTaskHeartbeatRequest {
   namespace: string;
   /** The task token as received in `PollActivityTaskQueueResponse` */
-  taskToken?: string | Redacted.Redacted<string> | undefined;
+  taskToken?: Redacted.Redacted<string> | undefined;
   /** Arbitrary data, of which the most recent call is kept, to store for this activity */
   details?: Payloads | undefined;
   /** The identity of the worker/client */
@@ -4634,7 +4634,7 @@ export interface RegisterNamespaceRequest {
   activeClusterName?: string | undefined;
   /** A key-value map for any customized purpose. */
   data?: RegisterNamespaceRequestDataMap | undefined;
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   isGlobalNamespace?: boolean | undefined;
   /** If unspecified (ARCHIVAL_STATE_UNSPECIFIED) then default server configuration is used. */
   historyArchivalState?: RegisterNamespaceRequestHistoryArchivalState | (string & {}) | undefined;
@@ -4813,7 +4813,7 @@ export interface ResetWorkflowExecutionResponse {
 export interface RespondActivityTaskCanceledRequest {
   namespace: string;
   /** The task token as received in `PollActivityTaskQueueResponse` */
-  taskToken?: string | Redacted.Redacted<string> | undefined;
+  taskToken?: Redacted.Redacted<string> | undefined;
   /** Serialized additional information to attach to the cancellation */
   details?: Payloads | undefined;
   /** The identity of the worker/client */
@@ -4850,7 +4850,7 @@ export type RespondActivityTaskCanceledByIdResponse2 = unknown;
 export interface RespondActivityTaskCompletedRequest {
   namespace: string;
   /** The task token as received in `PollActivityTaskQueueResponse` */
-  taskToken?: string | Redacted.Redacted<string> | undefined;
+  taskToken?: Redacted.Redacted<string> | undefined;
   /** The result of successfully executing the activity */
   result?: Payloads | undefined;
   /** The identity of the worker/client */
@@ -4885,7 +4885,7 @@ export type RespondActivityTaskCompletedByIdResponse2 = unknown;
 export interface RespondActivityTaskFailedRequest {
   namespace: string;
   /** The task token as received in `PollActivityTaskQueueResponse` */
-  taskToken?: string | Redacted.Redacted<string> | undefined;
+  taskToken?: Redacted.Redacted<string> | undefined;
   /** Detailed failure information */
   failure?: Failure | undefined;
   /** The identity of the worker/client */
@@ -5783,7 +5783,7 @@ export interface UpdateNamespaceRequest {
   updateInfo?: UpdateNamespaceInfo | undefined;
   config?: NamespaceConfig | undefined;
   replicationConfig?: NamespaceReplicationConfig | undefined;
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   deleteBadBinary?: string | undefined;
   /** promote local namespace to global namespace. Ignored if namespace is already global namespace. */
   promoteNamespace?: boolean | undefined;

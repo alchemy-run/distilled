@@ -1030,7 +1030,7 @@ export type WebHookEventSubscriptionDestinationPropertiesInputMinimumTlsVersionA
 /** Information about the webhook destination properties for an event subscription. */
 export interface WebHookEventSubscriptionDestinationPropertiesInput {
   /** The URL that represents the endpoint of the destination of an event subscription. */
-  endpointUrl?: string | Redacted.Redacted<string> | undefined;
+  endpointUrl?: Redacted.Redacted<string> | undefined;
   /** Maximum number of events per batch. */
   maxEventsPerBatch?: number | undefined;
   /** Preferred batch size in Kilobytes. */

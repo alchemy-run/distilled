@@ -1802,7 +1802,7 @@ export type GoogleCloudDialogflowV2EnvironmentStateEnum =
   | "LOADING"
   | "RUNNING";
 export interface GoogleCloudDialogflowV2FulfillmentGenericWebService {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   username?: string | undefined;
   isCloudFunction?: boolean | undefined;
   requestHeaders?: StringMap | undefined;
@@ -2671,7 +2671,7 @@ export interface GoogleCloudDialogflowV2ToolServiceDirectoryConfig {
 }
 export interface GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig {
   secretVersionForToken?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfigServiceAgentAuthEnum =
   | "SERVICE_AGENT_AUTH_UNSPECIFIED"
@@ -2688,7 +2688,7 @@ export type GoogleCloudDialogflowV2ToolAuthenticationOAuthConfigOauthGrantTypeEn
   | "CLIENT_CREDENTIAL";
 export interface GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig {
   scopes?: StringList | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   tokenEndpoint?: string | undefined;
   secretVersionForClientSecret?: string | undefined;
   clientId?: string | undefined;
@@ -2708,7 +2708,7 @@ export interface GoogleCloudDialogflowV2ToolAuthenticationApiKeyConfig {
     | GoogleCloudDialogflowV2ToolAuthenticationApiKeyConfigRequestLocationEnum
     | (string & {})
     | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 export interface GoogleCloudDialogflowV2ToolAuthentication {
   bearerTokenConfig?: GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig | undefined;

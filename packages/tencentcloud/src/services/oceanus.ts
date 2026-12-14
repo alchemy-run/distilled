@@ -300,7 +300,7 @@ export interface CreateOceanusClusterRequest {
   ClusterName: string;
   RegionId: number;
   ZoneId: number;
-  LoginPassword: string | Redacted.Redacted<string>;
+  LoginPassword: Redacted.Redacted<string>;
   VpcDescriptions: VPCDescriptionList;
   DefaultCOSBucket: string;
   CU?: number | undefined;

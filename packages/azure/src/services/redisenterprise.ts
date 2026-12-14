@@ -712,7 +712,7 @@ export interface ExportDatabaseRequest {
   /** The name of the Redis Enterprise database. */
   databaseName: string;
   /** SAS URI for the target directory to export to */
-  sasUri: string | Redacted.Redacted<string>;
+  sasUri: Redacted.Redacted<string>;
 }
 export interface ExportDatabaseResponse {
   /** A link to the status monitor */

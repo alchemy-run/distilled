@@ -66,7 +66,7 @@ export interface ConfirmIpLoadbalancingTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmIpLoadbalancingTerminationResponse = string;
 export interface CreateIpLoadbalancingChangeContactRequest {

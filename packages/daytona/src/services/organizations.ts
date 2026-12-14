@@ -403,7 +403,7 @@ export interface OidcIdPConfig {
   /** OAuth Client ID */
   clientId: string;
   /** OAuth Client Secret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** OAuth scopes */
   scope?: string | undefined;
 }
@@ -941,7 +941,7 @@ export interface UpdateOidcIdPConfig {
   /** OAuth Client ID */
   clientId?: string | undefined;
   /** OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes */
   scope?: string | undefined;
 }

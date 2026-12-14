@@ -174,7 +174,7 @@ export interface AddOrUpdateBuildSourceSecretFileRequest {
   buildSourceId: string;
   /** The file name of the secret file */
   envVarKey: string;
-  content?: string | Redacted.Redacted<string> | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export interface SecretFile {
   name: string;
@@ -185,7 +185,7 @@ export interface AddOrUpdateSecretFileRequest {
   serviceId: string;
   /** The file name of the secret file */
   envVarKey: string;
-  content?: string | Redacted.Redacted<string> | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export type AddResourcesToEnvironmentRequestResourceIdsList = Array<string>;
 export interface AddResourcesToEnvironmentRequest {
@@ -444,7 +444,7 @@ export interface CreateBuildSourceRequestImage {
 export type CreateBuildSourceRequestServiceIdsList = Array<string>;
 export interface SchemaItemCase0 {
   key: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SchemaItemCase1 {
   key: string;
@@ -455,7 +455,7 @@ export type SchemaItem = SchemaItemCase0 | SchemaItemCase1;
 export type Schema6 = Array<SchemaItem>;
 export interface Items {
   name: string;
-  content: string | Redacted.Redacted<string>;
+  content: Redacted.Redacted<string>;
 }
 /** Secret files for the build source's build. Only valid for `git` sources. */
 export type CreateBuildSourceRequestSecretFilesList = Array<Items>;
@@ -824,7 +824,7 @@ export interface CreatePostgresRequest {
   databaseName?: string | undefined;
   databaseUser?: string | undefined;
   /** The Datadog API key for the Datadog agent to monitor the new database. */
-  datadogAPIKey?: string | Redacted.Redacted<string> | undefined;
+  datadogAPIKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region to use for monitoring the new database. Defaults to 'US1'. */
   datadogSite?: string | undefined;
   /** The name of the database as it will appear in the Render Dashboard */
@@ -1000,7 +1000,7 @@ export interface CreateRegistryCredentialRequest {
   registry: RegistryCredentialRegistry | (string & {});
   name: string;
   username: string;
-  authToken: string | Redacted.Redacted<string>;
+  authToken: Redacted.Redacted<string>;
   ownerId: string;
 }
 export interface RegistryCredential {
@@ -1138,7 +1138,7 @@ export interface CreateSandboxBuildRequestRegistryCredential {
   /** The username used to authenticate with the image registry. */
   username: string;
   /** The password used to authenticate with the image registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateSandboxBuildRequest {
   /** The ID of the sandbox group. */
@@ -1235,7 +1235,7 @@ export interface CreateSandboxGroupCredentialRequest {
   /** The destination hostname to match for credential injection. Must be a public DNS hostname. Render normalizes it to lowercase and matches it exactly. IP addresses, ports, wildcards, and local or internal hostnames are not supported. */
   domain: string;
   /** The secret value to store, up to 5 KiB (5120 UTF-8 bytes). */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Whether this credential is enabled for injection. Defaults to `true`. */
   enabled?: boolean | undefined;
   /** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. Omit or provide an empty list to match any method. */
@@ -6552,7 +6552,7 @@ export interface RecoverPostgresRequest {
   /** The point in time to restore the database to. See `/recovery-info` for restore availability */
   restoreTime?: string | undefined;
   /** Datadog API key to use for monitoring the new database. Defaults to the API key of the original database. Use an empty string to prevent copying of the API key to the new database. */
-  datadogApiKey?: string | Redacted.Redacted<string> | undefined;
+  datadogApiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region code to use for monitoring the new database. Defaults to the region code of the original database. Use an empty string to prevent copying of the region code to the new database. */
   datadogSite?: string | undefined;
   /** The plan to use for the new database. Defaults to the same plan as the original database. Cannot be a lower tier plan than the original database. */
@@ -6950,7 +6950,7 @@ export interface UpdateBuildSourceRequest {
   image?: UpdateBuildSourceRequestImage | undefined;
 }
 export interface EnvVarValue {
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface EnvVarGenerateValue {
   generateValue: boolean;
@@ -7031,7 +7031,7 @@ export interface UpdateEnvGroupEnvVarResponse {
 export interface UpdateEnvGroupSecretFileRequest {
   envGroupId: string;
   envVarKey: string;
-  content?: string | Redacted.Redacted<string> | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 /** List of serviceIds linked to the envGroup */
 export type UpdateEnvGroupSecretFileResponseServiceLinksList = Array<EnvGroupLink>;
@@ -7117,7 +7117,7 @@ export interface UpdateOwnerLogStreamRequest {
   /** The endpoint to stream logs to. */
   endpoint?: string | undefined;
   /** The optional token to authenticate the log stream. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Whether to send logs or drop them. */
   preview: UpdateOwnerLogStreamRequestPreview | (string & {});
 }
@@ -7132,7 +7132,7 @@ export type UpdatePostgresRequestIpAllowListList = Array<CidrBlockAndDescription
 export interface UpdatePostgresRequest {
   postgresId: string;
   /** Switch the default for future password changes to SCRAM. Runs immediate maintenance on the primary and its read replicas. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   plan?: Plan2 | (string & {}) | undefined;
   /** The number of gigabytes of disk space to allocate for the database */
@@ -7142,7 +7142,7 @@ export interface UpdatePostgresRequest {
   connectionPool?: string | undefined;
   enableHighAvailability?: boolean | undefined;
   /** The Datadog API key for the Datadog agent to monitor the database. Pass empty string to remove. Restarts Postgres on change. */
-  datadogAPIKey?: string | Redacted.Redacted<string> | undefined;
+  datadogAPIKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region to use for monitoring the new database. Defaults to 'US1'. */
   datadogSite?: string | undefined;
   ipAllowList?: UpdatePostgresRequestIpAllowListList | undefined;
@@ -7158,13 +7158,13 @@ export interface UpdateRegistryCredentialRequest {
   registry: RegistryCredentialRegistry | (string & {});
   name: string;
   username: string;
-  authToken: string | Redacted.Redacted<string>;
+  authToken: Redacted.Redacted<string>;
 }
 export interface UpdateResourceLogStreamRequest {
   /** The ID of the resource (server, cron job, postgres, or redis) to update log stream override information for */
   resourceId: string;
   endpoint?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   setting: Items3 | (string & {});
 }
 export interface UpdateResourceLogStreamResponse {
@@ -7190,7 +7190,7 @@ export interface UpdateSandboxGroupCredentialRequest {
   /** The ID of the credential. Must be unique within this sandbox group. */
   credentialId: string;
   /** The replacement secret value, up to 5 KiB (5120 UTF-8 bytes). Requires an admin. Omit to preserve the current value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The destination hostname to match for credential injection. Must be a public DNS hostname. Render normalizes it to lowercase and matches it exactly. IP addresses, ports, wildcards, and local or internal hostnames are not supported. Omit to preserve the current hostname. */
   domain?: string | undefined;
   /** Whether this credential is enabled for injection. Omit to preserve the current setting. */
@@ -7350,7 +7350,7 @@ export interface UpsertOwnerMetricsStreamRequest {
   /** The endpoint URL to stream metrics to */
   url?: string | undefined;
   /** Authentication token for the metrics stream */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface UpsertOwnerMetricsStreamResponse {
   /** The ID of the owner */

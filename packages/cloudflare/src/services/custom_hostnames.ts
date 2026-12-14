@@ -196,7 +196,7 @@ export interface CustomCertAndKey {
   /** If a custom uploaded certificate is used. */
   customCertificate: string;
   /** The key for a custom uploaded certificate. */
-  customKey: string | Redacted.Redacted<string>;
+  customKey: Redacted.Redacted<string>;
 }
 /** Array of custom certificate and key pairs (1 or 2 pairs allowed). */
 export type CustomCertBundle = Array<CustomCertAndKey>;
@@ -245,7 +245,7 @@ export interface TlsCertificatesAndHostnamesSslpost {
   /** The identifier for the Custom CSR that was used. */
   customCsrId?: string | undefined;
   /** The key for a custom uploaded certificate. */
-  customKey?: string | Redacted.Redacted<string> | undefined;
+  customKey?: Redacted.Redacted<string> | undefined;
   /** Domain control validation (DCV) method used for this hostname. */
   method?: TlsCertificatesAndHostnamesSslpostMethod | (string & {}) | undefined;
   /** SSL specific settings. */
@@ -702,7 +702,7 @@ export interface UpdateCertificatePackCertificateRequest {
   /** If a custom uploaded certificate is used. */
   customCertificate: string;
   /** The key for a custom uploaded certificate. */
-  customKey: string | Redacted.Redacted<string>;
+  customKey: Redacted.Redacted<string>;
 }
 export interface UpdateCertificatePackCertificateResponse {
   /** This is the time the hostname was created. */

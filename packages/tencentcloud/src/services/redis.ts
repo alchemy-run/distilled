@@ -116,7 +116,7 @@ export interface CleanUpInstanceResponse {
 }
 export interface ClearInstanceRequest {
   InstanceId: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EncryptPassword?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -156,7 +156,7 @@ export interface CloneInstancesRequest {
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
   InstanceName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AutoRenew?: number | undefined;
   VPort?: number | undefined;
   NodeSet?: RedisNodeInfoList | undefined;
@@ -220,7 +220,7 @@ export interface CreateExportTaskResponse {
 export interface CreateInstanceAccountRequest {
   InstanceId: string;
   AccountName: string;
-  AccountPassword: string | Redacted.Redacted<string>;
+  AccountPassword: Redacted.Redacted<string>;
   ReadonlyPolicy: StringList;
   Privilege: string;
   Remark?: string | undefined;
@@ -239,7 +239,7 @@ export interface CreateInstancesRequest {
   Period: number;
   BillingMode: number;
   ZoneId?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
   ProjectId?: number | undefined;
@@ -1794,7 +1794,7 @@ export interface InquiryPriceUpgradeInstanceResponse {
 }
 export interface KillMasterGroupRequest {
   InstanceId: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ShardIds?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1816,8 +1816,8 @@ export interface ManualBackupInstanceResponse {
 }
 export interface ModfiyInstancePasswordRequest {
   InstanceId: string;
-  OldPassword: string | Redacted.Redacted<string>;
-  Password: string | Redacted.Redacted<string>;
+  OldPassword: Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   EncryptPassword?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1903,7 +1903,7 @@ export interface ModifyInstanceResponse {
 export interface ModifyInstanceAccountRequest {
   InstanceId: string;
   AccountName: string;
-  AccountPassword?: string | Redacted.Redacted<string> | undefined;
+  AccountPassword?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   ReadonlyPolicy?: StringList | undefined;
   Privilege?: string | undefined;
@@ -1999,8 +1999,8 @@ export interface ModifyInstanceParamsResponse {
 }
 export interface ModifyInstancePasswordRequest {
   InstanceId: string;
-  OldPassword: string | Redacted.Redacted<string>;
-  Password: string | Redacted.Redacted<string>;
+  OldPassword: Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2192,7 +2192,7 @@ export interface RenewInstanceResponse {
 }
 export interface ResetPasswordRequest {
   InstanceId: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NoAuth?: boolean | undefined;
   EncryptPassword?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -2205,7 +2205,7 @@ export interface ResetPasswordResponse {
 export interface RestoreInstanceRequest {
   InstanceId: string;
   BackupId: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

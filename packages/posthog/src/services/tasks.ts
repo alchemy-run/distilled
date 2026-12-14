@@ -831,7 +831,7 @@ export interface ClaudeTaskRunCreateSchema {
   /** Enable fast mode for models that support it. */
   fast_mode?: boolean | null | undefined;
   /** Optional GitHub user token from PostHog Desktop for user-authored cloud pull requests. Prefer linking GitHub from Settings -> Linked accounts so the server can manage tokens; this field remains supported for callers that still manage their own tokens. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
   /** Initial permission mode for Claude runtimes. * `default` - default * `acceptEdits` - acceptEdits * `plan` - plan * `bypassPermissions` - bypassPermissions * `auto` - auto */
   initial_permission_mode?: InitialPermissionModeEnum | (string & {}) | undefined;
 }
@@ -898,7 +898,7 @@ export interface CodexTaskRunCreateSchema {
   /** Enable fast mode for models that support it. */
   fast_mode?: boolean | null | undefined;
   /** Optional GitHub user token from PostHog Desktop for user-authored cloud pull requests. Prefer linking GitHub from Settings -> Linked accounts so the server can manage tokens; this field remains supported for callers that still manage their own tokens. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
   /** Initial permission mode for Codex runtimes. * `plan` - plan * `auto` - auto * `read-only` - read-only * `full-access` - full-access */
   initial_permission_mode?:
     | CodexTaskRunCreateSchemaInitialPermissionModeEnum
@@ -929,7 +929,7 @@ export interface TaskRunResumeRequestSchema {
   /** Optional signal report identifier when this run was started from Inbox. */
   signal_report_id?: string | undefined;
   /** Optional GitHub user token from PostHog Desktop for user-authored cloud pull requests. Prefer linking GitHub from Settings -> Linked accounts so the server can manage tokens; this field remains supported for callers that still manage their own tokens. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
 }
 export type TaskRunCreateRequestSchema =
   | ClaudeTaskRunCreateSchema

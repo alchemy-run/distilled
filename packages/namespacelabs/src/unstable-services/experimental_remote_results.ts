@@ -4,7 +4,6 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Duration from "effect/Duration";
-import type * as Redacted from "effect/Redacted";
 import { NamespaceLabsServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
@@ -371,7 +370,7 @@ export interface FetchResultResponse {
 }
 export interface FinalizeUploadResultRequest {
   /** The opaque token from PrepareUploadResultResponse containing all state needed to finalize the upload. */
-  finalizeToken?: string | Redacted.Redacted<string> | undefined;
+  finalizeToken?: string | undefined;
 }
 export interface FinalizeUploadResultResponse {
   /** The unique identifier for the newly created result. */
@@ -529,7 +528,7 @@ export interface SnapshotUpload {
 export type SnapshotUploadList = Array<SnapshotUpload>;
 export interface PrepareUploadResultResponse {
   /** An opaque token containing all state needed to finalize the upload. Pass this to FinalizeUploadResult after uploading all files. */
-  finalizeToken: Redacted.Redacted<string>;
+  finalizeToken: string;
   /** Upload target for the command output, if requested. */
   commandOutput?: CommandOutputUpload | undefined;
   /** Upload targets for each snapshot, in the same order as the request. */

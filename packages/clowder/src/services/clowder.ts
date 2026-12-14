@@ -164,7 +164,7 @@ export interface CreateResourceRequestGit {
 }
 /** Every Variable of the resource. Values interpolate like Compose at deploy: `${NAME}` reads another Variable and `$$` is a literal `$`. */
 export type CreateResourceRequestVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateResourceRequest {
   projectId: string;
@@ -220,18 +220,18 @@ export interface CreateS3ConnectionRequestConnectionCase0 {
   region: string;
   forcePathStyle: boolean;
   accessKey?: string | undefined;
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateS3ConnectionRequestConnectionCase1 {
   provider: unknown;
   endpoint: string;
   accessKey?: string | undefined;
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateS3ConnectionRequestConnectionCase2 {
   provider: unknown;
   accountId: string;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
 }
 export type CreateS3ConnectionRequestConnection =
   | CreateS3ConnectionRequestConnectionCase0
@@ -545,7 +545,7 @@ export interface UpdateProjectResponse {
 export type UpdateResourceRequestGit = CreateResourceRequestGit;
 /** Every Variable of the resource. Values interpolate like Compose at deploy: `${NAME}` reads another Variable and `$$` is a literal `$`. */
 export type UpdateResourceRequestVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface UpdateResourceRequest {
   resourceId: string;

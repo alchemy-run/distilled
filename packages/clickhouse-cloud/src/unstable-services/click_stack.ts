@@ -3654,7 +3654,7 @@ export interface CreateClickStackWebhookRequest {
   /** Webhook service type. */
   service: CreateClickStackWebhookRequestService | (string & {});
   /** Webhook destination URL. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** Webhook description, shown in the UI. */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
@@ -4169,7 +4169,7 @@ export interface UpdateClickStackWebhookRequest {
   /** Webhook service type. */
   service: UpdateClickStackWebhookRequestService | (string & {});
   /** Webhook destination URL. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** Webhook description, shown in the UI. */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
@@ -4246,7 +4246,7 @@ export interface ValidateClickStackWebhookRequest {
   /** Webhook service type. */
   service: ValidateClickStackWebhookRequestService | (string & {});
   /** Webhook destination URL. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** Webhook description, shown in the UI. */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */

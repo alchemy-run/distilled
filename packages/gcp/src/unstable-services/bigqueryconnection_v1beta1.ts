@@ -121,7 +121,7 @@ export interface CloudSqlCredential {
   /** The username for the credential. */
   username?: string | undefined;
   /** The password for the credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type CloudSqlPropertiesTypeEnum = "DATABASE_TYPE_UNSPECIFIED" | "POSTGRES" | "MYSQL";
 /** Connection properties specific to the Cloud SQL. */

@@ -791,9 +791,9 @@ export interface UpdateServicePasswordRequest {
   /** ID of the service to update password. */
   serviceId: string;
   /** Optional password hash. Used to avoid password transmission over network. If not provided a new password is generated and is provided in the response. Otherwise this hash is used. Algorithm: echo -n "yourpassword" | sha256sum | tr -d '-' | xxd -r -p | base64 */
-  newPasswordHash?: string | Redacted.Redacted<string> | undefined;
+  newPasswordHash?: Redacted.Redacted<string> | undefined;
   /** Optional double SHA1 password hash for MySQL protocol. If newPasswordHash is not provided this key will be ignored and the generated password will be used. Algorithm: echo -n "yourpassword" | sha1sum | tr -d '-' | xxd -r -p | sha1sum | tr -d '-' */
-  newDoubleSha1Hash?: string | Redacted.Redacted<string> | undefined;
+  newDoubleSha1Hash?: Redacted.Redacted<string> | undefined;
 }
 export interface ServicePasswordPatchResponse {
   /** New service password. Provided only if there was no 'newPasswordHash' in the request */

@@ -196,7 +196,7 @@ export interface PeriodicExportConfig {
 /** Looker instance OAuth login settings. */
 export interface OAuthConfig {
   /** Input only. Client secret from an external OAuth application. This is an input-only field, and thus will not be set in any responses. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Input only. Client ID from an external OAuth application. This is an input-only field, and thus will not be set in any responses. */
   clientId?: string | undefined;
   /** Optional. Whether to use the shared OAuth client. Instances specifying this field do not need to provide client_id and client_secret. */

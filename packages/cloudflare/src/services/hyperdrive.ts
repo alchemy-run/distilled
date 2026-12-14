@@ -206,7 +206,7 @@ export interface HyperdriveOriginFullPublicDatabase {
   /** Set the name of your origin database. */
   database: string;
   /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Specifies the URL scheme used to connect to your origin database. */
   scheme: HyperdriveScheme | (string & {});
   /** Set the user of your origin database. */
@@ -220,7 +220,7 @@ export interface HyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunn
   /** Set the name of your origin database. */
   database: string;
   /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Specifies the URL scheme used to connect to your origin database. */
   scheme: HyperdriveScheme | (string & {});
   /** Set the user of your origin database. */
@@ -228,7 +228,7 @@ export interface HyperdriveOriginFullAccessProtectedDatabaseBehindCloudflareTunn
   /** Defines the Client ID of the Access token to use when connecting to the origin database. */
   accessClientId: string;
   /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
+  accessClientSecret: Redacted.Redacted<string>;
   /** Defines the host (hostname or IP) of your origin database. */
   host: string;
 }
@@ -236,7 +236,7 @@ export interface HyperdriveOriginFullDatabaseReachableThroughAWorkersVPC2 {
   /** Set the name of your origin database. */
   database: string;
   /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Specifies the URL scheme used to connect to your origin database. */
   scheme: HyperdriveScheme | (string & {});
   /** Set the user of your origin database. */
@@ -372,7 +372,7 @@ export interface HyperdriveDatabase {
   /** Set the name of your origin database. */
   database?: string | undefined;
   /** Set the password needed to access your origin database. The API never returns this write-only value. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Specifies the URL scheme used to connect to your origin database. */
   scheme?: HyperdriveScheme | (string & {}) | undefined;
   /** Set the user of your origin database. */
@@ -388,7 +388,7 @@ export interface OverAccessOrigin {
   /** Defines the Client ID of the Access token to use when connecting to the origin database. */
   accessClientId: string;
   /** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value. */
-  accessClientSecret: string | Redacted.Redacted<string>;
+  accessClientSecret: Redacted.Redacted<string>;
   /** Defines the host (hostname or IP) of your origin database. */
   host: string;
 }

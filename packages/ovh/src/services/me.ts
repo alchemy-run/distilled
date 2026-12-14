@@ -53,13 +53,13 @@ export interface MeAgreementsContractAgreement {
 export interface AcceptMeTaskContactChangeRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface AcceptMeTaskContactChangeResponse {}
 export interface AcceptMeTaskEmailChangeRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface AcceptMeTaskEmailChangeResponse {}
 export interface ApplyMeSlaRequest {
@@ -1380,7 +1380,7 @@ export interface CreateMeIdentityUserRequest {
   /** User's login */
   login: string;
   /** User's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Type of user to create */
   type?: AuthUserTypeEnum | (string & {}) | undefined;
 }
@@ -1728,7 +1728,7 @@ export interface MeTagTag {
 export interface CreateMeTaskContactChangeRefuseRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateMeTaskContactChangeRefuseResponse {}
 export interface CreateMeTaskDnsAccelerateRequest {
@@ -1754,7 +1754,7 @@ export interface CreateMeTaskDomainRelaunchResponse {}
 export interface CreateMeTaskEmailChangeRefuseRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateMeTaskEmailChangeRefuseResponse {}
 /** Phone protocol */
@@ -2019,21 +2019,21 @@ export interface DeleteMeTelephonyDefaultIpRestrictionRequest {
 export interface DeleteMeTelephonyDefaultIpRestrictionResponse {}
 export interface DisableMeAccessRestrictionBackupCodeRequest {
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface DisableMeAccessRestrictionBackupCodeResponse {}
 export interface DisableMeAccessRestrictionSmsRequest {
   /** The Id of the restriction */
   id: number;
   /** SMS code send by a cellphone */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface DisableMeAccessRestrictionSmsResponse {}
 export interface DisableMeAccessRestrictionTotpRequest {
   /** The Id of the restriction */
   id: number;
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface DisableMeAccessRestrictionTotpResponse {}
 export interface DisableMeAccessRestrictionU2fRequest {
@@ -2102,21 +2102,21 @@ export interface EditAccountDetailsRequest {
 export interface EditAccountDetailsResponse {}
 export interface EnableMeAccessRestrictionBackupCodeRequest {
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface EnableMeAccessRestrictionBackupCodeResponse {}
 export interface EnableMeAccessRestrictionSmsRequest {
   /** The Id of the restriction */
   id: number;
   /** SMS code send by a cellphone */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface EnableMeAccessRestrictionSmsResponse {}
 export interface EnableMeAccessRestrictionTotpRequest {
   /** The Id of the restriction */
   id: number;
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface EnableMeAccessRestrictionTotpResponse {}
 export interface EnableMeAccessRestrictionU2fRequest {
@@ -6238,7 +6238,7 @@ export interface SubscribeMeMailingListRequest {
 export interface SubscribeMeMailingListResponse {}
 export interface ValidateMeAccessRestrictionBackupCodeRequest {
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 /** Describe SOTP validation status */
 export interface NichandleAccessRestrictionSOTPValidate {
@@ -6248,14 +6248,14 @@ export interface ValidateMeAccessRestrictionSmsRequest {
   /** The Id of the restriction */
   id: number;
   /** SMS code send to a cellphone */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface ValidateMeAccessRestrictionSmsResponse {}
 export interface ValidateMeAccessRestrictionTotpRequest {
   /** The Id of the restriction */
   id: number;
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface ValidateMeAccessRestrictionTotpResponse {}
 export interface ValidateMeAccessRestrictionU2fRequest {

@@ -80,9 +80,9 @@ const azureSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (passwords, connection strings, access keys): the
-  // schema member carries T.SensitiveValue; the protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // Sensitive strings (passwords, connection strings, access keys): the schema
+  // member carries T.SensitiveValue; the protocol wraps decoded values in
+  // Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
     // A list query member sent as one comma-separated value (`collectionFormat: csv`).
@@ -97,10 +97,6 @@ const azureSpec: SdkSpec = {
     // manual-specs: a struct sent and read as one JSON header (`BrokerProperties`).
     [JSON_HEADER_TRAIT]: "T.JsonHeader",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions are ARM's polymorphic hierarchies (a base with
   // `discriminator` + `x-ms-discriminator-value` subtypes), which the shared

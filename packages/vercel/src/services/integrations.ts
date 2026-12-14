@@ -3863,7 +3863,7 @@ export type GitNamespacesResponseBodyList = Array<GitNamespacesResponseBodyItem>
 export type GitNamespacesResponse = GitNamespacesResponseBodyList;
 export interface ResolveConfigurationRequest {
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface ResolveConfigurationResponse {
   installationId: string;

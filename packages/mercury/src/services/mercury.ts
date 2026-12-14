@@ -4877,7 +4877,7 @@ export interface ObtainAccessTokenRequest {
   /** The redirect URI that was used in the authorization request. Required when grant_type is \`authorization_code\`. */
   redirect_uri: string;
   /** The refresh token from the last grant if the \`offline_access\` scope was included. Use together with \`grant_type=refresh_token\`. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** A space-separated list of the scopes requested for the access token. Required when grant_type is \`refresh_token\`. Must be a subset of the scopes granted during the original authorization. */
   scope: string;
 }

@@ -92,7 +92,7 @@ export interface AIGWRedisConfig {
   Host?: string | undefined;
   Port?: number | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RedisConfigId?: string | undefined;
   Type?: string | undefined;
 }
@@ -106,7 +106,7 @@ export interface AIGWExactCacheConfig {
 }
 export interface AIGWVDBConfig {
   Host?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Database?: string | undefined;
   Account?: string | undefined;
   Type?: string | undefined;
@@ -117,7 +117,7 @@ export interface AIGWESConfig {
   Host: string;
   Port: number;
   Username: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   ModelId: string;
   ESConfigId?: string | undefined;
   ESConfigName?: string | undefined;
@@ -156,7 +156,7 @@ export interface BindCloudNativeAPIGatewaySecretKeyRequest {
   GatewayId: string;
   ResourceType: string;
   ResourceIds: StringList;
-  SecretKeyId: string | Redacted.Redacted<string>;
+  SecretKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -268,7 +268,7 @@ export interface CustomGuardrailScopeInput {
 export interface CustomGuardrailAuthConfigInput {
   AuthType: string;
   HeaderName?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CustomGuardrailBehaviorConfigInput {
   Direction: string;
@@ -366,8 +366,8 @@ export interface CreateCloudNativeAPIGatewayAIQuotaResponse {
 }
 export interface CNAPIGwAIServiceSourceAuth {
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CNAPIGwAIServiceSourceInfo {
   InstanceId?: string | undefined;
@@ -843,29 +843,29 @@ export interface AIGWJWTCredentialConfig {
   Algorithm: string;
   Key: string;
   RSAPublicKey?: string | undefined;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
 }
 export interface AIGWOAuthCredentialConfig {
   ClientId: string;
-  ClientSecret: string | Redacted.Redacted<string>;
+  ClientSecret: Redacted.Redacted<string>;
   RedirectURIs?: string | undefined;
 }
 export interface AIGWOIDCCredentialConfig {
   ClientId: string;
-  ClientSecret: string | Redacted.Redacted<string>;
+  ClientSecret: Redacted.Redacted<string>;
   IssuerURL: string;
   ConsumerClaimValue?: string | undefined;
 }
 export interface AIGWAKSKCredentialConfig {
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
-  SecretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
+  SecretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AIGWCAMCredentialConfig {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AIGWBearerTokenCredentialConfig {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface AIGWCustomHeaderCredentialConfig {
   HeaderName?: string | undefined;
@@ -876,7 +876,7 @@ export interface AIGWQueryParamCredentialConfig {
   ParamValue?: string | undefined;
 }
 export interface AIGWBasicCredentialConfig {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Username?: string | undefined;
 }
 export interface CreateCloudNativeAPIGatewaySecretKeyRequest {
@@ -892,7 +892,7 @@ export interface CreateCloudNativeAPIGatewaySecretKeyRequest {
   OAuthCredentialConfig?: AIGWOAuthCredentialConfig | undefined;
   OIDCCredentialConfig?: AIGWOIDCCredentialConfig | undefined;
   Provider?: string | undefined;
-  SecretValue?: string | Redacted.Redacted<string> | undefined;
+  SecretValue?: Redacted.Redacted<string> | undefined;
   AKSKCredentialConfig?: AIGWAKSKCredentialConfig | undefined;
   CAMCredentialConfig?: AIGWCAMCredentialConfig | undefined;
   BearerTokenCredentialConfig?: AIGWBearerTokenCredentialConfig | undefined;
@@ -1056,7 +1056,7 @@ export interface DeleteCloudNativeAPIGatewayMCPToolVersionResponse {
 }
 export interface DeleteCloudNativeAPIGatewaySecretKeyRequest {
   GatewayId: string;
-  SecretKeyId: string | Redacted.Redacted<string>;
+  SecretKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1728,7 +1728,7 @@ export interface DescribeCloudNativeAPIGatewayLLMModelAPIsRequest {
   ConsumerGroupId?: string | undefined;
   UseToBind?: boolean | undefined;
   ConsumerId?: string | undefined;
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1812,7 +1812,7 @@ export interface DescribeCloudNativeAPIGatewayLLMModelServicesRequest {
   Offset?: number | undefined;
   Filters?: FilterList | undefined;
   ModelAPIId?: string | undefined;
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   Keyword?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2062,7 +2062,7 @@ export interface AIGWOIDCAuthPluginConfig {
   IntrospectionEndpointAuthMethod?: string | undefined;
   IssuerURL?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface AIGWMCPServerAuthResult {
   AuthType?: string | undefined;
@@ -2078,7 +2078,7 @@ export interface DescribeCloudNativeAPIGatewayMCPServerListRequest {
   GatewayId: string;
   Limit: number;
   Offset: number;
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2273,7 +2273,7 @@ export interface DescribeCloudNativeAPIGatewayMCPToolVersionListResponse {
 }
 export interface DescribeCloudNativeAPIGatewaySecretKeyRequest {
   GatewayId: string;
-  SecretKeyId: string | Redacted.Redacted<string>;
+  SecretKeyId: Redacted.Redacted<string>;
   IncludeCreationInfo?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2359,7 +2359,7 @@ export interface DescribeCloudNativeAPIGatewaySecretKeyListResponse {
 }
 export interface DescribeCloudNativeAPIGatewaySecretKeyValueRequest {
   GatewayId: string;
-  SecretKeyId: string | Redacted.Redacted<string>;
+  SecretKeyId: Redacted.Redacted<string>;
   SecretValueType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2504,7 +2504,7 @@ export interface CustomGuardrailServiceConfigPatch {
 export interface CustomGuardrailAuthConfigPatch {
   AuthType?: string | undefined;
   HeaderName?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ClearApiKey?: boolean | undefined;
 }
 export type CustomGuardrailFieldMappingPatch = CustomGuardrailFieldMapping;
@@ -2824,7 +2824,7 @@ export interface ModifyCloudNativeAPIGatewayMCPToolStatusResponse {
 export interface ModifyCloudNativeAPIGatewaySecretKeyRequest {
   GatewayId: string;
   Name: string;
-  SecretKeyId: string | Redacted.Redacted<string>;
+  SecretKeyId: Redacted.Redacted<string>;
   Description?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2869,7 +2869,7 @@ export interface UnbindCloudNativeAPIGatewaySecretKeyRequest {
   GatewayId: string;
   ResourceType: string;
   ResourceIds: StringList;
-  SecretKeyId: string | Redacted.Redacted<string>;
+  SecretKeyId: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

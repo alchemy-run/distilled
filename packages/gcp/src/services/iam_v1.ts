@@ -276,7 +276,7 @@ export interface GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue {
   /** Output only. A thumbprint to represent the current client secret value. */
   thumbprint?: string | undefined;
   /** Optional. Input only. The plain text of the client secret value. For security reasons, this field is only used for input and will never be populated in any response. */
-  plainText?: string | Redacted.Redacted<string> | undefined;
+  plainText?: Redacted.Redacted<string> | undefined;
 }
 /** Representation of a client secret configured for the OIDC provider. */
 export interface GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret {
@@ -477,7 +477,7 @@ export type WorkforcePoolProviderScimTokenStateEnum = "STATE_UNSPECIFIED" | "ACT
 /** Gemini Enterprise and Looker only. Represents a token for the WorkforcePoolProviderScimTenant. Used for authenticating SCIM provisioning requests. */
 export interface WorkforcePoolProviderScimToken {
   /** Output only. Gemini Enterprise and Looker only. The token string. Provide this to the IdP for authentication. Will be set only during creation. */
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` */
   name?: string | undefined;
   /** Output only. Gemini Enterprise and Looker only. The state of the token. */
@@ -574,7 +574,7 @@ export interface OauthClientCredential {
   /** Optional. Whether the OauthClientCredential is disabled. You cannot use a disabled OauthClientCredential. */
   disabled?: boolean | undefined;
   /** Output only. The system-generated OAuth client secret. The client secret must be stored securely. If the client secret is leaked, you must delete and re-create the client credential. To learn more, see [OAuth client and credential security risks and mitigations](https://cloud.google.com/iam/docs/workforce-oauth-app#security) */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` */
   name?: string | undefined;
   /** Optional. A user-specified display name of the OauthClientCredential. Cannot exceed 32 characters. */

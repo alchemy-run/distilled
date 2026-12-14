@@ -770,7 +770,7 @@ export interface BulkDeleteRoutesResponse {
 /** A PSK entry for a specific IPsec tunnel. */
 export interface IpsecTunnelPskEntryInput {
   /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk: string | Redacted.Redacted<string>;
+  psk: Redacted.Redacted<string>;
 }
 /** List of tunnel ID and PSK pairs. */
 export type BulkSetIpsecTunnelPskRequestPsks = Array<IpsecTunnelPskEntryInput>;
@@ -1514,7 +1514,7 @@ export interface CreateIpsecTunnelRequest {
   /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
   name: string;
   /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk?: string | Redacted.Redacted<string> | undefined;
+  psk?: Redacted.Redacted<string> | undefined;
   /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
   replayProtection?: boolean | undefined;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
@@ -3946,7 +3946,7 @@ export interface UpdateIpsecTunnelRequest {
   /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
   name: string;
   /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk?: string | Redacted.Redacted<string> | undefined;
+  psk?: Redacted.Redacted<string> | undefined;
   /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
   replayProtection?: boolean | undefined;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */

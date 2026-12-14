@@ -101,7 +101,7 @@ export interface CreateBigQueryCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
@@ -164,7 +164,7 @@ export interface CreateCassandraCatalogRequestApacheCassandraConnection {
   /** Cassandra username */
   username: string;
   /** Cassandra password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -189,7 +189,7 @@ export interface CreateCassandraCatalogRequestAstraDBConnection {
   /** AstraDB region */
   region: string;
   /** AstraDB token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Create a new Cassandra catalog, with options to also allow configuring AstraDB connectivity */
 export type CreateCassandraCatalogRequest =
@@ -281,7 +281,7 @@ export interface CreateGcsCatalogRequestGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: CreateGcsCatalogRequestGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -308,7 +308,7 @@ export interface CreateGcsCatalogRequestGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: CreateGcsCatalogRequestGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -428,7 +428,7 @@ export interface CreateMongoDBCatalogRequestDirectMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -459,7 +459,7 @@ export interface CreateMongoDBCatalogRequestSshTunnelMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -492,7 +492,7 @@ export interface CreateMongoDBCatalogRequestPrivateLinkMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -654,7 +654,7 @@ export interface CreateMySQLCatalogRequestDirectMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** MySQL host */
   host: string;
 }
@@ -677,7 +677,7 @@ export interface CreateMySQLCatalogRequestSshTunnelMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId: string;
   /** MySQL host */
@@ -702,7 +702,7 @@ export interface CreateMySQLCatalogRequestPrivateLinkMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** PrivateLink Identifier */
   privateLinkId: string;
 }
@@ -838,7 +838,7 @@ export interface CreateOpenSearchCatalogRequestOpenSearchBasicAuth {
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -863,7 +863,7 @@ export interface CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuth {
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -1027,7 +1027,7 @@ export interface CreatePostgresqlCatalogRequest {
   /** PostgreSQL database username */
   username: string;
   /** PostgreSQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -1093,7 +1093,7 @@ export interface CreateRedshiftCatalogRequestBasic {
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateRedshiftCatalogRequestAccessKeyAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -1118,7 +1118,7 @@ export interface CreateRedshiftCatalogRequestAccessKey {
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -1274,7 +1274,7 @@ export interface CreateS3CatalogRequestGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestGalaxyMetastoreMetastoreType;
@@ -1305,7 +1305,7 @@ export interface CreateS3CatalogRequestGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestGlueMetastoreMetastoreType;
@@ -1326,7 +1326,7 @@ export interface CreateS3CatalogRequestGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -1344,7 +1344,7 @@ export interface CreateS3CatalogRequestHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestHiveMetastoreMetastoreType;
@@ -1519,11 +1519,11 @@ export interface CreateSnowflakeCatalogRequest {
   /** Snowflake username */
   username: string;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -1590,7 +1590,7 @@ export interface CreateSqlServerCatalogRequest {
   /** SQL Server database username */
   username: string;
   /** SQL Server database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
@@ -1930,7 +1930,7 @@ export interface UpdateBigQueryCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
@@ -1959,7 +1959,7 @@ export interface CassandraCatalogPatchApacheCassandraConnection {
   /** Cassandra username */
   username?: string | undefined;
   /** Cassandra password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -1984,7 +1984,7 @@ export interface CassandraCatalogPatchAstraDBConnection {
   /** AstraDB region */
   region?: string | undefined;
   /** AstraDB token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** A catalog connecting to Cassandra, with options for integration with AstraDB */
 export type CassandraCatalogPatch =
@@ -2008,7 +2008,7 @@ export interface GcsCatalogPatchGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   metastoreType: GcsCatalogPatchGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -2035,7 +2035,7 @@ export interface GcsCatalogPatchGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   metastoreType: GcsCatalogPatchGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -2081,7 +2081,7 @@ export interface MongoDBCatalogPatchDirectMongoDBConnection {
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2112,7 +2112,7 @@ export interface MongoDBCatalogPatchSshTunnelMongoDBConnection {
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2145,7 +2145,7 @@ export interface MongoDBCatalogPatchPrivateLinkMongoDBConnection {
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2185,7 +2185,7 @@ export interface MySQLCatalogPatchDirectMySQLConnection {
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** MySQL host */
   host?: string | undefined;
 }
@@ -2208,7 +2208,7 @@ export interface MySQLCatalogPatchSshTunnelMySQLConnection {
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** MySQL host */
@@ -2233,7 +2233,7 @@ export interface MySQLCatalogPatchPrivateLinkMySQLConnection {
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** PrivateLink Identifier */
   privateLinkId?: string | undefined;
 }
@@ -2271,7 +2271,7 @@ export interface OpenSearchCatalogPatchOpenSearchBasicAuth {
   /** Username */
   username?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type OpenSearchCatalogPatchOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -2296,7 +2296,7 @@ export interface OpenSearchCatalogPatchOpenSearchAccessKeyAuth {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS region */
   region?: string | undefined;
 }
@@ -2358,7 +2358,7 @@ export interface UpdatePostgresqlCatalogRequest {
   /** PostgreSQL database username */
   username?: string | undefined;
   /** PostgreSQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -2387,7 +2387,7 @@ export interface RedshiftCatalogPatchBasic {
   /** Username */
   username?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type RedshiftCatalogPatchAccessKeyAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -2412,7 +2412,7 @@ export interface RedshiftCatalogPatchAccessKey {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS region */
   region?: string | undefined;
 }
@@ -2466,7 +2466,7 @@ export interface S3CatalogPatchGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchGalaxyMetastoreMetastoreType;
@@ -2497,7 +2497,7 @@ export interface S3CatalogPatchGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchGlueMetastoreMetastoreType;
@@ -2518,7 +2518,7 @@ export interface S3CatalogPatchGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -2536,7 +2536,7 @@ export interface S3CatalogPatchHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchHiveMetastoreMetastoreType;
@@ -2586,11 +2586,11 @@ export interface UpdateSnowflakeCatalogRequest {
   /** Snowflake username */
   username?: string | undefined;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -2620,7 +2620,7 @@ export interface UpdateSqlServerCatalogRequest {
   /** SQL Server database username */
   username?: string | undefined;
   /** SQL Server database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */

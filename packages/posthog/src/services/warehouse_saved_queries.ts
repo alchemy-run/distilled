@@ -730,7 +730,7 @@ export interface WarehouseSavedQueriesRenameCreateRequest {
   /** The model's new name. */
   name: string;
   /** The plan_token of the rename plan you reviewed for this name. The rename is refused with a 409 when the models that read this model changed after that plan was made. */
-  plan_token: string | Redacted.Redacted<string>;
+  plan_token: Redacted.Redacted<string>;
 }
 export interface WarehouseSavedQueriesRenamePlanCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

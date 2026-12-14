@@ -182,9 +182,12 @@ describe("ok:true responses", () => {
   });
 
   test("sensitive output members are wrapped in Redacted", async () => {
-    const result = await succeed(v2Exchange({ client_id: "cid", client_secret: "s" }), {
-      body: ok(exchanged),
-    });
+    const result = await succeed(
+      v2Exchange({ client_id: "cid", client_secret: Redacted.make("s") }),
+      {
+        body: ok(exchanged),
+      },
+    );
     expect(Redacted.isRedacted(result.access_token)).toBe(true);
     expect(Redacted.value(result.access_token as Redacted.Redacted<string>)).toBe("xoxe.xoxb-new");
     expect(Redacted.value(result.refresh_token as Redacted.Redacted<string>)).toBe(
@@ -206,7 +209,7 @@ describe("ok:true responses", () => {
     expect([...(strictResult as Uint8Array)]).toEqual([...bytes]);
   });
 
-  const exchange = v2Exchange({ client_id: "cid", client_secret: "s" });
+  const exchange = v2Exchange({ client_id: "cid", client_secret: Redacted.make("s") });
 
   test("a body cut off mid-secret fails in both modes without exposing it", async () => {
     for (const mode of [ResponseValidation.lenient, ResponseValidation.strict]) {

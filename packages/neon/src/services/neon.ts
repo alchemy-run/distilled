@@ -2920,7 +2920,7 @@ export interface StandardEmailServer {
   /** Username for authenticating with the SMTP server. */
   username?: string | undefined;
   /** Password for authenticating with the SMTP server. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Email address used as the From address on outgoing auth emails. */
   sender_email?: string | undefined;
   /** Display name shown as the sender in outgoing emails. */

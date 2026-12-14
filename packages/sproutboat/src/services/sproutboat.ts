@@ -1239,9 +1239,7 @@ export interface PatchRoutesResponse {
   hosts: PatchRoutesResponseHostsList;
 }
 /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
-export type PatchSecretsRequestSetMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type PatchSecretsRequestSetMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export type PatchSecretsRequestDeleteList = Array<string>;
 export interface PatchSecretsRequest {
   /** The app's name, unique within the team. 3 to 51 characters (or 1), lowercase letters, digits and dashes, not starting or ending with a dash. */
@@ -1271,11 +1269,9 @@ export interface PutAppRequestModule {
   sha256: string;
 }
 /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
-export type PutAppRequestSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type PutAppRequestSecretsMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
-export type SecretsPatchSetMap = { [key: string]: string | Redacted.Redacted<string> | undefined };
+export type SecretsPatchSetMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export type SecretsPatchDeleteList = Array<string>;
 export interface SecretsPatch {
   /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
@@ -1388,7 +1384,7 @@ export interface PutSecretRequest {
   project: string;
   name: string;
   /** The secret's value. Never returned by any route; keep it out of logs. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface PutSourceRequest {
   /** Lowercase hex SHA-256 of the exact bytes of the body. */

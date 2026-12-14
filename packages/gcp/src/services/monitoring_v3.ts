@@ -902,7 +902,7 @@ export interface BasicAuthentication {
   /** The username to use when authenticating with the HTTP server. */
   username?: string | undefined;
   /** The password to use when authenticating with the HTTP server. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Information involved in sending ICMP pings alongside public HTTP/TCP checks. For HTTP, the pings are performed for each part of the redirect chain. */
 export interface PingConfig {

@@ -876,7 +876,7 @@ export interface ServicePrincipalProfile {
   /** The client ID used for the cluster. */
   clientId?: string | undefined;
   /** The client secret used for the cluster. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** PlatformWorkloadIdentity stores information representing a single workload identity. */
 export interface PlatformWorkloadIdentity {
@@ -1764,7 +1764,7 @@ export type OpenShiftClustersCreateOrUpdateRequestTagsMap = { [key: string]: str
 /** ClusterProfile represents a cluster profile. */
 export interface ClusterProfileInput {
   /** The pull secret for the cluster. */
-  pullSecret?: string | Redacted.Redacted<string> | undefined;
+  pullSecret?: Redacted.Redacted<string> | undefined;
   /** The domain for the cluster. */
   domain?: string | undefined;
   /** The version of the cluster. */

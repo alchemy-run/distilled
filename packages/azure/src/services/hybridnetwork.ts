@@ -400,7 +400,7 @@ export interface ConfigurationValueWithSecretsInput {
   /** The value which indicates if configuration values are secrets */
   configurationType: ConfigurationValueWithSecretsInputConfigurationType;
   /** Name and value pairs that define the configuration value secrets. It can be a well formed escaped JSON string. */
-  secretConfigurationValue?: string | Redacted.Redacted<string> | undefined;
+  secretConfigurationValue?: Redacted.Redacted<string> | undefined;
 }
 /** The azure resource reference which is used for deployment. */
 export type ConfigurationValueWithoutSecretsInputConfigurationGroupSchemaResourceReference =
@@ -3128,7 +3128,7 @@ export interface NetworkFunctionValueWithSecretsInput {
   /** The role configuration override values from the user. */
   roleOverrideValues?: NetworkFunctionValueWithSecretsInputRoleOverrideValuesList | undefined;
   /** The JSON-serialized secret deployment values from the user. This contains secrets like passwords,keys etc */
-  secretDeploymentValues?: string | Redacted.Redacted<string> | undefined;
+  secretDeploymentValues?: Redacted.Redacted<string> | undefined;
 }
 /** The azure resource reference which is used for deployment. */
 export type NetworkFunctionValueWithoutSecretsInputNetworkFunctionDefinitionVersionResourceReference =

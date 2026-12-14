@@ -215,7 +215,7 @@ export interface CreateDataSourceResponse {
 export interface ImageSecret {
   KeyId?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   SecretId?: string | null | undefined;
 }
 export interface ImageInfo {
@@ -297,7 +297,7 @@ export interface ModelServiceAPIInfo {
   ServiceVersion?: string | undefined;
   URLPrefix?: string | undefined;
   PathSuffix?: string | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizationHTTPHeader {
   Key?: string | undefined;
@@ -1542,7 +1542,7 @@ export interface DeleteModelServiceResponse {
 export interface DeleteModelServiceAuthTokenRequest {
   ServiceGroupId: string;
   TiProjectId?: string | undefined;
-  AuthTokenValue?: string | Redacted.Redacted<string> | undefined;
+  AuthTokenValue?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

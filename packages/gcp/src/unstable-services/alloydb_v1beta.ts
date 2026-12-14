@@ -295,7 +295,7 @@ export interface BackupDrInfo {
 /** The username/password for a database user. Used for specifying initial users at cluster creation time. */
 export interface UserPassword {
   /** The initial password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The database username. */
   user?: string | undefined;
 }
@@ -1109,7 +1109,7 @@ export interface User {
   /** Optional. Type of this user. */
   userType?: UserUserTypeEnum | (string & {}) | undefined;
   /** Input only. Password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Output only. Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}. */
   name?: string | undefined;
 }

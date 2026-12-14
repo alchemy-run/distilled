@@ -1126,8 +1126,8 @@ export interface VideoRedrawCosInfo {
   Bucket?: string | undefined;
   Dir?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface VideoRedrawTaskInfo {
   Style?: string | undefined;
@@ -4228,7 +4228,7 @@ export interface ModifyLiveDomainCertBindingsRequest {
   DomainInfos: LiveCertDomainInfoList;
   CloudCertId?: string | undefined;
   CertificatePublicKey?: string | undefined;
-  CertificatePrivateKey?: string | Redacted.Redacted<string> | undefined;
+  CertificatePrivateKey?: Redacted.Redacted<string> | undefined;
   CertificateAlias?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -4274,7 +4274,7 @@ export interface ModifyLivePadTemplateResponse {
 export interface ModifyLivePlayAuthKeyRequest {
   DomainName: string;
   Enable?: number | undefined;
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
   AuthBackKey?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -4323,8 +4323,8 @@ export interface ModifyLivePullStreamTaskResponse {
 export interface ModifyLivePushAuthKeyRequest {
   DomainName: string;
   Enable?: number | undefined;
-  MasterAuthKey?: string | Redacted.Redacted<string> | undefined;
-  BackupAuthKey?: string | Redacted.Redacted<string> | undefined;
+  MasterAuthKey?: Redacted.Redacted<string> | undefined;
+  BackupAuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

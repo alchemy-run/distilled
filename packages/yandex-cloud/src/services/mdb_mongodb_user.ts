@@ -43,11 +43,11 @@ export interface UserSpec {
   /** Name of the StoreDoc user. */
   name?: string | undefined;
   /** Password of the StoreDoc user. Must not be set for users with the [AuthType.AUTH_TYPE_IAM] authentication type. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: PermissionList | undefined;
   /** Generate password using Connection Manager */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Authentication type for the user. Defaults to AUTH_TYPE_PASSWORD. */
   authType?: AuthType | (string & {}) | undefined;
   /** Deletion Protection inhibits deletion of the user */
@@ -234,11 +234,11 @@ export interface UpdateUserRequest {
   /** Field mask that specifies which fields of the StoreDoc User resource should be updated. */
   updateMask?: string | undefined;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** New set of permissions for the user. */
   permissions?: PermissionList | undefined;
   /** Generate password using Connection Manager */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user */
   deletionProtection?: boolean | undefined;
 }

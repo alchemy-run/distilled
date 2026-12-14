@@ -121,7 +121,7 @@ export type RunnerConfigurationLabelsList = Array<string>;
 export interface RunnerConfiguration {
   name?: string | undefined;
   url?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   provider?: RunnerConfigurationProvider | (string & {}) | undefined;
   download_runner?: boolean | undefined;
   action?: RunnerConfigurationAction | (string & {}) | undefined;
@@ -199,12 +199,12 @@ export type RunnerConfigurationV2Provider = "unknown_provider" | "github" | "git
 export type GithubRunnerConfigurationLabelsList = Array<string>;
 export interface GithubRunnerConfiguration {
   url?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   labels?: GithubRunnerConfigurationLabelsList | undefined;
 }
 export interface GitlabRunnerConfiguration {
   url?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RunnerConfigurationV2 {
   name?: string | undefined;

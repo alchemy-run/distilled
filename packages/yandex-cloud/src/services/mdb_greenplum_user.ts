@@ -46,7 +46,7 @@ export interface User {
   /** User name */
   name?: string | undefined;
   /** User password. Used only in create and update requests */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Is user allowed to login. Corresponds LOGIN user privilege. Default value: True */
   login?: boolean | undefined;
   /** Resource group for user's queries */

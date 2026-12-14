@@ -86,7 +86,7 @@ export type CreateRegistryRequestRegistryType = "cloud";
 export interface CreateRegistryRequest {
   registryName: string;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   registryUrl: string;
   registryType: CreateRegistryRequestRegistryType | (string & {});
   imagePrefix: string | null;
@@ -107,7 +107,7 @@ export type TestRegistryRequestRegistryType = "cloud";
 export interface TestRegistryRequest {
   registryName?: string | undefined;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   registryUrl: string;
   registryType: TestRegistryRequestRegistryType | (string & {});
   imagePrefix?: string | null | undefined;
@@ -125,7 +125,7 @@ export interface UpdateRegistryRequest {
   registryName?: string | undefined;
   imagePrefix?: string | null | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   registryUrl?: string | undefined;
   registryType?: UpdateRegistryRequestRegistryType | (string & {}) | undefined;
   serverId?: string | undefined;

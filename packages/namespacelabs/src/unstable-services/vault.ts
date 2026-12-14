@@ -149,7 +149,7 @@ export interface CreateObjectRequest {
   /** A description of the object. */
   description?: string | undefined;
   /** The initial value to be stored, required. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If set to true, the secret value will be returned in future DescribeObject calls. This cannot be changed after creation. */
   revealable?: boolean | undefined;
   /** You can specify additional context to attach to an object. Labels are immutable and are shared across all versions. Objects can be listed based on label constraints. Label names are limited to 63 bytes and values to 255 bytes. The combined size of all label names and values cannot exceed 4 KiB. */
@@ -222,7 +222,7 @@ export interface UpdateObjectRequest {
   /** The ID of the object being updated. */
   objectId?: string | undefined;
   /** The value to be added to a new version. */
-  newValue?: string | Redacted.Redacted<string> | undefined;
+  newValue?: Redacted.Redacted<string> | undefined;
   /** If set, fail the request if the object does not currently match the specified version (as included in VaultObjectMetadata). */
   ifVersionMatches?: string | undefined;
 }

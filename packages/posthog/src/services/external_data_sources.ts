@@ -174,7 +174,7 @@ export interface CreateExternalDataSourcesCheckCdcPrerequisitesForSourceRequest 
   id: string;
   /** How this source was created. Defaults to `api` on create when omitted. `web` for the in-app UI, `api` for direct API callers, `mcp` for agent/MCP tool calls, `wizard` for the setup wizard and `self_driving` for the PostHog Desktop app (both derived server-side from the caller's user agent). Ignored on update. * `web` - web * `api` - api * `mcp` - mcp * `wizard` - wizard * `self_driving` - self_driving */
   created_via?: ExternalDataSourceCreatedViaEnum | (string & {}) | null | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   account_id?: string | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;
@@ -194,7 +194,7 @@ export interface CreateExternalDataSourcesCheckCdcPrerequisitesForSourceRequest 
 export interface CreateExternalDataSourcesCheckCdcPrerequisitesForSourceResponse {}
 /** Values of the sibling fields named by the picker's `credentialFields`. Any other key is rejected. */
 export type CreateExternalDataSourcesCredentialAccountRequestCredentialsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateExternalDataSourcesCredentialAccountRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -353,7 +353,7 @@ export interface CreateExternalDataSourcesReloadRequest {
   id: string;
   /** How this source was created. Defaults to `api` on create when omitted. `web` for the in-app UI, `api` for direct API callers, `mcp` for agent/MCP tool calls, `wizard` for the setup wizard and `self_driving` for the PostHog Desktop app (both derived server-side from the caller's user agent). Ignored on update. * `web` - web * `api` - api * `mcp` - mcp * `wizard` - wizard * `self_driving` - self_driving */
   created_via?: ExternalDataSourceCreatedViaEnum | (string & {}) | null | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   account_id?: string | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;
@@ -426,7 +426,7 @@ export interface CreateExternalDataSourcesSourcePrefixRequest {
   project_id: string;
   /** How this source was created. Defaults to `api` on create when omitted. `web` for the in-app UI, `api` for direct API callers, `mcp` for agent/MCP tool calls, `wizard` for the setup wizard and `self_driving` for the PostHog Desktop app (both derived server-side from the caller's user agent). Ignored on update. * `web` - web * `api` - api * `mcp` - mcp * `wizard` - wizard * `self_driving` - self_driving */
   created_via?: ExternalDataSourceCreatedViaEnum | (string & {}) | null | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   account_id?: string | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;
@@ -885,7 +885,7 @@ export interface ExternalDataSourcesRefreshSchemasCreateRequest {
   id: string;
   /** How this source was created. Defaults to `api` on create when omitted. `web` for the in-app UI, `api` for direct API callers, `mcp` for agent/MCP tool calls, `wizard` for the setup wizard and `self_driving` for the PostHog Desktop app (both derived server-side from the caller's user agent). Ignored on update. * `web` - web * `api` - api * `mcp` - mcp * `wizard` - wizard * `self_driving` - self_driving */
   created_via?: ExternalDataSourceCreatedViaEnum | (string & {}) | null | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   account_id?: string | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;
@@ -1562,7 +1562,7 @@ export interface UpdateExternalDataSourceRequest {
   id: string;
   /** How this source was created. Defaults to `api` on create when omitted. `web` for the in-app UI, `api` for direct API callers, `mcp` for agent/MCP tool calls, `wizard` for the setup wizard and `self_driving` for the PostHog Desktop app (both derived server-side from the caller's user agent). Ignored on update. * `web` - web * `api` - api * `mcp` - mcp * `wizard` - wizard * `self_driving` - self_driving */
   created_via?: ExternalDataSourceCreatedViaEnum | (string & {}) | null | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   account_id?: string | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;
@@ -1601,7 +1601,7 @@ export interface UpdateExternalDataSourcesPartialRequest {
   id: string;
   /** How this source was created. Defaults to `api` on create when omitted. `web` for the in-app UI, `api` for direct API callers, `mcp` for agent/MCP tool calls, `wizard` for the setup wizard and `self_driving` for the PostHog Desktop app (both derived server-side from the caller's user agent). Ignored on update. * `web` - web * `api` - api * `mcp` - mcp * `wizard` - wizard * `self_driving` - self_driving */
   created_via?: ExternalDataSourceCreatedViaEnum | (string & {}) | null | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   account_id?: string | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;

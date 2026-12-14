@@ -152,7 +152,7 @@ export interface SecretPayload {
   /** Optional. If specified, SecretManagerService will verify the integrity of the received data on SecretManagerService.AddSecretVersion calls using the crc32c checksum and store it to include in future SecretManagerService.AccessSecretVersion responses. If a checksum is not provided in the SecretManagerService.AddSecretVersion request, the SecretManagerService will generate and store one for you. The CRC32C value is encoded as a Int64 for compatibility, and can be safely downconverted to uint32 in languages that support this type. https://cloud.google.com/apis/design/design_patterns#integer_types */
   dataCrc32c?: string | undefined;
   /** The secret data. Must be no larger than 64KiB. */
-  data?: string | Redacted.Redacted<string> | undefined;
+  data?: Redacted.Redacted<string> | undefined;
 }
 /** Response message for SecretManagerService.AccessSecretVersion. */
 export interface AccessSecretVersionResponse {
@@ -249,7 +249,7 @@ export type BackupStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "UPD
 /** A Backup of a Secret. Backups are regional resources. */
 export interface Backup {
   /** Required. Immutable. Resource name of the Secret that this backup is for. The source Secret can be in a different region than the Backup. This field is immutable after creation. Formats: - `projects/{project}/locations/{location}/secrets/{secret}` (for regional secrets) - `projects/{project}/secrets/{secret}` (for global secrets) */
-  sourceSecret?: string | Redacted.Redacted<string> | undefined;
+  sourceSecret?: Redacted.Redacted<string> | undefined;
   /** Output only. Creation time of the source Secret at the moment the backup was initiated. */
   sourceSecretCreateTime?: string | undefined;
   /** Output only. Time at which the backup resource was last updated. */
@@ -482,7 +482,7 @@ export interface CloudSqlSingleUserCredentials {
   /** Required. Username of the Cloud SQL instance. */
   username?: string | undefined;
   /** Optional. Password of the Cloud SQL instance. If this is not provided, a random password will be generated. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Request message for SecretManagerService.EnableManagedRotation. */
 export interface EnableManagedRotationRequest {

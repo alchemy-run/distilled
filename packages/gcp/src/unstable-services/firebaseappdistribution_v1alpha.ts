@@ -517,7 +517,7 @@ export interface GoogleFirebaseAppdistroV1alphaLoginCredential {
   /** Optional. Username for automated tests */
   username?: string | undefined;
   /** Optional. Password for automated tests */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Hints to the crawler for identifying input fields */
   fieldHints?: GoogleFirebaseAppdistroV1alphaLoginCredentialFieldHints | undefined;
   /** Optional. Are these credentials for Google? */

@@ -236,7 +236,7 @@ export type McpRemoteConfigEncodedType = "remote";
 export type McpRemoteConfigEncodedHeadersMap = { [key: string]: string | undefined };
 export interface McpOAuthConfigEncoded {
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   callback_port?: number | undefined;
   redirect_uri?: string | undefined;

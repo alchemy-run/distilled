@@ -45,18 +45,14 @@ const graphSpec: SdkSpec = {
   ],
 
   // Sensitive strings (`secretText`, passwords, tokens): the schema member
-  // carries T.SensitiveValue; the protocol delivers Redacted values and
-  // accepts string | Redacted on input.
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
     // `$select` / `$expand` / `$orderby`: one comma-joined value (convert
     // stamps them from the spec's `explode: false`).
     [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the protocol
   // passes union content through verbatim.

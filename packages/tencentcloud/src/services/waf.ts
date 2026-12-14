@@ -281,7 +281,7 @@ export interface AddSpartaProtectionRequest {
   ActiveCheck?: number | undefined;
   CipherTemplate?: number | undefined;
   Cert?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   SSLId?: string | undefined;
   IpHeaders?: StringList | undefined;
   UpstreamScheme?: string | undefined;
@@ -303,9 +303,9 @@ export interface AddSpartaProtectionRequest {
   GmType?: number | undefined;
   GmCertType?: number | undefined;
   GmCert?: string | undefined;
-  GmPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmPrivateKey?: Redacted.Redacted<string> | undefined;
   GmEncCert?: string | undefined;
-  GmEncPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmEncPrivateKey?: Redacted.Redacted<string> | undefined;
   GmSSLId?: string | undefined;
   UpstreamPolicy?: number | undefined;
   UpstreamRules?: UpstreamRuleList | undefined;
@@ -596,7 +596,7 @@ export interface CreatePostCKafkaFlowRequest {
   KafkaVersion: string;
   SASLEnable?: number | undefined;
   SASLUser?: string | undefined;
-  SASLPassword?: string | Redacted.Redacted<string> | undefined;
+  SASLPassword?: Redacted.Redacted<string> | undefined;
   WriteConfig?: FieldWriteConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2370,12 +2370,12 @@ export interface DescribeCertificateVerifyResultRequest {
   CertType?: number | undefined;
   Certificate?: string | undefined;
   CertID?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   GmCertType?: number | undefined;
   GmCert?: string | undefined;
-  GmPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmPrivateKey?: Redacted.Redacted<string> | undefined;
   GmEncCert?: string | undefined;
-  GmEncPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmEncPrivateKey?: Redacted.Redacted<string> | undefined;
   GmSSLId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -5201,7 +5201,7 @@ export interface ModifySpartaProtectionRequest {
   InstanceID: string;
   CertType?: number | undefined;
   Cert?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   SSLId?: string | undefined;
   IsCdn?: number | undefined;
   UpstreamScheme?: string | undefined;
@@ -5235,9 +5235,9 @@ export interface ModifySpartaProtectionRequest {
   GmType?: number | undefined;
   GmCertType?: number | undefined;
   GmCert?: string | undefined;
-  GmPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmPrivateKey?: Redacted.Redacted<string> | undefined;
   GmEncCert?: string | undefined;
-  GmEncPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmEncPrivateKey?: Redacted.Redacted<string> | undefined;
   GmSSLId?: string | undefined;
   UpstreamPolicy?: number | undefined;
   UpstreamRules?: UpstreamRuleList | undefined;

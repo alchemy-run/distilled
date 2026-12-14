@@ -169,7 +169,7 @@ export interface MySqlConnectionProfile {
   /** SSL configuration for the destination to connect to the source database. */
   ssl?: SslConfig | undefined;
   /** Required. Input only. The password for the user that Database Migration Service will be using to connect to the database. This field is not returned on request, and the value is encrypted when stored in Database Migration Service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates If this connection profile password is stored. */
   passwordSet?: boolean | undefined;
   /** If the source is a Cloud SQL database, use this field to provide the Cloud SQL instance ID of the source. */
@@ -224,7 +224,7 @@ export interface CloudSqlSettings {
   /** The storage capacity available to the database, in GB. The minimum (and default) size is 10GB. */
   dataDiskSizeGb?: string | undefined;
   /** Input only. Initial root password. */
-  rootPassword?: string | Redacted.Redacted<string> | undefined;
+  rootPassword?: Redacted.Redacted<string> | undefined;
   /** The resource labels for a Cloud SQL instance to use to annotate any related underlying resources such as Compute Engine VMs. An object containing a list of "key": "value" pairs. Example: `{ "name": "wrench", "mass": "18kg", "count": "3" }`. */
   userLabels?: StringMap | undefined;
   /** The activation policy specifies when the instance is activated; it is applicable only when the instance state is 'RUNNABLE'. Valid values: 'ALWAYS': The instance is on, and remains so even in the absence of connection requests. `NEVER`: The instance is off; it is not activated, even if a connection request arrives. */

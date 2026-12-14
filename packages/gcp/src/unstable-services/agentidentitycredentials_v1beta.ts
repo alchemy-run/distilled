@@ -137,7 +137,7 @@ export type StringList = Array<string>;
 /** Request message for `RetrieveCredentials`. */
 export interface GoogleCloudAgentidentitycredentialsV1beta_RetrieveCredentialsRequest {
   /** Optional. Input only. Set this field only if the previous token was expired or invalid. This value must be the full, previously returned token string. Setting this field triggers a refresh of the access token with a stored refresh token, if possible, or a new consent flow. */
-  forceRefreshToken?: string | Redacted.Redacted<string> | undefined;
+  forceRefreshToken?: Redacted.Redacted<string> | undefined;
   /** Required. The identity of the end user. */
   userId?: string | undefined;
   /** Optional. The URI to redirect the user to after consent is completed. This field is required for auth providers using the 3-legged OAuth flow. For other auth provider types, this field is unused but not rejected. */

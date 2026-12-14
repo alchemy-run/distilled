@@ -161,7 +161,7 @@ export interface CreateCustomApiConnectorRequest {
   /** Base URL of the provider API. Gateway paths are appended to it when a sprite calls the connector. */
   base_api_url?: string | undefined;
   /** Credential sent to the provider. Stored encrypted and never returned by the API. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Where the credential is placed on provider requests. `header` sends an `Authorization` header prefixed by `auth_header_prefix`; `url_path` substitutes it into `auth_url_path_template`; `query_param` adds it as the `auth_query_param_name` query parameter; `custom_header` sends it as the `auth_custom_header_name` header. Defaults to `header`. */
   auth_method?: CustomApiAuthMethod | (string & {}) | undefined;
   /** Prefix for the `Authorization` header value when `auth_method` is `header`. Defaults to `Bearer`. An empty string sends the bare credential. */
@@ -177,7 +177,7 @@ export interface CreateCustomApiConnectorRequest {
   /** Free-form description shown in the dashboard. */
   description?: string | undefined;
   /** Optional refresh token stored alongside the credential. Stored encrypted and never returned. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Initial access policy. Empty or missing policies deny sprite use until updated. */
   access_policy?: AccessPolicy | undefined;
 }
@@ -240,7 +240,7 @@ export interface CreateOAuthApiKeyConnectionRequest {
   /** API-key provider. */
   provider?: string | undefined;
   /** Provider API key. For Amazon Bedrock, supply a long-term API key. Stored encrypted and never returned by the API. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required for Upstash Redis: immutable HTTPS database REST URL. Not used by fixed-host providers. */
   base_api_url?: string | undefined;
   /** AWS region for Amazon Bedrock. Defaults to us-west-2 and stays fixed when the key is replaced. */
@@ -828,7 +828,7 @@ export interface OauthConnectionCallbackRequest {
   /** Authorization code returned by the provider. */
   code?: string | undefined;
   /** The credential, for providers whose flow does not hand back a `code`. One of `code`, `credential` or `payload` is required. */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
   /** The provider's payload, for providers that hand back one instead of a `code` */
   payload?: string | undefined;
   /** Redirect URI used to create the authorization URL. */
@@ -955,7 +955,7 @@ export interface TestCustomApiConnectorRequest {
   /** Existing custom API connector to test. When set, omitted or blank fields fall back to the connector's stored credential and settings, so a stored connector can be re-tested without resending its token. The stored credential is only sent to the connector's stored `base_api_url` or `test_url` origin (scheme, host and port); testing against any other origin needs `access_token`. */
   connection_id?: string | undefined;
   /** Credential to test. Required unless `connection_id` supplies the stored one, which it does only for a request to the connector's stored origins. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** URL fetched with the credential attached. For `auth_method` `url_path` give a path relative to `base_api_url` (such as `/me`); the request joins `base_api_url`, the token path and this value, so an absolute URL here would be appended to the base URL. For every other method give an absolute URL. Required unless `connection_id` supplies a stored test URL. URLs that resolve to internal addresses are rejected. */
   test_url?: string | undefined;
   /** Base URL of the provider API. Used to build the request when `auth_method` is `url_path`. */
@@ -993,9 +993,9 @@ export interface UpdateCustomApiConnectorRequest {
   /** Base URL of the provider API. */
   base_api_url?: string | undefined;
   /** Replacement credential. Omitted or blank values keep the stored credential and leave `refresh_token` untouched; they are rejected with 422 when `base_api_url` or `test_url` moves to an origin the stored credential was not entered for. Stored encrypted and never returned. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Replacement refresh token, applied only together with a non-empty `access_token`; sent on its own it changes nothing. Omit it to keep the stored refresh token, except when the update moves the connector to a new origin: then the stored refresh token is dropped. An empty string sent with a new `access_token` stores an empty refresh token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Where the credential is placed on provider requests. See the create request for each method. */
   auth_method?: CustomApiAuthMethod | (string & {}) | undefined;
   /** Prefix for the `Authorization` header value when `auth_method` is `header`. */

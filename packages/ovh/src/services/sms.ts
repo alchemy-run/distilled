@@ -353,7 +353,7 @@ export interface CreateSmsUserRequest {
   /** The sms login */
   login: string;
   /** The sms password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateSmsUserResponse {}
 /** The receivers list */
@@ -2136,7 +2136,7 @@ export interface PutSmsUserRequest {
   /** URL called when state of a sent SMS changes */
   callBack?: string | null | undefined;
   ipRestrictions?: PutSmsUserRequestIpRestrictionsList | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   quotaInformations?: SmsQuota | undefined;
   /** URL called when a STOP is received after a receiver replied stop to a SMS */
   stopCallBack?: string | null | undefined;

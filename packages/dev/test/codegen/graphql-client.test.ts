@@ -364,7 +364,7 @@ describe("GraphQL Query SDK generator", () => {
     );
   });
 
-  test("types a sensitive argument or input field as plain or Redacted", () => {
+  test("types a sensitive argument or input field as Redacted", () => {
     const model = convertGraphQLClient({
       ...fixture,
       types: [
@@ -390,9 +390,9 @@ describe("GraphQL Query SDK generator", () => {
     validateGraphQLModel(model);
     const output = generateGraphQLClient(model, options);
     expect(output).toContain('import type * as Redacted from "effect/Redacted";');
-    expect(output).toContain("readonly password: string | Redacted.Redacted<string>;");
+    expect(output).toContain("readonly password: Redacted.Redacted<string>;");
     expect(output).toContain("readonly email: string;");
-    expect(output).toContain("args: { readonly id: string | Redacted.Redacted<string> }");
+    expect(output).toContain("args: { readonly id: Redacted.Redacted<string> }");
     expect(() => stripTypeScriptTypes(output)).not.toThrow();
   });
 

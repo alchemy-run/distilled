@@ -623,7 +623,7 @@ export interface DeliverServerItem {
   TargetKafkaTopic?: string | null | undefined;
   KafkaVersion?: string | null | undefined;
   KafkaSaslUserName?: string | null | undefined;
-  KafkaSaslPassword?: string | Redacted.Redacted<string> | null | undefined;
+  KafkaSaslPassword?: Redacted.Redacted<string> | null | undefined;
   TargetHttpUrl?: string | null | undefined;
   TargetHttpTimeout?: number | null | undefined;
   ConnectorGroupId?: string | null | undefined;

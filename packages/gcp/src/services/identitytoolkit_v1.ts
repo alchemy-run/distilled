@@ -141,7 +141,7 @@ export interface GoogleCloudIdentitytoolkitV1SignUpRequest {
   /** Whether the user will be disabled upon creation. Disabled accounts are inaccessible except for requests bearing a Google OAuth2 credential with proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). */
   disabled?: boolean | undefined;
   /** A valid ID token for an Identity Platform user. If set, this request will link the authentication credential to the user represented by this ID token. For a non-admin request, both the `email` and `password` fields must be set. For an admin request, `local_id` must not be set. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   captchaChallenge?: string | undefined;
   /** The email to assign to the created user. The length of the email should be less than 256 characters and in the format of `name@domain.tld`. The email should also match the [RFC 822](https://tools.ietf.org/html/rfc822) addr-spec production. An anonymous user will be created if not provided. */
   email?: string | undefined;
@@ -154,7 +154,7 @@ export interface GoogleCloudIdentitytoolkitV1SignUpRequest {
   /** The project ID of the project which the user should belong to. Specifying this field requires a Google OAuth 2.0 credential with the proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). If this is not set, the target project is inferred from the scope associated to the Bearer access token. */
   targetProjectId?: string | undefined;
   /** The password to assign to the created user. The password must be be at least 6 characters long. If set, the `email` field must also be set. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The phone number of the user to create. Specifying this field requires a Google OAuth 2.0 credential with the proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). */
   phoneNumber?: string | undefined;
   /** The ID of the Identity Platform tenant to create a user under. If not set, the user will be created under the default Identity Platform project. */
@@ -276,7 +276,7 @@ export interface GoogleCloudIdentitytoolkitV1UserInfo {
   /** Output only. The language preference of the account. This account attribute is not used by Identity Platform. It is available for informational purposes only. */
   language?: string | undefined;
   /** The account's hashed password. Only accessible by requests bearing a Google OAuth2 credential with proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). */
-  passwordHash?: string | Redacted.Redacted<string> | undefined;
+  passwordHash?: Redacted.Redacted<string> | undefined;
   /** Information about the user as provided by various Identity Providers. */
   providerUserInfo?: GoogleCloudIdentitytoolkitV1ProviderUserInfoList | undefined;
   /** Timestamp when an ID token was last minted for this account. */
@@ -294,7 +294,7 @@ export interface GoogleCloudIdentitytoolkitV1UserInfo {
   /** The timestamp, in milliseconds from the epoch of 1970-01-01T00:00:00Z, when the account's password was last updated. */
   passwordUpdatedAt?: number | undefined;
   /** Input only. Plain text password used to update a account's password. This field is only ever used as input in a request. Identity Platform uses cryptographically secure hashing when managing passwords and will never store or transmit a user's password in plain text. */
-  rawPassword?: string | Redacted.Redacted<string> | undefined;
+  rawPassword?: Redacted.Redacted<string> | undefined;
   /** Whether the account is disabled. Disabled accounts are inaccessible except for requests bearing a Google OAuth2 credential with proper permissions. */
   disabled?: boolean | undefined;
   /** The first email address associated with this account. The account's initial email cannot be changed once set and is used to recover access to this account if lost via the RECOVER_EMAIL flow in GetOobCode. Should match the [RFC 822](https://tools.ietf.org/html/rfc822) addr-spec. */
@@ -541,7 +541,7 @@ export interface GoogleCloudIdentitytoolkitV1CreateAuthUriResponse {
 /** Request message for CreateSessionCookie. */
 export interface GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest {
   /** Required. A valid Identity Platform ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The tenant ID of the Identity Platform tenant the account belongs to. */
   tenantId?: string | undefined;
   /** The number of seconds until the session cookie expires. Specify a duration in seconds, between five minutes and fourteen days, inclusively. */
@@ -576,7 +576,7 @@ export interface GoogleCloudIdentitytoolkitV1DeleteAccountRequest {
   /** The ID of the tenant that the account belongs to, if applicable. Only require to be specified for authenticated requests bearing a Google OAuth 2.0 credential that specify local_id of an account that belongs to an Identity Platform tenant. */
   tenantId?: string | undefined;
   /** The Identity Platform ID token of the account to delete. Require to be specified for requests from end users that lack Google OAuth 2.0 credential. Authenticated requests bearing a Google OAuth2 credential with proper permissions may pass local_id to specify the account to delete alternatively. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   delegatedProjectNumber?: string | undefined;
   /** The ID of user account to delete. Specifying this field requires a Google OAuth 2.0 credential with proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). Requests from users lacking the credential should pass an ID token instead. */
   localId?: string | undefined;
@@ -763,7 +763,7 @@ export interface GoogleCloudIdentitytoolkitV1IssueSamlResponseRequest {
   /** Relying Party identifier, which is the audience of issued SAMLResponse. */
   rpId?: string | undefined;
   /** The Identity Platform ID token. It will be verified and then converted to a new SAMLResponse. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** SAML app entity id specified in Google Admin Console for each app. If developers want to redirect to a third-party app rather than a G Suite app, they'll probably they need this. When it's used, we'll return a RelayState. This includes a SAMLRequest, which can be used to trigger a SP-initiated SAML flow to redirect to the real app. */
   samlAppEntityId?: string | undefined;
 }
@@ -806,7 +806,7 @@ export interface GoogleCloudIdentitytoolkitV1GetAccountInfoRequest {
   /** The ID of the tenant that the account belongs to. Should only be specified by authenticated requests from a developer. */
   tenantId?: string | undefined;
   /** The Identity Platform ID token of the account to fetch. Require to be specified for requests from end users. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The federated user identifier of one or more accounts to fetch. Should only be specified by authenticated requests bearing a Google OAuth 2.0 credential with proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). */
   federatedUserId?: GoogleCloudIdentitytoolkitV1FederatedUserIdentifierList | undefined;
   delegatedProjectNumber?: string | undefined;
@@ -919,9 +919,9 @@ export interface QueryProjectsTenantsAccountsRequest extends Omit<
 /** Request message for ResetPassword. */
 export interface GoogleCloudIdentitytoolkitV1ResetPasswordRequest {
   /** The new password to be set for this account. Specifying this field will result in a change to the account and consume the out-of-band code if one was specified and it was of type PASSWORD_RESET. */
-  newPassword?: string | Redacted.Redacted<string> | undefined;
+  newPassword?: Redacted.Redacted<string> | undefined;
   /** The current password of the account to be modified. Specify this and email to change an account's password without using an out-of-band code. */
-  oldPassword?: string | Redacted.Redacted<string> | undefined;
+  oldPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. The tenant ID of the Identity Platform tenant the account belongs to. */
   tenantId?: string | undefined;
   /** Optional. The email of the account to be modified. Specify this and the old password in order to change an account's password without using an out-of-band code. */
@@ -997,7 +997,7 @@ export interface GoogleCloudIdentitytoolkitV1GetOobCodeRequest {
   /** If an associated android app can handle the OOB code, whether or not to install the android app on the device where the link is opened if the app is not already installed. */
   androidInstallApp?: boolean | undefined;
   /** An ID token for the account. It is required for VERIFY_AND_CHANGE_EMAIL and VERIFY_EMAIL requests unless return_oob_link is set to true. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** If an associated android app can handle the OOB code, the minimum version of the app. If the version on the device is lower than this version then the user is taken to Google Play Store to upgrade the app. */
   androidMinimumVersion?: string | undefined;
   /** Required. The type of out-of-band (OOB) code to send. Depending on this value, other fields in this request will be required and/or have different meanings. There are 4 different OOB codes that can be sent: * PASSWORD_RESET * EMAIL_SIGNIN * VERIFY_EMAIL * VERIFY_AND_CHANGE_EMAIL */
@@ -1082,15 +1082,15 @@ export interface GoogleCloudIdentitytoolkitV1SendVerificationCodeRequest {
   /** Tenant ID of the Identity Platform tenant the user is signing in to. */
   tenantId?: string | undefined;
   /** Android only. Used to assert application identity in place of a recaptcha token (and safety_net_token). At least one of (`ios_receipt` and `ios_secret`), `recaptcha_token`, , or `play_integrity_token` must be specified to verify the verification code is being sent on behalf of a real app and not an emulator, if 'captcha_response' is not used (reCAPTCHA enterprise is not enabled). A Play Integrity Token can be generated via the [PlayIntegrity API](https://developer.android.com/google/play/integrity) with applying SHA256 to the `phone_number` field as the nonce. */
-  playIntegrityToken?: string | Redacted.Redacted<string> | undefined;
+  playIntegrityToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The reCAPTCHA Enterprise token provided by the reCAPTCHA client-side integration. Required when reCAPTCHA enterprise is enabled. */
   captchaResponse?: string | undefined;
   /** Secret delivered to iOS app as a push notification. Should be passed with an `ios_receipt` as well as the `x-ios-bundle-identifier` header. */
-  iosSecret?: string | Redacted.Redacted<string> | undefined;
+  iosSecret?: Redacted.Redacted<string> | undefined;
   /** Recaptcha token for app verification. At least one of (`ios_receipt` and `ios_secret`), `recaptcha_token`, or `play_integrity_token` must be specified to verify the verification code is being sent on behalf of a real app and not an emulator, if 'captcha_response' is not used (reCAPTCHA enterprise is not enabled). The recaptcha should be generated by calling getRecaptchaParams and the recaptcha token will be generated on user completion of the recaptcha challenge. */
-  recaptchaToken?: string | Redacted.Redacted<string> | undefined;
+  recaptchaToken?: Redacted.Redacted<string> | undefined;
   /** Android only. Safety Net has been deprecated. Use play_integrity_token instead. */
-  safetyNetToken?: string | Redacted.Redacted<string> | undefined;
+  safetyNetToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The client type, web, android or ios. Required when reCAPTCHA Enterprise is enabled. */
   clientType?:
     | GoogleCloudIdentitytoolkitV1SendVerificationCodeRequestClientTypeEnum
@@ -1113,7 +1113,7 @@ export interface GoogleCloudIdentitytoolkitV1SendVerificationCodeResponse {
 /** Request message for SignInWithCustomToken. */
 export interface GoogleCloudIdentitytoolkitV1SignInWithCustomTokenRequest {
   /** Required. The custom Auth token asserted by the developer. The token should be a [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519) that includes the claims listed in the [API reference](https://cloud.google.com/identity-platform/docs/reference/rest/client/) under the "Custom Token Claims" section. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   delegatedProjectNumber?: string | undefined;
   /** Should always be true. */
   returnSecureToken?: boolean | undefined;
@@ -1140,7 +1140,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithCustomTokenResponse {
 /** Request message for SignInWithEmailLink */
 export interface GoogleCloudIdentitytoolkitV1SignInWithEmailLinkRequest {
   /** A valid ID token for an Identity Platform account. If passed, this request will link the email address to the user represented by this ID token and enable sign-in with email link on the account for the future. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Required. The email address the sign-in link was sent to. The length of email should be less than 256 characters and in the format of `name@domain.tld`. The email should also match the [RFC 822](https://tools.ietf.org/html/rfc822) addr-spec production. */
   email?: string | undefined;
   /** The ID of the Identity Platform tenant the user is signing in to. If not set, the user will sign in to the default Identity Platform project. */
@@ -1179,7 +1179,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithGameCenterRequest {
   /** Required. The verification signature data generated by Apple. */
   signature?: string | undefined;
   /** A valid ID token for an Identity Platform account. If present, this request will link the Game Center player ID to the account represented by this ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Required. The URL to fetch the Apple public key in order to verify the given signature is signed by Apple. */
   publicKeyUrl?: string | undefined;
   /** Required. A random string used to generate the given signature. */
@@ -1227,8 +1227,8 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpRequest {
   /** Whether or not to return the OAuth refresh token from the IdP, if available. */
   returnRefreshToken?: boolean | undefined;
   /** A valid Identity Platform ID token. If passed, the user's account at the IdP will be linked to the account represented by this ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
+  pendingIdToken?: Redacted.Redacted<string> | undefined;
   delegatedProjectNumber?: string | undefined;
   /** Whether or not to return OAuth credentials from the IdP on the following errors: `FEDERATED_USER_ID_ALREADY_LINKED` and `EMAIL_EXISTS`. */
   returnIdpCredential?: boolean | undefined;
@@ -1239,7 +1239,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpRequest {
   /** Should always be true. */
   returnSecureToken?: boolean | undefined;
   /** An opaque string from a previous SignInWithIdp response. If set, it can be used to repeat the sign-in operation from the previous SignInWithIdp operation. This may be present if the user needs to confirm their account information as part of a previous federated login attempt, or perform account linking. */
-  pendingToken?: string | Redacted.Redacted<string> | undefined;
+  pendingToken?: Redacted.Redacted<string> | undefined;
   autoCreate?: boolean | undefined;
   /** The ID of the Identity Platform tenant the user is signing in to. If not set, the user will sign in to the default Identity Platform project. */
   tenantId?: string | undefined;
@@ -1345,7 +1345,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPasswordRequest {
     | (string & {})
     | undefined;
   captchaChallenge?: string | undefined;
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Should always be true. */
   returnSecureToken?: boolean | undefined;
   /** The client type, web, android or ios. Required when reCAPTCHA Enterprise is enabled. */
@@ -1358,8 +1358,8 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPasswordRequest {
   /** The reCAPTCHA token provided by the reCAPTCHA client-side integration. reCAPTCHA Enterprise uses it for risk assessment. Required when reCAPTCHA Enterprise is enabled. */
   captchaResponse?: string | undefined;
   /** Required. The password the user provides to sign in to the account. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  pendingIdToken?: Redacted.Redacted<string> | undefined;
   delegatedProjectNumber?: string | undefined;
 }
 export interface SignInWithPasswordAccountsRequest extends GoogleCloudIdentitytoolkitV1SignInWithPasswordRequest {
@@ -1425,7 +1425,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberRequest {
   /** Do not use. */
   verificationProof?: string | undefined;
   /** A valid ID token for an Identity Platform account. If passed, this request will link the phone number to the user represented by this ID token if the phone number is not in use, or will reauthenticate the user if the phone number is already linked to the user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   operation?:
     | GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberRequestOperationEnum
     | (string & {})
@@ -1511,7 +1511,7 @@ export interface GoogleCloudIdentitytoolkitV1SetAccountInfoRequest {
   /** The out-of-band code to be applied on the user's account. The following out-of-band code types are supported: * VERIFY_EMAIL * RECOVER_EMAIL * REVERT_SECOND_FACTOR_ADDITION * VERIFY_AND_CHANGE_EMAIL */
   oobCode?: string | undefined;
   /** A valid Identity Platform ID token. Required when attempting to change user-related information. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The phone number to be updated in the account's attributes. */
   phoneNumber?: string | undefined;
   /** The timestamp in milliseconds when the account last logged in. */
@@ -1530,7 +1530,7 @@ export interface GoogleCloudIdentitytoolkitV1SetAccountInfoRequest {
   /** JSON formatted custom attributes to be stored in the Identity Platform ID token. Specifying this field requires a Google OAuth 2.0 credential with proper [permissions] (https://cloud.google.com/identity-platform/docs/access-control). */
   customAttributes?: string | undefined;
   /** The user's new password to be updated in the account's attributes. The password must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The tenant ID of the Identity Platform tenant that the account belongs to. Requests from end users should pass an Identity Platform ID token rather than setting this field. */
   tenantId?: string | undefined;
   /** The multi-factor authentication related information to be set on the user's account. This will overwrite any previous multi-factor related information on the account. Specifying this field requires a Google OAuth 2.0 credential with proper [permissions] (https://cloud.google.com/identity-platform/docs/access-control). */
@@ -1597,7 +1597,7 @@ export interface UpdateProjectsTenantsAccountsRequest extends Omit<
 /** Request message for VerifyIosClient */
 export interface GoogleCloudIdentitytoolkitV1VerifyIosClientRequest {
   /** A device token that the iOS client gets after registering to APNs (Apple Push Notification service). */
-  appToken?: string | Redacted.Redacted<string> | undefined;
+  appToken?: Redacted.Redacted<string> | undefined;
   /** Whether the app token is in the iOS sandbox. If false, the app token is in the production environment. */
   isSandbox?: boolean | undefined;
 }

@@ -100,7 +100,7 @@ export interface CreateCredentialsRequest {
   /** Credential name */
   displayName?: string | undefined;
   /** A valid password used for an existing STACKIT Observability instance, which is used during basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A valid username used for an existing STACKIT Observability instance, which is used during basic auth. */
   username?: string | undefined;
 }
@@ -480,7 +480,7 @@ export interface UpdateCredentialsRequest {
   /** Credential name */
   displayName?: string | undefined;
   /** A valid password used for an existing STACKIT Observability instance, which is used during basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A valid username used for an existing STACKIT Observability instance, which is used during basic auth. */
   username?: string | undefined;
 }

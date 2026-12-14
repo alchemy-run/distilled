@@ -82,7 +82,7 @@ export interface CreateEnvVarRequest {
   /** The name of the environment variable */
   name: string;
   /** The value of the environment variable. Will be encrypted at rest. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
   metadata?: CreateEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
@@ -183,7 +183,7 @@ export interface PutEnvVarRequest {
   /** The name of the environment variable */
   name: string;
   /** The value of the environment variable. Will be encrypted at rest. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
   metadata?: PutEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
@@ -199,7 +199,7 @@ export interface UpdateEnvVarRequest {
   /** The name of the environment variable */
   name: string;
   /** The value of the environment variable. Will be encrypted at rest. */
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
   metadata?: UpdateEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */

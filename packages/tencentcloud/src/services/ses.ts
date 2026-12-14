@@ -610,7 +610,7 @@ export interface UpdateEmailIdentityResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateEmailSmtpPassWordRequest {
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   EmailAddress: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

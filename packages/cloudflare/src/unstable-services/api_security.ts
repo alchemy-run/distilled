@@ -193,7 +193,7 @@ export interface CreateVulnerabilityScannerCredentialSetCredentialsRequest {
   /** Human-readable name. */
   name: string;
   /** The credential value (e.g. API key, session token). Write-only. Never returned in responses. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateVulnerabilityScannerCredentialSetCredentialsResponse {
   /** Parent credential set identifier. */
@@ -506,7 +506,7 @@ export interface EditVulnerabilityScannerCredentialSetCredentialsRequest {
   /** Human-readable name. */
   name?: string | undefined;
   /** The credential value. Write-only. Never returned in responses. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface EditVulnerabilityScannerCredentialSetCredentialsResponse {
   /** Parent credential set identifier. */
@@ -755,7 +755,7 @@ export interface UpdateVulnerabilityScannerCredentialSetCredentialsRequest {
   /** Human-readable name. */
   name: string;
   /** The credential value. Write-only. Never returned in responses. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface UpdateVulnerabilityScannerCredentialSetCredentialsResponse {
   /** Parent credential set identifier. */

@@ -2385,7 +2385,7 @@ export interface CreatePromotionProviderRequestAuthCase1 {
   authType: CreatePromotionProviderRequestAuthCase1AuthType;
   /** Required for plain Git token authentication. For GitLab, the service ignores this field and uses n8n for Git transport. */
   username?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreatePromotionProviderRequestAuth =
   | CreatePromotionProviderRequestAuthCase0
@@ -9947,7 +9947,7 @@ export interface SetOidcConfigurationRequest {
   /** The client ID issued when registering n8n with the OIDC provider. */
   clientId: string;
   /** The client secret issued when registering n8n with the OIDC provider. Submit the redacted sentinel value returned on read to keep the stored secret unchanged. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The OIDC provider's well-known discovery endpoint. */
   discoveryEndpoint: string;
   /** Whether OIDC single sign-on is enabled. */
@@ -10315,7 +10315,7 @@ export interface UpdateLdapConfigurationRequest {
   /** Label shown on the LDAP login button. */
   loginLabel: string;
   /** LDAP server URL. */
-  connectionUrl: string | Redacted.Redacted<string>;
+  connectionUrl: Redacted.Redacted<string>;
   /** Whether to allow unauthorized (self-signed) certificates. */
   allowUnauthorizedCerts: boolean;
   /** TLS/SSL security mode for the LDAP connection. */
@@ -10327,7 +10327,7 @@ export interface UpdateLdapConfigurationRequest {
   /** DN of the LDAP admin user for binding. */
   bindingAdminDn: string;
   /** Password for the LDAP admin user. To keep an existing password unchanged, submit the blanking placeholder from a prior GET response. Use an empty string to clear the password. */
-  bindingAdminPassword: string | Redacted.Redacted<string>;
+  bindingAdminPassword: Redacted.Redacted<string>;
   /** LDAP attribute mapped to the user's first name. */
   firstNameAttribute: string;
   /** LDAP attribute mapped to the user's last name. */
@@ -10677,7 +10677,7 @@ export interface UpdatePromotionProviderRequestAuthCase1 {
   authType: UpdatePromotionProviderRequestAuthCase1AuthType;
   /** Required for plain Git token authentication. For GitLab, the service ignores this field and uses n8n for Git transport. */
   username?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type UpdatePromotionProviderRequestAuth =
   | UpdatePromotionProviderRequestAuthCase0
@@ -10814,7 +10814,7 @@ export interface UpdateSamlConfigurationRequest {
   /** Whether the identity provider must assert that the user's email address is verified before a login is linked to an existing user by email. When disabled, only an explicit negative assertion is rejected. */
   emailVerifiedRequired: boolean;
   /** PEM-encoded private key for signing SAML AuthnRequests. Use an empty string to clear an existing key, or the redaction placeholder from a prior GET to leave it unchanged. */
-  signingPrivateKey: string | Redacted.Redacted<string>;
+  signingPrivateKey: Redacted.Redacted<string>;
   /** PEM-encoded certificate containing the public key matching the signing private key. Use an empty string when unused or to clear an existing certificate. */
   signingCertificate: string;
   /** Assertion Consumer Service binding. */

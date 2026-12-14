@@ -39,7 +39,7 @@ export interface AddClusterInstancesRequest {
   InstanceIdList: StringList;
   OsName?: string | undefined;
   ImageId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyId?: string | undefined;
   SgId?: string | undefined;
   InstanceImportMode?: string | undefined;
@@ -65,7 +65,7 @@ export interface AddInstancesRequest {
   InstanceIdList: StringList;
   OsName?: string | undefined;
   ImageId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyId?: string | undefined;
   SgId?: string | undefined;
   InstanceImportMode?: string | undefined;
@@ -319,7 +319,7 @@ export interface CreateClusterRequest {
   ProgramId?: string | undefined;
   KuberneteApiServer?: string | undefined;
   KuberneteNativeType?: string | undefined;
-  KuberneteNativeSecret?: string | Redacted.Redacted<string> | undefined;
+  KuberneteNativeSecret?: Redacted.Redacted<string> | undefined;
   ProgramIdList?: StringList | undefined;
   EnableLogCollection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

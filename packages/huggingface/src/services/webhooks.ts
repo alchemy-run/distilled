@@ -270,7 +270,7 @@ export interface CreateWebhookRequest {
   /** Secrets of the job started by the webhook, used together with `jobSourceId`: the source job's own secrets are never copied. On update, listed keys are replaced, an empty value removes a secret, and omitted keys keep their stored value. */
   secrets?: CreateWebhookRequestSecretsMap | undefined;
   domains: CreateWebhookRequestDomainsList;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type CreateWebhookResponseWebhookJobCase0EnvironmentMap = {
   [key: string]: string | undefined;
@@ -1106,7 +1106,7 @@ export interface UpdateWebhookRequest {
   /** Secrets of the job started by the webhook, used together with `jobSourceId`: the source job's own secrets are never copied. On update, listed keys are replaced, an empty value removes a secret, and omitted keys keep their stored value. */
   secrets?: UpdateWebhookRequestSecretsMap | undefined;
   domains: UpdateWebhookRequestDomainsList;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateWebhookResponseWebhookJobCase0EnvironmentMap = {
   [key: string]: string | undefined;

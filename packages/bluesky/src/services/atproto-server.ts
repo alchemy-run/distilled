@@ -304,7 +304,7 @@ export interface ConfirmEmailRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   email: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ConfirmEmailResponse {}
 export interface CreateAccountRequest {
@@ -319,7 +319,7 @@ export interface CreateAccountRequest {
   verificationCode?: string | undefined;
   verificationPhone?: string | undefined;
   /** Initial account password. May need to meet instance-specific password strength requirements. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** DID PLC rotation key (aka, recovery key) to be included in PLC creation operation. */
   recoveryKey?: string | undefined;
   /** A signed DID PLC operation to be submitted as part of importing an existing account to this instance. NOTE: this optional field may be updated when full account migration is implemented. */
@@ -379,8 +379,8 @@ export interface CreateSessionRequest {
   atprotoProxy?: string | undefined;
   /** Handle or other identifier supported by the server for the authenticating user. */
   identifier: string;
-  password: string | Redacted.Redacted<string>;
-  authFactorToken?: string | Redacted.Redacted<string> | undefined;
+  password: Redacted.Redacted<string>;
+  authFactorToken?: Redacted.Redacted<string> | undefined;
   /** When true, instead of throwing error for takendown accounts, a valid response with a narrow scoped token will be returned */
   allowTakendown?: boolean | undefined;
 }
@@ -408,8 +408,8 @@ export interface DeleteAccountRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   did: string;
-  password: string | Redacted.Redacted<string>;
-  token: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteAccountResponse {}
 export interface DeleteSessionRequest {
@@ -572,8 +572,8 @@ export interface ReserveSigningKeyResponse {
 export interface ResetPasswordRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
-  token: string | Redacted.Redacted<string>;
-  password: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ResetPasswordResponse {}
 export interface RevokeAppPasswordRequest {
@@ -588,7 +588,7 @@ export interface UpdateEmailRequest {
   email: string;
   emailAuthFactor?: boolean | undefined;
   /** Requires a token from com.atproto.sever.requestEmailUpdate if the account's email has been confirmed. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateEmailResponse {}
 export type ActivateAccountError = BlueskyOpError;

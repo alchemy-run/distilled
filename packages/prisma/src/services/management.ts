@@ -768,7 +768,7 @@ export interface CreateProjectDatabaseResponse {
 }
 export interface CreateProjectTransferRequest {
   id: string;
-  recipientAccessToken: string | Redacted.Redacted<string>;
+  recipientAccessToken: Redacted.Redacted<string>;
 }
 export interface CreateProjectTransferResponse {}
 export interface CreateWorkspaceServiceTokenRequest {

@@ -188,7 +188,7 @@ export interface FetchSettings {
   /** Optional. The URL where the data source file can be fetched. Google Merchant Center supports automatic scheduled uploads using the HTTP, HTTPS or SFTP protocols, so the value will need to be a valid link using one of those three protocols. Immutable for Google Sheets files. */
   fetchUri?: string | undefined;
   /** Optional. An optional password for fetch_uri. Used for [submitting data sources through SFTP](https://support.google.com/merchants/answer/13813117). */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. The day of the month when the data source file should be fetched (1-31). This field can only be set for monthly frequency. */
   dayOfMonth?: number | undefined;
   /** Required. The frequency describing fetch schedule. */

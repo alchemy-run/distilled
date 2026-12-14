@@ -897,7 +897,7 @@ export interface GetOperationsRequest {
 /** Request message for CloudChannelService.ImportCustomer */
 export interface GoogleCloudChannelV1ImportCustomerRequest {
   /** Optional. The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
-  authToken?: string | Redacted.Redacted<string> | undefined;
+  authToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Specifies the customer that will receive imported Cloud Identity information. Format: accounts/{account_id}/customers/{customer_id} */
   customer?: string | undefined;
   /** Optional. Cloud Identity ID of a channel partner who will be the direct reseller for the customer's order. This field is required for 2-tier transfer scenarios and can be provided via the request Parent binding as well. */
@@ -1664,7 +1664,7 @@ export interface GoogleCloudChannelV1ListTransferableSkusRequest {
   /** Customer's Cloud Identity ID */
   cloudIdentityId?: string | undefined;
   /** Optional. The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
-  authToken?: string | Redacted.Redacted<string> | undefined;
+  authToken?: Redacted.Redacted<string> | undefined;
   /** The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". Optional. */
   languageCode?: string | undefined;
   /** A reseller is required to create a customer and use the resource name of the created customer here. Customer_name uses the format: accounts/{account_id}/customers/{customer_id} */
@@ -1903,7 +1903,7 @@ export interface GoogleCloudChannelV1TransferEntitlementsRequest {
   /** Optional. You can specify an optional unique request ID, and if you need to retry your request, the server will know to ignore the request if it's complete. For example, you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if it received the original operation with the same request ID. If it did, it will ignore the second request. The request ID must be a valid [UUID](https://tools.ietf.org/html/rfc4122) with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
   /** The super admin of the resold customer generates this token to authorize a reseller to access their Cloud Identity and purchase entitlements on their behalf. You can omit this token after authorization. See https://support.google.com/a/answer/7643790 for more details. */
-  authToken?: string | Redacted.Redacted<string> | undefined;
+  authToken?: Redacted.Redacted<string> | undefined;
 }
 export interface TransferEntitlementsAccountsCustomersRequest extends GoogleCloudChannelV1TransferEntitlementsRequest {
   /** Selector specifying which fields to include in a partial response. */

@@ -398,7 +398,7 @@ export interface GetListRequest {
   /** Maximum number of results to return. */
   limit?: number | undefined;
   r2AccessKeyId: string;
-  r2SecretAccessKey: string | Redacted.Redacted<string>;
+  r2SecretAccessKey: Redacted.Redacted<string>;
 }
 /** Array of object keys containing logs that match the query. */
 export type GetListResponseKeys = Array<string>;
@@ -460,7 +460,7 @@ export interface GetRetrieveRequest {
   /** R2 bucket prefix logs are stored under. */
   prefix?: string | undefined;
   r2AccessKeyId: string;
-  r2SecretAccessKey: string | Redacted.Redacted<string>;
+  r2SecretAccessKey: Redacted.Redacted<string>;
 }
 export interface GetRetrieveResponse {}
 export interface ListAvailableExplorerDatasetsForAccountRequest {

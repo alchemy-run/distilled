@@ -457,7 +457,7 @@ export interface CreateCoursesAnnouncementsAddOnAttachmentsRequest extends Omit<
   /** Optional. Deprecated, use `item_id` instead. */
   postId?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. This authorization token is required for in-Classroom attachment creation but optional for partner-first attachment creation. Returns an error if not provided for partner-first attachment creation and the developer projects that created the attachment and its parent stream item do not match. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Required. Identifier of the course. */
@@ -557,7 +557,7 @@ export interface CreateCoursesCourseWorkAddOnAttachmentsRequest extends Omit<
   /** Optional. Deprecated, use `item_id` instead. */
   postId?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. This authorization token is required for in-Classroom attachment creation but optional for partner-first attachment creation. Returns an error if not provided for partner-first attachment creation and the developer projects that created the attachment and its parent stream item do not match. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -625,7 +625,7 @@ export interface CreateCoursesCourseWorkMaterialsAddOnAttachmentsRequest extends
   /** Optional. Deprecated, use `item_id` instead. */
   postId?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. This authorization token is required for in-Classroom attachment creation but optional for partner-first attachment creation. Returns an error if not provided for partner-first attachment creation and the developer projects that created the attachment and its parent stream item do not match. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
 }
 /** A level of the criterion. */
 export interface Level {
@@ -688,7 +688,7 @@ export interface CreateCoursesPostsAddOnAttachmentsRequest extends Omit<
   /** Required. Identifier of the course. */
   courseId: string;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. This authorization token is required for in-Classroom attachment creation but optional for partner-first attachment creation. Returns an error if not provided for partner-first attachment creation and the developer projects that created the attachment and its parent stream item do not match. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId?: string | undefined;
   /** Optional. Deprecated, use `item_id` instead. */
@@ -1059,7 +1059,7 @@ export interface GetAddOnContextCoursesAnnouncementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The identifier of the attachment. This field is required for all requests except when the user is in the [Attachment Discovery iframe](https://developers.google.com/workspace/classroom/add-ons/get-started/iframes/attachment-discovery-iframe). */
   attachmentId?: string | undefined;
   /** Optional. Deprecated, use `item_id` instead. */
@@ -1099,7 +1099,7 @@ export interface GetAddOnContextCoursesCourseWorkRequest {
   /** Optional. Deprecated, use `item_id` instead. */
   postId?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Required. Identifier of the course. */
@@ -1117,7 +1117,7 @@ export interface GetAddOnContextCoursesCourseWorkMaterialsRequest {
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetAddOnContextCoursesPostsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1131,7 +1131,7 @@ export interface GetAddOnContextCoursesPostsRequest {
   /** Optional. The identifier of the attachment. This field is required for all requests except when the user is in the [Attachment Discovery iframe](https://developers.google.com/workspace/classroom/add-ons/get-started/iframes/attachment-discovery-iframe). */
   attachmentId?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
-  addOnToken?: string | Redacted.Redacted<string> | undefined;
+  addOnToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCoursesRequest {
   /** Selector specifying which fields to include in a partial response. */

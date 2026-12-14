@@ -41,14 +41,11 @@ const spec: SdkSpec = {
 
   // Sensitive string members (api keys, signing keys, connection strings,
   // OAuth token exchange, …): decoded values arrive wrapped in `Redacted`,
-  // inputs accept `string | Redacted<string>` (unwrapped before hitting the
-  // wire) — see core/protocol-rest.
+  // and a caller sends `Redacted` (unwrapped before hitting the wire) — see
+  // core/protocol-rest.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits ? `T.Sensitive${m.nullable ? " | null" : ""}` : undefined,
-
   // oneOf/anyOf unions: the TS type is the case union; the schema is
   // `S.Unknown.pipe(T.UnionCases([...]))`. Supabase does NOT return merged
   // case keys (unlike Cloudflare), but the decode-side key-set match

@@ -494,7 +494,7 @@ export interface EnableWhiteBoxKeysResponse {
 }
 export interface EncryptRequest {
   KeyId: string;
-  Plaintext: string | Redacted.Redacted<string>;
+  Plaintext: Redacted.Redacted<string>;
   EncryptionContext?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -506,7 +506,7 @@ export interface EncryptResponse {
 }
 export interface EncryptByWhiteBoxRequest {
   KeyId: string;
-  PlainText: string | Redacted.Redacted<string>;
+  PlainText: Redacted.Redacted<string>;
   InitializationVector?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -683,7 +683,7 @@ export interface ImportDataKeyResponse {
 }
 export interface ImportKeyMaterialRequest {
   EncryptedKeyMaterial: string;
-  ImportToken: string | Redacted.Redacted<string>;
+  ImportToken: Redacted.Redacted<string>;
   KeyId: string;
   ValidTo?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -806,7 +806,7 @@ export interface PostQuantumCryptoDecryptResponse {
 }
 export interface PostQuantumCryptoEncryptRequest {
   KeyId: string;
-  PlainText: string | Redacted.Redacted<string>;
+  PlainText: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

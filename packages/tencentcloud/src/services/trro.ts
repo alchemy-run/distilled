@@ -63,7 +63,7 @@ export interface BoundLicensesResponse {
 }
 export interface SecretInfo {
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
 }
 export interface BatchS3SourceInfo {
   Bucket: string;
@@ -95,7 +95,7 @@ export interface OutputStorage {
 }
 export interface CallbackInfo {
   Url: string;
-  Secret: string | Redacted.Redacted<string>;
+  Secret: Redacted.Redacted<string>;
 }
 export interface ExtraSourceInfo {
   Name: string;
@@ -122,7 +122,7 @@ export interface CloudStorage {
   Region: string;
   Bucket: string;
   AccessKey: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   FileNamePrefix?: StringList | undefined;
 }
 export interface CreateCloudRecordingRequest {
@@ -145,7 +145,7 @@ export interface CreateDeviceRequest {
   DeviceId: string;
   DeviceName: string;
   DeviceType: string;
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -691,7 +691,7 @@ export interface ModifyDeviceRequest {
   ProjectId: string;
   DeviceId: string;
   DeviceName?: string | undefined;
-  DeviceToken?: string | Redacted.Redacted<string> | undefined;
+  DeviceToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

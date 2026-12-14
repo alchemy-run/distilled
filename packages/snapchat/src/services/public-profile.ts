@@ -104,8 +104,8 @@ export interface CreateMediaRequest {
   profile_id: string;
   type?: string | undefined;
   name?: string | undefined;
-  key?: string | Redacted.Redacted<string> | undefined;
-  iv?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
+  iv?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMediaResponse {
   request_id?: string | undefined;

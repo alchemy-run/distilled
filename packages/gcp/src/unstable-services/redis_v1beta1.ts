@@ -124,7 +124,7 @@ export interface AuthToken {
   /** Output only. Create time of the auth token. */
   createTime?: string | undefined;
   /** Output only. The service generated authentication token used to connect to the Redis cluster. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Identifier. Name of the auth token. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token} */
   name?: string | undefined;
 }

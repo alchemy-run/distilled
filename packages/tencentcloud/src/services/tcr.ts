@@ -372,7 +372,7 @@ export interface CreateTagRetentionRuleResponse {
   RequestId?: string | undefined;
 }
 export interface CreateUserPersonalRequest {
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1818,7 +1818,7 @@ export interface ReplicationRule {
 }
 export interface PeerReplicationOption {
   PeerRegistryUin: string;
-  PeerRegistryToken: string | Redacted.Redacted<string>;
+  PeerRegistryToken: Redacted.Redacted<string>;
   EnablePeerReplication: boolean;
 }
 export interface ManageReplicationRequest {
@@ -1989,7 +1989,7 @@ export interface ModifyServiceAccountPasswordRequest {
   RegistryId: string;
   Name: string;
   Random: boolean;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2012,7 +2012,7 @@ export interface ModifyTagRetentionRuleResponse {
   RequestId?: string | undefined;
 }
 export interface ModifyUserPasswordPersonalRequest {
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

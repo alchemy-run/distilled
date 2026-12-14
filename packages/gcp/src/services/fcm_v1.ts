@@ -231,7 +231,7 @@ export interface ApnsConfig {
   /** Options for features provided by the FCM SDK for iOS. */
   fcmOptions?: ApnsFcmOptions | undefined;
   /** Optional. [Apple Live Activity](https://developer.apple.com/design/human-interface-guidelines/live-activities) token to send updates to. This token can either be a push token or [push-to-start](https://developer.apple.com/documentation/activitykit/activity/pushtostarttoken) token from Apple. To start, update, or end a live activity remotely using FCM, construct an [`aps payload`](https://developer.apple.com/documentation/activitykit/starting-and-updating-live-activities-with-activitykit-push-notifications#Construct-the-payload-that-starts-a-Live-Activity) and put it in the [`apns.payload`](https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages#ApnsConfig) field. */
-  liveActivityToken?: string | Redacted.Redacted<string> | undefined;
+  liveActivityToken?: Redacted.Redacted<string> | undefined;
 }
 /** Options for features provided by the FCM SDK for Android. */
 export type AndroidFcmOptions = FcmOptions;
@@ -471,7 +471,7 @@ export interface Message {
   /** Output Only. The identifier of the message sent, in the format of `projects/*\/messages/{message_id}`. */
   name?: string | undefined;
   /** Deprecated: Use `fid` instead. During the transition period, this field also accepts a Firebase Installation ID (FID). Registration token to send a message to. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Input only. Basic notification template to use across all platforms. */
   notification?: Notification | undefined;
   /** Input only. Arbitrary key/value payload, which must be UTF-8 encoded. The key should not be a reserved word ("from", "message_type", or any word starting with "google." or "gcm.notification."). When sending payloads containing only data fields to iOS devices, only normal priority (`"apns-priority": "5"`) is allowed in [`ApnsConfig`](/docs/reference/fcm/rest/v1/projects.messages#apnsconfig). */

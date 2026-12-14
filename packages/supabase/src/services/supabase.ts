@@ -83,7 +83,7 @@ export interface V1AcceptInviteExternalJitAccessRequest {
   /** Project ref */
   ref: string;
   email: string;
-  token: T.Sensitive;
+  token: Redacted.Redacted<string>;
 }
 export interface JitAccessResponseOutputUserRolesItemAllowedNetworksAllowedCidrsItem {
   cidr: string;
@@ -202,7 +202,7 @@ export interface JitAuthorizeAccessResponseOutput {
 export interface CreateSecretBodyItem {
   /** Secret name must not start with the SUPABASE_ prefix. */
   name: string;
-  value: T.Sensitive;
+  value: Redacted.Redacted<string>;
 }
 export type CreateSecretBody = Array<CreateSecretBodyItem>;
 export interface V1BulkCreateSecretsRequest {
@@ -464,7 +464,7 @@ export type V1CreateAProjectRequestDesiredInstanceSize =
 export type V1CreateAProjectRequestDataApiExposedSchemasList = Array<string>;
 export interface V1CreateAProjectRequest {
   /** Database password */
-  db_pass: T.Sensitive;
+  db_pass: Redacted.Redacted<string>;
   /** Name of your project */
   name: string;
   /** Deprecated: Use `organization_slug` instead. */
@@ -3306,7 +3306,7 @@ export interface V1UpdateAuthServiceConfigRequest {
   mailer_subjects_email_change?: string | null | undefined;
   mailer_subjects_magic_link?: string | null | undefined;
   mailer_subjects_reauthentication?: string | null | undefined;
-  mailer_subjects_password_changed_notification?: T.Sensitive | null | undefined;
+  mailer_subjects_password_changed_notification?: Redacted.Redacted<string> | null | undefined;
   mailer_subjects_email_changed_notification?: string | null | undefined;
   mailer_subjects_phone_changed_notification?: string | null | undefined;
   mailer_subjects_mfa_factor_enrolled_notification?: string | null | undefined;
@@ -3319,7 +3319,10 @@ export interface V1UpdateAuthServiceConfigRequest {
   mailer_templates_email_change_content?: string | null | undefined;
   mailer_templates_magic_link_content?: string | null | undefined;
   mailer_templates_reauthentication_content?: string | null | undefined;
-  mailer_templates_password_changed_notification_content?: T.Sensitive | null | undefined;
+  mailer_templates_password_changed_notification_content?:
+    | Redacted.Redacted<string>
+    | null
+    | undefined;
   mailer_templates_email_changed_notification_content?: string | null | undefined;
   mailer_templates_phone_changed_notification_content?: string | null | undefined;
   mailer_templates_mfa_factor_enrolled_notification_content?: string | null | undefined;
@@ -3348,7 +3351,7 @@ export interface V1UpdateAuthServiceConfigRequest {
     | (string & {})
     | null
     | undefined;
-  security_captcha_secret?: T.Sensitive | null | undefined;
+  security_captcha_secret?: Redacted.Redacted<string> | null | undefined;
   /** Session timebox in hours. Maximum 8760 hours (1 year). */
   sessions_timebox?: number | null | undefined;
   /** Session inactivity timeout in hours. Maximum 8760 hours (1 year). */
@@ -3386,27 +3389,27 @@ export interface V1UpdateAuthServiceConfigRequest {
   sms_provider?: V1UpdateAuthServiceConfigRequestSmsProvider | (string & {}) | null | undefined;
   sms_messagebird_access_key?: string | null | undefined;
   sms_messagebird_originator?: string | null | undefined;
-  sms_test_otp?: T.Sensitive | null | undefined;
+  sms_test_otp?: Redacted.Redacted<string> | null | undefined;
   sms_test_otp_valid_until?: string | null | undefined;
-  sms_textlocal_api_key?: T.Sensitive | null | undefined;
+  sms_textlocal_api_key?: Redacted.Redacted<string> | null | undefined;
   sms_textlocal_sender?: string | null | undefined;
   sms_twilio_account_sid?: string | null | undefined;
-  sms_twilio_auth_token?: T.Sensitive | null | undefined;
+  sms_twilio_auth_token?: Redacted.Redacted<string> | null | undefined;
   sms_twilio_content_sid?: string | null | undefined;
   sms_twilio_message_service_sid?: string | null | undefined;
   sms_twilio_verify_account_sid?: string | null | undefined;
-  sms_twilio_verify_auth_token?: T.Sensitive | null | undefined;
+  sms_twilio_verify_auth_token?: Redacted.Redacted<string> | null | undefined;
   sms_twilio_verify_message_service_sid?: string | null | undefined;
-  sms_vonage_api_key?: T.Sensitive | null | undefined;
-  sms_vonage_api_secret?: T.Sensitive | null | undefined;
+  sms_vonage_api_key?: Redacted.Redacted<string> | null | undefined;
+  sms_vonage_api_secret?: Redacted.Redacted<string> | null | undefined;
   sms_vonage_from?: string | null | undefined;
   sms_template?: string | null | undefined;
   hook_mfa_verification_attempt_enabled?: boolean | null | undefined;
   hook_mfa_verification_attempt_uri?: string | null | undefined;
   hook_mfa_verification_attempt_secrets?: string | null | undefined;
   hook_password_verification_attempt_enabled?: boolean | null | undefined;
-  hook_password_verification_attempt_uri?: T.Sensitive | null | undefined;
-  hook_password_verification_attempt_secrets?: T.Sensitive | null | undefined;
+  hook_password_verification_attempt_uri?: Redacted.Redacted<string> | null | undefined;
+  hook_password_verification_attempt_secrets?: Redacted.Redacted<string> | null | undefined;
   hook_custom_access_token_enabled?: boolean | null | undefined;
   hook_custom_access_token_uri?: string | null | undefined;
   hook_custom_access_token_secrets?: string | null | undefined;
@@ -3425,95 +3428,95 @@ export interface V1UpdateAuthServiceConfigRequest {
   external_apple_enabled?: boolean | null | undefined;
   external_apple_client_id?: string | null | undefined;
   external_apple_email_optional?: boolean | null | undefined;
-  external_apple_secret?: T.Sensitive | null | undefined;
+  external_apple_secret?: Redacted.Redacted<string> | null | undefined;
   external_apple_additional_client_ids?: string | null | undefined;
   external_azure_enabled?: boolean | null | undefined;
   external_azure_client_id?: string | null | undefined;
   external_azure_email_optional?: boolean | null | undefined;
-  external_azure_secret?: T.Sensitive | null | undefined;
+  external_azure_secret?: Redacted.Redacted<string> | null | undefined;
   external_azure_url?: string | null | undefined;
   external_bitbucket_enabled?: boolean | null | undefined;
   external_bitbucket_client_id?: string | null | undefined;
   external_bitbucket_email_optional?: boolean | null | undefined;
-  external_bitbucket_secret?: T.Sensitive | null | undefined;
+  external_bitbucket_secret?: Redacted.Redacted<string> | null | undefined;
   external_discord_enabled?: boolean | null | undefined;
   external_discord_client_id?: string | null | undefined;
   external_discord_email_optional?: boolean | null | undefined;
-  external_discord_secret?: T.Sensitive | null | undefined;
+  external_discord_secret?: Redacted.Redacted<string> | null | undefined;
   external_facebook_enabled?: boolean | null | undefined;
   external_facebook_client_id?: string | null | undefined;
   external_facebook_email_optional?: boolean | null | undefined;
-  external_facebook_secret?: T.Sensitive | null | undefined;
+  external_facebook_secret?: Redacted.Redacted<string> | null | undefined;
   external_figma_enabled?: boolean | null | undefined;
   external_figma_client_id?: string | null | undefined;
   external_figma_email_optional?: boolean | null | undefined;
-  external_figma_secret?: T.Sensitive | null | undefined;
+  external_figma_secret?: Redacted.Redacted<string> | null | undefined;
   external_github_enabled?: boolean | null | undefined;
   external_github_client_id?: string | null | undefined;
   external_github_email_optional?: boolean | null | undefined;
-  external_github_secret?: T.Sensitive | null | undefined;
+  external_github_secret?: Redacted.Redacted<string> | null | undefined;
   external_gitlab_enabled?: boolean | null | undefined;
   external_gitlab_client_id?: string | null | undefined;
   external_gitlab_email_optional?: boolean | null | undefined;
-  external_gitlab_secret?: T.Sensitive | null | undefined;
+  external_gitlab_secret?: Redacted.Redacted<string> | null | undefined;
   external_gitlab_url?: string | null | undefined;
   external_google_enabled?: boolean | null | undefined;
   external_google_client_id?: string | null | undefined;
   external_google_email_optional?: boolean | null | undefined;
-  external_google_secret?: T.Sensitive | null | undefined;
+  external_google_secret?: Redacted.Redacted<string> | null | undefined;
   external_google_additional_client_ids?: string | null | undefined;
   external_google_skip_nonce_check?: boolean | null | undefined;
   external_kakao_enabled?: boolean | null | undefined;
   external_kakao_client_id?: string | null | undefined;
   external_kakao_email_optional?: boolean | null | undefined;
-  external_kakao_secret?: T.Sensitive | null | undefined;
+  external_kakao_secret?: Redacted.Redacted<string> | null | undefined;
   external_keycloak_enabled?: boolean | null | undefined;
   external_keycloak_client_id?: string | null | undefined;
   external_keycloak_email_optional?: boolean | null | undefined;
-  external_keycloak_secret?: T.Sensitive | null | undefined;
+  external_keycloak_secret?: Redacted.Redacted<string> | null | undefined;
   external_keycloak_url?: string | null | undefined;
   external_linkedin_oidc_enabled?: boolean | null | undefined;
   external_linkedin_oidc_client_id?: string | null | undefined;
   external_linkedin_oidc_email_optional?: boolean | null | undefined;
-  external_linkedin_oidc_secret?: T.Sensitive | null | undefined;
+  external_linkedin_oidc_secret?: Redacted.Redacted<string> | null | undefined;
   external_slack_oidc_enabled?: boolean | null | undefined;
   external_slack_oidc_client_id?: string | null | undefined;
   external_slack_oidc_email_optional?: boolean | null | undefined;
-  external_slack_oidc_secret?: T.Sensitive | null | undefined;
+  external_slack_oidc_secret?: Redacted.Redacted<string> | null | undefined;
   external_notion_enabled?: boolean | null | undefined;
   external_notion_client_id?: string | null | undefined;
   external_notion_email_optional?: boolean | null | undefined;
-  external_notion_secret?: T.Sensitive | null | undefined;
+  external_notion_secret?: Redacted.Redacted<string> | null | undefined;
   external_slack_enabled?: boolean | null | undefined;
   external_slack_client_id?: string | null | undefined;
   external_slack_email_optional?: boolean | null | undefined;
-  external_slack_secret?: T.Sensitive | null | undefined;
+  external_slack_secret?: Redacted.Redacted<string> | null | undefined;
   external_spotify_enabled?: boolean | null | undefined;
   external_spotify_client_id?: string | null | undefined;
   external_spotify_email_optional?: boolean | null | undefined;
-  external_spotify_secret?: T.Sensitive | null | undefined;
+  external_spotify_secret?: Redacted.Redacted<string> | null | undefined;
   external_twitch_enabled?: boolean | null | undefined;
   external_twitch_client_id?: string | null | undefined;
   external_twitch_email_optional?: boolean | null | undefined;
-  external_twitch_secret?: T.Sensitive | null | undefined;
+  external_twitch_secret?: Redacted.Redacted<string> | null | undefined;
   external_twitter_enabled?: boolean | null | undefined;
   external_twitter_client_id?: string | null | undefined;
   external_twitter_email_optional?: boolean | null | undefined;
-  external_twitter_secret?: T.Sensitive | null | undefined;
+  external_twitter_secret?: Redacted.Redacted<string> | null | undefined;
   external_x_enabled?: boolean | null | undefined;
   external_x_client_id?: string | null | undefined;
   external_x_email_optional?: boolean | null | undefined;
-  external_x_secret?: T.Sensitive | null | undefined;
+  external_x_secret?: Redacted.Redacted<string> | null | undefined;
   external_workos_enabled?: boolean | null | undefined;
   external_workos_client_id?: string | null | undefined;
-  external_workos_secret?: T.Sensitive | null | undefined;
+  external_workos_secret?: Redacted.Redacted<string> | null | undefined;
   external_workos_url?: string | null | undefined;
   external_web3_solana_enabled?: boolean | null | undefined;
   external_web3_ethereum_enabled?: boolean | null | undefined;
   external_zoom_enabled?: boolean | null | undefined;
   external_zoom_client_id?: string | null | undefined;
   external_zoom_email_optional?: boolean | null | undefined;
-  external_zoom_secret?: T.Sensitive | null | undefined;
+  external_zoom_secret?: Redacted.Redacted<string> | null | undefined;
   db_max_pool_size?: number | null | undefined;
   db_max_pool_size_unit?:
     | V1UpdateAuthServiceConfigRequestDbMaxPoolSizeUnit
@@ -3535,7 +3538,7 @@ export interface V1UpdateAuthServiceConfigRequest {
   mfa_phone_otp_length?: number | null | undefined;
   mfa_phone_template?: string | null | undefined;
   nimbus_oauth_client_id?: string | null | undefined;
-  nimbus_oauth_client_secret?: T.Sensitive | null | undefined;
+  nimbus_oauth_client_secret?: Redacted.Redacted<string> | null | undefined;
   oauth_server_enabled?: boolean | null | undefined;
   oauth_server_allow_dynamic_registration?: boolean | null | undefined;
   oauth_server_authorization_path?: string | null | undefined;
@@ -3550,7 +3553,7 @@ export interface V1UpdateBackupScheduleRequest {
 export interface V1UpdateDatabasePasswordRequest {
   /** Project ref */
   ref: string;
-  password: T.Sensitive;
+  password: Redacted.Redacted<string>;
 }
 export interface V1UpdatePasswordResponseOutput {
   message: string;

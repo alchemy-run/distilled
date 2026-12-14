@@ -259,7 +259,7 @@ export interface DataSourceFileUpload {
   HBASESite?: string | undefined;
   KeyTab?: string | undefined;
   KRB5Conf?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   PublicKey?: string | undefined;
 }
 export interface CreateDataSourceRequest {

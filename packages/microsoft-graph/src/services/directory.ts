@@ -1772,7 +1772,7 @@ export interface DeviceLocalCredential {
   /** When the local administrator account credential for the device object was backed up to Azure Active Directory. */
   backupDateTime?: string | undefined;
   /** The password for the local administrator account that is backed up to Azure Active Directory and returned as a Base64 encoded value. */
-  passwordBase64?: string | Redacted.Redacted<string> | undefined;
+  passwordBase64?: Redacted.Redacted<string> | undefined;
 }
 /** The credentials of the device's local administrator account backed up to Azure Active Directory. */
 export type CreateDeviceLocalCredentialsRequestCredentialsList = Array<DeviceLocalCredential>;

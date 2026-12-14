@@ -342,9 +342,9 @@ export interface IdentityServiceGoogleConfig {
 /** The structure holds the LDAP simple binding credential. */
 export interface IdentityServiceSimpleBindCredentials {
   /** Output only. The encrypted password of the service account object/user. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Required. Input only. The password of the service account object/user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required. The distinguished name(DN) of the service account object/user. */
   dn?: string | undefined;
 }
@@ -402,7 +402,7 @@ export interface IdentityServiceOidcConfig {
   /** Prefix to prepend to user name. */
   userPrefix?: string | undefined;
   /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Claim in OIDC ID token that holds username. */
   userClaim?: string | undefined;
   /** Claim in OIDC ID token that holds group information. */
@@ -422,7 +422,7 @@ export interface IdentityServiceOidcConfig {
   /** PEM-encoded CA for OIDC provider. */
   certificateAuthorityData?: string | undefined;
   /** Output only. Encrypted OIDC Client secret */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Configuration for the SAML Auth flow. */
@@ -455,9 +455,9 @@ export interface IdentityServiceAzureADConfig {
   /** Optional. Claim in the AzureAD ID Token that holds the user details. */
   userClaim?: string | undefined;
   /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Output only. Encrypted AzureAD client secret. */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  encryptedClientSecret?: Redacted.Redacted<string> | undefined;
   /** ID for the registered client application that makes authentication requests to the Azure AD identity provider. */
   clientId?: string | undefined;
 }

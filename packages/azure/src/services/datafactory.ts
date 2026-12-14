@@ -4556,7 +4556,7 @@ export interface AmazonMWSLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Amazon Marketplace Web Service linked service. */
 export interface AmazonMWSLinkedService {
@@ -4621,7 +4621,7 @@ export interface AmazonRdsForLinkedServiceTypeProperties {
   /** Specifies whether the driver returns column value with the TIMESTAMP WITH TIME ZONE data type as DateTime or string. This setting is ignored if supportV1DataTypes is not true, default value is true. Type: boolean. Only used for Version 2.0. */
   fetchTswtzAsTimestamp?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** AmazonRdsForOracle database. This linked service has supported version property. The Version 1.0 is scheduled for deprecation while your pipeline will continue to run after EOL but without any bug fix or new features. */
 export interface AmazonRdsForOracleLinkedService {
@@ -4726,7 +4726,7 @@ export interface AmazonRdsForSqlServerLinkedServiceTypeProperties {
   /** The on-premises Windows authentication password. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Sql always encrypted properties. */
   alwaysEncryptedSettings?: SqlAlwaysEncryptedProperties | undefined;
 }
@@ -4769,7 +4769,7 @@ export interface AmazonRedshiftLinkedServiceTypeProperties {
   /** The TCP port number that the Amazon Redshift server uses to listen for client connections. The default value is 5439. Type: integer (or Expression with resultType integer). */
   port?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Amazon Redshift. */
 export interface AmazonRedshiftLinkedService {
@@ -4808,7 +4808,7 @@ export interface AmazonS3CompatibleLinkedServiceTypeProperties {
   /** If true, use S3 path-style access instead of virtual hosted-style access. Default value is false. Type: boolean (or Expression with resultType boolean). */
   forcePathStyle?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Amazon S3 Compatible. */
 export interface AmazonS3CompatibleLinkedService {
@@ -4849,7 +4849,7 @@ export interface AmazonS3LinkedServiceTypeProperties {
   /** The session token for the S3 temporary security credential. */
   sessionToken?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Amazon S3. */
 export interface AmazonS3LinkedService {
@@ -4915,7 +4915,7 @@ export interface AsanaLinkedServiceTypeProperties {
   /** The api token for the Asana source. */
   apiToken: SecretBase;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Asana. */
 export interface AsanaLinkedService {
@@ -4956,7 +4956,7 @@ export interface AzureBatchLinkedServiceTypeProperties {
   /** The Azure Storage linked service reference. */
   linkedServiceName: LinkedServiceReference;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
 }
@@ -5001,7 +5001,7 @@ export interface AzureBlobFSLinkedServiceTypeProperties {
   /** Indicates the azure cloud type of the service principle auth. Allowed values are AzurePublic, AzureChina, AzureUsGovernment, AzureGermany. Default value is the data factory regions' cloud type. Type: string (or Expression with resultType string). */
   azureCloudType?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
   /** The service principal credential type to use in Server-To-Server authentication. 'ServicePrincipalKey' for key/secret, 'ServicePrincipalCert' for certificate. Type: string (or Expression with resultType string). */
@@ -5069,7 +5069,7 @@ export interface AzureBlobStorageLinkedServiceTypeProperties {
   /** Specify the kind of your storage account. Allowed values are: Storage (general purpose v1), StorageV2 (general purpose v2), BlobStorage, or BlockBlobStorage. Type: string (or Expression with resultType string). */
   accountKind?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
   /** The type used for authentication. Type: string. */
@@ -5161,7 +5161,7 @@ export interface AzureDataLakeAnalyticsLinkedServiceTypeProperties {
   /** Azure Data Lake Analytics URI Type: string (or Expression with resultType string). */
   dataLakeAnalyticsUri?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Azure Data Lake Analytics linked service. */
 export interface AzureDataLakeAnalyticsLinkedService {
@@ -5208,7 +5208,7 @@ export interface AzureDataLakeStoreLinkedServiceTypeProperties {
   /** Data Lake Store account resource group name (if different from Data Factory account). Type: string (or Expression with resultType string). */
   resourceGroupName?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
 }
@@ -5247,7 +5247,7 @@ export interface AzureDatabricksDetltaLakeLinkedServiceTypeProperties {
   /** The id of an existing interactive cluster that will be used for all runs of this job. Type: string (or Expression with resultType string). */
   clusterId?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
   /** Workspace resource id for databricks REST API. Type: string (or Expression with resultType string). */
@@ -5332,7 +5332,7 @@ export interface AzureDatabricksLinkedServiceTypeProperties {
   /** Enable the elastic disk on the new cluster. This property is now ignored, and takes the default elastic disk behavior in Databricks (elastic disks are always enabled). Type: boolean (or Expression with resultType boolean). */
   newClusterEnableElasticDisk?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The policy id for limiting the ability to configure clusters based on a user defined set of rules. Type: string (or Expression with resultType string). */
   policyId?: unknown | undefined;
   /** The credential reference containing authentication information. */
@@ -5387,7 +5387,7 @@ export interface AzureFileStorageLinkedServiceTypeProperties {
   /** The azure file share snapshot version. Type: string (or Expression with resultType string). */
   snapshot?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** File service endpoint of the Azure File Storage resource. It is mutually exclusive with connectionString, sasUri property. */
   serviceEndpoint?: unknown | undefined;
   /** The credential reference containing authentication information. */
@@ -5426,7 +5426,7 @@ export interface AzureFunctionLinkedServiceTypeProperties {
   /** Function or Host key for Azure Function App. */
   functionKey?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
   /** Allowed token audiences for azure function. Type: string (or Expression with resultType string). */
@@ -5508,7 +5508,7 @@ export interface AzureMLLinkedServiceTypeProperties {
   /** The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string). */
   tenant?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Type of authentication (Required to specify MSI) used to connect to AzureML. Type: string (or Expression with resultType string). */
   authentication?: unknown | undefined;
 }
@@ -5555,7 +5555,7 @@ export interface AzureMLServiceLinkedServiceTypeProperties {
   /** The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string). */
   tenant?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Azure ML Service linked service. */
 export interface AzureMLServiceLinkedService {
@@ -5590,7 +5590,7 @@ export interface AzureMariaDBLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   pwd?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Azure Database for MariaDB linked service. */
 export interface AzureMariaDBLinkedService {
@@ -5625,7 +5625,7 @@ export interface AzureMySqlLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   password?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Azure MySQL database linked service. */
 export interface AzureMySqlLinkedService {
@@ -5682,7 +5682,7 @@ export interface AzurePostgreSqlLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   password?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The ID of the service principal used to authenticate against Azure Database for PostgreSQL Flexible server. Type: string (or Expression with resultType string). */
   servicePrincipalId?: unknown | undefined;
   /** The key of the service principal used to authenticate against Azure Database for PostgreSQL Flexible server. */
@@ -5733,7 +5733,7 @@ export interface AzureSearchLinkedServiceTypeProperties {
   /** Admin Key for Azure Search service */
   key?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Windows Azure Search Service. */
 export interface AzureSearchLinkedService {
@@ -5828,7 +5828,7 @@ export interface AzureSqlDWLinkedServiceTypeProperties {
   /** Indicates the azure cloud type of the service principle auth. Allowed values are AzurePublic, AzureChina, AzureUsGovernment, AzureGermany. Default value is the data factory regions' cloud type. Type: string (or Expression with resultType string). */
   azureCloudType?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
 }
@@ -5925,7 +5925,7 @@ export interface AzureSqlDatabaseLinkedServiceTypeProperties {
   /** Indicates the azure cloud type of the service principle auth. Allowed values are AzurePublic, AzureChina, AzureUsGovernment, AzureGermany. Default value is the data factory regions' cloud type. Type: string (or Expression with resultType string). */
   azureCloudType?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Sql always encrypted properties. */
   alwaysEncryptedSettings?: SqlAlwaysEncryptedProperties | undefined;
   /** The credential reference containing authentication information. */
@@ -6024,7 +6024,7 @@ export interface AzureSqlMILinkedServiceTypeProperties {
   /** Indicates the azure cloud type of the service principle auth. Allowed values are AzurePublic, AzureChina, AzureUsGovernment, AzureGermany. Default value is the data factory regions' cloud type. Type: string (or Expression with resultType string). */
   azureCloudType?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Sql always encrypted properties. */
   alwaysEncryptedSettings?: SqlAlwaysEncryptedProperties | undefined;
   /** The credential reference containing authentication information. */
@@ -6067,7 +6067,7 @@ export interface AzureStorageLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of sasToken in sas uri. */
   sasToken?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** The storage account linked service. */
 export interface AzureStorageLinkedService {
@@ -6141,7 +6141,7 @@ export interface AzureTableStorageLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of sasToken in sas uri. */
   sasToken?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Table service endpoint of the Azure Table Storage resource. It is mutually exclusive with connectionString, sasUri property. */
   serviceEndpoint?: unknown | undefined;
   /** The credential reference containing authentication information. */
@@ -6186,7 +6186,7 @@ export interface CassandraLinkedServiceTypeProperties {
   /** Password for authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Cassandra data source. */
 export interface CassandraLinkedService {
@@ -6241,7 +6241,7 @@ export interface CommonDataServiceForAppsLinkedServiceTypeProperties {
   /** The credential of the service principal object in Azure Active Directory. If servicePrincipalCredentialType is 'ServicePrincipalKey', servicePrincipalCredential can be SecureString or AzureKeyVaultSecretReference. If servicePrincipalCredentialType is 'ServicePrincipalCert', servicePrincipalCredential can only be AzureKeyVaultSecretReference. */
   servicePrincipalCredential?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Common Data Service for Apps linked service. */
 export interface CommonDataServiceForAppsLinkedService {
@@ -6286,7 +6286,7 @@ export interface ConcurLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Concur Service linked service. */
 export interface ConcurLinkedService {
@@ -6339,7 +6339,7 @@ export interface CosmosDbLinkedServiceTypeProperties {
   /** The connection mode used to access CosmosDB account. Type: string. */
   connectionMode?: CosmosDbConnectionMode | (string & {}) | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
 }
@@ -6411,7 +6411,7 @@ export interface CouchbaseLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of credString in connection string. */
   credString?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Couchbase server linked service. */
 export interface CouchbaseLinkedService {
@@ -6470,7 +6470,7 @@ export interface DataworldLinkedServiceTypeProperties {
   /** The api token for the Dataworld source. */
   apiToken: SecretBase;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Dataworld. */
 export interface DataworldLinkedService {
@@ -6517,7 +6517,7 @@ export interface Db2LinkedServiceTypeProperties {
   /** Certificate Common Name when TLS is enabled. It is mutually exclusive with connectionString property. Type: string (or Expression with resultType string). */
   certificateCommonName?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. It is mutually exclusive with connectionString property. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for DB2 data source. */
 export interface Db2LinkedService {
@@ -6584,7 +6584,7 @@ export interface DynamicsAXLinkedServiceTypeProperties {
   /** Specify the resource you are requesting authorization. Type: string (or Expression with resultType string). */
   aadResourceId: unknown;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Dynamics AX linked service. */
 export interface DynamicsAXLinkedService {
@@ -6641,7 +6641,7 @@ export interface DynamicsCrmLinkedServiceTypeProperties {
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Dynamics CRM linked service. */
 export interface DynamicsCrmLinkedService {
@@ -6696,7 +6696,7 @@ export interface DynamicsLinkedServiceTypeProperties {
   /** The credential of the service principal object in Azure Active Directory. If servicePrincipalCredentialType is 'ServicePrincipalKey', servicePrincipalCredential can be SecureString or AzureKeyVaultSecretReference. If servicePrincipalCredentialType is 'ServicePrincipalCert', servicePrincipalCredential can only be AzureKeyVaultSecretReference. */
   servicePrincipalCredential?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
 }
@@ -6741,7 +6741,7 @@ export interface EloquaLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Eloqua server linked service. */
 export interface EloquaLinkedService {
@@ -6778,7 +6778,7 @@ export interface FileServerLinkedServiceTypeProperties {
   /** Password to logon the server. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** File system linked service. */
 export interface FileServerLinkedService {
@@ -6821,7 +6821,7 @@ export interface FtpServerLinkedServiceTypeProperties {
   /** Password to logon the FTP server. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** If true, connect to the FTP server over SSL/TLS channel. Default value is true. Type: boolean (or Expression with resultType boolean). */
   enableSsl?: unknown | undefined;
   /** If true, validate the FTP server SSL certificate when connect over SSL/TLS channel. Default value is true. Type: boolean (or Expression with resultType boolean). */
@@ -6888,7 +6888,7 @@ export interface GoogleAdWordsLinkedServiceTypeProperties {
   /** Specifies whether to use the legacy data type mappings, which maps float, int32 and int64 from Google to string. Do not set this to true unless you want to keep backward compatibility with legacy driver's data type mappings. Type: boolean (or Expression with resultType boolean). */
   supportLegacyDataTypes?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Google AdWords service linked service. */
 export interface GoogleAdWordsLinkedService {
@@ -6943,7 +6943,7 @@ export interface GoogleBigQueryLinkedServiceTypeProperties {
   /** Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.Type: boolean (or Expression with resultType boolean). */
   useSystemTrustStore?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Google BigQuery service linked service. */
 export interface GoogleBigQueryLinkedService {
@@ -6988,7 +6988,7 @@ export interface GoogleBigQueryV2LinkedServiceTypeProperties {
   /** The content of the .json key file that is used to authenticate the service account. Type: string (or Expression with resultType string). */
   keyFileContent?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Google BigQuery service linked service. */
 export interface GoogleBigQueryV2LinkedService {
@@ -7025,7 +7025,7 @@ export interface GoogleCloudStorageLinkedServiceTypeProperties {
   /** This value specifies the endpoint to access with the Google Cloud Storage Connector. This is an optional property; change it only if you want to try a different service endpoint or want to switch between https and http. Type: string (or Expression with resultType string). */
   serviceUrl?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Google Cloud Storage. */
 export interface GoogleCloudStorageLinkedService {
@@ -7058,7 +7058,7 @@ export interface GoogleSheetsLinkedServiceTypeProperties {
   /** The api token for the GoogleSheets source. */
   apiToken: SecretBase;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for GoogleSheets. */
 export interface GoogleSheetsLinkedService {
@@ -7095,7 +7095,7 @@ export interface GreenplumLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   pwd?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The authentication type to use. Type: string. Only used for V2. */
   authenticationType?: GreenplumAuthenticationType | (string & {}) | undefined;
   /** Host name for connection. Type: string. Only used for V2. */
@@ -7162,7 +7162,7 @@ export interface HBaseLinkedServiceTypeProperties {
   /** Specifies whether to allow self-signed certificates from the server. The default value is false. */
   allowSelfSignedServerCert?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** HBase server linked service. */
 export interface HBaseLinkedService {
@@ -7210,7 +7210,7 @@ export interface HDInsightLinkedServiceTypeProperties {
   /** A reference to the Azure SQL linked service that points to the HCatalog database. */
   hcatalogLinkedServiceName?: LinkedServiceReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Specify if the HDInsight is created with ESP (Enterprise Security Package). Type: Boolean. */
   isEspEnabled?: unknown | undefined;
   /** Specify the FileSystem if the main storage for the HDInsight is ADLS Gen2. Type: string (or Expression with resultType string). */
@@ -7327,7 +7327,7 @@ export interface HDInsightOnDemandLinkedServiceTypeProperties {
   /** Specifies the Yarn configuration parameters (yarn-site.xml) for the HDInsight cluster. */
   yarnConfiguration?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Specifies the size of the head node for the HDInsight cluster. */
   headNodeSize?: unknown | undefined;
   /** Specifies the size of the data node for the HDInsight cluster. */
@@ -7374,7 +7374,7 @@ export interface HdfsLinkedServiceTypeProperties {
   /** Type of authentication used to connect to the HDFS. Possible values are: Anonymous and Windows. Type: string (or Expression with resultType string). */
   authenticationType?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** User name for Windows authentication. Type: string (or Expression with resultType string). */
   userName?: unknown | undefined;
   /** Password for Windows authentication. */
@@ -7451,7 +7451,7 @@ export interface HiveLinkedServiceTypeProperties {
   /** Specifies whether to allow self-signed certificates from the server. The default value is false. */
   allowSelfSignedServerCert?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Hive Server linked service. */
 export interface HiveLinkedService {
@@ -7501,7 +7501,7 @@ export interface HttpLinkedServiceTypeProperties {
   /** Thumbprint of certificate for ClientCertificate authentication. Only valid for on-premises copy. For on-premises copy with ClientCertificate authentication, either CertThumbprint or EmbeddedCertData/Password should be specified. Type: string (or Expression with resultType string). */
   certThumbprint?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** If true, validate the HTTPS server SSL certificate. Default value is true. Type: boolean (or Expression with resultType boolean). */
   enableServerCertificateValidation?: unknown | undefined;
 }
@@ -7548,7 +7548,7 @@ export interface HubspotLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Hubspot Service linked service. */
 export interface HubspotLinkedService {
@@ -7607,7 +7607,7 @@ export interface ImpalaLinkedServiceTypeProperties {
   /** Specifies whether to allow self-signed certificates from the server. The default value is false. */
   allowSelfSignedServerCert?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Impala server linked service. */
 export interface ImpalaLinkedService {
@@ -7648,7 +7648,7 @@ export interface InformixLinkedServiceTypeProperties {
   /** Password for Basic authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Informix linked service. */
 export interface InformixLinkedService {
@@ -7691,7 +7691,7 @@ export interface JiraLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Jira Service linked service. */
 export interface JiraLinkedService {
@@ -7739,7 +7739,7 @@ export interface LakeHouseLinkedServiceTypeProperties {
   /** The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string). */
   tenant?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The service principal credential type to use in Server-To-Server authentication. 'ServicePrincipalKey' for key/secret, 'ServicePrincipalCert' for certificate. Type: string (or Expression with resultType string). */
   servicePrincipalCredentialType?: unknown | undefined;
   /** The credential of the service principal object in Azure Active Directory. If servicePrincipalCredentialType is 'ServicePrincipalKey', servicePrincipalCredential can be SecureString or AzureKeyVaultSecretReference. If servicePrincipalCredentialType is 'ServicePrincipalCert', servicePrincipalCredential can only be AzureKeyVaultSecretReference. */
@@ -7786,7 +7786,7 @@ export interface MagentoLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Magento server linked service. */
 export interface MagentoLinkedService {
@@ -7835,7 +7835,7 @@ export interface MariaDBLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   password?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** MariaDB server linked service. */
 export interface MariaDBLinkedService {
@@ -7878,7 +7878,7 @@ export interface MarketoLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Marketo server linked service. */
 export interface MarketoLinkedService {
@@ -7919,7 +7919,7 @@ export interface MicrosoftAccessLinkedServiceTypeProperties {
   /** Password for Basic authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Microsoft Access linked service. */
 export interface MicrosoftAccessLinkedService {
@@ -8005,7 +8005,7 @@ export interface MongoDbLinkedServiceTypeProperties {
   /** Specifies whether to allow self-signed certificates from the server. The default value is false. Type: boolean (or Expression with resultType boolean). */
   allowSelfSignedServerCert?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for MongoDb data source. */
 export interface MongoDbLinkedService {
@@ -8085,7 +8085,7 @@ export interface MySqlLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   password?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** This allows the special "zero" date value 0000-00-00 to be retrieved from the database. Type: boolean. */
   allowZeroDateTime?: unknown | undefined;
   /** The length of time (in seconds) to wait for a connection to the server before terminating the attempt and generating an error. Type: integer. */
@@ -8146,7 +8146,7 @@ export interface NetezzaLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   pwd?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Netezza linked service. */
 export interface NetezzaLinkedService {
@@ -8213,7 +8213,7 @@ export interface ODataLinkedServiceTypeProperties {
   /** Specify the password of your certificate if your certificate has a password and you are using AadServicePrincipal authentication. Type: string (or Expression with resultType string). */
   servicePrincipalEmbeddedCertPassword?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Open Data Protocol (OData) linked service. */
 export interface ODataLinkedService {
@@ -8252,7 +8252,7 @@ export interface OdbcLinkedServiceTypeProperties {
   /** Password for Basic authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Open Database Connectivity (ODBC) linked service. */
 export interface OdbcLinkedService {
@@ -8297,7 +8297,7 @@ export interface Office365LinkedServiceTypeProperties {
   /** Specify the password of your certificate if your certificate has a password and you are using AadServicePrincipal authentication. Type: string (or Expression with resultType string). */
   servicePrincipalEmbeddedCertPassword?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Office365 linked service. */
 export interface Office365LinkedService {
@@ -8334,7 +8334,7 @@ export interface OracleCloudStorageLinkedServiceTypeProperties {
   /** This value specifies the endpoint to access with the Oracle Cloud Storage Connector. This is an optional property; change it only if you want to try a different service endpoint or want to switch between https and http. Type: string (or Expression with resultType string). */
   serviceUrl?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Oracle Cloud Storage. */
 export interface OracleCloudStorageLinkedService {
@@ -8399,7 +8399,7 @@ export interface OracleLinkedServiceTypeProperties {
   /** Specifies whether the driver returns column value with the TIMESTAMP WITH TIME ZONE data type as DateTime or string. This setting is ignored if supportV1DataTypes is not true, default value is true. Type: boolean. Only used for Version 2.0. */
   fetchTswtzAsTimestamp?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Oracle database. This linked service has supported version property. The Version 1.0 is scheduled for deprecation while your pipeline will continue to run after EOL but without any bug fix or new features. */
 export interface OracleLinkedService {
@@ -8442,7 +8442,7 @@ export interface OracleServiceCloudLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean). */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Oracle Service Cloud linked service. */
 export interface OracleServiceCloudLinkedService {
@@ -8485,7 +8485,7 @@ export interface PaypalLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Paypal Service linked service. */
 export interface PaypalLinkedService {
@@ -8543,7 +8543,7 @@ export interface PhoenixLinkedServiceTypeProperties {
   /** Specifies whether to allow self-signed certificates from the server. The default value is false. */
   allowSelfSignedServerCert?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Phoenix server linked service. */
 export interface PhoenixLinkedService {
@@ -8640,7 +8640,7 @@ export interface PostgreSqlV2LinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. Type: string. */
   password?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for PostgreSQLV2 data source. */
 export interface PostgreSqlV2LinkedService {
@@ -8701,7 +8701,7 @@ export interface PrestoLinkedServiceTypeProperties {
   /** The local time zone used by the connection. Valid values for this option are specified in the IANA Time Zone Database. The default value for Version 1.0 is the client system time zone. The default value for Version 2.0 is server system timeZone */
   timeZoneID?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Presto server linked service. This linked service has supported version property. The Version 1.0 is scheduled for deprecation while your pipeline will continue to run after EOL but without any bug fix or new features. */
 export interface PrestoLinkedService {
@@ -8750,7 +8750,7 @@ export interface QuickBooksLinkedServiceTypeProperties {
   /** Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true. Only used for version 1.0. */
   useEncryptedEndpoints?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** QuickBooks server linked service. This linked service has supported version property. The Version 1.0 is scheduled for deprecation while your pipeline will continue to run after EOL but without any bug fix or new features. */
 export interface QuickBooksLinkedService {
@@ -8785,7 +8785,7 @@ export interface QuickbaseLinkedServiceTypeProperties {
   /** The user token for the Quickbase source. */
   userToken: SecretBase;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Quickbase. */
 export interface QuickbaseLinkedService {
@@ -8828,7 +8828,7 @@ export interface ResponsysLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean). */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Responsys linked service. */
 export interface ResponsysLinkedService {
@@ -8888,7 +8888,7 @@ export interface RestServiceLinkedServiceTypeProperties {
   /** The resource you are requesting authorization to use. Type: string (or Expression with resultType string). */
   aadResourceId?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The credential reference containing authentication information. */
   credential?: CredentialReference | undefined;
   /** The client ID associated with your application. Type: string (or Expression with resultType string). */
@@ -8947,7 +8947,7 @@ export interface SalesforceLinkedServiceTypeProperties {
   /** The Salesforce API version used in ADF. Type: string (or Expression with resultType string). */
   apiVersion?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Salesforce. */
 export interface SalesforceLinkedService {
@@ -8990,7 +8990,7 @@ export interface SalesforceMarketingCloudLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean). */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Salesforce Marketing Cloud linked service. */
 export interface SalesforceMarketingCloudLinkedService {
@@ -9033,7 +9033,7 @@ export interface SalesforceServiceCloudLinkedServiceTypeProperties {
   /** Extended properties appended to the connection string. Type: string (or Expression with resultType string). */
   extendedProperties?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Salesforce Service Cloud. */
 export interface SalesforceServiceCloudLinkedService {
@@ -9074,7 +9074,7 @@ export interface SalesforceServiceCloudV2LinkedServiceTypeProperties {
   /** The Salesforce API version used in ADF. The version must be larger than or equal to 47.0 which is required by Salesforce BULK API 2.0. Type: string (or Expression with resultType string). */
   apiVersion?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Salesforce Service Cloud V2. */
 export interface SalesforceServiceCloudV2LinkedService {
@@ -9115,7 +9115,7 @@ export interface SalesforceV2LinkedServiceTypeProperties {
   /** The Salesforce API version used in ADF. The version must be larger than or equal to 47.0 which is required by Salesforce BULK API 2.0. Type: string (or Expression with resultType string). */
   apiVersion?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Salesforce V2. */
 export interface SalesforceV2LinkedService {
@@ -9154,7 +9154,7 @@ export interface SapBWLinkedServiceTypeProperties {
   /** Password to access the SAP BW server. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** SAP Business Warehouse Linked Service. */
 export interface SapBWLinkedService {
@@ -9191,7 +9191,7 @@ export interface SapCloudForCustomerLinkedServiceTypeProperties {
   /** The password for Basic authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Either encryptedCredential or username/password must be provided. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for SAP Cloud for Customer. */
 export interface SapCloudForCustomerLinkedService {
@@ -9228,7 +9228,7 @@ export interface SapEccLinkedServiceTypeProperties {
   /** The password for Basic authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Either encryptedCredential or username/password must be provided. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for SAP ERP Central Component(SAP ECC). */
 export interface SapEccLinkedService {
@@ -9271,7 +9271,7 @@ export interface SapHanaLinkedServiceProperties {
   /** Password to access the SAP HANA server. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** SAP HANA Linked Service. */
 export interface SapHanaLinkedService {
@@ -9336,7 +9336,7 @@ export interface SapOdpLinkedServiceTypeProperties {
   /** The subscriber name. Type: string (or Expression with resultType string). */
   subscriberName?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** SAP ODP Linked Service. */
 export interface SapOdpLinkedService {
@@ -9387,7 +9387,7 @@ export interface SapOpenHubLinkedServiceTypeProperties {
   /** The Logon Group for the SAP System. Type: string (or Expression with resultType string). */
   logonGroup?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** SAP Business Warehouse Open Hub Destination Linked Service. */
 export interface SapOpenHubLinkedService {
@@ -9448,7 +9448,7 @@ export interface SapTableLinkedServiceTypeProperties {
   /** The Logon Group for the SAP System. Type: string (or Expression with resultType string). */
   logonGroup?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** SAP Table Linked Service. */
 export interface SapTableLinkedService {
@@ -9499,7 +9499,7 @@ export interface ServiceNowLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** ServiceNow server linked service. */
 export interface ServiceNowLinkedService {
@@ -9546,7 +9546,7 @@ export interface ServiceNowV2LinkedServiceTypeProperties {
   /** GrantType for OAuth2 authentication. Default value is password. */
   grantType?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** ServiceNowV2 server linked service. */
 export interface ServiceNowV2LinkedService {
@@ -9589,7 +9589,7 @@ export interface SftpServerLinkedServiceTypeProperties {
   /** Password to logon the SFTP server for Basic authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The SSH private key file path for SshPublicKey authentication. Only valid for on-premises copy. For on-premises copy with SshPublicKey authentication, either PrivateKeyPath or PrivateKeyContent should be specified. SSH private key should be OpenSSH format. Type: string (or Expression with resultType string). */
   privateKeyPath?: unknown | undefined;
   /** Base64 encoded SSH private key content for SshPublicKey authentication. For on-premises copy with SshPublicKey authentication, either PrivateKeyPath or PrivateKeyContent should be specified. SSH private key should be OpenSSH format. */
@@ -9644,7 +9644,7 @@ export interface SharePointOnlineListLinkedServiceTypeProperties {
   /** Specify the password of your certificate if your certificate has a password and you are using AadServicePrincipal authentication. Type: string (or Expression with resultType string). */
   servicePrincipalEmbeddedCertPassword?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** SharePoint Online List linked service. */
 export interface SharePointOnlineListLinkedService {
@@ -9685,7 +9685,7 @@ export interface ShopifyLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Shopify Service linked service. */
 export interface ShopifyLinkedService {
@@ -9718,7 +9718,7 @@ export interface SmartsheetLinkedServiceTypeProperties {
   /** The api token for the Smartsheet source. */
   apiToken: SecretBase;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Smartsheet. */
 export interface SmartsheetLinkedService {
@@ -9753,7 +9753,7 @@ export interface SnowflakeLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   password?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Snowflake linked service. */
 export interface SnowflakeLinkedService {
@@ -9822,7 +9822,7 @@ export interface SnowflakeLinkedV2ServiceTypeProperties {
   /** Schema name for connection. Type: string (or Expression with resultType string). */
   schema?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Indicates whether to use UTC timezone for timestamp data types. Type: boolean. */
   useUtcTimestamps?: unknown | undefined;
 }
@@ -9891,7 +9891,7 @@ export interface SparkLinkedServiceTypeProperties {
   /** Specifies whether to allow self-signed certificates from the server. The default value is false. */
   allowSelfSignedServerCert?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Spark Server linked service. */
 export interface SparkLinkedService {
@@ -9970,7 +9970,7 @@ export interface SqlServerLinkedServiceTypeProperties {
   /** The on-premises Windows authentication password. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** Sql always encrypted properties. */
   alwaysEncryptedSettings?: SqlAlwaysEncryptedProperties | undefined;
   /** The credential reference containing authentication information. */
@@ -10021,7 +10021,7 @@ export interface SquareLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Square Service linked service. */
 export interface SquareLinkedService {
@@ -10066,7 +10066,7 @@ export interface SybaseLinkedServiceTypeProperties {
   /** Password for authentication. */
   password?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Sybase data source. */
 export interface SybaseLinkedService {
@@ -10109,7 +10109,7 @@ export interface TeamDeskLinkedServiceTypeProperties {
   /** The api token for the TeamDesk source. */
   apiToken?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for TeamDesk. */
 export interface TeamDeskLinkedService {
@@ -10164,7 +10164,7 @@ export interface TeradataLinkedServiceTypeProperties {
   /** The maximum size of the response buffer for SQL requests, in bytes. Type: integer. Only applied for version 2.0. */
   maxRespSize?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Teradata data source. */
 export interface TeradataLinkedService {
@@ -10240,7 +10240,7 @@ export interface VerticaLinkedServiceTypeProperties {
   /** The Azure key vault secret reference of password in connection string. */
   pwd?: AzureKeyVaultSecretReference | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Vertica linked service. */
 export interface VerticaLinkedService {
@@ -10290,7 +10290,7 @@ export interface WarehouseLinkedServiceTypeProperties {
   /** The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string). */
   tenant?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
   /** The service principal credential type to use in Server-To-Server authentication. 'ServicePrincipalKey' for key/secret, 'ServicePrincipalCert' for certificate. Type: string (or Expression with resultType string). */
   servicePrincipalCredentialType?: unknown | undefined;
   /** The credential of the service principal object in Azure Active Directory. If servicePrincipalCredentialType is 'ServicePrincipalKey', servicePrincipalCredential can be SecureString or AzureKeyVaultSecretReference. If servicePrincipalCredentialType is 'ServicePrincipalCert', servicePrincipalCredential can only be AzureKeyVaultSecretReference. */
@@ -10403,7 +10403,7 @@ export interface XeroLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Xero Service linked service. */
 export interface XeroLinkedService {
@@ -10446,7 +10446,7 @@ export interface ZendeskLinkedServiceTypeProperties {
   /** The api token for the Zendesk source. */
   apiToken?: SecretBase | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Linked service for Zendesk. */
 export interface ZendeskLinkedService {
@@ -10487,7 +10487,7 @@ export interface ZohoLinkedServiceTypeProperties {
   /** Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. */
   usePeerVerification?: unknown | undefined;
   /** The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string. */
-  encryptedCredential?: string | Redacted.Redacted<string> | undefined;
+  encryptedCredential?: Redacted.Redacted<string> | undefined;
 }
 /** Zoho server linked service. */
 export interface ZohoLinkedService {

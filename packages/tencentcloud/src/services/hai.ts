@@ -108,7 +108,7 @@ export interface ComputeInfo {
 export interface ImageInfo {
   ImageRegistryUrl?: string | undefined;
   ImageRegistryUsername?: string | undefined;
-  ImageRegistryPassword?: string | Redacted.Redacted<string> | undefined;
+  ImageRegistryPassword?: Redacted.Redacted<string> | undefined;
 }
 export type StringList = Array<string>;
 export interface EnvParam {
@@ -555,7 +555,7 @@ export interface RenewInferServiceResponse {
 }
 export interface ResetInstancesPasswordRequest {
   InstanceIds: StringList;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   DryRun?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

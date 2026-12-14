@@ -35,7 +35,7 @@ export interface ChangeFtpAccountPasswordRequest {
   /** Username of the FTP account. */
   username: string;
   /** New password for the FTP account. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface FtpAccount {
   /** The username of the FTP account. */
@@ -54,7 +54,7 @@ export interface CreateFtpAccountRequest {
   /** Path for the new FTP account. */
   path?: string | undefined;
   /** Password for the new FTP account. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ListFtpAccountsRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 export type ListFtpAccountsRequestOrderBy = "username_asc" | "username_desc";

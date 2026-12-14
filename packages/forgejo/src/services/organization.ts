@@ -1254,7 +1254,7 @@ export interface UpdateOrgSecretRequest {
   /** name of the secret */
   secretname: string;
   /** Data of the secret. Special characters will be retained. Line endings will be normalized to LF to match the behaviour of browsers. Encode the data with Base64 if line endings should be retained. */
-  data: string | Redacted.Redacted<string>;
+  data: Redacted.Redacted<string>;
 }
 export interface UpdateOrgSecretResponse {}
 export interface UpdateOrgVariableRequest {

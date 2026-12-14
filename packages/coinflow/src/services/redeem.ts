@@ -287,7 +287,7 @@ export interface DecentRedeem {
   /** ID of the destination chain you will be using Find your chain ID here: https://chainlist.org/ */
   dstChainId: number;
   /** Address on that chain of the token you will be receiving */
-  dstToken: string | Redacted.Redacted<string>;
+  dstToken: Redacted.Redacted<string>;
   /** The contract address which will be called on the destination chain */
   contractAddress: string;
   contractData: string;
@@ -396,7 +396,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -432,7 +432,7 @@ export interface GetMerchantWalletRedeemTransactionRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   redeemAmount?: Cents | undefined;
   subtotal: Cents;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */

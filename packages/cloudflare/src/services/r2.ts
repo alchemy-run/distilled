@@ -714,8 +714,8 @@ export type R2BucketJob = PrefixDeleteJob | StorageClassMigrationJob;
 export type CreateBucketJobResponse = R2BucketJob;
 export type S3SourceSchemaKeys = Array<string>;
 export interface S3LikeCredsSchema {
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export type S3SourceSchemaVendor = "s3";
 export interface S3SourceSchema {
@@ -731,7 +731,7 @@ export interface S3SourceSchema {
 export type GCSSourceSchemaKeys = Array<string>;
 export interface GCSLikeCredsSchema {
   clientEmail: string;
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export type GCSSourceSchemaVendor = "gcs";
 export interface GCSSourceSchema {
@@ -1047,23 +1047,23 @@ export type EnableBucketSippyRequestDestinationProvider = "r2";
 /** R2 bucket to copy objects to. */
 export interface EnableBucketSippyRequestDestination {
   /** ID of a Cloudflare API token. This is the value labelled "Access Key ID" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). Sippy will use this token when writing objects to R2, so it is best to scope this token to the bucket you're enabling Sippy for. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   provider?: EnableBucketSippyRequestDestinationProvider | (string & {}) | undefined;
   /** Value of a Cloudflare API token. This is the value labelled "Secret Access Key" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). Sippy will use this token when writing objects to R2, so it is best to scope this token to the bucket you're enabling Sippy for. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export type EnableBucketSippyRequestSourceProvider = "aws";
 /** AWS S3 bucket to copy objects from. */
 export interface EnableBucketSippyRequestSource {
   /** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods. */
   bucket?: string | undefined;
   provider?: EnableBucketSippyRequestSourceProvider | (string & {}) | undefined;
   /** AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`). */
   region?: string | undefined;
   /** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export type EnableBucketSippyRequestJurisdiction =
   | "default"

@@ -89,7 +89,7 @@ export interface CredentialInput {
   /** Access key ID for the bucket the files live in (an AWS access key ID, a Google Cloud HMAC key, or the equivalent for another S3-compatible store). */
   access_key?: string | undefined;
   /** Secret for the access key. Stored encrypted and never returned by the API. */
-  access_secret?: string | Redacted.Redacted<string> | undefined;
+  access_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Per-format read options. The only one read today is `csv_allow_double_quotes` (boolean), for CSV files that quote fields with doubled quotes. */
 export type CreateWarehouseTableRequestOptionsMap = { [key: string]: unknown | undefined };

@@ -66,13 +66,13 @@ export interface ClickPipeKafkaSchemaRegistryCredentials {
   /** Username for the schema registry. */
   username: string;
   /** Password for the schema registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ClickPipeKafkaSchemaRegistryClientCredentials {
   /** OAuth2 client ID for the schema registry. */
   clientId: string;
   /** OAuth2 client secret for the schema registry. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 /** Credentials for the schema registry. Use a username and password for PLAIN, or a client ID and secret for CLIENT_CREDENTIALS. */
 export type ClickPipeMutateKafkaConfluentSchemaRegistryCredentials =
@@ -119,23 +119,23 @@ export interface PLAIN {
   /** Database username. */
   username?: string | undefined;
   /** Database password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MskIamUser {
   /** IAM access key ID. */
   accessKeyId?: string | undefined;
   /** IAM secret key. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AzureEventHub {
   /** Connection string for Azure EventHub source. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface MutualTLS {
   /** PEM encoded client certificate for mTLS authentication. */
   certificate?: string | undefined;
   /** PEM encoded client private key for mTLS authentication. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
 export type ClickPipePostKafkaSourceCredentials = PLAIN | MskIamUser | AzureEventHub | MutualTLS;
@@ -229,9 +229,9 @@ export interface ClickPipePostObjectStorageSource {
   azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Format of the Kinesis stream. */
 export type ClickPipePostKinesisSourceFormat =
@@ -285,7 +285,7 @@ export type ClickPipePostPubSubServiceAccountSourceAuthentication = "SERVICE_ACC
 export type ClickPipePostPubSubServiceAccountSourceSeekType = "latest" | "earliest" | "timestamp";
 export interface ServiceAccount {
   /** Google Cloud service account JSON key file content, base64 encoded. */
-  serviceAccountFile: string | Redacted.Redacted<string>;
+  serviceAccountFile: Redacted.Redacted<string>;
 }
 export interface ClickPipePostPubSubServiceAccountSource {
   /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -715,7 +715,7 @@ export type ClickPipeMutateMongoDBSourceTableMappingsList = Array<ClickPipeMongo
 export interface ClickPipeMutateMongoDBSource {
   credentials?: PLAIN | undefined;
   /** MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...). Embedded credentials are redacted from API responses, so the returned value can differ from what was submitted. */
-  uri: string | Redacted.Redacted<string>;
+  uri: Redacted.Redacted<string>;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipeMutateMongoDBSourceReadPreference | (string & {});
   /** TLS/SSL host for secure connections. */
@@ -1542,9 +1542,9 @@ export interface ClickPipePatchObjectStorageSource {
   iamRole?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Authentication method to use with the Kinesis stream. */
 export type ClickPipePatchKinesisSourceAuthentication = "IAM_ROLE" | "IAM_USER";
@@ -1795,7 +1795,7 @@ export type ClickPipePatchMongoDBSourceTableMappingsToResyncList =
 export interface ClickPipePatchMongoDBSource {
   credentials?: PLAIN | undefined;
   /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full new URI together with the credentials field; if the stored URI embeds a username and password, the new URI must embed them too. Omit this field or resend the redacted value to leave it unchanged. */
-  uri: string | Redacted.Redacted<string> | null;
+  uri: Redacted.Redacted<string> | null;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipePatchMongoDBSourceReadPreference | (string & {}) | null;
   /** TLS/SSL host for secure connections. */

@@ -179,18 +179,18 @@ export type FieldEmbedFromList = Array<string>;
 /** GCP service account credentials, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
 export interface FieldEmbedModelConfigServiceAccount {
   client_email: string;
-  private_key: string | import("effect/Redacted").Redacted<string>;
+  private_key: Redacted.Redacted<string>;
   /** Default: `https://oauth2.googleapis.com/token`. */
   token_uri?: string | undefined;
 }
 export interface FieldEmbedModelConfig {
   model_name: string;
-  api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
-  access_token?: string | import("effect/Redacted").Redacted<string> | undefined;
-  refresh_token?: string | import("effect/Redacted").Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
-  client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   project_id?: string | undefined;
   /** GCP region of the Vertex AI model. Default: `us-central1`. */
   region?: string | undefined;
@@ -324,7 +324,7 @@ export interface CreateConversationModelRequest {
   /** Name of the LLM model offered by OpenAI, Cloudflare or vLLM */
   model_name: string;
   /** The LLM service's API Key */
-  api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Typesense collection that stores the historical conversations */
   history_collection: string;
   /** LLM service's account ID (only applicable for Cloudflare) */
@@ -402,7 +402,7 @@ export interface CreateNLSearchModelRequest {
   /** Name of the NL model to use */
   model_name?: string | undefined;
   /** API key for the NL model service */
-  api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
   /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
@@ -424,13 +424,13 @@ export interface CreateNLSearchModelRequest {
   /** Project ID for GCP Vertex AI */
   project_id?: string | undefined;
   /** Access token for GCP Vertex AI */
-  access_token?: string | import("effect/Redacted").Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Refresh token for GCP Vertex AI */
-  refresh_token?: string | import("effect/Redacted").Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Client ID for GCP Vertex AI */
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
-  client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
   service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
@@ -445,12 +445,7 @@ export interface CreateNLSearchModelRequest {
 /** Stop sequences for the NL model (Google-specific) */
 export type CreateNLSearchModelResponseStopSequencesList = Array<string>;
 /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-export interface CreateNLSearchModelResponseServiceAccount {
-  client_email: string;
-  private_key: Redacted.Redacted<string>;
-  /** Default: `https://oauth2.googleapis.com/token`. */
-  token_uri?: string | undefined;
-}
+export type CreateNLSearchModelResponseServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface CreateNLSearchModelResponse {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -485,7 +480,7 @@ export interface CreateNLSearchModelResponse {
   /** Client secret for GCP Vertex AI */
   client_secret?: Redacted.Redacted<string> | undefined;
   /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-  service_account?: CreateNLSearchModelResponseServiceAccount | undefined;
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -750,7 +745,7 @@ export interface GetAllNLSearchModelsRequest {}
 /** Stop sequences for the NL model (Google-specific) */
 export type NLSearchModelSchemaStopSequencesList = Array<string>;
 /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-export type NLSearchModelSchemaServiceAccount = CreateNLSearchModelResponseServiceAccount;
+export type NLSearchModelSchemaServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface NLSearchModelSchema {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -785,7 +780,7 @@ export interface NLSearchModelSchema {
   /** Client secret for GCP Vertex AI */
   client_secret?: Redacted.Redacted<string> | undefined;
   /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-  service_account?: CreateNLSearchModelResponseServiceAccount | undefined;
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -1144,7 +1139,7 @@ export interface MultiSearchCollectionParameters {
   /** Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5. */
   diversity_lambda?: number | undefined;
   /** A separate search API key for each search within a multi_search request */
-  x_typesense_api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
+  x_typesense_api_key?: Redacted.Redacted<string> | undefined;
 }
 export type MultiSearchSearchesParameterSearchesList = Array<MultiSearchCollectionParameters>;
 export interface MultiSearchSearchesParameter {
@@ -1640,7 +1635,7 @@ export interface GetNLSearchModelRequest {
 /** Stop sequences for the NL model (Google-specific) */
 export type GetNLSearchModelResponseStopSequencesList = Array<string>;
 /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-export type GetNLSearchModelResponseServiceAccount = CreateNLSearchModelResponseServiceAccount;
+export type GetNLSearchModelResponseServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface GetNLSearchModelResponse {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -1675,7 +1670,7 @@ export interface GetNLSearchModelResponse {
   /** Client secret for GCP Vertex AI */
   client_secret?: Redacted.Redacted<string> | undefined;
   /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-  service_account?: CreateNLSearchModelResponseServiceAccount | undefined;
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -2274,7 +2269,7 @@ export interface UpdateConversationModelRequest {
   /** Name of the LLM model offered by OpenAI, Cloudflare or vLLM */
   model_name?: string | undefined;
   /** The LLM service's API Key */
-  api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Typesense collection that stores the historical conversations */
   history_collection?: string | undefined;
   /** LLM service's account ID (only applicable for Cloudflare) */
@@ -2351,7 +2346,7 @@ export interface UpdateNLSearchModelRequest {
   /** Name of the NL model to use */
   model_name?: string | undefined;
   /** API key for the NL model service */
-  api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
   /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
@@ -2373,13 +2368,13 @@ export interface UpdateNLSearchModelRequest {
   /** Project ID for GCP Vertex AI */
   project_id?: string | undefined;
   /** Access token for GCP Vertex AI */
-  access_token?: string | import("effect/Redacted").Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Refresh token for GCP Vertex AI */
-  refresh_token?: string | import("effect/Redacted").Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Client ID for GCP Vertex AI */
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
-  client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
   service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
@@ -2394,7 +2389,7 @@ export interface UpdateNLSearchModelRequest {
 /** Stop sequences for the NL model (Google-specific) */
 export type UpdateNLSearchModelResponseStopSequencesList = Array<string>;
 /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-export type UpdateNLSearchModelResponseServiceAccount = CreateNLSearchModelResponseServiceAccount;
+export type UpdateNLSearchModelResponseServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface UpdateNLSearchModelResponse {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -2429,7 +2424,7 @@ export interface UpdateNLSearchModelResponse {
   /** Client secret for GCP Vertex AI */
   client_secret?: Redacted.Redacted<string> | undefined;
   /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
-  service_account?: CreateNLSearchModelResponseServiceAccount | undefined;
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */

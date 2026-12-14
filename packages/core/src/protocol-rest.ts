@@ -87,8 +87,7 @@ export { sensitiveValueSymbol };
  * Marks a string member, map value or list element as sensitive (mirrors
  * `smithy.api#sensitive`). The REST protocol wraps decoded values in
  * `Redacted` on the way out (an untyped `S.Unknown` value whole) and
- * accepts `string | Redacted<string>` on the way in (unwrapped before
- * serialization). Takes an ignored argument so generators can inline the
+ * unwraps the `Redacted` values a caller sends (before serialization). Takes an ignored argument so generators can inline the
  * smithy trait value (`T.SensitiveValue({})`).
  */
 export const SensitiveValue = (_value?: unknown) => makeAnnotation(sensitiveValueSymbol, true);

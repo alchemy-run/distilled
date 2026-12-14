@@ -2576,7 +2576,7 @@ export interface VoipInfo {
 }
 export interface Page {
   about?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   ad_campaign?: AdSet | undefined;
   affiliation?: string | undefined;
   app_id?: string | undefined;
@@ -3434,8 +3434,8 @@ export interface AdCreativeBrandedContentAds {
   content_search_input?: string | undefined;
   creator_ad_permission_type?: string | undefined;
   deliver_dynamic_partner_content?: boolean | undefined;
-  facebook_boost_post_access_token?: string | Redacted.Redacted<string> | undefined;
-  instagram_boost_post_access_token?: string | Redacted.Redacted<string> | undefined;
+  facebook_boost_post_access_token?: Redacted.Redacted<string> | undefined;
+  instagram_boost_post_access_token?: Redacted.Redacted<string> | undefined;
   is_mca_internal?: boolean | undefined;
   parent_source_facebook_post_id?: string | undefined;
   parent_source_instagram_media_id?: string | undefined;
@@ -8486,7 +8486,7 @@ export interface CreateApplicationAccountsRequest {
   installed?: boolean | undefined;
   minor?: boolean | undefined;
   name?: string | undefined;
-  owner_access_token?: string | Redacted.Redacted<string> | undefined;
+  owner_access_token?: Redacted.Redacted<string> | undefined;
   permissions?: CreateApplicationAccountsRequestPermissionsList | undefined;
   type?: ApplicationaccountsTypeEnumParam | (string & {}) | undefined;
   uid?: number | undefined;
@@ -8542,7 +8542,7 @@ export interface CreateApplicationActivitiesRequest {
   data_processing_options?: CreateApplicationActivitiesRequestDataProcessingOptionsList | undefined;
   data_processing_options_country?: number | undefined;
   data_processing_options_state?: number | undefined;
-  device_token?: string | Redacted.Redacted<string> | undefined;
+  device_token?: Redacted.Redacted<string> | undefined;
   event: ApplicationactivitiesEventEnumParam | (string & {});
   event_id?: string | undefined;
   extinfo?: CreateApplicationActivitiesRequestExtinfoMap | undefined;
@@ -8714,7 +8714,7 @@ export type ApplicationappPushDeviceTokenPlatformEnumParam = "ANDROID" | "IOS" |
 export interface CreateApplicationAppPushDeviceTokenRequest {
   application_id: string;
   device_id: string;
-  device_token: string | Redacted.Redacted<string>;
+  device_token: Redacted.Redacted<string>;
   platform?: ApplicationappPushDeviceTokenPlatformEnumParam | (string & {}) | undefined;
 }
 export interface CreateApplicationAssetsRequest {
@@ -8757,7 +8757,7 @@ export interface CreateApplicationMmpAuditingRequest {
   attribution_method?: string | undefined;
   attribution_model?: string | undefined;
   attribution_referrer?: string | undefined;
-  auditing_token?: string | Redacted.Redacted<string> | undefined;
+  auditing_token?: Redacted.Redacted<string> | undefined;
   click_attr_window?: number | undefined;
   custom_events?: CreateApplicationMmpAuditingRequestCustomEventsList | undefined;
   decline_reason?: string | undefined;
@@ -8808,7 +8808,7 @@ export interface CreateApplicationSubscriptionsRequest {
   include_client_certificate?: boolean | undefined;
   include_values?: boolean | undefined;
   object: string;
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateApplicationSubscriptionsResponseBodyMap = { [key: string]: unknown | undefined };
 export type CreateApplicationSubscriptionsResponse = CreateApplicationSubscriptionsResponseBodyMap;
@@ -16024,7 +16024,7 @@ export type CreatePageNlpConfigsRequestOtherLanguageSupportMap = {
 export interface CreatePageNlpConfigsRequest {
   page_id: string;
   api_version?: CreatePageNlpConfigsRequestApiVersionMap | undefined;
-  custom_token?: string | Redacted.Redacted<string> | undefined;
+  custom_token?: Redacted.Redacted<string> | undefined;
   model?: PagenlpConfigsModelEnumParam | (string & {}) | undefined;
   n_best?: number | undefined;
   nlp_enabled?: boolean | undefined;
@@ -17203,7 +17203,7 @@ export type ProductcataloghotelRoomsBatchStandardEnumParam = "google";
 export interface CreateProductCatalogHotelRoomsBatchRequest {
   product_catalog_id: string;
   file?: Blob | Uint8Array | ArrayBuffer | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   standard: ProductcataloghotelRoomsBatchStandardEnumParam | (string & {});
   update_only?: boolean | undefined;
   url?: string | undefined;
@@ -17551,7 +17551,7 @@ export type ProductcatalogpricingVariablesBatchStandardEnumParam = "google";
 export interface CreateProductCatalogPricingVariablesBatchRequest {
   product_catalog_id: string;
   file?: Blob | Uint8Array | ArrayBuffer | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   standard: ProductcatalogpricingVariablesBatchStandardEnumParam | (string & {});
   update_only?: boolean | undefined;
   url?: string | undefined;
@@ -19383,7 +19383,7 @@ export interface CreateProductFeedUploadsRequest {
   product_feed_id: string;
   fbe_external_business_id?: string | undefined;
   file?: Blob | Uint8Array | ArrayBuffer | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   update_only?: boolean | undefined;
   url?: string | undefined;
   username?: string | undefined;
@@ -19398,7 +19398,7 @@ export interface CreateProductFeedUploadsUploadsRequest {
   fields?: string | undefined;
   file?: string | undefined;
   file_meta?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   update_only?: string | undefined;
   url?: string | undefined;
   use_latest_available_file?: string | undefined;
@@ -21470,7 +21470,7 @@ export type CreateWhatsAppBusinessAccountSetSolutionMigrationIntentResponse =
 export interface CreateWhatsAppBusinessAccountSubscribedAppsRequest {
   whats_app_business_account_id: string;
   override_callback_uri?: string | undefined;
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateWhatsAppBusinessAccountTemplateGroupsRequestWhatsappBusinessTemplatesList =
   Array<string>;
@@ -24650,9 +24650,9 @@ export interface GetCustomConversionRequest {
 }
 export interface GetDebugTokenRequest {
   /** The access token to inspect. */
-  input_token: string | Redacted.Redacted<string>;
+  input_token: Redacted.Redacted<string>;
   /** An app access token (`<app-id>|<app-secret>`) or developer token, when not supplied via the `Credentials` layer. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export type DebugTokenMetadataMap = { [key: string]: unknown | undefined };
 export type DebugTokenStringList = Array<string>;
@@ -25141,8 +25141,8 @@ export interface Hours {
 }
 export type GetIGAccessTokenForIGOnlyAPIRequestFieldsList = Array<string>;
 export interface GetIGAccessTokenForIGOnlyAPIRequest {
-  access_token: string | Redacted.Redacted<string>;
-  client_secret: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   fields?: GetIGAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
@@ -25199,7 +25199,7 @@ export type GetIGMediaForIGOnlyAPIResponseBodyMap = { [key: string]: unknown | u
 export type GetIGMediaForIGOnlyAPIResponse = GetIGMediaForIGOnlyAPIResponseBodyMap;
 export type GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList = Array<string>;
 export interface GetIGRefreshAccessTokenForIGOnlyAPIRequest {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   grant_type: string;
   fields?: GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
@@ -25509,7 +25509,7 @@ export interface GetLinkRequest {
 export type GetLiveVideoRequestFieldsList = Array<string>;
 export interface GetLiveVideoRequest {
   live_video_id: string;
-  target_token?: string | Redacted.Redacted<string> | undefined;
+  target_token?: Redacted.Redacted<string> | undefined;
   fields?: GetLiveVideoRequestFieldsList | undefined;
 }
 export type GetLiveVideoAdCampaignConfigRequestFieldsList = Array<string>;
@@ -25531,7 +25531,7 @@ export interface LiveVideoError {
 export type GetLiveVideoInputStreamRequestFieldsList = Array<string>;
 export interface GetLiveVideoInputStreamRequest {
   live_video_input_stream_id: string;
-  target_token?: string | Redacted.Redacted<string> | undefined;
+  target_token?: Redacted.Redacted<string> | undefined;
   fields?: GetLiveVideoInputStreamRequestFieldsList | undefined;
 }
 export type GetLocalServiceBusinessRequestFieldsList = Array<string>;
@@ -25771,15 +25771,15 @@ export interface GetOauthAccessTokenRequest {
   /** Your Meta app ID. */
   client_id: string;
   /** Your Meta app secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The redirect URI used in the login dialog (required when exchanging an authorization code). */
   redirect_uri?: string | undefined;
   /** The authorization code returned by Facebook Login. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** Grant type, e.g. `fb_exchange_token` for long-lived user tokens or `client_credentials` for app tokens. */
   grant_type?: string | undefined;
   /** The short-lived user access token to exchange when `grant_type` is `fb_exchange_token`. */
-  fb_exchange_token?: string | Redacted.Redacted<string> | undefined;
+  fb_exchange_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetOauthAccessTokenResponse {
   access_token?: Redacted.Redacted<string> | undefined;
@@ -25948,7 +25948,7 @@ export interface OwnedDomain {
 export type GetPageRequestFieldsList = Array<string>;
 export interface GetPageRequest {
   page_id: string;
-  account_linking_token?: string | Redacted.Redacted<string> | undefined;
+  account_linking_token?: Redacted.Redacted<string> | undefined;
   fields?: GetPageRequestFieldsList | undefined;
 }
 export type GetPageCallToActionRequestFieldsList = Array<string>;
@@ -52824,7 +52824,7 @@ export interface UpdateUserRequest {
     | undefined;
   local_news_subscription_status?: UserLocalNewsSubscriptionStatus | (string & {}) | undefined;
   name?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateVehicleRequestAddressMap = { [key: string]: unknown | undefined };
 export type UpdateVehicleRequestApplinksMap = { [key: string]: unknown | undefined };

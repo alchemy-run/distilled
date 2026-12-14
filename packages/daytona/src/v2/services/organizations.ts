@@ -278,7 +278,7 @@ export class WebhooksProviderUnavailable
 
 export interface AcceptInvitationRequest {
   /** The invitation token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The project permissions the member may grant. */
 export type OrganizationMemberAssignableProjectPermissionsList = Array<string>;
@@ -420,7 +420,7 @@ export interface SsoSetupLink {
 }
 export interface DeclineInvitationRequest {
   /** The invitation token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeclineInvitationResponse {}
 export interface DeleteOrgRequest {
@@ -826,7 +826,7 @@ export interface SsoConnectionPage {
 }
 export interface LookupInvitationRequest {
   /** The invitation token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The display names of `roles`, in the same order. */
 export type InvitationLookupRoleNamesList = Array<string>;

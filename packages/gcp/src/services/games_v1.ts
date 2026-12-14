@@ -765,7 +765,7 @@ export type LinkPersonaRequestCardinalityConstraintEnum = "ONE_PERSONA_TO_ONE_PL
 /** Request to link an in-game account with a PGS principal (encoded in the session id). */
 export interface LinkPersonaRequest {
   /** Required. Value of the token to create. Opaque to Play Games and assumed to be non-stable (encrypted with key rotation). */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Required. Resolution policy to apply when the linking of a persona to a player would result in violating the specified cardinality constraint. */
   conflictingLinksResolutionPolicy?:
     | LinkPersonaRequestConflictingLinksResolutionPolicyEnum
@@ -1372,7 +1372,7 @@ export interface UnlinkPersonaRequest {
   /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
   sessionId?: string | undefined;
   /** Value of the Recall token as it was provided by the client in LinkPersona RPC */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface UnlinkPersonaRecallRequest extends UnlinkPersonaRequest {
   /** Selector specifying which fields to include in a partial response. */

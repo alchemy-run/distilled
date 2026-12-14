@@ -214,7 +214,7 @@ export interface ExchangeTokenRequest {
   /** RFC 8693 scope request. Explicit down-scoping is not supported; omit this parameter. */
   scope?: string | null | undefined;
   /** The sign-in token. It must match the bearer token on the request. */
-  subject_token: string | Redacted.Redacted<string>;
+  subject_token: Redacted.Redacted<string>;
   /** Subject token type. */
   subject_token_type: string;
 }

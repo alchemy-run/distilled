@@ -178,7 +178,7 @@ export interface DescribeCaptchaMiniResultRequest {
   Ticket: string;
   UserIp: string;
   CaptchaAppId: number;
-  AppSecretKey: string | Redacted.Redacted<string>;
+  AppSecretKey: Redacted.Redacted<string>;
   BusinessId?: number | undefined;
   SceneId?: number | undefined;
   MacAddress?: string | undefined;
@@ -196,7 +196,7 @@ export interface DescribeCaptchaMiniRiskResultRequest {
   Ticket: string;
   UserIp: string;
   CaptchaAppId: number;
-  AppSecretKey: string | Redacted.Redacted<string>;
+  AppSecretKey: Redacted.Redacted<string>;
   BusinessId?: number | undefined;
   SceneId?: number | undefined;
   MacAddress?: string | undefined;
@@ -241,7 +241,7 @@ export interface DescribeCaptchaRceResultRequest {
   UserIp: string;
   Randstr: string;
   CaptchaAppId: number;
-  AppSecretKey: string | Redacted.Redacted<string>;
+  AppSecretKey: Redacted.Redacted<string>;
   BusinessId?: number | undefined;
   SceneId?: number | undefined;
   MacAddress?: string | undefined;
@@ -277,7 +277,7 @@ export interface DescribeCaptchaResultRequest {
   UserIp: string;
   Randstr: string;
   CaptchaAppId: number;
-  AppSecretKey: string | Redacted.Redacted<string>;
+  AppSecretKey: Redacted.Redacted<string>;
   BusinessId?: number | undefined;
   SceneId?: number | undefined;
   MacAddress?: string | undefined;

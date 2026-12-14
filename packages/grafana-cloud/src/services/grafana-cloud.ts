@@ -2882,7 +2882,7 @@ export interface ListTokensRequest {
   pageSize?: number | undefined;
 }
 export interface RenewMarketplaceLicenseRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface MarketplaceLicenseRenewalResponse {
   token: Redacted.Redacted<string>;
