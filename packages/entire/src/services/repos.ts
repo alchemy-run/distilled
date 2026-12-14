@@ -83,7 +83,7 @@ export interface ResourceInvitation {
 }
 export interface DeleteRepoRequest {
   repoId: string;
-  /** Also delete the repo's native mirrors. With mirrors present the server marks every copy for teardown, answers 202, and deletes the primary once they are gone; poll GET /repos/{repoId} until 404. Without mirrors the delete runs synchronously as usual. */
+  /** Also delete the repo's native mirrors. With mirrors present the server marks every copy for teardown, answers 202, and deletes the primary once they are gone; poll GET /repos/{repoId} until 404. Without mirrors the delete runs synchronously as usual. Ignored for a GitHub mirror. */
   cascade?: boolean | undefined;
 }
 export interface DeleteRepoResponse {}
@@ -182,6 +182,10 @@ export interface RepoCapabilities {
   canManage: boolean;
   canPull: boolean;
   canPush: boolean;
+  can_invite_members?: boolean | undefined;
+  can_manage_members?: boolean | undefined;
+  can_manage_service_accounts?: boolean | undefined;
+  can_manage_teams?: boolean | undefined;
   [key: string]: unknown;
 }
 export type RepoObjectFormat = "sha1" | "sha256";
@@ -234,6 +238,8 @@ export interface Repo {
   path?: string | undefined;
   placements?: RepoPlacementsList | undefined;
   primaries?: RepoPrimaries | undefined;
+  /** Web app page of the repo's project. Set on a single-repo read. Absent when the project has no web route. */
+  project_url?: string | undefined;
   provider: RepoProvider;
   provisionAttempts?: number | undefined;
   provisionReason?: string | undefined;
@@ -396,10 +402,16 @@ export type ListRepoInvitationsRequestStatus =
   | "all";
 export interface ListRepoInvitationsRequest {
   repoId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc, a bare key meaning asc. Keys: recipient, sent, expires. recipient orders by email address; invitations to an account without an address come last. sent orders by creation time and expires by expiry time. The invitation ID breaks ties. sent:desc when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
   /** Lifecycle state to return; all returns every state. */
   status?: ListRepoInvitationsRequestStatus | (string & {}) | undefined;
 }
@@ -408,8 +420,10 @@ export interface ListResourceInvitationsOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   invitations: ListResourceInvitationsOutputBodyInvitationsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
   [key: string]: unknown;
 }
 export interface ListRepoLanguageFacetsRequest {
@@ -451,9 +465,13 @@ export type ListRepoPeopleRequestSort = "name" | "handle" | "role" | "access";
 export type ListRepoPeopleRequestOrder = "asc" | "desc";
 export interface ListRepoPeopleRequest {
   repoId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
   /** Case-insensitive substring of account ID, public handle, or public display name. */
   search?: string | undefined;
@@ -539,9 +557,14 @@ export interface ResourcePeopleOutputBody {
   /** Outstanding (open and expired) invitations. Only grant managers on the scope's home core get them, on the first page of an unfiltered request. */
   invitations?: ResourcePeopleOutputBodyInvitationsList | undefined;
   items: ResourcePeopleOutputBodyItemsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
+  /** Deprecated: use total_count. Sunset 14 June 2027. Same value. */
   totalCount: number;
+  /** Number of entries matching the filters, independent of the cursor. */
+  total_count: number;
   [key: string]: unknown;
 }
 /** onboarded (default): repos in Entire; all: also include onboardable GitHub candidates. */
@@ -976,7 +999,7 @@ export const createRepoInvitation: API.OperationMethod<
 }));
 
 export type DeleteRepoError = EntireOpError;
-/** Delete repository */
+/** Delete repository Deleting a native repository needs manage access on it. Deleting a GitHub mirror needs admin access to the upstream GitHub repository. For a user-owned upstream, the GitHub user who owns it may delete the mirror. Entire access, including platform authority, does not grant a mirror delete, and service accounts cannot delete a mirror. */
 export const deleteRepo: API.OperationMethod<
   DeleteRepoRequest,
   DeleteRepoResponse,
@@ -1322,7 +1345,7 @@ export const listRepos: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListRepoServiceAccountCandidatesError = EntireOpError;
-/** List service accounts that can be added to a repository Requires repository management permission, not project view. Returns the service accounts of the repository's owning project that hold no direct grant on the repository, including accounts with access inherited from the project. Accounts that Entire manages never appear. A repository whose grants come from its source, such as a GitHub mirror, has no candidates. Search runs before counting and pagination. A cursor continues only the sort and search that issued it. Add a candidate with POST /service-accounts/{accountId}/grants. */
+/** List service accounts that can be added to a repository Requires repository management permission, not project view. Returns the service accounts of the repository's owning project that hold no direct grant on the repository, including accounts with access inherited from the project. Accounts that Entire manages never appear. On a repository of a GitHub project, the caller must also own the GitHub organization. A repository of a project whose forge holds no service accounts answers 409. Search runs before counting and pagination. A cursor continues only the sort and search that issued it. Add a candidate with POST /service-accounts/{accountId}/grants. */
 export const listRepoServiceAccountCandidates: API.PaginatedOperationMethod<
   ListRepoServiceAccountCandidatesRequest,
   ListRepoServiceAccountCandidatesOutputBody,
@@ -1716,8 +1739,11 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repoId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repoId}/invitations", code: 200 })),
       ).annotate({ identifier: "ListRepoInvitationsRequest" });
@@ -1728,6 +1754,7 @@ function __c5(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             invitations: __S(48, __c6, 0),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1785,6 +1812,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repoId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -1847,7 +1876,9 @@ function __c10(j: number): any {
             invitations: S.optional(__S(48, __c6, 0)),
             items: __S(85, __c10, 5),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
             totalCount: S.Number,
+            total_count: S.Number,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -2451,6 +2482,10 @@ function __c32(j: number): any {
             canManage: S.Boolean,
             canPull: S.Boolean,
             canPush: S.Boolean,
+            can_invite_members: S.optional(S.Boolean),
+            can_manage_members: S.optional(S.Boolean),
+            can_manage_service_accounts: S.optional(S.Boolean),
+            can_manage_teams: S.optional(S.Boolean),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -2478,6 +2513,7 @@ function __c32(j: number): any {
             path: S.optional(S.String),
             placements: S.optional(__S(266, __c33, 2)),
             primaries: S.optional(__S(268, __c33, 4)),
+            project_url: S.optional(S.String),
             provider: S.String,
             provisionAttempts: S.optional(S.Number),
             provisionReason: S.optional(S.String),

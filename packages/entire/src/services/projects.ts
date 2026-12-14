@@ -77,6 +77,7 @@ export interface ProjectCapabilities {
   canManageAgents?: boolean | undefined;
   canManagePlugins: boolean;
   canManageTrails: boolean;
+  can_manage_service_accounts?: boolean | undefined;
   [key: string]: unknown;
 }
 export type CreatedProjectOwnerType = "org" | "account";
@@ -381,9 +382,13 @@ export interface ListOrgProjectsOutputBody {
 }
 export interface ListProjectCollaboratorsRequest {
   projectId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
   /** Optional repository placement ID owned by this project. Adds people granted on that logical repository. */
   repoId?: string | undefined;
@@ -404,8 +409,10 @@ export interface ListProjectCollaboratorsOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   collaborators: ListProjectCollaboratorsOutputBodyCollaboratorsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
   [key: string]: unknown;
 }
 /** Lifecycle state to return; all returns every state. */
@@ -418,10 +425,16 @@ export type ListProjectInvitationsRequestStatus =
   | "all";
 export interface ListProjectInvitationsRequest {
   projectId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc, a bare key meaning asc. Keys: recipient, sent, expires. recipient orders by email address; invitations to an account without an address come last. sent orders by creation time and expires by expiry time. The invitation ID breaks ties. sent:desc when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
   /** Lifecycle state to return; all returns every state. */
   status?: ListProjectInvitationsRequestStatus | (string & {}) | undefined;
 }
@@ -430,8 +443,10 @@ export interface ListResourceInvitationsOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   invitations: ListResourceInvitationsOutputBodyInvitationsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
   [key: string]: unknown;
 }
 export interface ListProjectMembersRequest {
@@ -476,9 +491,13 @@ export type ListProjectPeopleRequestSort = "name" | "handle" | "role" | "access"
 export type ListProjectPeopleRequestOrder = "asc" | "desc";
 export interface ListProjectPeopleRequest {
   projectId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
   /** Case-insensitive substring of account ID, public handle, or public display name. */
   search?: string | undefined;
@@ -560,9 +579,14 @@ export interface ResourcePeopleOutputBody {
   /** Outstanding (open and expired) invitations. Only grant managers on the scope's home core get them, on the first page of an unfiltered request. */
   invitations?: ResourcePeopleOutputBodyInvitationsList | undefined;
   items: ResourcePeopleOutputBodyItemsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
+  /** Deprecated: use total_count. Sunset 14 June 2027. Same value. */
   totalCount: number;
+  /** Number of entries matching the filters, independent of the cursor. */
+  total_count: number;
   [key: string]: unknown;
 }
 export interface ListProjectPersonRepositoriesRequest {
@@ -570,6 +594,8 @@ export interface ListProjectPersonRepositoriesRequest {
   accountId: string;
   /** Case-insensitive substring of the repository name or ID. A complete repo_ ID matches that repository. */
   q?: string | undefined;
+  /** When true, leave out repositories where the account holds no role from any source, before counting and paging. Public read alone does not count as access. A cursor continues only the request that set it. */
+  has_access?: boolean | undefined;
   /** Opaque cursor from a previous response's next_cursor. It continues only the same project, account, and search. */
   cursor?: string | undefined;
   /** Repositories per page. */
@@ -668,6 +694,50 @@ export interface ListProjectPersonRepositoriesOutputBody {
   total_count: number;
   [key: string]: unknown;
 }
+export interface ListProjectPersonRepositoryCandidatesRequest {
+  projectId: string;
+  accountId: string;
+  /** Case-insensitive substring of the repository name or ID. A complete repo_ ID matches that repository. */
+  q?: string | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc. Key: name. The repository ID breaks ties. Name ascending when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the sort and filters that issued it. */
+  cursor?: string | undefined;
+  /** Repositories per page. */
+  per_page?: number | undefined;
+}
+export type ProjectRepositoryCandidateAllowedRolesItem = "admin" | "writer" | "reader";
+/** Roles the caller may request on the repository grant operations. An empty array means the caller cannot grant a direct role on this repository. */
+export type ProjectRepositoryCandidateAllowedRolesList =
+  Array<ProjectRepositoryCandidateAllowedRolesItem>;
+/** The strongest role that the subject holds from any source. Absent when it holds none. The subject can still read a public repository without a role. */
+export type ProjectRepositoryCandidateInheritedRole =
+  | "reader"
+  | "writer"
+  | "admin"
+  | "mirror_source_admin";
+export interface ProjectRepositoryCandidate {
+  /** Roles the caller may request on the repository grant operations. An empty array means the caller cannot grant a direct role on this repository. */
+  allowed_roles: ProjectRepositoryCandidateAllowedRolesList;
+  /** The strongest role that the subject holds from any source. Absent when it holds none. The subject can still read a public repository without a role. */
+  inherited_role?: ProjectRepositoryCandidateInheritedRole | undefined;
+  /** The current repository name. */
+  name: string;
+  /** The repository ID, repo_ followed by the logical repository ULID. Pass it as repoId to grantRepoAccess. */
+  repo_id: string;
+  [key: string]: unknown;
+}
+export type ListProjectRepositoryCandidatesOutputBodyItemsList = Array<ProjectRepositoryCandidate>;
+export interface ListProjectRepositoryCandidatesOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  items: ListProjectRepositoryCandidatesOutputBodyItemsList;
+  /** Present only when more candidates remain. */
+  next_cursor?: string | undefined;
+  /** Candidates matching the filters, independent of the cursor. */
+  total_count: number;
+  [key: string]: unknown;
+}
 /** Optional: live (default) checks GitHub namespace authority now. display may answer from a roster up to 70 minutes old; never use a display capability to authorize a write. */
 export type ListProjectsRequestCapabilities = "live" | "display";
 export interface ListProjectsRequest {
@@ -691,6 +761,103 @@ export interface ListProjectsOutputBody {
   project?: Project | undefined;
   projects: ListProjectsOutputBodyProjectsList;
   [key: string]: unknown;
+}
+export interface ListProjectTeamRepositoriesRequest {
+  projectId: string;
+  team_id: string;
+  /** Case-insensitive substring of the repository name or ID. A complete repo_ ID matches that repository. */
+  q?: string | undefined;
+  /** When true, leave out repositories where the team holds no role from any source, before counting and paging. Public read alone does not count as access. A cursor continues only the request that set it. */
+  has_access?: boolean | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the same project, team, and search. */
+  cursor?: string | undefined;
+  /** Repositories per page. */
+  per_page?: number | undefined;
+}
+export type ProjectTeamRepositoryDirectCapabilitiesAllowedRolesItem = "admin" | "writer" | "reader";
+/** Roles the caller may request on the repository grant operations. An empty array means the caller cannot write the direct role. */
+export type ProjectTeamRepositoryDirectCapabilitiesAllowedRolesList =
+  Array<ProjectTeamRepositoryDirectCapabilitiesAllowedRolesItem>;
+export interface ProjectTeamRepositoryDirectCapabilities {
+  /** Roles the caller may request on the repository grant operations. An empty array means the caller cannot write the direct role. */
+  allowed_roles: ProjectTeamRepositoryDirectCapabilitiesAllowedRolesList;
+  [key: string]: unknown;
+}
+/** The role on the repository's own grant, or the strongest direct role of another placement when that grant is absent. Absent when state is none or unavailable. */
+export type ProjectTeamRepositoryDirectRole = "reader" | "writer" | "admin" | "mirror_source_admin";
+/** none: the team has no direct role and the caller may grant one. editable: the team has a direct role that the caller may change or remove. read_only: the team has a direct role that the caller cannot change here. unavailable: the team has no direct role and a direct role cannot be granted here. */
+export type ProjectTeamRepositoryDirectState = "none" | "editable" | "read_only" | "unavailable";
+export interface ProjectTeamRepositoryDirect {
+  capabilities: ProjectTeamRepositoryDirectCapabilities;
+  /** The role on the repository's own grant, or the strongest direct role of another placement when that grant is absent. Absent when state is none or unavailable. */
+  role?: ProjectTeamRepositoryDirectRole | undefined;
+  /** none: the team has no direct role and the caller may grant one. editable: the team has a direct role that the caller may change or remove. read_only: the team has a direct role that the caller cannot change here. unavailable: the team has no direct role and a direct role cannot be granted here. */
+  state: ProjectTeamRepositoryDirectState;
+  [key: string]: unknown;
+}
+/** The strongest role of every source. Absent when the team holds no role. Members of the team can still read a repository with public_read. */
+export type ProjectTeamRepositoryEffectiveRole =
+  | "reader"
+  | "writer"
+  | "admin"
+  | "mirror_source_admin";
+/** The strongest role of every source except direct. It is the role the team keeps when the direct role is removed, when state is editable. Absent when the team would hold no role. */
+export type ProjectTeamRepositoryEffectiveRoleWithoutDirect =
+  | "reader"
+  | "writer"
+  | "admin"
+  | "mirror_source_admin";
+/** The role the source gives. */
+export type ProjectTeamRepoSourceRole = "reader" | "writer" | "admin" | "mirror_source_admin";
+/** direct is a grant on the repository to the team. project is a grant on the project to the team. */
+export type ProjectTeamRepoSourceSource = "direct" | "project";
+export interface ProjectTeamRepoSource {
+  /** The role the source gives. */
+  role: ProjectTeamRepoSourceRole;
+  /** direct is a grant on the repository to the team. project is a grant on the project to the team. */
+  source: ProjectTeamRepoSourceSource;
+  [key: string]: unknown;
+}
+/** Every source of access, strongest first. Equal roles from different sources each have a row. */
+export type ProjectTeamRepositorySourcesList = Array<ProjectTeamRepoSource>;
+export interface ProjectTeamRepository {
+  direct: ProjectTeamRepositoryDirect;
+  /** The strongest role of every source. Absent when the team holds no role. Members of the team can still read a repository with public_read. */
+  effective_role?: ProjectTeamRepositoryEffectiveRole | undefined;
+  /** The strongest role of every source except direct. It is the role the team keeps when the direct role is removed, when state is editable. Absent when the team would hold no role. */
+  effective_role_without_direct?: ProjectTeamRepositoryEffectiveRoleWithoutDirect | undefined;
+  /** The current repository name. */
+  name: string;
+  /** True when the repository is public and not suspended, so every account can read it. It is context only: it is not a role, not a source, and not in either effective role. It stays true when the direct role is removed. */
+  public_read: boolean;
+  /** The repository ID, repo_ followed by the logical repository ULID. Pass it as repoId to grantRepoAccess and revokeRepoAccess. */
+  repo_id: string;
+  /** Every source of access, strongest first. Equal roles from different sources each have a row. */
+  sources: ProjectTeamRepositorySourcesList;
+  [key: string]: unknown;
+}
+export type ListProjectTeamRepositoriesOutputBodyItemsList = Array<ProjectTeamRepository>;
+export interface ListProjectTeamRepositoriesOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  items: ListProjectTeamRepositoriesOutputBodyItemsList;
+  /** Present only when more repositories remain. */
+  next_cursor?: string | undefined;
+  /** Repositories matching the filters, independent of the cursor. */
+  total_count: number;
+  [key: string]: unknown;
+}
+export interface ListProjectTeamRepositoryCandidatesRequest {
+  projectId: string;
+  team_id: string;
+  /** Case-insensitive substring of the repository name or ID. A complete repo_ ID matches that repository. */
+  q?: string | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc. Key: name. The repository ID breaks ties. Name ascending when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the sort and filters that issued it. */
+  cursor?: string | undefined;
+  /** Repositories per page. */
+  per_page?: number | undefined;
 }
 /** Exact effective role. */
 export type ListProjectTeamsRequestRole = "reader" | "writer" | "admin";
@@ -838,8 +1005,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<CreatedProject>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<CreatedProject>,
   errors: [ProjectNameInUse, ProjectNameInvalid],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -856,8 +1023,8 @@ export const createProjectInvitation: API.OperationMethod<
   CreateProjectInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateProjectInvitationRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<ResourceInvitation>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateProjectInvitationRequest>,
+  output: __S(195, __c24, 3) as any as S.Schema<ResourceInvitation>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -874,8 +1041,8 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<DeleteProjectResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -892,8 +1059,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Project>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -912,8 +1079,8 @@ export const getProjectPersonAccess: API.PaginatedOperationMethod<
   ProjectPersonGrant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(184, __c23, 0) as any as S.Schema<GetProjectPersonAccessRequest>,
-    output: __S(187, __c23, 3) as any as S.Schema<GetProjectPersonAccessOutputBody>,
+    input: __S(232, __c29, 0) as any as S.Schema<GetProjectPersonAccessRequest>,
+    output: __S(235, __c29, 3) as any as S.Schema<GetProjectPersonAccessOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -940,8 +1107,8 @@ export const getProjectTeamAccess: API.PaginatedOperationMethod<
   TeamGrant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c28, 0) as any as S.Schema<GetProjectTeamAccessRequest>,
-    output: __S(227, __c28, 3) as any as S.Schema<TeamAccessGrantsOutputBody>,
+    input: __S(272, __c34, 0) as any as S.Schema<GetProjectTeamAccessRequest>,
+    output: __S(275, __c34, 3) as any as S.Schema<TeamAccessGrantsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -966,8 +1133,8 @@ export const grantProjectAccess: API.OperationMethod<
   GrantProjectAccessError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GrantProjectAccessRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<GrantProjectAccessOutputBody>,
+  input: __S(280, __c35, 0) as any as S.Schema<GrantProjectAccessRequest>,
+  output: __S(281, __c35, 1) as any as S.Schema<GrantProjectAccessOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -986,8 +1153,8 @@ export const listOrgProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ListOrgProjectsRequest>,
-    output: __S(249, __c31, 1) as any as S.Schema<ListOrgProjectsOutputBody>,
+    input: __S(288, __c36, 0) as any as S.Schema<ListOrgProjectsRequest>,
+    output: __S(297, __c37, 1) as any as S.Schema<ListOrgProjectsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1117,7 +1284,7 @@ export const listProjectPeople: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProjectPersonRepositoriesError = EntireOpError;
-/** List a person's access on every repository of a project Requires project management permission. Returns the repositories of the project, including those where the account holds no role, ordered by name. Each row lists the sources that give the person access now: direct, project, team, owner, organization, and github. It gives the effective role and the effective role without the direct source. A stored grant that gives no access, such as one of a member who is no longer active, is not a source and not in the effective role. The direct object still reports its role. The public_read field is true when the repository is public and not suspended. Then every account can read it, so no role does not mean no access. It is not a role or a source. The direct object has a state. State none means the person has no direct role and the caller may grant one. State editable means the person has a direct role that the caller may change or remove. State read_only means the person has a direct role that the caller cannot change here. State unavailable means the person has no direct role and the caller cannot grant one here. When state is none or editable, capabilities.allowed_roles lists the roles to request. Pass repo_id as repoId to grantRepoAccess, and omit allow_invitation so the write never invites. Remove with revokeRepoAccess and the same repo_id. Both operations resolve the repository's native primary placement and reauthorize the caller. The grant is an upsert and overwrites a concurrent grant, so state none is not a lock. A cursor continues only the same project, account, and search. */
+/** List a person's access on every repository of a project Requires project management permission. Returns the repositories of the project, including those where the account holds no role, ordered by name. Each row lists the sources that give the person access now: direct, project, team, owner, organization, and github. It gives the effective role and the effective role without the direct source. A stored grant that gives no access, such as one of a member who is no longer active, is not a source and not in the effective role. The direct object still reports its role. The public_read field is true when the repository is public and not suspended. Then every account can read it, so no role does not mean no access. It is not a role or a source. The direct object has a state. State none means the person has no direct role and the caller may grant one. State editable means the person has a direct role that the caller may change or remove. State read_only means the person has a direct role that the caller cannot change here. State unavailable means the person has no direct role and the caller cannot grant one here. When state is none or editable, capabilities.allowed_roles lists the roles to request. Pass repo_id as repoId to grantRepoAccess, and omit allow_invitation so the write never invites. Remove with revokeRepoAccess and the same repo_id. Both operations resolve the repository's native primary placement and reauthorize the caller. The grant is an upsert and overwrites a concurrent grant, so state none is not a lock. With has_access true, only repositories where the account holds a role from any source are listed, and the count covers only those. A cursor continues only the same project, account, search, and has_access. */
 export const listProjectPersonRepositories: API.PaginatedOperationMethod<
   ListProjectPersonRepositoriesRequest,
   ListProjectPersonRepositoriesOutputBody,
@@ -1127,13 +1294,41 @@ export const listProjectPersonRepositories: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(56, __c7, 0) as any as S.Schema<ListProjectPersonRepositoriesRequest>,
-    output: __S(63, __c7, 7) as any as S.Schema<ListProjectPersonRepositoriesOutputBody>,
+    output: __S(61, __c7, 5) as any as S.Schema<ListProjectPersonRepositoriesOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListProjectPersonRepositories",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "items",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListProjectPersonRepositoryCandidatesError = EntireOpError;
+/** List repositories that can be added to a person's access Requires project management permission. Returns the repositories of the project where the account holds no direct grant on any placement, including repositories where it inherits a role. A row gives the inherited role and the roles the caller may request, as direct.allowed_roles does on listProjectPersonRepositories. An empty allowed_roles means the caller cannot grant a direct role on that repository. Search runs before counting and pagination. Only the name sort key is accepted, and another key returns 400. A cursor continues only the sort and search that issued it. Add a candidate with grantRepoAccess, using repo_id as repoId. */
+export const listProjectPersonRepositoryCandidates: API.PaginatedOperationMethod<
+  ListProjectPersonRepositoryCandidatesRequest,
+  ListProjectRepositoryCandidatesOutputBody,
+  ListProjectPersonRepositoryCandidatesError,
+  EntireOpContext,
+  ProjectRepositoryCandidate
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(72, __c9, 0) as any as S.Schema<ListProjectPersonRepositoryCandidatesRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<ListProjectRepositoryCandidatesOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListProjectPersonRepositoryCandidates",
     pagination: {
       inputToken: "cursor",
       outputToken: "next_cursor",
@@ -1154,8 +1349,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(249, __c31, 1) as any as S.Schema<ListProjectsOutputBody>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(297, __c37, 1) as any as S.Schema<ListProjectsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1172,6 +1367,62 @@ export const listProjects: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListProjectTeamRepositoriesError = EntireOpError;
+/** List a team's access on every repository of a project Requires project management permission. Returns the repositories of the project, including those where the team holds no role, ordered by name. Each row lists the sources that give the team access now: direct, a grant on the repository, and project, a grant on the project. It gives the effective role and the effective role without the direct source. The public_read field is true when the repository is public and not suspended. It is not a role or a source. The direct object has a state, as on listProjectPersonRepositories. When state is none or editable, capabilities.allowed_roles lists the roles to request. Pass repo_id as repoId to grantRepoAccess with granteeType team, and remove with revokeRepoAccess. With has_access true, only repositories where the team holds a role are listed, and the count covers only those. A team outside the project's organization returns 404. A cursor continues only the same project, team, search, and has_access. */
+export const listProjectTeamRepositories: API.PaginatedOperationMethod<
+  ListProjectTeamRepositoriesRequest,
+  ListProjectTeamRepositoriesOutputBody,
+  ListProjectTeamRepositoriesError,
+  EntireOpContext,
+  ProjectTeamRepository
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(96, __c12, 0) as any as S.Schema<ListProjectTeamRepositoriesRequest>,
+    output: __S(99, __c12, 3) as any as S.Schema<ListProjectTeamRepositoriesOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListProjectTeamRepositories",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "items",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListProjectTeamRepositoryCandidatesError = EntireOpError;
+/** List repositories that can be added to a team's access Requires project management permission. Returns the repositories of the project where the team holds no direct grant on any placement, including repositories where it holds a project role. A row gives the inherited role and the roles the caller may request, as direct.allowed_roles does on listProjectTeamRepositories. An empty allowed_roles means the caller cannot grant a direct role on that repository. A team outside the project's organization returns 404. Search runs before counting and pagination. Only the name sort key is accepted, and another key returns 400. A cursor continues only the sort and search that issued it. Add a candidate with grantRepoAccess with granteeType team, using repo_id as repoId. */
+export const listProjectTeamRepositoryCandidates: API.PaginatedOperationMethod<
+  ListProjectTeamRepositoryCandidatesRequest,
+  ListProjectRepositoryCandidatesOutputBody,
+  ListProjectTeamRepositoryCandidatesError,
+  EntireOpContext,
+  ProjectRepositoryCandidate
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(112, __c14, 0) as any as S.Schema<ListProjectTeamRepositoryCandidatesRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<ListProjectRepositoryCandidatesOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListProjectTeamRepositoryCandidates",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "items",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type ListProjectTeamsError = EntireOpError;
 /** List project teams Returns teams with a grant on the project or a repository in the project. Teams with only repository grants omit role. The role filter excludes those teams, and role sorting places them last. Search, role, and source filters run before pagination. A cursor continues only the sort and filters that issued it. */
 export const listProjectTeams: API.PaginatedOperationMethod<
@@ -1182,8 +1433,8 @@ export const listProjectTeams: API.PaginatedOperationMethod<
   ProjectTeamAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListProjectTeamsRequest>,
-    output: __S(77, __c9, 5) as any as S.Schema<ListProjectTeamsOutputBody>,
+    input: __S(120, __c15, 0) as any as S.Schema<ListProjectTeamsRequest>,
+    output: __S(124, __c15, 4) as any as S.Schema<ListProjectTeamsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1208,8 +1459,8 @@ export const lookupProjectBySlug: API.OperationMethod<
   LookupProjectBySlugError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<LookupProjectBySlugRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<LookupProjectBySlugOutputBody>,
+  input: __S(144, __c18, 0) as any as S.Schema<LookupProjectBySlugRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<LookupProjectBySlugOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1226,8 +1477,8 @@ export const resolveProject: API.OperationMethod<
   ResolveProjectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ResolveProjectRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<ResolveProjectOutputBody>,
+  input: __S(152, __c19, 0) as any as S.Schema<ResolveProjectRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<ResolveProjectOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1244,8 +1495,8 @@ export const revokeProjectAccess: API.OperationMethod<
   RevokeProjectAccessError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<RevokeProjectAccessRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<RevokeProjectAccessResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<RevokeProjectAccessRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<RevokeProjectAccessResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1262,8 +1513,8 @@ export const revokeProjectAccessByProvider: API.OperationMethod<
   RevokeProjectAccessByProviderError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<RevokeProjectAccessByProviderRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<RevokeProjectAccessByProviderResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<RevokeProjectAccessByProviderRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<RevokeProjectAccessByProviderResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1280,8 +1531,8 @@ export const revokeProjectInvitation: API.OperationMethod<
   RevokeProjectInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<RevokeProjectInvitationRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<RevokeProjectInvitationResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<RevokeProjectInvitationRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<RevokeProjectInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1329,6 +1580,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           repoId: S.optional(S.String.pipe(T.Query())),
@@ -1359,6 +1612,7 @@ function __c1(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             collaborators: __S(10, __c1, 2),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1371,8 +1625,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/projects/{projectId}/invitations", code: 200 }),
@@ -1385,6 +1642,7 @@ function __c2(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             invitations: __S(24, __c3, 0),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1394,7 +1652,7 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(147, __c18, 3));
+      return S.Array(__S(195, __c24, 3));
   }
 }
 function __c4(j: number): any {
@@ -1443,6 +1701,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -1456,7 +1716,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            capabilities: S.optional(__S(192, __c24, 0)),
+            capabilities: S.optional(__S(240, __c30, 0)),
             grantee_id: S.String,
             grantee_name: S.optional(S.String),
             grantee_type: S.String,
@@ -1496,7 +1756,9 @@ function __c5(j: number): any {
             invitations: S.optional(__S(24, __c3, 0)),
             items: __S(44, __c5, 4),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
             totalCount: S.Number,
+            total_count: S.Number,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1525,6 +1787,7 @@ function __c7(j: number): any {
           projectId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           q: S.optional(S.String.pipe(T.Query())),
+          has_access: S.optional(S.Boolean.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1539,58 +1802,38 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            allowed_roles: __S(216, __c27, 0),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectPersonRepositoryDirectCapabilities" });
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            capabilities: __S(57, __c7, 1),
-            role: S.optional(S.String),
-            state: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectPersonRepositoryDirect" });
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
             role: S.String,
             source: S.String,
-            team: S.optional(__S(200, __c25, 0)),
+            team: S.optional(__S(248, __c31, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ProjectPersonRepoSource" });
+    case 2:
+      return S.Array(__S(57, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            direct: __S(65, __c8, 1),
+            effective_role: S.optional(S.String),
+            effective_role_without_direct: S.optional(S.String),
+            name: S.String,
+            public_read: S.Boolean,
+            repo_id: S.String,
+            sources: __S(58, __c7, 2),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectPersonRepository" });
     case 4:
       return S.Array(__S(59, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            direct: __S(58, __c7, 2),
-            effective_role: S.optional(S.String),
-            effective_role_without_direct: S.optional(S.String),
-            name: S.String,
-            public_read: S.Boolean,
-            repo_id: S.String,
-            sources: __S(60, __c7, 4),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectPersonRepository" });
-    case 6:
-      return S.Array(__S(61, __c7, 5));
-    case 7:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(62, __c7, 6),
+            items: __S(60, __c7, 4),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -1600,6 +1843,81 @@ function __c7(j: number): any {
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            allowed_roles: __S(264, __c33, 0),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectPersonRepositoryDirectCapabilities" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            capabilities: __S(64, __c8, 0),
+            role: S.optional(S.String),
+            state: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectPersonRepositoryDirect" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          accountId: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/projects/{projectId}/people/{accountId}/repository-candidates",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectPersonRepositoryCandidatesRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            allowed_roles: __S(264, __c33, 0),
+            inherited_role: S.optional(S.String),
+            name: S.String,
+            repo_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectRepositoryCandidate" });
+    case 1:
+      return S.Array(__S(80, __c10, 0));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            items: __S(81, __c10, 1),
+            next_cursor: S.optional(S.String),
+            total_count: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListProjectRepositoryCandidatesOutputBody" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1613,7 +1931,84 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ListProjectsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          has_access: S.optional(S.Boolean.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/projects/{projectId}/teams/{team_id}/repositories",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectTeamRepositoriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            direct: __S(65, __c8, 1),
+            effective_role: S.optional(S.String),
+            effective_role_without_direct: S.optional(S.String),
+            name: S.String,
+            public_read: S.Boolean,
+            repo_id: S.String,
+            sources: __S(104, __c13, 0),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectTeamRepository" });
+    case 2:
+      return S.Array(__S(97, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            items: __S(98, __c12, 2),
+            next_cursor: S.optional(S.String),
+            total_count: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListProjectTeamRepositoriesOutputBody" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(48, __c6, 0));
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/projects/{projectId}/teams/{team_id}/repository-candidates",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectTeamRepositoryCandidatesRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1637,28 +2032,26 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "TeamAccessDirectGrant" });
     case 2:
-      return S.Array(__S(48, __c6, 0));
-    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            direct_grant: S.optional(__S(73, __c9, 1)),
+            direct_grant: S.optional(__S(121, __c15, 1)),
             name: S.String,
             role: S.optional(S.String),
-            sources: __S(74, __c9, 2),
+            sources: __S(104, __c13, 0),
             team_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ProjectTeamAccess" });
+    case 3:
+      return S.Array(__S(122, __c15, 2));
     case 4:
-      return S.Array(__S(75, __c9, 3));
-    case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(76, __c9, 4),
+            items: __S(123, __c15, 3),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -1667,7 +2060,88 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListProjectTeamsOutputBody" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cell: S.optional(S.String),
+          name: S.String,
+          ownerId: S.String,
+          ownerType: S.String,
+          region: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/projects", code: 200 })),
+      ).annotate({ identifier: "CreateProjectRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            apiUrl: S.optional(S.String),
+            capabilities: __S(136, __c17, 0),
+            commitToken: S.optional(S.String),
+            createdAt: S.String,
+            id: S.String,
+            name: S.String,
+            ownerId: S.String,
+            ownerName: S.optional(S.String),
+            ownerType: S.String,
+            owner_label: S.optional(S.String),
+            plugins: S.optional(__S(138, __c17, 2)),
+            primaryProcessingCell: S.optional(S.String),
+            provider: S.String,
+            reference: S.optional(__S(139, __c17, 3)),
+            region: S.String,
+            repositoryCount: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreatedProject" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            canCreateRepository: S.Boolean,
+            canDelete: S.Boolean,
+            canManageAccess: S.Boolean,
+            canManageAgents: S.optional(S.Boolean),
+            canManagePlugins: S.Boolean,
+            canManageTrails: S.Boolean,
+            can_manage_service_accounts: S.optional(S.Boolean),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectCapabilities" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            repository_selection: S.String,
+            slug: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectPlugin" });
+    case 2:
+      return S.Array(__S(137, __c17, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            forge_prefix: S.String,
+            host: S.String,
+            project: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProjectReference" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1691,7 +2165,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "LookupProjectBySlugOutputBody" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1712,15 +2186,15 @@ function __c11(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            project: __S(176, __c22, 0),
-            reference: __S(115, __c14, 3),
+            project: __S(224, __c28, 0),
+            reference: __S(139, __c17, 3),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ResolveProjectOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1738,87 +2212,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "RevokeProjectAccessRequest" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cell: S.optional(S.String),
-          name: S.String,
-          ownerId: S.String,
-          ownerType: S.String,
-          region: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/projects", code: 200 })),
-      ).annotate({ identifier: "CreateProjectRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            apiUrl: S.optional(S.String),
-            capabilities: __S(112, __c14, 0),
-            commitToken: S.optional(S.String),
-            createdAt: S.String,
-            id: S.String,
-            name: S.String,
-            ownerId: S.String,
-            ownerName: S.optional(S.String),
-            ownerType: S.String,
-            owner_label: S.optional(S.String),
-            plugins: S.optional(__S(114, __c14, 2)),
-            primaryProcessingCell: S.optional(S.String),
-            provider: S.String,
-            reference: S.optional(__S(115, __c14, 3)),
-            region: S.String,
-            repositoryCount: S.optional(S.Number),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CreatedProject" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            canCreateRepository: S.Boolean,
-            canDelete: S.Boolean,
-            canManageAccess: S.Boolean,
-            canManageAgents: S.optional(S.Boolean),
-            canManagePlugins: S.Boolean,
-            canManageTrails: S.Boolean,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectCapabilities" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            repository_selection: S.String,
-            slug: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectPlugin" });
-    case 2:
-      return S.Array(__S(113, __c14, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            forge_prefix: S.String,
-            host: S.String,
-            project: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProjectReference" });
-  }
-}
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1836,7 +2230,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "RevokeProjectAccessByProviderRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1853,7 +2247,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "RevokeProjectInvitationRequest" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1867,7 +2261,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateProjectInvitationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1881,14 +2275,14 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "AccountProfileHandle" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(192, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
-            handles: __S(145, __c18, 1),
+            handles: __S(193, __c24, 1),
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1901,16 +2295,16 @@ function __c18(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             acceptedAt: S.optional(S.String),
             acceptedBy: S.optional(S.String),
-            acceptedByIdentity: S.optional(__S(146, __c18, 2)),
+            acceptedByIdentity: S.optional(__S(194, __c24, 2)),
             createdAt: S.String,
             declinedAt: S.optional(S.String),
             email: S.optional(S.String),
             expiresAt: S.String,
             id: S.String,
             invitedBy: S.String,
-            invitedByIdentity: S.optional(__S(146, __c18, 2)),
+            invitedByIdentity: S.optional(__S(194, __c24, 2)),
             inviteeAccountId: S.optional(S.String),
-            inviteeIdentity: S.optional(__S(146, __c18, 2)),
+            inviteeIdentity: S.optional(__S(194, __c24, 2)),
             revokedAt: S.optional(S.String),
             role: S.String,
             scope: S.String,
@@ -1922,7 +2316,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ResourceInvitation" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1932,13 +2326,13 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteProjectResponse" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1950,7 +2344,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1958,7 +2352,7 @@ function __c22(j: number): any {
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             apiUrl: S.optional(S.String),
-            capabilities: __S(112, __c14, 0),
+            capabilities: __S(136, __c17, 0),
             createdAt: S.String,
             id: S.String,
             name: S.String,
@@ -1966,10 +2360,10 @@ function __c22(j: number): any {
             ownerName: S.optional(S.String),
             ownerType: S.String,
             owner_label: S.optional(S.String),
-            plugins: S.optional(__S(114, __c14, 2)),
+            plugins: S.optional(__S(138, __c17, 2)),
             primaryProcessingCell: S.optional(S.String),
             provider: S.String,
-            reference: S.optional(__S(115, __c14, 3)),
+            reference: S.optional(__S(139, __c17, 3)),
             region: S.String,
             repositoryCount: S.optional(S.Number),
           }),
@@ -1978,7 +2372,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c23(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1999,25 +2393,25 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            capabilities: __S(208, __c26, 0),
+            capabilities: __S(256, __c32, 0),
             resource_id: S.String,
             resource_name: S.String,
             resource_type: S.String,
             role: S.String,
             source: S.String,
-            team: S.optional(__S(200, __c25, 0)),
+            team: S.optional(__S(248, __c31, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ProjectPersonGrant" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(233, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(186, __c23, 2),
+            items: __S(234, __c29, 2),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -2026,7 +2420,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectPersonAccessOutputBody" });
   }
 }
-function __c24(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2039,13 +2433,13 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PersonGrantTeamCaps" });
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            capabilities: __S(192, __c24, 0),
+            capabilities: __S(240, __c30, 0),
             name: S.String,
             team_id: S.String,
           }),
@@ -2054,13 +2448,13 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PersonGrantTeam" });
   }
 }
-function __c26(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            allowed_roles: __S(216, __c27, 0),
+            allowed_roles: __S(264, __c33, 0),
             target_id: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -2068,13 +2462,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ProjectPersonGrantCapabilities" });
   }
 }
-function __c27(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c28(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2096,7 +2490,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            capabilities: __S(208, __c26, 0),
+            capabilities: __S(256, __c32, 0),
             resource_id: S.String,
             resource_name: S.String,
             resource_type: S.String,
@@ -2107,13 +2501,13 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "TeamGrant" });
     case 2:
-      return S.Array(__S(225, __c28, 1));
+      return S.Array(__S(273, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(226, __c28, 2),
+            items: __S(274, __c34, 2),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -2122,7 +2516,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TeamAccessGrantsOutputBody" });
   }
 }
-function __c29(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2149,7 +2543,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GrantProjectAccessOutputBody" });
   }
 }
-function __c30(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2162,18 +2556,18 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ListOrgProjectsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(176, __c22, 0));
+      return S.Array(__S(224, __c28, 0));
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             nextPageToken: S.optional(S.String),
-            project: S.optional(__S(176, __c22, 0)),
-            projects: __S(248, __c31, 0),
+            project: S.optional(__S(224, __c28, 0)),
+            projects: __S(296, __c37, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
