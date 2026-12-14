@@ -1114,7 +1114,7 @@ export const listUserChatTurns: API.PaginatedOperationMethod<
 ) as any;
 
 export type SendUserChatTurnError = EntireOpError;
-/** Send a chat message Sends a message to the signed-in account's private chat and returns 202 with the pending turn; the reply is generated and stored even if the client disconnects. Idempotency-Key is required: a retry with the same key and prompt returns the turn the first send started, with Idempotency-Replayed: true. One turn is pending at a time (409 while a reply is generated) and an account starts at most 50 turns per 24 hours (429). The reply comes from one model with no tools: no repository, file, network or account access. */
+/** Send a chat message Sends a message to the signed-in account's private chat and returns 202 with the pending turn; the reply is generated and stored even if the client disconnects. Idempotency-Key is required: a retry with the same key and prompt returns the turn the first send started, with Idempotency-Replayed: true. One turn is pending at a time (409 while a reply is generated). The account pays for each reply: when billing says it cannot pay, a new message is refused with 403 and a billing_ code naming the reason (a retry of an earlier send still returns its turn), and when that cannot be checked, with 503. The reply comes from one model with no tools: no repository, file, network or account access. */
 export const sendUserChatTurn: API.OperationMethod<
   SendUserChatTurnRequest,
   UserChatTurnWire,

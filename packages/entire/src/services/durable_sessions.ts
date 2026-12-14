@@ -65,6 +65,16 @@ export interface DurableSessionScopeItemWire {
 }
 /** The projects and repos the session may reach; may be empty. */
 export type DurableSessionWireScopeList = Array<DurableSessionScopeItemWire>;
+export interface DurableSessionTeamWire {
+  /** When the team was added. */
+  added_at: string;
+  /** Who added the team. */
+  added_by: string;
+  /** The team's ULID. */
+  team_id: string;
+}
+/** Teams on the session's list; their members who are inside the organization have access. Always empty on a personal session. */
+export type DurableSessionWireTeamsList = Array<DurableSessionTeamWire>;
 export interface DurableSessionWire {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
@@ -81,6 +91,14 @@ export interface DurableSessionWire {
   people: DurableSessionWirePeopleList | null;
   /** The projects and repos the session may reach; may be empty. */
   scope: DurableSessionWireScopeList | null;
+  /** Teams on the session's list; their members who are inside the organization have access. Always empty on a personal session. */
+  teams: DurableSessionWireTeamsList | null;
+}
+export interface AddDurableSessionTeamRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** The team's ULID. */
+  team_id: string;
 }
 /** user for a personal session owned by the caller; org for an organization's session. */
 export type CreateDurableSessionRequestOwnerType = "user" | "org";
@@ -172,6 +190,13 @@ export interface RemoveDurableSessionPersonRequest {
   account_id: string;
 }
 export interface RemoveDurableSessionPersonResponse {}
+export interface RemoveDurableSessionTeamRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** The team's ULID. */
+  team_id: string;
+}
+export interface RemoveDurableSessionTeamResponse {}
 /** The whole new scope, at most 20 items; an empty list removes every item. */
 export type ReplaceDurableSessionScopeRequestScopeList = Array<DurableSessionScopeItemWire>;
 export interface ReplaceDurableSessionScopeRequest {
@@ -189,7 +214,7 @@ export interface SendDurableSessionTurnRequest {
   prompt: string;
 }
 export type AddDurableSessionPersonError = EntireOpError;
-/** Add a person to a durable session Adds a person to a durable session; adding someone already on it changes nothing. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to everything in the scope (403 durable_session_scope_no_access; an owner or admin who lacks part of it narrows the scope first). The person must have access to everything in the scope (409 durable_session_person_lacks_scope) and, on an organization's session, be a member of the organization (409 durable_session_person_not_in_org). A session holds at most 50 added people (409 durable_session_full). 409 durable_session_changed means the scope changed meanwhile; send it again. */
+/** Add a person to a durable session Adds a person to a durable session; adding someone already on it changes nothing. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to everything in the scope (403 durable_session_scope_no_access; an owner or admin who lacks part of it narrows the scope first). The person must have access to everything in the scope (409 durable_session_person_lacks_scope) and, on an organization's session, be inside the organization (a member, or granted on one of its projects or repos) (409 durable_session_person_not_in_org). A session holds at most 50 added people (409 durable_session_full). 409 durable_session_changed means the scope changed meanwhile; send it again. */
 export const addDurableSessionPerson: API.OperationMethod<
   AddDurableSessionPersonRequest,
   DurableSessionWire,
@@ -197,13 +222,31 @@ export const addDurableSessionPerson: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddDurableSessionPersonRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<DurableSessionWire>,
+  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddDurableSessionPerson",
+}));
+
+export type AddDurableSessionTeamError = EntireOpError;
+/** Add a team to a durable session Adds a team to an organization's durable session; its members who are inside the organization then have access, each locked out while they lack part of the scope. Adding a team already on it changes nothing. A personal session cannot have teams (422). Anyone whose access is ok can add one. The caller must have access to everything in the scope (403 durable_session_scope_no_access; an owner or admin who lacks part of it narrows the scope first), and must be able to see the team (404 otherwise). The team need not belong to the organization that owns the session, since the service cannot read a team's organization; that does not widen access, because each of its members must also be inside the session's organization. The team's members are not checked against the scope when it is added. A session holds at most 20 teams (409 durable_session_full). 409 durable_session_changed means the scope changed meanwhile; send it again. */
+export const addDurableSessionTeam: API.OperationMethod<
+  AddDurableSessionTeamRequest,
+  DurableSessionWire,
+  AddDurableSessionTeamError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<AddDurableSessionTeamRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddDurableSessionTeam",
 }));
 
 export type CreateDurableSessionError = EntireOpError;
@@ -214,8 +257,8 @@ export const createDurableSession: API.OperationMethod<
   CreateDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c2, 1) as any as S.Schema<CreateDurableSessionRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<DurableSessionWire>,
+  input: __S(33, __c4, 1) as any as S.Schema<CreateDurableSessionRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -225,15 +268,15 @@ export const createDurableSession: API.OperationMethod<
 }));
 
 export type GetDurableSessionError = EntireOpError;
-/** One durable session One durable session: its owner, scope and people, and the caller's access. A session the caller is not on is not found, and so is the caller's own session behind /me/chat/turns, which is reached only there. On an organization's session, someone added who is not an organization admin is on it only while they are a member of the organization. A personal session's owner and the organization's admins always have access; anyone else who lacks access to part of the scope sees access locked, still with 200, and its turns answer 403 durable_session_locked until that access returns. */
+/** One durable session One durable session: its owner, scope and people, and the caller's access. A session the caller is not on is not found, and so is the caller's own session behind /me/chat/turns, which is reached only there. On an organization's session, someone who is not an organization admin is on it only while they are inside the organization (a member, or granted on one of its projects or repos) and were added to it or are in a team on its list. A personal session's owner and the organization's admins always have access; anyone else who lacks access to part of the scope sees access locked, still with 200, and its turns answer 403 durable_session_locked until that access returns. */
 export const getDurableSession: API.OperationMethod<
   GetDurableSessionRequest,
   DurableSessionWire,
   GetDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetDurableSessionRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<DurableSessionWire>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetDurableSessionRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -250,8 +293,8 @@ export const getDurableSessionTurn: API.OperationMethod<
   GetDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetDurableSessionTurnRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UserChatTurnWire>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetDurableSessionTurnRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -261,7 +304,7 @@ export const getDurableSessionTurn: API.OperationMethod<
 }));
 
 export type ListDurableSessionsError = EntireOpError;
-/** The caller's durable sessions The durable sessions in this region the caller is on: personal sessions they own or were added to, and sessions of organizations they administer, or were added to while they are a member of the organization. The caller's /me/chat/turns is not one of them. Ordered by creation time, newest first; no other sort order and no filter is supported. A session the caller has lost access to part of the scope of is listed with access locked, unless they own it or administer its organization. A page can hold fewer sessions than per_page, or none, and still be followed by more: follow next_cursor until it is absent. */
+/** The caller's durable sessions The durable sessions in this region the caller is on: personal sessions they own or were added to, and sessions of organizations they administer, or that they were added to, or are in a team on, while they are inside the organization (a member, or granted on one of its projects or repos). A session the caller is on only through a team is listed only when they are a member of the organization, not when a project or repo is their only connection to it; it can still be fetched by id. The caller's /me/chat/turns is not one of them. Ordered by creation time, newest first; no other sort order and no filter is supported. A session the caller has lost access to part of the scope of is listed with access locked, unless they own it or administer its organization. A page can hold fewer sessions than per_page, or none, and still be followed by more: follow next_cursor until it is absent. */
 export const listDurableSessions: API.PaginatedOperationMethod<
   ListDurableSessionsRequest,
   DurableSessionListOutputBody,
@@ -270,8 +313,8 @@ export const listDurableSessions: API.PaginatedOperationMethod<
   DurableSessionWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListDurableSessionsRequest>,
-    output: __S(50, __c6, 2) as any as S.Schema<DurableSessionListOutputBody>,
+    input: __S(64, __c8, 0) as any as S.Schema<ListDurableSessionsRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<DurableSessionListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -298,8 +341,8 @@ export const listDurableSessionTurns: API.PaginatedOperationMethod<
   UserChatTurnWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListDurableSessionTurnsRequest>,
-    output: __S(58, __c7, 2) as any as S.Schema<UserChatListOutputBody>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListDurableSessionTurnsRequest>,
+    output: __S(74, __c9, 2) as any as S.Schema<UserChatListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -324,8 +367,8 @@ export const removeDurableSessionPerson: API.OperationMethod<
   RemoveDurableSessionPersonError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<RemoveDurableSessionPersonRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<RemoveDurableSessionPersonResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<RemoveDurableSessionPersonRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<RemoveDurableSessionPersonResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -334,16 +377,34 @@ export const removeDurableSessionPerson: API.OperationMethod<
   span: "RemoveDurableSessionPerson",
 }));
 
+export type RemoveDurableSessionTeamError = EntireOpError;
+/** Remove a team from a durable session Removes a team from a durable session and answers 204, also when it was not on it. Anyone whose access is ok can remove one; a caller who lacks access to part of the scope is refused with 403 durable_session_locked, unless they administer the organization. Its members keep access only through a member row or another team on the list. */
+export const removeDurableSessionTeam: API.OperationMethod<
+  RemoveDurableSessionTeamRequest,
+  RemoveDurableSessionTeamResponse,
+  RemoveDurableSessionTeamError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<RemoveDurableSessionTeamRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<RemoveDurableSessionTeamResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveDurableSessionTeam",
+}));
+
 export type ReplaceDurableSessionScopeError = EntireOpError;
-/** Replace a durable session's scope Replaces a durable session's whole scope; a repo is named by its global id, repo_ followed by a ULID. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to every item (403 durable_session_scope_no_access), and every person in the session to every item being added (409 durable_session_scope_excludes_person, naming them); on an organization's session, its admins and anyone no longer a member of the organization are not counted. 409 durable_session_changed means the people or the scope changed meanwhile; read the session and send it again. */
+/** Replace a durable session's scope Replaces a durable session's whole scope; a repo is named by its global id, repo_ followed by a ULID. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to every item (403 durable_session_scope_no_access), and every person in the session to every item being added (409 durable_session_scope_excludes_person, naming them); on an organization's session, its admins and anyone no longer inside the organization are not counted. People on the session only through a team are not checked; any who cannot reach an added item are locked out until they can. 409 durable_session_changed means the people or the scope changed meanwhile; read the session and send it again. */
 export const replaceDurableSessionScope: API.OperationMethod<
   ReplaceDurableSessionScopeRequest,
   DurableSessionWire,
   ReplaceDurableSessionScopeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ReplaceDurableSessionScopeRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<DurableSessionWire>,
+  input: __S(104, __c13, 0) as any as S.Schema<ReplaceDurableSessionScopeRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -353,15 +414,15 @@ export const replaceDurableSessionScope: API.OperationMethod<
 }));
 
 export type SendDurableSessionTurnError = EntireOpError;
-/** Send a message to a durable session Sends a message to a durable session as the caller and returns 202 with the pending turn, which records the caller as its author; the reply is generated from the session's earlier answered turns, by everyone, and stored even if the client disconnects. Behaves as sending to /me/chat/turns does: Idempotency-Key is required, one turn is pending per session at a time (409 chat_turn_pending), and each account starts at most 50 turns per 24 hours across all sessions (429). Requires access ok (403 durable_session_locked). */
+/** Send a message to a durable session Sends a message to a durable session as the caller and returns 202 with the pending turn, which records the caller as its author; the reply is generated from the session's earlier answered turns, by everyone, and stored even if the client disconnects. Behaves as sending to /me/chat/turns does: Idempotency-Key is required, one turn is pending per session at a time (409 chat_turn_pending), and a new message is refused with 403 and a billing_ code when the session's owner (the account for a personal session, the organization for an org session) cannot pay, or with 503 when that cannot be checked. Requires access ok (403 durable_session_locked). */
 export const sendDurableSessionTurn: API.OperationMethod<
   SendDurableSessionTurnRequest,
   UserChatTurnWire,
   SendDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<SendDurableSessionTurnRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UserChatTurnWire>,
+  input: __S(24, __c3, 0) as any as S.Schema<SendDurableSessionTurnRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -413,6 +474,16 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          added_at: S.String,
+          added_by: S.String,
+          team_id: S.String,
+        }),
+      ).annotate({ identifier: "DurableSessionTeamWire" });
+    case 5:
+      return S.Array(__S(12, __c1, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           access: S.String,
           created_at: S.String,
@@ -421,11 +492,45 @@ function __c1(j: number): any {
           owner: __S(8, __c1, 0),
           people: S.NullOr(__S(10, __c1, 2)),
           scope: S.NullOr(__S(11, __c1, 3)),
+          teams: S.NullOr(__S(13, __c1, 5)),
         }),
       ).annotate({ identifier: "DurableSessionWire" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/durable/sessions/{session_id}/teams/{team_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddDurableSessionTeamRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          prompt: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
+        ),
+      ).annotate({ identifier: "SendDurableSessionTurnRequest" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -440,13 +545,13 @@ function __c2(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          owner: __S(16, __c2, 0),
+          owner: __S(32, __c4, 0),
           scope: S.optional(S.NullOr(__S(11, __c1, 3))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/durable/sessions", code: 200 })),
       ).annotate({ identifier: "CreateDurableSessionRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -456,7 +561,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetDurableSessionRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -473,7 +578,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetDurableSessionTurnRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -491,7 +596,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UserChatTurnWire" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -501,18 +606,18 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/durable/sessions", code: 200 })),
       ).annotate({ identifier: "ListDurableSessionsRequest" });
     case 1:
-      return S.Array(__S(12, __c1, 4));
+      return S.Array(__S(14, __c1, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           next_cursor: S.optional(S.String),
-          sessions: S.NullOr(__S(49, __c6, 1)),
+          sessions: S.NullOr(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "DurableSessionListOutputBody" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -525,18 +630,18 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListDurableSessionTurnsRequest" });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           next_cursor: S.optional(S.String),
-          turns: S.NullOr(__S(57, __c7, 1)),
+          turns: S.NullOr(__S(73, __c9, 1)),
         }),
       ).annotate({ identifier: "UserChatListOutputBody" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -551,13 +656,34 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RemoveDurableSessionPersonRequest" });
-    case 1:
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "RemoveDurableSessionPersonResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/durable/sessions/{session_id}/teams/{team_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveDurableSessionTeamRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -568,22 +694,6 @@ function __c9(j: number): any {
           T.Http({ method: "PUT", uri: "/api/v1/durable/sessions/{session_id}/scope", code: 200 }),
         ),
       ).annotate({ identifier: "ReplaceDurableSessionScopeRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          prompt: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
-        ),
-      ).annotate({ identifier: "SendDurableSessionTurnRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
