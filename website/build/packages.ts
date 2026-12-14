@@ -220,6 +220,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "exa",
       "opencode",
       "executor",
+      "radar",
     ],
   ],
   [
@@ -327,6 +328,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   coinflow: "payments payouts checkout stablecoin crypto",
   polymarket: "prediction markets crypto order book clob trading",
   questrade: "brokerage trading stocks options market data canada",
+  radar:
+    "location geofencing geocoding maps routing tracking trips beacons fraud geo-compliance geolocation token",
   mercury: "banking",
   polar: "payments open source",
   whop: "payments",

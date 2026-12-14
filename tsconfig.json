@@ -222,6 +222,9 @@
     {
       "path": "./packages/questrade/tsconfig.scripts.json"
     },
+    { "path": "./packages/radar/tsconfig.json" },
+    { "path": "./packages/radar/tsconfig.test.json" },
+    { "path": "./packages/radar/tsconfig.scripts.json" },
     {
       "path": "./packages/railway/tsconfig.json"
     },
