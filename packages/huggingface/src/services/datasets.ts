@@ -619,13 +619,9 @@ export interface ListAccessRequestsResponseBodyItemUserOrgsItem {
 }
 export type ListAccessRequestsResponseBodyItemUserOrgsList =
   Array<ListAccessRequestsResponseBodyItemUserOrgsItem>;
-/** Set when the user is a service account */
+/** Present when the requester is a service account acting for an organization */
 export interface ListAccessRequestsResponseBodyItemUserServiceAccount {
-  /** A hex string of 24 characters representing an ObjectId. */
-  id: string;
-  org: string;
-  orgAvatarUrl: string;
-  description?: string | undefined;
+  orgName?: string | undefined;
 }
 export type ListAccessRequestsResponseBodyItemUserVerifiedOrgNamesList = Array<string>;
 /** Absent when the requester's profile is not shared */
@@ -653,7 +649,7 @@ export interface ListAccessRequestsResponseBodyItemUser {
   isFollowing?: boolean | undefined;
   reasonToFollow?: string | undefined;
   primaryOrgAvatarUrl?: string | undefined;
-  /** Set when the user is a service account */
+  /** Present when the requester is a service account acting for an organization */
   serviceAccount?: ListAccessRequestsResponseBodyItemUserServiceAccount | undefined;
   type: string;
   email?: string | undefined;
@@ -664,8 +660,13 @@ export type ListAccessRequestsResponseBodyItemGrantedByCase0OrgsItem =
 export type ListAccessRequestsResponseBodyItemGrantedByCase0OrgsList =
   Array<ListAccessRequestsResponseBodyItemUserOrgsItem>;
 /** Set when the user is a service account */
-export type ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount =
-  ListAccessRequestsResponseBodyItemUserServiceAccount;
+export interface ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount {
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  org: string;
+  orgAvatarUrl: string;
+  description?: string | undefined;
+}
 export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -691,7 +692,7 @@ export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   reasonToFollow?: string | undefined;
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
-  serviceAccount?: ListAccessRequestsResponseBodyItemUserServiceAccount | undefined;
+  serviceAccount?: ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount | undefined;
   type: string;
   email?: string | undefined;
 }
@@ -2664,10 +2665,7 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          org: S.String,
-          orgAvatarUrl: S.String,
-          description: S.optional(S.String),
+          orgName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccessRequestsResponseBodyItemUserServiceAccount" });
     case 4:
