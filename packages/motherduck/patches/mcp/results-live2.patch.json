@@ -1,0 +1,525 @@
+{
+  "description": "More members the tools return that their documentation pages leave out, from live `tools/call` responses on 2026-12-14 (structuredContent, values left out). query_rw `{ sql }` over 3,000 rows returned `durationMs`, `truncated: true` and a `warning`; query documents the same limits. get_flight `{ id, content_limit: 1 }` returned in `source_read` a `next_content_offset` and a `message`. read_dive `{ id }` returned in `dive` an `owner_id`, `owner_name`, `is_owner`, `version` and `content_read`, the same read window as a flight's `source_read`, and beside `dive` the `access: { grantees, reaches, follow_ups }` its description promises; `grantees` holds phrases (\"role 'admin'\", \"the organization\"). get_guide `{ uuid }` returned no `text` in structuredContent but `{ uuid, topic, title, description, owner_id, owner_name, is_owner, access, version, references, content, content_read }`; the rendered document its page describes is the result's text content. A stored reference names its target `guide_id`, `dive_id` or `flight_id`. create_flight `{ name, source_code }` and update_flight returned in `flight` `{ flight_id, flight_name, created_at, updated_at, schedule_cron, status, schedule_status, current_version, owner_name }`, not the `id` and `name` of their pages. list_flights `{ owner_only, limit, offset }` returned `next_offset`. One response does not show which members are always present, so every member is optional.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryResponse/members/truncated",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "True when rows were dropped to fit the result limits"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryResponse/members/warning",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Which limit cut the result (when truncated)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryRwResponse/members/truncated",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "True when rows were dropped to fit the result limits"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryRwResponse/members/warning",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Which limit cut the result (when truncated)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#QueryRwResponse/members/durationMs",
+      "value": {
+        "target": "smithy.api#Double"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightResponseFlightVersionInfoSourceRead/members/next_content_offset",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The content_offset that continues a truncated read"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightResponseFlightVersionInfoSourceRead/members/message",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "How to read the rest (when truncated)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseDiveContentRead",
+      "value": {
+        "type": "structure",
+        "members": {
+          "mode": {
+            "target": "smithy.api#String"
+          },
+          "total_characters": {
+            "target": "smithy.api#Double"
+          },
+          "total_lines": {
+            "target": "smithy.api#Double"
+          },
+          "returned_characters": {
+            "target": "smithy.api#Double"
+          },
+          "truncated": {
+            "target": "smithy.api#Boolean"
+          },
+          "start_line": {
+            "target": "smithy.api#Double"
+          },
+          "end_line": {
+            "target": "smithy.api#Double"
+          },
+          "start_character": {
+            "target": "smithy.api#Double"
+          },
+          "end_character": {
+            "target": "smithy.api#Double"
+          },
+          "next_content_offset": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "The content_offset that continues a truncated read"
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "How to read the rest (when truncated)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseDive/members/content_read",
+      "value": {
+        "target": "com.motherduck.mcp#ReadDiveResponseDiveContentRead"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseDive/members/owner_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseDive/members/owner_name",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseDive/members/is_owner",
+      "value": {
+        "target": "smithy.api#Boolean"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseDive/members/version",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The version this read returned"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponseContentRead",
+      "value": {
+        "type": "structure",
+        "members": {
+          "mode": {
+            "target": "smithy.api#String"
+          },
+          "total_characters": {
+            "target": "smithy.api#Double"
+          },
+          "total_lines": {
+            "target": "smithy.api#Double"
+          },
+          "returned_characters": {
+            "target": "smithy.api#Double"
+          },
+          "truncated": {
+            "target": "smithy.api#Boolean"
+          },
+          "start_line": {
+            "target": "smithy.api#Double"
+          },
+          "end_line": {
+            "target": "smithy.api#Double"
+          },
+          "start_character": {
+            "target": "smithy.api#Double"
+          },
+          "end_character": {
+            "target": "smithy.api#Double"
+          },
+          "next_content_offset": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "The content_offset that continues a truncated read"
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "How to read the rest (when truncated)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponseReferencesItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String"
+          },
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "schema": {
+            "target": "smithy.api#String"
+          },
+          "table": {
+            "target": "smithy.api#String"
+          },
+          "column": {
+            "target": "smithy.api#String"
+          },
+          "view": {
+            "target": "smithy.api#String"
+          },
+          "macro": {
+            "target": "smithy.api#String"
+          },
+          "guide_id": {
+            "target": "smithy.api#String"
+          },
+          "dive_id": {
+            "target": "smithy.api#String"
+          },
+          "flight_id": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponseReferencesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.motherduck.mcp#GetGuideResponseReferencesItem"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/uuid",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/topic",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/title",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/description",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/owner_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/owner_name",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/is_owner",
+      "value": {
+        "target": "smithy.api#Boolean"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/access",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/version",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The version this read returned"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/references",
+      "value": {
+        "target": "com.motherduck.mcp#GetGuideResponseReferencesList"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/content",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The guide markdown, or the part of it this read returned"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse/members/content_read",
+      "value": {
+        "target": "com.motherduck.mcp#GetGuideResponseContentRead"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/flight_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/flight_name",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/created_at",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/updated_at",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/status",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/schedule_status",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightResponseFlight/members/owner_name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/flight_id",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/flight_name",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/created_at",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/updated_at",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/status",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/schedule_status",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightResponseFlight/members/owner_name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListFlightsResponse/members/next_offset",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The offset of the next page (when has_more)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseAccessGranteesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseAccessDocumentList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponseAccess",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grantees": {
+            "target": "com.motherduck.mcp#ReadDiveResponseAccessGranteesList",
+            "traits": {
+              "smithy.api#documentation": "Who can open the dive, as phrases such as \"role 'admin'\" or \"the organization\""
+            }
+          },
+          "reaches": {
+            "target": "com.motherduck.mcp#ReadDiveResponseAccessDocumentList"
+          },
+          "follow_ups": {
+            "target": "com.motherduck.mcp#ReadDiveResponseAccessDocumentList"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ReadDiveResponse/members/access",
+      "value": {
+        "target": "com.motherduck.mcp#ReadDiveResponseAccess",
+        "traits": {
+          "smithy.api#documentation": "Who can open the dive and what its data reaches (latest version, when the caller can manage its grants)"
+        }
+      }
+    }
+  ]
+}
