@@ -1099,7 +1099,7 @@ export interface CreateDockerfileApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -1303,7 +1303,7 @@ export interface CreateDockerimageApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -1843,7 +1843,7 @@ export interface CreatePrivateDeployKeyApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -2126,7 +2126,7 @@ export interface CreatePrivateGiteaAppApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -2409,7 +2409,7 @@ export interface CreatePrivateGithubAppApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -2720,7 +2720,7 @@ export interface CreatePublicApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -3467,9 +3467,9 @@ export interface DeleteTeamSharedEnvRequest {
 export interface DeleteTeamSharedEnvResponse {}
 export type DeployByTagOrUuidRequestCancelPrevious = "none" | "queued" | "building";
 export interface DeployByTagOrUuidRequest {
-  /** Tag name(s). Comma separated list is also accepted. */
+  /** Tag name(s). Comma separated list of at most 100 tags is also accepted. */
   tag?: string | undefined;
-  /** Resource UUID(s). Comma separated list is also accepted. */
+  /** Resource UUID(s). Comma separated list of at most 100 UUIDs is also accepted. */
   uuid?: string | undefined;
   /** Force rebuild (without cache) */
   force?: boolean | undefined;
@@ -3559,7 +3559,7 @@ export interface ApplicationSetting {
   is_preview_deployments_enabled?: boolean | undefined;
   is_log_drain_enabled?: boolean | undefined;
   is_gpu_enabled?: boolean | undefined;
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   gpu_count?: string | null | undefined;
   gpu_device_ids?: string | null | undefined;
   gpu_options?: string | null | undefined;
@@ -4543,9 +4543,9 @@ export interface User {
   created_at?: string | undefined;
   /** The date when the user was updated. */
   updated_at?: string | undefined;
-  /** The date when the user two factor was confirmed. */
+  /** The date when the user two factor was confirmed. Only returned to team admins and owners. */
   two_factor_confirmed_at?: string | null | undefined;
-  /** The flag to force the user to reset the password. */
+  /** The flag to force the user to reset the password. Only returned to team admins and owners. */
   force_password_reset?: boolean | undefined;
   /** The flag to receive marketing emails. */
   marketing_emails?: boolean | undefined;
@@ -6380,7 +6380,7 @@ export interface UpdateApplicationByUuidRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -7148,7 +7148,7 @@ export interface UpdateServiceByUuidRequest {
   instant_deploy?: boolean | undefined;
   /** Connect the service to the predefined docker network. */
   connect_to_docker_network?: boolean | undefined;
-  /** The base64 encoded Docker Compose content. */
+  /** The base64 encoded Docker Compose content. New or changed inline content of a file mount (`content`) needs a token with the deploy permission. */
   docker_compose_raw?: string | undefined;
   /** Array of URLs to be applied to containers of a service. */
   urls?: UpdateServiceByUuidRequestUrlsList | undefined;
@@ -13545,7 +13545,7 @@ export type UpdateServerProxyError =
   | NotFound
   | UnprocessableEntity
   | CoolifyOpError;
-/** Update server proxy Update proxy redirect settings, exact labels generation, the Traefik certificate resolver, and optionally the proxy type for a team-owned server. Changing proxy_type needs a token with the `write` and `deploy` permissions. */
+/** Update server proxy Update proxy redirect settings, exact labels generation, the Traefik certificate resolver, and optionally the proxy type for a team-owned server. Changing proxy_type, redirect_enabled, redirect_url, proxy_error_page, or traefik_certificate_resolver needs a token with the `write` and `deploy` permissions. */
 export const updateServerProxy: API.OperationMethod<
   UpdateServerProxyRequest,
   UpdateServerProxyResponse,
@@ -14154,7 +14154,7 @@ function __c19(j: number): any {
           is_preview_deployments_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -18271,7 +18271,7 @@ function __c245(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19055,7 +19055,7 @@ function __c285(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19334,7 +19334,7 @@ function __c296(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19819,7 +19819,7 @@ function __c317(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19961,7 +19961,7 @@ function __c319(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -20087,7 +20087,7 @@ function __c320(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -20253,7 +20253,7 @@ function __c324(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
