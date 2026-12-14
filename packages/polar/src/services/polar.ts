@@ -12177,7 +12177,12 @@ export interface OrganizationCustomerEmailSettings {
 }
 export interface OrganizationsCreateRequest {
   name: string;
-  slug: string;
+  /** Required, except for an organization created by a platform. */
+  slug?: string | null | undefined;
+  /** ID of the organization in the platform's system. Only a platform can set it. */
+  external_id?: string | null | undefined;
+  /** Prefix of customer invoice numbers. Defaults to the slug, or to the start of the organization ID. Only a platform can set it. */
+  customer_invoice_prefix?: string | undefined;
   avatar_url?: string | null | undefined;
   legal_entity?: OrganizationsCreateRequestLegalEntity | null | undefined;
   /** Public support email. */
@@ -12556,6 +12561,10 @@ export interface Organization {
   dispute_settings: OrganizationDisputeSettings;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
   country?: OrganizationCountry | null | undefined;
+  /** ID of the platform that manages the organization. */
+  platform_id: string | null;
+  /** ID of the organization in its platform's system. */
+  external_id: string | null;
   /** ID of the transactions account. */
   account_id: string | null;
   /** ID of the payout account. */
@@ -20281,7 +20290,9 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          slug: S.String,
+          slug: S.optional(S.NullOr(S.String)),
+          external_id: S.optional(S.NullOr(S.String)),
+          customer_invoice_prefix: S.optional(S.String),
           avatar_url: S.optional(S.NullOr(S.String)),
           legal_entity: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.String)),
@@ -20393,6 +20404,8 @@ function __c92(j: number): any {
           customer_portal_settings: __S(1675, __c209, 3),
           dispute_settings: __S(739, __c92, 3),
           country: S.optional(S.NullOr(S.String)),
+          platform_id: S.NullOr(S.String),
+          external_id: S.NullOr(S.String),
           account_id: S.NullOr(S.String),
           payout_account_id: S.NullOr(S.String),
           capabilities: __S(740, __c92, 4),
