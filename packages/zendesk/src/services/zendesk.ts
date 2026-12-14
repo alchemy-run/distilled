@@ -5966,6 +5966,8 @@ export interface CreateTaskListRequest {
   /** To create a task list from a template, provide `task_list_template_id`. To create a custom task list without a template, provide `name` (and optionally `description`). */
   task_list?: CreateTaskListRequestTaskList | undefined;
 }
+/** The status of the task list */
+export type TaskListObjectStatus = "not_started" | "in_progress" | "done" | "wont_do";
 export interface TaskListObject {
   /** The time the task list was created */
   created_at?: string | undefined;
@@ -5973,10 +5975,12 @@ export interface TaskListObject {
   description?: string | undefined;
   /** Automatically assigned when a task list is created */
   id?: string | undefined;
-  /** Whether the task list is required. If true, the ticket can't be solved until all tasks are completed. */
+  /** Whether the task list is required. If true, the ticket can't be solved until all tasks are completed. Required task lists that are marked as Won't do don't block the ticket from being solved. */
   is_required?: boolean | undefined;
   /** The name of the task list. Required when creating a custom task list (without a template). */
   name?: string | undefined;
+  /** The status of the task list */
+  status?: TaskListObjectStatus | undefined;
   /** The number of tasks in the task list */
   task_count?: number | undefined;
   /** The id of the task list template used to create the task list. The value is `null` for custom task lists. You can specify this property only when creating a task list */
@@ -5985,6 +5989,12 @@ export interface TaskListObject {
   ticket_id?: string | undefined;
   /** The time the task list was last updated */
   updated_at?: string | undefined;
+  /** Indicates that the task list is marked as Won't do. Returned only when `status` is `wont_do` */
+  wont_do?: boolean | undefined;
+  /** The time the task list was marked as Won't do. Returned only when `status` is `wont_do` */
+  wont_do_at?: string | undefined;
+  /** The reason the task list was marked as Won't do. Returned only when `status` is `wont_do` */
+  wont_do_reason?: string | undefined;
 }
 export interface TaskListCreateResponse {
   task_list?: TaskListObject | undefined;
@@ -10894,6 +10904,8 @@ export interface GetTaskListInstanceRequest {
   /** The id of the task list */
   task_list_id: string;
 }
+/** The status of the task list */
+export type TaskListInstanceObjectStatus = "not_started" | "in_progress" | "done" | "wont_do";
 export interface TaskListInstanceObject {
   /** The time the task list was created */
   created_at?: string | undefined;
@@ -10903,16 +10915,24 @@ export interface TaskListInstanceObject {
   id?: string | undefined;
   /** If true, all tasks in the task list have been completed */
   is_completed?: boolean | undefined;
-  /** Whether the task list is required. If true, the ticket can't be solved until all tasks are complete. */
+  /** Whether the task list is required. If true, the ticket can't be solved until all tasks are complete. Required task lists that are marked as Won't do don't block the ticket from being solved. */
   is_required?: boolean | undefined;
   /** The name of the task list */
   name?: string | undefined;
+  /** The status of the task list */
+  status?: TaskListInstanceObjectStatus | undefined;
   /** The number of tasks in the task list */
   task_count?: number | undefined;
   /** The id of the ticket associated with the task list */
   ticket_id?: string | undefined;
   /** The time the task list was last updated */
   updated_at?: string | undefined;
+  /** Indicates that the task list is marked as Won't do. Returned only when `status` is `wont_do` */
+  wont_do?: boolean | undefined;
+  /** The time the task list was marked as Won't do. Returned only when `status` is `wont_do` */
+  wont_do_at?: string | undefined;
+  /** The reason the task list was marked as Won't do. Returned only when `status` is `wont_do` */
+  wont_do_reason?: string | undefined;
 }
 export interface TaskListInstanceResponse {
   task_list?: TaskListInstanceObject | undefined;
@@ -14736,6 +14756,12 @@ export interface MakeUserIdentityPrimaryRequest {
 export interface MarkManyTicketsAsSpamRequest {
   /** Comma-separated list of ticket ids */
   ids: string;
+}
+export interface MarkTaskListWontDoRequest {
+  /** The id of the task list */
+  task_list_id: string;
+  /** The reason the task list is being marked as Won't do. Required and can't be blank. Leading and trailing whitespace is removed. Maximum 1000 characters */
+  reason: string;
 }
 export interface MarkTicketAsSpamAndSuspendRequesterRequest {
   /** The ID of the ticket */
@@ -19161,8 +19187,8 @@ export const autocompleteOrganizations: API.OperationMethod<
   AutocompleteOrganizationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29024, __c907, 0) as any as S.Schema<AutocompleteOrganizationsRequest>,
-  output: __S(29152, __c911, 0) as any as S.Schema<OrganizationsResponse>,
+  input: __S(29056, __c908, 0) as any as S.Schema<AutocompleteOrganizationsRequest>,
+  output: __S(29184, __c912, 0) as any as S.Schema<OrganizationsResponse>,
   errors: [BadRequest],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -19179,8 +19205,8 @@ export const autocompleteProblems: API.OperationMethod<
   AutocompleteProblemsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30208, __c944, 0) as any as S.Schema<AutocompleteProblemsRequest>,
-  output: __S(30240, __c945, 0) as any as S.Schema<AutocompleteProblemsResponse>,
+  input: __S(30240, __c945, 0) as any as S.Schema<AutocompleteProblemsRequest>,
+  output: __S(30272, __c946, 0) as any as S.Schema<AutocompleteProblemsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -19197,7 +19223,7 @@ export const autocompleteTags: API.OperationMethod<
   AutocompleteTagsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30912, __c966, 0) as any as S.Schema<AutocompleteTagsRequest>,
+  input: __S(30944, __c967, 0) as any as S.Schema<AutocompleteTagsRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20305,8 +20331,8 @@ export const createDynamicContentVariant: API.OperationMethod<
   CreateDynamicContentVariantError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29216, __c913, 0) as any as S.Schema<CreateDynamicContentVariantRequest>,
-  output: __S(29248, __c914, 0) as any as S.Schema<DynamicContentVariantResponse>,
+  input: __S(29248, __c914, 0) as any as S.Schema<CreateDynamicContentVariantRequest>,
+  output: __S(29280, __c915, 0) as any as S.Schema<DynamicContentVariantResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20323,8 +20349,8 @@ export const createEmailNotificationTemplate: API.OperationMethod<
   CreateEmailNotificationTemplateError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29313, __c916, 1) as any as S.Schema<CreateEmailNotificationTemplateRequest>,
-  output: __S(29376, __c918, 0) as any as S.Schema<EmailNotificationTemplateResponse>,
+  input: __S(29345, __c917, 1) as any as S.Schema<CreateEmailNotificationTemplateRequest>,
+  output: __S(29408, __c919, 0) as any as S.Schema<EmailNotificationTemplateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20341,8 +20367,8 @@ export const createEndUserIdentity: API.OperationMethod<
   CreateEndUserIdentityError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29409, __c919, 1) as any as S.Schema<CreateEndUserIdentityRequest>,
-  output: __S(29472, __c921, 0) as any as S.Schema<UserIdentityResponse>,
+  input: __S(29441, __c920, 1) as any as S.Schema<CreateEndUserIdentityRequest>,
+  output: __S(29504, __c922, 0) as any as S.Schema<UserIdentityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20359,8 +20385,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29505, __c922, 1) as any as S.Schema<CreateGroupRequest>,
-  output: __S(29536, __c923, 0) as any as S.Schema<GroupResponse>,
+  input: __S(29537, __c923, 1) as any as S.Schema<CreateGroupRequest>,
+  output: __S(29568, __c924, 0) as any as S.Schema<GroupResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20377,8 +20403,8 @@ export const createGroupMembership: API.OperationMethod<
   CreateGroupMembershipError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29568, __c924, 0) as any as S.Schema<CreateGroupMembershipRequest>,
-  output: __S(29600, __c925, 0) as any as S.Schema<GroupMembershipResponse>,
+  input: __S(29600, __c925, 0) as any as S.Schema<CreateGroupMembershipRequest>,
+  output: __S(29632, __c926, 0) as any as S.Schema<GroupMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20395,8 +20421,8 @@ export const createGroupSLAPolicy: API.OperationMethod<
   CreateGroupSLAPolicyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29700, __c928, 4) as any as S.Schema<CreateGroupSLAPolicyRequest>,
-  output: __S(29792, __c931, 0) as any as S.Schema<GroupSLAPolicyResponse>,
+  input: __S(29732, __c929, 4) as any as S.Schema<CreateGroupSLAPolicyRequest>,
+  output: __S(29824, __c932, 0) as any as S.Schema<GroupSLAPolicyResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20413,8 +20439,8 @@ export const createItamAsset: API.OperationMethod<
   CreateItamAssetError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29857, __c933, 1) as any as S.Schema<CreateItamAssetRequest>,
-  output: __S(29920, __c935, 0) as any as S.Schema<ItamAssetResponse>,
+  input: __S(29889, __c934, 1) as any as S.Schema<CreateItamAssetRequest>,
+  output: __S(29952, __c936, 0) as any as S.Schema<ItamAssetResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20431,8 +20457,8 @@ export const createItamAssetType: API.OperationMethod<
   CreateItamAssetTypeError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29953, __c936, 1) as any as S.Schema<CreateItamAssetTypeRequest>,
-  output: __S(30016, __c938, 0) as any as S.Schema<ItamAssetTypeResponseOutput>,
+  input: __S(29985, __c937, 1) as any as S.Schema<CreateItamAssetTypeRequest>,
+  output: __S(30048, __c939, 0) as any as S.Schema<ItamAssetTypeResponseOutput>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20449,8 +20475,8 @@ export const createItamField: API.OperationMethod<
   CreateItamFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30048, __c939, 0) as any as S.Schema<CreateItamFieldRequest>,
-  output: __S(30080, __c940, 0) as any as S.Schema<ItamAssetFieldResponse>,
+  input: __S(30080, __c940, 0) as any as S.Schema<CreateItamFieldRequest>,
+  output: __S(30112, __c941, 0) as any as S.Schema<ItamAssetFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20467,8 +20493,8 @@ export const createItamLocation: API.OperationMethod<
   CreateItamLocationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30113, __c941, 1) as any as S.Schema<CreateItamLocationRequest>,
-  output: __S(30176, __c943, 0) as any as S.Schema<ItamAssetLocationResponse>,
+  input: __S(30145, __c942, 1) as any as S.Schema<CreateItamLocationRequest>,
+  output: __S(30208, __c944, 0) as any as S.Schema<ItamAssetLocationResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20485,8 +20511,8 @@ export const createItamStatus: API.OperationMethod<
   CreateItamStatusError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30273, __c946, 1) as any as S.Schema<CreateItamStatusRequest>,
-  output: __S(30336, __c948, 0) as any as S.Schema<ItamAssetStatusResponse>,
+  input: __S(30305, __c947, 1) as any as S.Schema<CreateItamStatusRequest>,
+  output: __S(30368, __c949, 0) as any as S.Schema<ItamAssetStatusResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20503,8 +20529,8 @@ export const createMacro: API.OperationMethod<
   CreateMacroError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30368, __c949, 0) as any as S.Schema<CreateMacroRequest>,
-  output: __S(30432, __c951, 0) as any as S.Schema<CreateMacroResponse>,
+  input: __S(30400, __c950, 0) as any as S.Schema<CreateMacroRequest>,
+  output: __S(30464, __c952, 0) as any as S.Schema<CreateMacroResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20521,7 +20547,7 @@ export const createMacroAttachment: API.OperationMethod<
   CreateMacroAttachmentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30496, __c953, 0) as any as S.Schema<CreateMacroAttachmentRequest>,
+  input: __S(30528, __c954, 0) as any as S.Schema<CreateMacroAttachmentRequest>,
   output: __S(21280, __c665, 0) as any as S.Schema<MacroAttachmentResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20539,7 +20565,7 @@ export const createManyDynamicContentVariants: API.OperationMethod<
   CreateManyDynamicContentVariantsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30529, __c954, 1) as any as S.Schema<CreateManyDynamicContentVariantsRequest>,
+  input: __S(30561, __c955, 1) as any as S.Schema<CreateManyDynamicContentVariantsRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20557,7 +20583,7 @@ export const createManyOrganizationMemberships: API.OperationMethod<
   CreateManyOrganizationMembershipsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30562, __c955, 2) as any as S.Schema<CreateManyOrganizationMembershipsRequest>,
+  input: __S(30594, __c956, 2) as any as S.Schema<CreateManyOrganizationMembershipsRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20575,7 +20601,7 @@ export const createManyOrganizations: API.OperationMethod<
   CreateManyOrganizationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30593, __c956, 1) as any as S.Schema<CreateManyOrganizationsRequest>,
+  input: __S(30625, __c957, 1) as any as S.Schema<CreateManyOrganizationsRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20593,7 +20619,7 @@ export const createManyUsers: API.OperationMethod<
   CreateManyUsersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30656, __c958, 0) as any as S.Schema<CreateManyUsersRequest>,
+  input: __S(30688, __c959, 0) as any as S.Schema<CreateManyUsersRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20611,7 +20637,7 @@ export const createOAuthClient: API.OperationMethod<
   CreateOAuthClientError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30720, __c960, 0) as any as S.Schema<CreateOAuthClientRequest>,
+  input: __S(30752, __c961, 0) as any as S.Schema<CreateOAuthClientRequest>,
   output: __S(8672, __c271, 0) as any as S.Schema<OauthClientResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20629,8 +20655,8 @@ export const createObjectTrigger: API.OperationMethod<
   CreateObjectTriggerError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30753, __c961, 1) as any as S.Schema<CreateObjectTriggerRequest>,
-  output: __S(30816, __c963, 0) as any as S.Schema<ObjectTriggerResponse>,
+  input: __S(30785, __c962, 1) as any as S.Schema<CreateObjectTriggerRequest>,
+  output: __S(30848, __c964, 0) as any as S.Schema<ObjectTriggerResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20647,8 +20673,8 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30848, __c964, 0) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(30880, __c965, 0) as any as S.Schema<OrganizationResponse>,
+  input: __S(30880, __c965, 0) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(30912, __c966, 0) as any as S.Schema<OrganizationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20665,8 +20691,8 @@ export const createOrganizationField: API.OperationMethod<
   CreateOrganizationFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30947, __c967, 3) as any as S.Schema<CreateOrganizationFieldRequest>,
-  output: __S(31008, __c969, 0) as any as S.Schema<OrganizationFieldResponse>,
+  input: __S(30979, __c968, 3) as any as S.Schema<CreateOrganizationFieldRequest>,
+  output: __S(31040, __c970, 0) as any as S.Schema<OrganizationFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20683,8 +20709,8 @@ export const createOrganizationMembership: API.OperationMethod<
   CreateOrganizationMembershipError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31072, __c971, 0) as any as S.Schema<CreateOrganizationMembershipRequest>,
-  output: __S(31136, __c973, 0) as any as S.Schema<OrganizationMembershipResponse>,
+  input: __S(31104, __c972, 0) as any as S.Schema<CreateOrganizationMembershipRequest>,
+  output: __S(31168, __c974, 0) as any as S.Schema<OrganizationMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20701,8 +20727,8 @@ export const createOrganizationMerge: API.OperationMethod<
   CreateOrganizationMergeError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31201, __c975, 1) as any as S.Schema<CreateOrganizationMergeRequest>,
-  output: __S(31233, __c976, 1) as any as S.Schema<OrganizationMergeResponse>,
+  input: __S(31233, __c976, 1) as any as S.Schema<CreateOrganizationMergeRequest>,
+  output: __S(31265, __c977, 1) as any as S.Schema<OrganizationMergeResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20719,8 +20745,8 @@ export const createOrganizationSubscription: API.OperationMethod<
   CreateOrganizationSubscriptionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31264, __c977, 0) as any as S.Schema<CreateOrganizationSubscriptionRequest>,
-  output: __S(31296, __c978, 0) as any as S.Schema<OrganizationSubscriptionResponse>,
+  input: __S(31296, __c978, 0) as any as S.Schema<CreateOrganizationSubscriptionRequest>,
+  output: __S(31328, __c979, 0) as any as S.Schema<OrganizationSubscriptionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20737,7 +20763,7 @@ export const createOrUpdateManyUsers: API.OperationMethod<
   CreateOrUpdateManyUsersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31360, __c980, 0) as any as S.Schema<CreateOrUpdateManyUsersRequest>,
+  input: __S(31392, __c981, 0) as any as S.Schema<CreateOrUpdateManyUsersRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -20755,8 +20781,8 @@ export const createOrUpdateOrganization: API.OperationMethod<
   CreateOrUpdateOrganizationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31393, __c981, 1) as any as S.Schema<CreateOrUpdateOrganizationRequest>,
-  output: __S(30880, __c965, 0) as any as S.Schema<OrganizationResponse>,
+  input: __S(31425, __c982, 1) as any as S.Schema<CreateOrUpdateOrganizationRequest>,
+  output: __S(30912, __c966, 0) as any as S.Schema<OrganizationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20773,8 +20799,8 @@ export const createOrUpdateTicketFieldOption: API.OperationMethod<
   CreateOrUpdateTicketFieldOptionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31424, __c982, 0) as any as S.Schema<CreateOrUpdateTicketFieldOptionRequest>,
-  output: __S(31488, __c984, 0) as any as S.Schema<CustomFieldOptionResponse>,
+  input: __S(31456, __c983, 0) as any as S.Schema<CreateOrUpdateTicketFieldOptionRequest>,
+  output: __S(31520, __c985, 0) as any as S.Schema<CustomFieldOptionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20791,8 +20817,8 @@ export const createOrUpdateUser: API.OperationMethod<
   CreateOrUpdateUserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31520, __c985, 0) as any as S.Schema<CreateOrUpdateUserRequest>,
-  output: __S(31552, __c986, 0) as any as S.Schema<UserResponse>,
+  input: __S(31552, __c986, 0) as any as S.Schema<CreateOrUpdateUserRequest>,
+  output: __S(31584, __c987, 0) as any as S.Schema<UserResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20809,8 +20835,8 @@ export const createOrUpdateUserFieldOption: API.OperationMethod<
   CreateOrUpdateUserFieldOptionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31584, __c987, 0) as any as S.Schema<CreateOrUpdateUserFieldOptionRequest>,
-  output: __S(31488, __c984, 0) as any as S.Schema<CustomFieldOptionResponse>,
+  input: __S(31616, __c988, 0) as any as S.Schema<CreateOrUpdateUserFieldOptionRequest>,
+  output: __S(31520, __c985, 0) as any as S.Schema<CustomFieldOptionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -20827,8 +20853,8 @@ export const createQueue: API.OperationMethod<
   CreateQueueError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31620, __c988, 4) as any as S.Schema<CreateQueueRequest>,
-  output: __S(31744, __c992, 0) as any as S.Schema<QueueResponse>,
+  input: __S(31652, __c989, 4) as any as S.Schema<CreateQueueRequest>,
+  output: __S(31776, __c993, 0) as any as S.Schema<QueueResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -21282,7 +21308,7 @@ export const createUser: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(31552, __c986, 0) as any as S.Schema<UserResponse>,
+  output: __S(31584, __c987, 0) as any as S.Schema<UserResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -21318,7 +21344,7 @@ export const createUserGroupMembership: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2881, __c90, 1) as any as S.Schema<CreateUserGroupMembershipRequest>,
-  output: __S(29600, __c925, 0) as any as S.Schema<GroupMembershipResponse>,
+  output: __S(29632, __c926, 0) as any as S.Schema<GroupMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -21336,7 +21362,7 @@ export const createUserIdentity: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2913, __c91, 1) as any as S.Schema<CreateUserIdentityRequest>,
-  output: __S(29472, __c921, 0) as any as S.Schema<UserIdentityResponse>,
+  output: __S(29504, __c922, 0) as any as S.Schema<UserIdentityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -21354,7 +21380,7 @@ export const createUserOrganizationMembership: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2945, __c92, 1) as any as S.Schema<CreateUserOrganizationMembershipRequest>,
-  output: __S(31136, __c973, 0) as any as S.Schema<OrganizationMembershipResponse>,
+  output: __S(31168, __c974, 0) as any as S.Schema<OrganizationMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -22493,7 +22519,7 @@ export const deleteTarget: API.OperationMethod<
 }));
 
 export type DeleteTaskListError = ZendeskOpError;
-/** Delete Task List Deletes the task list with the specified id. #### Allowed For * Agents */
+/** Delete Task List Deletes the task list with the specified id. #### Allowed For * Admins */
 export const deleteTaskList: API.OperationMethod<
   DeleteTaskListRequest,
   DeleteTaskListResponse,
@@ -22735,7 +22761,7 @@ export const deleteUser: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6336, __c198, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(31552, __c986, 0) as any as S.Schema<UserResponse>,
+  output: __S(31584, __c987, 0) as any as S.Schema<UserResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -23805,7 +23831,7 @@ export const getDefaultGroup: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9472, __c296, 0) as any as S.Schema<GetDefaultGroupRequest>,
-  output: __S(29536, __c923, 0) as any as S.Schema<GroupResponse>,
+  output: __S(29568, __c924, 0) as any as S.Schema<GroupResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -23859,7 +23885,7 @@ export const getDerivedMacro: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9632, __c301, 0) as any as S.Schema<GetDerivedMacroRequest>,
-  output: __S(30432, __c951, 0) as any as S.Schema<MacroResponse>,
+  output: __S(30464, __c952, 0) as any as S.Schema<MacroResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -23895,7 +23921,7 @@ export const getDynamicContentVariant: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9696, __c303, 0) as any as S.Schema<GetDynamicContentVariantRequest>,
-  output: __S(29248, __c914, 0) as any as S.Schema<DynamicContentVariantResponse>,
+  output: __S(29280, __c915, 0) as any as S.Schema<DynamicContentVariantResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -23931,7 +23957,7 @@ export const getEmailNotificationTemplate: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9888, __c309, 0) as any as S.Schema<GetEmailNotificationTemplateRequest>,
-  output: __S(29376, __c918, 0) as any as S.Schema<EmailNotificationTemplateResponse>,
+  output: __S(29408, __c919, 0) as any as S.Schema<EmailNotificationTemplateResponse>,
   errors: [NotFound],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -23949,7 +23975,7 @@ export const getEndUserIdentity: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9920, __c310, 0) as any as S.Schema<GetEndUserIdentityRequest>,
-  output: __S(29472, __c921, 0) as any as S.Schema<UserIdentityResponse>,
+  output: __S(29504, __c922, 0) as any as S.Schema<UserIdentityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -23985,7 +24011,7 @@ export const getGroupById: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10016, __c313, 0) as any as S.Schema<GetGroupByIdRequest>,
-  output: __S(29536, __c923, 0) as any as S.Schema<GroupResponse>,
+  output: __S(29568, __c924, 0) as any as S.Schema<GroupResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24003,7 +24029,7 @@ export const getGroupMembershipById: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10048, __c314, 0) as any as S.Schema<GetGroupMembershipByIdRequest>,
-  output: __S(29600, __c925, 0) as any as S.Schema<GroupMembershipResponse>,
+  output: __S(29632, __c926, 0) as any as S.Schema<GroupMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24021,7 +24047,7 @@ export const getGroupSLAPolicy: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10080, __c315, 0) as any as S.Schema<GetGroupSLAPolicyRequest>,
-  output: __S(29792, __c931, 0) as any as S.Schema<GroupSLAPolicyResponse>,
+  output: __S(29824, __c932, 0) as any as S.Schema<GroupSLAPolicyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24057,7 +24083,7 @@ export const getItamAsset: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10176, __c318, 0) as any as S.Schema<GetItamAssetRequest>,
-  output: __S(29920, __c935, 0) as any as S.Schema<ItamAssetResponse>,
+  output: __S(29952, __c936, 0) as any as S.Schema<ItamAssetResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24075,7 +24101,7 @@ export const getItamAssetType: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10208, __c319, 0) as any as S.Schema<GetItamAssetTypeRequest>,
-  output: __S(30016, __c938, 0) as any as S.Schema<ItamAssetTypeResponseOutput>,
+  output: __S(30048, __c939, 0) as any as S.Schema<ItamAssetTypeResponseOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24093,7 +24119,7 @@ export const getItamAssetTypeField: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10240, __c320, 0) as any as S.Schema<GetItamAssetTypeFieldRequest>,
-  output: __S(30080, __c940, 0) as any as S.Schema<ItamAssetFieldResponse>,
+  output: __S(30112, __c941, 0) as any as S.Schema<ItamAssetFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24111,7 +24137,7 @@ export const getItamField: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10368, __c324, 0) as any as S.Schema<GetItamFieldRequest>,
-  output: __S(30080, __c940, 0) as any as S.Schema<ItamAssetFieldResponse>,
+  output: __S(30112, __c941, 0) as any as S.Schema<ItamAssetFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24129,7 +24155,7 @@ export const getItamLocation: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10400, __c325, 0) as any as S.Schema<GetItamLocationRequest>,
-  output: __S(30176, __c943, 0) as any as S.Schema<ItamAssetLocationResponse>,
+  output: __S(30208, __c944, 0) as any as S.Schema<ItamAssetLocationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24147,7 +24173,7 @@ export const getItamStatus: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10432, __c326, 0) as any as S.Schema<GetItamStatusRequest>,
-  output: __S(30336, __c948, 0) as any as S.Schema<ItamAssetStatusResponse>,
+  output: __S(30368, __c949, 0) as any as S.Schema<ItamAssetStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24201,7 +24227,7 @@ export const getMacro: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10528, __c329, 0) as any as S.Schema<GetMacroRequest>,
-  output: __S(30432, __c951, 0) as any as S.Schema<MacroResponse>,
+  output: __S(30464, __c952, 0) as any as S.Schema<MacroResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24327,7 +24353,7 @@ export const getManyOrganizations: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10976, __c343, 0) as any as S.Schema<GetManyOrganizationsRequest>,
-  output: __S(29152, __c911, 0) as any as S.Schema<OrganizationsResponse>,
+  output: __S(29184, __c912, 0) as any as S.Schema<OrganizationsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24453,7 +24479,7 @@ export const getObjectTrigger: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11360, __c355, 0) as any as S.Schema<GetObjectTriggerRequest>,
-  output: __S(30816, __c963, 0) as any as S.Schema<ObjectTriggerResponse>,
+  output: __S(30848, __c964, 0) as any as S.Schema<ObjectTriggerResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24471,7 +24497,7 @@ export const getOrganization: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11456, __c358, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(30880, __c965, 0) as any as S.Schema<OrganizationResponse>,
+  output: __S(30912, __c966, 0) as any as S.Schema<OrganizationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24489,7 +24515,7 @@ export const getOrganizationField: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11488, __c359, 0) as any as S.Schema<GetOrganizationFieldRequest>,
-  output: __S(31008, __c969, 0) as any as S.Schema<OrganizationFieldResponse>,
+  output: __S(31040, __c970, 0) as any as S.Schema<OrganizationFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24507,7 +24533,7 @@ export const getOrganizationMembershipById: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11520, __c360, 0) as any as S.Schema<GetOrganizationMembershipByIdRequest>,
-  output: __S(31136, __c973, 0) as any as S.Schema<OrganizationMembershipResponse>,
+  output: __S(31168, __c974, 0) as any as S.Schema<OrganizationMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24525,7 +24551,7 @@ export const getOrganizationMembershipByUserId: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11552, __c361, 0) as any as S.Schema<GetOrganizationMembershipByUserIdRequest>,
-  output: __S(31136, __c973, 0) as any as S.Schema<OrganizationMembershipResponse>,
+  output: __S(31168, __c974, 0) as any as S.Schema<OrganizationMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24543,7 +24569,7 @@ export const getOrganizationMerge: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11584, __c362, 0) as any as S.Schema<GetOrganizationMergeRequest>,
-  output: __S(31233, __c976, 1) as any as S.Schema<OrganizationMergeResponse>,
+  output: __S(31265, __c977, 1) as any as S.Schema<OrganizationMergeResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24561,7 +24587,7 @@ export const getOrganizationSubscription: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11616, __c363, 0) as any as S.Schema<GetOrganizationSubscriptionRequest>,
-  output: __S(31296, __c978, 0) as any as S.Schema<OrganizationSubscriptionResponse>,
+  output: __S(31328, __c979, 0) as any as S.Schema<OrganizationSubscriptionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -24597,7 +24623,7 @@ export const getQueueById: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11744, __c367, 0) as any as S.Schema<GetQueueByIdRequest>,
-  output: __S(31744, __c992, 0) as any as S.Schema<QueueResponse>,
+  output: __S(31776, __c993, 0) as any as S.Schema<QueueResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -25065,7 +25091,7 @@ export const getTicketFieldOption: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12992, __c406, 0) as any as S.Schema<GetTicketFieldOptionRequest>,
-  output: __S(31488, __c984, 0) as any as S.Schema<CustomFieldOptionResponse>,
+  output: __S(31520, __c985, 0) as any as S.Schema<CustomFieldOptionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -25245,7 +25271,7 @@ export const getUser: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13440, __c420, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(31552, __c986, 0) as any as S.Schema<UserResponse>,
+  output: __S(31584, __c987, 0) as any as S.Schema<UserResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -25335,7 +25361,7 @@ export const getUserFieldOption: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13600, __c425, 0) as any as S.Schema<GetUserFieldOptionRequest>,
-  output: __S(31488, __c984, 0) as any as S.Schema<CustomFieldOptionResponse>,
+  output: __S(31520, __c985, 0) as any as S.Schema<CustomFieldOptionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -25353,7 +25379,7 @@ export const getUserGroupMembershipById: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13632, __c426, 0) as any as S.Schema<GetUserGroupMembershipByIdRequest>,
-  output: __S(29600, __c925, 0) as any as S.Schema<GroupMembershipResponse>,
+  output: __S(29632, __c926, 0) as any as S.Schema<GroupMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -25371,7 +25397,7 @@ export const getUserIdentity: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13696, __c428, 0) as any as S.Schema<GetUserIdentityRequest>,
-  output: __S(29472, __c921, 0) as any as S.Schema<UserIdentityResponse>,
+  output: __S(29504, __c922, 0) as any as S.Schema<UserIdentityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -27339,7 +27365,7 @@ export const listOrganizations: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(18112, __c566, 0) as any as S.Schema<ListOrganizationsRequest>,
-    output: __S(29152, __c911, 0) as any as S.Schema<OrganizationsResponse>,
+    output: __S(29184, __c912, 0) as any as S.Schema<OrganizationsResponse>,
     errors: [],
     serviceErrors: ZendeskServiceErrors,
     protocol: ZendeskProtocol,
@@ -27987,7 +28013,7 @@ export const listTicketCollaborators: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19424, __c607, 0) as any as S.Schema<ListTicketCollaboratorsRequest>,
-  output: __S(30240, __c945, 0) as any as S.Schema<ListTicketCollaboratorsResponse2>,
+  output: __S(30272, __c946, 0) as any as S.Schema<ListTicketCollaboratorsResponse2>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -28041,7 +28067,7 @@ export const listTicketEmailCCs: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19648, __c614, 0) as any as S.Schema<ListTicketEmailCCsRequest>,
-  output: __S(30240, __c945, 0) as any as S.Schema<ListTicketEmailCCsResponse2>,
+  output: __S(30272, __c946, 0) as any as S.Schema<ListTicketEmailCCsResponse2>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -28095,7 +28121,7 @@ export const listTicketFollowers: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19776, __c618, 0) as any as S.Schema<ListTicketFollowersRequest>,
-  output: __S(30240, __c945, 0) as any as S.Schema<ListTicketFollowersResponse2>,
+  output: __S(30272, __c946, 0) as any as S.Schema<ListTicketFollowersResponse2>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -28167,7 +28193,7 @@ export const listTicketIncidents: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19936, __c623, 0) as any as S.Schema<ListTicketIncidentsRequest>,
-  output: __S(30240, __c945, 0) as any as S.Schema<ListTicketIncidentsResponse2>,
+  output: __S(30272, __c946, 0) as any as S.Schema<ListTicketIncidentsResponse2>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -28249,7 +28275,7 @@ export const listTicketProblems: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20192, __c631, 0) as any as S.Schema<ListTicketProblemsRequest>,
-  output: __S(30240, __c945, 0) as any as S.Schema<ListTicketProblemsResponse2>,
+  output: __S(30272, __c946, 0) as any as S.Schema<ListTicketProblemsResponse2>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -28667,7 +28693,7 @@ export const listUserOrganizations: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(21024, __c657, 0) as any as S.Schema<ListUserOrganizationsRequest>,
-    output: __S(29152, __c911, 0) as any as S.Schema<OrganizationsResponse>,
+    output: __S(29184, __c912, 0) as any as S.Schema<OrganizationsResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: ZendeskServiceErrors,
     protocol: ZendeskProtocol,
@@ -29028,6 +29054,24 @@ export const markManyTicketsAsSpam: API.OperationMethod<
   span: "MarkManyTicketsAsSpam",
 }));
 
+export type MarkTaskListWontDoError = ZendeskOpError;
+/** Mark Task List as Won't Do Marks the task list with the specified id as Won't do. Use this when a task list no longer applies to the ticket but you want to keep a record of it, instead of [deleting it](#delete-task-list). A task list that's marked as Won't do: * Has a `status` of `wont_do`. The response also includes `wont_do`, `wont_do_at`, and `wont_do_reason`. * Is read-only. You can't update the task list or its task items. * Doesn't block the ticket from being solved, even if the task list is required. * Doesn't count toward the account's task list limit for the ticket, so marking a task list as Won't do frees a slot for another task list. A ticket can have up to 10 task lists that are marked as Won't do. The task list can be marked as Won't do whether or not its tasks are complete. Requests return a 422 error if the `reason` is missing, blank, or too long, the task list is already marked as Won't do, the ticket is closed or archived, or the ticket already has the maximum number of Won't do task lists. #### Allowed For * Agents who can edit the ticket */
+export const markTaskListWontDo: API.OperationMethod<
+  MarkTaskListWontDoRequest,
+  TaskListInstanceResponse,
+  MarkTaskListWontDoError,
+  ZendeskOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(21920, __c685, 0) as any as S.Schema<MarkTaskListWontDoRequest>,
+  output: __S(12641, __c395, 1) as any as S.Schema<TaskListInstanceResponse>,
+  errors: [],
+  serviceErrors: ZendeskServiceErrors,
+  protocol: ZendeskProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MarkTaskListWontDo",
+}));
+
 export type MarkTicketAsSpamAndSuspendRequesterError = ZendeskOpError;
 /** Mark Ticket as Spam and Suspend Requester #### Allowed For * Agents */
 export const markTicketAsSpamAndSuspendRequester: API.OperationMethod<
@@ -29036,7 +29080,7 @@ export const markTicketAsSpamAndSuspendRequester: API.OperationMethod<
   MarkTicketAsSpamAndSuspendRequesterError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21920, __c685, 0) as any as S.Schema<MarkTicketAsSpamAndSuspendRequesterRequest>,
+  input: __S(21952, __c686, 0) as any as S.Schema<MarkTicketAsSpamAndSuspendRequesterRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<MarkTicketAsSpamAndSuspendRequesterResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29054,8 +29098,8 @@ export const mergeEndUsers: API.OperationMethod<
   MergeEndUsersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21952, __c686, 0) as any as S.Schema<MergeEndUsersRequest>,
-  output: __S(31552, __c986, 0) as any as S.Schema<UserResponse>,
+  input: __S(21984, __c687, 0) as any as S.Schema<MergeEndUsersRequest>,
+  output: __S(31584, __c987, 0) as any as S.Schema<UserResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29072,7 +29116,7 @@ export const mergeTicketsIntoTargetTicket: API.OperationMethod<
   MergeTicketsIntoTargetTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21984, __c687, 0) as any as S.Schema<MergeTicketsIntoTargetTicketRequest>,
+  input: __S(22016, __c688, 0) as any as S.Schema<MergeTicketsIntoTargetTicketRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29090,8 +29134,8 @@ export const migrateBrandUser: API.OperationMethod<
   MigrateBrandUserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22016, __c688, 0) as any as S.Schema<MigrateBrandUserRequest>,
-  output: __S(22017, __c688, 1) as any as S.Schema<BrandUserMigrationResultResponse>,
+  input: __S(22048, __c689, 0) as any as S.Schema<MigrateBrandUserRequest>,
+  output: __S(22049, __c689, 1) as any as S.Schema<BrandUserMigrationResultResponse>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29108,8 +29152,8 @@ export const migrateManyBrandUsers: API.OperationMethod<
   MigrateManyBrandUsersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22049, __c689, 1) as any as S.Schema<MigrateManyBrandUsersRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<UserMigrationJobStatusResponse>,
+  input: __S(22081, __c690, 1) as any as S.Schema<MigrateManyBrandUsersRequest>,
+  output: __S(22112, __c691, 0) as any as S.Schema<UserMigrationJobStatusResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29126,7 +29170,7 @@ export const moveUserReferences: API.OperationMethod<
   MoveUserReferencesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22112, __c691, 0) as any as S.Schema<MoveUserReferencesRequest>,
+  input: __S(22144, __c692, 0) as any as S.Schema<MoveUserReferencesRequest>,
   output: __S(9858, __c308, 2) as any as S.Schema<UserMoveReferencesResponse>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -29144,7 +29188,7 @@ export const openTicketInAgentBrowser: API.OperationMethod<
   OpenTicketInAgentBrowserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22144, __c692, 0) as any as S.Schema<OpenTicketInAgentBrowserRequest>,
+  input: __S(22176, __c693, 0) as any as S.Schema<OpenTicketInAgentBrowserRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<OpenTicketInAgentBrowserResponse>,
   errors: [NotFound],
   serviceErrors: ZendeskServiceErrors,
@@ -29162,7 +29206,7 @@ export const openUsersProfileInAgentBrowser: API.OperationMethod<
   OpenUsersProfileInAgentBrowserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22176, __c693, 0) as any as S.Schema<OpenUsersProfileInAgentBrowserRequest>,
+  input: __S(22304, __c697, 0) as any as S.Schema<OpenUsersProfileInAgentBrowserRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<OpenUsersProfileInAgentBrowserResponse>,
   errors: [NotFound],
   serviceErrors: ZendeskServiceErrors,
@@ -29180,8 +29224,8 @@ export const organizationRelated: API.OperationMethod<
   OrganizationRelatedError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22304, __c697, 0) as any as S.Schema<OrganizationRelatedRequest>,
-  output: __S(22306, __c697, 2) as any as S.Schema<OrganizationsRelatedResponse>,
+  input: __S(22336, __c698, 0) as any as S.Schema<OrganizationRelatedRequest>,
+  output: __S(22338, __c698, 2) as any as S.Schema<OrganizationsRelatedResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29198,7 +29242,7 @@ export const permanentlyDeleteUser: API.OperationMethod<
   PermanentlyDeleteUserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22336, __c698, 0) as any as S.Schema<PermanentlyDeleteUserRequest>,
+  input: __S(22368, __c699, 0) as any as S.Schema<PermanentlyDeleteUserRequest>,
   output: __S(9568, __c299, 0) as any as S.Schema<DeletedUserResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29216,7 +29260,7 @@ export const postAutocompleteTag: API.OperationMethod<
   PostAutocompleteTagError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22368, __c699, 0) as any as S.Schema<PostAutocompleteTagRequest>,
+  input: __S(22400, __c700, 0) as any as S.Schema<PostAutocompleteTagRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29234,7 +29278,7 @@ export const postAutocompleteUser: API.OperationMethod<
   PostAutocompleteUserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22400, __c700, 0) as any as S.Schema<PostAutocompleteUserRequest>,
+  input: __S(22432, __c701, 0) as any as S.Schema<PostAutocompleteUserRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<UsersResponse>,
   errors: [BadRequest],
   serviceErrors: ZendeskServiceErrors,
@@ -29252,8 +29296,8 @@ export const previewBrandUserMigration: API.OperationMethod<
   PreviewBrandUserMigrationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22432, __c701, 0) as any as S.Schema<PreviewBrandUserMigrationRequest>,
-  output: __S(22433, __c701, 1) as any as S.Schema<BrandUserMigrationPreviewResponse>,
+  input: __S(22464, __c702, 0) as any as S.Schema<PreviewBrandUserMigrationRequest>,
+  output: __S(22465, __c702, 1) as any as S.Schema<BrandUserMigrationPreviewResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29270,7 +29314,7 @@ export const previewCount: API.OperationMethod<
   PreviewCountError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22468, __c702, 4) as any as S.Schema<PreviewCountRequest>,
+  input: __S(22500, __c703, 4) as any as S.Schema<PreviewCountRequest>,
   output: __S(13920, __c435, 0) as any as S.Schema<ViewCountResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29288,8 +29332,8 @@ export const previewManyBrandUserMigrations: API.OperationMethod<
   PreviewManyBrandUserMigrationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22497, __c703, 1) as any as S.Schema<PreviewManyBrandUserMigrationsRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<UserMigrationJobStatusResponse>,
+  input: __S(22529, __c704, 1) as any as S.Schema<PreviewManyBrandUserMigrationsRequest>,
+  output: __S(22112, __c691, 0) as any as S.Schema<UserMigrationJobStatusResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29306,7 +29350,7 @@ export const previewViews: API.OperationMethod<
   PreviewViewsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22534, __c704, 6) as any as S.Schema<PreviewViewsRequest>,
+  input: __S(22566, __c705, 6) as any as S.Schema<PreviewViewsRequest>,
   output: __S(3200, __c100, 0) as any as S.Schema<ViewResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29324,8 +29368,8 @@ export const pushContentToSupport: API.OperationMethod<
   PushContentToSupportError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22560, __c705, 0) as any as S.Schema<PushContentToSupportRequest>,
-  output: __S(22564, __c705, 4) as any as S.Schema<ChannelFrameworkPushResultsResponse>,
+  input: __S(22592, __c706, 0) as any as S.Schema<PushContentToSupportRequest>,
+  output: __S(22596, __c706, 4) as any as S.Schema<ChannelFrameworkPushResultsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29342,7 +29386,7 @@ export const pushNotificationDevices: API.OperationMethod<
   PushNotificationDevicesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22592, __c706, 0) as any as S.Schema<PushNotificationDevicesRequest>,
+  input: __S(22816, __c713, 0) as any as S.Schema<PushNotificationDevicesRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<PushNotificationDevicesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29360,7 +29404,7 @@ export const putTagsTicket: API.OperationMethod<
   PutTagsTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22816, __c713, 0) as any as S.Schema<PutTagsTicketRequest>,
+  input: __S(22848, __c714, 0) as any as S.Schema<PutTagsTicketRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29378,7 +29422,7 @@ export const putUserTags: API.OperationMethod<
   PutUserTagsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22848, __c714, 0) as any as S.Schema<PutUserTagsRequest>,
+  input: __S(22880, __c715, 0) as any as S.Schema<PutUserTagsRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29396,8 +29440,8 @@ export const recordNewSkip: API.OperationMethod<
   RecordNewSkipError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22881, __c715, 1) as any as S.Schema<RecordNewSkipRequest>,
-  output: __S(22882, __c715, 2) as any as S.Schema<TicketSkipCreationOutput>,
+  input: __S(22913, __c716, 1) as any as S.Schema<RecordNewSkipRequest>,
+  output: __S(22914, __c716, 2) as any as S.Schema<TicketSkipCreationOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29414,7 +29458,7 @@ export const recoverSuspendedTicket: API.OperationMethod<
   RecoverSuspendedTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22912, __c716, 0) as any as S.Schema<RecoverSuspendedTicketRequest>,
+  input: __S(22944, __c717, 0) as any as S.Schema<RecoverSuspendedTicketRequest>,
   output: __S(1792, __c56, 0) as any as S.Schema<RecoverSuspendedTicketResponseOutput>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -29432,7 +29476,7 @@ export const recoverSuspendedTickets: API.OperationMethod<
   RecoverSuspendedTicketsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22944, __c717, 0) as any as S.Schema<RecoverSuspendedTicketsRequest>,
+  input: __S(22976, __c718, 0) as any as S.Schema<RecoverSuspendedTicketsRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<RecoverSuspendedTicketsResponseOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29450,8 +29494,8 @@ export const redactChatComment: API.OperationMethod<
   RedactChatCommentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22976, __c718, 0) as any as S.Schema<RedactChatCommentRequest>,
-  output: __S(23010, __c719, 2) as any as S.Schema<TicketChatCommentRedactionResponse>,
+  input: __S(23008, __c719, 0) as any as S.Schema<RedactChatCommentRequest>,
+  output: __S(23042, __c720, 2) as any as S.Schema<TicketChatCommentRedactionResponse>,
   errors: [Conflict],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29468,8 +29512,8 @@ export const redactChatCommentAttachment: API.OperationMethod<
   RedactChatCommentAttachmentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23040, __c720, 0) as any as S.Schema<RedactChatCommentAttachmentRequest>,
-  output: __S(23010, __c719, 2) as any as S.Schema<TicketChatCommentRedactionResponse>,
+  input: __S(23072, __c721, 0) as any as S.Schema<RedactChatCommentAttachmentRequest>,
+  output: __S(23042, __c720, 2) as any as S.Schema<TicketChatCommentRedactionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29486,7 +29530,7 @@ export const redactCommentAttachment: API.OperationMethod<
   RedactCommentAttachmentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23072, __c721, 0) as any as S.Schema<RedactCommentAttachmentRequest>,
+  input: __S(23104, __c722, 0) as any as S.Schema<RedactCommentAttachmentRequest>,
   output: __S(8096, __c253, 0) as any as S.Schema<AttachmentResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29504,7 +29548,7 @@ export const redactStringInComment: API.OperationMethod<
   RedactStringInCommentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23104, __c722, 0) as any as S.Schema<RedactStringInCommentRequest>,
+  input: __S(23136, __c723, 0) as any as S.Schema<RedactStringInCommentRequest>,
   output: __S(8736, __c273, 0) as any as S.Schema<TicketCommentResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29522,7 +29566,7 @@ export const redactTicketCommentInAgentWorkspace: API.OperationMethod<
   RedactTicketCommentInAgentWorkspaceError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23136, __c723, 0) as any as S.Schema<RedactTicketCommentInAgentWorkspaceRequest>,
+  input: __S(23232, __c726, 0) as any as S.Schema<RedactTicketCommentInAgentWorkspaceRequest>,
   output: __S(8736, __c273, 0) as any as S.Schema<TicketCommentResponse>,
   errors: [Conflict],
   serviceErrors: ZendeskServiceErrors,
@@ -29540,7 +29584,7 @@ export const removeOrganizationTags: API.OperationMethod<
   RemoveOrganizationTagsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23232, __c726, 0) as any as S.Schema<RemoveOrganizationTagsRequest>,
+  input: __S(23264, __c727, 0) as any as S.Schema<RemoveOrganizationTagsRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29558,8 +29602,8 @@ export const renewCurrentSession: API.OperationMethod<
   RenewCurrentSessionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23264, __c727, 0) as any as S.Schema<RenewCurrentSessionRequest>,
-  output: __S(23265, __c727, 1) as any as S.Schema<RenewSessionResponse>,
+  input: __S(23296, __c728, 0) as any as S.Schema<RenewCurrentSessionRequest>,
+  output: __S(23297, __c728, 1) as any as S.Schema<RenewSessionResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29576,7 +29620,7 @@ export const reorderCustomObjectFields: API.OperationMethod<
   ReorderCustomObjectFieldsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23296, __c728, 0) as any as S.Schema<ReorderCustomObjectFieldsRequest>,
+  input: __S(23328, __c729, 0) as any as S.Schema<ReorderCustomObjectFieldsRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReorderCustomObjectFieldsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29598,7 +29642,7 @@ export const reorderGroupSLAPolicies: API.OperationMethod<
   ReorderGroupSLAPoliciesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23328, __c729, 0) as any as S.Schema<ReorderGroupSLAPoliciesRequest>,
+  input: __S(23360, __c730, 0) as any as S.Schema<ReorderGroupSLAPoliciesRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<ReorderGroupSLAPoliciesResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -29616,7 +29660,7 @@ export const reorderOrganizationField: API.OperationMethod<
   ReorderOrganizationFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23361, __c730, 1) as any as S.Schema<ReorderOrganizationFieldRequest>,
+  input: __S(23393, __c731, 1) as any as S.Schema<ReorderOrganizationFieldRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReorderOrganizationFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29634,7 +29678,7 @@ export const reorderQueues: API.OperationMethod<
   ReorderQueuesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23392, __c731, 0) as any as S.Schema<ReorderQueuesRequest>,
+  input: __S(23424, __c732, 0) as any as S.Schema<ReorderQueuesRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<ReorderQueuesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29652,7 +29696,7 @@ export const reorderSLAPolicies: API.OperationMethod<
   ReorderSLAPoliciesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23424, __c732, 0) as any as S.Schema<ReorderSLAPoliciesRequest>,
+  input: __S(23456, __c733, 0) as any as S.Schema<ReorderSLAPoliciesRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReorderSLAPoliciesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29670,7 +29714,7 @@ export const reorderTicketFields: API.OperationMethod<
   ReorderTicketFieldsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23456, __c733, 0) as any as S.Schema<ReorderTicketFieldsRequest>,
+  input: __S(23488, __c734, 0) as any as S.Schema<ReorderTicketFieldsRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReorderTicketFieldsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29688,7 +29732,7 @@ export const reorderTicketForms: API.OperationMethod<
   ReorderTicketFormsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23488, __c734, 0) as any as S.Schema<ReorderTicketFormsRequest>,
+  input: __S(23520, __c735, 0) as any as S.Schema<ReorderTicketFormsRequest>,
   output: __S(11105, __c347, 1) as any as S.Schema<TicketFormsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29706,7 +29750,7 @@ export const reorderTriggers: API.OperationMethod<
   ReorderTriggersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23520, __c735, 0) as any as S.Schema<ReorderTriggersRequest>,
+  input: __S(23680, __c740, 0) as any as S.Schema<ReorderTriggersRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<ReorderTriggersResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29724,7 +29768,7 @@ export const reorderUserField: API.OperationMethod<
   ReorderUserFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23680, __c740, 0) as any as S.Schema<ReorderUserFieldRequest>,
+  input: __S(23712, __c741, 0) as any as S.Schema<ReorderUserFieldRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReorderUserFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29742,7 +29786,7 @@ export const reorderWorkspaces: API.OperationMethod<
   ReorderWorkspacesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23712, __c741, 0) as any as S.Schema<ReorderWorkspacesRequest>,
+  input: __S(23744, __c742, 0) as any as S.Schema<ReorderWorkspacesRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReorderWorkspacesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29760,7 +29804,7 @@ export const reportChannelbackError: API.OperationMethod<
   ReportChannelbackErrorError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23744, __c742, 0) as any as S.Schema<ReportChannelbackErrorRequest>,
+  input: __S(23776, __c743, 0) as any as S.Schema<ReportChannelbackErrorRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ReportChannelbackErrorResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29778,7 +29822,7 @@ export const requestEndUserVerification: API.OperationMethod<
   RequestEndUserVerificationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23776, __c743, 0) as any as S.Schema<RequestEndUserVerificationRequest>,
+  input: __S(23808, __c744, 0) as any as S.Schema<RequestEndUserVerificationRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<RequestEndUserVerificationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29796,7 +29840,7 @@ export const requestUserVerification: API.OperationMethod<
   RequestUserVerificationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23808, __c744, 0) as any as S.Schema<RequestUserVerificationRequest>,
+  input: __S(23840, __c745, 0) as any as S.Schema<RequestUserVerificationRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<RequestUserVerificationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29814,7 +29858,7 @@ export const restoreDeletedTicket: API.OperationMethod<
   RestoreDeletedTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23840, __c745, 0) as any as S.Schema<RestoreDeletedTicketRequest>,
+  input: __S(23872, __c746, 0) as any as S.Schema<RestoreDeletedTicketRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<RestoreDeletedTicketResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29832,7 +29876,7 @@ export const revokeCurrentOAuthToken: API.OperationMethod<
   RevokeCurrentOAuthTokenError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23872, __c746, 0) as any as S.Schema<RevokeCurrentOAuthTokenRequest>,
+  input: __S(23904, __c747, 0) as any as S.Schema<RevokeCurrentOAuthTokenRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<RevokeCurrentOAuthTokenResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29850,7 +29894,7 @@ export const revokeManyOAuthTokens: API.OperationMethod<
   RevokeManyOAuthTokensError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23904, __c747, 0) as any as S.Schema<RevokeManyOAuthTokensRequest>,
+  input: __S(23936, __c748, 0) as any as S.Schema<RevokeManyOAuthTokensRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<RevokeManyOAuthTokensResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29868,7 +29912,7 @@ export const revokeOAuthToken: API.OperationMethod<
   RevokeOAuthTokenError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23936, __c748, 0) as any as S.Schema<RevokeOAuthTokenRequest>,
+  input: __S(23968, __c749, 0) as any as S.Schema<RevokeOAuthTokenRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<RevokeOAuthTokenResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29886,7 +29930,7 @@ export const searchAutocompleteCustomObjectRecord: API.OperationMethod<
   SearchAutocompleteCustomObjectRecordError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23969, __c749, 1) as any as S.Schema<SearchAutocompleteCustomObjectRecordRequest>,
+  input: __S(24097, __c753, 1) as any as S.Schema<SearchAutocompleteCustomObjectRecordRequest>,
   output: __S(7520, __c235, 0) as any as S.Schema<CustomObjectRecordsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29904,7 +29948,7 @@ export const searchAutomations: API.OperationMethod<
   SearchAutomationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24096, __c753, 0) as any as S.Schema<SearchAutomationsRequest>,
+  input: __S(24128, __c754, 0) as any as S.Schema<SearchAutomationsRequest>,
   output: __S(14785, __c462, 1) as any as S.Schema<AutomationsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29922,7 +29966,7 @@ export const searchCustomObjectRecords: API.OperationMethod<
   SearchCustomObjectRecordsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24128, __c754, 0) as any as S.Schema<SearchCustomObjectRecordsRequest>,
+  input: __S(24160, __c755, 0) as any as S.Schema<SearchCustomObjectRecordsRequest>,
   output: __S(7520, __c235, 0) as any as S.Schema<CustomObjectRecordsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29940,7 +29984,7 @@ export const searchItamAssets: API.OperationMethod<
   SearchItamAssetsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24160, __c755, 0) as any as S.Schema<SearchItamAssetsRequest>,
+  input: __S(24192, __c756, 0) as any as S.Schema<SearchItamAssetsRequest>,
   output: __S(7616, __c238, 0) as any as S.Schema<ItamAssetsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29958,8 +30002,8 @@ export const searchMacro: API.OperationMethod<
   SearchMacroError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24192, __c756, 0) as any as S.Schema<SearchMacroRequest>,
-  output: __S(24224, __c757, 0) as any as S.Schema<SearchMacroResponse>,
+  input: __S(24224, __c757, 0) as any as S.Schema<SearchMacroRequest>,
+  output: __S(24256, __c758, 0) as any as S.Schema<SearchMacroResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -29976,7 +30020,7 @@ export const searchObjectTriggers: API.OperationMethod<
   SearchObjectTriggersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24256, __c758, 0) as any as S.Schema<SearchObjectTriggersRequest>,
+  input: __S(24288, __c759, 0) as any as S.Schema<SearchObjectTriggersRequest>,
   output: __S(14913, __c466, 1) as any as S.Schema<ObjectTriggersResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -29994,8 +30038,8 @@ export const searchOrganizations: API.OperationMethod<
   SearchOrganizationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24288, __c759, 0) as any as S.Schema<SearchOrganizationsRequest>,
-  output: __S(29152, __c911, 0) as any as S.Schema<OrganizationsResponse>,
+  input: __S(24320, __c760, 0) as any as S.Schema<SearchOrganizationsRequest>,
+  output: __S(29184, __c912, 0) as any as S.Schema<OrganizationsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30012,7 +30056,7 @@ export const searchRequests: API.OperationMethod<
   SearchRequestsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24320, __c760, 0) as any as S.Schema<SearchRequestsRequest>,
+  input: __S(24352, __c761, 0) as any as S.Schema<SearchRequestsRequest>,
   output: __S(15937, __c498, 1) as any as S.Schema<RequestsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30030,7 +30074,7 @@ export const searchTriggers: API.OperationMethod<
   SearchTriggersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24352, __c761, 0) as any as S.Schema<SearchTriggersRequest>,
+  input: __S(24384, __c762, 0) as any as S.Schema<SearchTriggersRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<TriggersResponseOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30048,7 +30092,7 @@ export const searchUsers: API.OperationMethod<
   SearchUsersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24384, __c762, 0) as any as S.Schema<SearchUsersRequest>,
+  input: __S(24416, __c763, 0) as any as S.Schema<SearchUsersRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<UsersResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30066,7 +30110,7 @@ export const searchViews: API.OperationMethod<
   SearchViewsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24416, __c763, 0) as any as S.Schema<SearchViewsRequest>,
+  input: __S(24640, __c770, 0) as any as S.Schema<SearchViewsRequest>,
   output: __S(15041, __c470, 1) as any as S.Schema<ViewsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30084,7 +30128,7 @@ export const setAgentAttributeValues: API.OperationMethod<
   SetAgentAttributeValuesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24640, __c770, 0) as any as S.Schema<SetAgentAttributeValuesRequest>,
+  input: __S(24672, __c771, 0) as any as S.Schema<SetAgentAttributeValuesRequest>,
   output: __S(
     15362,
     __c480,
@@ -30106,8 +30150,8 @@ export const setOrganizationAsDefault: API.OperationMethod<
   SetOrganizationAsDefaultError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24672, __c771, 0) as any as S.Schema<SetOrganizationAsDefaultRequest>,
-  output: __S(31136, __c973, 0) as any as S.Schema<OrganizationMembershipResponse>,
+  input: __S(24704, __c772, 0) as any as S.Schema<SetOrganizationAsDefaultRequest>,
+  output: __S(31168, __c974, 0) as any as S.Schema<OrganizationMembershipResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30124,7 +30168,7 @@ export const setOrganizationMembershipAsDefault: API.OperationMethod<
   SetOrganizationMembershipAsDefaultError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24704, __c772, 0) as any as S.Schema<SetOrganizationMembershipAsDefaultRequest>,
+  input: __S(24736, __c773, 0) as any as S.Schema<SetOrganizationMembershipAsDefaultRequest>,
   output: __S(17953, __c561, 1) as any as S.Schema<OrganizationMembershipsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30142,7 +30186,7 @@ export const setOrganizationTags: API.OperationMethod<
   SetOrganizationTagsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24736, __c773, 0) as any as S.Schema<SetOrganizationTagsRequest>,
+  input: __S(24768, __c774, 0) as any as S.Schema<SetOrganizationTagsRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30160,7 +30204,7 @@ export const setTagsTicket: API.OperationMethod<
   SetTagsTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24768, __c774, 0) as any as S.Schema<SetTagsTicketRequest>,
+  input: __S(24800, __c775, 0) as any as S.Schema<SetTagsTicketRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30183,7 +30227,7 @@ export const setTicketAttributeValues: API.OperationMethod<
   SetTicketAttributeValuesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24800, __c775, 0) as any as S.Schema<SetTicketAttributeValuesRequest>,
+  input: __S(24832, __c776, 0) as any as S.Schema<SetTicketAttributeValuesRequest>,
   output: __S(15169, __c474, 1) as any as S.Schema<SkillBasedRoutingAttributeValuesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -30201,7 +30245,7 @@ export const setUserPassword: API.OperationMethod<
   SetUserPasswordError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24832, __c776, 0) as any as S.Schema<SetUserPasswordRequest>,
+  input: __S(24864, __c777, 0) as any as S.Schema<SetUserPasswordRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<SetUserPasswordResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30219,7 +30263,7 @@ export const setUserTags: API.OperationMethod<
   SetUserTagsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24864, __c777, 0) as any as S.Schema<SetUserTagsRequest>,
+  input: __S(24896, __c778, 0) as any as S.Schema<SetUserTagsRequest>,
   output: __S(20096, __c628, 0) as any as S.Schema<TagsByObjectIdResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30237,8 +30281,8 @@ export const suspendedTicketsAttachments: API.OperationMethod<
   SuspendedTicketsAttachmentsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24896, __c778, 0) as any as S.Schema<SuspendedTicketsAttachmentsRequest>,
-  output: __S(24898, __c778, 2) as any as S.Schema<SuspendedTicketsAttachmentsResponse>,
+  input: __S(24928, __c779, 0) as any as S.Schema<SuspendedTicketsAttachmentsRequest>,
+  output: __S(24930, __c779, 2) as any as S.Schema<SuspendedTicketsAttachmentsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30255,7 +30299,7 @@ export const ticketBulkImport: API.OperationMethod<
   TicketBulkImportError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24929, __c779, 1) as any as S.Schema<TicketBulkImportRequest>,
+  input: __S(25057, __c783, 1) as any as S.Schema<TicketBulkImportRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30273,7 +30317,7 @@ export const ticketFormTicketFormStatuses: API.OperationMethod<
   TicketFormTicketFormStatusesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25056, __c783, 0) as any as S.Schema<TicketFormTicketFormStatusesRequest>,
+  input: __S(25088, __c784, 0) as any as S.Schema<TicketFormTicketFormStatusesRequest>,
   output: __S(2242, __c70, 2) as any as S.Schema<TicketFormStatusesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30291,8 +30335,8 @@ export const ticketRelatedInformation2: API.OperationMethod<
   TicketRelatedInformation2Error,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25088, __c784, 0) as any as S.Schema<TicketRelatedInformationRequest>,
-  output: __S(25089, __c784, 1) as any as S.Schema<TicketRelatedInformation>,
+  input: __S(25120, __c785, 0) as any as S.Schema<TicketRelatedInformationRequest>,
+  output: __S(25121, __c785, 1) as any as S.Schema<TicketRelatedInformation>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30309,7 +30353,7 @@ export const ticketsCreateMany: API.OperationMethod<
   TicketsCreateManyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25121, __c785, 1) as any as S.Schema<TicketsCreateManyRequest>,
+  input: __S(25153, __c786, 1) as any as S.Schema<TicketsCreateManyRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30327,7 +30371,7 @@ export const ticketsShowMany: API.OperationMethod<
   TicketsShowManyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25152, __c786, 0) as any as S.Schema<TicketsShowManyRequest>,
+  input: __S(25184, __c787, 0) as any as S.Schema<TicketsShowManyRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<TicketsResponseOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30345,7 +30389,7 @@ export const ticketsUpdateMany: API.OperationMethod<
   TicketsUpdateManyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25184, __c787, 0) as any as S.Schema<TicketsUpdateManyRequest>,
+  input: __S(25216, __c788, 0) as any as S.Schema<TicketsUpdateManyRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30368,7 +30412,7 @@ export const toggleManyWhatsappTemplates: API.OperationMethod<
   ToggleManyWhatsappTemplatesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25216, __c788, 0) as any as S.Schema<ToggleManyWhatsappTemplatesRequest>,
+  input: __S(25248, __c789, 0) as any as S.Schema<ToggleManyWhatsappTemplatesRequest>,
   output: __S(21505, __c672, 1) as any as S.Schema<WhatsappTemplatesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -30386,8 +30430,8 @@ export const toggleWhatsappTemplate: API.OperationMethod<
   ToggleWhatsappTemplateError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25248, __c789, 0) as any as S.Schema<ToggleWhatsappTemplateRequest>,
-  output: __S(25249, __c789, 1) as any as S.Schema<ToggleWhatsappTemplateResponse>,
+  input: __S(25280, __c790, 0) as any as S.Schema<ToggleWhatsappTemplateRequest>,
+  output: __S(25281, __c790, 1) as any as S.Schema<ToggleWhatsappTemplateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30404,8 +30448,8 @@ export const triggerRevision: API.OperationMethod<
   TriggerRevisionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25280, __c790, 0) as any as S.Schema<TriggerRevisionRequest>,
-  output: __S(25282, __c790, 2) as any as S.Schema<TriggerRevisionResponse>,
+  input: __S(25312, __c791, 0) as any as S.Schema<TriggerRevisionRequest>,
+  output: __S(25314, __c791, 2) as any as S.Schema<TriggerRevisionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30422,7 +30466,7 @@ export const unassignOrganization: API.OperationMethod<
   UnassignOrganizationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25312, __c791, 0) as any as S.Schema<UnassignOrganizationRequest>,
+  input: __S(25344, __c792, 0) as any as S.Schema<UnassignOrganizationRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<UnassignOrganizationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30440,7 +30484,7 @@ export const unlinkTicket: API.OperationMethod<
   UnlinkTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25344, __c792, 0) as any as S.Schema<UnlinkTicketRequest>,
+  input: __S(25664, __c802, 0) as any as S.Schema<UnlinkTicketRequest>,
   output: __S(3104, __c97, 0) as any as S.Schema<UnlinkTicketResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30458,7 +30502,7 @@ export const updateAccessRule: API.OperationMethod<
   UpdateAccessRuleError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25664, __c802, 0) as any as S.Schema<UpdateAccessRuleRequest>,
+  input: __S(25696, __c803, 0) as any as S.Schema<UpdateAccessRuleRequest>,
   output: __S(19584, __c612, 0) as any as S.Schema<AccessRuleResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30476,7 +30520,7 @@ export const updateAccountEmailSettings: API.OperationMethod<
   UpdateAccountEmailSettingsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25697, __c803, 1) as any as S.Schema<UpdateAccountEmailSettingsRequest>,
+  input: __S(25729, __c804, 1) as any as S.Schema<UpdateAccountEmailSettingsRequest>,
   output: __S(7809, __c244, 1) as any as S.Schema<EmailSettingsResponse>,
   errors: [BadRequest],
   serviceErrors: ZendeskServiceErrors,
@@ -30494,7 +30538,7 @@ export const updateAccountSettings: API.OperationMethod<
   UpdateAccountSettingsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25763, __c805, 3) as any as S.Schema<UpdateAccountSettingsRequest>,
+  input: __S(25795, __c806, 3) as any as S.Schema<UpdateAccountSettingsRequest>,
   output: __S(7910, __c247, 6) as any as S.Schema<AccountSettingsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -30512,7 +30556,7 @@ export const updateAttachment: API.OperationMethod<
   UpdateAttachmentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25793, __c806, 1) as any as S.Schema<UpdateAttachmentRequest>,
+  input: __S(25825, __c807, 1) as any as S.Schema<UpdateAttachmentRequest>,
   output: __S(8096, __c253, 0) as any as S.Schema<AttachmentResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30536,7 +30580,7 @@ export const updateAttribute: API.OperationMethod<
   UpdateAttributeError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25824, __c807, 0) as any as S.Schema<UpdateAttributeRequest>,
+  input: __S(25856, __c808, 0) as any as S.Schema<UpdateAttributeRequest>,
   output: __S(21792, __c681, 0) as any as S.Schema<SkillBasedRoutingAttributeResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -30559,7 +30603,7 @@ export const updateAttributeValue: API.OperationMethod<
   UpdateAttributeValueError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25856, __c808, 0) as any as S.Schema<UpdateAttributeValueRequest>,
+  input: __S(25888, __c809, 0) as any as S.Schema<UpdateAttributeValueRequest>,
   output: __S(22272, __c696, 0) as any as S.Schema<SkillBasedRoutingAttributeValueResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -30582,7 +30626,7 @@ export const updateAttributeValuePut: API.OperationMethod<
   UpdateAttributeValuePutError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25920, __c810, 0) as any as S.Schema<UpdateAttributeValuePutRequest>,
+  input: __S(25952, __c811, 0) as any as S.Schema<UpdateAttributeValuePutRequest>,
   output: __S(22272, __c696, 0) as any as S.Schema<SkillBasedRoutingAttributeValueResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -30600,7 +30644,7 @@ export const updateAutomation: API.OperationMethod<
   UpdateAutomationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25953, __c811, 1) as any as S.Schema<UpdateAutomationRequest>,
+  input: __S(25985, __c812, 1) as any as S.Schema<UpdateAutomationRequest>,
   output: __S(22688, __c709, 0) as any as S.Schema<AutomationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30618,7 +30662,7 @@ export const updateBrand: API.OperationMethod<
   UpdateBrandError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25984, __c812, 0) as any as S.Schema<UpdateBrandRequest>,
+  input: __S(26016, __c813, 0) as any as S.Schema<UpdateBrandRequest>,
   output: __S(23616, __c738, 0) as any as S.Schema<BrandResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30636,7 +30680,7 @@ export const updateBrandLogo: API.OperationMethod<
   UpdateBrandLogoError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26016, __c813, 0) as any as S.Schema<UpdateBrandLogoRequest>,
+  input: __S(26176, __c818, 0) as any as S.Schema<UpdateBrandLogoRequest>,
   output: __S(23616, __c738, 0) as any as S.Schema<BrandResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30654,7 +30698,7 @@ export const updateClient: API.OperationMethod<
   UpdateClientError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26176, __c818, 0) as any as S.Schema<UpdateClientRequest>,
+  input: __S(26208, __c819, 0) as any as S.Schema<UpdateClientRequest>,
   output: __S(8672, __c271, 0) as any as S.Schema<OauthClientResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30672,7 +30716,7 @@ export const updateCurrentUserSettings: API.OperationMethod<
   UpdateCurrentUserSettingsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26210, __c819, 2) as any as S.Schema<UpdateCurrentUserSettingsRequest>,
+  input: __S(26242, __c820, 2) as any as S.Schema<UpdateCurrentUserSettingsRequest>,
   output: __S(9123, __c285, 3) as any as S.Schema<UserSettingsResponse>,
   errors: [BadRequest],
   serviceErrors: ZendeskServiceErrors,
@@ -30690,7 +30734,7 @@ export const updateCustomObject: API.OperationMethod<
   UpdateCustomObjectError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26241, __c820, 1) as any as S.Schema<UpdateCustomObjectRequest>,
+  input: __S(26273, __c821, 1) as any as S.Schema<UpdateCustomObjectRequest>,
   output: __S(25024, __c782, 0) as any as S.Schema<CustomObjectResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30708,7 +30752,7 @@ export const updateCustomObjectField: API.OperationMethod<
   UpdateCustomObjectFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26275, __c821, 3) as any as S.Schema<UpdateCustomObjectFieldRequest>,
+  input: __S(26307, __c822, 3) as any as S.Schema<UpdateCustomObjectFieldRequest>,
   output: __S(25408, __c794, 0) as any as S.Schema<CustomObjectFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30726,7 +30770,7 @@ export const updateCustomObjectRecord: API.OperationMethod<
   UpdateCustomObjectRecordError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26304, __c822, 0) as any as S.Schema<UpdateCustomObjectRecordRequest>,
+  input: __S(26336, __c823, 0) as any as S.Schema<UpdateCustomObjectRecordRequest>,
   output: __S(26112, __c816, 0) as any as S.Schema<CustomObjectRecordResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30744,7 +30788,7 @@ export const updateCustomObjectRecordAttachment: API.OperationMethod<
   UpdateCustomObjectRecordAttachmentError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26337, __c823, 1) as any as S.Schema<UpdateCustomObjectRecordAttachmentRequest>,
+  input: __S(26369, __c824, 1) as any as S.Schema<UpdateCustomObjectRecordAttachmentRequest>,
   output: __S(26560, __c830, 0) as any as S.Schema<CustomObjectRecordAttachmentResponse>,
   errors: [BadRequest],
   serviceErrors: ZendeskServiceErrors,
@@ -30763,8 +30807,8 @@ export const updateCustomObjectRecordByUniqueIdentifier: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    26368,
-    __c824,
+    26400,
+    __c825,
     0,
   ) as any as S.Schema<UpdateCustomObjectRecordByUniqueIdentifierRequest>,
   output: __S(26112, __c816, 0) as any as S.Schema<CustomObjectRecordResponse>,
@@ -30785,8 +30829,8 @@ export const updateCustomObjectRecordByUniqueIdentifierViaPut: API.OperationMeth
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    26400,
-    __c825,
+    26432,
+    __c826,
     0,
   ) as any as S.Schema<UpdateCustomObjectRecordByUniqueIdentifierViaPutRequest>,
   output: __S(26112, __c816, 0) as any as S.Schema<CustomObjectRecordResponse>,
@@ -30806,7 +30850,7 @@ export const updateCustomRoleById: API.OperationMethod<
   UpdateCustomRoleByIdError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26433, __c826, 1) as any as S.Schema<UpdateCustomRoleByIdRequest>,
+  input: __S(26465, __c827, 1) as any as S.Schema<UpdateCustomRoleByIdRequest>,
   output: __S(26976, __c843, 0) as any as S.Schema<CustomRoleResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30824,7 +30868,7 @@ export const updateCustomStatus: API.OperationMethod<
   UpdateCustomStatusError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26465, __c827, 1) as any as S.Schema<UpdateCustomStatusRequest>,
+  input: __S(26593, __c831, 1) as any as S.Schema<UpdateCustomStatusRequest>,
   output: __S(27424, __c857, 0) as any as S.Schema<CustomStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30842,7 +30886,7 @@ export const updateCustomTaskList: API.OperationMethod<
   UpdateCustomTaskListError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26593, __c831, 1) as any as S.Schema<UpdateCustomTaskListRequest>,
+  input: __S(26625, __c832, 1) as any as S.Schema<UpdateCustomTaskListRequest>,
   output: __S(12641, __c395, 1) as any as S.Schema<TaskListInstanceResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30860,7 +30904,7 @@ export const updateDeletionSchedule: API.OperationMethod<
   UpdateDeletionScheduleError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26624, __c832, 0) as any as S.Schema<UpdateDeletionScheduleRequest>,
+  input: __S(26656, __c833, 0) as any as S.Schema<UpdateDeletionScheduleRequest>,
   output: __S(28256, __c883, 0) as any as S.Schema<UpdateDeletionScheduleResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30878,7 +30922,7 @@ export const updateDynamicContentItem: API.OperationMethod<
   UpdateDynamicContentItemError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26657, __c833, 1) as any as S.Schema<UpdateDynamicContentItemRequest>,
+  input: __S(26689, __c834, 1) as any as S.Schema<UpdateDynamicContentItemRequest>,
   output: __S(28736, __c898, 0) as any as S.Schema<DynamicContentResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -30896,8 +30940,8 @@ export const updateDynamicContentVariant: API.OperationMethod<
   UpdateDynamicContentVariantError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26688, __c834, 0) as any as S.Schema<UpdateDynamicContentVariantRequest>,
-  output: __S(29248, __c914, 0) as any as S.Schema<DynamicContentVariantResponse>,
+  input: __S(26720, __c835, 0) as any as S.Schema<UpdateDynamicContentVariantRequest>,
+  output: __S(29280, __c915, 0) as any as S.Schema<DynamicContentVariantResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30914,8 +30958,8 @@ export const updateEmailNotificationTemplate: API.OperationMethod<
   UpdateEmailNotificationTemplateError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26721, __c835, 1) as any as S.Schema<UpdateEmailNotificationTemplateRequest>,
-  output: __S(29376, __c918, 0) as any as S.Schema<EmailNotificationTemplateResponse>,
+  input: __S(26753, __c836, 1) as any as S.Schema<UpdateEmailNotificationTemplateRequest>,
+  output: __S(29408, __c919, 0) as any as S.Schema<EmailNotificationTemplateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30932,8 +30976,8 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26753, __c836, 1) as any as S.Schema<UpdateGroupRequest>,
-  output: __S(29536, __c923, 0) as any as S.Schema<GroupResponse>,
+  input: __S(26785, __c837, 1) as any as S.Schema<UpdateGroupRequest>,
+  output: __S(29568, __c924, 0) as any as S.Schema<GroupResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30950,8 +30994,8 @@ export const updateGroupSLAPolicy: API.OperationMethod<
   UpdateGroupSLAPolicyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26785, __c837, 1) as any as S.Schema<UpdateGroupSLAPolicyRequest>,
-  output: __S(29792, __c931, 0) as any as S.Schema<GroupSLAPolicyResponse>,
+  input: __S(26817, __c838, 1) as any as S.Schema<UpdateGroupSLAPolicyRequest>,
+  output: __S(29824, __c932, 0) as any as S.Schema<GroupSLAPolicyResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30968,8 +31012,8 @@ export const updateItamAsset: API.OperationMethod<
   UpdateItamAssetError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26817, __c838, 1) as any as S.Schema<UpdateItamAssetRequest>,
-  output: __S(29920, __c935, 0) as any as S.Schema<ItamAssetResponse>,
+  input: __S(26849, __c839, 1) as any as S.Schema<UpdateItamAssetRequest>,
+  output: __S(29952, __c936, 0) as any as S.Schema<ItamAssetResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -30986,8 +31030,8 @@ export const updateItamAssetType: API.OperationMethod<
   UpdateItamAssetTypeError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26849, __c839, 1) as any as S.Schema<UpdateItamAssetTypeRequest>,
-  output: __S(30016, __c938, 0) as any as S.Schema<ItamAssetTypeResponseOutput>,
+  input: __S(26881, __c840, 1) as any as S.Schema<UpdateItamAssetTypeRequest>,
+  output: __S(30048, __c939, 0) as any as S.Schema<ItamAssetTypeResponseOutput>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31004,8 +31048,8 @@ export const updateItamField: API.OperationMethod<
   UpdateItamFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26880, __c840, 0) as any as S.Schema<UpdateItamFieldRequest>,
-  output: __S(30080, __c940, 0) as any as S.Schema<ItamAssetFieldResponse>,
+  input: __S(27008, __c844, 0) as any as S.Schema<UpdateItamFieldRequest>,
+  output: __S(30112, __c941, 0) as any as S.Schema<ItamAssetFieldResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31022,8 +31066,8 @@ export const updateItamLocation: API.OperationMethod<
   UpdateItamLocationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27009, __c844, 1) as any as S.Schema<UpdateItamLocationRequest>,
-  output: __S(30176, __c943, 0) as any as S.Schema<ItamAssetLocationResponse>,
+  input: __S(27041, __c845, 1) as any as S.Schema<UpdateItamLocationRequest>,
+  output: __S(30208, __c944, 0) as any as S.Schema<ItamAssetLocationResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31040,8 +31084,8 @@ export const updateItamStatus: API.OperationMethod<
   UpdateItamStatusError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27041, __c845, 1) as any as S.Schema<UpdateItamStatusRequest>,
-  output: __S(30336, __c948, 0) as any as S.Schema<ItamAssetStatusResponse>,
+  input: __S(27073, __c846, 1) as any as S.Schema<UpdateItamStatusRequest>,
+  output: __S(30368, __c949, 0) as any as S.Schema<ItamAssetStatusResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31058,8 +31102,8 @@ export const updateMacro: API.OperationMethod<
   UpdateMacroError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27072, __c846, 0) as any as S.Schema<UpdateMacroRequest>,
-  output: __S(30432, __c951, 0) as any as S.Schema<UpdateMacroResponse>,
+  input: __S(27104, __c847, 0) as any as S.Schema<UpdateMacroRequest>,
+  output: __S(30464, __c952, 0) as any as S.Schema<UpdateMacroResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31076,7 +31120,7 @@ export const updateManyAutomations: API.OperationMethod<
   UpdateManyAutomationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27106, __c847, 2) as any as S.Schema<UpdateManyAutomationsRequest>,
+  input: __S(27138, __c848, 2) as any as S.Schema<UpdateManyAutomationsRequest>,
   output: __S(14785, __c462, 1) as any as S.Schema<AutomationsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31094,7 +31138,7 @@ export const updateManyDynamicContentVariants: API.OperationMethod<
   UpdateManyDynamicContentVariantsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27138, __c848, 2) as any as S.Schema<UpdateManyDynamicContentVariantsRequest>,
+  input: __S(27170, __c849, 2) as any as S.Schema<UpdateManyDynamicContentVariantsRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31112,8 +31156,8 @@ export const updateManyMacros: API.OperationMethod<
   UpdateManyMacrosError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27168, __c849, 0) as any as S.Schema<UpdateManyMacrosRequest>,
-  output: __S(24224, __c757, 0) as any as S.Schema<UpdateManyMacrosResponse>,
+  input: __S(27200, __c850, 0) as any as S.Schema<UpdateManyMacrosRequest>,
+  output: __S(24256, __c758, 0) as any as S.Schema<UpdateManyMacrosResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31130,7 +31174,7 @@ export const updateManyObjectTriggers: API.OperationMethod<
   UpdateManyObjectTriggersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27232, __c851, 0) as any as S.Schema<UpdateManyObjectTriggersRequest>,
+  input: __S(27264, __c852, 0) as any as S.Schema<UpdateManyObjectTriggersRequest>,
   output: __S(14913, __c466, 1) as any as S.Schema<ObjectTriggersResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31148,7 +31192,7 @@ export const updateManyOrganizations: API.OperationMethod<
   UpdateManyOrganizationsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27264, __c852, 0) as any as S.Schema<UpdateManyOrganizationsRequest>,
+  input: __S(27296, __c853, 0) as any as S.Schema<UpdateManyOrganizationsRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31166,7 +31210,7 @@ export const updateManyTriggers: API.OperationMethod<
   UpdateManyTriggersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27298, __c853, 2) as any as S.Schema<UpdateManyTriggersRequest>,
+  input: __S(27330, __c854, 2) as any as S.Schema<UpdateManyTriggersRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<TriggersResponseOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31184,7 +31228,7 @@ export const updateManyUsers: API.OperationMethod<
   UpdateManyUsersError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27328, __c854, 0) as any as S.Schema<UpdateManyUsersRequest>,
+  input: __S(27456, __c858, 0) as any as S.Schema<UpdateManyUsersRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31202,7 +31246,7 @@ export const updateManyViews: API.OperationMethod<
   UpdateManyViewsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27456, __c858, 0) as any as S.Schema<UpdateManyViewsRequest>,
+  input: __S(27488, __c859, 0) as any as S.Schema<UpdateManyViewsRequest>,
   output: __S(15041, __c470, 1) as any as S.Schema<ViewsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31220,8 +31264,8 @@ export const updateObjectTrigger: API.OperationMethod<
   UpdateObjectTriggerError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27489, __c859, 1) as any as S.Schema<UpdateObjectTriggerRequest>,
-  output: __S(30816, __c963, 0) as any as S.Schema<ObjectTriggerResponse>,
+  input: __S(27521, __c860, 1) as any as S.Schema<UpdateObjectTriggerRequest>,
+  output: __S(30848, __c964, 0) as any as S.Schema<ObjectTriggerResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31238,8 +31282,8 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27521, __c860, 1) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(30880, __c965, 0) as any as S.Schema<OrganizationResponse>,
+  input: __S(27553, __c861, 1) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(30912, __c966, 0) as any as S.Schema<OrganizationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31256,8 +31300,8 @@ export const updateOrganizationField: API.OperationMethod<
   UpdateOrganizationFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27555, __c861, 3) as any as S.Schema<UpdateOrganizationFieldRequest>,
-  output: __S(31008, __c969, 0) as any as S.Schema<OrganizationFieldResponse>,
+  input: __S(27587, __c862, 3) as any as S.Schema<UpdateOrganizationFieldRequest>,
+  output: __S(31040, __c970, 0) as any as S.Schema<OrganizationFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31274,7 +31318,7 @@ export const updatePermissionPolicy: API.OperationMethod<
   UpdatePermissionPolicyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27585, __c862, 1) as any as S.Schema<UpdatePermissionPolicyRequest>,
+  input: __S(27617, __c863, 1) as any as S.Schema<UpdatePermissionPolicyRequest>,
   output: __S(11712, __c366, 0) as any as S.Schema<PermissionPolicyResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -31292,8 +31336,8 @@ export const updateQueue: API.OperationMethod<
   UpdateQueueError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27617, __c863, 1) as any as S.Schema<UpdateQueueRequest>,
-  output: __S(31744, __c992, 0) as any as S.Schema<QueueResponse>,
+  input: __S(27649, __c864, 1) as any as S.Schema<UpdateQueueRequest>,
+  output: __S(31776, __c993, 0) as any as S.Schema<QueueResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31310,7 +31354,7 @@ export const updateRequest: API.OperationMethod<
   UpdateRequestError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27649, __c864, 1) as any as S.Schema<UpdateRequestRequest>,
+  input: __S(27681, __c865, 1) as any as S.Schema<UpdateRequestRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<RequestResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31328,7 +31372,7 @@ export const updateResourceCollection: API.OperationMethod<
   UpdateResourceCollectionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27680, __c865, 0) as any as S.Schema<UpdateResourceCollectionRequest>,
+  input: __S(27712, __c866, 0) as any as S.Schema<UpdateResourceCollectionRequest>,
   output: __S(4288, __c134, 0) as any as S.Schema<JobStatusResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31346,7 +31390,7 @@ export const updateSavedSearch: API.OperationMethod<
   UpdateSavedSearchError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27712, __c866, 0) as any as S.Schema<UpdateSavedSearchRequest>,
+  input: __S(27744, __c867, 0) as any as S.Schema<UpdateSavedSearchRequest>,
   output: __S(928, __c29, 0) as any as S.Schema<SavedSearchResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -31364,7 +31408,7 @@ export const updateSharingAgreement: API.OperationMethod<
   UpdateSharingAgreementError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27745, __c867, 1) as any as S.Schema<UpdateSharingAgreementRequest>,
+  input: __S(27873, __c871, 1) as any as S.Schema<UpdateSharingAgreementRequest>,
   output: __S(1024, __c32, 0) as any as S.Schema<SharingAgreementResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31382,7 +31426,7 @@ export const updateSLAPolicy: API.OperationMethod<
   UpdateSLAPolicyError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27873, __c871, 1) as any as S.Schema<UpdateSLAPolicyRequest>,
+  input: __S(27905, __c872, 1) as any as S.Schema<UpdateSLAPolicyRequest>,
   output: __S(1120, __c35, 0) as any as S.Schema<SLAPolicyResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31400,7 +31444,7 @@ export const updateSupportAddress: API.OperationMethod<
   UpdateSupportAddressError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27905, __c872, 1) as any as S.Schema<UpdateSupportAddressRequest>,
+  input: __S(27937, __c873, 1) as any as S.Schema<UpdateSupportAddressRequest>,
   output: __S(1344, __c42, 0) as any as S.Schema<SupportAddressResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31418,7 +31462,7 @@ export const updateTarget: API.OperationMethod<
   UpdateTargetError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27936, __c873, 0) as any as S.Schema<UpdateTargetRequest>,
+  input: __S(27968, __c874, 0) as any as S.Schema<UpdateTargetRequest>,
   output: __S(1440, __c45, 0) as any as S.Schema<TargetResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31436,7 +31480,7 @@ export const updateTaskItem: API.OperationMethod<
   UpdateTaskItemError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27969, __c874, 1) as any as S.Schema<UpdateTaskItemRequest>,
+  input: __S(28001, __c875, 1) as any as S.Schema<UpdateTaskItemRequest>,
   output: __S(27840, __c870, 0) as any as S.Schema<TaskItemInstanceResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31454,7 +31498,7 @@ export const updateTaskListTemplate: API.OperationMethod<
   UpdateTaskListTemplateError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28002, __c875, 2) as any as S.Schema<UpdateTaskListTemplateRequest>,
+  input: __S(28034, __c876, 2) as any as S.Schema<UpdateTaskListTemplateRequest>,
   output: __S(1728, __c54, 0) as any as S.Schema<TaskListTemplateResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31472,8 +31516,8 @@ export const updateTicket: API.OperationMethod<
   UpdateTicketError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28032, __c876, 0) as any as S.Schema<UpdateTicketRequest>,
-  output: __S(28036, __c876, 4) as any as S.Schema<TicketUpdateResponseOutput>,
+  input: __S(28064, __c877, 0) as any as S.Schema<UpdateTicketRequest>,
+  output: __S(28068, __c877, 4) as any as S.Schema<TicketUpdateResponseOutput>,
   errors: [NotFound, Conflict],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31490,7 +31534,7 @@ export const updateTicketField: API.OperationMethod<
   UpdateTicketFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28067, __c877, 3) as any as S.Schema<UpdateTicketFieldRequest>,
+  input: __S(28099, __c878, 3) as any as S.Schema<UpdateTicketFieldRequest>,
   output: __S(2080, __c65, 0) as any as S.Schema<TicketFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31508,7 +31552,7 @@ export const updateTicketForm: API.OperationMethod<
   UpdateTicketFormError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28097, __c878, 1) as any as S.Schema<UpdateTicketFormRequest>,
+  input: __S(28129, __c879, 1) as any as S.Schema<UpdateTicketFormRequest>,
   output: __S(9312, __c291, 0) as any as S.Schema<TicketFormResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31526,7 +31570,7 @@ export const updateTicketFormStatusById: API.OperationMethod<
   UpdateTicketFormStatusByIdError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28129, __c879, 1) as any as S.Schema<UpdateTicketFormStatusByIdRequest>,
+  input: __S(28161, __c880, 1) as any as S.Schema<UpdateTicketFormStatusByIdRequest>,
   output: __S(2242, __c70, 2) as any as S.Schema<TicketFormStatusesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31544,7 +31588,7 @@ export const updateTicketFormStatuses: API.OperationMethod<
   UpdateTicketFormStatusesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28162, __c880, 2) as any as S.Schema<UpdateTicketFormStatusesRequest>,
+  input: __S(28322, __c885, 2) as any as S.Schema<UpdateTicketFormStatusesRequest>,
   output: __S(2242, __c70, 2) as any as S.Schema<TicketFormStatusesResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31562,7 +31606,7 @@ export const updateTrigger: API.OperationMethod<
   UpdateTriggerError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28321, __c885, 1) as any as S.Schema<UpdateTriggerRequest>,
+  input: __S(28353, __c886, 1) as any as S.Schema<UpdateTriggerRequest>,
   output: __S(2592, __c81, 0) as any as S.Schema<TriggerResponseOutput>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31580,7 +31624,7 @@ export const updateTriggerCategory: API.OperationMethod<
   UpdateTriggerCategoryError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28352, __c886, 0) as any as S.Schema<UpdateTriggerCategoryRequest>,
+  input: __S(28384, __c887, 0) as any as S.Schema<UpdateTriggerCategoryRequest>,
   output: __S(2720, __c85, 0) as any as S.Schema<TriggerCategoryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ZendeskServiceErrors,
@@ -31598,8 +31642,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28387, __c887, 3) as any as S.Schema<UpdateUserRequest>,
-  output: __S(31552, __c986, 0) as any as S.Schema<UserResponse>,
+  input: __S(28419, __c888, 3) as any as S.Schema<UpdateUserRequest>,
+  output: __S(31584, __c987, 0) as any as S.Schema<UserResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31616,7 +31660,7 @@ export const updateUserField: API.OperationMethod<
   UpdateUserFieldError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28419, __c888, 3) as any as S.Schema<UpdateUserFieldRequest>,
+  input: __S(28451, __c889, 3) as any as S.Schema<UpdateUserFieldRequest>,
   output: __S(2816, __c88, 0) as any as S.Schema<UserFieldResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31634,8 +31678,8 @@ export const updateUserIdentity: API.OperationMethod<
   UpdateUserIdentityError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28449, __c889, 1) as any as S.Schema<UpdateUserIdentityRequest>,
-  output: __S(29472, __c921, 0) as any as S.Schema<UserIdentityResponse>,
+  input: __S(28481, __c890, 1) as any as S.Schema<UpdateUserIdentityRequest>,
+  output: __S(29504, __c922, 0) as any as S.Schema<UserIdentityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31656,7 +31700,7 @@ export const updateUserSuspension: API.OperationMethod<
   UpdateUserSuspensionError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28481, __c890, 1) as any as S.Schema<UpdateUserSuspensionRequest>,
+  input: __S(28513, __c891, 1) as any as S.Schema<UpdateUserSuspensionRequest>,
   output: __S(3042, __c95, 2) as any as S.Schema<SuspensionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
@@ -31674,7 +31718,7 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28513, __c891, 1) as any as S.Schema<UpdateViewRequest>,
+  input: __S(28545, __c892, 1) as any as S.Schema<UpdateViewRequest>,
   output: __S(3200, __c100, 0) as any as S.Schema<ViewResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31692,7 +31736,7 @@ export const updateWorkspace: API.OperationMethod<
   UpdateWorkspaceError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28544, __c892, 0) as any as S.Schema<UpdateWorkspaceRequest>,
+  input: __S(28576, __c893, 0) as any as S.Schema<UpdateWorkspaceRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<UpdateWorkspaceResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31710,8 +31754,8 @@ export const uploadFiles: API.OperationMethod<
   UploadFilesError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28576, __c893, 0) as any as S.Schema<UploadFilesRequest>,
-  output: __S(28578, __c893, 2) as any as S.Schema<AttachmentUploadResponse>,
+  input: __S(28608, __c894, 0) as any as S.Schema<UploadFilesRequest>,
+  output: __S(28610, __c894, 2) as any as S.Schema<AttachmentUploadResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31729,8 +31773,8 @@ export const upsertCustomObjectRecordByExternalIdOrName: API.OperationMethod<
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28608,
-    __c894,
+    28800,
+    __c900,
     0,
   ) as any as S.Schema<UpsertCustomObjectRecordByExternalIdOrNameRequest>,
   output: __S(26112, __c816, 0) as any as S.Schema<CustomObjectRecordResponse>,
@@ -31750,8 +31794,8 @@ export const validateBrandUserMigration: API.OperationMethod<
   ValidateBrandUserMigrationError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28800, __c900, 0) as any as S.Schema<ValidateBrandUserMigrationRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<UserMigrationJobStatusResponse>,
+  input: __S(28832, __c901, 0) as any as S.Schema<ValidateBrandUserMigrationRequest>,
+  output: __S(22112, __c691, 0) as any as S.Schema<UserMigrationJobStatusResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31768,7 +31812,7 @@ export const validateToken: API.OperationMethod<
   ValidateTokenError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28832, __c901, 0) as any as S.Schema<ValidateTokenRequest>,
+  input: __S(28864, __c902, 0) as any as S.Schema<ValidateTokenRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<ValidateTokenResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31786,8 +31830,8 @@ export const validateTrigger: API.OperationMethod<
   ValidateTriggerError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28864, __c902, 0) as any as S.Schema<ValidateTriggerRequest>,
-  output: __S(28867, __c902, 3) as any as S.Schema<TriggerValidationResponse>,
+  input: __S(28896, __c903, 0) as any as S.Schema<ValidateTriggerRequest>,
+  output: __S(28899, __c903, 3) as any as S.Schema<TriggerValidationResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31804,8 +31848,8 @@ export const verifySubdomainAvailability: API.OperationMethod<
   VerifySubdomainAvailabilityError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28896, __c903, 0) as any as S.Schema<VerifySubdomainAvailabilityRequest>,
-  output: __S(28897, __c903, 1) as any as S.Schema<VerifySubdomainAvailabilityResponse>,
+  input: __S(28928, __c904, 0) as any as S.Schema<VerifySubdomainAvailabilityRequest>,
+  output: __S(28929, __c904, 1) as any as S.Schema<VerifySubdomainAvailabilityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31822,7 +31866,7 @@ export const verifySupportAddressForwarding: API.OperationMethod<
   VerifySupportAddressForwardingError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28928, __c904, 0) as any as S.Schema<VerifySupportAddressForwardingRequest>,
+  input: __S(28960, __c905, 0) as any as S.Schema<VerifySupportAddressForwardingRequest>,
   output: __S(5728, __c179, 0) as any as S.Schema<VerifySupportAddressForwardingResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
@@ -31840,8 +31884,8 @@ export const verifyUserIdentity: API.OperationMethod<
   VerifyUserIdentityError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28960, __c905, 0) as any as S.Schema<VerifyUserIdentityRequest>,
-  output: __S(29472, __c921, 0) as any as S.Schema<UserIdentityResponse>,
+  input: __S(28992, __c906, 0) as any as S.Schema<VerifyUserIdentityRequest>,
+  output: __S(29504, __c922, 0) as any as S.Schema<UserIdentityResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -31863,8 +31907,8 @@ export const withdrawApprovalWorkflowInstance: API.OperationMethod<
   WithdrawApprovalWorkflowInstanceError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28992, __c906, 0) as any as S.Schema<WithdrawApprovalWorkflowInstanceRequest>,
-  output: __S(28995, __c906, 3) as any as S.Schema<ApprovalWorkflowInstanceWithdrawResponse>,
+  input: __S(29024, __c907, 0) as any as S.Schema<WithdrawApprovalWorkflowInstanceRequest>,
+  output: __S(29027, __c907, 3) as any as S.Schema<ApprovalWorkflowInstanceWithdrawResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -32120,7 +32164,7 @@ function __c11(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(29056, __c908, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(29088, __c909, 0).pipe(T.Query("filter[dynamic_values]")),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),
@@ -32607,7 +32651,7 @@ function __c33(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           filter: __S(1058, __c33, 2),
           metric_settings: S.optional(S.Unknown),
-          policy_metrics: S.optional(S.NullOr(__S(29729, __c929, 1))),
+          policy_metrics: S.optional(S.NullOr(__S(29761, __c930, 1))),
           policy_triggers: S.optional(S.NullOr(__S(1153, __c36, 1))),
           position: S.optional(S.NullOr(S.Number)),
           title: S.String,
@@ -32740,7 +32784,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created_at: S.optional(S.String),
-          created_by: S.optional(__S(31648, __c989, 0)),
+          created_by: S.optional(__S(31680, __c990, 0)),
           id: S.optional(S.String),
           linked_object_status: S.optional(S.NullOr(S.String)),
           nice_id: S.optional(S.NullOr(S.Number)),
@@ -32748,7 +32792,7 @@ function __c38(j: number): any {
           private: S.optional(S.Boolean),
           task_item_instance_id: S.optional(S.String),
           updated_at: S.optional(S.String),
-          updated_by: S.optional(__S(31648, __c989, 0)),
+          updated_by: S.optional(__S(31680, __c990, 0)),
         }),
       ).annotate({ identifier: "TaskObjectLinkObject" });
   }
@@ -32916,10 +32960,14 @@ function __c47(j: number): any {
           id: S.optional(S.String),
           is_required: S.optional(S.Boolean),
           name: S.optional(S.String),
+          status: S.optional(S.String),
           task_count: S.optional(S.Number),
           task_list_template_id: S.optional(S.NullOr(S.String)),
           ticket_id: S.optional(S.String),
           updated_at: S.optional(S.String),
+          wont_do: S.optional(S.Boolean),
+          wont_do_at: S.optional(S.String),
+          wont_do_reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskListObject" });
   }
@@ -32935,7 +32983,7 @@ function __c48(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(29056, __c908, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(29088, __c909, 0).pipe(T.Query("filter[dynamic_values]")),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),
@@ -34052,7 +34100,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_field: S.optional(__S(30976, __c968, 0)),
+          user_field: S.optional(__S(31008, __c969, 0)),
         }),
       ).annotate({ identifier: "UserFieldResponse" });
   }
@@ -34210,7 +34258,7 @@ function __c95(j: number): any {
           id: S.optional(S.String),
           reason: S.optional(S.NullOr(S.String)),
           suspended_at: S.optional(S.String),
-          suspended_by: S.optional(__S(31648, __c989, 0)),
+          suspended_by: S.optional(__S(31680, __c990, 0)),
           suspended_by_actor: S.optional(__S(3040, __c95, 0)),
           suspended_channels: S.optional(__S(25440, __c795, 0)),
           suspended_user: S.optional(__S(3008, __c94, 0)),
@@ -34359,7 +34407,7 @@ function __c103(j: number): any {
 function __c104(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(30401, __c950, 1));
+      return S.Array(__S(30433, __c951, 1));
   }
 }
 function __c105(j: number): any {
@@ -34556,10 +34604,10 @@ function __c115(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          custom_fields: S.optional(__S(31680, __c990, 0)),
+          custom_fields: S.optional(__S(31712, __c991, 0)),
           id: S.optional(S.Number),
           priority: S.optional(S.NullOr(S.String)),
-          requester: S.optional(__S(31648, __c989, 0)),
+          requester: S.optional(__S(31680, __c990, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApprovalRequestShowResponseApprovalRequestTicketDetails" });
@@ -34567,7 +34615,7 @@ function __c115(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approval_workflow_instance_id: S.optional(S.NullOr(S.String)),
-          assignee_group: S.optional(S.NullOr(__S(31648, __c989, 0))),
+          assignee_group: S.optional(S.NullOr(__S(31680, __c990, 0))),
           assignee_user: S.optional(S.NullOr(__S(3744, __c117, 0))),
           clarification_flow_messages: S.optional(__S(3682, __c115, 2)),
           created_at: S.optional(S.String),
@@ -34880,7 +34928,7 @@ function __c137(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(29056, __c908, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(29088, __c909, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -36057,7 +36105,7 @@ function __c220(j: number): any {
           end_of_stream: S.optional(S.Boolean),
           end_time: S.optional(S.Number),
           next_page: S.optional(S.NullOr(S.String)),
-          organizations: S.optional(__S(29088, __c909, 0)),
+          organizations: S.optional(__S(29120, __c910, 0)),
         }),
       ).annotate({ identifier: "ExportIncrementalOrganizationsResponse" });
   }
@@ -36189,8 +36237,8 @@ function __c227(j: number): any {
       return S.suspend(() =>
         S.Struct({
           facets: S.optional(S.NullOr(S.String)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
           results: S.optional(__S(7297, __c228, 1)),
         }),
       ).annotate({ identifier: "SearchExportResponse" });
@@ -36360,7 +36408,7 @@ function __c236(j: number): any {
 function __c237(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29888, __c934, 0));
+      return S.Array(__S(29920, __c935, 0));
   }
 }
 function __c238(j: number): any {
@@ -37706,7 +37754,7 @@ function __c293(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(29056, __c908, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(29088, __c909, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -38519,7 +38567,7 @@ function __c339(j: number): any {
 function __c340(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29344, __c917, 0));
+      return S.Array(__S(29376, __c918, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -38649,7 +38697,7 @@ function __c349(j: number): any {
 function __c350(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(30976, __c968, 0));
+      return S.Array(__S(31008, __c969, 0));
   }
 }
 function __c351(j: number): any {
@@ -39440,7 +39488,7 @@ function __c389(j: number): any {
           content: S.optional(S.String),
           content_html: S.optional(S.String),
           created_at: S.optional(S.String),
-          error_messages: S.optional(S.NullOr(__S(31680, __c990, 0))),
+          error_messages: S.optional(S.NullOr(__S(31712, __c991, 0))),
           id: S.optional(S.Number),
           message_id: S.optional(S.String),
           recipient: S.optional(S.String),
@@ -39536,9 +39584,13 @@ function __c395(j: number): any {
           is_completed: S.optional(S.Boolean),
           is_required: S.optional(S.Boolean),
           name: S.optional(S.String),
+          status: S.optional(S.String),
           task_count: S.optional(S.Number),
           ticket_id: S.optional(S.String),
           updated_at: S.optional(S.String),
+          wont_do: S.optional(S.Boolean),
+          wont_do_at: S.optional(S.String),
+          wont_do_reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskListInstanceObject" });
     case 1:
@@ -40284,7 +40336,7 @@ function __c438(j: number): any {
 function __c439(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29664, __c927, 0));
+      return S.Array(__S(29696, __c928, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -40346,7 +40398,7 @@ function __c442(j: number): any {
 function __c443(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29632, __c926, 0));
+      return S.Array(__S(29664, __c927, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -40938,8 +40990,8 @@ function __c464(j: number): any {
           count: S.optional(S.Number),
           next_page: S.optional(S.NullOr(S.String)),
           previous_page: S.optional(S.NullOr(S.String)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
         }),
       ).annotate({ identifier: "ListActiveMacrosResponse" });
   }
@@ -40965,7 +41017,7 @@ function __c465(j: number): any {
 function __c466(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(30784, __c962, 0));
+      return S.Array(__S(30816, __c963, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -41168,8 +41220,8 @@ function __c475(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approval_workflow_instance_id: S.optional(S.String),
-          assignee_group: S.optional(S.NullOr(__S(31648, __c989, 0))),
-          assignee_user: S.optional(S.NullOr(__S(31648, __c989, 0))),
+          assignee_group: S.optional(S.NullOr(__S(31680, __c990, 0))),
+          assignee_user: S.optional(S.NullOr(__S(31680, __c990, 0))),
           clarification_flow_messages: S.optional(__S(15203, __c475, 3)),
           created_at: S.optional(S.String),
           created_by_user: S.optional(__S(15204, __c475, 4)),
@@ -41191,8 +41243,8 @@ function __c475(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approval_requests: S.optional(__S(15208, __c475, 8)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
         }),
       ).annotate({ identifier: "ApprovalRequestsListResponse" });
   }
@@ -41774,8 +41826,8 @@ function __c505(j: number): any {
       return S.suspend(() =>
         S.Struct({
           events: S.optional(__S(16163, __c505, 3)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
         }),
       ).annotate({ identifier: "ConversationLogResponse" });
   }
@@ -41964,7 +42016,7 @@ function __c517(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actor: S.optional(__S(31648, __c989, 0)),
+          actor: S.optional(__S(31680, __c990, 0)),
           deleted_at: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.Number),
@@ -41981,8 +42033,8 @@ function __c517(j: number): any {
           count: S.optional(S.Number),
           next_page: S.optional(S.NullOr(S.String)),
           previous_page: S.optional(S.NullOr(S.String)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
         }),
       ).annotate({ identifier: "ListDeletedTicketsResponse" });
   }
@@ -42091,7 +42143,7 @@ function __c523(j: number): any {
 function __c524(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29440, __c920, 0));
+      return S.Array(__S(29472, __c921, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -42173,7 +42225,7 @@ function __c530(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v2/group_slas/policies", code: 200 })),
       ).annotate({ identifier: "ListGroupSLAPoliciesRequest" });
     case 1:
-      return S.Array(__S(29764, __c930, 4));
+      return S.Array(__S(29796, __c931, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -42242,7 +42294,7 @@ function __c534(j: number): any {
         ),
       ).annotate({ identifier: "ListItamAssetTypesRequest" });
     case 1:
-      return S.Array(__S(29984, __c937, 0));
+      return S.Array(__S(30016, __c938, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -42278,7 +42330,7 @@ function __c536(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/it_asset_management/locations", code: 200 })),
       ).annotate({ identifier: "ListItamLocationsRequest" });
     case 1:
-      return S.Array(__S(30144, __c942, 0));
+      return S.Array(__S(30176, __c943, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -42298,7 +42350,7 @@ function __c537(j: number): any {
         ),
       ).annotate({ identifier: "ListItamStatusesRequest" });
     case 1:
-      return S.Array(__S(30304, __c947, 0));
+      return S.Array(__S(30336, __c948, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -42742,7 +42794,7 @@ function __c560(j: number): any {
 function __c561(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(31104, __c972, 0));
+      return S.Array(__S(31136, __c973, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -42856,7 +42908,7 @@ function __c567(j: number): any {
 function __c568(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(31328, __c979, 0));
+      return S.Array(__S(31360, __c980, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -43043,7 +43095,7 @@ function __c577(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v2/queues", code: 200 })),
       ).annotate({ identifier: "ListQueuesRequest" });
     case 1:
-      return S.Array(__S(31714, __c991, 2));
+      return S.Array(__S(31746, __c992, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -43880,8 +43932,8 @@ function __c624(j: number): any {
           count: S.optional(S.Number),
           end_of_stream: S.optional(S.Boolean),
           end_time: S.optional(S.NullOr(S.Number)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListTicketMetricEventsResponse" });
@@ -45028,6 +45080,19 @@ function __c685(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          task_list_id: S.String.pipe(T.Label()),
+          reason: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v2/task_lists/{task_list_id}/wont_do", code: 200 }),
+        ),
+      ).annotate({ identifier: "MarkTaskListWontDoRequest" });
+  }
+}
+function __c686(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ticket_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v2/tickets/{ticket_id}/mark_as_spam", code: 200 }),
@@ -45035,7 +45100,7 @@ function __c685(j: number): any {
       ).annotate({ identifier: "MarkTicketAsSpamAndSuspendRequesterRequest" });
   }
 }
-function __c686(j: number): any {
+function __c687(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45046,7 +45111,7 @@ function __c686(j: number): any {
       ).annotate({ identifier: "MergeEndUsersRequest" });
   }
 }
-function __c687(j: number): any {
+function __c688(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45061,7 +45126,7 @@ function __c687(j: number): any {
       ).annotate({ identifier: "MergeTicketsIntoTargetTicketRequest" });
   }
 }
-function __c688(j: number): any {
+function __c689(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45085,7 +45150,7 @@ function __c688(j: number): any {
       ).annotate({ identifier: "BrandUserMigrationResultResponse" });
   }
 }
-function __c689(j: number): any {
+function __c690(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -45094,7 +45159,7 @@ function __c689(j: number): any {
         S.Struct({
           brand_id: S.Number.pipe(T.Label()),
           migration_id: S.String.pipe(T.Label()),
-          user_ids: __S(22048, __c689, 0),
+          user_ids: __S(22080, __c690, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -45105,7 +45170,7 @@ function __c689(j: number): any {
       ).annotate({ identifier: "MigrateManyBrandUsersRequest" });
   }
 }
-function __c690(j: number): any {
+function __c691(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45115,7 +45180,7 @@ function __c690(j: number): any {
       ).annotate({ identifier: "UserMigrationJobStatusResponse" });
   }
 }
-function __c691(j: number): any {
+function __c692(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45129,7 +45194,7 @@ function __c691(j: number): any {
       ).annotate({ identifier: "MoveUserReferencesRequest" });
   }
 }
-function __c692(j: number): any {
+function __c693(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45144,23 +45209,6 @@ function __c692(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OpenTicketInAgentBrowserRequest" });
-  }
-}
-function __c693(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agent_id: S.Number.pipe(T.Label()),
-          user_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v2/channels/voice/agents/{agent_id}/users/{user_id}/display",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "OpenUsersProfileInAgentBrowserRequest" });
   }
 }
 function __c694(j: number): any {
@@ -45219,6 +45267,23 @@ function __c697(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          agent_id: S.Number.pipe(T.Label()),
+          user_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v2/channels/voice/agents/{agent_id}/users/{user_id}/display",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "OpenUsersProfileInAgentBrowserRequest" });
+  }
+}
+function __c698(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organization_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -45238,12 +45303,12 @@ function __c697(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          organization_related: S.optional(__S(22305, __c697, 1)),
+          organization_related: S.optional(__S(22337, __c698, 1)),
         }),
       ).annotate({ identifier: "OrganizationsRelatedResponse" });
   }
 }
-function __c698(j: number): any {
+function __c699(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45255,7 +45320,7 @@ function __c698(j: number): any {
       ).annotate({ identifier: "PermanentlyDeleteUserRequest" });
   }
 }
-function __c699(j: number): any {
+function __c700(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45266,7 +45331,7 @@ function __c699(j: number): any {
       ).annotate({ identifier: "PostAutocompleteTagRequest" });
   }
 }
-function __c700(j: number): any {
+function __c701(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45287,7 +45352,7 @@ function __c700(j: number): any {
       ).annotate({ identifier: "PostAutocompleteUserRequest" });
   }
 }
-function __c701(j: number): any {
+function __c702(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45311,7 +45376,7 @@ function __c701(j: number): any {
       ).annotate({ identifier: "BrandUserMigrationPreviewResponse" });
   }
 }
-function __c702(j: number): any {
+function __c703(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45322,20 +45387,20 @@ function __c702(j: number): any {
         }),
       ).annotate({ identifier: "ViewPreviewCountConditionInput" });
     case 1:
-      return S.Array(__S(22464, __c702, 0));
+      return S.Array(__S(22496, __c703, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(S.NullOr(__S(22465, __c702, 1))),
-          any: S.optional(S.NullOr(__S(22465, __c702, 1))),
+          all: S.optional(S.NullOr(__S(22497, __c703, 1))),
+          any: S.optional(S.NullOr(__S(22497, __c703, 1))),
         }),
       ).annotate({ identifier: "ViewPreviewCountInputConditions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(S.NullOr(__S(22465, __c702, 1))),
-          any: S.optional(S.NullOr(__S(22465, __c702, 1))),
-          conditions: S.optional(S.NullOr(__S(22466, __c702, 2))),
+          all: S.optional(S.NullOr(__S(22497, __c703, 1))),
+          any: S.optional(S.NullOr(__S(22497, __c703, 1))),
+          conditions: S.optional(S.NullOr(__S(22498, __c703, 2))),
           id: S.optional(S.Unknown),
           output: S.optional(S.NullOr(__S(3233, __c101, 1))),
         }),
@@ -45344,12 +45409,12 @@ function __c702(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _include_archive: S.optional(S.NullOr(S.Boolean)),
-          view: __S(22467, __c702, 3),
+          view: __S(22499, __c703, 3),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/views/preview/count", code: 200 })),
       ).annotate({ identifier: "PreviewCountRequest" });
   }
 }
-function __c703(j: number): any {
+function __c704(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -45358,7 +45423,7 @@ function __c703(j: number): any {
         S.Struct({
           brand_id: S.Number.pipe(T.Label()),
           migration_id: S.String.pipe(T.Label()),
-          user_ids: __S(22496, __c703, 0),
+          user_ids: __S(22528, __c704, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -45369,7 +45434,7 @@ function __c703(j: number): any {
       ).annotate({ identifier: "PreviewManyBrandUserMigrationsRequest" });
   }
 }
-function __c704(j: number): any {
+function __c705(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45380,12 +45445,12 @@ function __c704(j: number): any {
         }),
       ).annotate({ identifier: "ViewPreviewConditionInput" });
     case 1:
-      return S.Array(__S(22528, __c704, 0));
+      return S.Array(__S(22560, __c705, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(__S(22529, __c704, 1)),
-          any: S.optional(__S(22529, __c704, 1)),
+          all: S.optional(__S(22561, __c705, 1)),
+          any: S.optional(__S(22561, __c705, 1)),
         }),
       ).annotate({ identifier: "ViewPreviewInputConditions" });
     case 3:
@@ -45393,7 +45458,7 @@ function __c704(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(22531, __c704, 3)),
+          columns: S.optional(__S(22563, __c705, 3)),
           group_by: S.optional(S.String),
           group_order: S.optional(S.String),
           sort_by: S.optional(S.String),
@@ -45403,11 +45468,11 @@ function __c704(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(__S(22529, __c704, 1)),
-          any: S.optional(__S(22529, __c704, 1)),
-          conditions: S.optional(__S(22530, __c704, 2)),
+          all: S.optional(__S(22561, __c705, 1)),
+          any: S.optional(__S(22561, __c705, 1)),
+          conditions: S.optional(__S(22562, __c705, 2)),
           id: S.optional(S.Unknown),
-          output: S.optional(__S(22532, __c704, 4)),
+          output: S.optional(__S(22564, __c705, 4)),
         }),
       ).annotate({ identifier: "ViewPreviewInput" });
     case 6:
@@ -45419,12 +45484,12 @@ function __c704(j: number): any {
           exclude: S.optional(S.String.pipe(T.Query())),
           _include_archive: S.optional(S.Boolean),
           paginate: S.optional(S.Boolean),
-          view: __S(22533, __c704, 5),
+          view: __S(22565, __c705, 5),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/views/preview", code: 200 })),
       ).annotate({ identifier: "PreviewViewsRequest" });
   }
 }
-function __c705(j: number): any {
+function __c706(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45441,33 +45506,17 @@ function __c705(j: number): any {
       return S.suspend(() =>
         S.Struct({
           external_resource_id: S.optional(S.String),
-          status: S.optional(__S(22561, __c705, 1)),
+          status: S.optional(__S(22593, __c706, 1)),
         }),
       ).annotate({ identifier: "ChannelFrameworkResultObject" });
     case 3:
-      return S.Array(__S(22562, __c705, 2));
+      return S.Array(__S(22594, __c706, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(22563, __c705, 3)),
+          results: S.optional(__S(22595, __c706, 3)),
         }),
       ).annotate({ identifier: "ChannelFrameworkPushResultsResponse" });
-  }
-}
-function __c706(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          push_notification_devices: S.optional(__S(6112, __c191, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v2/push_notification_devices/destroy_many",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PushNotificationDevicesRequest" });
   }
 }
 function __c707(j: number): any {
@@ -45584,6 +45633,22 @@ function __c713(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          push_notification_devices: S.optional(__S(6112, __c191, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v2/push_notification_devices/destroy_many",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PushNotificationDevicesRequest" });
+  }
+}
+function __c714(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ticket_id: S.Number.pipe(T.Label()),
           safe_update: S.optional(S.NullOr(S.Boolean)),
           tags: S.optional(S.Unknown),
@@ -45593,7 +45658,7 @@ function __c713(j: number): any {
       ).annotate({ identifier: "PutTagsTicketRequest" });
   }
 }
-function __c714(j: number): any {
+function __c715(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45607,7 +45672,7 @@ function __c714(j: number): any {
       ).annotate({ identifier: "PutUserTagsRequest" });
   }
 }
-function __c715(j: number): any {
+function __c716(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45620,7 +45685,7 @@ function __c715(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sort_order: S.optional(S.String.pipe(T.Query())),
-          skip: __S(22880, __c715, 0),
+          skip: __S(22912, __c716, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/skips", code: 200 })),
       ).annotate({ identifier: "RecordNewSkipRequest" });
     case 2:
@@ -45631,7 +45696,7 @@ function __c715(j: number): any {
       ).annotate({ identifier: "TicketSkipCreationOutput" });
   }
 }
-function __c716(j: number): any {
+function __c717(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45643,7 +45708,7 @@ function __c716(j: number): any {
       ).annotate({ identifier: "RecoverSuspendedTicketRequest" });
   }
 }
-function __c717(j: number): any {
+function __c718(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45655,7 +45720,7 @@ function __c717(j: number): any {
       ).annotate({ identifier: "RecoverSuspendedTicketsRequest" });
   }
 }
-function __c718(j: number): any {
+function __c719(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45669,7 +45734,7 @@ function __c718(j: number): any {
       ).annotate({ identifier: "RedactChatCommentRequest" });
   }
 }
-function __c719(j: number): any {
+function __c720(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45684,18 +45749,18 @@ function __c719(j: number): any {
         S.Struct({
           id: S.optional(S.Number),
           type: S.optional(S.String),
-          value: S.optional(__S(23008, __c719, 0)),
+          value: S.optional(__S(23040, __c720, 0)),
         }),
       ).annotate({ identifier: "TicketChatCommentRedactionResponseChatEvent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          chat_event: S.optional(__S(23009, __c719, 1)),
+          chat_event: S.optional(__S(23041, __c720, 1)),
         }),
       ).annotate({ identifier: "TicketChatCommentRedactionResponse" });
   }
 }
-function __c720(j: number): any {
+function __c721(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45710,7 +45775,7 @@ function __c720(j: number): any {
       ).annotate({ identifier: "RedactChatCommentAttachmentRequest" });
   }
 }
-function __c721(j: number): any {
+function __c722(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45728,7 +45793,7 @@ function __c721(j: number): any {
       ).annotate({ identifier: "RedactCommentAttachmentRequest" });
   }
 }
-function __c722(j: number): any {
+function __c723(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45744,25 +45809,6 @@ function __c722(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RedactStringInCommentRequest" });
-  }
-}
-function __c723(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ticket_comment_id: S.Number.pipe(T.Label()),
-          external_attachment_urls: S.optional(__S(6112, __c191, 0)),
-          html_body: S.optional(S.String),
-          ticket_id: S.Number,
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/v2/comment_redactions/{ticket_comment_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RedactTicketCommentInAgentWorkspaceRequest" });
   }
 }
 function __c724(j: number): any {
@@ -45805,6 +45851,25 @@ function __c726(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ticket_comment_id: S.Number.pipe(T.Label()),
+          external_attachment_urls: S.optional(__S(6112, __c191, 0)),
+          html_body: S.optional(S.String),
+          ticket_id: S.Number,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v2/comment_redactions/{ticket_comment_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RedactTicketCommentInAgentWorkspaceRequest" });
+  }
+}
+function __c727(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organization_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -45816,7 +45881,7 @@ function __c726(j: number): any {
       ).annotate({ identifier: "RemoveOrganizationTagsRequest" });
   }
 }
-function __c727(j: number): any {
+function __c728(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45832,7 +45897,7 @@ function __c727(j: number): any {
       ).annotate({ identifier: "RenewSessionResponse" });
   }
 }
-function __c728(j: number): any {
+function __c729(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45849,7 +45914,7 @@ function __c728(j: number): any {
       ).annotate({ identifier: "ReorderCustomObjectFieldsRequest" });
   }
 }
-function __c729(j: number): any {
+function __c730(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45859,19 +45924,19 @@ function __c729(j: number): any {
       ).annotate({ identifier: "ReorderGroupSLAPoliciesRequest" });
   }
 }
-function __c730(j: number): any {
+function __c731(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          organization_field_ids: __S(23360, __c730, 0),
+          organization_field_ids: __S(23392, __c731, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/organization_fields/reorder", code: 200 })),
       ).annotate({ identifier: "ReorderOrganizationFieldRequest" });
   }
 }
-function __c731(j: number): any {
+function __c732(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45881,7 +45946,7 @@ function __c731(j: number): any {
       ).annotate({ identifier: "ReorderQueuesRequest" });
   }
 }
-function __c732(j: number): any {
+function __c733(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45891,7 +45956,7 @@ function __c732(j: number): any {
       ).annotate({ identifier: "ReorderSLAPoliciesRequest" });
   }
 }
-function __c733(j: number): any {
+function __c734(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45901,7 +45966,7 @@ function __c733(j: number): any {
       ).annotate({ identifier: "ReorderTicketFieldsRequest" });
   }
 }
-function __c734(j: number): any {
+function __c735(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45909,16 +45974,6 @@ function __c734(j: number): any {
           ticket_form_ids: __S(15968, __c499, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/ticket_forms/reorder", code: 200 })),
       ).annotate({ identifier: "ReorderTicketFormsRequest" });
-  }
-}
-function __c735(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          trigger_ids: __S(15968, __c499, 0),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/v2/triggers/reorder", code: 200 })),
-      ).annotate({ identifier: "ReorderTriggersRequest" });
   }
 }
 function __c736(j: number): any {
@@ -46003,12 +46058,22 @@ function __c740(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          trigger_ids: __S(15968, __c499, 0),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v2/triggers/reorder", code: 200 })),
+      ).annotate({ identifier: "ReorderTriggersRequest" });
+  }
+}
+function __c741(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           user_field_ids: __S(15968, __c499, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/user_fields/reorder", code: 200 })),
       ).annotate({ identifier: "ReorderUserFieldRequest" });
   }
 }
-function __c741(j: number): any {
+function __c742(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46018,7 +46083,7 @@ function __c741(j: number): any {
       ).annotate({ identifier: "ReorderWorkspacesRequest" });
   }
 }
-function __c742(j: number): any {
+function __c743(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46032,7 +46097,7 @@ function __c742(j: number): any {
       ).annotate({ identifier: "ReportChannelbackErrorRequest" });
   }
 }
-function __c743(j: number): any {
+function __c744(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46049,7 +46114,7 @@ function __c743(j: number): any {
       ).annotate({ identifier: "RequestEndUserVerificationRequest" });
   }
 }
-function __c744(j: number): any {
+function __c745(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46067,7 +46132,7 @@ function __c744(j: number): any {
       ).annotate({ identifier: "RequestUserVerificationRequest" });
   }
 }
-function __c745(j: number): any {
+function __c746(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46079,7 +46144,7 @@ function __c745(j: number): any {
       ).annotate({ identifier: "RestoreDeletedTicketRequest" });
   }
 }
-function __c746(j: number): any {
+function __c747(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46089,7 +46154,7 @@ function __c746(j: number): any {
       ).annotate({ identifier: "RevokeCurrentOAuthTokenRequest" });
   }
 }
-function __c747(j: number): any {
+function __c748(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46099,7 +46164,7 @@ function __c747(j: number): any {
       ).annotate({ identifier: "RevokeManyOAuthTokensRequest" });
   }
 }
-function __c748(j: number): any {
+function __c749(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46109,37 +46174,6 @@ function __c748(j: number): any {
           T.Http({ method: "DELETE", uri: "/api/v2/oauth/tokens/{oauth_token_id}", code: 200 }),
         ),
       ).annotate({ identifier: "RevokeOAuthTokenRequest" });
-  }
-}
-function __c749(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          custom_object_key: S.String.pipe(T.Label()),
-          name: S.optional(S.String.pipe(T.Query())),
-          page_before_: S.optional(S.String.pipe(T.Query("page[before]"))),
-          page_after_: S.optional(S.String.pipe(T.Query("page[after]"))),
-          page_size_: S.optional(S.Number.pipe(T.Query("page[size]"))),
-          field_id: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_dynamic_values_: S.optional(
-            __S(23968, __c749, 0).pipe(T.Query("filter[dynamic_values]")),
-          ),
-          requester_id: S.optional(S.Number.pipe(T.Query())),
-          assignee_id: S.optional(S.Number.pipe(T.Query())),
-          organization_id: S.optional(S.Number.pipe(T.Query())),
-          ticket_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v2/custom_objects/{custom_object_key}/records/autocomplete",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SearchAutocompleteCustomObjectRecordRequest" });
   }
 }
 function __c750(j: number): any {
@@ -46187,6 +46221,37 @@ function __c752(j: number): any {
 function __c753(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          custom_object_key: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
+          page_before_: S.optional(S.String.pipe(T.Query("page[before]"))),
+          page_after_: S.optional(S.String.pipe(T.Query("page[after]"))),
+          page_size_: S.optional(S.Number.pipe(T.Query("page[size]"))),
+          field_id: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_dynamic_values_: S.optional(
+            __S(24096, __c753, 0).pipe(T.Query("filter[dynamic_values]")),
+          ),
+          requester_id: S.optional(S.Number.pipe(T.Query())),
+          assignee_id: S.optional(S.Number.pipe(T.Query())),
+          organization_id: S.optional(S.Number.pipe(T.Query())),
+          ticket_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v2/custom_objects/{custom_object_key}/records/autocomplete",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SearchAutocompleteCustomObjectRecordRequest" });
+  }
+}
+function __c754(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.String.pipe(T.Query()),
@@ -46198,7 +46263,7 @@ function __c753(j: number): any {
       ).annotate({ identifier: "SearchAutomationsRequest" });
   }
 }
-function __c754(j: number): any {
+function __c755(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46219,7 +46284,7 @@ function __c754(j: number): any {
       ).annotate({ identifier: "SearchCustomObjectRecordsRequest" });
   }
 }
-function __c755(j: number): any {
+function __c756(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46235,7 +46300,7 @@ function __c755(j: number): any {
       ).annotate({ identifier: "SearchItamAssetsRequest" });
   }
 }
-function __c756(j: number): any {
+function __c757(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46253,7 +46318,7 @@ function __c756(j: number): any {
       ).annotate({ identifier: "SearchMacroRequest" });
   }
 }
-function __c757(j: number): any {
+function __c758(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46262,13 +46327,13 @@ function __c757(j: number): any {
           count: S.optional(S.Number),
           next_page: S.optional(S.NullOr(S.String)),
           previous_page: S.optional(S.NullOr(S.String)),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
         }),
       ).annotate({ identifier: "SearchMacroResponse" });
   }
 }
-function __c758(j: number): any {
+function __c759(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46291,7 +46356,7 @@ function __c758(j: number): any {
       ).annotate({ identifier: "SearchObjectTriggersRequest" });
   }
 }
-function __c759(j: number): any {
+function __c760(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46302,7 +46367,7 @@ function __c759(j: number): any {
       ).annotate({ identifier: "SearchOrganizationsRequest" });
   }
 }
-function __c760(j: number): any {
+function __c761(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46312,7 +46377,7 @@ function __c760(j: number): any {
       ).annotate({ identifier: "SearchRequestsRequest" });
   }
 }
-function __c761(j: number): any {
+function __c762(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46328,7 +46393,7 @@ function __c761(j: number): any {
       ).annotate({ identifier: "SearchTriggersRequest" });
   }
 }
-function __c762(j: number): any {
+function __c763(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46341,22 +46406,6 @@ function __c762(j: number): any {
           include: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/users/search", code: 200 })),
       ).annotate({ identifier: "SearchUsersRequest" });
-  }
-}
-function __c763(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.String.pipe(T.Query()),
-          access: S.optional(S.String.pipe(T.Query())),
-          active: S.optional(S.Boolean.pipe(T.Query())),
-          group_id: S.optional(S.Number.pipe(T.Query())),
-          sort_by: S.optional(S.String.pipe(T.Query())),
-          sort_order: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v2/views/search", code: 200 })),
-      ).annotate({ identifier: "SearchViewsRequest" });
   }
 }
 function __c764(j: number): any {
@@ -46476,6 +46525,22 @@ function __c770(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          query: S.String.pipe(T.Query()),
+          access: S.optional(S.String.pipe(T.Query())),
+          active: S.optional(S.Boolean.pipe(T.Query())),
+          group_id: S.optional(S.Number.pipe(T.Query())),
+          sort_by: S.optional(S.String.pipe(T.Query())),
+          sort_order: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v2/views/search", code: 200 })),
+      ).annotate({ identifier: "SearchViewsRequest" });
+  }
+}
+function __c771(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           user_id: S.Number.pipe(T.Label()),
           attribute_value_ids: __S(6112, __c191, 0),
         }).pipe(
@@ -46488,7 +46553,7 @@ function __c770(j: number): any {
       ).annotate({ identifier: "SetAgentAttributeValuesRequest" });
   }
 }
-function __c771(j: number): any {
+function __c772(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46505,7 +46570,7 @@ function __c771(j: number): any {
       ).annotate({ identifier: "SetOrganizationAsDefaultRequest" });
   }
 }
-function __c772(j: number): any {
+function __c773(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46522,7 +46587,7 @@ function __c772(j: number): any {
       ).annotate({ identifier: "SetOrganizationMembershipAsDefaultRequest" });
   }
 }
-function __c773(j: number): any {
+function __c774(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46539,7 +46604,7 @@ function __c773(j: number): any {
       ).annotate({ identifier: "SetOrganizationTagsRequest" });
   }
 }
-function __c774(j: number): any {
+function __c775(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46550,7 +46615,7 @@ function __c774(j: number): any {
       ).annotate({ identifier: "SetTagsTicketRequest" });
   }
 }
-function __c775(j: number): any {
+function __c776(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46567,7 +46632,7 @@ function __c775(j: number): any {
       ).annotate({ identifier: "SetTicketAttributeValuesRequest" });
   }
 }
-function __c776(j: number): any {
+function __c777(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46577,7 +46642,7 @@ function __c776(j: number): any {
       ).annotate({ identifier: "SetUserPasswordRequest" });
   }
 }
-function __c777(j: number): any {
+function __c778(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46588,7 +46653,7 @@ function __c777(j: number): any {
       ).annotate({ identifier: "SetUserTagsRequest" });
   }
 }
-function __c778(j: number): any {
+function __c779(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46606,22 +46671,9 @@ function __c778(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          upload: S.optional(__S(24897, __c778, 1)),
+          upload: S.optional(__S(24929, __c779, 1)),
         }),
       ).annotate({ identifier: "SuspendedTicketsAttachmentsResponse" });
-  }
-}
-function __c779(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(14245, __c445, 5));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          archive_immediately: S.optional(S.Boolean.pipe(T.Query())),
-          tickets: S.optional(__S(24928, __c779, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v2/imports/tickets/create_many", code: 200 })),
-      ).annotate({ identifier: "TicketBulkImportRequest" });
   }
 }
 function __c780(j: number): any {
@@ -46683,6 +46735,19 @@ function __c782(j: number): any {
 function __c783(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(14245, __c445, 5));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          archive_immediately: S.optional(S.Boolean.pipe(T.Query())),
+          tickets: S.optional(__S(25056, __c783, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v2/imports/tickets/create_many", code: 200 })),
+      ).annotate({ identifier: "TicketBulkImportRequest" });
+  }
+}
+function __c784(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           ticket_form_id: S.Number.pipe(T.Label()),
@@ -46696,7 +46761,7 @@ function __c783(j: number): any {
       ).annotate({ identifier: "TicketFormTicketFormStatusesRequest" });
   }
 }
-function __c784(j: number): any {
+function __c785(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46716,19 +46781,19 @@ function __c784(j: number): any {
       ).annotate({ identifier: "TicketRelatedInformation" });
   }
 }
-function __c785(j: number): any {
+function __c786(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1892, __c59, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tickets: S.optional(__S(25120, __c785, 0)),
+          tickets: S.optional(__S(25152, __c786, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/tickets/create_many", code: 200 })),
       ).annotate({ identifier: "TicketsCreateManyRequest" });
   }
 }
-function __c786(j: number): any {
+function __c787(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46739,7 +46804,7 @@ function __c786(j: number): any {
       ).annotate({ identifier: "TicketsShowManyRequest" });
   }
 }
-function __c787(j: number): any {
+function __c788(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46750,7 +46815,7 @@ function __c787(j: number): any {
       ).annotate({ identifier: "TicketsUpdateManyRequest" });
   }
 }
-function __c788(j: number): any {
+function __c789(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46767,7 +46832,7 @@ function __c788(j: number): any {
       ).annotate({ identifier: "ToggleManyWhatsappTemplatesRequest" });
   }
 }
-function __c789(j: number): any {
+function __c790(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46790,7 +46855,7 @@ function __c789(j: number): any {
       ).annotate({ identifier: "ToggleWhatsappTemplateResponse" });
   }
 }
-function __c790(j: number): any {
+function __c791(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46819,13 +46884,13 @@ function __c790(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trigger_revision: S.optional(__S(25281, __c790, 1)),
+          trigger_revision: S.optional(__S(25313, __c791, 1)),
           users: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "TriggerRevisionResponse" });
   }
 }
-function __c791(j: number): any {
+function __c792(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -46840,24 +46905,6 @@ function __c791(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UnassignOrganizationRequest" });
-  }
-}
-function __c792(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ticket_id: S.Number.pipe(T.Label()),
-          task_item_id: S.String.pipe(T.Label()),
-          task_object_link_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v2/tickets/{ticket_id}/task_items/{task_item_id}/task_links/{task_object_link_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnlinkTicketRequest" });
   }
 }
 function __c793(j: number): any {
@@ -47082,6 +47129,24 @@ function __c802(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ticket_id: S.Number.pipe(T.Label()),
+          task_item_id: S.String.pipe(T.Label()),
+          task_object_link_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v2/tickets/{ticket_id}/task_items/{task_item_id}/task_links/{task_object_link_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnlinkTicketRequest" });
+  }
+}
+function __c803(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           access_rule: S.optional(__S(19616, __c613, 0)),
@@ -47095,7 +47160,7 @@ function __c802(j: number): any {
       ).annotate({ identifier: "UpdateAccessRuleRequest" });
   }
 }
-function __c803(j: number): any {
+function __c804(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47106,12 +47171,12 @@ function __c803(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(25696, __c803, 0),
+          settings: __S(25728, __c804, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/account/email_settings", code: 200 })),
       ).annotate({ identifier: "UpdateAccountEmailSettingsRequest" });
   }
 }
-function __c804(j: number): any {
+function __c805(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47255,13 +47320,13 @@ function __c804(j: number): any {
         }),
       ).annotate({ identifier: "AccountSettingsMessagingInactivityInputRemindersItem" });
     case 14:
-      return S.Array(__S(25741, __c804, 13));
+      return S.Array(__S(25773, __c805, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           end_session: S.optional(S.Boolean),
-          reminders: S.optional(__S(25742, __c804, 14)),
+          reminders: S.optional(__S(25774, __c805, 14)),
           ticket_status_id: S.optional(S.Number),
           timeout: S.optional(S.Number),
         }),
@@ -47287,8 +47352,8 @@ function __c804(j: number): any {
           pause_idle_agents: S.optional(S.Boolean),
           pause_idle_chats: S.optional(S.Number),
           pause_idle_status: S.optional(S.String),
-          pull: S.optional(__S(25744, __c804, 16)),
-          push: S.optional(__S(25744, __c804, 16)),
+          pull: S.optional(__S(25776, __c805, 16)),
+          push: S.optional(__S(25776, __c805, 16)),
         }),
       ).annotate({ identifier: "AccountSettingsMessagingRoutingInput" });
     case 18:
@@ -47320,10 +47385,10 @@ function __c804(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          default_ticket_assignment: S.optional(__S(25748, __c804, 20)),
-          domain_mapping_blocklist: S.optional(__S(25749, __c804, 21)),
-          hierarchy: S.optional(__S(25748, __c804, 20)),
-          multiple_organizations: S.optional(__S(25748, __c804, 20)),
+          default_ticket_assignment: S.optional(__S(25780, __c805, 20)),
+          domain_mapping_blocklist: S.optional(__S(25781, __c805, 21)),
+          hierarchy: S.optional(__S(25780, __c805, 20)),
+          multiple_organizations: S.optional(__S(25780, __c805, 20)),
         }),
       ).annotate({ identifier: "AccountSettingsOrganizationsInput" });
     case 23:
@@ -47360,8 +47425,8 @@ function __c804(j: number): any {
           max_email_capacity: S.optional(S.Number),
           max_messaging_capacity: S.optional(S.Number),
           messaging_activity_routing_enabled: S.optional(S.Boolean),
-          missed_messaging_assignments: S.optional(__S(25753, __c804, 25)),
-          missed_talk_assignments: S.optional(__S(25753, __c804, 25)),
+          missed_messaging_assignments: S.optional(__S(25785, __c805, 25)),
+          missed_talk_assignments: S.optional(__S(25785, __c805, 25)),
           reassignment_agent_status_change_enabled: S.optional(S.Boolean),
           reassignment_agent_status_change_messaging_agent_statuses: S.optional(
             __S(15968, __c499, 0),
@@ -47438,7 +47503,7 @@ function __c804(j: number): any {
       ).annotate({ identifier: "AccountSettingsTicketsInputSuspendedTicketNotification" });
   }
 }
-function __c805(j: number): any {
+function __c806(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47505,7 +47570,7 @@ function __c805(j: number): any {
           show_modern_ticket_reassignment: S.optional(S.Boolean),
           slack_reaction_ticket_creation: S.optional(S.Boolean),
           sunco_private_attachments_enabled: S.optional(S.Boolean),
-          suspended_ticket_notification: S.optional(__S(25759, __c804, 31)),
+          suspended_ticket_notification: S.optional(__S(25791, __c805, 31)),
           tagging: S.optional(S.Boolean),
           third_party_end_user_public_comments: S.optional(S.Boolean),
           ticket_auto_tagging: S.optional(S.Boolean),
@@ -47527,50 +47592,50 @@ function __c805(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          active_features: S.optional(__S(25728, __c804, 0)),
-          agents: S.optional(__S(25729, __c804, 1)),
-          ai: S.optional(__S(25730, __c804, 2)),
-          api: S.optional(__S(25731, __c804, 3)),
-          approvals: S.optional(__S(25732, __c804, 4)),
-          automatic_answers: S.optional(__S(25733, __c804, 5)),
-          branding: S.optional(__S(25734, __c804, 6)),
-          brands: S.optional(__S(25735, __c804, 7)),
-          cross_sell: S.optional(__S(25736, __c804, 8)),
+          active_features: S.optional(__S(25760, __c805, 0)),
+          agents: S.optional(__S(25761, __c805, 1)),
+          ai: S.optional(__S(25762, __c805, 2)),
+          api: S.optional(__S(25763, __c805, 3)),
+          approvals: S.optional(__S(25764, __c805, 4)),
+          automatic_answers: S.optional(__S(25765, __c805, 5)),
+          branding: S.optional(__S(25766, __c805, 6)),
+          brands: S.optional(__S(25767, __c805, 7)),
+          cross_sell: S.optional(__S(25768, __c805, 8)),
           device_metadata: S.optional(__S(7884, __c246, 12)),
           email: S.optional(__S(7777, __c243, 1)),
-          google_apps: S.optional(__S(25737, __c804, 9)),
+          google_apps: S.optional(__S(25769, __c805, 9)),
           groups: S.optional(__S(7886, __c246, 14)),
-          it_asset_management: S.optional(__S(25738, __c804, 10)),
+          it_asset_management: S.optional(__S(25770, __c805, 10)),
           knowledge: S.optional(__S(7887, __c246, 15)),
-          localization: S.optional(__S(25739, __c804, 11)),
-          messaging: S.optional(__S(25740, __c804, 12)),
-          messaging_inactivity: S.optional(__S(25743, __c804, 15)),
-          messaging_routing: S.optional(__S(25745, __c804, 17)),
-          notifications: S.optional(__S(25746, __c804, 18)),
-          onboarding: S.optional(__S(25747, __c804, 19)),
-          organizations: S.optional(__S(25750, __c804, 22)),
-          qa: S.optional(__S(25751, __c804, 23)),
-          realtime_insights: S.optional(__S(25752, __c804, 24)),
-          routing: S.optional(__S(25754, __c804, 26)),
-          rule: S.optional(__S(25755, __c804, 27)),
+          localization: S.optional(__S(25771, __c805, 11)),
+          messaging: S.optional(__S(25772, __c805, 12)),
+          messaging_inactivity: S.optional(__S(25775, __c805, 15)),
+          messaging_routing: S.optional(__S(25777, __c805, 17)),
+          notifications: S.optional(__S(25778, __c805, 18)),
+          onboarding: S.optional(__S(25779, __c805, 19)),
+          organizations: S.optional(__S(25782, __c805, 22)),
+          qa: S.optional(__S(25783, __c805, 23)),
+          realtime_insights: S.optional(__S(25784, __c805, 24)),
+          routing: S.optional(__S(25786, __c805, 26)),
+          rule: S.optional(__S(25787, __c805, 27)),
           saas_management_enabled: S.optional(S.Boolean),
-          sandbox: S.optional(__S(25756, __c804, 28)),
+          sandbox: S.optional(__S(25788, __c805, 28)),
           side_conversations: S.optional(__S(7902, __c246, 30)),
-          surveys: S.optional(__S(25757, __c804, 29)),
-          ticket_form: S.optional(__S(25758, __c804, 30)),
-          tickets: S.optional(__S(25760, __c805, 0)),
-          user: S.optional(__S(25761, __c805, 1)),
+          surveys: S.optional(__S(25789, __c805, 29)),
+          ticket_form: S.optional(__S(25790, __c805, 30)),
+          tickets: S.optional(__S(25792, __c806, 0)),
+          user: S.optional(__S(25793, __c806, 1)),
         }),
       ).annotate({ identifier: "AccountSettingsUpdateInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(25762, __c805, 2),
+          settings: __S(25794, __c806, 2),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/account/settings", code: 200 })),
       ).annotate({ identifier: "UpdateAccountSettingsRequest" });
   }
 }
-function __c806(j: number): any {
+function __c807(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47582,12 +47647,12 @@ function __c806(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attachment_id: S.Number.pipe(T.Label()),
-          attachment: S.optional(__S(25792, __c806, 0)),
+          attachment: S.optional(__S(25824, __c807, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/attachments/{attachment_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAttachmentRequest" });
   }
 }
-function __c807(j: number): any {
+function __c808(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47600,14 +47665,14 @@ function __c807(j: number): any {
       ).annotate({ identifier: "UpdateAttributeRequest" });
   }
 }
-function __c808(j: number): any {
+function __c809(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           attribute_id: S.String.pipe(T.Label()),
           attribute_value_id: S.String.pipe(T.Label()),
-          attribute_value: __S(25888, __c809, 0),
+          attribute_value: __S(25920, __c810, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -47618,7 +47683,7 @@ function __c808(j: number): any {
       ).annotate({ identifier: "UpdateAttributeValueRequest" });
   }
 }
-function __c809(j: number): any {
+function __c810(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47631,14 +47696,14 @@ function __c809(j: number): any {
       ).annotate({ identifier: "SkillBasedRoutingAttributeValueUpdateInput" });
   }
 }
-function __c810(j: number): any {
+function __c811(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           attribute_id: S.String.pipe(T.Label()),
           attribute_value_id: S.String.pipe(T.Label()),
-          attribute_value: __S(25888, __c809, 0),
+          attribute_value: __S(25920, __c810, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -47649,7 +47714,7 @@ function __c810(j: number): any {
       ).annotate({ identifier: "UpdateAttributeValuePutRequest" });
   }
 }
-function __c811(j: number): any {
+function __c812(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47668,20 +47733,9 @@ function __c811(j: number): any {
       return S.suspend(() =>
         S.Struct({
           automation_id: S.Number.pipe(T.Label()),
-          automation: __S(25952, __c811, 0),
+          automation: __S(25984, __c812, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/automations/{automation_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAutomationRequest" });
-  }
-}
-function __c812(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          brand_id: S.Number.pipe(T.Label()),
-          brand: S.optional(__S(23648, __c739, 0)),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/v2/brands/{brand_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateBrandRequest" });
   }
 }
 function __c813(j: number): any {
@@ -47690,16 +47744,9 @@ function __c813(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brand_id: S.Number.pipe(T.Label()),
-          brand_logo__uploaded_data_: S.String.pipe(T.Body("brand[logo][uploaded_data]")),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/v2/brands/{brand_id}/logo",
-            code: 200,
-            contentType: "multipart",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateBrandLogoRequest" });
+          brand: S.optional(__S(23648, __c739, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v2/brands/{brand_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateBrandRequest" });
   }
 }
 function __c814(j: number): any {
@@ -47766,6 +47813,24 @@ function __c818(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          brand_id: S.Number.pipe(T.Label()),
+          brand_logo__uploaded_data_: S.String.pipe(T.Body("brand[logo][uploaded_data]")),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v2/brands/{brand_id}/logo",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBrandLogoRequest" });
+  }
+}
+function __c819(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           oauth_client_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v2/oauth/clients/{oauth_client_id}", code: 200 }),
@@ -47773,7 +47838,7 @@ function __c818(j: number): any {
       ).annotate({ identifier: "UpdateClientRequest" });
   }
 }
-function __c819(j: number): any {
+function __c820(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47793,19 +47858,19 @@ function __c819(j: number): any {
         S.Struct({
           admin_center: S.optional(__S(9120, __c285, 0)),
           agent_home_pinned_views: S.optional(S.NullOr(__S(15968, __c499, 0))),
-          lotus: S.optional(__S(26208, __c819, 0)),
+          lotus: S.optional(__S(26240, __c820, 0)),
           shared_views_order: S.optional(S.NullOr(__S(15968, __c499, 0))),
         }),
       ).annotate({ identifier: "UpdateCurrentUserSettingsRequestSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(26209, __c819, 1),
+          settings: __S(26241, __c820, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/users/me/settings", code: 200 })),
       ).annotate({ identifier: "UpdateCurrentUserSettingsRequest" });
   }
 }
-function __c820(j: number): any {
+function __c821(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47822,14 +47887,14 @@ function __c820(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
-          custom_object: S.optional(__S(26240, __c820, 0)),
+          custom_object: S.optional(__S(26272, __c821, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/api/v2/custom_objects/{custom_object_key}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateCustomObjectRequest" });
   }
 }
-function __c821(j: number): any {
+function __c822(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47841,12 +47906,12 @@ function __c821(j: number): any {
         }),
       ).annotate({ identifier: "CustomObjectFieldOptionInput" });
     case 1:
-      return S.Array(__S(26272, __c821, 0));
+      return S.Array(__S(26304, __c822, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.Boolean),
-          custom_field_options: S.optional(S.NullOr(__S(26273, __c821, 1))),
+          custom_field_options: S.optional(S.NullOr(__S(26305, __c822, 1))),
           description: S.optional(S.String),
           permissions: S.optional(S.NullOr(__S(25506, __c797, 2))),
           position: S.optional(S.Number),
@@ -47865,7 +47930,7 @@ function __c821(j: number): any {
         S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
           custom_object_field_key_or_id: S.String.pipe(T.Label()),
-          custom_object_field: S.optional(__S(26274, __c821, 2)),
+          custom_object_field: S.optional(__S(26306, __c822, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -47876,7 +47941,7 @@ function __c821(j: number): any {
       ).annotate({ identifier: "UpdateCustomObjectFieldRequest" });
   }
 }
-function __c822(j: number): any {
+function __c823(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47894,7 +47959,7 @@ function __c822(j: number): any {
       ).annotate({ identifier: "UpdateCustomObjectRecordRequest" });
   }
 }
-function __c823(j: number): any {
+function __c824(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47910,7 +47975,7 @@ function __c823(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           record_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          custom_object_record_attachment: __S(26336, __c823, 0),
+          custom_object_record_attachment: __S(26368, __c824, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -47921,7 +47986,7 @@ function __c823(j: number): any {
       ).annotate({ identifier: "UpdateCustomObjectRecordAttachmentRequest" });
   }
 }
-function __c824(j: number): any {
+function __c825(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47929,7 +47994,7 @@ function __c824(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(29056, __c908, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(29088, __c909, 0).pipe(T.Query())),
           custom_object_record: S.optional(__S(26144, __c817, 0)),
         }).pipe(
           T.Http({
@@ -47941,7 +48006,7 @@ function __c824(j: number): any {
       ).annotate({ identifier: "UpdateCustomObjectRecordByUniqueIdentifierRequest" });
   }
 }
-function __c825(j: number): any {
+function __c826(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47949,7 +48014,7 @@ function __c825(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(29056, __c908, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(29088, __c909, 0).pipe(T.Query())),
           custom_object_record: S.optional(__S(26144, __c817, 0)),
         }).pipe(
           T.Http({
@@ -47961,7 +48026,7 @@ function __c825(j: number): any {
       ).annotate({ identifier: "UpdateCustomObjectRecordByUniqueIdentifierViaPutRequest" });
   }
 }
-function __c826(j: number): any {
+function __c827(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -47975,32 +48040,9 @@ function __c826(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom_role_id: S.Number.pipe(T.Label()),
-          custom_role: __S(26432, __c826, 0),
+          custom_role: __S(26464, __c827, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/custom_roles/{custom_role_id}", code: 200 })),
       ).annotate({ identifier: "UpdateCustomRoleByIdRequest" });
-  }
-}
-function __c827(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.optional(S.Boolean),
-          agent_label: S.optional(S.String),
-          description: S.optional(S.String),
-          end_user_description: S.optional(S.String),
-          end_user_label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomStatusUpdateInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          custom_status_id: S.Number.pipe(T.Label()),
-          custom_status: S.optional(__S(26464, __c827, 0)),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/api/v2/custom_statuses/{custom_status_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateCustomStatusRequest" });
   }
 }
 function __c828(j: number): any {
@@ -48057,6 +48099,29 @@ function __c831(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          active: S.optional(S.Boolean),
+          agent_label: S.optional(S.String),
+          description: S.optional(S.String),
+          end_user_description: S.optional(S.String),
+          end_user_label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomStatusUpdateInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          custom_status_id: S.Number.pipe(T.Label()),
+          custom_status: S.optional(__S(26592, __c831, 0)),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/api/v2/custom_statuses/{custom_status_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateCustomStatusRequest" });
+  }
+}
+function __c832(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           description: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -48065,12 +48130,12 @@ function __c831(j: number): any {
       return S.suspend(() =>
         S.Struct({
           task_list_id: S.String.pipe(T.Label()),
-          task_list: S.optional(__S(26592, __c831, 0)),
+          task_list: S.optional(__S(26624, __c832, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/task_lists/{task_list_id}", code: 200 })),
       ).annotate({ identifier: "UpdateCustomTaskListRequest" });
   }
 }
-function __c832(j: number): any {
+function __c833(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48087,7 +48152,7 @@ function __c832(j: number): any {
       ).annotate({ identifier: "UpdateDeletionScheduleRequest" });
   }
 }
-function __c833(j: number): any {
+function __c834(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48099,7 +48164,7 @@ function __c833(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dynamic_content_item_id: S.Number.pipe(T.Label()),
-          item: __S(26656, __c833, 0),
+          item: __S(26688, __c834, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48110,7 +48175,7 @@ function __c833(j: number): any {
       ).annotate({ identifier: "UpdateDynamicContentItemRequest" });
   }
 }
-function __c834(j: number): any {
+function __c835(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48128,7 +48193,7 @@ function __c834(j: number): any {
       ).annotate({ identifier: "UpdateDynamicContentVariantRequest" });
   }
 }
-function __c835(j: number): any {
+function __c836(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48144,7 +48209,7 @@ function __c835(j: number): any {
         S.Struct({
           email_notification_template_id: S.String.pipe(T.Label()),
           reassign_brands: S.optional(S.Boolean.pipe(T.Query())),
-          email_notification_template: __S(26720, __c835, 0),
+          email_notification_template: __S(26752, __c836, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48155,7 +48220,7 @@ function __c835(j: number): any {
       ).annotate({ identifier: "UpdateEmailNotificationTemplateRequest" });
   }
 }
-function __c836(j: number): any {
+function __c837(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48169,19 +48234,19 @@ function __c836(j: number): any {
       return S.suspend(() =>
         S.Struct({
           group_id: S.Number.pipe(T.Label()),
-          group: __S(26752, __c836, 0),
+          group: __S(26784, __c837, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/groups/{group_id}", code: 200 })),
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c837(j: number): any {
+function __c838(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
           filter: S.optional(S.Unknown),
-          policy_metrics: S.optional(S.NullOr(__S(29824, __c932, 0))),
+          policy_metrics: S.optional(S.NullOr(__S(29856, __c933, 0))),
           position: S.optional(S.NullOr(S.Number)),
           title: S.optional(S.NullOr(S.String)),
         }),
@@ -48190,7 +48255,7 @@ function __c837(j: number): any {
       return S.suspend(() =>
         S.Struct({
           group_sla_policy_id: S.String.pipe(T.Label()),
-          group_sla_policy: __S(26784, __c837, 0),
+          group_sla_policy: __S(26816, __c838, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48201,7 +48266,7 @@ function __c837(j: number): any {
       ).annotate({ identifier: "UpdateGroupSLAPolicyRequest" });
   }
 }
-function __c838(j: number): any {
+function __c839(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48229,7 +48294,7 @@ function __c838(j: number): any {
       return S.suspend(() =>
         S.Struct({
           asset_id: S.String.pipe(T.Label()),
-          asset: __S(26816, __c838, 0),
+          asset: __S(26848, __c839, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -48240,7 +48305,7 @@ function __c838(j: number): any {
       ).annotate({ identifier: "UpdateItamAssetRequest" });
   }
 }
-function __c839(j: number): any {
+function __c840(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48255,7 +48320,7 @@ function __c839(j: number): any {
       return S.suspend(() =>
         S.Struct({
           asset_type_id: S.String.pipe(T.Label()),
-          asset_type: S.optional(__S(26848, __c839, 0)),
+          asset_type: S.optional(__S(26880, __c840, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -48264,20 +48329,6 @@ function __c839(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateItamAssetTypeRequest" });
-  }
-}
-function __c840(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number.pipe(T.Label()),
-          asset_type_ids: S.optional(S.Unknown),
-          field: S.optional(__S(25540, __c798, 4)),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/api/v2/it_asset_management/fields/{id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateItamFieldRequest" });
   }
 }
 function __c841(j: number): any {
@@ -48484,6 +48535,20 @@ function __c844(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.Number.pipe(T.Label()),
+          asset_type_ids: S.optional(S.Unknown),
+          field: S.optional(__S(25540, __c798, 4)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/api/v2/it_asset_management/fields/{id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateItamFieldRequest" });
+  }
+}
+function __c845(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           external_id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
         }),
@@ -48492,7 +48557,7 @@ function __c844(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location_id: S.String.pipe(T.Label()),
-          location: S.optional(__S(27008, __c844, 0)),
+          location: S.optional(__S(27040, __c845, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -48503,7 +48568,7 @@ function __c844(j: number): any {
       ).annotate({ identifier: "UpdateItamLocationRequest" });
   }
 }
-function __c845(j: number): any {
+function __c846(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48517,7 +48582,7 @@ function __c845(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status_id: S.String.pipe(T.Label()),
-          status: S.optional(__S(27040, __c845, 0)),
+          status: S.optional(__S(27072, __c846, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -48528,18 +48593,18 @@ function __c845(j: number): any {
       ).annotate({ identifier: "UpdateItamStatusRequest" });
   }
 }
-function __c846(j: number): any {
+function __c847(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           macro_id: S.Number.pipe(T.Label()),
-          macro: S.optional(__S(30466, __c952, 2)),
+          macro: S.optional(__S(30498, __c953, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/macros/{macro_id}", code: 200 })),
       ).annotate({ identifier: "UpdateMacroRequest" });
   }
 }
-function __c847(j: number): any {
+function __c848(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48550,16 +48615,16 @@ function __c847(j: number): any {
         }),
       ).annotate({ identifier: "AutomationBulkUpdateItem" });
     case 1:
-      return S.Array(__S(27104, __c847, 0));
+      return S.Array(__S(27136, __c848, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          automations: __S(27105, __c847, 1),
+          automations: __S(27137, __c848, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/automations/update_many", code: 200 })),
       ).annotate({ identifier: "UpdateManyAutomationsRequest" });
   }
 }
-function __c848(j: number): any {
+function __c849(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48571,12 +48636,12 @@ function __c848(j: number): any {
         }),
       ).annotate({ identifier: "DynamicContentVariantBulkUpdateItem" });
     case 1:
-      return S.Array(__S(27136, __c848, 0));
+      return S.Array(__S(27168, __c849, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dynamic_content_item_id: S.Number.pipe(T.Label()),
-          variants: __S(27137, __c848, 1),
+          variants: __S(27169, __c849, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48587,17 +48652,17 @@ function __c848(j: number): any {
       ).annotate({ identifier: "UpdateManyDynamicContentVariantsRequest" });
   }
 }
-function __c849(j: number): any {
+function __c850(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          macros: S.optional(__S(27201, __c850, 1)),
+          macros: S.optional(__S(27233, __c851, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/macros/update_many", code: 200 })),
       ).annotate({ identifier: "UpdateManyMacrosRequest" });
   }
 }
-function __c850(j: number): any {
+function __c851(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48608,16 +48673,16 @@ function __c850(j: number): any {
         }),
       ).annotate({ identifier: "UpdateManyMacrosRequestMacrosItem" });
     case 1:
-      return S.Array(__S(27200, __c850, 0));
+      return S.Array(__S(27232, __c851, 0));
   }
 }
-function __c851(j: number): any {
+function __c852(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
-          triggers: S.optional(__S(27201, __c850, 1)),
+          triggers: S.optional(__S(27233, __c851, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48628,7 +48693,7 @@ function __c851(j: number): any {
       ).annotate({ identifier: "UpdateManyObjectTriggersRequest" });
   }
 }
-function __c852(j: number): any {
+function __c853(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48640,7 +48705,7 @@ function __c852(j: number): any {
       ).annotate({ identifier: "UpdateManyOrganizationsRequest" });
   }
 }
-function __c853(j: number): any {
+function __c854(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48652,26 +48717,13 @@ function __c853(j: number): any {
         }),
       ).annotate({ identifier: "TriggerBulkUpdateItem" });
     case 1:
-      return S.Array(__S(27296, __c853, 0));
+      return S.Array(__S(27328, __c854, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          triggers: S.optional(__S(27297, __c853, 1)),
+          triggers: S.optional(__S(27329, __c854, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/triggers/update_many", code: 200 })),
       ).annotate({ identifier: "UpdateManyTriggersRequest" });
-  }
-}
-function __c854(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ids: S.optional(S.String.pipe(T.Query())),
-          external_ids: S.optional(S.String.pipe(T.Query())),
-          brand_id: S.optional(S.Number.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/v2/users/update_many", code: 200 })),
-      ).annotate({ identifier: "UpdateManyUsersRequest" });
   }
 }
 function __c855(j: number): any {
@@ -48733,11 +48785,24 @@ function __c858(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          ids: S.optional(S.String.pipe(T.Query())),
+          external_ids: S.optional(S.String.pipe(T.Query())),
+          brand_id: S.optional(S.Number.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v2/users/update_many", code: 200 })),
+      ).annotate({ identifier: "UpdateManyUsersRequest" });
+  }
+}
+function __c859(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "PUT", uri: "/api/v2/views/update_many", code: 200 })),
       ).annotate({ identifier: "UpdateManyViewsRequest" });
   }
 }
-function __c859(j: number): any {
+function __c860(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48756,7 +48821,7 @@ function __c859(j: number): any {
         S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
           trigger_id: S.Number.pipe(T.Label()),
-          trigger: S.optional(__S(27488, __c859, 0)),
+          trigger: S.optional(__S(27520, __c860, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48767,7 +48832,7 @@ function __c859(j: number): any {
       ).annotate({ identifier: "UpdateObjectTriggerRequest" });
   }
 }
-function __c860(j: number): any {
+function __c861(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48789,14 +48854,14 @@ function __c860(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_id: S.Number.pipe(T.Label()),
-          organization: S.optional(S.NullOr(__S(27520, __c860, 0))),
+          organization: S.optional(S.NullOr(__S(27552, __c861, 0))),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v2/organizations/{organization_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c861(j: number): any {
+function __c862(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48808,18 +48873,18 @@ function __c861(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationFieldOptionUpdateInput" });
     case 1:
-      return S.Array(__S(27552, __c861, 0));
+      return S.Array(__S(27584, __c862, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          custom_field_options: S.optional(S.NullOr(__S(27553, __c861, 1))),
+          custom_field_options: S.optional(S.NullOr(__S(27585, __c862, 1))),
           description: S.optional(S.NullOr(S.String)),
           position: S.optional(S.Number),
           raw_description: S.optional(S.NullOr(S.String)),
           raw_title: S.optional(S.NullOr(S.String)),
           regexp_for_validation: S.optional(S.NullOr(S.String)),
-          relationship_filter: S.optional(S.NullOr(__S(31042, __c970, 2))),
+          relationship_filter: S.optional(S.NullOr(__S(31074, __c971, 2))),
           tag: S.optional(S.NullOr(S.String)),
           title: S.optional(S.String),
         }),
@@ -48828,7 +48893,7 @@ function __c861(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_field_id: S.String.pipe(T.Label()),
-          organization_field: S.optional(__S(27554, __c861, 2)),
+          organization_field: S.optional(__S(27586, __c862, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -48839,7 +48904,7 @@ function __c861(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationFieldRequest" });
   }
 }
-function __c862(j: number): any {
+function __c863(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48852,7 +48917,7 @@ function __c862(j: number): any {
         S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          policy: S.optional(__S(27584, __c862, 0)),
+          policy: S.optional(__S(27616, __c863, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -48863,7 +48928,7 @@ function __c862(j: number): any {
       ).annotate({ identifier: "UpdatePermissionPolicyRequest" });
   }
 }
-function __c863(j: number): any {
+function __c864(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48875,19 +48940,19 @@ function __c863(j: number): any {
           primary_groups_id: S.optional(S.NullOr(__S(15968, __c499, 0))),
           priority: S.optional(S.NullOr(S.Number)),
           secondary_groups_id: S.optional(S.NullOr(__S(15968, __c499, 0))),
-          subqueues: S.optional(S.NullOr(__S(31680, __c990, 0))),
+          subqueues: S.optional(S.NullOr(__S(31712, __c991, 0))),
         }),
       ).annotate({ identifier: "QueueUpdateInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           queue_id: S.String.pipe(T.Label()),
-          queue: __S(27616, __c863, 0),
+          queue: __S(27648, __c864, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/queues/{queue_id}", code: 200 })),
       ).annotate({ identifier: "UpdateQueueRequest" });
   }
 }
-function __c864(j: number): any {
+function __c865(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48907,12 +48972,12 @@ function __c864(j: number): any {
       return S.suspend(() =>
         S.Struct({
           request_id: S.Number.pipe(T.Label()),
-          request: S.optional(__S(27648, __c864, 0)),
+          request: S.optional(__S(27680, __c865, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/requests/{request_id}", code: 200 })),
       ).annotate({ identifier: "UpdateRequestRequest" });
   }
 }
-function __c865(j: number): any {
+function __c866(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48929,7 +48994,7 @@ function __c865(j: number): any {
       ).annotate({ identifier: "UpdateResourceCollectionRequest" });
   }
 }
-function __c866(j: number): any {
+function __c867(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48941,29 +49006,6 @@ function __c866(j: number): any {
           type: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/saved_searches/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateSavedSearchRequest" });
-  }
-}
-function __c867(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SharingAgreementUpdateInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sharing_agreement_id: S.Number.pipe(T.Label()),
-          sharing_agreement: __S(27744, __c867, 0),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/v2/sharing_agreements/{sharing_agreement_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateSharingAgreementRequest" });
   }
 }
 function __c868(j: number): any {
@@ -49022,10 +49064,33 @@ function __c871(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SharingAgreementUpdateInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sharing_agreement_id: S.Number.pipe(T.Label()),
+          sharing_agreement: __S(27872, __c871, 0),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v2/sharing_agreements/{sharing_agreement_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateSharingAgreementRequest" });
+  }
+}
+function __c872(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           description: S.optional(S.NullOr(S.String)),
           filter: S.optional(S.Unknown),
           metric_settings: S.optional(S.Unknown),
-          policy_metrics: S.optional(S.NullOr(__S(29729, __c929, 1))),
+          policy_metrics: S.optional(S.NullOr(__S(29761, __c930, 1))),
           policy_triggers: S.optional(S.NullOr(__S(1153, __c36, 1))),
           position: S.optional(S.NullOr(S.Number)),
           title: S.optional(S.NullOr(S.String)),
@@ -49035,12 +49100,12 @@ function __c871(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sla_policy_id: S.Number.pipe(T.Label()),
-          sla_policy: __S(27872, __c871, 0),
+          sla_policy: __S(27904, __c872, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/slas/policies/{sla_policy_id}", code: 200 })),
       ).annotate({ identifier: "UpdateSLAPolicyRequest" });
   }
 }
-function __c872(j: number): any {
+function __c873(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49054,7 +49119,7 @@ function __c872(j: number): any {
       return S.suspend(() =>
         S.Struct({
           support_address_id: S.Number.pipe(T.Label()),
-          recipient_address: __S(27904, __c872, 0),
+          recipient_address: __S(27936, __c873, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -49065,7 +49130,7 @@ function __c872(j: number): any {
       ).annotate({ identifier: "UpdateSupportAddressRequest" });
   }
 }
-function __c873(j: number): any {
+function __c874(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49075,7 +49140,7 @@ function __c873(j: number): any {
       ).annotate({ identifier: "UpdateTargetRequest" });
   }
 }
-function __c874(j: number): any {
+function __c875(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49090,7 +49155,7 @@ function __c874(j: number): any {
         S.Struct({
           task_list_id: S.String.pipe(T.Label()),
           task_item_id: S.String.pipe(T.Label()),
-          task_item: S.optional(__S(27968, __c874, 0)),
+          task_item: S.optional(__S(28000, __c875, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -49101,7 +49166,7 @@ function __c874(j: number): any {
       ).annotate({ identifier: "UpdateTaskItemRequest" });
   }
 }
-function __c875(j: number): any {
+function __c876(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -49112,14 +49177,14 @@ function __c875(j: number): any {
           is_active: S.optional(S.Boolean),
           is_required: S.optional(S.Boolean),
           name: S.optional(S.String),
-          tasks: S.optional(__S(28000, __c875, 0)),
+          tasks: S.optional(__S(28032, __c876, 0)),
         }),
       ).annotate({ identifier: "UpdateTaskListTemplateRequestTaskListTemplate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           task_list_template_id: S.String.pipe(T.Label()),
-          task_list_template: __S(28001, __c875, 1),
+          task_list_template: __S(28033, __c876, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -49130,7 +49195,7 @@ function __c875(j: number): any {
       ).annotate({ identifier: "UpdateTaskListTemplateRequest" });
   }
 }
-function __c876(j: number): any {
+function __c877(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49151,13 +49216,13 @@ function __c876(j: number): any {
         }),
       ).annotate({ identifier: "AuditObjectEventsItem" });
     case 2:
-      return S.Array(__S(28033, __c876, 1));
+      return S.Array(__S(28065, __c877, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           author_id: S.optional(S.Number),
           created_at: S.optional(S.String),
-          events: S.optional(__S(28034, __c876, 2)),
+          events: S.optional(__S(28066, __c877, 2)),
           id: S.optional(S.Number),
           metadata: S.optional(S.Unknown),
           ticket_id: S.optional(S.Number),
@@ -49167,13 +49232,13 @@ function __c876(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          audit: S.optional(__S(28035, __c876, 3)),
+          audit: S.optional(__S(28067, __c877, 3)),
           ticket: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "TicketUpdateResponseOutput" });
   }
 }
-function __c877(j: number): any {
+function __c878(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49186,14 +49251,14 @@ function __c877(j: number): any {
         }),
       ).annotate({ identifier: "TicketFieldOptionUpdateInput" });
     case 1:
-      return S.Array(__S(28064, __c877, 0));
+      return S.Array(__S(28096, __c878, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.Boolean),
           agent_description: S.optional(S.String),
           collapsed_for_agents: S.optional(S.Boolean),
-          custom_field_options: S.optional(__S(28065, __c877, 1)),
+          custom_field_options: S.optional(__S(28097, __c878, 1)),
           description: S.optional(S.String),
           editable_in_portal: S.optional(S.Boolean),
           position: S.optional(S.Number),
@@ -49216,14 +49281,14 @@ function __c877(j: number): any {
         S.Struct({
           ticket_field_id: S.Number.pipe(T.Label()),
           creator: S.optional(S.Boolean.pipe(T.Query())),
-          ticket_field: __S(28066, __c877, 2),
+          ticket_field: __S(28098, __c878, 2),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v2/ticket_fields/{ticket_field_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateTicketFieldRequest" });
   }
 }
-function __c878(j: number): any {
+function __c879(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49247,12 +49312,12 @@ function __c878(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ticket_form_id: S.Number.pipe(T.Label()),
-          ticket_form: __S(28096, __c878, 0),
+          ticket_form: __S(28128, __c879, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/ticket_forms/{ticket_form_id}", code: 200 })),
       ).annotate({ identifier: "UpdateTicketFormRequest" });
   }
 }
-function __c879(j: number): any {
+function __c880(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49266,7 +49331,7 @@ function __c879(j: number): any {
         S.Struct({
           ticket_form_id: S.Number.pipe(T.Label()),
           ticket_form_status_id: S.String.pipe(T.Label()),
-          ticket_form_status: __S(28128, __c879, 0),
+          ticket_form_status: __S(28160, __c880, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -49275,33 +49340,6 @@ function __c879(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateTicketFormStatusByIdRequest" });
-  }
-}
-function __c880(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _destroy: S.optional(S.String),
-          custom_status_id: S.optional(S.Number),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TicketFormStatusesUpdateParams" });
-    case 1:
-      return S.Array(__S(28160, __c880, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ticket_form_id: S.Number.pipe(T.Label()),
-          ticket_form_status: __S(28161, __c880, 1),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/v2/ticket_forms/{ticket_form_id}/ticket_form_statuses",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTicketFormStatusesRequest" });
   }
 }
 function __c881(j: number): any {
@@ -49362,6 +49400,33 @@ function __c885(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          _destroy: S.optional(S.String),
+          custom_status_id: S.optional(S.Number),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TicketFormStatusesUpdateParams" });
+    case 1:
+      return S.Array(__S(28320, __c885, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ticket_form_id: S.Number.pipe(T.Label()),
+          ticket_form_status: __S(28321, __c885, 1),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v2/ticket_forms/{ticket_form_id}/ticket_form_statuses",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTicketFormStatusesRequest" });
+  }
+}
+function __c886(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           actions: S.optional(__S(289, __c9, 1)),
           active: S.optional(S.Boolean),
           all: S.optional(__S(291, __c9, 3)),
@@ -49381,12 +49446,12 @@ function __c885(j: number): any {
       return S.suspend(() =>
         S.Struct({
           trigger_id: S.Number.pipe(T.Label()),
-          trigger: S.optional(__S(28320, __c885, 0)),
+          trigger: S.optional(__S(28352, __c886, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/triggers/{trigger_id}", code: 200 })),
       ).annotate({ identifier: "UpdateTriggerRequest" });
   }
 }
-function __c886(j: number): any {
+function __c887(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49403,7 +49468,7 @@ function __c886(j: number): any {
       ).annotate({ identifier: "UpdateTriggerCategoryRequest" });
   }
 }
-function __c887(j: number): any {
+function __c888(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49418,7 +49483,7 @@ function __c887(j: number): any {
         }),
       ).annotate({ identifier: "UserIdentityInput" });
     case 1:
-      return S.Array(__S(28384, __c887, 0));
+      return S.Array(__S(28416, __c888, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -49432,7 +49497,7 @@ function __c887(j: number): any {
             email: S.optional(S.String),
             external_id: S.optional(S.NullOr(S.String)),
             group_id: S.optional(S.NullOr(S.Number)),
-            identities: S.optional(__S(28385, __c887, 1)),
+            identities: S.optional(__S(28417, __c888, 1)),
             language: S.optional(S.NullOr(S.String)),
             locale: S.optional(S.NullOr(S.String)),
             locale_id: S.optional(S.NullOr(S.Number)),
@@ -49464,12 +49529,12 @@ function __c887(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_id: S.Number.pipe(T.Label()),
-          user: __S(28386, __c887, 2),
+          user: __S(28418, __c888, 2),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/users/{user_id}", code: 200 })),
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c888(j: number): any {
+function __c889(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49481,12 +49546,12 @@ function __c888(j: number): any {
         }),
       ).annotate({ identifier: "UserFieldOptionUpdateInput" });
     case 1:
-      return S.Array(__S(28416, __c888, 0));
+      return S.Array(__S(28448, __c889, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          custom_field_options: S.optional(S.NullOr(__S(28417, __c888, 1))),
+          custom_field_options: S.optional(S.NullOr(__S(28449, __c889, 1))),
           description: S.optional(S.NullOr(S.String)),
           permissions: S.optional(S.NullOr(__S(2850, __c89, 2))),
           position: S.optional(S.Number),
@@ -49502,12 +49567,12 @@ function __c888(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_field_id: S.String.pipe(T.Label()),
-          user_field: __S(28418, __c888, 2),
+          user_field: __S(28450, __c889, 2),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/user_fields/{user_field_id}", code: 200 })),
       ).annotate({ identifier: "UpdateUserFieldRequest" });
   }
 }
-function __c889(j: number): any {
+function __c890(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49525,7 +49590,7 @@ function __c889(j: number): any {
         S.Struct({
           user_id: S.Number.pipe(T.Label()),
           user_identity_id: S.Number.pipe(T.Label()),
-          identity: S.optional(S.NullOr(__S(28448, __c889, 0))),
+          identity: S.optional(S.NullOr(__S(28480, __c890, 0))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -49536,7 +49601,7 @@ function __c889(j: number): any {
       ).annotate({ identifier: "UpdateUserIdentityRequest" });
   }
 }
-function __c890(j: number): any {
+function __c891(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49550,12 +49615,12 @@ function __c890(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_id: S.Number.pipe(T.Label()),
-          suspension: __S(28480, __c890, 0),
+          suspension: __S(28512, __c891, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/users/{user_id}/suspension", code: 200 })),
       ).annotate({ identifier: "UpdateUserSuspensionRequest" });
   }
 }
-function __c891(j: number): any {
+function __c892(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49574,12 +49639,12 @@ function __c891(j: number): any {
       return S.suspend(() =>
         S.Struct({
           view_id: S.String.pipe(T.Label()),
-          view: __S(28512, __c891, 0),
+          view: __S(28544, __c892, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v2/views/{view_id}", code: 200 })),
       ).annotate({ identifier: "UpdateViewRequest" });
   }
 }
-function __c892(j: number): any {
+function __c893(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49590,7 +49655,7 @@ function __c892(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceRequest" });
   }
 }
-function __c893(j: number): any {
+function __c894(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49609,29 +49674,9 @@ function __c893(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          upload: S.optional(__S(28577, __c893, 1)),
+          upload: S.optional(__S(28609, __c894, 1)),
         }),
       ).annotate({ identifier: "AttachmentUploadResponse" });
-  }
-}
-function __c894(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          custom_object_key: S.String.pipe(T.Label()),
-          external_id: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(29056, __c908, 0).pipe(T.Query())),
-          custom_object_record: S.optional(__S(26144, __c817, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/v2/custom_objects/{custom_object_key}/records",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpsertCustomObjectRecordByExternalIdOrNameRequest" });
   }
 }
 function __c895(j: number): any {
@@ -49720,6 +49765,26 @@ function __c900(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          custom_object_key: S.String.pipe(T.Label()),
+          external_id: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          unique_field_value: S.optional(__S(29088, __c909, 0).pipe(T.Query())),
+          custom_object_record: S.optional(__S(26144, __c817, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/v2/custom_objects/{custom_object_key}/records",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpsertCustomObjectRecordByExternalIdOrNameRequest" });
+  }
+}
+function __c901(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           brand_id: S.Number.pipe(T.Label()),
           migration_id: S.String.pipe(T.Label()),
         }).pipe(
@@ -49732,7 +49797,7 @@ function __c900(j: number): any {
       ).annotate({ identifier: "ValidateBrandUserMigrationRequest" });
   }
 }
-function __c901(j: number): any {
+function __c902(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49742,7 +49807,7 @@ function __c901(j: number): any {
       ).annotate({ identifier: "ValidateTokenRequest" });
   }
 }
-function __c902(j: number): any {
+function __c903(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49760,17 +49825,17 @@ function __c902(j: number): any {
         }),
       ).annotate({ identifier: "TriggerValidationResponseErrorsItem" });
     case 2:
-      return S.Array(__S(28865, __c902, 1));
+      return S.Array(__S(28897, __c903, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(28866, __c902, 2)),
+          errors: S.optional(__S(28898, __c903, 2)),
           valid: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TriggerValidationResponse" });
   }
 }
-function __c903(j: number): any {
+function __c904(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49786,7 +49851,7 @@ function __c903(j: number): any {
       ).annotate({ identifier: "VerifySubdomainAvailabilityResponse" });
   }
 }
-function __c904(j: number): any {
+function __c905(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49803,7 +49868,7 @@ function __c904(j: number): any {
       ).annotate({ identifier: "VerifySupportAddressForwardingRequest" });
   }
 }
-function __c905(j: number): any {
+function __c906(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49820,7 +49885,7 @@ function __c905(j: number): any {
       ).annotate({ identifier: "VerifyUserIdentityRequest" });
   }
 }
-function __c906(j: number): any {
+function __c907(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49839,8 +49904,8 @@ function __c906(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approval_workflow_instance_id: S.optional(S.NullOr(S.String)),
-          assignee_group: S.optional(S.NullOr(__S(31648, __c989, 0))),
-          assignee_user: S.optional(S.NullOr(__S(31648, __c989, 0))),
+          assignee_group: S.optional(S.NullOr(__S(31680, __c990, 0))),
+          assignee_user: S.optional(S.NullOr(__S(31680, __c990, 0))),
           created_at: S.optional(S.String),
           created_by_user: S.optional(__S(3744, __c117, 0)),
           decided_at: S.optional(S.NullOr(S.String)),
@@ -49855,16 +49920,16 @@ function __c906(j: number): any {
         }),
       ).annotate({ identifier: "ApprovalWorkflowInstanceWithdrawResponseApprovalRequestsItem" });
     case 2:
-      return S.Array(__S(28993, __c906, 1));
+      return S.Array(__S(29025, __c907, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          approval_requests: S.optional(__S(28994, __c906, 2)),
+          approval_requests: S.optional(__S(29026, __c907, 2)),
         }),
       ).annotate({ identifier: "ApprovalWorkflowInstanceWithdrawResponse" });
   }
 }
-function __c907(j: number): any {
+function __c908(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49873,7 +49938,7 @@ function __c907(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(29056, __c908, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(29088, __c909, 0).pipe(T.Query("filter[dynamic_values]")),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),
@@ -49885,19 +49950,19 @@ function __c907(j: number): any {
       ).annotate({ identifier: "AutocompleteOrganizationsRequest" });
   }
 }
-function __c908(j: number): any {
+function __c909(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c909(j: number): any {
+function __c910(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29185, __c912, 1));
+      return S.Array(__S(29217, __c913, 1));
   }
 }
-function __c910(j: number): any {
+function __c911(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49916,22 +49981,22 @@ function __c910(j: number): any {
       ).annotate({ identifier: "OrganizationsResponseMeta" });
   }
 }
-function __c911(j: number): any {
+function __c912(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          links: S.optional(__S(29120, __c910, 0)),
-          meta: S.optional(__S(29121, __c910, 1)),
+          links: S.optional(__S(29152, __c911, 0)),
+          meta: S.optional(__S(29153, __c911, 1)),
           next_page: S.optional(S.NullOr(S.String)),
-          organizations: __S(29088, __c909, 0),
+          organizations: __S(29120, __c910, 0),
           previous_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "OrganizationsResponse" });
   }
 }
-function __c912(j: number): any {
+function __c913(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -49947,7 +50012,7 @@ function __c912(j: number): any {
           id: S.optional(S.Number),
           name: S.String,
           notes: S.optional(S.NullOr(S.String)),
-          organization_fields: S.optional(S.NullOr(__S(29184, __c912, 0))),
+          organization_fields: S.optional(S.NullOr(__S(29216, __c913, 0))),
           shared_comments: S.optional(S.Boolean),
           shared_tickets: S.optional(S.Boolean),
           tags: S.optional(__S(6112, __c191, 0)),
@@ -49958,13 +50023,13 @@ function __c912(j: number): any {
       ).annotate({ identifier: "OrganizationObject" });
   }
 }
-function __c913(j: number): any {
+function __c914(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dynamic_content_item_id: S.Number.pipe(T.Label()),
-          variant: __S(29280, __c915, 0),
+          variant: __S(29312, __c916, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -49975,7 +50040,7 @@ function __c913(j: number): any {
       ).annotate({ identifier: "CreateDynamicContentVariantRequest" });
   }
 }
-function __c914(j: number): any {
+function __c915(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49985,7 +50050,7 @@ function __c914(j: number): any {
       ).annotate({ identifier: "DynamicContentVariantResponse" });
   }
 }
-function __c915(j: number): any {
+function __c916(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49998,7 +50063,7 @@ function __c915(j: number): any {
       ).annotate({ identifier: "DynamicContentVariantInput" });
   }
 }
-function __c916(j: number): any {
+function __c917(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50013,12 +50078,12 @@ function __c916(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reassign_brands: S.optional(S.Boolean.pipe(T.Query())),
-          email_notification_template: __S(29312, __c916, 0),
+          email_notification_template: __S(29344, __c917, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/email_notification_templates", code: 200 })),
       ).annotate({ identifier: "CreateEmailNotificationTemplateRequest" });
   }
 }
-function __c917(j: number): any {
+function __c918(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50038,17 +50103,17 @@ function __c917(j: number): any {
       ).annotate({ identifier: "EmailNotificationTemplateObject" });
   }
 }
-function __c918(j: number): any {
+function __c919(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email_notification_template: S.optional(__S(29344, __c917, 0)),
+          email_notification_template: S.optional(__S(29376, __c918, 0)),
         }),
       ).annotate({ identifier: "EmailNotificationTemplateResponse" });
   }
 }
-function __c919(j: number): any {
+function __c920(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50068,14 +50133,14 @@ function __c919(j: number): any {
           user_id: S.Number.pipe(T.Label()),
           type__: S.optional(__S(25440, __c795, 0).pipe(T.Query("type[]"))),
           brand_id: S.optional(S.Number.pipe(T.Query())),
-          identity: __S(29408, __c919, 0),
+          identity: __S(29440, __c920, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/end_users/{user_id}/identities", code: 200 }),
         ),
       ).annotate({ identifier: "CreateEndUserIdentityRequest" });
   }
 }
-function __c920(j: number): any {
+function __c921(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50100,17 +50165,17 @@ function __c920(j: number): any {
       ).annotate({ identifier: "UserIdentityObject" });
   }
 }
-function __c921(j: number): any {
+function __c922(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identity: S.optional(__S(29440, __c920, 0)),
+          identity: S.optional(__S(29472, __c921, 0)),
         }),
       ).annotate({ identifier: "UserIdentityResponse" });
   }
 }
-function __c922(j: number): any {
+function __c923(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50123,12 +50188,12 @@ function __c922(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          group: __S(29504, __c922, 0),
+          group: __S(29536, __c923, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/groups", code: 200 })),
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c923(j: number): any {
+function __c924(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50138,27 +50203,27 @@ function __c923(j: number): any {
       ).annotate({ identifier: "GroupResponse" });
   }
 }
-function __c924(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          group_membership: __S(29664, __c927, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v2/group_memberships", code: 200 })),
-      ).annotate({ identifier: "CreateGroupMembershipRequest" });
-  }
-}
 function __c925(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          group_membership: S.optional(__S(29632, __c926, 0)),
+          group_membership: __S(29696, __c928, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v2/group_memberships", code: 200 })),
+      ).annotate({ identifier: "CreateGroupMembershipRequest" });
+  }
+}
+function __c926(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          group_membership: S.optional(__S(29664, __c927, 0)),
         }),
       ).annotate({ identifier: "GroupMembershipResponse" });
   }
 }
-function __c926(j: number): any {
+function __c927(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50174,7 +50239,7 @@ function __c926(j: number): any {
       ).annotate({ identifier: "GroupMembershipObject" });
   }
 }
-function __c927(j: number): any {
+function __c928(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50186,7 +50251,7 @@ function __c927(j: number): any {
       ).annotate({ identifier: "CreateGroupMembershipRequestGroupMembership" });
   }
 }
-function __c928(j: number): any {
+function __c929(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50197,13 +50262,13 @@ function __c928(j: number): any {
         }),
       ).annotate({ identifier: "GroupSLAPolicyFilterConditionInput" });
     case 1:
-      return S.Array(__S(29696, __c928, 0));
+      return S.Array(__S(29728, __c929, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            all: S.optional(S.NullOr(__S(29697, __c928, 1))),
-            any: S.optional(S.NullOr(__S(29697, __c928, 1))),
+            all: S.optional(S.NullOr(__S(29729, __c929, 1))),
+            any: S.optional(S.NullOr(__S(29729, __c929, 1))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -50212,8 +50277,8 @@ function __c928(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          filter: __S(29698, __c928, 2),
-          policy_metrics: S.optional(S.NullOr(__S(29824, __c932, 0))),
+          filter: __S(29730, __c929, 2),
+          policy_metrics: S.optional(S.NullOr(__S(29856, __c933, 0))),
           position: S.optional(S.NullOr(S.Number)),
           title: S.String,
         }),
@@ -50221,12 +50286,12 @@ function __c928(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          group_sla_policy: __S(29699, __c928, 3),
+          group_sla_policy: __S(29731, __c929, 3),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/group_slas/policies", code: 200 })),
       ).annotate({ identifier: "CreateGroupSLAPolicyRequest" });
   }
 }
-function __c929(j: number): any {
+function __c930(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50239,10 +50304,10 @@ function __c929(j: number): any {
         }),
       ).annotate({ identifier: "GroupSLAPolicyMetricObject" });
     case 1:
-      return S.Array(__S(29728, __c929, 0));
+      return S.Array(__S(29760, __c930, 0));
   }
 }
-function __c930(j: number): any {
+function __c931(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -50251,16 +50316,16 @@ function __c930(j: number): any {
         S.Struct({
           field: S.optional(S.String),
           operator: S.optional(S.String),
-          value: S.optional(__S(29760, __c930, 0)),
+          value: S.optional(__S(29792, __c931, 0)),
         }),
       ).annotate({ identifier: "GroupSLAPolicyFilterConditionObject" });
     case 2:
-      return S.Array(__S(29761, __c930, 1));
+      return S.Array(__S(29793, __c931, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(__S(29762, __c930, 2)),
-          any: S.optional(__S(29762, __c930, 2)),
+          all: S.optional(__S(29794, __c931, 2)),
+          any: S.optional(__S(29794, __c931, 2)),
         }),
       ).annotate({ identifier: "GroupSLAPolicyFilterObject" });
     case 4:
@@ -50268,9 +50333,9 @@ function __c930(j: number): any {
         S.Struct({
           created_at: S.optional(S.String),
           description: S.optional(S.String),
-          filter: __S(29763, __c930, 3),
+          filter: __S(29795, __c931, 3),
           id: S.optional(S.String),
-          policy_metrics: S.optional(__S(29729, __c929, 1)),
+          policy_metrics: S.optional(__S(29761, __c930, 1)),
           position: S.optional(S.Number),
           title: S.String,
           updated_at: S.optional(S.String),
@@ -50279,23 +50344,23 @@ function __c930(j: number): any {
       ).annotate({ identifier: "GroupSLAPolicyObject" });
   }
 }
-function __c931(j: number): any {
+function __c932(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          group_sla_policy: S.optional(__S(29764, __c930, 4)),
+          group_sla_policy: S.optional(__S(29796, __c931, 4)),
         }),
       ).annotate({ identifier: "GroupSLAPolicyResponse" });
   }
 }
-function __c932(j: number): any {
+function __c933(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c933(j: number): any {
+function __c934(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50322,12 +50387,12 @@ function __c933(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          asset: S.optional(__S(29856, __c933, 0)),
+          asset: S.optional(__S(29888, __c934, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/it_asset_management/assets", code: 200 })),
       ).annotate({ identifier: "CreateItamAssetRequest" });
   }
 }
-function __c934(j: number): any {
+function __c935(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50360,17 +50425,17 @@ function __c934(j: number): any {
       ).annotate({ identifier: "ItamAsset" });
   }
 }
-function __c935(j: number): any {
+function __c936(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asset: S.optional(__S(29888, __c934, 0)),
+          asset: S.optional(__S(29920, __c935, 0)),
         }),
       ).annotate({ identifier: "ItamAssetResponse" });
   }
 }
-function __c936(j: number): any {
+function __c937(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50385,14 +50450,14 @@ function __c936(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          asset_type: S.optional(__S(29952, __c936, 0)),
+          asset_type: S.optional(__S(29984, __c937, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/it_asset_management/asset_types", code: 200 }),
         ),
       ).annotate({ identifier: "CreateItamAssetTypeRequest" });
   }
 }
-function __c937(j: number): any {
+function __c938(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50414,17 +50479,17 @@ function __c937(j: number): any {
       ).annotate({ identifier: "ItamAssetTypeOutput" });
   }
 }
-function __c938(j: number): any {
+function __c939(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asset_type: S.optional(__S(29984, __c937, 0)),
+          asset_type: S.optional(__S(30016, __c938, 0)),
         }),
       ).annotate({ identifier: "ItamAssetTypeResponseOutput" });
   }
 }
-function __c939(j: number): any {
+function __c940(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50435,7 +50500,7 @@ function __c939(j: number): any {
       ).annotate({ identifier: "CreateItamFieldRequest" });
   }
 }
-function __c940(j: number): any {
+function __c941(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50445,7 +50510,7 @@ function __c940(j: number): any {
       ).annotate({ identifier: "ItamAssetFieldResponse" });
   }
 }
-function __c941(j: number): any {
+function __c942(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50457,14 +50522,14 @@ function __c941(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(30112, __c941, 0)),
+          location: S.optional(__S(30144, __c942, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/it_asset_management/locations", code: 200 }),
         ),
       ).annotate({ identifier: "CreateItamLocationRequest" });
   }
 }
-function __c942(j: number): any {
+function __c943(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50479,17 +50544,17 @@ function __c942(j: number): any {
       ).annotate({ identifier: "ItamAssetLocation" });
   }
 }
-function __c943(j: number): any {
+function __c944(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(30144, __c942, 0)),
+          location: S.optional(__S(30176, __c943, 0)),
         }),
       ).annotate({ identifier: "ItamAssetLocationResponse" });
   }
 }
-function __c944(j: number): any {
+function __c945(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50499,7 +50564,7 @@ function __c944(j: number): any {
       ).annotate({ identifier: "AutocompleteProblemsRequest" });
   }
 }
-function __c945(j: number): any {
+function __c946(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => __S(320, __c10, 0).pipe(T.RawResponseRoot())).annotate({
@@ -50507,7 +50572,7 @@ function __c945(j: number): any {
       });
   }
 }
-function __c946(j: number): any {
+function __c947(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50521,12 +50586,12 @@ function __c946(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(30272, __c946, 0)),
+          status: S.optional(__S(30304, __c947, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/it_asset_management/statuses", code: 200 })),
       ).annotate({ identifier: "CreateItamStatusRequest" });
   }
 }
-function __c947(j: number): any {
+function __c948(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50544,27 +50609,27 @@ function __c947(j: number): any {
       ).annotate({ identifier: "ItamAssetStatus" });
   }
 }
-function __c948(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(__S(30304, __c947, 0)),
-        }),
-      ).annotate({ identifier: "ItamAssetStatusResponse" });
-  }
-}
 function __c949(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          macro: S.optional(__S(30466, __c952, 2)),
+          status: S.optional(__S(30336, __c948, 0)),
+        }),
+      ).annotate({ identifier: "ItamAssetStatusResponse" });
+  }
+}
+function __c950(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          macro: S.optional(__S(30498, __c953, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/macros", code: 200 })),
       ).annotate({ identifier: "CreateMacroRequest" });
   }
 }
-function __c950(j: number): any {
+function __c951(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50590,7 +50655,7 @@ function __c950(j: number): any {
           app_installation: S.optional(S.NullOr(S.String)),
           attachments: S.optional(__S(15968, __c499, 0)),
           categories: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(30400, __c950, 0))),
+          permissions: S.optional(S.NullOr(__S(30432, __c951, 0))),
           usage_1h: S.optional(S.Number),
           usage_7d: S.optional(S.Number),
           usage_24h: S.optional(S.Number),
@@ -50600,17 +50665,17 @@ function __c950(j: number): any {
       ).annotate({ identifier: "MacroObject" });
   }
 }
-function __c951(j: number): any {
+function __c952(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          macro: S.optional(__S(30401, __c950, 1)),
+          macro: S.optional(__S(30433, __c951, 1)),
         }),
       ).annotate({ identifier: "CreateMacroResponse" });
   }
 }
-function __c952(j: number): any {
+function __c953(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -50619,7 +50684,7 @@ function __c952(j: number): any {
         S.StructWithRest(
           S.Struct({
             id: S.optional(S.Unknown),
-            ids: S.optional(__S(30464, __c952, 0)),
+            ids: S.optional(__S(30496, __c953, 0)),
             type: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -50633,13 +50698,13 @@ function __c952(j: number): any {
           attachments: S.optional(__S(15968, __c499, 0)),
           description: S.optional(S.NullOr(S.String)),
           position: S.optional(S.Number),
-          restriction: S.optional(S.NullOr(__S(30465, __c952, 1))),
+          restriction: S.optional(S.NullOr(__S(30497, __c953, 1))),
           title: S.String,
         }),
       ).annotate({ identifier: "MacroInput" });
   }
 }
-function __c953(j: number): any {
+function __c954(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50647,15 +50712,15 @@ function __c953(j: number): any {
       ).annotate({ identifier: "CreateMacroAttachmentRequest" });
   }
 }
-function __c954(j: number): any {
+function __c955(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(29280, __c915, 0));
+      return S.Array(__S(29312, __c916, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           dynamic_content_item_id: S.Number.pipe(T.Label()),
-          variants: __S(30528, __c954, 0),
+          variants: __S(30560, __c955, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -50666,7 +50731,7 @@ function __c954(j: number): any {
       ).annotate({ identifier: "CreateManyDynamicContentVariantsRequest" });
   }
 }
-function __c955(j: number): any {
+function __c956(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50676,11 +50741,11 @@ function __c955(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationMembershipCreateManyItemInput" });
     case 1:
-      return S.Array(__S(30560, __c955, 0));
+      return S.Array(__S(30592, __c956, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          organization_memberships: __S(30561, __c955, 1),
+          organization_memberships: __S(30593, __c956, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -50691,19 +50756,19 @@ function __c955(j: number): any {
       ).annotate({ identifier: "CreateManyOrganizationMembershipsRequest" });
   }
 }
-function __c956(j: number): any {
+function __c957(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(30624, __c957, 0));
+      return S.Array(__S(30656, __c958, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(30592, __c956, 0),
+          organizations: __S(30624, __c957, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/organizations/create_many", code: 200 })),
       ).annotate({ identifier: "CreateManyOrganizationsRequest" });
   }
 }
-function __c957(j: number): any {
+function __c958(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50723,23 +50788,23 @@ function __c957(j: number): any {
       ).annotate({ identifier: "OrganizationCreateInput" });
   }
 }
-function __c958(j: number): any {
+function __c959(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          users: __S(30688, __c959, 0),
+          users: __S(30720, __c960, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/users/create_many", code: 200 })),
       ).annotate({ identifier: "CreateManyUsersRequest" });
   }
 }
-function __c959(j: number): any {
+function __c960(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c960(j: number): any {
+function __c961(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50747,7 +50812,7 @@ function __c960(j: number): any {
       ).annotate({ identifier: "CreateOAuthClientRequest" });
   }
 }
-function __c961(j: number): any {
+function __c962(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50765,7 +50830,7 @@ function __c961(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom_object_key: S.String.pipe(T.Label()),
-          trigger: S.optional(__S(30752, __c961, 0)),
+          trigger: S.optional(__S(30784, __c962, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -50776,7 +50841,7 @@ function __c961(j: number): any {
       ).annotate({ identifier: "CreateObjectTriggerRequest" });
   }
 }
-function __c962(j: number): any {
+function __c963(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50797,24 +50862,14 @@ function __c962(j: number): any {
       ).annotate({ identifier: "ObjectTriggerObject" });
   }
 }
-function __c963(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          trigger: S.optional(__S(30784, __c962, 0)),
-        }),
-      ).annotate({ identifier: "ObjectTriggerResponse" });
-  }
-}
 function __c964(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization: __S(30624, __c957, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v2/organizations", code: 200 })),
-      ).annotate({ identifier: "CreateOrganizationRequest" });
+          trigger: S.optional(__S(30816, __c963, 0)),
+        }),
+      ).annotate({ identifier: "ObjectTriggerResponse" });
   }
 }
 function __c965(j: number): any {
@@ -50822,12 +50877,22 @@ function __c965(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization: S.optional(__S(29185, __c912, 1)),
+          organization: __S(30656, __c958, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v2/organizations", code: 200 })),
+      ).annotate({ identifier: "CreateOrganizationRequest" });
+  }
+}
+function __c966(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.optional(__S(29217, __c913, 1)),
         }),
       ).annotate({ identifier: "OrganizationResponse" });
   }
 }
-function __c966(j: number): any {
+function __c967(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50837,7 +50902,7 @@ function __c966(j: number): any {
       ).annotate({ identifier: "AutocompleteTagsRequest" });
   }
 }
-function __c967(j: number): any {
+function __c968(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50848,19 +50913,19 @@ function __c967(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationFieldOptionInput" });
     case 1:
-      return S.Array(__S(30944, __c967, 0));
+      return S.Array(__S(30976, __c968, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          custom_field_options: S.optional(S.NullOr(__S(30945, __c967, 1))),
+          custom_field_options: S.optional(S.NullOr(__S(30977, __c968, 1))),
           description: S.optional(S.NullOr(S.String)),
           key: S.String,
           position: S.optional(S.NullOr(S.Number)),
           raw_description: S.optional(S.NullOr(S.String)),
           raw_title: S.optional(S.NullOr(S.String)),
           regexp_for_validation: S.optional(S.NullOr(S.String)),
-          relationship_filter: S.optional(S.NullOr(__S(31042, __c970, 2))),
+          relationship_filter: S.optional(S.NullOr(__S(31074, __c971, 2))),
           relationship_target_type: S.optional(S.NullOr(S.String)),
           tag: S.optional(S.NullOr(S.String)),
           title: S.optional(S.String),
@@ -50870,12 +50935,12 @@ function __c967(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          organization_field: __S(30946, __c967, 2),
+          organization_field: __S(30978, __c968, 2),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/organization_fields", code: 200 })),
       ).annotate({ identifier: "CreateOrganizationFieldRequest" });
   }
 }
-function __c968(j: number): any {
+function __c969(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50902,17 +50967,17 @@ function __c968(j: number): any {
       ).annotate({ identifier: "OrganizationFieldObject" });
   }
 }
-function __c969(j: number): any {
+function __c970(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization_field: S.optional(__S(30976, __c968, 0)),
+          organization_field: S.optional(__S(31008, __c969, 0)),
         }),
       ).annotate({ identifier: "OrganizationFieldResponse" });
   }
 }
-function __c970(j: number): any {
+function __c971(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50923,29 +50988,29 @@ function __c970(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationFieldRelationshipFilterCondition" });
     case 1:
-      return S.Array(__S(31040, __c970, 0));
+      return S.Array(__S(31072, __c971, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(S.NullOr(__S(31041, __c970, 1))),
-          any: S.optional(S.NullOr(__S(31041, __c970, 1))),
+          all: S.optional(S.NullOr(__S(31073, __c971, 1))),
+          any: S.optional(S.NullOr(__S(31073, __c971, 1))),
         }),
       ).annotate({ identifier: "OrganizationFieldInputRelationshipFilter" });
   }
 }
-function __c971(j: number): any {
+function __c972(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.optional(S.Number),
-          organization_membership: __S(31168, __c974, 0),
+          organization_membership: __S(31200, __c975, 0),
           user_id: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/organization_memberships", code: 200 })),
       ).annotate({ identifier: "CreateOrganizationMembershipRequest" });
   }
 }
-function __c972(j: number): any {
+function __c973(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50963,17 +51028,17 @@ function __c972(j: number): any {
       ).annotate({ identifier: "OrganizationMembershipObject" });
   }
 }
-function __c973(j: number): any {
+function __c974(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization_membership: S.optional(__S(31104, __c972, 0)),
+          organization_membership: S.optional(__S(31136, __c973, 0)),
         }),
       ).annotate({ identifier: "OrganizationMembershipResponse" });
   }
 }
-function __c974(j: number): any {
+function __c975(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50984,7 +51049,7 @@ function __c974(j: number): any {
       ).annotate({ identifier: "OrganizationMembershipInput" });
   }
 }
-function __c975(j: number): any {
+function __c976(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50996,7 +51061,7 @@ function __c975(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_id: S.Number.pipe(T.Label()),
-          organization_merge: S.optional(__S(31200, __c975, 0)),
+          organization_merge: S.optional(__S(31232, __c976, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -51007,7 +51072,7 @@ function __c975(j: number): any {
       ).annotate({ identifier: "CreateOrganizationMergeRequest" });
   }
 }
-function __c976(j: number): any {
+function __c977(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51022,19 +51087,9 @@ function __c976(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          organization_merge: S.optional(__S(31232, __c976, 0)),
+          organization_merge: S.optional(__S(31264, __c977, 0)),
         }),
       ).annotate({ identifier: "OrganizationMergeResponse" });
-  }
-}
-function __c977(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_subscription: S.optional(__S(31168, __c974, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v2/organization_subscriptions", code: 200 })),
-      ).annotate({ identifier: "CreateOrganizationSubscriptionRequest" });
   }
 }
 function __c978(j: number): any {
@@ -51042,12 +51097,22 @@ function __c978(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization_subscription: S.optional(__S(31328, __c979, 0)),
+          organization_subscription: S.optional(__S(31200, __c975, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v2/organization_subscriptions", code: 200 })),
+      ).annotate({ identifier: "CreateOrganizationSubscriptionRequest" });
+  }
+}
+function __c979(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_subscription: S.optional(__S(31360, __c980, 0)),
         }),
       ).annotate({ identifier: "OrganizationSubscriptionResponse" });
   }
 }
-function __c979(j: number): any {
+function __c980(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51060,17 +51125,17 @@ function __c979(j: number): any {
       ).annotate({ identifier: "OrganizationSubscriptionObject" });
   }
 }
-function __c980(j: number): any {
+function __c981(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          users: __S(30688, __c959, 0),
+          users: __S(30720, __c960, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/users/create_or_update_many", code: 200 })),
       ).annotate({ identifier: "CreateOrUpdateManyUsersRequest" });
   }
 }
-function __c981(j: number): any {
+function __c982(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51092,20 +51157,20 @@ function __c981(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          organization: __S(31392, __c981, 0),
+          organization: __S(31424, __c982, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/organizations/create_or_update", code: 200 }),
         ),
       ).annotate({ identifier: "CreateOrUpdateOrganizationRequest" });
   }
 }
-function __c982(j: number): any {
+function __c983(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ticket_field_id: S.Number.pipe(T.Label()),
-          custom_field_option: __S(31456, __c983, 0),
+          custom_field_option: __S(31488, __c984, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -51116,7 +51181,7 @@ function __c982(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateTicketFieldOptionRequest" });
   }
 }
-function __c983(j: number): any {
+function __c984(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51129,7 +51194,7 @@ function __c983(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateTicketFieldOptionRequestCustomFieldOption" });
   }
 }
-function __c984(j: number): any {
+function __c985(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51139,7 +51204,7 @@ function __c984(j: number): any {
       ).annotate({ identifier: "CustomFieldOptionResponse" });
   }
 }
-function __c985(j: number): any {
+function __c986(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51149,7 +51214,7 @@ function __c985(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateUserRequest" });
   }
 }
-function __c986(j: number): any {
+function __c987(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51159,20 +51224,20 @@ function __c986(j: number): any {
       ).annotate({ identifier: "UserResponse" });
   }
 }
-function __c987(j: number): any {
+function __c988(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_field_id: S.String.pipe(T.Label()),
-          custom_field_option: __S(31456, __c983, 0),
+          custom_field_option: __S(31488, __c984, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/user_fields/{user_field_id}/options", code: 200 }),
         ),
       ).annotate({ identifier: "CreateOrUpdateUserFieldOptionRequest" });
   }
 }
-function __c988(j: number): any {
+function __c989(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51183,36 +51248,36 @@ function __c988(j: number): any {
         }),
       ).annotate({ identifier: "QueueConditionInput" });
     case 1:
-      return S.Array(__S(31616, __c988, 0));
+      return S.Array(__S(31648, __c989, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          all: S.optional(S.NullOr(__S(31617, __c988, 1))),
-          any: S.optional(S.NullOr(__S(31617, __c988, 1))),
+          all: S.optional(S.NullOr(__S(31649, __c989, 1))),
+          any: S.optional(S.NullOr(__S(31649, __c989, 1))),
         }),
       ).annotate({ identifier: "QueueDefinitionInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          definition: __S(31618, __c988, 2),
+          definition: __S(31650, __c989, 2),
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
           predictive_routing: S.optional(S.Boolean),
           primary_groups_id: S.optional(S.NullOr(__S(15968, __c499, 0))),
           priority: S.optional(S.NullOr(S.Number)),
           secondary_groups_id: S.optional(S.NullOr(__S(15968, __c499, 0))),
-          subqueues: S.optional(S.NullOr(__S(31680, __c990, 0))),
+          subqueues: S.optional(S.NullOr(__S(31712, __c991, 0))),
         }),
       ).annotate({ identifier: "QueueInput" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          queue: __S(31619, __c988, 3),
+          queue: __S(31651, __c989, 3),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/queues", code: 200 })),
       ).annotate({ identifier: "CreateQueueRequest" });
   }
 }
-function __c989(j: number): any {
+function __c990(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51223,21 +51288,21 @@ function __c989(j: number): any {
       ).annotate({ identifier: "QueueObjectPrimaryGroupsGroupsItem" });
   }
 }
-function __c990(j: number): any {
+function __c991(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c991(j: number): any {
+function __c992(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(31648, __c989, 0));
+      return S.Array(__S(31680, __c990, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          groups: S.optional(__S(31712, __c991, 0)),
+          groups: S.optional(__S(31744, __c992, 0)),
         }),
       ).annotate({ identifier: "QueueObjectPrimaryGroups" });
     case 2:
@@ -51249,21 +51314,21 @@ function __c991(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           order: S.optional(S.Number),
-          primary_groups: S.optional(__S(31713, __c991, 1)),
+          primary_groups: S.optional(__S(31745, __c992, 1)),
           priority: S.optional(S.Number),
-          secondary_groups: S.optional(__S(31713, __c991, 1)),
+          secondary_groups: S.optional(__S(31745, __c992, 1)),
           updated_at: S.optional(S.String),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueueObject" });
   }
 }
-function __c992(j: number): any {
+function __c993(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          queue: S.optional(__S(31714, __c991, 2)),
+          queue: S.optional(__S(31746, __c992, 2)),
         }),
       ).annotate({ identifier: "QueueResponse" });
   }
