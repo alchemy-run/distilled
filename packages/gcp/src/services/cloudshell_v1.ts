@@ -153,12 +153,12 @@ export interface Operation {
 }
 /** Request message for AuthorizeEnvironment. */
 export interface AuthorizeEnvironmentRequest {
-  /** The OAuth access token that should be sent to the environment. */
-  accessToken?: Redacted.Redacted<string> | undefined;
   /** The time when the credentials expire. If not set, defaults to one hour from when the server received the request. */
   expireTime?: string | undefined;
   /** The OAuth ID token that should be sent to the environment. */
   idToken?: Redacted.Redacted<string> | undefined;
+  /** The OAuth access token that should be sent to the environment. */
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizeUsersEnvironmentsRequest extends AuthorizeEnvironmentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -187,10 +187,10 @@ export interface DeleteOperationsRequest {
 export interface GenerateAccessTokenUsersEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Desired expiration time of the access token. This value must be at most 24 hours in the future. If a value is not specified, the token's expiration time will be set to a default value of 1 hour in the future. */
-  expireTime?: string | undefined;
   /** Required. The environment to generate the access token for. */
   environment: string;
+  /** Desired expiration time of the access token. This value must be at most 24 hours in the future. If a value is not specified, the token's expiration time will be set to a default value of 1 hour in the future. */
+  expireTime?: string | undefined;
   /** Desired lifetime duration of the access token. This value must be at most 24 hours. If a value is not specified, the token's lifetime will be set to a default value of 1 hour. */
   ttl?: string | undefined;
 }
@@ -211,47 +211,47 @@ export interface GetUsersEnvironmentsRequest {
   /** Required. Name of the requested resource, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. */
   name: string;
 }
+export type StringList = Array<string>;
 export type EnvironmentStateEnum =
   | "STATE_UNSPECIFIED"
   | "SUSPENDED"
   | "PENDING"
   | "RUNNING"
   | "DELETING";
-export type StringList = Array<string>;
 /** A Cloud Shell environment, which is defined as the combination of a Docker image specifying what is installed on the environment and a home directory containing the user's data that will remain across sessions. Each user has at least an environment with the ID "default". */
 export interface Environment {
-  /** Output only. Current execution state of this environment. */
-  state?: EnvironmentStateEnum | undefined;
-  /** Output only. Port to which clients can connect to initiate SSH sessions with the environment. */
-  sshPort?: number | undefined;
-  /** Output only. Public keys associated with the environment. Clients can connect to this environment via SSH only if they possess a private key corresponding to at least one of these public keys. Keys can be added to or removed from the environment using the AddPublicKey and RemovePublicKey methods. */
-  publicKeys?: StringList | undefined;
-  /** Output only. The environment's identifier, unique among the user's environments. */
-  id?: string | undefined;
-  /** Output only. Host to which clients can connect to initiate HTTPS or WSS connections with the environment. */
-  webHost?: string | undefined;
-  /** Output only. Username that clients should use when initiating SSH sessions with the environment. */
-  sshUsername?: string | undefined;
   /** Immutable. Full name of this resource, in the format `users/{owner_email}/environments/{environment_id}`. `{owner_email}` is the email address of the user to whom this environment belongs, and `{environment_id}` is the identifier of this environment. For example, `users/someone@example.com/environments/default`. */
   name?: string | undefined;
-  /** Output only. Host to which clients can connect to initiate SSH sessions with the environment. */
-  sshHost?: string | undefined;
   /** Required. Immutable. Full path to the Docker image used to run this environment, e.g. "gcr.io/dev-con/cloud-devshell:latest". */
   dockerImage?: string | undefined;
+  /** Output only. The environment's identifier, unique among the user's environments. */
+  id?: string | undefined;
+  /** Output only. Port to which clients can connect to initiate SSH sessions with the environment. */
+  sshPort?: number | undefined;
+  /** Output only. Host to which clients can connect to initiate HTTPS or WSS connections with the environment. */
+  webHost?: string | undefined;
+  /** Output only. Host to which clients can connect to initiate SSH sessions with the environment. */
+  sshHost?: string | undefined;
+  /** Output only. Public keys associated with the environment. Clients can connect to this environment via SSH only if they possess a private key corresponding to at least one of these public keys. Keys can be added to or removed from the environment using the AddPublicKey and RemovePublicKey methods. */
+  publicKeys?: StringList | undefined;
+  /** Output only. Current execution state of this environment. */
+  state?: EnvironmentStateEnum | undefined;
+  /** Output only. Username that clients should use when initiating SSH sessions with the environment. */
+  sshUsername?: string | undefined;
 }
 export interface ListOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -507,15 +507,15 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          sshPort: S.optional(S.Number),
-          publicKeys: S.optional(__S(4, __c1, 0)),
-          id: S.optional(S.String),
-          webHost: S.optional(S.String),
-          sshUsername: S.optional(S.String),
           name: S.optional(S.String),
-          sshHost: S.optional(S.String),
           dockerImage: S.optional(S.String),
+          id: S.optional(S.String),
+          sshPort: S.optional(S.Number),
+          webHost: S.optional(S.String),
+          sshHost: S.optional(S.String),
+          publicKeys: S.optional(__S(4, __c1, 0)),
+          state: S.optional(S.String),
+          sshUsername: S.optional(S.String),
         }),
       ).annotate({ identifier: "Environment" });
   }
@@ -532,11 +532,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -665,9 +665,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expireTime: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AuthorizeEnvironmentRequest" });
     case 1:
@@ -735,8 +735,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          expireTime: S.optional(S.String.pipe(T.Query())),
           environment: S.String.pipe(T.Label()),
+          expireTime: S.optional(S.String.pipe(T.Query())),
           ttl: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

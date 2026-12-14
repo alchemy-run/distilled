@@ -144,6 +144,11 @@ export interface CancelProjectsLocationsOperationsRequest {
   body?: CancelOperationRequest | undefined;
 }
 export type StringList = Array<string>;
+/** Selector containing locations in scope. */
+export interface GoogleCloudOsconfigV2beta_OrchestrationScope_LocationSelector {
+  /** Optional. Names of the locations in scope. Format: `us-central1-a` */
+  includedLocations?: StringList | undefined;
+}
 /** Selector containing Cloud Resource Manager resource hierarchy nodes. */
 export interface GoogleCloudOsconfigV2beta_OrchestrationScope_ResourceHierarchySelector {
   /** Optional. Names of the projects in scope. Format: `projects/{project_number}` */
@@ -151,19 +156,14 @@ export interface GoogleCloudOsconfigV2beta_OrchestrationScope_ResourceHierarchyS
   /** Optional. Names of the folders in scope. Format: `folders/{folder_id}` */
   includedFolders?: StringList | undefined;
 }
-/** Selector containing locations in scope. */
-export interface GoogleCloudOsconfigV2beta_OrchestrationScope_LocationSelector {
-  /** Optional. Names of the locations in scope. Format: `us-central1-a` */
-  includedLocations?: StringList | undefined;
-}
 /** Selector for the resources in scope of orchestration. */
 export interface GoogleCloudOsconfigV2beta_OrchestrationScope_Selector {
+  /** Selector for selecting locations. */
+  locationSelector?: GoogleCloudOsconfigV2beta_OrchestrationScope_LocationSelector | undefined;
   /** Selector for selecting resource hierarchy. */
   resourceHierarchySelector?:
     | GoogleCloudOsconfigV2beta_OrchestrationScope_ResourceHierarchySelector
     | undefined;
-  /** Selector for selecting locations. */
-  locationSelector?: GoogleCloudOsconfigV2beta_OrchestrationScope_LocationSelector | undefined;
 }
 export type GoogleCloudOsconfigV2beta_OrchestrationScope_SelectorList =
   Array<GoogleCloudOsconfigV2beta_OrchestrationScope_Selector>;
@@ -171,68 +171,6 @@ export type GoogleCloudOsconfigV2beta_OrchestrationScope_SelectorList =
 export interface GoogleCloudOsconfigV2beta__OrchestrationScope {
   /** Optional. Selectors of the orchestration scope. Each `Selector` entry can specify either a `ResourceHierarchySelector` or a `LocationSelector`, but not both. To filter by both resource hierarchy and location, specify separate `Selector` entries for each selector type. There is a logical AND between each selector defined. When there is no explicit `ResourceHierarchySelector` selector specified, the scope is by default bounded to the parent of the policy orchestrator resource. */
   selectors?: GoogleCloudOsconfigV2beta_OrchestrationScope_SelectorList | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-}
-export type GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationStateStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROCESSING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED"
-  | "UNKNOWN";
-/** Describes the state of a single iteration of the orchestrator. */
-export interface GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState {
-  /** Output only. Finish time of the wave iteration. */
-  finishTime?: string | undefined;
-  /** Output only. An estimated percentage of the progress. Number between 0 and 100. */
-  progress?: number | undefined;
-  /** Output only. Unique identifier of the iteration. */
-  iterationId?: string | undefined;
-  /** Output only. Number of orchestration actions which failed so far. For more details, query the Cloud Logs. */
-  failedActions?: string | undefined;
-  /** Output only. Error thrown in the wave iteration. */
-  error?: Status | undefined;
-  /** Output only. Overall number of actions done by the orchestrator so far. */
-  performedActions?: string | undefined;
-  /** Output only. Start time of the wave iteration. */
-  startTime?: string | undefined;
-  /** Output only. State of the iteration. */
-  state?:
-    | GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationStateStateEnum
-    | (string & {})
-    | undefined;
-}
-/** Describes the state of the orchestration process. */
-export interface GoogleCloudOsconfigV2beta_PolicyOrchestrator_OrchestrationState {
-  /** Output only. Current Wave iteration state. */
-  currentIterationState?: GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState | undefined;
-  /** Output only. Previous Wave iteration state. */
-  previousIterationState?: GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState | undefined;
-}
-/** Message encapsulating a value that can be either absolute ("fixed") or relative ("percent") to a value. */
-export interface FixedOrPercent {
-  /** Specifies the relative value defined as a percentage, which will be multiplied by a reference value. */
-  percent?: number | undefined;
-  /** Specifies a fixed value. */
-  fixed?: number | undefined;
-}
-/** Message to configure the rollout at the zonal level for the OS policy assignment. */
-export interface OSPolicyAssignmentRollout {
-  /** Required. The maximum number (or percentage) of VMs per zone to disrupt at any given moment. */
-  disruptionBudget?: FixedOrPercent | undefined;
-  /** Required. This determines the minimum duration of time to wait after the configuration changes are applied through the current rollout. A VM continues to count towards the `disruption_budget` at least until this duration of time has passed after configuration changes are applied. */
-  minWaitDuration?: string | undefined;
 }
 export type OSPolicyAssignmentRolloutStateEnum =
   | "ROLLOUT_STATE_UNSPECIFIED"
@@ -245,12 +183,19 @@ export type OSPolicyModeEnum = "MODE_UNSPECIFIED" | "VALIDATION" | "ENFORCEMENT"
 export interface OSPolicyResourceRepositoryResourceZypperRepository {
   /** The display name of the repository. */
   displayName?: string | undefined;
-  /** URIs of GPG keys. */
-  gpgKeys?: StringList | undefined;
-  /** Required. A one word, unique name for this repository. This is the `repo id` in the zypper config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for GuestPolicy conflicts. */
-  id?: string | undefined;
   /** Required. The location of the repository directory. */
   baseUrl?: string | undefined;
+  /** Required. A one word, unique name for this repository. This is the `repo id` in the zypper config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for GuestPolicy conflicts. */
+  id?: string | undefined;
+  /** URIs of GPG keys. */
+  gpgKeys?: StringList | undefined;
+}
+/** Represents a Goo package repository. These are added to a repo file that is managed at `C:/ProgramData/GooGet/repos/google_osconfig.repo`. */
+export interface OSPolicyResourceRepositoryResourceGooRepository {
+  /** Required. The name of the repository. */
+  name?: string | undefined;
+  /** Required. The url of the repository. */
+  url?: string | undefined;
 }
 export type OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum =
   | "ARCHIVE_TYPE_UNSPECIFIED"
@@ -258,6 +203,8 @@ export type OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum =
   | "DEB_SRC";
 /** Represents a single apt package repository. These will be added to a repo file that will be managed at `/etc/apt/sources.list.d/google_osconfig.list`. */
 export interface OSPolicyResourceRepositoryResourceAptRepository {
+  /** Required. Distribution of this repository. */
+  distribution?: string | undefined;
   /** Required. List of components for this repository. Must contain at least one item. */
   components?: StringList | undefined;
   /** Required. Type of archive files in this repository. */
@@ -267,48 +214,44 @@ export interface OSPolicyResourceRepositoryResourceAptRepository {
     | undefined;
   /** Required. URI for this repository. */
   uri?: string | undefined;
-  /** Required. Distribution of this repository. */
-  distribution?: string | undefined;
   /** URI of the key file for this repository. The agent maintains a keyring at `/etc/apt/trusted.gpg.d/osconfig_agent_managed.gpg`. */
   gpgKey?: string | undefined;
 }
 /** Represents a single yum package repository. These are added to a repo file that is managed at `/etc/yum.repos.d/google_osconfig.repo`. */
 export interface OSPolicyResourceRepositoryResourceYumRepository {
+  /** The display name of the repository. */
+  displayName?: string | undefined;
   /** Required. A one word, unique name for this repository. This is the `repo id` in the yum config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for resource conflicts. */
   id?: string | undefined;
   /** URIs of GPG keys. */
   gpgKeys?: StringList | undefined;
-  /** The display name of the repository. */
-  displayName?: string | undefined;
   /** Required. The location of the repository directory. */
   baseUrl?: string | undefined;
-}
-/** Represents a Goo package repository. These are added to a repo file that is managed at `C:/ProgramData/GooGet/repos/google_osconfig.repo`. */
-export interface OSPolicyResourceRepositoryResourceGooRepository {
-  /** Required. The url of the repository. */
-  url?: string | undefined;
-  /** Required. The name of the repository. */
-  name?: string | undefined;
 }
 /** A resource that manages a package repository. */
 export interface OSPolicyResourceRepositoryResource {
   /** A Zypper Repository. */
   zypper?: OSPolicyResourceRepositoryResourceZypperRepository | undefined;
+  /** A Goo Repository. */
+  goo?: OSPolicyResourceRepositoryResourceGooRepository | undefined;
   /** An Apt Repository. */
   apt?: OSPolicyResourceRepositoryResourceAptRepository | undefined;
   /** A Yum Repository. */
   yum?: OSPolicyResourceRepositoryResourceYumRepository | undefined;
-  /** A Goo Repository. */
-  goo?: OSPolicyResourceRepositoryResourceGooRepository | undefined;
 }
+export type OSPolicyResourceExecResourceExecInterpreterEnum =
+  | "INTERPRETER_UNSPECIFIED"
+  | "NONE"
+  | "SHELL"
+  | "POWERSHELL";
 /** Specifies a file available as a Cloud Storage Object. */
 export interface OSPolicyResourceFileGcs {
   /** Generation number of the Cloud Storage object. */
   generation?: string | undefined;
-  /** Required. Name of the Cloud Storage object. */
-  object?: string | undefined;
   /** Required. Bucket of the Cloud Storage object. */
   bucket?: string | undefined;
+  /** Required. Name of the Cloud Storage object. */
+  object?: string | undefined;
 }
 /** Specifies a file available via some URI. */
 export interface OSPolicyResourceFileRemote {
@@ -319,32 +262,27 @@ export interface OSPolicyResourceFileRemote {
 }
 /** A remote or local file. */
 export interface OSPolicyResourceFile {
-  /** A Cloud Storage object. */
-  gcs?: OSPolicyResourceFileGcs | undefined;
-  /** A local path within the VM to use. */
-  localPath?: string | undefined;
-  /** A generic remote file. */
-  remote?: OSPolicyResourceFileRemote | undefined;
   /** Defaults to false. When false, files are subject to validations based on the file type: Remote: A checksum must be specified. Cloud Storage: An object generation number must be specified. */
   allowInsecure?: boolean | undefined;
+  /** A local path within the VM to use. */
+  localPath?: string | undefined;
+  /** A Cloud Storage object. */
+  gcs?: OSPolicyResourceFileGcs | undefined;
+  /** A generic remote file. */
+  remote?: OSPolicyResourceFileRemote | undefined;
 }
-export type OSPolicyResourceExecResourceExecInterpreterEnum =
-  | "INTERPRETER_UNSPECIFIED"
-  | "NONE"
-  | "SHELL"
-  | "POWERSHELL";
 /** A file or script to execute. */
 export interface OSPolicyResourceExecResourceExec {
+  /** Required. The script interpreter to use. */
+  interpreter?: OSPolicyResourceExecResourceExecInterpreterEnum | (string & {}) | undefined;
   /** Only recorded for enforce Exec. Path to an output file (that is created by this Exec) whose content will be recorded in OSPolicyResourceCompliance after a successful run. Absence or failure to read this file will result in this ExecResource being non-compliant. Output file size is limited to 500K bytes. */
   outputFilePath?: string | undefined;
+  /** Optional arguments to pass to the source during execution. */
+  args?: StringList | undefined;
   /** A remote or local file. */
   file?: OSPolicyResourceFile | undefined;
   /** An inline script. The size of the script is limited to 32KiB. */
   script?: string | undefined;
-  /** Required. The script interpreter to use. */
-  interpreter?: OSPolicyResourceExecResourceExecInterpreterEnum | (string & {}) | undefined;
-  /** Optional arguments to pass to the source during execution. */
-  args?: StringList | undefined;
 }
 /** A resource that allows executing scripts on the VM. The `ExecResource` has 2 stages: `validate` and `enforce` and both stages accept a script as an argument to execute. When the `ExecResource` is applied by the agent, it first executes the script in the `validate` stage. The `validate` stage can signal that the `ExecResource` is already in the desired state by returning an exit code of `100`. If the `ExecResource` is not in the desired state, it should return an exit code of `101`. Any other exit code returned by this stage is considered an error. If the `ExecResource` is not in the desired state based on the exit code from the `validate` stage, the agent proceeds to execute the script from the `enforce` stage. If the `ExecResource` is already in the desired state, the `enforce` stage will not be run. Similar to `validate` stage, the `enforce` stage should return an exit code of `100` to indicate that the resource in now in its desired state. Any other exit code is considered an error. NOTE: An exit code of `100` was chosen over `0` (and `101` vs `1`) to have an explicit indicator of `in desired state`, `not in desired state` and errors. Because, for example, Powershell will always return an exit code of `0` unless an `exit` statement is provided in the script. So, for reasons of consistency and being explicit, exit codes `100` and `101` were chosen. */
 export interface OSPolicyResourceExecResource {
@@ -353,10 +291,41 @@ export interface OSPolicyResourceExecResource {
   /** What to run to bring this resource into the desired state. An exit code of 100 indicates "success", any other exit code indicates a failure running enforce. */
   enforce?: OSPolicyResourceExecResourceExec | undefined;
 }
-/** A package managed by YUM. - install: `yum -y install package` - remove: `yum -y remove package` */
-export interface OSPolicyResourcePackageResourceYUM {
+export type OSPolicyResourceFileResourceStateEnum =
+  | "DESIRED_STATE_UNSPECIFIED"
+  | "PRESENT"
+  | "ABSENT"
+  | "CONTENTS_MATCH";
+/** A resource that manages the state of a file. */
+export interface OSPolicyResourceFileResource {
+  /** A remote or local source. */
+  file?: OSPolicyResourceFile | undefined;
+  /** Consists of three octal digits which represent, in order, the permissions of the owner, group, and other users for the file (similarly to the numeric mode used in the linux chmod utility). Each digit represents a three bit number with the 4 bit corresponding to the read permissions, the 2 bit corresponds to the write bit, and the one bit corresponds to the execute permission. Default behavior is 755. Below are some examples of permissions and their associated values: read, write, and execute: 7 read and execute: 5 read and write: 6 read only: 4 */
+  permissions?: string | undefined;
+  /** Required. The absolute path of the file within the VM. */
+  path?: string | undefined;
+  /** Required. Desired state of the file. */
+  state?: OSPolicyResourceFileResourceStateEnum | (string & {}) | undefined;
+  /** A file with this content. The size of the content is limited to 32KiB. */
+  content?: string | undefined;
+}
+export type OSPolicyResourcePackageResourceDesiredStateEnum =
+  | "DESIRED_STATE_UNSPECIFIED"
+  | "INSTALLED"
+  | "REMOVED";
+/** A package managed by APT. - install: `apt-get update && apt-get -y install [name]` - remove: `apt-get -y remove [name]` */
+export interface OSPolicyResourcePackageResourceAPT {
   /** Required. Package name. */
   name?: string | undefined;
+}
+/** A package managed by YUM. - install: `yum -y install package` - remove: `yum -y remove package` */
+export type OSPolicyResourcePackageResourceYUM = OSPolicyResourcePackageResourceAPT;
+/** An RPM package file. RPM packages only support INSTALLED state. */
+export interface OSPolicyResourcePackageResourceRPM {
+  /** Whether dependencies should also be installed. - install when false: `rpm --upgrade --replacepkgs package.rpm` - install when true: `yum -y install package.rpm` or `zypper -y install package.rpm` */
+  pullDeps?: boolean | undefined;
+  /** Required. An rpm package. */
+  source?: OSPolicyResourceFile | undefined;
 }
 /** An MSI package. MSI packages only support INSTALLED state. */
 export interface OSPolicyResourcePackageResourceMSI {
@@ -365,12 +334,6 @@ export interface OSPolicyResourcePackageResourceMSI {
   /** Required. The MSI package. */
   source?: OSPolicyResourceFile | undefined;
 }
-export type OSPolicyResourcePackageResourceDesiredStateEnum =
-  | "DESIRED_STATE_UNSPECIFIED"
-  | "INSTALLED"
-  | "REMOVED";
-/** A package managed by Zypper. - install: `zypper -y install package` - remove: `zypper -y rm package` */
-export type OSPolicyResourcePackageResourceZypper = OSPolicyResourcePackageResourceYUM;
 /** A deb package file. dpkg packages only support INSTALLED state. */
 export interface OSPolicyResourcePackageResourceDeb {
   /** Required. A deb package. */
@@ -378,53 +341,28 @@ export interface OSPolicyResourcePackageResourceDeb {
   /** Whether dependencies should also be installed. - install when false: `dpkg -i package` - install when true: `apt-get update && apt-get -y install package.deb` */
   pullDeps?: boolean | undefined;
 }
-/** A package managed by APT. - install: `apt-get update && apt-get -y install [name]` - remove: `apt-get -y remove [name]` */
-export type OSPolicyResourcePackageResourceAPT = OSPolicyResourcePackageResourceYUM;
-/** An RPM package file. RPM packages only support INSTALLED state. */
-export interface OSPolicyResourcePackageResourceRPM {
-  /** Required. An rpm package. */
-  source?: OSPolicyResourceFile | undefined;
-  /** Whether dependencies should also be installed. - install when false: `rpm --upgrade --replacepkgs package.rpm` - install when true: `yum -y install package.rpm` or `zypper -y install package.rpm` */
-  pullDeps?: boolean | undefined;
-}
 /** A package managed by GooGet. - install: `googet -noconfirm install package` - remove: `googet -noconfirm remove package` */
-export type OSPolicyResourcePackageResourceGooGet = OSPolicyResourcePackageResourceYUM;
+export type OSPolicyResourcePackageResourceGooGet = OSPolicyResourcePackageResourceAPT;
+/** A package managed by Zypper. - install: `zypper -y install package` - remove: `zypper -y rm package` */
+export type OSPolicyResourcePackageResourceZypper = OSPolicyResourcePackageResourceAPT;
 /** A resource that manages a system package. */
 export interface OSPolicyResourcePackageResource {
-  /** A package managed by YUM. */
-  yum?: OSPolicyResourcePackageResourceYUM | undefined;
-  /** An MSI package. */
-  msi?: OSPolicyResourcePackageResourceMSI | undefined;
   /** Required. The desired state the agent should maintain for this package. */
   desiredState?: OSPolicyResourcePackageResourceDesiredStateEnum | (string & {}) | undefined;
-  /** A package managed by Zypper. */
-  zypper?: OSPolicyResourcePackageResourceYUM | undefined;
-  /** A deb package file. */
-  deb?: OSPolicyResourcePackageResourceDeb | undefined;
   /** A package managed by Apt. */
-  apt?: OSPolicyResourcePackageResourceYUM | undefined;
+  apt?: OSPolicyResourcePackageResourceAPT | undefined;
+  /** A package managed by YUM. */
+  yum?: OSPolicyResourcePackageResourceAPT | undefined;
   /** An rpm package file. */
   rpm?: OSPolicyResourcePackageResourceRPM | undefined;
+  /** An MSI package. */
+  msi?: OSPolicyResourcePackageResourceMSI | undefined;
+  /** A deb package file. */
+  deb?: OSPolicyResourcePackageResourceDeb | undefined;
   /** A package managed by GooGet. */
-  googet?: OSPolicyResourcePackageResourceYUM | undefined;
-}
-export type OSPolicyResourceFileResourceStateEnum =
-  | "DESIRED_STATE_UNSPECIFIED"
-  | "PRESENT"
-  | "ABSENT"
-  | "CONTENTS_MATCH";
-/** A resource that manages the state of a file. */
-export interface OSPolicyResourceFileResource {
-  /** Required. The absolute path of the file within the VM. */
-  path?: string | undefined;
-  /** Required. Desired state of the file. */
-  state?: OSPolicyResourceFileResourceStateEnum | (string & {}) | undefined;
-  /** A file with this content. The size of the content is limited to 32KiB. */
-  content?: string | undefined;
-  /** A remote or local source. */
-  file?: OSPolicyResourceFile | undefined;
-  /** Consists of three octal digits which represent, in order, the permissions of the owner, group, and other users for the file (similarly to the numeric mode used in the linux chmod utility). Each digit represents a three bit number with the 4 bit corresponding to the read permissions, the 2 bit corresponds to the write bit, and the one bit corresponds to the execute permission. Default behavior is 755. Below are some examples of permissions and their associated values: read, write, and execute: 7 read and execute: 5 read and write: 6 read only: 4 */
-  permissions?: string | undefined;
+  googet?: OSPolicyResourcePackageResourceAPT | undefined;
+  /** A package managed by Zypper. */
+  zypper?: OSPolicyResourcePackageResourceAPT | undefined;
 }
 /** An OS policy resource is used to define the desired state configuration and provides a specific functionality like installing/removing packages, executing a script etc. The system ensures that resources are always in their desired state by taking necessary actions if they have drifted from their desired state. */
 export interface OSPolicyResource {
@@ -432,12 +370,12 @@ export interface OSPolicyResource {
   repository?: OSPolicyResourceRepositoryResource | undefined;
   /** Exec resource */
   exec?: OSPolicyResourceExecResource | undefined;
-  /** Required. The id of the resource with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the OS policy. */
-  id?: string | undefined;
-  /** Package resource */
-  pkg?: OSPolicyResourcePackageResource | undefined;
   /** File resource */
   file?: OSPolicyResourceFileResource | undefined;
+  /** Package resource */
+  pkg?: OSPolicyResourcePackageResource | undefined;
+  /** Required. The id of the resource with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the OS policy. */
+  id?: string | undefined;
 }
 export type OSPolicyResourceList = Array<OSPolicyResource>;
 /** Filtering criteria to select VMs based on inventory details. */
@@ -458,27 +396,36 @@ export interface OSPolicyResourceGroup {
 export type OSPolicyResourceGroupList = Array<OSPolicyResourceGroup>;
 /** An OS policy defines the desired state configuration for a VM. */
 export interface OSPolicy {
-  /** This flag determines the OS policy compliance status when none of the resource groups within the policy are applicable for a VM. Set this value to `true` if the policy needs to be reported as compliant even if the policy has nothing to validate or enforce. */
-  allowNoResourceGroupMatch?: boolean | undefined;
   /** Required. The id of the OS policy with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the assignment. */
   id?: string | undefined;
   /** Required. Policy mode */
   mode?: OSPolicyModeEnum | (string & {}) | undefined;
-  /** Required. List of resource groups for the policy. For a particular VM, resource groups are evaluated in the order specified and the first resource group that is applicable is selected and the rest are ignored. If none of the resource groups are applicable for a VM, the VM is considered to be non-compliant w.r.t this policy. This behavior can be toggled by the flag `allow_no_resource_group_match` */
-  resourceGroups?: OSPolicyResourceGroupList | undefined;
   /** Policy description. Length of the description is limited to 1024 characters. */
   description?: string | undefined;
+  /** Required. List of resource groups for the policy. For a particular VM, resource groups are evaluated in the order specified and the first resource group that is applicable is selected and the rest are ignored. If none of the resource groups are applicable for a VM, the VM is considered to be non-compliant w.r.t this policy. This behavior can be toggled by the flag `allow_no_resource_group_match` */
+  resourceGroups?: OSPolicyResourceGroupList | undefined;
+  /** This flag determines the OS policy compliance status when none of the resource groups within the policy are applicable for a VM. Set this value to `true` if the policy needs to be reported as compliant even if the policy has nothing to validate or enforce. */
+  allowNoResourceGroupMatch?: boolean | undefined;
 }
 export type OSPolicyList = Array<OSPolicy>;
-/** VM inventory details. */
-export interface OSPolicyAssignmentInstanceFilterInventory {
-  /** The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions. */
-  osVersion?: string | undefined;
-  /** Required. The OS short name */
-  osShortName?: string | undefined;
+/** Message encapsulating a value that can be either absolute ("fixed") or relative ("percent") to a value. */
+export interface FixedOrPercent {
+  /** Specifies a fixed value. */
+  fixed?: number | undefined;
+  /** Specifies the relative value defined as a percentage, which will be multiplied by a reference value. */
+  percent?: number | undefined;
 }
-export type OSPolicyAssignmentInstanceFilterInventoryList =
-  Array<OSPolicyAssignmentInstanceFilterInventory>;
+/** Message to configure the rollout at the zonal level for the OS policy assignment. */
+export interface OSPolicyAssignmentRollout {
+  /** Required. This determines the minimum duration of time to wait after the configuration changes are applied through the current rollout. A VM continues to count towards the `disruption_budget` at least until this duration of time has passed after configuration changes are applied. */
+  minWaitDuration?: string | undefined;
+  /** Required. The maximum number (or percentage) of VMs per zone to disrupt at any given moment. */
+  disruptionBudget?: FixedOrPercent | undefined;
+}
+/** VM inventory details. */
+export type OSPolicyAssignmentInstanceFilterInventory = OSPolicyInventoryFilter;
+export type OSPolicyAssignmentInstanceFilterInventoryList = Array<OSPolicyInventoryFilter>;
+export type StringMap = { [key: string]: string | undefined };
 /** Message representing label set. * A label is a key value pair set for a VM. * A LabelSet is a set of labels. * Labels within a LabelSet are ANDed. In other words, a LabelSet is applicable for a VM only if it matches all the labels in the LabelSet. * Example: A LabelSet with 2 labels: `env=prod` and `type=webserver` will only be applicable for those VMs with both labels present. */
 export interface OSPolicyAssignmentLabelSet {
   /** Labels are identified by key/value pairs in this map. A VM should contain all the key/value pairs specified in this map to be selected. */
@@ -487,100 +434,147 @@ export interface OSPolicyAssignmentLabelSet {
 export type OSPolicyAssignmentLabelSetList = Array<OSPolicyAssignmentLabelSet>;
 /** Filters to select target VMs for an assignment. If more than one filter criteria is specified below, a VM will be selected if and only if it satisfies all of them. */
 export interface OSPolicyAssignmentInstanceFilter {
+  /** Target all VMs in the project. If true, no other criteria is permitted. */
+  all?: boolean | undefined;
   /** List of inventories to select VMs. A VM is selected if its inventory data matches at least one of the following inventories. */
   inventories?: OSPolicyAssignmentInstanceFilterInventoryList | undefined;
   /** List of label sets used for VM inclusion. If the list has more than one `LabelSet`, the VM is included if any of the label sets are applicable for the VM. */
   inclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
-  /** Target all VMs in the project. If true, no other criteria is permitted. */
-  all?: boolean | undefined;
   /** List of label sets used for VM exclusion. If the list has more than one label set, the VM is excluded if any of the label sets are applicable for the VM. */
   exclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
 }
 /** OS policy assignment is an API resource that is used to apply a set of OS policies to a dynamically targeted group of Compute Engine VM instances. An OS policy is used to define the desired state configuration for a Compute Engine VM instance through a set of configuration resources that provide capabilities such as installing or removing software packages, or executing a script. For more information about the OS policy resource definitions and examples, see [OS policy and OS policy assignment](https://cloud.google.com/compute/docs/os-configuration-management/working-with-os-policies). */
 export interface OSPolicyAssignment {
-  /** Output only. Indicates that this revision has been successfully rolled out in this zone and new VMs will be assigned OS policies from this revision. For a given OS policy assignment, there is only one revision with a value of `true` for this field. */
-  baseline?: boolean | undefined;
-  /** Output only. Indicates that reconciliation is in progress for the revision. This value is `true` when the `rollout_state` is one of: * IN_PROGRESS * CANCELLING */
-  reconciling?: boolean | undefined;
-  /** Required. Rollout to deploy the OS policy assignment. A rollout is triggered in the following situations: 1) OSPolicyAssignment is created. 2) OSPolicyAssignment is updated and the update contains changes to one of the following fields: - instance_filter - os_policies 3) OSPolicyAssignment is deleted. */
-  rollout?: OSPolicyAssignmentRollout | undefined;
-  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
-  name?: string | undefined;
-  /** Output only. OS policy assignment rollout state */
-  rolloutState?: OSPolicyAssignmentRolloutStateEnum | (string & {}) | undefined;
-  /** Output only. The timestamp that the revision was created. */
-  revisionCreateTime?: string | undefined;
-  /** The etag for this OS policy assignment. If this is provided on update, it must match the server's etag. */
-  etag?: string | undefined;
-  /** Required. List of OS policies to be applied to the VMs. */
-  osPolicies?: OSPolicyList | undefined;
-  /** Required. Filter to select VMs. */
-  instanceFilter?: OSPolicyAssignmentInstanceFilter | undefined;
   /** OS policy assignment description. Length of the description is limited to 1024 characters. */
   description?: string | undefined;
-  /** Output only. Server generated unique id for the OS policy assignment resource. */
-  uid?: string | undefined;
+  /** Output only. The timestamp that the revision was created. */
+  revisionCreateTime?: string | undefined;
   /** Output only. Indicates that this revision deletes the OS policy assignment. */
   deleted?: boolean | undefined;
+  /** Output only. OS policy assignment rollout state */
+  rolloutState?: OSPolicyAssignmentRolloutStateEnum | (string & {}) | undefined;
+  /** Output only. Indicates that reconciliation is in progress for the revision. This value is `true` when the `rollout_state` is one of: * IN_PROGRESS * CANCELLING */
+  reconciling?: boolean | undefined;
   /** Output only. The assignment revision ID A new revision is committed whenever a rollout is triggered for a OS policy assignment */
   revisionId?: string | undefined;
+  /** Required. List of OS policies to be applied to the VMs. */
+  osPolicies?: OSPolicyList | undefined;
+  /** Output only. Indicates that this revision has been successfully rolled out in this zone and new VMs will be assigned OS policies from this revision. For a given OS policy assignment, there is only one revision with a value of `true` for this field. */
+  baseline?: boolean | undefined;
+  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
+  name?: string | undefined;
+  /** Output only. Server generated unique id for the OS policy assignment resource. */
+  uid?: string | undefined;
+  /** Required. Rollout to deploy the OS policy assignment. A rollout is triggered in the following situations: 1) OSPolicyAssignment is created. 2) OSPolicyAssignment is updated and the update contains changes to one of the following fields: - instance_filter - os_policies 3) OSPolicyAssignment is deleted. */
+  rollout?: OSPolicyAssignmentRollout | undefined;
+  /** The etag for this OS policy assignment. If this is provided on update, it must match the server's etag. */
+  etag?: string | undefined;
+  /** Required. Filter to select VMs. */
+  instanceFilter?: OSPolicyAssignmentInstanceFilter | undefined;
 }
 /** Represents a resource that is being orchestrated by the policy orchestrator. */
 export interface GoogleCloudOsconfigV2beta__OrchestratedResource {
-  /** Optional. OSPolicyAssignment resource to be created, updated or deleted. Name field is ignored and replace with a generated value. With this field set, orchestrator will perform actions on `project/{project}/locations/{zone}/osPolicyAssignments/{resource_id}` resources, where `project` and `zone` pairs come from the expanded scope, and `resource_id` comes from the `resource_id` field of orchestrator resource. */
-  osPolicyAssignmentV1Payload?: OSPolicyAssignment | undefined;
   /** Optional. ID of the resource to be used while generating set of affected resources. For UPSERT action the value is auto-generated during PolicyOrchestrator creation when not set. When the value is set it should following next restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. For DELETE action, ID must be specified explicitly during PolicyOrchestrator creation. */
   id?: string | undefined;
+  /** Optional. OSPolicyAssignment resource to be created, updated or deleted. Name field is ignored and replace with a generated value. With this field set, orchestrator will perform actions on `project/{project}/locations/{zone}/osPolicyAssignments/{resource_id}` resources, where `project` and `zone` pairs come from the expanded scope, and `resource_id` comes from the `resource_id` field of orchestrator resource. */
+  osPolicyAssignmentV1Payload?: OSPolicyAssignment | undefined;
+}
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+}
+export type GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationStateStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROCESSING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED"
+  | "UNKNOWN";
+/** Describes the state of a single iteration of the orchestrator. */
+export interface GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState {
+  /** Output only. Unique identifier of the iteration. */
+  iterationId?: string | undefined;
+  /** Output only. Error thrown in the wave iteration. */
+  error?: Status | undefined;
+  /** Output only. An estimated percentage of the progress. Number between 0 and 100. */
+  progress?: number | undefined;
+  /** Output only. Start time of the wave iteration. */
+  startTime?: string | undefined;
+  /** Output only. Number of orchestration actions which failed so far. For more details, query the Cloud Logs. */
+  failedActions?: string | undefined;
+  /** Output only. Overall number of actions done by the orchestrator so far. */
+  performedActions?: string | undefined;
+  /** Output only. Finish time of the wave iteration. */
+  finishTime?: string | undefined;
+  /** Output only. State of the iteration. */
+  state?:
+    | GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationStateStateEnum
+    | (string & {})
+    | undefined;
+}
+/** Describes the state of the orchestration process. */
+export interface GoogleCloudOsconfigV2beta_PolicyOrchestrator_OrchestrationState {
+  /** Output only. Current Wave iteration state. */
+  currentIterationState?: GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState | undefined;
+  /** Output only. Previous Wave iteration state. */
+  previousIterationState?: GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState | undefined;
 }
 /** A policy orchestrator manages project-level and zone-level policy resources, such as OS policy assignments. It provides methods to create, update, and delete these resources across projects and locations at scale. The policy orchestrator operates as a continuous loop. In each iteration, the orchestrator identifies the set of resources to be modified and progressively applies changes. If the set of resources changes over time (for example, if you add new projects), subsequent iterations address those changes. The orchestrator can either upsert or delete policy resources. For more details, see the `action` and `orchestrated_resource` fields. The policy orchestrator does not manage the lifecycle of the resources it creates. Each iteration is independent and, besides Cloud Logging, the orchestrator retains only a minimal history of past actions. Deleting the orchestrator does not affect previously created resources; these resources remain in their current state. Similarly, removing projects from the orchestrator's scope does not affect existing resources. */
 export interface GoogleCloudOsconfigV2beta__PolicyOrchestrator {
-  /** Optional. Defines scope for the orchestration, in context of the enclosing PolicyOrchestrator resource. Scope is expanded into a list of pairs, in which the rollout action will take place. Expansion starts with a Folder resource parenting the PolicyOrchestrator resource: - All the descendant projects are listed. - List of project is cross joined with a list of all available zones. - Resulting list of pairs is filtered according to the selectors. */
-  orchestrationScope?: GoogleCloudOsconfigV2beta__OrchestrationScope | undefined;
-  /** Required. Action to be done by the orchestrator in `projects/{project_id}/zones/{zone_id}` locations defined by the `orchestration_scope`. Allowed values: - `UPSERT` - Orchestrator will create or update target resources. - `DELETE` - Orchestrator will delete target resources, if they exist */
-  action?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Optional. State of the orchestrator. Can be updated to change orchestrator behaviour. Allowed values: - `ACTIVE` - orchestrator is actively looking for actions to be taken. - `STOPPED` - orchestrator won't make any changes. Note: There might be more states added in the future. We use string here instead of an enum, to avoid the need of propagating new states to all the client code. */
-  state?: string | undefined;
-  /** Output only. State of the orchestration. */
-  orchestrationState?: GoogleCloudOsconfigV2beta_PolicyOrchestrator_OrchestrationState | undefined;
-  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Output only. Set to true, if there are ongoing changes being applied by the orchestrator. */
-  reconciling?: boolean | undefined;
-  /** Output only. Timestamp when the policy orchestrator resource was last modified. */
-  updateTime?: string | undefined;
-  /** Required. Resource to be orchestrated by the policy orchestrator. */
-  orchestratedResource?: GoogleCloudOsconfigV2beta__OrchestratedResource | undefined;
-  /** Output only. Timestamp when the policy orchestrator resource was created. */
-  createTime?: string | undefined;
   /** Optional. Freeform text describing the purpose of the resource. */
   description?: string | undefined;
+  /** Output only. Timestamp when the policy orchestrator resource was last modified. */
+  updateTime?: string | undefined;
   /** Immutable. Identifier. In the following format: * `organizations/{organization_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `folders/{folder_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `projects/{project_id_or_number}/locations/global/policyOrchestrators/{orchestrator_id}` */
   name?: string | undefined;
+  /** Optional. State of the orchestrator. Can be updated to change orchestrator behaviour. Allowed values: - `ACTIVE` - orchestrator is actively looking for actions to be taken. - `STOPPED` - orchestrator won't make any changes. Note: There might be more states added in the future. We use string here instead of an enum, to avoid the need of propagating new states to all the client code. */
+  state?: string | undefined;
+  /** Optional. Defines scope for the orchestration, in context of the enclosing PolicyOrchestrator resource. Scope is expanded into a list of pairs, in which the rollout action will take place. Expansion starts with a Folder resource parenting the PolicyOrchestrator resource: - All the descendant projects are listed. - List of project is cross joined with a list of all available zones. - Resulting list of pairs is filtered according to the selectors. */
+  orchestrationScope?: GoogleCloudOsconfigV2beta__OrchestrationScope | undefined;
+  /** Required. Resource to be orchestrated by the policy orchestrator. */
+  orchestratedResource?: GoogleCloudOsconfigV2beta__OrchestratedResource | undefined;
+  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Output only. Timestamp when the policy orchestrator resource was created. */
+  createTime?: string | undefined;
+  /** Output only. Set to true, if there are ongoing changes being applied by the orchestrator. */
+  reconciling?: boolean | undefined;
+  /** Output only. State of the orchestration. */
+  orchestrationState?: GoogleCloudOsconfigV2beta_PolicyOrchestrator_OrchestrationState | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Required. Action to be done by the orchestrator in `projects/{project_id}/zones/{zone_id}` locations defined by the `orchestration_scope`. Allowed values: - `UPSERT` - Orchestrator will create or update target resources. - `DELETE` - Orchestrator will delete target resources, if they exist */
+  action?: string | undefined;
 }
 export interface CreateFoldersLocationsGlobalPolicyOrchestratorsRequest extends GoogleCloudOsconfigV2beta__PolicyOrchestrator {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource name in the form of: * `organizations/{organization_id}/locations/global` * `folders/{folder_id}/locations/global` * `projects/{project_id_or_number}/locations/global` */
-  parent: string;
   /** Required. The logical identifier of the policy orchestrator, with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the parent. */
   policyOrchestratorId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The parent resource name in the form of: * `organizations/{organization_id}/locations/global` * `folders/{folder_id}/locations/global` * `projects/{project_id_or_number}/locations/global` */
+  parent: string;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
 export interface CreateOrganizationsLocationsGlobalPolicyOrchestratorsRequest extends GoogleCloudOsconfigV2beta__PolicyOrchestrator {
   /** Selector specifying which fields to include in a partial response. */
@@ -605,10 +599,10 @@ export interface CreateProjectsLocationsGlobalPolicyOrchestratorsRequest extends
 export interface DeleteFoldersLocationsGlobalPolicyOrchestratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the resource to be deleted. */
-  name: string;
   /** Optional. The current etag of the policy orchestrator. If an etag is provided and does not match the current etag of the policy orchestrator, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
+  /** Required. Name of the resource to be deleted. */
+  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -621,12 +615,12 @@ export interface DeleteFoldersLocationsOperationsRequest {
 export interface DeleteOrganizationsLocationsGlobalPolicyOrchestratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The current etag of the policy orchestrator. If an etag is provided and does not match the current etag of the policy orchestrator, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
   /** Required. Name of the resource to be deleted. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. The current etag of the policy orchestrator. If an etag is provided and does not match the current etag of the policy orchestrator, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
 }
 export interface DeleteOrganizationsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -637,12 +631,12 @@ export interface DeleteOrganizationsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsGlobalPolicyOrchestratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The current etag of the policy orchestrator. If an etag is provided and does not match the current etag of the policy orchestrator, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. Name of the resource to be deleted. */
   name: string;
+  /** Optional. The current etag of the policy orchestrator. If an etag is provided and does not match the current etag of the policy orchestrator, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -689,14 +683,14 @@ export interface GetProjectsLocationsOperationsRequest {
 export interface ListFoldersLocationsGlobalPolicyOrchestratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
 }
@@ -704,92 +698,92 @@ export type GoogleCloudOsconfigV2beta__PolicyOrchestratorList =
   Array<GoogleCloudOsconfigV2beta__PolicyOrchestrator>;
 /** Response for the list policy orchestrator resources. */
 export interface GoogleCloudOsconfigV2beta__ListPolicyOrchestratorsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The policy orchestrators for the specified parent resource. */
   policyOrchestrators?: GoogleCloudOsconfigV2beta__PolicyOrchestratorList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListFoldersLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface ListOrganizationsLocationsGlobalPolicyOrchestratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
-  /** Required. The parent resource name. */
-  parent: string;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
 }
 export interface ListOrganizationsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsGlobalPolicyOrchestratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
 }
 export interface PatchFoldersLocationsGlobalPolicyOrchestratorsRequest extends Omit<
   GoogleCloudOsconfigV2beta__PolicyOrchestrator,
@@ -797,10 +791,10 @@ export interface PatchFoldersLocationsGlobalPolicyOrchestratorsRequest extends O
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. Identifier. In the following format: * `organizations/{organization_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `folders/{folder_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `projects/{project_id_or_number}/locations/global/policyOrchestrators/{orchestrator_id}` */
-  name: string;
   /** Optional. The list of fields to merge into the existing policy orchestrator. A special ["*"] field mask can be used to simply replace the entire resource. Otherwise, for all paths referenced in the mask, following merge rules are used: * output only fields are ignored, * primitive fields are replaced, * repeated fields are replaced, * map fields are merged key by key, * message fields are cleared if not set in the request, otherwise they are merged recursively (in particular - message fields set to an empty message has no side effects) If field mask (or its paths) is not specified, it is automatically inferred from the request using following rules: * primitive fields are listed, if set to a non-default value (as there is no way to distinguish between default and unset value), * map and repeated fields are listed, * `google.protobuf.Any` fields are listed, * other message fields are traversed recursively. Note: implicit mask does not allow clearing fields. */
   updateMask?: string | undefined;
+  /** Immutable. Identifier. In the following format: * `organizations/{organization_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `folders/{folder_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `projects/{project_id_or_number}/locations/global/policyOrchestrators/{orchestrator_id}` */
+  name: string;
 }
 export interface PatchOrganizationsLocationsGlobalPolicyOrchestratorsRequest extends Omit<
   GoogleCloudOsconfigV2beta__PolicyOrchestrator,
@@ -808,10 +802,10 @@ export interface PatchOrganizationsLocationsGlobalPolicyOrchestratorsRequest ext
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to merge into the existing policy orchestrator. A special ["*"] field mask can be used to simply replace the entire resource. Otherwise, for all paths referenced in the mask, following merge rules are used: * output only fields are ignored, * primitive fields are replaced, * repeated fields are replaced, * map fields are merged key by key, * message fields are cleared if not set in the request, otherwise they are merged recursively (in particular - message fields set to an empty message has no side effects) If field mask (or its paths) is not specified, it is automatically inferred from the request using following rules: * primitive fields are listed, if set to a non-default value (as there is no way to distinguish between default and unset value), * map and repeated fields are listed, * `google.protobuf.Any` fields are listed, * other message fields are traversed recursively. Note: implicit mask does not allow clearing fields. */
-  updateMask?: string | undefined;
   /** Immutable. Identifier. In the following format: * `organizations/{organization_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `folders/{folder_id}/locations/global/policyOrchestrators/{orchestrator_id}` * `projects/{project_id_or_number}/locations/global/policyOrchestrators/{orchestrator_id}` */
   name: string;
+  /** Optional. The list of fields to merge into the existing policy orchestrator. A special ["*"] field mask can be used to simply replace the entire resource. Otherwise, for all paths referenced in the mask, following merge rules are used: * output only fields are ignored, * primitive fields are replaced, * repeated fields are replaced, * map fields are merged key by key, * message fields are cleared if not set in the request, otherwise they are merged recursively (in particular - message fields set to an empty message has no side effects) If field mask (or its paths) is not specified, it is automatically inferred from the request using following rules: * primitive fields are listed, if set to a non-default value (as there is no way to distinguish between default and unset value), * map and repeated fields are listed, * `google.protobuf.Any` fields are listed, * other message fields are traversed recursively. Note: implicit mask does not allow clearing fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsGlobalPolicyOrchestratorsRequest extends Omit<
   GoogleCloudOsconfigV2beta__PolicyOrchestrator,
@@ -1129,7 +1123,7 @@ export const getFoldersLocationsGlobalPolicyOrchestrators: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetFoldersLocationsGlobalPolicyOrchestratorsRequest>,
-  output: __S(1032, __c32, 8) as any as S.Schema<GoogleCloudOsconfigV2beta__PolicyOrchestrator>,
+  output: __S(1031, __c32, 7) as any as S.Schema<GoogleCloudOsconfigV2beta__PolicyOrchestrator>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1172,7 +1166,7 @@ export const getOrganizationsLocationsGlobalPolicyOrchestrators: API.OperationMe
     __c8,
     0,
   ) as any as S.Schema<GetOrganizationsLocationsGlobalPolicyOrchestratorsRequest>,
-  output: __S(1032, __c32, 8) as any as S.Schema<GoogleCloudOsconfigV2beta__PolicyOrchestrator>,
+  output: __S(1031, __c32, 7) as any as S.Schema<GoogleCloudOsconfigV2beta__PolicyOrchestrator>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1212,7 +1206,7 @@ export const getProjectsLocationsGlobalPolicyOrchestrators: API.OperationMethod<
     __c10,
     0,
   ) as any as S.Schema<GetProjectsLocationsGlobalPolicyOrchestratorsRequest>,
-  output: __S(1032, __c32, 8) as any as S.Schema<GoogleCloudOsconfigV2beta__PolicyOrchestrator>,
+  output: __S(1031, __c32, 7) as any as S.Schema<GoogleCloudOsconfigV2beta__PolicyOrchestrator>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1474,8 +1468,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1510,9 +1504,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1546,9 +1540,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1684,10 +1678,10 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1702,13 +1696,13 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1032, __c32, 8));
+      return S.Array(__S(1031, __c32, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(960, __c30, 0)),
           policyOrchestrators: S.optional(__S(416, __c13, 0)),
+          unreachable: S.optional(__S(960, __c30, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudOsconfigV2beta__ListPolicyOrchestratorsResponse" });
   }
@@ -1719,11 +1713,11 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1741,9 +1735,9 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(480, __c15, 0)),
-          unreachable: S.optional(__S(960, __c30, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(960, __c30, 0)),
+          operations: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1754,11 +1748,11 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1775,11 +1769,11 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1796,11 +1790,11 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1817,11 +1811,11 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1837,11 +1831,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1032, __c32, 8),
+          __S(1031, __c32, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1858,11 +1852,11 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1032, __c32, 8),
+          __S(1031, __c32, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1879,7 +1873,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1032, __c32, 8),
+          __S(1031, __c32, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1960,12 +1954,12 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1032, __c32, 8),
+          __S(1031, __c32, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             policyOrchestratorId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1986,9 +1980,9 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(897, __c28, 1)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
+          details: S.optional(__S(897, __c28, 1)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -1998,11 +1992,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(896, __c28, 0)),
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(898, __c28, 2)),
           response: S.optional(__S(896, __c28, 0)),
+          done: S.optional(S.Boolean),
           name: S.optional(S.String),
+          error: S.optional(__S(898, __c28, 2)),
+          metadata: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2018,23 +2012,23 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          includedLocations: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudOsconfigV2beta_OrchestrationScope_LocationSelector" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           includedProjects: S.optional(__S(960, __c30, 0)),
           includedFolders: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudOsconfigV2beta_OrchestrationScope_ResourceHierarchySelector",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          includedLocations: S.optional(__S(960, __c30, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudOsconfigV2beta_OrchestrationScope_LocationSelector" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceHierarchySelector: S.optional(__S(992, __c31, 0)),
-          locationSelector: S.optional(__S(993, __c31, 1)),
+          locationSelector: S.optional(__S(992, __c31, 0)),
+          resourceHierarchySelector: S.optional(__S(993, __c31, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudOsconfigV2beta_OrchestrationScope_Selector" });
     case 3:
@@ -2046,281 +2040,279 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudOsconfigV2beta__OrchestrationScope" });
     case 5:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          baseUrl: S.optional(S.String),
+          id: S.optional(S.String),
+          gpgKeys: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceZypperRepository" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          finishTime: S.optional(S.String),
-          progress: S.optional(S.Number),
-          iterationId: S.optional(S.String),
-          failedActions: S.optional(S.String),
-          error: S.optional(__S(898, __c28, 2)),
-          performedActions: S.optional(S.String),
-          startTime: S.optional(S.String),
-          state: S.optional(S.String),
+          name: S.optional(S.String),
+          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState" });
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceGooRepository" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          currentIterationState: S.optional(__S(998, __c31, 6)),
-          previousIterationState: S.optional(__S(998, __c31, 6)),
-        }),
-      ).annotate({ identifier: "GoogleCloudOsconfigV2beta_PolicyOrchestrator_OrchestrationState" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          percent: S.optional(S.Number),
-          fixed: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FixedOrPercent" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          disruptionBudget: S.optional(__S(1000, __c31, 8)),
-          minWaitDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyAssignmentRollout" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          gpgKeys: S.optional(__S(960, __c30, 0)),
-          id: S.optional(S.String),
-          baseUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceZypperRepository" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
+          distribution: S.optional(S.String),
           components: S.optional(__S(960, __c30, 0)),
           archiveType: S.optional(S.String),
           uri: S.optional(S.String),
-          distribution: S.optional(S.String),
           gpgKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceRepositoryResourceAptRepository" });
-    case 12:
+    case 8:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           id: S.optional(S.String),
           gpgKeys: S.optional(__S(960, __c30, 0)),
-          displayName: S.optional(S.String),
           baseUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceRepositoryResourceYumRepository" });
-    case 13:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceGooRepository" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          zypper: S.optional(__S(1002, __c31, 10)),
-          apt: S.optional(__S(1003, __c31, 11)),
-          yum: S.optional(__S(1004, __c31, 12)),
-          goo: S.optional(__S(1005, __c31, 13)),
+          zypper: S.optional(__S(997, __c31, 5)),
+          goo: S.optional(__S(998, __c31, 6)),
+          apt: S.optional(__S(999, __c31, 7)),
+          yum: S.optional(__S(1000, __c31, 8)),
         }),
       ).annotate({ identifier: "OSPolicyResourceRepositoryResource" });
-    case 15:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           generation: S.optional(S.String),
-          object: S.optional(S.String),
           bucket: S.optional(S.String),
+          object: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceFileGcs" });
-    case 16:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           sha256Checksum: S.optional(S.String),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceFileRemote" });
-    case 17:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          gcs: S.optional(__S(1007, __c31, 15)),
-          localPath: S.optional(S.String),
-          remote: S.optional(__S(1008, __c31, 16)),
           allowInsecure: S.optional(S.Boolean),
+          localPath: S.optional(S.String),
+          gcs: S.optional(__S(1002, __c31, 10)),
+          remote: S.optional(__S(1003, __c31, 11)),
         }),
       ).annotate({ identifier: "OSPolicyResourceFile" });
-    case 18:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          outputFilePath: S.optional(S.String),
-          file: S.optional(__S(1009, __c31, 17)),
-          script: S.optional(S.String),
           interpreter: S.optional(S.String),
+          outputFilePath: S.optional(S.String),
           args: S.optional(__S(960, __c30, 0)),
+          file: S.optional(__S(1004, __c31, 12)),
+          script: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceExecResourceExec" });
-    case 19:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          validate: S.optional(__S(1010, __c31, 18)),
-          enforce: S.optional(__S(1010, __c31, 18)),
+          validate: S.optional(__S(1005, __c31, 13)),
+          enforce: S.optional(__S(1005, __c31, 13)),
         }),
       ).annotate({ identifier: "OSPolicyResourceExecResource" });
-    case 20:
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(__S(1004, __c31, 12)),
+          permissions: S.optional(S.String),
+          path: S.optional(S.String),
+          state: S.optional(S.String),
+          content: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceFileResource" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceYUM" });
-    case 21:
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceAPT" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          pullDeps: S.optional(S.Boolean),
+          source: S.optional(__S(1004, __c31, 12)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceRPM" });
+    case 18:
       return S.suspend(() =>
         S.Struct({
           properties: S.optional(__S(960, __c30, 0)),
-          source: S.optional(__S(1009, __c31, 17)),
+          source: S.optional(__S(1004, __c31, 12)),
         }),
       ).annotate({ identifier: "OSPolicyResourcePackageResourceMSI" });
-    case 22:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(1009, __c31, 17)),
+          source: S.optional(__S(1004, __c31, 12)),
           pullDeps: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OSPolicyResourcePackageResourceDeb" });
-    case 23:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          yum: S.optional(__S(1012, __c31, 20)),
-          msi: S.optional(__S(1013, __c31, 21)),
           desiredState: S.optional(S.String),
-          zypper: S.optional(__S(1012, __c31, 20)),
-          deb: S.optional(__S(1014, __c31, 22)),
-          apt: S.optional(__S(1012, __c31, 20)),
-          rpm: S.optional(__S(1014, __c31, 22)),
-          googet: S.optional(__S(1012, __c31, 20)),
+          apt: S.optional(__S(1008, __c31, 16)),
+          yum: S.optional(__S(1008, __c31, 16)),
+          rpm: S.optional(__S(1009, __c31, 17)),
+          msi: S.optional(__S(1010, __c31, 18)),
+          deb: S.optional(__S(1011, __c31, 19)),
+          googet: S.optional(__S(1008, __c31, 16)),
+          zypper: S.optional(__S(1008, __c31, 16)),
         }),
       ).annotate({ identifier: "OSPolicyResourcePackageResource" });
-    case 24:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          state: S.optional(S.String),
-          content: S.optional(S.String),
-          file: S.optional(__S(1009, __c31, 17)),
-          permissions: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceFileResource" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.optional(__S(1006, __c31, 14)),
-          exec: S.optional(__S(1011, __c31, 19)),
+          repository: S.optional(__S(1001, __c31, 9)),
+          exec: S.optional(__S(1006, __c31, 14)),
+          file: S.optional(__S(1007, __c31, 15)),
+          pkg: S.optional(__S(1012, __c31, 20)),
           id: S.optional(S.String),
-          pkg: S.optional(__S(1015, __c31, 23)),
-          file: S.optional(__S(1016, __c31, 24)),
         }),
       ).annotate({ identifier: "OSPolicyResource" });
-    case 26:
-      return S.Array(__S(1017, __c31, 25));
-    case 27:
+    case 22:
+      return S.Array(__S(1013, __c31, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           osShortName: S.optional(S.String),
           osVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyInventoryFilter" });
+    case 24:
+      return S.Array(__S(1015, __c31, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          resources: S.optional(__S(1014, __c31, 22)),
+          inventoryFilters: S.optional(__S(1016, __c31, 24)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceGroup" });
+    case 26:
+      return S.Array(__S(1017, __c31, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          mode: S.optional(S.String),
+          description: S.optional(S.String),
+          resourceGroups: S.optional(__S(1018, __c31, 26)),
+          allowNoResourceGroupMatch: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "OSPolicy" });
     case 28:
       return S.Array(__S(1019, __c31, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1018, __c31, 26)),
-          inventoryFilters: S.optional(__S(1020, __c31, 28)),
+          fixed: S.optional(S.Number),
+          percent: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "OSPolicyResourceGroup" });
+      ).annotate({ identifier: "FixedOrPercent" });
     case 30:
-      return S.Array(__S(1021, __c31, 29));
-    case 31:
       return S.suspend(() =>
         S.Struct({
-          allowNoResourceGroupMatch: S.optional(S.Boolean),
-          id: S.optional(S.String),
-          mode: S.optional(S.String),
-          resourceGroups: S.optional(__S(1022, __c31, 30)),
-          description: S.optional(S.String),
+          minWaitDuration: S.optional(S.String),
+          disruptionBudget: S.optional(__S(1021, __c31, 29)),
         }),
-      ).annotate({ identifier: "OSPolicy" });
+      ).annotate({ identifier: "OSPolicyAssignmentRollout" });
+    case 31:
+      return S.Record(S.String, S.String);
   }
 }
 function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1023, __c31, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          osVersion: S.optional(S.String),
-          osShortName: S.optional(S.String),
+          labels: S.optional(__S(1023, __c31, 31)),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilterInventory" });
+      ).annotate({ identifier: "OSPolicyAssignmentLabelSet" });
+    case 1:
+      return S.Array(__S(1024, __c32, 0));
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.Boolean),
+          inventories: S.optional(__S(1016, __c31, 24)),
+          inclusionLabels: S.optional(__S(1025, __c32, 1)),
+          exclusionLabels: S.optional(__S(1025, __c32, 1)),
+        }),
+      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilter" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(997, __c31, 5)),
+          description: S.optional(S.String),
+          revisionCreateTime: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+          rolloutState: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          revisionId: S.optional(S.String),
+          osPolicies: S.optional(__S(1020, __c31, 28)),
+          baseline: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          rollout: S.optional(__S(1022, __c31, 30)),
+          etag: S.optional(S.String),
+          instanceFilter: S.optional(__S(1026, __c32, 2)),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentLabelSet" });
+      ).annotate({ identifier: "OSPolicyAssignment" });
     case 4:
-      return S.Array(__S(1027, __c32, 3));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          osPolicyAssignmentV1Payload: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "GoogleCloudOsconfigV2beta__OrchestratedResource" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          inventories: S.optional(__S(1026, __c32, 2)),
-          inclusionLabels: S.optional(__S(1028, __c32, 4)),
-          all: S.optional(S.Boolean),
-          exclusionLabels: S.optional(__S(1028, __c32, 4)),
+          iterationId: S.optional(S.String),
+          error: S.optional(__S(898, __c28, 2)),
+          progress: S.optional(S.Number),
+          startTime: S.optional(S.String),
+          failedActions: S.optional(S.String),
+          performedActions: S.optional(S.String),
+          finishTime: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilter" });
+      ).annotate({ identifier: "GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          baseline: S.optional(S.Boolean),
-          reconciling: S.optional(S.Boolean),
-          rollout: S.optional(__S(1001, __c31, 9)),
-          name: S.optional(S.String),
-          rolloutState: S.optional(S.String),
-          revisionCreateTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          osPolicies: S.optional(__S(1024, __c32, 0)),
-          instanceFilter: S.optional(__S(1029, __c32, 5)),
-          description: S.optional(S.String),
-          uid: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
-          revisionId: S.optional(S.String),
+          currentIterationState: S.optional(__S(1029, __c32, 5)),
+          previousIterationState: S.optional(__S(1029, __c32, 5)),
         }),
-      ).annotate({ identifier: "OSPolicyAssignment" });
+      ).annotate({ identifier: "GoogleCloudOsconfigV2beta_PolicyOrchestrator_OrchestrationState" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          osPolicyAssignmentV1Payload: S.optional(__S(1030, __c32, 6)),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudOsconfigV2beta__OrchestratedResource" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          orchestrationScope: S.optional(__S(996, __c31, 4)),
-          action: S.optional(S.String),
-          labels: S.optional(__S(997, __c31, 5)),
-          state: S.optional(S.String),
-          orchestrationState: S.optional(__S(999, __c31, 7)),
-          etag: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          orchestratedResource: S.optional(__S(1031, __c32, 7)),
-          createTime: S.optional(S.String),
           description: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          orchestrationScope: S.optional(__S(996, __c31, 4)),
+          orchestratedResource: S.optional(__S(1028, __c32, 4)),
+          etag: S.optional(S.String),
+          createTime: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          orchestrationState: S.optional(__S(1030, __c32, 6)),
+          labels: S.optional(__S(1023, __c31, 31)),
+          action: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudOsconfigV2beta__PolicyOrchestrator" });
   }
@@ -2330,7 +2322,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1032, __c32, 8),
+          __S(1031, __c32, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2352,7 +2344,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1032, __c32, 8),
+          __S(1031, __c32, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),

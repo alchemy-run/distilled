@@ -155,105 +155,36 @@ export interface TerraformVariable {
   inputValue?: unknown | undefined;
 }
 export type TerraformVariableMap = { [key: string]: TerraformVariable | undefined };
-export type DeploymentStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING"
-  | "FAILED";
-export type DatabaseTenancyModelEnum = "TENANCY_MODEL_UNSPECIFIED" | "SHARED" | "SOLE_TENANT";
-/** Database details. */
-export interface Database {
-  /** Optional. The name of a secondary-sole-tenant node/node group. */
-  secondarySoleTenantNode?: string | undefined;
-  /** Required. Secret Manager secret. */
-  secretManagerSecret?: string | undefined;
-  /** Optional. The type of a primary sole-tenant node/node group. E.g., compute.googleapis.com/node-name. */
-  soleTenantNodeType?: string | undefined;
-  /** Required. Machine type. */
-  machineType?: string | undefined;
-  /** Required. Whether simultaneous multithreading is enabled or not. */
-  smt?: boolean | undefined;
-  /** Optional. The type of a secondary-sole-tenant node/node group. E.g., compute.googleapis.com/node-name. */
-  secondarySoleTenantNodeType?: string | undefined;
-  /** Optional. The name of a primary sole-tenant node/node group. */
-  soleTenantNode?: string | undefined;
-  /** Required. Whether to have TempDB on local SSD. */
-  tempdbOnSsd?: boolean | undefined;
-  /** Required. Disk type. */
-  diskType?: string | undefined;
-  /** Optional. Only useful for Linux High Availability setup. */
-  floatingIpAddress?: string | undefined;
-  /** Required. SHARED or SOLE_TENANT. */
-  tenancyModel?: DatabaseTenancyModelEnum | (string & {}) | undefined;
-}
-export type SqlServerWorkloadEnvironmentTypeEnum =
-  | "ENVIRONMENT_TYPE_UNSPECIFIED"
-  | "NON_PRODUCTION"
-  | "PRODUCTION";
-export type SqlServerWorkloadSqlServerVersionEnum =
-  | "SQL_SERVER_VERSION_TYPE_UNSPECIFIED"
-  | "SQL_SERVER_VERSION_TYPE_2017"
-  | "SQL_SERVER_VERSION_TYPE_2019"
-  | "SQL_SERVER_VERSION_TYPE_2022";
-export type SqlServerWorkloadSqlServerEditionEnum =
-  | "SQL_SERVER_EDITION_TYPE_UNSPECIFIED"
-  | "SQL_SERVER_EDITION_TYPE_DEVELOPER"
-  | "SQL_SERVER_EDITION_TYPE_ENTERPRISE"
-  | "SQL_SERVER_EDITION_TYPE_STANDARD"
-  | "SQL_SERVER_EDITION_TYPE_WEB";
 export type SqlServerWorkloadHaTypeEnum = "HA_TYPE_UNSPECIFIED" | "AOAG" | "FCI";
-export type SqlServerWorkloadOperatingSystemTypeEnum =
-  | "OPERATING_SYSTEM_TYPE_UNSPECIFIED"
-  | "WINDOWS"
-  | "UBUNTU"
-  | "RED_HAT_ENTERPRISE_LINUX"
-  | "SUSE";
-/** Pacemaker configuration. */
-export interface Pacemaker {
-  /** Required. Pacemaker cluster secret name. */
-  pacemakerClusterSecret?: string | undefined;
-  /** Required. Bucket location for node certificates. */
-  bucketNameNodeCertificates?: string | undefined;
-  /** Required. Pacemaker cluster name. */
-  pacemakerCluster?: string | undefined;
-  /** Required. SQL Pacemaker secret name. */
-  sqlPacemakerSecret?: string | undefined;
-  /** Required. SQL Pacemaker username. */
-  sqlPacemakerUsername?: string | undefined;
-  /** Required. Pacemaker cluster username. */
-  pacemakerClusterUsername?: string | undefined;
-}
+export type SqlServerWorkloadDeploymentModelEnum =
+  | "DEPLOYMENT_MODEL_UNSPECIFIED"
+  | "HIGH_AVAILABILITY"
+  | "SINGLE_INSTANCE";
 export type SqlLocationDetailsInternetAccessEnum =
   | "INTERNET_ACCESS_UNSPECIFIED"
   | "ALLOW_EXTERNAL_IP"
   | "CONFIGURE_NAT";
 /** Location and networking details for configuring SQL server workload. */
 export interface SqlLocationDetails {
-  /** Required. The project that infrastructure is deployed in. Currently only supports the same project where the deployment resource exists. */
-  gcpProjectId?: string | undefined;
   /** Optional. Secondary zone cannot be the same as primary_zone and is only for High Availability deployment mode. */
   secondaryZone?: string | undefined;
-  /** Required. Region name. */
-  region?: string | undefined;
   /** Required. Primary zone. */
   primaryZone?: string | undefined;
-  /** Required. Network name. */
-  network?: string | undefined;
-  /** Optional. Create a new DNS zone when the field is empty. Only shown for `Using an existing DNS`. List of existing DNS zones. Terraform variable name: existing_dns_zone_name. */
-  dnsZone?: string | undefined;
   /** Required. Subnetwork name. */
   subnetwork?: string | undefined;
-  /** Required. Internet Access. */
-  internetAccess?: SqlLocationDetailsInternetAccessEnum | (string & {}) | undefined;
   /** Optional. Tertiary zone cannot be the same as primary_zone and secondary_zone, and it is only for High Availability deployment mode. */
   tertiaryZone?: string | undefined;
+  /** Required. Network name. */
+  network?: string | undefined;
+  /** Required. Region name. */
+  region?: string | undefined;
+  /** Required. The project that infrastructure is deployed in. Currently only supports the same project where the deployment resource exists. */
+  gcpProjectId?: string | undefined;
+  /** Optional. Create a new DNS zone when the field is empty. Only shown for `Using an existing DNS`. List of existing DNS zones. Terraform variable name: existing_dns_zone_name. */
+  dnsZone?: string | undefined;
+  /** Required. Internet Access. */
+  internetAccess?: SqlLocationDetailsInternetAccessEnum | (string & {}) | undefined;
 }
-export type SqlServerWorkloadDeploymentModelEnum =
-  | "DEPLOYMENT_MODEL_UNSPECIFIED"
-  | "HIGH_AVAILABILITY"
-  | "SINGLE_INSTANCE";
 export type ActiveDirectoryTypeEnum =
   | "ACTIVE_DIRECTORY_TYPE_UNSPECIFIED"
   | "GCP_MANAGED"
@@ -262,66 +193,131 @@ export type ActiveDirectoryTypeEnum =
 export interface ActiveDirectory {
   /** Required. Active Directory type. */
   type?: ActiveDirectoryTypeEnum | (string & {}) | undefined;
+  /** Optional. DNS IP address. */
+  dnsAddress?: string | undefined;
   /** Optional. Human readable form of a domain such as `example.com`. */
   domain?: string | undefined;
   /** Optional. Domain username. */
   domainUsername?: string | undefined;
   /** Required. Secret Manager secret. */
   secretManagerSecret?: string | undefined;
-  /** Optional. DNS IP address. */
-  dnsAddress?: string | undefined;
 }
+export type SqlServerWorkloadEnvironmentTypeEnum =
+  | "ENVIRONMENT_TYPE_UNSPECIFIED"
+  | "NON_PRODUCTION"
+  | "PRODUCTION";
+/** Pacemaker configuration. */
+export interface Pacemaker {
+  /** Required. SQL Pacemaker username. */
+  sqlPacemakerUsername?: string | undefined;
+  /** Required. Pacemaker cluster name. */
+  pacemakerCluster?: string | undefined;
+  /** Required. Pacemaker cluster secret name. */
+  pacemakerClusterSecret?: string | undefined;
+  /** Required. SQL Pacemaker secret name. */
+  sqlPacemakerSecret?: string | undefined;
+  /** Required. Pacemaker cluster username. */
+  pacemakerClusterUsername?: string | undefined;
+  /** Required. Bucket location for node certificates. */
+  bucketNameNodeCertificates?: string | undefined;
+}
+export type SqlServerWorkloadFciTypeEnum = "FCI_TYPE_UNSPECIFIED" | "SHARED_DISK" | "S2D";
+export type SqlServerWorkloadSqlServerVersionEnum =
+  | "SQL_SERVER_VERSION_TYPE_UNSPECIFIED"
+  | "SQL_SERVER_VERSION_TYPE_2017"
+  | "SQL_SERVER_VERSION_TYPE_2019"
+  | "SQL_SERVER_VERSION_TYPE_2022";
+export type DatabaseTenancyModelEnum = "TENANCY_MODEL_UNSPECIFIED" | "SHARED" | "SOLE_TENANT";
+/** Database details. */
+export interface Database {
+  /** Optional. The name of a secondary-sole-tenant node/node group. */
+  secondarySoleTenantNode?: string | undefined;
+  /** Optional. The type of a primary sole-tenant node/node group. E.g., compute.googleapis.com/node-name. */
+  soleTenantNodeType?: string | undefined;
+  /** Required. Secret Manager secret. */
+  secretManagerSecret?: string | undefined;
+  /** Required. SHARED or SOLE_TENANT. */
+  tenancyModel?: DatabaseTenancyModelEnum | (string & {}) | undefined;
+  /** Optional. Only useful for Linux High Availability setup. */
+  floatingIpAddress?: string | undefined;
+  /** Required. Machine type. */
+  machineType?: string | undefined;
+  /** Optional. The type of a secondary-sole-tenant node/node group. E.g., compute.googleapis.com/node-name. */
+  secondarySoleTenantNodeType?: string | undefined;
+  /** Required. Disk type. */
+  diskType?: string | undefined;
+  /** Optional. The name of a primary sole-tenant node/node group. */
+  soleTenantNode?: string | undefined;
+  /** Required. Whether to have TempDB on local SSD. */
+  tempdbOnSsd?: boolean | undefined;
+  /** Required. Whether simultaneous multithreading is enabled or not. */
+  smt?: boolean | undefined;
+}
+export type SqlServerWorkloadSqlServerEditionEnum =
+  | "SQL_SERVER_EDITION_TYPE_UNSPECIFIED"
+  | "SQL_SERVER_EDITION_TYPE_DEVELOPER"
+  | "SQL_SERVER_EDITION_TYPE_ENTERPRISE"
+  | "SQL_SERVER_EDITION_TYPE_STANDARD"
+  | "SQL_SERVER_EDITION_TYPE_WEB";
+export type SqlServerWorkloadOperatingSystemTypeEnum =
+  | "OPERATING_SYSTEM_TYPE_UNSPECIFIED"
+  | "WINDOWS"
+  | "UBUNTU"
+  | "RED_HAT_ENTERPRISE_LINUX"
+  | "SUSE";
 export type SqlServerWorkloadOsImageTypeEnum =
   | "OS_IMAGE_TYPE_UNSPECIFIED"
   | "PUBLIC_IMAGE"
   | "CUSTOM_IMAGE";
-export type SqlServerWorkloadFciTypeEnum = "FCI_TYPE_UNSPECIFIED" | "SHARED_DISK" | "S2D";
 /** Message for MS SQL workload. */
 export interface SqlServerWorkload {
-  /** Required. Database details. */
-  database?: Database | undefined;
-  /** Required. Deployment environment. */
-  environmentType?: SqlServerWorkloadEnvironmentTypeEnum | (string & {}) | undefined;
-  /** Compute Engine service account. Let customers bring their own service account for Compute Engine. */
-  computeEngineServiceAccount?: string | undefined;
-  /** Required. Name of the media storing SQL server installation files. */
-  mediaBucket?: string | undefined;
-  /** Optional. 2017, 2019, or 2022. */
-  sqlServerVersion?: SqlServerWorkloadSqlServerVersionEnum | (string & {}) | undefined;
-  /** Optional. SQL Server Edition type, only applicable when the operating system is Linux. */
-  sqlServerEdition?: SqlServerWorkloadSqlServerEditionEnum | (string & {}) | undefined;
   /** Optional. AOAG or FCI. It is only needed for the High Availability deployment mode. */
   haType?: SqlServerWorkloadHaTypeEnum | (string & {}) | undefined;
-  /** Required. The type of the operating system the SQL server is going to run on top of. */
-  operatingSystemType?: SqlServerWorkloadOperatingSystemTypeEnum | (string & {}) | undefined;
-  /** Required. The image of the operating system. */
-  osImage?: string | undefined;
-  /** Optional. Pacemaker configuration, only applicable for Linux HA deployments. */
-  pacemaker?: Pacemaker | undefined;
-  /** Required. Location details. */
-  location?: SqlLocationDetails | undefined;
   /** Required. HIGH_AVAILABILITY or SINGLE_INSTANCE. */
   deploymentModel?: SqlServerWorkloadDeploymentModelEnum | (string & {}) | undefined;
-  /** Required. Active Directory details. */
-  activeDirectory?: ActiveDirectory | undefined;
   /** Required. Should be unique in the project. */
   vmPrefix?: string | undefined;
   /** Required. SQL licensing type. */
   isSqlPayg?: boolean | undefined;
-  /** Optional. OS image type. It's used to create boot disks for VM instances. When either Windows licensing type or SQL licensing type is BYOL, this option is disabled and defaults to a custom image. */
-  osImageType?: SqlServerWorkloadOsImageTypeEnum | (string & {}) | undefined;
+  /** Required. Location details. */
+  location?: SqlLocationDetails | undefined;
+  /** Required. Active Directory details. */
+  activeDirectory?: ActiveDirectory | undefined;
+  /** Required. Deployment environment. */
+  environmentType?: SqlServerWorkloadEnvironmentTypeEnum | (string & {}) | undefined;
+  /** Optional. Pacemaker configuration, only applicable for Linux HA deployments. */
+  pacemaker?: Pacemaker | undefined;
+  /** Compute Engine service account. Let customers bring their own service account for Compute Engine. */
+  computeEngineServiceAccount?: string | undefined;
   /** Optional. SHARED_DISK or S2D. */
   fciType?: SqlServerWorkloadFciTypeEnum | (string & {}) | undefined;
+  /** Optional. 2017, 2019, or 2022. */
+  sqlServerVersion?: SqlServerWorkloadSqlServerVersionEnum | (string & {}) | undefined;
+  /** Required. Database details. */
+  database?: Database | undefined;
+  /** Optional. SQL Server Edition type, only applicable when the operating system is Linux. */
+  sqlServerEdition?: SqlServerWorkloadSqlServerEditionEnum | (string & {}) | undefined;
+  /** Required. Name of the media storing SQL server installation files. */
+  mediaBucket?: string | undefined;
+  /** Required. The type of the operating system the SQL server is going to run on top of. */
+  operatingSystemType?: SqlServerWorkloadOperatingSystemTypeEnum | (string & {}) | undefined;
+  /** Required. The image of the operating system. */
+  osImage?: string | undefined;
+  /** Optional. OS image type. It's used to create boot disks for VM instances. When either Windows licensing type or SQL licensing type is BYOL, this option is disabled and defaults to a custom image. */
+  osImageType?: SqlServerWorkloadOsImageTypeEnum | (string & {}) | undefined;
 }
+export type DeploymentStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING"
+  | "FAILED";
 export type DeploymentWorkloadTypeEnum =
   | "WORKLOAD_TYPE_UNSPECIFIED"
   | "SAP_S4"
   | "SQL_SERVER"
   | "ORACLE";
-export type SapSystemS4ConfigDeploymentModelEnum =
-  | "DEPLOYMENT_MODEL_UNSPECIFIED"
-  | "DISTRIBUTED"
-  | "DISTRIBUTED_HA";
 export type LocationDetailsInternetAccessEnum =
   | "INTERNETACCESS_UNSPECIFIED"
   | "ALLOW_EXTERNAL_IP"
@@ -329,185 +325,189 @@ export type LocationDetailsInternetAccessEnum =
 export type StringList = Array<string>;
 /** Message for SAP instance details. */
 export interface LocationDetails {
-  /** Optional. DNS zone name. */
-  dnsZone?: string | undefined;
-  internetAccess?: LocationDetailsInternetAccessEnum | (string & {}) | undefined;
   /** Optional. DNS zone name suffix. */
   dnsZoneNameSuffix?: string | undefined;
-  /** Optional. Zone 2 name. */
-  zone2Name?: string | undefined;
-  /** Required. VPC name. */
-  vpcName?: string | undefined;
-  /** Required. Subnet name. */
-  subnetName?: string | undefined;
-  /** Optional. Create firewall. If true, creates a firewall for the deployment. This field provides an option to not always create a firewall for the deployment. */
-  createCommsFirewall?: boolean | undefined;
-  /** Required. Zone 1 name. */
-  zone1Name?: string | undefined;
   /** Optional. Network project. */
   networkProject?: string | undefined;
-  /** Required. Region name. */
-  regionName?: string | undefined;
+  internetAccess?: LocationDetailsInternetAccessEnum | (string & {}) | undefined;
+  /** Required. Subnet name. */
+  subnetName?: string | undefined;
   /** Optional. Network tags. */
   customTags?: StringList | undefined;
+  /** Optional. Create firewall. If true, creates a firewall for the deployment. This field provides an option to not always create a firewall for the deployment. */
+  createCommsFirewall?: boolean | undefined;
+  /** Required. Region name. */
+  regionName?: string | undefined;
+  /** Required. VPC name. */
+  vpcName?: string | undefined;
+  /** Optional. DNS zone name. */
+  dnsZone?: string | undefined;
+  /** Optional. Zone 2 name. */
+  zone2Name?: string | undefined;
+  /** Required. Zone 1 name. */
+  zone1Name?: string | undefined;
   /** Optional. When the user skips DNS configuration in the UI, `deployment_dns_enabled` is false; otherwise `deployment_dns_enabled` is true. */
   deploymentDnsEnabled?: boolean | undefined;
 }
 /** Message for SAP instance details. */
 export interface AppDetails {
-  /** Optional. Instance ID for ASCS. */
-  ascsInstanceId?: string | undefined;
-  /** Required. Machine type. */
-  machineType?: string | undefined;
-  /** Required. Image for the app server and ASCS server. */
-  image?: string | undefined;
-  /** Required. VMs multiplier. */
-  vmsMultiplier?: number | undefined;
-  /** Required. Image for the ASCS server. */
-  ascsImage?: string | undefined;
-  /** Application service account. Let customers bring their own service account for the application. */
-  appServiceAccount?: string | undefined;
-  /** Optional. Storage location. */
-  sharedStorage?: string | undefined;
   /** Optional. ERS VM name. */
   ersVm?: string | undefined;
   /** Optional. Customized VM names. */
   appVmNames?: StringList | undefined;
-  /** Optional. ASCS VM name. */
-  ascsVm?: string | undefined;
-  /** Required. Secret Manager secret. */
-  secretManagerSecret?: string | undefined;
-  /** ASCS service account. Let customers bring their own service account for ASCS. */
-  ascsServiceAccount?: string | undefined;
-  /** Required. The SAP SID is a three-digit server-specific unique identification code. */
-  sid?: string | undefined;
   /** Optional. Instance ID for ERS. */
   ersInstanceId?: string | undefined;
+  /** Required. Image for the ASCS server. */
+  ascsImage?: string | undefined;
+  /** Required. The SAP SID is a three-digit server-specific unique identification code. */
+  sid?: string | undefined;
+  /** ASCS service account. Let customers bring their own service account for ASCS. */
+  ascsServiceAccount?: string | undefined;
+  /** Optional. Storage location. */
+  sharedStorage?: string | undefined;
   /** Optional. Instance ID for app. */
   appInstanceId?: string | undefined;
+  /** Required. Secret Manager secret. */
+  secretManagerSecret?: string | undefined;
   /** Required. ASCS machine type. */
   ascsMachineType?: string | undefined;
+  /** Required. VMs multiplier. */
+  vmsMultiplier?: number | undefined;
+  /** Optional. ASCS VM name. */
+  ascsVm?: string | undefined;
+  /** Application service account. Let customers bring their own service account for the application. */
+  appServiceAccount?: string | undefined;
+  /** Required. Image for the app server and ASCS server. */
+  image?: string | undefined;
+  /** Optional. Instance ID for ASCS. */
+  ascsInstanceId?: string | undefined;
+  /** Required. Machine type. */
+  machineType?: string | undefined;
 }
 /** Message for SAP instance details. */
 export interface DatabaseDetails {
-  /** Required. Secret Manager secret. */
-  secretManagerSecret?: string | undefined;
-  /** Optional. Primary DB VM name. */
-  primaryDbVm?: string | undefined;
+  /** Required. Machine type. */
+  machineType?: string | undefined;
   /** Optional. Secondary DB VM name. */
   secondaryDbVm?: string | undefined;
   /** Optional. Instance ID. */
   instanceId?: string | undefined;
   /** Required. Disk type. */
   diskType?: string | undefined;
-  /** Database service account. Let customers bring their own SA for the database. */
-  databaseServiceAccount?: string | undefined;
-  /** Required. Machine type. */
-  machineType?: string | undefined;
-  /** Required. The SID is a three-digit server-specific unique identification code. */
-  sid?: string | undefined;
+  /** Required. Secret Manager secret. */
+  secretManagerSecret?: string | undefined;
+  /** Optional. Primary DB VM name. */
+  primaryDbVm?: string | undefined;
   /** Required. Image for the database server. */
   image?: string | undefined;
+  /** Required. The SID is a three-digit server-specific unique identification code. */
+  sid?: string | undefined;
+  /** Database service account. Let customers bring their own SA for the database. */
+  databaseServiceAccount?: string | undefined;
 }
 export type SapSystemS4ConfigEnvironmentTypeEnum =
   | "ENVIRONMENT_TYPE_UNSPECIFIED"
   | "NON_PRODUCTION"
   | "PRODUCTION";
-export type SapSystemS4ConfigScalingMethodEnum =
-  | "SCALE_METHOD_UNSPECIFIED"
-  | "SCALE_UP"
-  | "SCALE_OUT";
+export type SapSystemS4ConfigDeploymentModelEnum =
+  | "DEPLOYMENT_MODEL_UNSPECIFIED"
+  | "DISTRIBUTED"
+  | "DISTRIBUTED_HA";
 export type SapSystemS4ConfigVersionEnum =
   | "VERSION_UNSPECIFIED"
   | "S4_HANA_2021"
   | "S4_HANA_2022"
   | "S4_HANA_2023";
+export type SapSystemS4ConfigScalingMethodEnum =
+  | "SCALE_METHOD_UNSPECIFIED"
+  | "SCALE_UP"
+  | "SCALE_OUT";
 /** Message for SAP system workload. */
 export interface SapSystemS4Config {
   /** VM prefix. */
   vmPrefix?: string | undefined;
-  /** Optional. SAP boot disk image. */
-  sapBootDiskImage?: string | undefined;
-  /** Required. Supports non-HA and HA models. */
-  deploymentModel?: SapSystemS4ConfigDeploymentModelEnum | (string & {}) | undefined;
-  allowStoppingForUpdate?: boolean | undefined;
-  /** Required. Media bucket name. */
-  mediaBucketName?: string | undefined;
-  /** Database details. */
-  location?: LocationDetails | undefined;
-  /** Instance details. */
-  app?: AppDetails | undefined;
-  /** Database details. */
-  database?: DatabaseDetails | undefined;
-  /** Required. Deployment environment. */
-  environmentType?: SapSystemS4ConfigEnvironmentTypeEnum | (string & {}) | undefined;
-  /** Required. Supports scale up and scale out. */
-  scalingMethod?: SapSystemS4ConfigScalingMethodEnum | (string & {}) | undefined;
-  /** Ansible runner service account. Let customers bring their own service account for the Ansible runner. */
-  ansibleRunnerServiceAccount?: string | undefined;
   /** The project that infrastructure is deployed in. Currently only supports the same project where the deployment resource exists. */
   gcpProjectId?: string | undefined;
+  /** Optional. SAP boot disk image. */
+  sapBootDiskImage?: string | undefined;
+  /** Database details. */
+  location?: LocationDetails | undefined;
+  /** Required. Media bucket name. */
+  mediaBucketName?: string | undefined;
+  /** Instance details. */
+  app?: AppDetails | undefined;
+  /** Ansible runner service account. Let customers bring their own service account for the Ansible runner. */
+  ansibleRunnerServiceAccount?: string | undefined;
+  /** Database details. */
+  database?: DatabaseDetails | undefined;
+  allowStoppingForUpdate?: boolean | undefined;
+  /** Required. Deployment environment. */
+  environmentType?: SapSystemS4ConfigEnvironmentTypeEnum | (string & {}) | undefined;
+  /** Required. Supports non-HA and HA models. */
+  deploymentModel?: SapSystemS4ConfigDeploymentModelEnum | (string & {}) | undefined;
   /** Required. SAP HANA version. */
   version?: SapSystemS4ConfigVersionEnum | (string & {}) | undefined;
+  /** Required. Supports scale up and scale out. */
+  scalingMethod?: SapSystemS4ConfigScalingMethodEnum | (string & {}) | undefined;
 }
 /** The Deployment object represents user intent for deploying a specific type of workload. */
 export interface Deployment {
-  /** The name of the deployment resource. The format is 'projects/{project_id}/locations/{location_id}/deployments/{deployment_id}'. */
-  name?: string | undefined;
-  /** Output only. Create time stamp. */
-  createTime?: string | undefined;
   /** Optional. terraform_variables represents all the Terraform variables for the deployment workload. The key is the name of the Terraform variable, and the value is the TerraformVariable. For example: { "project_id": { "input_value": { "string_value": "my-project-id" } }, "zone": { "input_value": { "string_value": "us-central1-a" } } } */
   terraformVariables?: TerraformVariableMap | undefined;
-  /** Output only. Current state of the deployment. */
-  state?: DeploymentStateEnum | (string & {}) | undefined;
-  /** MS SQL workload input. */
-  sqlServerWorkload?: SqlServerWorkload | undefined;
-  /** Optional. The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: `projects/{project}/locations/{location}/workerPools/{workerPoolId}`. If this field is unspecified, the default Cloud Build worker pool will be used. */
-  workerPool?: string | undefined;
-  /** Output only. Update time stamp. */
-  updateTime?: string | undefined;
   /** User-specified Service Account (SA) credentials to be used for Cloud Build. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` The default Cloud Build SA will be used initially if this field is not set during deployment creation. */
   serviceAccount?: string | undefined;
   /** Description of the deployment. */
   description?: string | undefined;
+  /** MS SQL workload input. */
+  sqlServerWorkload?: SqlServerWorkload | undefined;
+  /** Output only. Update time stamp. */
+  updateTime?: string | undefined;
+  /** Output only. Current state of the deployment. */
+  state?: DeploymentStateEnum | (string & {}) | undefined;
   /** Optional. Workload type of the deployment. */
   workloadType?: DeploymentWorkloadTypeEnum | (string & {}) | undefined;
+  /** The name of the deployment resource. The format is 'projects/{project_id}/locations/{location_id}/deployments/{deployment_id}'. */
+  name?: string | undefined;
+  /** Output only. Create time stamp. */
+  createTime?: string | undefined;
   /** SAP system workload input. */
   sapSystemS4Config?: SapSystemS4Config | undefined;
+  /** Optional. The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: `projects/{project}/locations/{location}/workerPools/{workerPoolId}`. If this field is unspecified, the default Cloud Build worker pool will be used. */
+  workerPool?: string | undefined;
 }
 export interface CreateProjectsLocationsDeploymentsRequest extends Deployment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. ID of the deployment. */
-  deploymentId?: string | undefined;
   /** Required. The resource prefix of the Deployment using the form: `projects/{project_id}/locations/{location_id}` */
   parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. ID of the deployment. */
+  deploymentId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
 export type ActuationStateEnum =
   | "STATE_UNSPECIFIED"
@@ -517,6 +517,14 @@ export type ActuationStateEnum =
   | "POST_INFRA_CONFIGURING"
   | "INFRA_DESTROYING"
   | "TIMEOUT";
+/** Message for output of deployment resource. */
+export interface DeploymentOutput {
+  /** Name of the resource. */
+  name?: string | undefined;
+  /** Type of the resource. */
+  type?: string | undefined;
+}
+export type DeploymentOutputList = Array<DeploymentOutput>;
 export type ActuationOutputErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "TERRAFORM_FAILED"
@@ -533,77 +541,51 @@ export type ActuationOutputErrorCodeEnum =
   | "ANSIBLE_START_FAILED";
 /** Message for output of actuation. */
 export interface ActuationOutput {
-  /** Output only. Error message returned from Ansible. */
-  ansibleError?: string | undefined;
-  /** Output only. Failed task name returned from Ansible. */
-  ansibleFailedTask?: StringList | undefined;
-  /** A link to the Cloud Storage file that stores build logs. */
-  actuateLogs?: string | undefined;
-  /** Cloud Build instance UUID associated with this revision, without any suffix or prefix */
-  cloudbuildId?: string | undefined;
-  /** Output only. Error message returned from Terraform. */
-  terraformError?: string | undefined;
-  /** Output only. Whether the error message is user facing. If true, the error message will be shown in the UI. */
-  hasUserFacingErrorMsg?: boolean | undefined;
   /** Reference to the Blueprint Controller deployment and revision resource. */
   blueprintId?: string | undefined;
-  /** A link to the actuation Cloud Build log. */
-  errorLogs?: string | undefined;
+  /** Output only. Error message returned from Ansible. */
+  ansibleError?: string | undefined;
+  /** Output only. Whether the error message is user facing. If true, the error message will be shown in the UI. */
+  hasUserFacingErrorMsg?: boolean | undefined;
+  /** Output only. Error message returned from Terraform. */
+  terraformError?: string | undefined;
+  /** A link to the Cloud Storage file that stores build logs. */
+  actuateLogs?: string | undefined;
   /** Output only. Code describing any errors that may have occurred. If not specified, there is no error in actuation. */
   errorCode?: ActuationOutputErrorCodeEnum | (string & {}) | undefined;
+  /** Output only. Failed task name returned from Ansible. */
+  ansibleFailedTask?: StringList | undefined;
+  /** A link to the actuation Cloud Build log. */
+  errorLogs?: string | undefined;
   /** Reference to the Terraform template used. */
   terraformTemplate?: string | undefined;
+  /** Cloud Build instance UUID associated with this revision, without any suffix or prefix */
+  cloudbuildId?: string | undefined;
 }
-/** Message for output of deployment resource. */
-export interface DeploymentOutput {
-  /** Type of the resource. */
-  type?: string | undefined;
-  /** Name of the resource. */
-  name?: string | undefined;
-}
-export type DeploymentOutputList = Array<DeploymentOutput>;
 /** The Actuation object represents the bootstrap state and output results of deployed infrastructure and software. */
 export interface Actuation {
-  /** The name of the actuation resource. The format is projects/{project}/locations/{location}/deployments/{deployment}/actuations/{actuation}. */
-  name?: string | undefined;
-  /** Output only. Actuation state. */
-  state?: ActuationStateEnum | (string & {}) | undefined;
-  /** Output only. Start time stamp. */
-  startTime?: string | undefined;
   /** Output only. End time stamp. */
   endTime?: string | undefined;
-  /** Output only. Actuation output. */
-  actuationOutput?: ActuationOutput | undefined;
+  /** Output only. Actuation state. */
+  state?: ActuationStateEnum | (string & {}) | undefined;
   /** Output only. Deployment output. */
   deploymentOutput?: DeploymentOutputList | undefined;
+  /** Output only. Actuation output. */
+  actuationOutput?: ActuationOutput | undefined;
+  /** The name of the actuation resource. The format is projects/{project}/locations/{location}/deployments/{deployment}/actuations/{actuation}. */
+  name?: string | undefined;
+  /** Output only. Start time stamp. */
+  startTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDeploymentsActuationsRequest extends Actuation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The resource name of the Actuation location using the form: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type ResourceStatusStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
-/** The lifecycle status of an Evaluation resource. */
-export interface ResourceStatus {
-  /** State of the Evaluation resource. */
-  state?: ResourceStatusStateEnum | (string & {}) | undefined;
-}
-/** BigQuery destination for evaluation results. */
-export interface BigQueryDestination {
-  /** Optional. Destination dataset to save evaluation results. */
-  destinationDataset?: string | undefined;
-  /** Optional. Determines if a new results table will be created when an Execution is created. */
-  createNewResultsTable?: boolean | undefined;
-}
-export type EvaluationEvaluationTypeEnum =
-  | "EVALUATION_TYPE_UNSPECIFIED"
-  | "SAP"
-  | "SQL_SERVER"
-  | "OTHER";
 /** A filter for matching Compute Engine instances. */
 export interface GceInstanceFilter {
   /** If non-empty, only Compute Engine instances associated with at least one of the provided service accounts will be included in the evaluation. */
@@ -611,53 +593,71 @@ export interface GceInstanceFilter {
 }
 /** Resource filter for an evaluation defining the scope of resources to be evaluated. */
 export interface ResourceFilter {
-  /** Filter compute engine resources. */
-  gceInstanceFilter?: GceInstanceFilter | undefined;
-  /** Labels to filter resources by. Each key-value pair in the map must exist on the resource for it to be included (e.g. VM instance labels). For example, specifying `{ "env": "prod", "database": "nosql" }` will only include resources that have labels `env=prod` and `database=nosql`. */
-  inclusionLabels?: StringMap | undefined;
   /** The pattern to filter resources by their id For example, a pattern of ".*prod-cluster.*" will match all resources that contain "prod-cluster" in their ID. */
   resourceIdPatterns?: StringList | undefined;
   /** The scopes of evaluation resource. Format: * `projects/{project_id}` * `folders/{folder_id}` * `organizations/{organization_id}` */
   scopes?: StringList | undefined;
+  /** Labels to filter resources by. Each key-value pair in the map must exist on the resource for it to be included (e.g. VM instance labels). For example, specifying `{ "env": "prod", "database": "nosql" }` will only include resources that have labels `env=prod` and `database=nosql`. */
+  inclusionLabels?: StringMap | undefined;
+  /** Filter compute engine resources. */
+  gceInstanceFilter?: GceInstanceFilter | undefined;
+}
+export type ResourceStatusStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+/** The lifecycle status of an Evaluation resource. */
+export interface ResourceStatus {
+  /** State of the Evaluation resource. */
+  state?: ResourceStatusStateEnum | (string & {}) | undefined;
+}
+export type EvaluationEvaluationTypeEnum =
+  | "EVALUATION_TYPE_UNSPECIFIED"
+  | "SAP"
+  | "SQL_SERVER"
+  | "OTHER";
+/** BigQuery destination for evaluation results. */
+export interface BigQueryDestination {
+  /** Optional. Destination dataset to save evaluation results. */
+  destinationDataset?: string | undefined;
+  /** Optional. Determines if a new results table will be created when an Execution is created. */
+  createNewResultsTable?: boolean | undefined;
 }
 /** Represents a Workload Manager Evaluation configuration. An Evaluation defines a set of rules to be validated against a scope of Cloud resources. */
 export interface Evaluation {
   /** Description of the Evaluation. */
   description?: string | undefined;
-  /** The names of the rules used for this evaluation. */
-  ruleNames?: StringList | undefined;
-  /** Optional. Immutable. Customer-managed encryption key name, in the format projects/*\/locations/*\/keyRings/*\/cryptoKeys/*. The key will be used for CMEK encryption of the evaluation resource. */
-  kmsKey?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. [Output only] Create time stamp. */
-  createTime?: string | undefined;
-  /** Crontab format schedule for scheduled evaluation, currently only supports the following fixed schedules: * `0 *\/1 * * *` # Hourly * `0 *\/6 * * *` # Every 6 hours * `0 *\/12 * * *` # Every 12 hours * `0 0 *\/1 * *` # Daily * `0 0 *\/7 * *` # Weekly * `0 0 *\/14 * *` # Every 14 days * `0 0 1 *\/1 *` # Monthly */
-  schedule?: string | undefined;
-  /** Output only. [Output only] Update time stamp. */
-  updateTime?: string | undefined;
-  /** Output only. [Output only] The current lifecycle state of the evaluation resource. */
-  resourceStatus?: ResourceStatus | undefined;
-  /** Optional. The BigQuery destination for detailed evaluation results. If this field is specified, the results of each evaluation execution are exported to BigQuery. */
-  bigQueryDestination?: BigQueryDestination | undefined;
-  /** Evaluation type. */
-  evaluationType?: EvaluationEvaluationTypeEnum | (string & {}) | undefined;
-  /** Resource filter for an evaluation defining the scope of resources to be evaluated. */
-  resourceFilter?: ResourceFilter | undefined;
   /** The Cloud Storage bucket name for custom rules. */
   customRulesBucket?: string | undefined;
+  /** Crontab format schedule for scheduled evaluation, currently only supports the following fixed schedules: * `0 *\/1 * * *` # Hourly * `0 *\/6 * * *` # Every 6 hours * `0 *\/12 * * *` # Every 12 hours * `0 0 *\/1 * *` # Daily * `0 0 *\/7 * *` # Weekly * `0 0 *\/14 * *` # Every 14 days * `0 0 1 *\/1 *` # Monthly */
+  schedule?: string | undefined;
+  /** Resource filter for an evaluation defining the scope of resources to be evaluated. */
+  resourceFilter?: ResourceFilter | undefined;
+  /** Output only. [Output only] The current lifecycle state of the evaluation resource. */
+  resourceStatus?: ResourceStatus | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Name of resource that has the form `projects/{project_id}/locations/{location_id}/evaluations/{evaluation_id}`. */
   name?: string | undefined;
+  /** Output only. [Output only] Update time stamp. */
+  updateTime?: string | undefined;
+  /** Optional. Immutable. Customer-managed encryption key name, in the format projects/*\/locations/*\/keyRings/*\/cryptoKeys/*. The key will be used for CMEK encryption of the evaluation resource. */
+  kmsKey?: string | undefined;
+  /** Evaluation type. */
+  evaluationType?: EvaluationEvaluationTypeEnum | (string & {}) | undefined;
+  /** Optional. The BigQuery destination for detailed evaluation results. If this field is specified, the results of each evaluation execution are exported to BigQuery. */
+  bigQueryDestination?: BigQueryDestination | undefined;
+  /** The names of the rules used for this evaluation. */
+  ruleNames?: StringList | undefined;
+  /** Output only. [Output only] Create time stamp. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsEvaluationsRequest extends Evaluation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource prefix of the evaluation location using the form: `projects/{project_id}/locations/{location_id}`. */
-  parent: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Id of the requesting object. */
   evaluationId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The resource prefix of the evaluation location using the form: `projects/{project_id}/locations/{location_id}`. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -676,20 +676,20 @@ export interface DeleteProjectsLocationsDeploymentsActuationsRequest {
 export interface DeleteProjectsLocationsEvaluationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. Followed the best practice from https://aip.dev/135#cascading-delete. */
   force?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface DeleteProjectsLocationsEvaluationsExecutionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the resource. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Name of the resource. */
+  name: string;
 }
 export interface DeleteProjectsLocationsInsightsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -713,16 +713,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
 }
 export interface GetProjectsLocationsDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -742,25 +742,7 @@ export interface GetProjectsLocationsDiscoveredprofilesRequest {
   /** Required. Name of the resource */
   name: string;
 }
-export type SapWorkloadArchitectureEnum =
-  | "ARCHITECTURE_UNSPECIFIED"
-  | "INVALID"
-  | "CENTRALIZED"
-  | "DISTRIBUTED"
-  | "DISTRIBUTED_HA"
-  | "STANDALONE_DATABASE"
-  | "STANDALONE_DATABASE_HA";
-export type BackupPropertiesLatestBackupStatusEnum =
-  | "BACKUP_STATE_UNSPECIFIED"
-  | "BACKUP_STATE_SUCCESS"
-  | "BACKUP_STATE_FAILURE";
-/** Backup properties. */
-export interface BackupProperties {
-  /** The time when the latest backup was performed. */
-  latestBackupTime?: string | undefined;
-  /** Output only. The state of the latest backup. */
-  latestBackupStatus?: BackupPropertiesLatestBackupStatusEnum | undefined;
-}
+export type WorkloadProfileWorkloadTypeEnum = "WORKLOAD_TYPE_UNSPECIFIED" | "S4_HANA";
 export type DatabasePropertiesDatabaseTypeEnum =
   | "DATABASE_TYPE_UNSPECIFIED"
   | "HANA"
@@ -769,33 +751,50 @@ export type DatabasePropertiesDatabaseTypeEnum =
   | "ORACLE"
   | "SQLSERVER"
   | "ASE";
+export type BackupPropertiesLatestBackupStatusEnum =
+  | "BACKUP_STATE_UNSPECIFIED"
+  | "BACKUP_STATE_SUCCESS"
+  | "BACKUP_STATE_FAILURE";
+/** Backup properties. */
+export interface BackupProperties {
+  /** Output only. The state of the latest backup. */
+  latestBackupStatus?: BackupPropertiesLatestBackupStatusEnum | undefined;
+  /** The time when the latest backup was performed. */
+  latestBackupTime?: string | undefined;
+}
 /** Database Properties. */
 export interface DatabaseProperties {
-  /** Output only. Backup properties. */
-  backupProperties?: BackupProperties | undefined;
   /** Output only. Type of the database. `HANA`, `DB2`, etc. */
   databaseType?: DatabasePropertiesDatabaseTypeEnum | undefined;
+  /** Output only. Backup properties. */
+  backupProperties?: BackupProperties | undefined;
 }
+export type CloudResourceKindEnum =
+  | "RESOURCE_KIND_UNSPECIFIED"
+  | "RESOURCE_KIND_INSTANCE"
+  | "RESOURCE_KIND_DISK"
+  | "RESOURCE_KIND_ADDRESS"
+  | "RESOURCE_KIND_FILESTORE"
+  | "RESOURCE_KIND_HEALTH_CHECK"
+  | "RESOURCE_KIND_FORWARDING_RULE"
+  | "RESOURCE_KIND_BACKEND_SERVICE"
+  | "RESOURCE_KIND_SUBNETWORK"
+  | "RESOURCE_KIND_NETWORK"
+  | "RESOURCE_KIND_PUBLIC_ADDRESS"
+  | "RESOURCE_KIND_INSTANCE_GROUP";
 /** Maintenance Event */
 export interface UpcomingMaintenanceEvent {
   /** Optional. Start time */
   startTime?: string | undefined;
-  /** Optional. Type */
-  type?: string | undefined;
+  /** Optional. Instance maintenance behavior. Could be `MIGRATE` or `TERMINATE`. */
+  onHostMaintenance?: string | undefined;
   /** Optional. End time */
   endTime?: string | undefined;
   /** Optional. Maintenance status */
   maintenanceStatus?: string | undefined;
-  /** Optional. Instance maintenance behavior. Could be `MIGRATE` or `TERMINATE`. */
-  onHostMaintenance?: string | undefined;
+  /** Optional. Type */
+  type?: string | undefined;
 }
-export type ServiceStatesStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CONFIG_FAILURE"
-  | "IAM_FAILURE"
-  | "FUNCTIONALITY_FAILURE"
-  | "ENABLED"
-  | "DISABLED";
 /** The IAM permission status. */
 export interface IAMPermission {
   /** Output only. Whether the permission is granted. */
@@ -804,27 +803,34 @@ export interface IAMPermission {
   name?: string | undefined;
 }
 export type IAMPermissionList = Array<IAMPermission>;
+export type ServiceStatesStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CONFIG_FAILURE"
+  | "IAM_FAILURE"
+  | "FUNCTIONALITY_FAILURE"
+  | "ENABLED"
+  | "DISABLED";
 /** The state of the service. */
 export interface ServiceStates {
-  /** Output only. The overall state of the service. */
-  state?: ServiceStatesStateEnum | undefined;
   /** Optional. Output only. The IAM permissions for the service. */
   iamPermissions?: IAMPermissionList | undefined;
+  /** Output only. The overall state of the service. */
+  state?: ServiceStatesStateEnum | undefined;
 }
 /** Agent status. */
 export interface AgentStates {
-  /** Optional. The available version of the agent in artifact registry. */
-  availableVersion?: string | undefined;
   /** Optional. HANA monitoring metrics of the agent. */
   hanaMonitoring?: ServiceStates | undefined;
   /** Optional. The Process metrics of the agent. */
   processMetrics?: ServiceStates | undefined;
   /** Optional. The System discovery metrics of the agent. */
   systemDiscovery?: ServiceStates | undefined;
-  /** Optional. Whether the agent is fully enabled. If false, the agent is has some issues. */
-  isFullyEnabled?: boolean | undefined;
   /** Optional. The installed version of the agent on the host. */
   installedVersion?: string | undefined;
+  /** Optional. The available version of the agent in artifact registry. */
+  availableVersion?: string | undefined;
+  /** Optional. Whether the agent is fully enabled. If false, the agent is has some issues. */
+  isFullyEnabled?: boolean | undefined;
 }
 /** SAP instance properties. */
 export interface SapInstanceProperties {
@@ -843,40 +849,27 @@ export type InstancePropertiesRolesItemEnum =
 export type InstancePropertiesRolesItemEnumList = Array<InstancePropertiesRolesItemEnum>;
 /** Instance Properties. */
 export interface InstanceProperties {
-  /** Optional. Instance status. */
-  status?: string | undefined;
-  /** Optional. Instance machine type. */
-  machineType?: string | undefined;
-  /** Optional. Instance number. */
-  instanceNumber?: string | undefined;
   /** Optional. the next maintenance event on VM */
   upcomingMaintenanceEvent?: UpcomingMaintenanceEvent | undefined;
   /** Optional. SAP Instance properties. */
   sapInstanceProperties?: SapInstanceProperties | undefined;
+  /** Optional. Instance number. */
+  instanceNumber?: string | undefined;
+  /** Optional. Instance status. */
+  status?: string | undefined;
   /** Optional. Instance roles. */
   roles?: InstancePropertiesRolesItemEnumList | undefined;
+  /** Optional. Instance machine type. */
+  machineType?: string | undefined;
 }
-export type CloudResourceKindEnum =
-  | "RESOURCE_KIND_UNSPECIFIED"
-  | "RESOURCE_KIND_INSTANCE"
-  | "RESOURCE_KIND_DISK"
-  | "RESOURCE_KIND_ADDRESS"
-  | "RESOURCE_KIND_FILESTORE"
-  | "RESOURCE_KIND_HEALTH_CHECK"
-  | "RESOURCE_KIND_FORWARDING_RULE"
-  | "RESOURCE_KIND_BACKEND_SERVICE"
-  | "RESOURCE_KIND_SUBNETWORK"
-  | "RESOURCE_KIND_NETWORK"
-  | "RESOURCE_KIND_PUBLIC_ADDRESS"
-  | "RESOURCE_KIND_INSTANCE_GROUP";
 /** The resource on GCP */
 export interface CloudResource {
-  /** Output only. resource name Example: compute.googleapis.com/projects/wlm-obs-dev/zones/us-central1-a/instances/sap-pri */
-  name?: string | undefined;
-  /** Output only. All instance properties. */
-  instanceProperties?: InstanceProperties | undefined;
   /** Output only. */
   kind?: CloudResourceKindEnum | undefined;
+  /** Output only. All instance properties. */
+  instanceProperties?: InstanceProperties | undefined;
+  /** Output only. resource name Example: compute.googleapis.com/projects/wlm-obs-dev/zones/us-central1-a/instances/sap-pri */
+  name?: string | undefined;
 }
 export type CloudResourceList = Array<CloudResource>;
 export type SapComponentTopologyTypeEnum =
@@ -885,29 +878,35 @@ export type SapComponentTopologyTypeEnum =
   | "TOPOLOGY_SCALE_OUT";
 /** The component of sap workload */
 export interface SapComponent {
-  /** Output only. All instance properties. */
-  databaseProperties?: DatabaseProperties | undefined;
   /** List of host URIs that are part of the HA configuration if present. An empty list indicates the component is not configured for HA. */
   haHosts?: StringList | undefined;
-  /** Output only. sid is the sap component identificator */
-  sid?: string | undefined;
+  /** Output only. All instance properties. */
+  databaseProperties?: DatabaseProperties | undefined;
   /** Output only. resources in the component */
   resources?: CloudResourceList | undefined;
+  /** Output only. sid is the sap component identificator */
+  sid?: string | undefined;
   /** The detected topology of the component. */
   topologyType?: SapComponentTopologyTypeEnum | undefined;
 }
 /** Contains the details of a product. */
 export interface Product {
-  /** Optional. Name of the product. */
-  name?: string | undefined;
   /** Optional. Version of the product. */
   version?: string | undefined;
+  /** Optional. Name of the product. */
+  name?: string | undefined;
 }
 export type ProductList = Array<Product>;
+export type SapWorkloadArchitectureEnum =
+  | "ARCHITECTURE_UNSPECIFIED"
+  | "INVALID"
+  | "CENTRALIZED"
+  | "DISTRIBUTED"
+  | "DISTRIBUTED_HA"
+  | "STANDALONE_DATABASE"
+  | "STANDALONE_DATABASE_HA";
 /** The body of sap workload */
 export interface SapWorkload {
-  /** Output only. The architecture. */
-  architecture?: SapWorkloadArchitectureEnum | undefined;
   /** Output only. database component */
   database?: SapComponent | undefined;
   /** Output only. The products on this workload. */
@@ -916,20 +915,21 @@ export interface SapWorkload {
   application?: SapComponent | undefined;
   /** Output only. The metadata for SAP workload. */
   metadata?: StringMap | undefined;
+  /** Output only. The architecture. */
+  architecture?: SapWorkloadArchitectureEnum | undefined;
 }
-export type WorkloadProfileWorkloadTypeEnum = "WORKLOAD_TYPE_UNSPECIFIED" | "S4_HANA";
 /** Workload resource. */
 export interface WorkloadProfile {
-  /** The sap workload content */
-  sapWorkload?: SapWorkload | undefined;
-  /** Optional. such as name, description, version. More example can be found in deployment */
-  labels?: StringMap | undefined;
   /** Required. The type of the workload */
   workloadType?: WorkloadProfileWorkloadTypeEnum | undefined;
   /** Identifier. name of resource names have the form 'projects/{project_id}/locations/{location}/workloadProfiles/{workload_id}' */
   name?: string | undefined;
   /** Required. time when the workload data was refreshed */
   refreshedTime?: string | undefined;
+  /** The sap workload content */
+  sapWorkload?: SapWorkload | undefined;
+  /** Optional. such as name, description, version. More example can be found in deployment */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsDiscoveredprofilesHealthRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -937,6 +937,12 @@ export interface GetProjectsLocationsDiscoveredprofilesHealthRequest {
   /** Required. The resource name */
   name: string;
 }
+export type WorkloadProfileHealthStateEnum =
+  | "HEALTH_STATE_UNSPECIFIED"
+  | "HEALTHY"
+  | "UNHEALTHY"
+  | "CRITICAL"
+  | "UNSUPPORTED";
 export type ComponentHealthStateEnum =
   | "HEALTH_STATE_UNSPECIFIED"
   | "HEALTHY"
@@ -952,16 +958,16 @@ export type HealthCheckStateEnum =
   | "UNSUPPORTED";
 /** HealthCheck contains the detailed health check of a component based on asource. */
 export interface HealthCheck {
-  /** Output only. The message of the health check. */
-  message?: string | undefined;
-  /** Output only. The state of the health check. */
-  state?: HealthCheckStateEnum | undefined;
-  /** Output only. The resource the check performs on. */
-  resource?: CloudResource | undefined;
-  /** Output only. The source of the health check. */
-  source?: string | undefined;
   /** Output only. The health check source metric name. */
   metric?: string | undefined;
+  /** Output only. The resource the check performs on. */
+  resource?: CloudResource | undefined;
+  /** Output only. The state of the health check. */
+  state?: HealthCheckStateEnum | undefined;
+  /** Output only. The message of the health check. */
+  message?: string | undefined;
+  /** Output only. The source of the health check. */
+  source?: string | undefined;
 }
 export type HealthCheckList = Array<HealthCheck>;
 export type ComponentHealthComponentHealthTypeEnum =
@@ -973,28 +979,22 @@ export type ComponentHealthComponentHealthTypeEnum =
 export interface ComponentHealth {
   /** Output only. The health state of the component. */
   state?: ComponentHealthStateEnum | undefined;
-  /** The component of a workload. */
-  component?: string | undefined;
   /** The detailed health checks of the component. */
   componentHealthChecks?: HealthCheckList | undefined;
-  /** Output only. The type of the component health. */
-  componentHealthType?: ComponentHealthComponentHealthTypeEnum | undefined;
   /** Sub component health. */
   subComponentsHealth?: ComponentHealthList | undefined;
+  /** Output only. The type of the component health. */
+  componentHealthType?: ComponentHealthComponentHealthTypeEnum | undefined;
+  /** The component of a workload. */
+  component?: string | undefined;
 }
 export type ComponentHealthList = Array<ComponentHealth>;
-export type WorkloadProfileHealthStateEnum =
-  | "HEALTH_STATE_UNSPECIFIED"
-  | "HEALTHY"
-  | "UNHEALTHY"
-  | "CRITICAL"
-  | "UNSUPPORTED";
 /** WorkloadProfileHealth contains the detailed health check of workload. */
 export interface WorkloadProfileHealth {
-  /** The detailed condition reports of each component. */
-  componentsHealth?: ComponentHealthList | undefined;
   /** Output only. The health state of the workload. */
   state?: WorkloadProfileHealthStateEnum | undefined;
+  /** The detailed condition reports of each component. */
+  componentsHealth?: ComponentHealthList | undefined;
   /** The time when the health check was performed. */
   checkTime?: string | undefined;
 }
@@ -1010,22 +1010,6 @@ export interface GetProjectsLocationsEvaluationsExecutionsRequest {
   /** Required. Name of the resource. */
   name: string;
 }
-export type ExecutionEngineEnum = "ENGINE_UNSPECIFIED" | "ENGINE_SCANNER" | "V2";
-/** Execution summary. */
-export interface Summary {
-  /** Output only. Number of new failures compared to the previous execution. */
-  newFailures?: string | undefined;
-  /** Output only. Number of failures. */
-  failures?: string | undefined;
-  /** Output only. Number of new fixes compared to the previous execution. */
-  newFixes?: string | undefined;
-}
-/** Additional information generated by an execution. */
-export interface Notice {
-  /** Output only. Message of the notice. */
-  message?: string | undefined;
-}
-export type NoticeList = Array<Notice>;
 export type ExecutionStateEnum = "STATE_UNSPECIFIED" | "RUNNING" | "SUCCEEDED" | "FAILED";
 export type RuleExecutionResultStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1034,60 +1018,76 @@ export type RuleExecutionResultStateEnum =
   | "STATE_SKIPPED";
 /** Execution result summary per rule. */
 export interface RuleExecutionResult {
-  /** Rule name as plain text like `sap-hana-configured`. */
-  rule?: string | undefined;
   /** Number of total scanned resources. */
   scannedResourceCount?: string | undefined;
   /** Output only. The execution status. */
   state?: RuleExecutionResultStateEnum | (string & {}) | undefined;
-  /** Number of violations. */
-  resultCount?: string | undefined;
   /** Execution message, if any. */
   message?: string | undefined;
+  /** Number of violations. */
+  resultCount?: string | undefined;
+  /** Rule name as plain text like `sap-hana-configured`. */
+  rule?: string | undefined;
 }
 export type RuleExecutionResultList = Array<RuleExecutionResult>;
+/** Execution summary. */
+export interface Summary {
+  /** Output only. Number of failures. */
+  failures?: string | undefined;
+  /** Output only. Number of new failures compared to the previous execution. */
+  newFailures?: string | undefined;
+  /** Output only. Number of new fixes compared to the previous execution. */
+  newFixes?: string | undefined;
+}
 export type ExecutionRunTypeEnum = "TYPE_UNSPECIFIED" | "ONE_TIME" | "SCHEDULED";
 export type ExternalDataSourcesTypeEnum = "TYPE_UNSPECIFIED" | "BIG_QUERY_TABLE";
 /** External data sources for an execution. */
 export interface ExternalDataSources {
-  /** Required. Type of external data source. */
-  type?: ExternalDataSourcesTypeEnum | (string & {}) | undefined;
   /** Optional. Name of external data source. The name will be used inside the rego/sql to refer the external data. */
   name?: string | undefined;
+  /** Required. Type of external data source. */
+  type?: ExternalDataSourcesTypeEnum | (string & {}) | undefined;
   /** Required. URI of external data source. example of bq table {project_ID}.{dataset_ID}.{table_ID}. */
   uri?: string | undefined;
   /** Required. The asset type of the external data source. This can be a supported Cloud Asset Inventory asset type (see https://cloud.google.com/asset-inventory/docs/supported-asset-types) to override the default asset type, or it can be a custom type defined by the user. */
   assetType?: string | undefined;
 }
 export type ExternalDataSourcesList = Array<ExternalDataSources>;
+export type ExecutionEngineEnum = "ENGINE_UNSPECIFIED" | "ENGINE_SCANNER" | "V2";
+/** Additional information generated by an execution. */
+export interface Notice {
+  /** Output only. Message of the notice. */
+  message?: string | undefined;
+}
+export type NoticeList = Array<Notice>;
 /** Execution that represents a single run of an Evaluation. */
 export interface Execution {
+  /** Output only. [Output only] Evaluation ID. */
+  evaluationId?: string | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. [Output only] State. */
+  state?: ExecutionStateEnum | (string & {}) | undefined;
   /** Output only. [Output only] Start time stamp. */
   startTime?: string | undefined;
   /** The name of execution resource. The format is projects/{project}/locations/{location}/evaluations/{evaluation}/executions/{execution}. */
   name?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. [Output only] End time stamp. */
-  endTime?: string | undefined;
-  /** Optional. Engine. */
-  engine?: ExecutionEngineEnum | (string & {}) | undefined;
-  /** Output only. [Output only] Result summary for the execution. */
-  resultSummary?: Summary | undefined;
-  /** Output only. Additional information generated by the execution. */
-  notices?: NoticeList | undefined;
-  /** Output only. [Output only] Inventory time stamp. */
-  inventoryTime?: string | undefined;
-  /** Output only. [Output only] State. */
-  state?: ExecutionStateEnum | (string & {}) | undefined;
-  /** Output only. [Output only] Evaluation ID. */
-  evaluationId?: string | undefined;
   /** Output only. Execution result summary per rule. */
   ruleResults?: RuleExecutionResultList | undefined;
+  /** Output only. [Output only] Result summary for the execution. */
+  resultSummary?: Summary | undefined;
+  /** Output only. [Output only] Inventory time stamp. */
+  inventoryTime?: string | undefined;
   /** Type which represents whether the execution executed directly by user or scheduled according to the `Evaluation.schedule` field. */
   runType?: ExecutionRunTypeEnum | (string & {}) | undefined;
+  /** Output only. [Output only] End time stamp. */
+  endTime?: string | undefined;
   /** Optional. External data sources. */
   externalDataSources?: ExternalDataSourcesList | undefined;
+  /** Optional. Engine. */
+  engine?: ExecutionEngineEnum | (string & {}) | undefined;
+  /** Output only. Additional information generated by the execution. */
+  notices?: NoticeList | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1098,161 +1098,186 @@ export interface GetProjectsLocationsOperationsRequest {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Required. The resource prefix of the Deployment using the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Required. The resource prefix of the Deployment using the form: `projects/{project_id}/locations/{location_id}` */
+  parent: string;
   /** Optional. Filter resource following https://google.aip.dev/160. */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type DeploymentList = Array<Deployment>;
 /** Message for response to listing deployments. */
 export interface ListDeploymentsResponse {
   /** The list of deployments. */
   deployments?: DeploymentList | undefined;
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsDeploymentsActuationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The resource prefix of the Actuation using the form: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
   parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
 }
 export type ActuationList = Array<Actuation>;
 /** The response object from `ListActuations`. */
 export interface ListActuationsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
-  /** The list of actuations. */
-  actuations?: ActuationList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of actuations. */
+  actuations?: ActuationList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDiscoveredprofilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Parent value for ListDiscoveredProfilesRequest */
   parent: string;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type WorkloadProfileList = Array<WorkloadProfile>;
 /** List discovered profile Response returns discovered profiles from agents */
 export interface ListDiscoveredProfilesResponse {
-  /** Output only. A token identifying a page of results the server should return */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** Output only. The list of workload profiles */
   workloadProfiles?: WorkloadProfileList | undefined;
+  /** Output only. A token identifying a page of results the server should return */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsEvaluationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Filter to be applied when listing the evaluation results. */
-  filter?: string | undefined;
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Parent value for ListEvaluationsRequest. */
   parent: string;
-  /** Hint for how to order the results. */
-  orderBy?: string | undefined;
+  /** Filter to be applied when listing the evaluation results. */
+  filter?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type EvaluationList = Array<Evaluation>;
 /** Response message for the ListEvaluations RPC. */
 export interface ListEvaluationsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
-  /** The list of evaluations. */
-  evaluations?: EvaluationList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of evaluations. */
+  evaluations?: EvaluationList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsEvaluationsExecutionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Filtering results. */
-  filter?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. The resource prefix of the Execution using the form: `projects/{project}/locations/{location}/evaluations/{evaluation}`. */
   parent: string;
+  /** Filtering results. */
+  filter?: string | undefined;
+  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type ExecutionList = Array<Execution>;
 /** Response message for the ListExecutions RPC. */
 export interface ListExecutionsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of Execution. */
   executions?: ExecutionList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsEvaluationsExecutionsResultsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The execution results. Format: {parent}/evaluations/*\/executions/*\/results. */
   parent: string;
+  /** Filtering results. */
+  filter?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Filtering results. */
-  filter?: string | undefined;
 }
+export type ExecutionResultTypeEnum = "TYPE_UNSPECIFIED" | "TYPE_PASSED" | "TYPE_VIOLATED";
+/** A ShellCommand is invoked via the agent's command line executor. */
+export interface ShellCommand {
+  /** Arguments to be passed to the command. */
+  args?: string | undefined;
+  /** Optional. If not specified, the default timeout is 60 seconds. */
+  timeoutSeconds?: number | undefined;
+  /** The name of the command to be executed. */
+  command?: string | undefined;
+}
+/** An AgentCommand specifies a one-time executable program for the agent to run. */
+export interface AgentCommand {
+  /** The name of the agent one-time executable that will be invoked. */
+  command?: string | undefined;
+  /** A map of key/value pairs that can be used to specify additional one-time executable settings. */
+  parameters?: StringMap | undefined;
+}
+/** Command specifies the type of command to execute. */
+export interface Command {
+  /** ShellCommand is invoked via the agent's command line executor. */
+  shellCommand?: ShellCommand | undefined;
+  /** AgentCommand specifies a one-time executable program for the agent to run. */
+  agentCommand?: AgentCommand | undefined;
+}
+export type CommandList = Array<Command>;
 /** The rule output of the violation. */
 export interface RuleOutput {
-  /** Output only. Violation details generated by rule. */
-  details?: StringMap | undefined;
   /** Output only. The message generated by rule. */
   message?: string | undefined;
+  /** Output only. Violation details generated by rule. */
+  details?: StringMap | undefined;
 }
 export type RuleOutputList = Array<RuleOutput>;
 /** The violation in an evaluation result. */
@@ -1268,56 +1293,31 @@ export interface ViolationDetails {
 }
 /** Resource in execution result. */
 export interface Resource {
-  /** The type of resource. */
-  type?: string | undefined;
   /** The service account associated with the resource. */
   serviceAccount?: string | undefined;
+  /** The type of resource. */
+  type?: string | undefined;
   /** The name of the resource. */
   name?: string | undefined;
 }
-/** An AgentCommand specifies a one-time executable program for the agent to run. */
-export interface AgentCommand {
-  /** The name of the agent one-time executable that will be invoked. */
-  command?: string | undefined;
-  /** A map of key/value pairs that can be used to specify additional one-time executable settings. */
-  parameters?: StringMap | undefined;
-}
-/** A ShellCommand is invoked via the agent's command line executor. */
-export interface ShellCommand {
-  /** Arguments to be passed to the command. */
-  args?: string | undefined;
-  /** Optional. If not specified, the default timeout is 60 seconds. */
-  timeoutSeconds?: number | undefined;
-  /** The name of the command to be executed. */
-  command?: string | undefined;
-}
-/** Command specifies the type of command to execute. */
-export interface Command {
-  /** AgentCommand specifies a one-time executable program for the agent to run. */
-  agentCommand?: AgentCommand | undefined;
-  /** ShellCommand is invoked via the agent's command line executor. */
-  shellCommand?: ShellCommand | undefined;
-}
-export type CommandList = Array<Command>;
-export type ExecutionResultTypeEnum = "TYPE_UNSPECIFIED" | "TYPE_PASSED" | "TYPE_VIOLATED";
 /** The result of an execution. */
 export interface ExecutionResult {
+  /** The violation message of an execution. */
+  violationMessage?: string | undefined;
   /** The severity of violation. */
   severity?: string | undefined;
-  /** The details of violation in an evaluation result. */
-  violationDetails?: ViolationDetails | undefined;
-  /** The resource that violates the rule. */
-  resource?: Resource | undefined;
+  /** Execution result type of the scanned resource. */
+  type?: ExecutionResultTypeEnum | undefined;
+  /** The URL for the documentation of the rule. */
+  documentationUrl?: string | undefined;
   /** The rule that is violated in an evaluation. */
   rule?: string | undefined;
   /** The commands to remediate the violation. */
   commands?: CommandList | undefined;
-  /** The URL for the documentation of the rule. */
-  documentationUrl?: string | undefined;
-  /** Execution result type of the scanned resource. */
-  type?: ExecutionResultTypeEnum | undefined;
-  /** The violation message of an execution. */
-  violationMessage?: string | undefined;
+  /** The details of violation in an evaluation result. */
+  violationDetails?: ViolationDetails | undefined;
+  /** The resource that violates the rule. */
+  resource?: Resource | undefined;
 }
 export type ExecutionResultList = Array<ExecutionResult>;
 /** Response message for the ListExecutionResults RPC. */
@@ -1330,18 +1330,18 @@ export interface ListExecutionResultsResponse {
 export interface ListProjectsLocationsEvaluationsExecutionsScannedResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Parent for ListScannedResourcesRequest. */
-  parent: string;
-  /** Filtering results. */
-  filter?: string | undefined;
   /** Rule name. */
   rule?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Required. Parent for ListScannedResourcesRequest. */
+  parent: string;
+  /** Filtering results. */
+  filter?: string | undefined;
 }
 /** A scanned resource. */
 export interface ScannedResource {
@@ -1353,22 +1353,22 @@ export interface ScannedResource {
 export type ScannedResourceList = Array<ScannedResource>;
 /** Response message for the ListScannedResources RPC. */
 export interface ListScannedResourcesResponse {
-  /** All scanned resources in response. */
-  scannedResources?: ScannedResourceList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** All scanned resources in response. */
+  scannedResources?: ScannedResourceList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
@@ -1377,10 +1377,10 @@ export type OperationList = Array<Operation>;
 export interface ListOperationsResponse {
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsLocationsRulesEvaluationTypeEnum =
   | "EVALUATION_TYPE_UNSPECIFIED"
@@ -1392,46 +1392,46 @@ export interface ListProjectsLocationsRulesRequest {
   fields?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Required. The [project] on which to execute the request. The format is: projects/{project_id}/locations/{location} Currently, the pre-defined rules are global available to all projects and all regions. */
+  parent: string;
+  /** Filter based on primary_category, secondary_category. */
+  filter?: string | undefined;
   /** The Cloud Storage bucket name for custom rules. */
   customRulesBucket?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Required. The [project] on which to execute the request. The format is: projects/{project_id}/locations/{location} Currently, the pre-defined rules are global available to all projects and all regions. */
-  parent: string;
   /** Optional. The evaluation type of the rules will be applied to. The Cloud Storage bucket name for custom rules. */
   evaluationType?: ListProjectsLocationsRulesEvaluationTypeEnum | (string & {}) | undefined;
-  /** Filter based on primary_category, secondary_category. */
-  filter?: string | undefined;
 }
 export type RuleRuleTypeEnum = "RULE_TYPE_UNSPECIFIED" | "BASELINE" | "CUSTOM";
 /** A rule to be evaluated. */
 export interface Rule {
-  /** Describe rule in plain language. */
-  description?: string | undefined;
-  /** Rule name. */
-  name?: string | undefined;
-  /** The document url for the rule. */
-  uri?: string | undefined;
-  /** The type of the rule. */
-  ruleType?: RuleRuleTypeEnum | undefined;
-  /** The message template for rule. */
-  errorMessage?: string | undefined;
   /** The severity of the rule. */
   severity?: string | undefined;
-  /** The remediation for the rule. */
-  remediation?: string | undefined;
-  /** The CAI asset type of the rule is evaluating, for joined asset types, it will be the corresponding primary asset types. */
-  assetType?: string | undefined;
-  /** The secondary category. */
-  secondaryCategory?: string | undefined;
   /** The name display in UI. */
   displayName?: string | undefined;
+  /** The type of the rule. */
+  ruleType?: RuleRuleTypeEnum | undefined;
+  /** Rule name. */
+  name?: string | undefined;
+  /** Describe rule in plain language. */
+  description?: string | undefined;
   /** List of user-defined tags. */
   tags?: StringList | undefined;
-  /** Output only. The version of the rule. */
-  revisionId?: string | undefined;
   /** The primary category. */
   primaryCategory?: string | undefined;
+  /** The document url for the rule. */
+  uri?: string | undefined;
+  /** The remediation for the rule. */
+  remediation?: string | undefined;
+  /** The secondary category. */
+  secondaryCategory?: string | undefined;
+  /** The CAI asset type of the rule is evaluating, for joined asset types, it will be the corresponding primary asset types. */
+  assetType?: string | undefined;
+  /** Output only. The version of the rule. */
+  revisionId?: string | undefined;
+  /** The message template for rule. */
+  errorMessage?: string | undefined;
 }
 export type RuleList = Array<Rule>;
 /** Response message for the ListRules RPC. */
@@ -1442,21 +1442,21 @@ export interface ListRulesResponse {
 export interface PatchProjectsLocationsEvaluationsRequest extends Omit<Evaluation, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Name of resource that has the form `projects/{project_id}/locations/{location_id}/evaluations/{evaluation_id}`. */
-  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Evaluation resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. */
   updateMask?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Name of resource that has the form `projects/{project_id}/locations/{location_id}/evaluations/{evaluation_id}`. */
+  name: string;
 }
 /** Request message for the RunEvaluation RPC. */
 export interface RunEvaluationRequest {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The resource being created. */
-  execution?: Execution | undefined;
   /** Required. ID of the execution which will be created. */
   executionId?: string | undefined;
+  /** Required. The resource being created. */
+  execution?: Execution | undefined;
 }
 export interface RunProjectsLocationsEvaluationsExecutionsRequest extends RunEvaluationRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1471,163 +1471,48 @@ export type TorsoValidationWorkloadTypeEnum =
   | "REDIS";
 /** The schema of torso workload validation data. */
 export interface TorsoValidation {
-  /** Required. agent_version lists the version of the agent that collected this data. */
-  agentVersion?: string | undefined;
   /** Required. validation_details contains the pairs of validation data: field name & field value. */
   validationDetails?: StringMap | undefined;
-  /** Required. project_id lists the human readable cloud project that the data comes from. */
-  projectId?: string | undefined;
   /** Required. workload_type specifies the type of torso workload. */
   workloadType?: TorsoValidationWorkloadTypeEnum | (string & {}) | undefined;
+  /** Required. agent_version lists the version of the agent that collected this data. */
+  agentVersion?: string | undefined;
+  /** Required. project_id lists the human readable cloud project that the data comes from. */
+  projectId?: string | undefined;
   /** Optional. instance_name lists the human readable name of the instance that the data comes from. */
   instanceName?: string | undefined;
 }
-/** A presentation of OpenShift workload insight. The schema of OpenShift workloads validation related data. */
-export interface OpenShiftValidation {
-  /** Required. The OpenShift cluster ID (e.g. 8371bb05-7cac-4d38-82c0-0f58c4f6f936). */
-  clusterId?: string | undefined;
-  /** Required. The validation details of the OpenShift cluster in JSON format. */
-  validationDetails?: DocumentMap | undefined;
-}
-/** The reference to public documentation. */
-export interface AgentStatusReference {
-  /** Output only. The URL of the reference. */
-  url?: string | undefined;
-  /** Output only. The name of the reference. */
-  name?: string | undefined;
-}
-export type AgentStatusReferenceList = Array<AgentStatusReference>;
-export type AgentStatusSystemdServiceEnabledEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-export type AgentStatusCloudApiAccessFullScopesGrantedEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-export type AgentStatusIAMPermissionGrantedEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-/** The IAM permission status. */
-export interface AgentStatusIAMPermission {
-  /** Output only. Whether the permission is granted. */
-  granted?: AgentStatusIAMPermissionGrantedEnum | (string & {}) | undefined;
-  /** Output only. The name of the permission. */
-  name?: string | undefined;
-}
-export type AgentStatusIAMPermissionList = Array<AgentStatusIAMPermission>;
-export type AgentStatusServiceStatusStateEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-export type AgentStatusServiceStatusFullyFunctionalEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-/** The configuration value. */
-export interface AgentStatusConfigValue {
-  /** Output only. The value of the configuration value. */
-  value?: string | undefined;
-  /** Output only. Whether the configuration value is the default value or overridden. */
-  isDefault?: boolean | undefined;
-  /** Output only. The name of the configuration value. */
-  name?: string | undefined;
-}
-export type AgentStatusConfigValueList = Array<AgentStatusConfigValue>;
-/** The status of a service (process metrics, host metrics, etc.). */
-export interface AgentStatusServiceStatus {
-  /** Output only. The permissions required for the service. */
-  iamPermissions?: AgentStatusIAMPermissionList | undefined;
-  /** Output only. The state of the service (enabled or disabled in the configuration). */
-  state?: AgentStatusServiceStatusStateEnum | (string & {}) | undefined;
-  /** Output only. The error message for the service if it is not fully functional. */
-  errorMessage?: string | undefined;
-  /** Output only. The message to display when the service state is unspecified. */
-  unspecifiedStateMessage?: string | undefined;
-  /** Output only. Whether the service is fully functional (all checks passed). */
-  fullyFunctional?: AgentStatusServiceStatusFullyFunctionalEnum | (string & {}) | undefined;
-  /** Output only. The configuration values for the service. */
-  configValues?: AgentStatusConfigValueList | undefined;
-  /** Output only. The name of the service. */
-  name?: string | undefined;
-}
-export type AgentStatusServiceStatusList = Array<AgentStatusServiceStatus>;
-/** Version is reported as Major.Minor.Build.Patch. */
-export interface SapDiscoveryResourceInstancePropertiesKernelVersionVersion {
-  /** Optional. The minor version number. */
-  minor?: number | undefined;
-  /** Optional. The build version number. */
-  build?: number | undefined;
-  /** Optional. The patch version number. */
-  patch?: number | undefined;
-  /** Optional. A catch-all for any unparsed version components. This is in case the number of points in the version string exceeds the expected count of 4. */
-  remainder?: string | undefined;
-  /** Optional. The major version number. */
-  major?: number | undefined;
-}
-/** KernelVersion encapsulates the kernel version data for the system. */
-export interface SapDiscoveryResourceInstancePropertiesKernelVersion {
-  /** Optional. Captures the OS-specific kernel version, the portion of the string up to the first dash. */
-  osKernel?: SapDiscoveryResourceInstancePropertiesKernelVersionVersion | undefined;
-  /** Optional. Raw string of the kernel version. */
-  rawString?: string | undefined;
-  /** Optional. Captures the distro-specific kernel version, the portion of the string following the first dash. */
-  distroKernel?: SapDiscoveryResourceInstancePropertiesKernelVersionVersion | undefined;
-}
-export type AgentStatusConfigurationValidEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-export type AgentStatusSystemdServiceRunningEnum =
-  | "UNSPECIFIED_STATE"
-  | "SUCCESS_STATE"
-  | "FAILURE_STATE"
-  | "ERROR_STATE";
-/** The schema of agent status data. */
-export interface AgentStatus {
-  /** Output only. The installed version of the agent on the host. */
-  installedVersion?: string | undefined;
-  /** Output only. Optional references to public documentation. */
-  references?: AgentStatusReferenceList | undefined;
-  /** Output only. The URI of the instance. Format: projects//zones//instances/ */
-  instanceUri?: string | undefined;
-  /** Output only. The available version of the agent in artifact registry. */
-  availableVersion?: string | undefined;
-  /** Output only. Whether the agent service is enabled in systemd. */
-  systemdServiceEnabled?: AgentStatusSystemdServiceEnabledEnum | (string & {}) | undefined;
-  /** Output only. The name of the agent. */
-  agentName?: string | undefined;
-  /** Output only. The path to the agent configuration file. */
-  configurationFilePath?: string | undefined;
-  /** Output only. The error message for the agent configuration if invalid. */
-  configurationErrorMessage?: string | undefined;
-  /** Output only. Whether the agent has full access to Cloud APIs. */
-  cloudApiAccessFullScopesGranted?:
-    | AgentStatusCloudApiAccessFullScopesGrantedEnum
+export type SapValidationValidationDetailSapValidationTypeEnum =
+  | "SAP_VALIDATION_TYPE_UNSPECIFIED"
+  | "SYSTEM"
+  | "COROSYNC"
+  | "PACEMAKER"
+  | "HANA"
+  | "NETWEAVER"
+  | "HANA_SECURITY"
+  | "CUSTOM";
+/** Message describing the SAP validation metrics. */
+export interface SapValidationValidationDetail {
+  /** Optional. Was there a SAP system detected for this validation type. */
+  isPresent?: boolean | undefined;
+  /** Optional. The pairs of metrics data: field name & field value. */
+  details?: StringMap | undefined;
+  /** Optional. The SAP system that the validation data is from. */
+  sapValidationType?:
+    | SapValidationValidationDetailSapValidationTypeEnum
     | (string & {})
     | undefined;
-  /** Output only. The services (process metrics, host metrics, etc.). */
-  services?: AgentStatusServiceStatusList | undefined;
-  /** Output only. The kernel version of the system. */
-  kernelVersion?: SapDiscoveryResourceInstancePropertiesKernelVersion | undefined;
-  /** Output only. Whether the agent configuration is valid. */
-  configurationValid?: AgentStatusConfigurationValidEnum | (string & {}) | undefined;
-  /** Output only. Whether the agent service is running in systemd. */
-  systemdServiceRunning?: AgentStatusSystemdServiceRunningEnum | (string & {}) | undefined;
 }
-/** Message containing collected data names and values. */
-export interface SqlserverValidationDetails {
-  /** Required. Collected data is in format. */
-  fields?: StringMap | undefined;
+export type SapValidationValidationDetailList = Array<SapValidationValidationDetail>;
+/** A presentation of SAP workload insight. The schema of SAP workloads validation related data. */
+export interface SapValidation {
+  /** Required. The project_id of the cloud project that the Insight data comes from. */
+  projectId?: string | undefined;
+  /** Optional. A list of SAP validation metrics data. */
+  validationDetails?: SapValidationValidationDetailList | undefined;
+  /** Optional. The zone of the instance that the Insight data comes from. */
+  zone?: string | undefined;
 }
-export type SqlserverValidationDetailsList = Array<SqlserverValidationDetails>;
 export type SqlserverValidationValidationDetailTypeEnum =
   | "SQLSERVER_VALIDATION_TYPE_UNSPECIFIED"
   | "OS"
@@ -1642,12 +1527,18 @@ export type SqlserverValidationValidationDetailTypeEnum =
   | "DB_INDEX_FRAGMENTATION"
   | "DB_TABLE_INDEX_COMPRESSION"
   | "DB_BACKUP_POLICY";
+/** Message containing collected data names and values. */
+export interface SqlserverValidationDetails {
+  /** Required. Collected data is in format. */
+  fields?: StringMap | undefined;
+}
+export type SqlserverValidationDetailsList = Array<SqlserverValidationDetails>;
 /** Message describing the Sqlserver validation metrics. */
 export interface SqlserverValidationValidationDetail {
-  /** Required. Details wraps map that represents collected data names and values. */
-  details?: SqlserverValidationDetailsList | undefined;
   /** Optional. The Sqlserver system that the validation data is from. */
   type?: SqlserverValidationValidationDetailTypeEnum | (string & {}) | undefined;
+  /** Required. Details wraps map that represents collected data names and values. */
+  details?: SqlserverValidationDetailsList | undefined;
 }
 export type SqlserverValidationValidationDetailList = Array<SqlserverValidationValidationDetail>;
 /** A presentation of SQLServer workload insight. The schema of SqlServer workloads validation related data. */
@@ -1661,72 +1552,149 @@ export interface SqlserverValidation {
   /** Optional. A list of SqlServer validation metrics data. */
   validationDetails?: SqlserverValidationValidationDetailList | undefined;
 }
-export type SapValidationValidationDetailSapValidationTypeEnum =
-  | "SAP_VALIDATION_TYPE_UNSPECIFIED"
-  | "SYSTEM"
-  | "COROSYNC"
-  | "PACEMAKER"
-  | "HANA"
-  | "NETWEAVER"
-  | "HANA_SECURITY"
-  | "CUSTOM";
-/** Message describing the SAP validation metrics. */
-export interface SapValidationValidationDetail {
-  /** Optional. The SAP system that the validation data is from. */
-  sapValidationType?:
-    | SapValidationValidationDetailSapValidationTypeEnum
+/** Version is reported as Major.Minor.Build.Patch. */
+export interface SapDiscoveryResourceInstancePropertiesKernelVersionVersion {
+  /** Optional. A catch-all for any unparsed version components. This is in case the number of points in the version string exceeds the expected count of 4. */
+  remainder?: string | undefined;
+  /** Optional. The patch version number. */
+  patch?: number | undefined;
+  /** Optional. The build version number. */
+  build?: number | undefined;
+  /** Optional. The major version number. */
+  major?: number | undefined;
+  /** Optional. The minor version number. */
+  minor?: number | undefined;
+}
+/** KernelVersion encapsulates the kernel version data for the system. */
+export interface SapDiscoveryResourceInstancePropertiesKernelVersion {
+  /** Optional. Raw string of the kernel version. */
+  rawString?: string | undefined;
+  /** Optional. Captures the distro-specific kernel version, the portion of the string following the first dash. */
+  distroKernel?: SapDiscoveryResourceInstancePropertiesKernelVersionVersion | undefined;
+  /** Optional. Captures the OS-specific kernel version, the portion of the string up to the first dash. */
+  osKernel?: SapDiscoveryResourceInstancePropertiesKernelVersionVersion | undefined;
+}
+export type AgentStatusCloudApiAccessFullScopesGrantedEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+export type AgentStatusServiceStatusStateEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+/** The configuration value. */
+export interface AgentStatusConfigValue {
+  /** Output only. The name of the configuration value. */
+  name?: string | undefined;
+  /** Output only. The value of the configuration value. */
+  value?: string | undefined;
+  /** Output only. Whether the configuration value is the default value or overridden. */
+  isDefault?: boolean | undefined;
+}
+export type AgentStatusConfigValueList = Array<AgentStatusConfigValue>;
+export type AgentStatusServiceStatusFullyFunctionalEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+export type AgentStatusIAMPermissionGrantedEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+/** The IAM permission status. */
+export interface AgentStatusIAMPermission {
+  /** Output only. The name of the permission. */
+  name?: string | undefined;
+  /** Output only. Whether the permission is granted. */
+  granted?: AgentStatusIAMPermissionGrantedEnum | (string & {}) | undefined;
+}
+export type AgentStatusIAMPermissionList = Array<AgentStatusIAMPermission>;
+/** The status of a service (process metrics, host metrics, etc.). */
+export interface AgentStatusServiceStatus {
+  /** Output only. The state of the service (enabled or disabled in the configuration). */
+  state?: AgentStatusServiceStatusStateEnum | (string & {}) | undefined;
+  /** Output only. The configuration values for the service. */
+  configValues?: AgentStatusConfigValueList | undefined;
+  /** Output only. The message to display when the service state is unspecified. */
+  unspecifiedStateMessage?: string | undefined;
+  /** Output only. Whether the service is fully functional (all checks passed). */
+  fullyFunctional?: AgentStatusServiceStatusFullyFunctionalEnum | (string & {}) | undefined;
+  /** Output only. The permissions required for the service. */
+  iamPermissions?: AgentStatusIAMPermissionList | undefined;
+  /** Output only. The name of the service. */
+  name?: string | undefined;
+  /** Output only. The error message for the service if it is not fully functional. */
+  errorMessage?: string | undefined;
+}
+export type AgentStatusServiceStatusList = Array<AgentStatusServiceStatus>;
+export type AgentStatusConfigurationValidEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+export type AgentStatusSystemdServiceRunningEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+/** The reference to public documentation. */
+export interface AgentStatusReference {
+  /** Output only. The name of the reference. */
+  name?: string | undefined;
+  /** Output only. The URL of the reference. */
+  url?: string | undefined;
+}
+export type AgentStatusReferenceList = Array<AgentStatusReference>;
+export type AgentStatusSystemdServiceEnabledEnum =
+  | "UNSPECIFIED_STATE"
+  | "SUCCESS_STATE"
+  | "FAILURE_STATE"
+  | "ERROR_STATE";
+/** The schema of agent status data. */
+export interface AgentStatus {
+  /** Output only. The kernel version of the system. */
+  kernelVersion?: SapDiscoveryResourceInstancePropertiesKernelVersion | undefined;
+  /** Output only. The available version of the agent in artifact registry. */
+  availableVersion?: string | undefined;
+  /** Output only. Whether the agent has full access to Cloud APIs. */
+  cloudApiAccessFullScopesGranted?:
+    | AgentStatusCloudApiAccessFullScopesGrantedEnum
     | (string & {})
     | undefined;
-  /** Optional. The pairs of metrics data: field name & field value. */
-  details?: StringMap | undefined;
-  /** Optional. Was there a SAP system detected for this validation type. */
-  isPresent?: boolean | undefined;
-}
-export type SapValidationValidationDetailList = Array<SapValidationValidationDetail>;
-/** A presentation of SAP workload insight. The schema of SAP workloads validation related data. */
-export interface SapValidation {
-  /** Required. The project_id of the cloud project that the Insight data comes from. */
-  projectId?: string | undefined;
-  /** Optional. The zone of the instance that the Insight data comes from. */
-  zone?: string | undefined;
-  /** Optional. A list of SAP validation metrics data. */
-  validationDetails?: SapValidationValidationDetailList | undefined;
-}
-/** A SAP software component name, version, and type. */
-export interface SapDiscoveryWorkloadPropertiesSoftwareComponentProperties {
-  /** Optional. The component's major version. */
-  version?: string | undefined;
-  /** Optional. The component's minor version. */
-  extVersion?: string | undefined;
-  /** Optional. Name of the component. */
-  name?: string | undefined;
-  /** Optional. The component's type. */
-  type?: string | undefined;
-}
-export type SapDiscoveryWorkloadPropertiesSoftwareComponentPropertiesList =
-  Array<SapDiscoveryWorkloadPropertiesSoftwareComponentProperties>;
-/** A product name and version. */
-export type SapDiscoveryWorkloadPropertiesProductVersion = Product;
-export type SapDiscoveryWorkloadPropertiesProductVersionList = Array<Product>;
-/** A set of properties describing an SAP workload. */
-export interface SapDiscoveryWorkloadProperties {
-  /** Optional. A list of SAP software components and their versions running on the system. */
-  softwareComponentVersions?:
-    | SapDiscoveryWorkloadPropertiesSoftwareComponentPropertiesList
-    | undefined;
-  /** Optional. List of SAP Products and their versions running on the system. */
-  productVersions?: SapDiscoveryWorkloadPropertiesProductVersionList | undefined;
+  /** Output only. The path to the agent configuration file. */
+  configurationFilePath?: string | undefined;
+  /** Output only. The name of the agent. */
+  agentName?: string | undefined;
+  /** Output only. The services (process metrics, host metrics, etc.). */
+  services?: AgentStatusServiceStatusList | undefined;
+  /** Output only. Whether the agent configuration is valid. */
+  configurationValid?: AgentStatusConfigurationValidEnum | (string & {}) | undefined;
+  /** Output only. Whether the agent service is running in systemd. */
+  systemdServiceRunning?: AgentStatusSystemdServiceRunningEnum | (string & {}) | undefined;
+  /** Output only. Optional references to public documentation. */
+  references?: AgentStatusReferenceList | undefined;
+  /** Output only. The error message for the agent configuration if invalid. */
+  configurationErrorMessage?: string | undefined;
+  /** Output only. Whether the agent service is enabled in systemd. */
+  systemdServiceEnabled?: AgentStatusSystemdServiceEnabledEnum | (string & {}) | undefined;
+  /** Output only. The URI of the instance. Format: projects//zones//instances/ */
+  instanceUri?: string | undefined;
+  /** Output only. The installed version of the agent on the host. */
+  installedVersion?: string | undefined;
 }
 /** Message describing SAP discovery system metadata */
 export interface SapDiscoveryMetadata {
-  /** Optional. Should be "prod", "QA", "dev", "staging", etc. */
-  environmentType?: string | undefined;
-  /** Optional. This SAP product name */
-  sapProduct?: string | undefined;
   /** Optional. Customer region string for customer's use. Does not represent GCP region. */
   customerRegion?: string | undefined;
   /** Optional. Customer defined, something like "E-commerce pre prod" */
   definedSystem?: string | undefined;
+  /** Optional. This SAP product name */
+  sapProduct?: string | undefined;
+  /** Optional. Should be "prod", "QA", "dev", "staging", etc. */
+  environmentType?: string | undefined;
 }
 /** A replication site used in Disaster Recovery (DR) configurations. */
 export interface SapDiscoveryComponentReplicationSite {
@@ -1743,26 +1711,58 @@ export type SapDiscoveryComponentApplicationPropertiesApplicationTypeEnum =
   | "NETWEAVER_JAVA";
 /** A set of properties describing an SAP Application layer. */
 export interface SapDiscoveryComponentApplicationProperties {
-  /** Optional. Instance number of the ERS instance. */
-  ersInstanceNumber?: string | undefined;
+  /** Optional. Resource URI of the recognized ASCS host of the application. */
+  ascsUri?: string | undefined;
+  /** Optional. Instance number of the ASCS instance. */
+  ascsInstanceNumber?: string | undefined;
   /** Required. Type of the application. Netweaver, etc. */
   applicationType?:
     | SapDiscoveryComponentApplicationPropertiesApplicationTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Deprecated: ApplicationType now tells you whether this is ABAP or Java. */
-  abap?: boolean | undefined;
-  /** Optional. Kernel version for Netweaver running in the system. */
-  kernelVersion?: string | undefined;
-  /** Optional. Instance number of the SAP application instance. */
-  appInstanceNumber?: string | undefined;
-  /** Optional. Instance number of the ASCS instance. */
-  ascsInstanceNumber?: string | undefined;
+  /** Optional. Instance number of the ERS instance. */
+  ersInstanceNumber?: string | undefined;
   /** Optional. Resource URI of the recognized shared NFS of the application. May be empty if the application server has only a single node. */
   nfsUri?: string | undefined;
-  /** Optional. Resource URI of the recognized ASCS host of the application. */
-  ascsUri?: string | undefined;
+  /** Optional. Deprecated: ApplicationType now tells you whether this is ABAP or Java. */
+  abap?: boolean | undefined;
+  /** Optional. Instance number of the SAP application instance. */
+  appInstanceNumber?: string | undefined;
+  /** Optional. Kernel version for Netweaver running in the system. */
+  kernelVersion?: string | undefined;
 }
+export type SapDiscoveryComponentDatabasePropertiesDatabaseTypeEnum =
+  | "DATABASE_TYPE_UNSPECIFIED"
+  | "HANA"
+  | "MAX_DB"
+  | "DB2"
+  | "ORACLE"
+  | "SQLSERVER"
+  | "ASE";
+/** A set of properties describing an SAP Database layer. */
+export interface SapDiscoveryComponentDatabaseProperties {
+  /** Optional. The version of the database software running in the system. */
+  databaseVersion?: string | undefined;
+  /** Required. Type of the database. HANA, DB2, etc. */
+  databaseType?:
+    | SapDiscoveryComponentDatabasePropertiesDatabaseTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. URI of the recognized shared NFS of the database. May be empty if the database has only a single node. */
+  sharedNfsUri?: string | undefined;
+  /** Optional. SID of the system database. */
+  databaseSid?: string | undefined;
+  /** Optional. Instance number of the SAP instance. */
+  instanceNumber?: string | undefined;
+  /** Optional. Landscape ID from the HANA nameserver. */
+  landscapeId?: string | undefined;
+  /** Required. URI of the recognized primary instance of the database. */
+  primaryInstanceUri?: string | undefined;
+}
+export type SapDiscoveryComponentTopologyTypeEnum =
+  | "TOPOLOGY_TYPE_UNSPECIFIED"
+  | "TOPOLOGY_SCALE_UP"
+  | "TOPOLOGY_SCALE_OUT";
 export type SapDiscoveryResourceResourceTypeEnum =
   | "RESOURCE_TYPE_UNSPECIFIED"
   | "RESOURCE_TYPE_COMPUTE"
@@ -1772,13 +1772,22 @@ export type SapDiscoveryResourceResourceTypeEnum =
 export interface SapDiscoveryResourceInstancePropertiesDiskMount {
   /** Optional. Name of the disk. */
   name?: string | undefined;
-  /** Optional. Names of the disks providing this mount point. */
-  diskNames?: StringList | undefined;
   /** Optional. Filesystem mount point. */
   mountPoint?: string | undefined;
+  /** Optional. Names of the disks providing this mount point. */
+  diskNames?: StringList | undefined;
 }
 export type SapDiscoveryResourceInstancePropertiesDiskMountList =
   Array<SapDiscoveryResourceInstancePropertiesDiskMount>;
+/** Fields to describe an SAP application server instance. */
+export interface SapDiscoveryResourceInstancePropertiesAppInstance {
+  /** Optional. Instance number of the SAP application instance. */
+  number?: string | undefined;
+  /** Optional. Instance name of the SAP application instance. */
+  name?: string | undefined;
+}
+export type SapDiscoveryResourceInstancePropertiesAppInstanceList =
+  Array<SapDiscoveryResourceInstancePropertiesAppInstance>;
 export type SapDiscoveryResourceInstancePropertiesInstanceRoleEnum =
   | "INSTANCE_ROLE_UNSPECIFIED"
   | "INSTANCE_ROLE_ASCS"
@@ -1796,33 +1805,24 @@ export type SapDiscoveryResourceInstancePropertiesInstanceRoleEnum =
   | "INSTANCE_ROLE_ASCS_APP_SERVER_DATABASE"
   | "INSTANCE_ROLE_ERS_APP_SERVER_DATABASE"
   | "INSTANCE_ROLE_ASCS_ERS_APP_SERVER_DATABASE";
-/** Fields to describe an SAP application server instance. */
-export interface SapDiscoveryResourceInstancePropertiesAppInstance {
-  /** Optional. Instance number of the SAP application instance. */
-  number?: string | undefined;
-  /** Optional. Instance name of the SAP application instance. */
-  name?: string | undefined;
-}
-export type SapDiscoveryResourceInstancePropertiesAppInstanceList =
-  Array<SapDiscoveryResourceInstancePropertiesAppInstance>;
 /** A set of properties only present for an instance type resource */
 export interface SapDiscoveryResourceInstanceProperties {
   /** Optional. Disk mounts on the instance. */
   diskMounts?: SapDiscoveryResourceInstancePropertiesDiskMountList | undefined;
-  /** Optional. A virtual hostname of the instance if it has one. */
-  virtualHostname?: string | undefined;
-  /** Optional. Bitmask of instance role, a resource may have multiple roles at once. */
-  instanceRole?: SapDiscoveryResourceInstancePropertiesInstanceRoleEnum | (string & {}) | undefined;
-  /** Optional. The kernel version of the instance. */
-  osKernelVersion?: SapDiscoveryResourceInstancePropertiesKernelVersion | undefined;
   /** Optional. The VM's instance number. */
   instanceNumber?: string | undefined;
   /** Optional. App server instances on the host */
   appInstances?: SapDiscoveryResourceInstancePropertiesAppInstanceList | undefined;
-  /** Optional. A list of instance URIs that are part of a cluster with this one. */
-  clusterInstances?: StringList | undefined;
+  /** Optional. Bitmask of instance role, a resource may have multiple roles at once. */
+  instanceRole?: SapDiscoveryResourceInstancePropertiesInstanceRoleEnum | (string & {}) | undefined;
   /** Optional. Instance is part of a DR site. */
   isDrSite?: boolean | undefined;
+  /** Optional. A list of instance URIs that are part of a cluster with this one. */
+  clusterInstances?: StringList | undefined;
+  /** Optional. The kernel version of the instance. */
+  osKernelVersion?: SapDiscoveryResourceInstancePropertiesKernelVersion | undefined;
+  /** Optional. A virtual hostname of the instance if it has one. */
+  virtualHostname?: string | undefined;
 }
 export type SapDiscoveryResourceResourceKindEnum =
   | "RESOURCE_KIND_UNSPECIFIED"
@@ -1841,89 +1841,89 @@ export type SapDiscoveryResourceResourceKindEnum =
 export interface SapDiscoveryResource {
   /** Optional. A list of resource URIs related to this resource. */
   relatedResources?: StringList | undefined;
-  /** Required. The type of this resource. */
-  resourceType?: SapDiscoveryResourceResourceTypeEnum | (string & {}) | undefined;
   /** Required. Unix timestamp of when this resource last had its discovery data updated. */
   updateTime?: string | undefined;
+  /** Required. URI of the resource, includes project, location, and name. */
+  resourceUri?: string | undefined;
+  /** Required. The type of this resource. */
+  resourceType?: SapDiscoveryResourceResourceTypeEnum | (string & {}) | undefined;
   /** Optional. A set of properties only applying to instance type resources. */
   instanceProperties?: SapDiscoveryResourceInstanceProperties | undefined;
   /** Required. ComputeInstance, ComputeDisk, VPC, Bare Metal server, etc. */
   resourceKind?: SapDiscoveryResourceResourceKindEnum | (string & {}) | undefined;
-  /** Required. URI of the resource, includes project, location, and name. */
-  resourceUri?: string | undefined;
 }
 export type SapDiscoveryResourceList = Array<SapDiscoveryResource>;
-export type SapDiscoveryComponentTopologyTypeEnum =
-  | "TOPOLOGY_TYPE_UNSPECIFIED"
-  | "TOPOLOGY_SCALE_UP"
-  | "TOPOLOGY_SCALE_OUT";
-export type SapDiscoveryComponentDatabasePropertiesDatabaseTypeEnum =
-  | "DATABASE_TYPE_UNSPECIFIED"
-  | "HANA"
-  | "MAX_DB"
-  | "DB2"
-  | "ORACLE"
-  | "SQLSERVER"
-  | "ASE";
-/** A set of properties describing an SAP Database layer. */
-export interface SapDiscoveryComponentDatabaseProperties {
-  /** Optional. Landscape ID from the HANA nameserver. */
-  landscapeId?: string | undefined;
-  /** Optional. URI of the recognized shared NFS of the database. May be empty if the database has only a single node. */
-  sharedNfsUri?: string | undefined;
-  /** Optional. SID of the system database. */
-  databaseSid?: string | undefined;
-  /** Required. Type of the database. HANA, DB2, etc. */
-  databaseType?:
-    | SapDiscoveryComponentDatabasePropertiesDatabaseTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Instance number of the SAP instance. */
-  instanceNumber?: string | undefined;
-  /** Optional. The version of the database software running in the system. */
-  databaseVersion?: string | undefined;
-  /** Required. URI of the recognized primary instance of the database. */
-  primaryInstanceUri?: string | undefined;
-}
 /** Message describing the system component. */
 export interface SapDiscoveryComponent {
-  /** Optional. A list of host URIs that are part of the HA configuration if present. An empty list indicates the component is not configured for HA. */
-  haHosts?: StringList | undefined;
-  /** Optional. A list of replication sites used in Disaster Recovery (DR) configurations. */
-  replicationSites?: SapDiscoveryComponentReplicationSiteList | undefined;
-  /** Required. Pantheon Project in which the resources reside. */
-  hostProject?: string | undefined;
-  /** Optional. The region this component's resources are primarily located in. */
-  region?: string | undefined;
-  /** Optional. The component is a SAP application. */
-  applicationProperties?: SapDiscoveryComponentApplicationProperties | undefined;
-  /** Optional. The resources in a component. */
-  resources?: SapDiscoveryResourceList | undefined;
-  /** Optional. The detected topology of the component. */
-  topologyType?: SapDiscoveryComponentTopologyTypeEnum | (string & {}) | undefined;
   /** Optional. The SAP identifier, used by the SAP software and helps differentiate systems for customers. */
   sid?: string | undefined;
+  /** Optional. A list of host URIs that are part of the HA configuration if present. An empty list indicates the component is not configured for HA. */
+  haHosts?: StringList | undefined;
+  /** Optional. The region this component's resources are primarily located in. */
+  region?: string | undefined;
+  /** Optional. A list of replication sites used in Disaster Recovery (DR) configurations. */
+  replicationSites?: SapDiscoveryComponentReplicationSiteList | undefined;
+  /** Optional. The component is a SAP application. */
+  applicationProperties?: SapDiscoveryComponentApplicationProperties | undefined;
+  /** Required. Pantheon Project in which the resources reside. */
+  hostProject?: string | undefined;
   /** Optional. The component is a SAP database. */
   databaseProperties?: SapDiscoveryComponentDatabaseProperties | undefined;
+  /** Optional. The detected topology of the component. */
+  topologyType?: SapDiscoveryComponentTopologyTypeEnum | (string & {}) | undefined;
+  /** Optional. The resources in a component. */
+  resources?: SapDiscoveryResourceList | undefined;
+}
+/** A product name and version. */
+export type SapDiscoveryWorkloadPropertiesProductVersion = Product;
+export type SapDiscoveryWorkloadPropertiesProductVersionList = Array<Product>;
+/** A SAP software component name, version, and type. */
+export interface SapDiscoveryWorkloadPropertiesSoftwareComponentProperties {
+  /** Optional. The component's major version. */
+  version?: string | undefined;
+  /** Optional. Name of the component. */
+  name?: string | undefined;
+  /** Optional. The component's type. */
+  type?: string | undefined;
+  /** Optional. The component's minor version. */
+  extVersion?: string | undefined;
+}
+export type SapDiscoveryWorkloadPropertiesSoftwareComponentPropertiesList =
+  Array<SapDiscoveryWorkloadPropertiesSoftwareComponentProperties>;
+/** A set of properties describing an SAP workload. */
+export interface SapDiscoveryWorkloadProperties {
+  /** Optional. List of SAP Products and their versions running on the system. */
+  productVersions?: SapDiscoveryWorkloadPropertiesProductVersionList | undefined;
+  /** Optional. A list of SAP software components and their versions running on the system. */
+  softwareComponentVersions?:
+    | SapDiscoveryWorkloadPropertiesSoftwareComponentPropertiesList
+    | undefined;
 }
 /** The schema of SAP system discovery data. */
 export interface SapDiscovery {
-  /** Required. Unix timestamp this system has been updated last. */
-  updateTime?: string | undefined;
-  /** Optional. The GCP project number that this SapSystem belongs to. */
-  projectNumber?: string | undefined;
-  /** Optional. The properties of the workload. */
-  workloadProperties?: SapDiscoveryWorkloadProperties | undefined;
-  /** Optional. The metadata for SAP system discovery data. */
-  metadata?: SapDiscoveryMetadata | undefined;
-  /** Output only. A combination of database SID, database instance URI and tenant DB name to make a unique identifier per-system. */
-  systemId?: string | undefined;
   /** Optional. Whether to use DR reconciliation or not. */
   useDrReconciliation?: boolean | undefined;
+  /** Optional. The metadata for SAP system discovery data. */
+  metadata?: SapDiscoveryMetadata | undefined;
   /** Optional. An SAP system may run without an application layer. */
   applicationLayer?: SapDiscoveryComponent | undefined;
   /** Required. An SAP System must have a database. */
   databaseLayer?: SapDiscoveryComponent | undefined;
+  /** Required. Unix timestamp this system has been updated last. */
+  updateTime?: string | undefined;
+  /** Optional. The properties of the workload. */
+  workloadProperties?: SapDiscoveryWorkloadProperties | undefined;
+  /** Output only. A combination of database SID, database instance URI and tenant DB name to make a unique identifier per-system. */
+  systemId?: string | undefined;
+  /** Optional. The GCP project number that this SapSystem belongs to. */
+  projectNumber?: string | undefined;
+}
+/** A presentation of OpenShift workload insight. The schema of OpenShift workloads validation related data. */
+export interface OpenShiftValidation {
+  /** Required. The OpenShift cluster ID (e.g. 8371bb05-7cac-4d38-82c0-0f58c4f6f936). */
+  clusterId?: string | undefined;
+  /** Required. The validation details of the OpenShift cluster in JSON format. */
+  validationDetails?: DocumentMap | undefined;
 }
 /** A presentation of host resource usage where the workload runs. */
 export interface Insight {
@@ -1931,27 +1931,27 @@ export interface Insight {
   sentTime?: string | undefined;
   /** The insights data for workload validation of torso workloads. */
   torsoValidation?: TorsoValidation | undefined;
-  /** The insights data for the OpenShift workload validation. */
-  openShiftValidation?: OpenShiftValidation | undefined;
-  /** The insights data for the agent status. */
-  agentStatus?: AgentStatus | undefined;
-  /** The insights data for the sqlserver workload validation. */
-  sqlserverValidation?: SqlserverValidation | undefined;
   /** The insights data for the SAP workload validation. */
   sapValidation?: SapValidation | undefined;
   /** Optional. The instance id where the insight is generated from */
   instanceId?: string | undefined;
+  /** The insights data for the sqlserver workload validation. */
+  sqlserverValidation?: SqlserverValidation | undefined;
+  /** The insights data for the agent status. */
+  agentStatus?: AgentStatus | undefined;
   /** The insights data for SAP system discovery. This is a copy of SAP System proto and should get updated whenever that one changes. */
   sapDiscovery?: SapDiscovery | undefined;
+  /** The insights data for the OpenShift workload validation. */
+  openShiftValidation?: OpenShiftValidation | undefined;
 }
 /** Request for sending the data insights. */
 export interface WriteInsightRequest {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The metrics data details. */
-  insight?: Insight | undefined;
   /** Optional. The agent version collected this data point. */
   agentVersion?: string | undefined;
+  /** Required. The metrics data details. */
+  insight?: Insight | undefined;
 }
 export interface WriteInsightProjectsLocationsInsightsRequest extends WriteInsightRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2716,8 +2716,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2735,8 +2735,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2804,11 +2804,11 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1344, __c42, 0)),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          labels: S.optional(__S(1344, __c42, 0)),
           metadata: S.optional(__S(1184, __c37, 0)),
           locationId: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2870,10 +2870,10 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
-          type: S.optional(S.String),
+          onHostMaintenance: S.optional(S.String),
           endTime: S.optional(S.String),
           maintenanceStatus: S.optional(S.String),
-          onHostMaintenance: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpcomingMaintenanceEvent" });
     case 1:
@@ -2888,19 +2888,19 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           iamPermissions: S.optional(__S(322, __c10, 2)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceStates" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          availableVersion: S.optional(S.String),
           hanaMonitoring: S.optional(__S(323, __c10, 3)),
           processMetrics: S.optional(__S(323, __c10, 3)),
           systemDiscovery: S.optional(__S(323, __c10, 3)),
-          isFullyEnabled: S.optional(S.Boolean),
           installedVersion: S.optional(S.String),
+          availableVersion: S.optional(S.String),
+          isFullyEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AgentStates" });
     case 5:
@@ -2915,20 +2915,20 @@ function __c10(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
-          machineType: S.optional(S.String),
-          instanceNumber: S.optional(S.String),
           upcomingMaintenanceEvent: S.optional(__S(320, __c10, 0)),
           sapInstanceProperties: S.optional(__S(325, __c10, 5)),
+          instanceNumber: S.optional(S.String),
+          status: S.optional(S.String),
           roles: S.optional(__S(326, __c10, 6)),
+          machineType: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceProperties" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          instanceProperties: S.optional(__S(327, __c10, 7)),
           kind: S.optional(S.String),
+          instanceProperties: S.optional(__S(327, __c10, 7)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudResource" });
   }
@@ -2938,15 +2938,15 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          latestBackupTime: S.optional(S.String),
           latestBackupStatus: S.optional(S.String),
+          latestBackupTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backupProperties: S.optional(__S(352, __c11, 0)),
           databaseType: S.optional(S.String),
+          backupProperties: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "DatabaseProperties" });
     case 2:
@@ -2954,31 +2954,31 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          databaseProperties: S.optional(__S(353, __c11, 1)),
           haHosts: S.optional(__S(1152, __c36, 0)),
-          sid: S.optional(S.String),
+          databaseProperties: S.optional(__S(353, __c11, 1)),
           resources: S.optional(__S(354, __c11, 2)),
+          sid: S.optional(S.String),
           topologyType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SapComponent" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          architecture: S.optional(S.String),
           database: S.optional(__S(355, __c11, 3)),
           products: S.optional(__S(385, __c12, 1)),
           application: S.optional(__S(355, __c11, 3)),
           metadata: S.optional(__S(1344, __c42, 0)),
+          architecture: S.optional(S.String),
         }),
       ).annotate({ identifier: "SapWorkload" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sapWorkload: S.optional(__S(356, __c11, 4)),
-          labels: S.optional(__S(1344, __c42, 0)),
           workloadType: S.optional(S.String),
           name: S.optional(S.String),
           refreshedTime: S.optional(S.String),
+          sapWorkload: S.optional(__S(356, __c11, 4)),
+          labels: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "WorkloadProfile" });
   }
@@ -2988,8 +2988,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           version: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Product" });
     case 1:
@@ -3014,11 +3014,11 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          state: S.optional(S.String),
-          resource: S.optional(__S(328, __c10, 8)),
-          source: S.optional(S.String),
           metric: S.optional(S.String),
+          resource: S.optional(__S(328, __c10, 8)),
+          state: S.optional(S.String),
+          message: S.optional(S.String),
+          source: S.optional(S.String),
         }),
       ).annotate({ identifier: "HealthCheck" });
     case 2:
@@ -3027,10 +3027,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          component: S.optional(S.String),
           componentHealthChecks: S.optional(__S(418, __c13, 2)),
-          componentHealthType: S.optional(S.String),
           subComponentsHealth: S.optional(S.suspend(() => __S(420, __c13, 4))),
+          componentHealthType: S.optional(S.String),
+          component: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComponentHealth" });
     case 4:
@@ -3038,8 +3038,8 @@ function __c13(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          componentsHealth: S.optional(__S(420, __c13, 4)),
           state: S.optional(S.String),
+          componentsHealth: S.optional(__S(420, __c13, 4)),
           checkTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadProfileHealth" });
@@ -3084,58 +3084,58 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          newFailures: S.optional(S.String),
+          scannedResourceCount: S.optional(S.String),
+          state: S.optional(S.String),
+          message: S.optional(S.String),
+          resultCount: S.optional(S.String),
+          rule: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RuleExecutionResult" });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           failures: S.optional(S.String),
+          newFailures: S.optional(S.String),
           newFixes: S.optional(S.String),
         }),
       ).annotate({ identifier: "Summary" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Notice" });
-    case 2:
-      return S.Array(__S(513, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rule: S.optional(S.String),
-          scannedResourceCount: S.optional(S.String),
-          state: S.optional(S.String),
-          resultCount: S.optional(S.String),
-          message: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          uri: S.optional(S.String),
+          assetType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RuleExecutionResult" });
+      ).annotate({ identifier: "ExternalDataSources" });
     case 4:
       return S.Array(__S(515, __c16, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          name: S.optional(S.String),
-          uri: S.optional(S.String),
-          assetType: S.optional(S.String),
+          message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExternalDataSources" });
+      ).annotate({ identifier: "Notice" });
     case 6:
       return S.Array(__S(517, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
+          evaluationId: S.optional(S.String),
+          labels: S.optional(__S(1344, __c42, 0)),
+          state: S.optional(S.String),
           startTime: S.optional(S.String),
           name: S.optional(S.String),
-          labels: S.optional(__S(1344, __c42, 0)),
-          endTime: S.optional(S.String),
-          engine: S.optional(S.String),
-          resultSummary: S.optional(__S(512, __c16, 0)),
-          notices: S.optional(__S(514, __c16, 2)),
+          ruleResults: S.optional(__S(513, __c16, 1)),
+          resultSummary: S.optional(__S(514, __c16, 2)),
           inventoryTime: S.optional(S.String),
-          state: S.optional(S.String),
-          evaluationId: S.optional(S.String),
-          ruleResults: S.optional(__S(516, __c16, 4)),
           runType: S.optional(S.String),
-          externalDataSources: S.optional(__S(518, __c16, 6)),
+          endTime: S.optional(S.String),
+          externalDataSources: S.optional(__S(516, __c16, 4)),
+          engine: S.optional(S.String),
+          notices: S.optional(__S(518, __c16, 6)),
         }),
       ).annotate({ identifier: "Execution" });
   }
@@ -3163,11 +3163,11 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1152, __c36, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1152, __c36, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3181,8 +3181,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(577, __c18, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -3194,10 +3194,10 @@ function __c19(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3212,8 +3212,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deployments: S.optional(__S(609, __c19, 1)),
-          unreachable: S.optional(__S(1152, __c36, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "ListDeploymentsResponse" });
   }
@@ -3225,10 +3225,10 @@ function __c20(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3242,9 +3242,9 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          actuations: S.optional(__S(641, __c20, 1)),
           unreachable: S.optional(__S(1152, __c36, 0)),
+          actuations: S.optional(__S(641, __c20, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListActuationsResponse" });
   }
@@ -3256,9 +3256,9 @@ function __c21(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3272,9 +3272,9 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1152, __c36, 0)),
           workloadProfiles: S.optional(__S(673, __c21, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDiscoveredProfilesResponse" });
   }
@@ -3285,11 +3285,11 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3303,9 +3303,9 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          evaluations: S.optional(__S(705, __c22, 1)),
           unreachable: S.optional(__S(1152, __c36, 0)),
+          evaluations: S.optional(__S(705, __c22, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEvaluationsResponse" });
   }
@@ -3316,11 +3316,11 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3334,9 +3334,9 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1152, __c36, 0)),
           executions: S.optional(__S(737, __c23, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListExecutionsResponse" });
   }
@@ -3348,9 +3348,9 @@ function __c24(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3362,64 +3362,64 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(1344, __c42, 0)),
-          message: S.optional(S.String),
+          args: S.optional(S.String),
+          timeoutSeconds: S.optional(S.Number),
+          command: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RuleOutput" });
+      ).annotate({ identifier: "ShellCommand" });
     case 2:
-      return S.Array(__S(769, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          observed: S.optional(__S(1344, __c42, 0)),
-          ruleOutput: S.optional(__S(770, __c24, 2)),
-          asset: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ViolationDetails" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Resource" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           command: S.optional(S.String),
           parameters: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "AgentCommand" });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(S.String),
-          timeoutSeconds: S.optional(S.Number),
-          command: S.optional(S.String),
+          shellCommand: S.optional(__S(769, __c24, 1)),
+          agentCommand: S.optional(__S(770, __c24, 2)),
         }),
-      ).annotate({ identifier: "ShellCommand" });
+      ).annotate({ identifier: "Command" });
+    case 4:
+      return S.Array(__S(771, __c24, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          details: S.optional(__S(1344, __c42, 0)),
+        }),
+      ).annotate({ identifier: "RuleOutput" });
+    case 6:
+      return S.Array(__S(773, __c24, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          agentCommand: S.optional(__S(773, __c24, 5)),
-          shellCommand: S.optional(__S(774, __c24, 6)),
+          observed: S.optional(__S(1344, __c42, 0)),
+          ruleOutput: S.optional(__S(774, __c24, 6)),
+          asset: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Command" });
+      ).annotate({ identifier: "ViolationDetails" });
     case 8:
-      return S.Array(__S(775, __c24, 7));
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccount: S.optional(S.String),
+          type: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Resource" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
-          violationDetails: S.optional(__S(771, __c24, 3)),
-          resource: S.optional(__S(772, __c24, 4)),
-          rule: S.optional(S.String),
-          commands: S.optional(__S(776, __c24, 8)),
-          documentationUrl: S.optional(S.String),
-          type: S.optional(S.String),
           violationMessage: S.optional(S.String),
+          severity: S.optional(S.String),
+          type: S.optional(S.String),
+          documentationUrl: S.optional(S.String),
+          rule: S.optional(S.String),
+          commands: S.optional(__S(772, __c24, 4)),
+          violationDetails: S.optional(__S(775, __c24, 7)),
+          resource: S.optional(__S(776, __c24, 8)),
         }),
       ).annotate({ identifier: "ExecutionResult" });
     case 10:
@@ -3439,12 +3439,12 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           rule: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3467,8 +3467,8 @@ function __c25(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scannedResources: S.optional(__S(802, __c25, 2)),
           nextPageToken: S.optional(S.String),
+          scannedResources: S.optional(__S(802, __c25, 2)),
         }),
       ).annotate({ identifier: "ListScannedResourcesResponse" });
   }
@@ -3480,9 +3480,9 @@ function __c26(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3498,8 +3498,8 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(1152, __c36, 0)),
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(833, __c26, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3511,11 +3511,11 @@ function __c27(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           customRulesBucket: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           evaluationType: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3527,19 +3527,19 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          uri: S.optional(S.String),
-          ruleType: S.optional(S.String),
-          errorMessage: S.optional(S.String),
           severity: S.optional(S.String),
-          remediation: S.optional(S.String),
-          assetType: S.optional(S.String),
-          secondaryCategory: S.optional(S.String),
           displayName: S.optional(S.String),
+          ruleType: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
           tags: S.optional(__S(1152, __c36, 0)),
-          revisionId: S.optional(S.String),
           primaryCategory: S.optional(S.String),
+          uri: S.optional(S.String),
+          remediation: S.optional(S.String),
+          secondaryCategory: S.optional(S.String),
+          assetType: S.optional(S.String),
+          revisionId: S.optional(S.String),
+          errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "Rule" });
     case 2:
@@ -3560,9 +3560,9 @@ function __c28(j: number): any {
           __S(1380, __c43, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3580,8 +3580,8 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          execution: S.optional(__S(519, __c16, 7)),
           executionId: S.optional(S.String),
+          execution: S.optional(__S(519, __c16, 7)),
         }),
       ).annotate({ identifier: "RunEvaluationRequest" });
     case 1:
@@ -3607,208 +3607,221 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          agentVersion: S.optional(S.String),
           validationDetails: S.optional(__S(1344, __c42, 0)),
-          projectId: S.optional(S.String),
           workloadType: S.optional(S.String),
+          agentVersion: S.optional(S.String),
+          projectId: S.optional(S.String),
           instanceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "TorsoValidation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.optional(S.String),
-          validationDetails: S.optional(__S(1184, __c37, 0)),
+          isPresent: S.optional(S.Boolean),
+          details: S.optional(__S(1344, __c42, 0)),
+          sapValidationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OpenShiftValidation" });
+      ).annotate({ identifier: "SapValidationValidationDetail" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentStatusReference" });
+      return S.Array(__S(961, __c30, 1));
     case 3:
-      return S.Array(__S(962, __c30, 2));
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          validationDetails: S.optional(__S(962, __c30, 2)),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SapValidation" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          granted: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentStatusIAMPermission" });
-    case 5:
-      return S.Array(__S(964, __c30, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          isDefault: S.optional(S.Boolean),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentStatusConfigValue" });
-    case 7:
-      return S.Array(__S(966, __c30, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          iamPermissions: S.optional(__S(965, __c30, 5)),
-          state: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          unspecifiedStateMessage: S.optional(S.String),
-          fullyFunctional: S.optional(S.String),
-          configValues: S.optional(__S(967, __c30, 7)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentStatusServiceStatus" });
-    case 9:
-      return S.Array(__S(968, __c30, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          minor: S.optional(S.Number),
-          build: S.optional(S.Number),
-          patch: S.optional(S.Number),
-          remainder: S.optional(S.String),
-          major: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesKernelVersionVersion" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          osKernel: S.optional(__S(970, __c30, 10)),
-          rawString: S.optional(S.String),
-          distroKernel: S.optional(__S(970, __c30, 10)),
-        }),
-      ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesKernelVersion" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          installedVersion: S.optional(S.String),
-          references: S.optional(__S(963, __c30, 3)),
-          instanceUri: S.optional(S.String),
-          availableVersion: S.optional(S.String),
-          systemdServiceEnabled: S.optional(S.String),
-          agentName: S.optional(S.String),
-          configurationFilePath: S.optional(S.String),
-          configurationErrorMessage: S.optional(S.String),
-          cloudApiAccessFullScopesGranted: S.optional(S.String),
-          services: S.optional(__S(969, __c30, 9)),
-          kernelVersion: S.optional(__S(971, __c30, 11)),
-          configurationValid: S.optional(S.String),
-          systemdServiceRunning: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentStatus" });
-    case 13:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "SqlserverValidationDetails" });
-    case 14:
-      return S.Array(__S(973, __c30, 13));
-    case 15:
+    case 5:
+      return S.Array(__S(964, __c30, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(974, __c30, 14)),
           type: S.optional(S.String),
+          details: S.optional(__S(965, __c30, 5)),
         }),
       ).annotate({ identifier: "SqlserverValidationValidationDetail" });
-    case 16:
-      return S.Array(__S(975, __c30, 15));
-    case 17:
+    case 7:
+      return S.Array(__S(966, __c30, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.String),
           agentVersion: S.optional(S.String),
           instance: S.optional(S.String),
-          validationDetails: S.optional(__S(976, __c30, 16)),
+          validationDetails: S.optional(__S(967, __c30, 7)),
         }),
       ).annotate({ identifier: "SqlserverValidation" });
-    case 18:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          sapValidationType: S.optional(S.String),
-          details: S.optional(__S(1344, __c42, 0)),
-          isPresent: S.optional(S.Boolean),
+          remainder: S.optional(S.String),
+          patch: S.optional(S.Number),
+          build: S.optional(S.Number),
+          major: S.optional(S.Number),
+          minor: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SapValidationValidationDetail" });
+      ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesKernelVersionVersion" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          rawString: S.optional(S.String),
+          distroKernel: S.optional(__S(969, __c30, 9)),
+          osKernel: S.optional(__S(969, __c30, 9)),
+        }),
+      ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesKernelVersion" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          value: S.optional(S.String),
+          isDefault: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AgentStatusConfigValue" });
+    case 12:
+      return S.Array(__S(971, __c30, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          granted: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentStatusIAMPermission" });
+    case 14:
+      return S.Array(__S(973, __c30, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          configValues: S.optional(__S(972, __c30, 12)),
+          unspecifiedStateMessage: S.optional(S.String),
+          fullyFunctional: S.optional(S.String),
+          iamPermissions: S.optional(__S(974, __c30, 14)),
+          name: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentStatusServiceStatus" });
+    case 16:
+      return S.Array(__S(975, __c30, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentStatusReference" });
+    case 18:
+      return S.Array(__S(977, __c30, 17));
     case 19:
-      return S.Array(__S(978, __c30, 18));
+      return S.suspend(() =>
+        S.Struct({
+          kernelVersion: S.optional(__S(970, __c30, 10)),
+          availableVersion: S.optional(S.String),
+          cloudApiAccessFullScopesGranted: S.optional(S.String),
+          configurationFilePath: S.optional(S.String),
+          agentName: S.optional(S.String),
+          services: S.optional(__S(976, __c30, 16)),
+          configurationValid: S.optional(S.String),
+          systemdServiceRunning: S.optional(S.String),
+          references: S.optional(__S(978, __c30, 18)),
+          configurationErrorMessage: S.optional(S.String),
+          systemdServiceEnabled: S.optional(S.String),
+          instanceUri: S.optional(S.String),
+          installedVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentStatus" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          zone: S.optional(S.String),
-          validationDetails: S.optional(__S(979, __c30, 19)),
+          customerRegion: S.optional(S.String),
+          definedSystem: S.optional(S.String),
+          sapProduct: S.optional(S.String),
+          environmentType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SapValidation" });
+      ).annotate({ identifier: "SapDiscoveryMetadata" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          extVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
+          sourceSite: S.optional(S.String),
+          component: S.optional(S.suspend(() => __S(992, __c31, 0))),
         }),
-      ).annotate({ identifier: "SapDiscoveryWorkloadPropertiesSoftwareComponentProperties" });
+      ).annotate({ identifier: "SapDiscoveryComponentReplicationSite" });
     case 22:
       return S.Array(__S(981, __c30, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          softwareComponentVersions: S.optional(__S(982, __c30, 22)),
-          productVersions: S.optional(__S(385, __c12, 1)),
+          ascsUri: S.optional(S.String),
+          ascsInstanceNumber: S.optional(S.String),
+          applicationType: S.optional(S.String),
+          ersInstanceNumber: S.optional(S.String),
+          nfsUri: S.optional(S.String),
+          abap: S.optional(S.Boolean),
+          appInstanceNumber: S.optional(S.String),
+          kernelVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SapDiscoveryWorkloadProperties" });
+      ).annotate({ identifier: "SapDiscoveryComponentApplicationProperties" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          environmentType: S.optional(S.String),
-          sapProduct: S.optional(S.String),
-          customerRegion: S.optional(S.String),
-          definedSystem: S.optional(S.String),
+          databaseVersion: S.optional(S.String),
+          databaseType: S.optional(S.String),
+          sharedNfsUri: S.optional(S.String),
+          databaseSid: S.optional(S.String),
+          instanceNumber: S.optional(S.String),
+          landscapeId: S.optional(S.String),
+          primaryInstanceUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SapDiscoveryMetadata" });
+      ).annotate({ identifier: "SapDiscoveryComponentDatabaseProperties" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          sourceSite: S.optional(S.String),
-          component: S.optional(S.suspend(() => __S(996, __c31, 4))),
+          name: S.optional(S.String),
+          mountPoint: S.optional(S.String),
+          diskNames: S.optional(__S(1152, __c36, 0)),
         }),
-      ).annotate({ identifier: "SapDiscoveryComponentReplicationSite" });
+      ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesDiskMount" });
     case 26:
       return S.Array(__S(985, __c30, 25));
     case 27:
-      return S.suspend(() =>
-        S.Struct({
-          ersInstanceNumber: S.optional(S.String),
-          applicationType: S.optional(S.String),
-          abap: S.optional(S.Boolean),
-          kernelVersion: S.optional(S.String),
-          appInstanceNumber: S.optional(S.String),
-          ascsInstanceNumber: S.optional(S.String),
-          nfsUri: S.optional(S.String),
-          ascsUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SapDiscoveryComponentApplicationProperties" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          diskNames: S.optional(__S(1152, __c36, 0)),
-          mountPoint: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesDiskMount" });
-    case 29:
-      return S.Array(__S(988, __c30, 28));
-    case 30:
       return S.suspend(() =>
         S.Struct({
           number: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SapDiscoveryResourceInstancePropertiesAppInstance" });
+    case 28:
+      return S.Array(__S(987, __c30, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          diskMounts: S.optional(__S(986, __c30, 26)),
+          instanceNumber: S.optional(S.String),
+          appInstances: S.optional(__S(988, __c30, 28)),
+          instanceRole: S.optional(S.String),
+          isDrSite: S.optional(S.Boolean),
+          clusterInstances: S.optional(__S(1152, __c36, 0)),
+          osKernelVersion: S.optional(__S(970, __c30, 10)),
+          virtualHostname: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SapDiscoveryResourceInstanceProperties" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          relatedResources: S.optional(__S(1152, __c36, 0)),
+          updateTime: S.optional(S.String),
+          resourceUri: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          instanceProperties: S.optional(__S(989, __c30, 29)),
+          resourceKind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SapDiscoveryResource" });
     case 31:
       return S.Array(__S(990, __c30, 30));
   }
@@ -3818,87 +3831,74 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          diskMounts: S.optional(__S(989, __c30, 29)),
-          virtualHostname: S.optional(S.String),
-          instanceRole: S.optional(S.String),
-          osKernelVersion: S.optional(__S(971, __c30, 11)),
-          instanceNumber: S.optional(S.String),
-          appInstances: S.optional(__S(991, __c30, 31)),
-          clusterInstances: S.optional(__S(1152, __c36, 0)),
-          isDrSite: S.optional(S.Boolean),
+          sid: S.optional(S.String),
+          haHosts: S.optional(__S(1152, __c36, 0)),
+          region: S.optional(S.String),
+          replicationSites: S.optional(__S(982, __c30, 22)),
+          applicationProperties: S.optional(__S(983, __c30, 23)),
+          hostProject: S.optional(S.String),
+          databaseProperties: S.optional(__S(984, __c30, 24)),
+          topologyType: S.optional(S.String),
+          resources: S.optional(__S(991, __c30, 31)),
         }),
-      ).annotate({ identifier: "SapDiscoveryResourceInstanceProperties" });
+      ).annotate({ identifier: "SapDiscoveryComponent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          relatedResources: S.optional(__S(1152, __c36, 0)),
-          resourceType: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          instanceProperties: S.optional(__S(992, __c31, 0)),
-          resourceKind: S.optional(S.String),
-          resourceUri: S.optional(S.String),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          extVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SapDiscoveryResource" });
+      ).annotate({ identifier: "SapDiscoveryWorkloadPropertiesSoftwareComponentProperties" });
     case 2:
       return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          landscapeId: S.optional(S.String),
-          sharedNfsUri: S.optional(S.String),
-          databaseSid: S.optional(S.String),
-          databaseType: S.optional(S.String),
-          instanceNumber: S.optional(S.String),
-          databaseVersion: S.optional(S.String),
-          primaryInstanceUri: S.optional(S.String),
+          productVersions: S.optional(__S(385, __c12, 1)),
+          softwareComponentVersions: S.optional(__S(994, __c31, 2)),
         }),
-      ).annotate({ identifier: "SapDiscoveryComponentDatabaseProperties" });
+      ).annotate({ identifier: "SapDiscoveryWorkloadProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          haHosts: S.optional(__S(1152, __c36, 0)),
-          replicationSites: S.optional(__S(986, __c30, 26)),
-          hostProject: S.optional(S.String),
-          region: S.optional(S.String),
-          applicationProperties: S.optional(__S(987, __c30, 27)),
-          resources: S.optional(__S(994, __c31, 2)),
-          topologyType: S.optional(S.String),
-          sid: S.optional(S.String),
-          databaseProperties: S.optional(__S(995, __c31, 3)),
+          useDrReconciliation: S.optional(S.Boolean),
+          metadata: S.optional(__S(980, __c30, 20)),
+          applicationLayer: S.optional(__S(992, __c31, 0)),
+          databaseLayer: S.optional(__S(992, __c31, 0)),
+          updateTime: S.optional(S.String),
+          workloadProperties: S.optional(__S(995, __c31, 3)),
+          systemId: S.optional(S.String),
+          projectNumber: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SapDiscoveryComponent" });
+      ).annotate({ identifier: "SapDiscovery" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          projectNumber: S.optional(S.String),
-          workloadProperties: S.optional(__S(983, __c30, 23)),
-          metadata: S.optional(__S(984, __c30, 24)),
-          systemId: S.optional(S.String),
-          useDrReconciliation: S.optional(S.Boolean),
-          applicationLayer: S.optional(__S(996, __c31, 4)),
-          databaseLayer: S.optional(__S(996, __c31, 4)),
+          clusterId: S.optional(S.String),
+          validationDetails: S.optional(__S(1184, __c37, 0)),
         }),
-      ).annotate({ identifier: "SapDiscovery" });
+      ).annotate({ identifier: "OpenShiftValidation" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           sentTime: S.optional(S.String),
           torsoValidation: S.optional(__S(960, __c30, 0)),
-          openShiftValidation: S.optional(__S(961, __c30, 1)),
-          agentStatus: S.optional(__S(972, __c30, 12)),
-          sqlserverValidation: S.optional(__S(977, __c30, 17)),
-          sapValidation: S.optional(__S(980, __c30, 20)),
+          sapValidation: S.optional(__S(963, __c30, 3)),
           instanceId: S.optional(S.String),
-          sapDiscovery: S.optional(__S(997, __c31, 5)),
+          sqlserverValidation: S.optional(__S(968, __c30, 8)),
+          agentStatus: S.optional(__S(979, __c30, 19)),
+          sapDiscovery: S.optional(__S(996, __c31, 4)),
+          openShiftValidation: S.optional(__S(997, __c31, 5)),
         }),
       ).annotate({ identifier: "Insight" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          insight: S.optional(__S(998, __c31, 6)),
           agentVersion: S.optional(S.String),
+          insight: S.optional(__S(998, __c31, 6)),
         }),
       ).annotate({ identifier: "WriteInsightRequest" });
     case 8:
@@ -3951,9 +3951,9 @@ function __c34(j: number): any {
           __S(1131, __c35, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            deploymentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            deploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3978,160 +3978,160 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          secondarySoleTenantNode: S.optional(S.String),
-          secretManagerSecret: S.optional(S.String),
-          soleTenantNodeType: S.optional(S.String),
-          machineType: S.optional(S.String),
-          smt: S.optional(S.Boolean),
-          secondarySoleTenantNodeType: S.optional(S.String),
-          soleTenantNode: S.optional(S.String),
-          tempdbOnSsd: S.optional(S.Boolean),
-          diskType: S.optional(S.String),
-          floatingIpAddress: S.optional(S.String),
-          tenancyModel: S.optional(S.String),
+          secondaryZone: S.optional(S.String),
+          primaryZone: S.optional(S.String),
+          subnetwork: S.optional(S.String),
+          tertiaryZone: S.optional(S.String),
+          network: S.optional(S.String),
+          region: S.optional(S.String),
+          gcpProjectId: S.optional(S.String),
+          dnsZone: S.optional(S.String),
+          internetAccess: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Database" });
+      ).annotate({ identifier: "SqlLocationDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pacemakerClusterSecret: S.optional(S.String),
-          bucketNameNodeCertificates: S.optional(S.String),
-          pacemakerCluster: S.optional(S.String),
-          sqlPacemakerSecret: S.optional(S.String),
-          sqlPacemakerUsername: S.optional(S.String),
-          pacemakerClusterUsername: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Pacemaker" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          gcpProjectId: S.optional(S.String),
-          secondaryZone: S.optional(S.String),
-          region: S.optional(S.String),
-          primaryZone: S.optional(S.String),
-          network: S.optional(S.String),
-          dnsZone: S.optional(S.String),
-          subnetwork: S.optional(S.String),
-          internetAccess: S.optional(S.String),
-          tertiaryZone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SqlLocationDetails" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           type: S.optional(S.String),
+          dnsAddress: S.optional(S.String),
           domain: S.optional(S.String),
           domainUsername: S.optional(S.String),
           secretManagerSecret: S.optional(S.String),
-          dnsAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActiveDirectory" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sqlPacemakerUsername: S.optional(S.String),
+          pacemakerCluster: S.optional(S.String),
+          pacemakerClusterSecret: S.optional(S.String),
+          sqlPacemakerSecret: S.optional(S.String),
+          pacemakerClusterUsername: S.optional(S.String),
+          bucketNameNodeCertificates: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Pacemaker" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          secondarySoleTenantNode: S.optional(S.String),
+          soleTenantNodeType: S.optional(S.String),
+          secretManagerSecret: S.optional(S.String),
+          tenancyModel: S.optional(S.String),
+          floatingIpAddress: S.optional(S.String),
+          machineType: S.optional(S.String),
+          secondarySoleTenantNodeType: S.optional(S.String),
+          diskType: S.optional(S.String),
+          soleTenantNode: S.optional(S.String),
+          tempdbOnSsd: S.optional(S.Boolean),
+          smt: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Database" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          database: S.optional(__S(1122, __c35, 2)),
-          environmentType: S.optional(S.String),
-          computeEngineServiceAccount: S.optional(S.String),
-          mediaBucket: S.optional(S.String),
-          sqlServerVersion: S.optional(S.String),
-          sqlServerEdition: S.optional(S.String),
           haType: S.optional(S.String),
-          operatingSystemType: S.optional(S.String),
-          osImage: S.optional(S.String),
-          pacemaker: S.optional(__S(1123, __c35, 3)),
-          location: S.optional(__S(1124, __c35, 4)),
           deploymentModel: S.optional(S.String),
-          activeDirectory: S.optional(__S(1125, __c35, 5)),
           vmPrefix: S.optional(S.String),
           isSqlPayg: S.optional(S.Boolean),
-          osImageType: S.optional(S.String),
+          location: S.optional(__S(1122, __c35, 2)),
+          activeDirectory: S.optional(__S(1123, __c35, 3)),
+          environmentType: S.optional(S.String),
+          pacemaker: S.optional(__S(1124, __c35, 4)),
+          computeEngineServiceAccount: S.optional(S.String),
           fciType: S.optional(S.String),
+          sqlServerVersion: S.optional(S.String),
+          database: S.optional(__S(1125, __c35, 5)),
+          sqlServerEdition: S.optional(S.String),
+          mediaBucket: S.optional(S.String),
+          operatingSystemType: S.optional(S.String),
+          osImage: S.optional(S.String),
+          osImageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlServerWorkload" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          dnsZone: S.optional(S.String),
-          internetAccess: S.optional(S.String),
           dnsZoneNameSuffix: S.optional(S.String),
-          zone2Name: S.optional(S.String),
-          vpcName: S.optional(S.String),
-          subnetName: S.optional(S.String),
-          createCommsFirewall: S.optional(S.Boolean),
-          zone1Name: S.optional(S.String),
           networkProject: S.optional(S.String),
-          regionName: S.optional(S.String),
+          internetAccess: S.optional(S.String),
+          subnetName: S.optional(S.String),
           customTags: S.optional(__S(1152, __c36, 0)),
+          createCommsFirewall: S.optional(S.Boolean),
+          regionName: S.optional(S.String),
+          vpcName: S.optional(S.String),
+          dnsZone: S.optional(S.String),
+          zone2Name: S.optional(S.String),
+          zone1Name: S.optional(S.String),
           deploymentDnsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LocationDetails" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          ascsInstanceId: S.optional(S.String),
-          machineType: S.optional(S.String),
-          image: S.optional(S.String),
-          vmsMultiplier: S.optional(S.Number),
-          ascsImage: S.optional(S.String),
-          appServiceAccount: S.optional(S.String),
-          sharedStorage: S.optional(S.String),
           ersVm: S.optional(S.String),
           appVmNames: S.optional(__S(1152, __c36, 0)),
-          ascsVm: S.optional(S.String),
-          secretManagerSecret: S.optional(S.String),
-          ascsServiceAccount: S.optional(S.String),
-          sid: S.optional(S.String),
           ersInstanceId: S.optional(S.String),
+          ascsImage: S.optional(S.String),
+          sid: S.optional(S.String),
+          ascsServiceAccount: S.optional(S.String),
+          sharedStorage: S.optional(S.String),
           appInstanceId: S.optional(S.String),
+          secretManagerSecret: S.optional(S.String),
           ascsMachineType: S.optional(S.String),
+          vmsMultiplier: S.optional(S.Number),
+          ascsVm: S.optional(S.String),
+          appServiceAccount: S.optional(S.String),
+          image: S.optional(S.String),
+          ascsInstanceId: S.optional(S.String),
+          machineType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppDetails" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          secretManagerSecret: S.optional(S.String),
-          primaryDbVm: S.optional(S.String),
+          machineType: S.optional(S.String),
           secondaryDbVm: S.optional(S.String),
           instanceId: S.optional(S.String),
           diskType: S.optional(S.String),
-          databaseServiceAccount: S.optional(S.String),
-          machineType: S.optional(S.String),
-          sid: S.optional(S.String),
+          secretManagerSecret: S.optional(S.String),
+          primaryDbVm: S.optional(S.String),
           image: S.optional(S.String),
+          sid: S.optional(S.String),
+          databaseServiceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseDetails" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           vmPrefix: S.optional(S.String),
-          sapBootDiskImage: S.optional(S.String),
-          deploymentModel: S.optional(S.String),
-          allowStoppingForUpdate: S.optional(S.Boolean),
-          mediaBucketName: S.optional(S.String),
-          location: S.optional(__S(1127, __c35, 7)),
-          app: S.optional(__S(1128, __c35, 8)),
-          database: S.optional(__S(1129, __c35, 9)),
-          environmentType: S.optional(S.String),
-          scalingMethod: S.optional(S.String),
-          ansibleRunnerServiceAccount: S.optional(S.String),
           gcpProjectId: S.optional(S.String),
+          sapBootDiskImage: S.optional(S.String),
+          location: S.optional(__S(1127, __c35, 7)),
+          mediaBucketName: S.optional(S.String),
+          app: S.optional(__S(1128, __c35, 8)),
+          ansibleRunnerServiceAccount: S.optional(S.String),
+          database: S.optional(__S(1129, __c35, 9)),
+          allowStoppingForUpdate: S.optional(S.Boolean),
+          environmentType: S.optional(S.String),
+          deploymentModel: S.optional(S.String),
           version: S.optional(S.String),
+          scalingMethod: S.optional(S.String),
         }),
       ).annotate({ identifier: "SapSystemS4Config" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
           terraformVariables: S.optional(__S(1121, __c35, 1)),
-          state: S.optional(S.String),
-          sqlServerWorkload: S.optional(__S(1126, __c35, 6)),
-          workerPool: S.optional(S.String),
-          updateTime: S.optional(S.String),
           serviceAccount: S.optional(S.String),
           description: S.optional(S.String),
+          sqlServerWorkload: S.optional(__S(1126, __c35, 6)),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
           workloadType: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
           sapSystemS4Config: S.optional(__S(1130, __c35, 10)),
+          workerPool: S.optional(S.String),
         }),
       ).annotate({ identifier: "Deployment" });
   }
@@ -4155,19 +4155,19 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(1216, __c38, 0)),
           message: S.optional(S.String),
+          details: S.optional(__S(1216, __c38, 0)),
           code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          done: S.optional(S.Boolean),
           error: S.optional(__S(1217, __c38, 1)),
+          metadata: S.optional(__S(1184, __c37, 0)),
           name: S.optional(S.String),
           response: S.optional(__S(1184, __c37, 0)),
-          metadata: S.optional(__S(1184, __c37, 0)),
-          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4180,8 +4180,8 @@ function __c39(j: number): any {
           __S(1283, __c40, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4198,36 +4198,36 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ansibleError: S.optional(S.String),
-          ansibleFailedTask: S.optional(__S(1152, __c36, 0)),
-          actuateLogs: S.optional(S.String),
-          cloudbuildId: S.optional(S.String),
-          terraformError: S.optional(S.String),
-          hasUserFacingErrorMsg: S.optional(S.Boolean),
-          blueprintId: S.optional(S.String),
-          errorLogs: S.optional(S.String),
-          errorCode: S.optional(S.String),
-          terraformTemplate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActuationOutput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
           name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentOutput" });
+    case 1:
+      return S.Array(__S(1280, __c40, 0));
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.suspend(() =>
+        S.Struct({
+          blueprintId: S.optional(S.String),
+          ansibleError: S.optional(S.String),
+          hasUserFacingErrorMsg: S.optional(S.Boolean),
+          terraformError: S.optional(S.String),
+          actuateLogs: S.optional(S.String),
+          errorCode: S.optional(S.String),
+          ansibleFailedTask: S.optional(__S(1152, __c36, 0)),
+          errorLogs: S.optional(S.String),
+          terraformTemplate: S.optional(S.String),
+          cloudbuildId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActuationOutput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          actuationOutput: S.optional(__S(1280, __c40, 0)),
-          deploymentOutput: S.optional(__S(1282, __c40, 2)),
+          state: S.optional(S.String),
+          deploymentOutput: S.optional(__S(1281, __c40, 1)),
+          actuationOutput: S.optional(__S(1282, __c40, 2)),
+          name: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Actuation" });
   }
@@ -4240,9 +4240,9 @@ function __c41(j: number): any {
           __S(1380, __c43, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             evaluationId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4265,47 +4265,47 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          serviceAccounts: S.optional(__S(1152, __c36, 0)),
+        }),
+      ).annotate({ identifier: "GceInstanceFilter" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resourceIdPatterns: S.optional(__S(1152, __c36, 0)),
+          scopes: S.optional(__S(1152, __c36, 0)),
+          inclusionLabels: S.optional(__S(1344, __c42, 0)),
+          gceInstanceFilter: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "ResourceFilter" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceStatus" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           destinationDataset: S.optional(S.String),
           createNewResultsTable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BigQueryDestination" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccounts: S.optional(__S(1152, __c36, 0)),
-        }),
-      ).annotate({ identifier: "GceInstanceFilter" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          gceInstanceFilter: S.optional(__S(1378, __c43, 2)),
-          inclusionLabels: S.optional(__S(1344, __c42, 0)),
-          resourceIdPatterns: S.optional(__S(1152, __c36, 0)),
-          scopes: S.optional(__S(1152, __c36, 0)),
-        }),
-      ).annotate({ identifier: "ResourceFilter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          ruleNames: S.optional(__S(1152, __c36, 0)),
-          kmsKey: S.optional(S.String),
-          labels: S.optional(__S(1344, __c42, 0)),
-          createTime: S.optional(S.String),
-          schedule: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          resourceStatus: S.optional(__S(1376, __c43, 0)),
-          bigQueryDestination: S.optional(__S(1377, __c43, 1)),
-          evaluationType: S.optional(S.String),
-          resourceFilter: S.optional(__S(1379, __c43, 3)),
           customRulesBucket: S.optional(S.String),
+          schedule: S.optional(S.String),
+          resourceFilter: S.optional(__S(1377, __c43, 1)),
+          resourceStatus: S.optional(__S(1378, __c43, 2)),
+          labels: S.optional(__S(1344, __c42, 0)),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+          evaluationType: S.optional(S.String),
+          bigQueryDestination: S.optional(__S(1379, __c43, 3)),
+          ruleNames: S.optional(__S(1152, __c36, 0)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Evaluation" });
   }

@@ -119,18 +119,18 @@ export class NotFound
 export type StringList = Array<string>;
 /** Request message for the BatchDeleteRowAccessPoliciesRequest method. */
 export interface BatchDeleteRowAccessPoliciesRequest {
-  /** If set to true, it deletes the row access policy even if it's the last row access policy on the table and the deletion will widen the access rather narrowing it. */
-  force?: boolean | undefined;
   /** Required. Policy IDs of the row access policies. */
   policyIds?: StringList | undefined;
+  /** If set to true, it deletes the row access policy even if it's the last row access policy on the table and the deletion will widen the access rather narrowing it. */
+  force?: boolean | undefined;
 }
 export interface BatchDeleteRowAccessPoliciesRequest_ extends BatchDeleteRowAccessPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Table ID of the table to delete the row access policies. */
-  tableId: string;
   /** Required. Dataset ID of the table to delete the row access policies. */
   datasetId: string;
+  /** Required. Table ID of the table to delete the row access policies. */
+  tableId: string;
   /** Required. Project ID of the table to delete the row access policies. */
   projectId: string;
 }
@@ -138,899 +138,49 @@ export interface BatchDeleteRowAccessPoliciesResponse {}
 export interface CancelJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the job to cancel */
-  projectId: string;
-  /** Required. Job ID of the job to cancel */
-  jobId: string;
   /** The geographic location of the job. You must [specify the location](https://cloud.google.com/bigquery/docs/locations#specify_locations) to run the job for the following scenarios: * If the location to run a job is not in the `us` or the `eu` multi-regional location * If the job's location is in a single region (for example, `us-central1`) */
   location?: string | undefined;
+  /** Required. Job ID of the job to cancel */
+  jobId: string;
+  /** Required. Project ID of the job to cancel */
+  projectId: string;
 }
-/** A job reference is a fully qualified identifier for referring to a job. */
-export interface JobReference {
-  /** Required. The ID of the job. The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), or dashes (-). The maximum length is 1,024 characters. */
-  jobId?: string | undefined;
-  /** Required. The ID of the project containing this job. */
-  projectId?: string | undefined;
-  /** Optional. The geographic location of the job. The default value is US. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations */
-  location?: string | undefined;
+/** Summary of the state of query execution at a given time. */
+export interface QueryTimelineSample {
+  /** Total units of work remaining for the query. This number can be revised (increased or decreased) while the query is running. */
+  pendingUnits?: string | undefined;
+  /** Milliseconds elapsed since the start of query execution. */
+  elapsedMs?: string | undefined;
+  /** Total parallel units of work completed by this query. */
+  completedUnits?: string | undefined;
+  /** Total number of active workers. This does not correspond directly to slot usage. This is the largest value observed since the last sample. */
+  activeUnits?: string | undefined;
+  /** Units of work that can be scheduled immediately. Providing additional slots for these units of work will accelerate the query, if no other query in the reservation needs additional slots. */
+  estimatedRunnableUnits?: string | undefined;
+  /** Cumulative slot-ms consumed by the query. */
+  totalSlotMs?: string | undefined;
+  /** Total shuffle usage ratio in shuffle RAM per reservation of this query. This will be provided for reservation customers only. */
+  shuffleRamUsageRatio?: number | undefined;
 }
-/** Options related to model extraction. */
-export interface ModelExtractOptions {
-  /** The 1-based ID of the trial to be exported from a hyperparameter tuning model. If not specified, the trial with id = [Model](https://cloud.google.com/bigquery/docs/reference/rest/v2/models#resource:-model).defaultTrialId is exported. This field is ignored for models not trained with hyperparameter tuning. */
-  trialId?: string | undefined;
+export type QueryTimelineSampleList = Array<QueryTimelineSample>;
+/** Statistics for an extract job. */
+export interface JobStatistics4 {
+  /** Output only. Number of files per destination URI or URI pattern specified in the extract configuration. These values will be in the same order as the URIs specified in the 'destinationUris' field. */
+  destinationUriFileCounts?: StringList | undefined;
+  /** Output only. Describes a timeline of job execution. */
+  timeline?: QueryTimelineSampleList | undefined;
+  /** Output only. Number of user bytes extracted into the result. This is the byte count as computed by BigQuery for billing purposes and doesn't have any relationship with the number of actual result bytes extracted in the desired format. */
+  inputBytes?: string | undefined;
 }
-/** Id path of a model. */
-export interface ModelReference {
-  /** Required. The ID of the model. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 1,024 characters. */
-  modelId?: string | undefined;
-  /** Required. The ID of the project containing this model. */
-  projectId?: string | undefined;
-  /** Required. The ID of the dataset containing this model. */
-  datasetId?: string | undefined;
+/** [Alpha] Information of a multi-statement transaction. */
+export interface TransactionInfo {
+  /** Output only. [Alpha] Id of the transaction. */
+  transactionId?: string | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
-/** A set of key-value pairs representing the secure context. */
-export interface SecureContext {
-  /** Optional. A set of key-value pairs representing the secure parameter values. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. */
-  secureParameterEntries?: DocumentMap | undefined;
-}
-export interface TableReference {
-  /** Required. The ID of the project containing this table. */
-  projectId?: string | undefined;
-  /** Required. The ID of the table. The ID can contain Unicode characters in category L (letter), M (mark), N (number), Pc (connector, including underscore), Pd (dash), and Zs (space). For more information, see [General Category](https://wikipedia.org/wiki/Unicode_character_property#General_Category). The maximum length is 1,024 characters. Certain operations allow suffixing of the table ID with a partition decorator, such as `sample_table$20190123`. */
-  tableId?: string | undefined;
-  /** Required. The ID of the dataset containing this table. */
-  datasetId?: string | undefined;
-}
-/** JobConfigurationExtract configures a job that exports data from a BigQuery table into Google Cloud Storage. */
-export interface JobConfigurationExtract {
-  /** Optional. When extracting data in CSV format, this defines the delimiter to use between fields in the exported data. Default is ','. Not applicable when extracting models. */
-  fieldDelimiter?: string | undefined;
-  /** Optional. The exported file format. Possible values include CSV, NEWLINE_DELIMITED_JSON, PARQUET, or AVRO for tables and ML_TF_SAVED_MODEL or ML_XGBOOST_BOOSTER for models. The default value for tables is CSV. Tables with nested or repeated fields cannot be exported as CSV. The default value for models is ML_TF_SAVED_MODEL. */
-  destinationFormat?: string | undefined;
-  /** Optional. Model extract options only applicable when extracting models. */
-  modelExtractOptions?: ModelExtractOptions | undefined;
-  /** Optional. The compression type to use for exported files. Possible values include DEFLATE, GZIP, NONE, SNAPPY, and ZSTD. The default value is NONE. Not all compression formats are support for all file formats. DEFLATE is only supported for Avro. ZSTD is only supported for Parquet. Not applicable when extracting models. */
-  compression?: string | undefined;
-  /** [Pick one] A list of fully-qualified Google Cloud Storage URIs where the extracted table should be written. */
-  destinationUris?: StringList | undefined;
-  /** Optional. Applicable to formats: PARQUET. If enabled, BigQuery to Parquet export will write the native Parquet Geography type instead of the default GeoParquet type. */
-  nativeGeographyExportEnabled?: boolean | undefined;
-  /** Whether to use logical types when extracting to AVRO format. Not applicable when extracting models. */
-  useAvroLogicalTypes?: boolean | undefined;
-  /** Optional. Whether to print out a header row in the results. Default is true. Not applicable when extracting models. */
-  printHeader?: boolean | undefined;
-  /** A reference to the model being exported. */
-  sourceModel?: ModelReference | undefined;
-  /** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of an extract job on tables with row access policies. */
-  secureContext?: SecureContext | undefined;
-  /** A reference to the table being exported. */
-  sourceTable?: TableReference | undefined;
-  /** [Pick one] DEPRECATED: Use destinationUris instead, passing only one URI as necessary. The fully-qualified Google Cloud Storage URI where the extracted table should be written. */
-  destinationUri?: string | undefined;
-}
-/** Configuration for Cloud KMS encryption settings. */
-export interface EncryptionConfiguration {
-  /** Optional. Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table. The BigQuery Service Account associated with your project requires access to this encryption key. */
-  kmsKeyName?: string | undefined;
-}
-export type JobConfigurationTableCopyOperationTypeEnum =
-  | "OPERATION_TYPE_UNSPECIFIED"
-  | "COPY"
-  | "SNAPSHOT"
-  | "RESTORE"
-  | "CLONE";
-export type TableReferenceList = Array<TableReference>;
-/** JobConfigurationTableCopy configures a job that copies data from one table to another. For more information on copying tables, see [Copy a table](https://cloud.google.com/bigquery/docs/managing-tables#copy-table). */
-export interface JobConfigurationTableCopy {
-  /** Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying from a source table with a time-travel decorator (`table@`). Only supported for single-region `COPY` operations (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`). */
-  recoverFromFailsafeStorage?: boolean | undefined;
-  /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
-  createDisposition?: string | undefined;
-  /** Custom encryption configuration (e.g., Cloud KMS keys). */
-  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** Optional. Supported operation types in table copy job. */
-  operationType?: JobConfigurationTableCopyOperationTypeEnum | (string & {}) | undefined;
-  /** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the table data and uses the schema and table constraints from the source table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_EMPTY. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. */
-  writeDisposition?: string | undefined;
-  /** Optional. The time when the destination table expires. Expired tables will be deleted and their storage reclaimed. */
-  destinationExpirationTime?: string | undefined;
-  /** [Pick one] Source table to copy. */
-  sourceTable?: TableReference | undefined;
-  /** [Pick one] Source tables to copy. */
-  sourceTables?: TableReferenceList | undefined;
-  /** [Required] The destination table. */
-  destinationTable?: TableReference | undefined;
-}
-export interface TimePartitioning {
-  /** Optional. If not set, the table is partitioned by pseudo column '_PARTITIONTIME'; if set, the table is partitioned by this field. The field must be a top-level TIMESTAMP or DATE field. Its mode must be NULLABLE or REQUIRED. A wrapper is used here because an empty string is an invalid value. */
-  field?: string | undefined;
-  /** Required. The supported types are DAY, HOUR, MONTH, and YEAR, which will generate one partition per day, hour, month, and year, respectively. */
-  type?: string | undefined;
-  /** If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. This field is deprecated; please set the field with the same name on the table itself instead. This field needs a wrapper because we want to output the default value, false, if the user explicitly set it. */
-  requirePartitionFilter?: boolean | undefined;
-  /** Optional. Number of milliseconds for which to keep the storage for a partition. A wrapper is used here because 0 is an invalid value. */
-  expirationMs?: string | undefined;
-}
-/** Identifier for a dataset. */
-export interface DatasetReference {
-  /** Optional. The ID of the project containing this dataset. */
-  projectId?: string | undefined;
-  /** Required. A unique ID for this dataset, without the project name. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 1,024 characters. */
-  datasetId?: string | undefined;
-}
-/** A connection-level property to customize query behavior. Under JDBC, these correspond directly to connection properties passed to the DriverManager. Under ODBC, these correspond to properties in the connection string. Currently supported connection properties: * **dataset_project_id**: represents the default project for datasets that are used in the query. Setting the system variable `@@dataset_project_id` achieves the same behavior. For more information about system variables, see: https://cloud.google.com/bigquery/docs/reference/system-variables * **time_zone**: represents the default timezone used to run the query. * **session_id**: associates the query with a given session. * **query_label**: associates the query with a given job label. If set, all subsequent queries in a script or session will have this label. For the format in which a you can specify a query label, see labels in the JobConfiguration resource type: https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobconfiguration * **service_account**: indicates the service account to use to run a continuous query. If set, the query job uses the service account to access Google Cloud resources. Service account access is bounded by the IAM permissions that you have granted to the service account. Additional properties are allowed, but ignored. Specifying multiple connection properties with the same key returns an error. */
-export interface ConnectionProperty {
-  /** The key of the property to set. */
-  key?: string | undefined;
-  /** The value of the property to set. */
-  value?: string | undefined;
-}
-export type ConnectionPropertyList = Array<ConnectionProperty>;
-export type ScriptOptionsKeyResultStatementEnum =
-  | "KEY_RESULT_STATEMENT_KIND_UNSPECIFIED"
-  | "LAST"
-  | "FIRST_SELECT";
-/** Options related to script execution. */
-export interface ScriptOptions {
-  /** Determines which statement in the script represents the "key result", used to populate the schema and query results of the script job. Default is LAST. */
-  keyResultStatement?: ScriptOptionsKeyResultStatementEnum | (string & {}) | undefined;
-  /** Limit on the number of bytes billed per statement. Exceeding this budget results in an error. */
-  statementByteBudget?: string | undefined;
-  /** Timeout period for each statement in a script. */
-  statementTimeoutMs?: string | undefined;
-}
-/** This is used for defining User Defined Function (UDF) resources only when using legacy SQL. Users of GoogleSQL should leverage either DDL (e.g. CREATE [TEMPORARY] FUNCTION ... ) or the Routines API to define UDF resources. For additional information on migrating, see: https://cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql#differences_in_user-defined_javascript_functions */
-export interface UserDefinedFunctionResource {
-  /** [Pick one] An inline resource that contains code for a user-defined function (UDF). Providing a inline code resource is equivalent to providing a URI for a file containing the same code. */
-  inlineCode?: string | undefined;
-  /** [Pick one] A code resource to load from a Google Cloud Storage URI (gs://bucket/path). */
-  resourceUri?: string | undefined;
-}
-export type UserDefinedFunctionResourceList = Array<UserDefinedFunctionResource>;
-/** Configures table clustering. */
-export interface Clustering {
-  /** One or more fields on which data should be clustered. Only top-level, non-repeated, simple-type fields are supported. The ordering of the clustering fields should be prioritized from most to least important for filtering purposes. For additional information, see [Introduction to clustered tables](https://cloud.google.com/bigquery/docs/clustered-tables#limitations). */
-  fields?: StringList | undefined;
-}
-/** Options for external data sources. */
-export interface AvroOptions {
-  /** Optional. If sourceFormat is set to "AVRO", indicates whether to interpret logical types as the corresponding BigQuery data type (for example, TIMESTAMP), instead of using the raw type (for example, INTEGER). */
-  useAvroLogicalTypes?: boolean | undefined;
-}
-/** Information related to a Bigtable protobuf column. */
-export interface BigtableProtoConfig {
-  /** Optional. The ID of the Bigtable SchemaBundle resource associated with this protobuf. The ID should be referred to within the parent table, e.g., `foo` rather than `projects/{project}/instances/{instance}/tables/{table}/schemaBundles/foo`. See [more details on Bigtable SchemaBundles](https://docs.cloud.google.com/bigtable/docs/create-manage-protobuf-schemas). */
-  schemaBundleId?: string | undefined;
-  /** Optional. The fully qualified proto message name of the protobuf. In the format of "foo.bar.Message". */
-  protoMessageName?: string | undefined;
-}
-/** Information related to a Bigtable column. */
-export interface BigtableColumn {
-  /** Optional. The type to convert the value in cells of this column. The values are expected to be encoded using HBase Bytes.toBytes function when using the BINARY encoding value. Following BigQuery types are allowed (case-sensitive): * BYTES * STRING * INTEGER * FLOAT * BOOLEAN * JSON Default type is BYTES. 'type' can also be set at the column family level. However, the setting at this level takes precedence if 'type' is set at both levels. */
-  type?: string | undefined;
-  /** Optional. If the qualifier is not a valid BigQuery field identifier i.e. does not match a-zA-Z*, a valid identifier must be provided as the column field name and is used as field name in queries. */
-  fieldName?: string | undefined;
-  /** Optional. If this is set, only the latest version of value in this column are exposed. 'onlyReadLatest' can also be set at the column family level. However, the setting at this level takes precedence if 'onlyReadLatest' is set at both levels. */
-  onlyReadLatest?: boolean | undefined;
-  /** Optional. Protobuf-specific configurations, only takes effect when the encoding is PROTO_BINARY. */
-  protoConfig?: BigtableProtoConfig | undefined;
-  /** [Required] Qualifier of the column. Columns in the parent column family that has this exact qualifier are exposed as `.` field. If the qualifier is valid UTF-8 string, it can be specified in the qualifier_string field. Otherwise, a base-64 encoded value must be set to qualifier_encoded. The column field name is the same as the column qualifier. However, if the qualifier is not a valid BigQuery field identifier i.e. does not match a-zA-Z*, a valid identifier must be provided as field_name. */
-  qualifierEncoded?: string | undefined;
-  /** Optional. The encoding of the values when the type is not STRING. Acceptable encoding values are: TEXT - indicates values are alphanumeric text strings. BINARY - indicates values are encoded using HBase Bytes.toBytes family of functions. PROTO_BINARY - indicates values are encoded using serialized proto messages. This can only be used in combination with JSON type. 'encoding' can also be set at the column family level. However, the setting at this level takes precedence if 'encoding' is set at both levels. */
-  encoding?: string | undefined;
-  /** Qualifier string. */
-  qualifierString?: string | undefined;
-}
-export type BigtableColumnList = Array<BigtableColumn>;
-/** Information related to a Bigtable column family. */
-export interface BigtableColumnFamily {
-  /** Optional. If this is set only the latest version of value are exposed for all columns in this column family. This can be overridden for a specific column by listing that column in 'columns' and specifying a different setting for that column. */
-  onlyReadLatest?: boolean | undefined;
-  /** Optional. The encoding of the values when the type is not STRING. Acceptable encoding values are: TEXT - indicates values are alphanumeric text strings. BINARY - indicates values are encoded using HBase Bytes.toBytes family of functions. PROTO_BINARY - indicates values are encoded using serialized proto messages. This can only be used in combination with JSON type. This can be overridden for a specific column by listing that column in 'columns' and specifying an encoding for it. */
-  encoding?: string | undefined;
-  /** Optional. Lists of columns that should be exposed as individual fields as opposed to a list of (column name, value) pairs. All columns whose qualifier matches a qualifier in this list can be accessed as `.`. Other columns can be accessed as a list through the `.Column` field. */
-  columns?: BigtableColumnList | undefined;
-  /** Optional. The type to convert the value in cells of this column family. The values are expected to be encoded using HBase Bytes.toBytes function when using the BINARY encoding value. Following BigQuery types are allowed (case-sensitive): * BYTES * STRING * INTEGER * FLOAT * BOOLEAN * JSON Default type is BYTES. This can be overridden for a specific column by listing that column in 'columns' and specifying a type for it. */
-  type?: string | undefined;
-  /** Identifier of the column family. */
-  familyId?: string | undefined;
-  /** Optional. Protobuf-specific configurations, only takes effect when the encoding is PROTO_BINARY. */
-  protoConfig?: BigtableProtoConfig | undefined;
-}
-export type BigtableColumnFamilyList = Array<BigtableColumnFamily>;
-/** Options specific to Google Cloud Bigtable data sources. */
-export interface BigtableOptions {
-  /** Optional. If field is true, then the rowkey column families will be read and converted to string. Otherwise they are read with BYTES type values and users need to manually cast them with CAST if necessary. The default value is false. */
-  readRowkeyAsString?: boolean | undefined;
-  /** Optional. If field is true, then the column families that are not specified in columnFamilies list are not exposed in the table schema. Otherwise, they are read with BYTES type values. The default value is false. */
-  ignoreUnspecifiedColumnFamilies?: boolean | undefined;
-  /** Optional. If field is true, then each column family will be read as a single JSON column. Otherwise they are read as a repeated cell structure containing timestamp/value tuples. The default value is false. */
-  outputColumnFamiliesAsJson?: boolean | undefined;
-  /** Optional. List of column families to expose in the table schema along with their types. This list restricts the column families that can be referenced in queries and specifies their value types. You can use this list to do type conversions - see the 'type' field for more details. If you leave this list empty, all column families are present in the table schema and their values are read as BYTES. During a query only the column families referenced in that query are read from Bigtable. */
-  columnFamilies?: BigtableColumnFamilyList | undefined;
-}
-export type ExternalDataConfigurationMetadataCacheModeEnum =
-  | "METADATA_CACHE_MODE_UNSPECIFIED"
-  | "AUTOMATIC"
-  | "MANUAL";
-export type ForeignTypeInfoTypeSystemEnum = "TYPE_SYSTEM_UNSPECIFIED" | "HIVE";
-/** Metadata about the foreign data type definition such as the system in which the type is defined. */
-export interface ForeignTypeInfo {
-  /** Required. Specifies the system which defines the foreign data type. */
-  typeSystem?: ForeignTypeInfoTypeSystemEnum | (string & {}) | undefined;
-}
-export interface TableFieldSchemaRangeElementType {
-  /** Required. The type of a field element. For more information, see TableFieldSchema.type. */
-  type?: string | undefined;
-}
-export type TableFieldSchemaRoundingModeEnum =
-  | "ROUNDING_MODE_UNSPECIFIED"
-  | "ROUND_HALF_AWAY_FROM_ZERO"
-  | "ROUND_HALF_EVEN";
-export interface TableFieldSchemaCategories {
-  /** Deprecated. */
-  names?: StringList | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export interface TableFieldSchemaDataGovernanceTagsInfo {
-  /** Optional. The data governance tags added to this field are used for field-level access control. Only one data governance tag is currently supported on a field. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "parent-id/pii" where parent-id is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "sensitive". See [Tag definitions](https://cloud.google.com/iam/docs/tags-access-control#definitions) for more details. For example: "parent-id/pii": "sensitive", "myProject/cost_center": "sales" */
-  dataGovernanceTags?: StringMap | undefined;
-}
-/** Definition of the expression used to generate the field. */
-export interface GeneratedExpressionInfo {
-  /** Optional. Whether the column generation is done asynchronously. */
-  asynchronous?: boolean | undefined;
-  /** Optional. Whether the generated column is stored in the table. */
-  stored?: boolean | undefined;
-  /** Optional. The generation expression (e.g. AI.EMBED(...)) used to generate the field. */
-  generationExpression?: string | undefined;
-}
-export type GeneratedColumnGeneratedModeEnum =
-  | "GENERATED_MODE_UNSPECIFIED"
-  | "GENERATED_ALWAYS"
-  | "GENERATED_BY_DEFAULT";
-/** Optional. Definition of how values are generated for the field. Only valid for top-level schema fields (not nested fields). */
-export interface GeneratedColumn {
-  /** Definition of the expression used to generate the field. */
-  generatedExpressionInfo?: GeneratedExpressionInfo | undefined;
-  /** Optional. Dictates when system generated values are used to populate the field. */
-  generatedMode?: GeneratedColumnGeneratedModeEnum | (string & {}) | undefined;
-}
-/** Data policy option. For more information, see [Mask data by applying data policies to a column](https://docs.cloud.google.com/bigquery/docs/column-data-masking#data-policies-on-column). */
-export interface DataPolicyOption {
-  /** Data policy resource name in the form of projects/project_id/locations/location_id/dataPolicies/data_policy_id. */
-  name?: string | undefined;
-}
-export type DataPolicyOptionList = Array<DataPolicyOption>;
-/** A list of data policy options. For more information, see [Mask data by applying data policies to a column](https://docs.cloud.google.com/bigquery/docs/column-data-masking#data-policies-on-column). */
-export interface DataPolicyList {
-  /** Contains a list of data policy options. At most 9 data policies are allowed per field. */
-  dataPolicies?: DataPolicyOptionList | undefined;
-}
-export interface TableFieldSchemaPolicyTags {
-  /** A list of policy tag resource names. For example, "projects/1/locations/eu/taxonomies/2/policyTags/3". At most 1 policy tag is currently allowed. */
-  names?: StringList | undefined;
-}
-/** A field in TableSchema */
-export interface TableFieldSchema {
-  /** Represents the type of a field element. */
-  rangeElementType?: TableFieldSchemaRangeElementType | undefined;
-  /** Optional. Definition of the foreign data type. Only valid for top-level schema fields (not nested fields). If the type is FOREIGN, this field is required. */
-  foreignTypeDefinition?: string | undefined;
-  /** Optional. The field mode. Possible values include NULLABLE, REQUIRED and REPEATED. The default value is NULLABLE. */
-  mode?: string | undefined;
-  /** Required. The field data type. Possible values include: * STRING * BYTES * INTEGER (or INT64) * FLOAT (or FLOAT64) * BOOLEAN (or BOOL) * TIMESTAMP * DATE * TIME * DATETIME * GEOGRAPHY * NUMERIC * BIGNUMERIC * JSON * RECORD (or STRUCT) * RANGE Use of RECORD/STRUCT indicates that the field contains a nested schema. */
-  type?: string | undefined;
-  /** Optional. The field description. The maximum length is 1,024 characters. */
-  description?: string | undefined;
-  /** Optional. Field collation can be set only when the type of field is STRING. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
-  collation?: string | undefined;
-  /** Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision) */
-  timestampPrecision?: string | undefined;
-  /** Optional. Specifies the rounding mode to be used when storing values of NUMERIC and BIGNUMERIC type. */
-  roundingMode?: TableFieldSchemaRoundingModeEnum | (string & {}) | undefined;
-  /** Required. The field name. The name must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_), and must start with a letter or underscore. The maximum length is 300 characters. */
-  name?: string | undefined;
-  /** Deprecated. */
-  categories?: TableFieldSchemaCategories | undefined;
-  /** Optional. Specifies the data governance tags on this field. This field works with other column-level security fields as follows: * **Precedence**: If a data governance tag is attached to a column, it takes precedence over the policy tag attached to the column. However, if a data policy is attached to a column, it takes precedence over the data governance tag. * **Patching behavior**: Describes how this field behaves during a `Table.patch` schema update: * **Unset**: If the `data_governance_tags_info` field is omitted from the update request, the existing tags on the column are preserved. * **Empty Field**: To clear data governance tags from a column, send the `data_governance_tags_info` field as an empty object. This removes all tags from the column. * **Updating tags**: To replace an existing tag, send the field with the new tag. */
-  dataGovernanceTagsInfo?: TableFieldSchemaDataGovernanceTagsInfo | undefined;
-  /** Optional. Definition of how values are generated for the field. Only valid for top-level schema fields (not nested fields). */
-  generatedColumn?: GeneratedColumn | undefined;
-  /** Optional. Maximum length of values of this field for STRINGS or BYTES. If max_length is not specified, no maximum length constraint is imposed on this field. If type = "STRING", then max_length represents the maximum UTF-8 length of strings in this field. If type = "BYTES", then max_length represents the maximum number of bytes in this field. It is invalid to set this field if type != "STRING" and != "BYTES". */
-  maxLength?: string | undefined;
-  /** Optional. See documentation for precision. */
-  scale?: string | undefined;
-  /** Optional. Specifies data policies attached to this field, used for field-level access control. When set, this will be the source of truth for data policy information. */
-  dataPolicyList?: DataPolicyList | undefined;
-  /** Optional. Data policies attached to this field, used for field-level access control. */
-  dataPolicies?: DataPolicyOptionList | undefined;
-  /** Optional. A SQL expression to specify the [default value] (https://cloud.google.com/bigquery/docs/default-values) for this field. */
-  defaultValueExpression?: string | undefined;
-  /** Optional. Describes the nested schema fields if the type property is set to RECORD. */
-  fields?: TableFieldSchemaList | undefined;
-  /** Optional. Precision (maximum number of total digits in base 10) and scale (maximum number of digits in the fractional part in base 10) constraints for values of this field for NUMERIC or BIGNUMERIC. It is invalid to set precision or scale if type != "NUMERIC" and != "BIGNUMERIC". If precision and scale are not specified, no value range constraint is imposed on this field insofar as values are permitted by the type. Values of this NUMERIC or BIGNUMERIC field must be in this range when: * Precision (P) and scale (S) are specified: [-10P-S + 10-S, 10P-S - 10-S] * Precision (P) is specified but not scale (and thus scale is interpreted to be equal to zero): [-10P + 1, 10P - 1]. Acceptable values for precision and scale if both are specified: * If type = "NUMERIC": 1 <= precision - scale <= 29 and 0 <= scale <= 9. * If type = "BIGNUMERIC": 1 <= precision - scale <= 38 and 0 <= scale <= 38. Acceptable values for precision if only precision is specified but not scale (and thus scale is interpreted to be equal to zero): * If type = "NUMERIC": 1 <= precision <= 29. * If type = "BIGNUMERIC": 1 <= precision <= 38. If scale is specified but not precision, then it is invalid. */
-  precision?: string | undefined;
-  /** Optional. The policy tags attached to this field, used for field-level access control. If not set, defaults to empty policy_tags. */
-  policyTags?: TableFieldSchemaPolicyTags | undefined;
-}
-export type TableFieldSchemaList = Array<TableFieldSchema>;
-/** Schema of a table */
-export interface TableSchema {
-  /** Optional. Specifies metadata of the foreign data type definition in field schema (TableFieldSchema.foreign_type_definition). */
-  foreignTypeInfo?: ForeignTypeInfo | undefined;
-  /** Describes the fields in a table. */
-  fields?: TableFieldSchemaList | undefined;
-}
-/** Options specific to Google Sheets data sources. */
-export interface GoogleSheetsOptions {
-  /** Optional. The number of rows at the top of a sheet that BigQuery will skip when reading the data. The default value is 0. This property is useful if you have header rows that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
-  skipLeadingRows?: string | undefined;
-  /** Optional. Range of a sheet to query from. Only used when non-empty. Typical format: sheet_name!top_left_cell_id:bottom_right_cell_id For example: sheet1!A1:B20 */
-  range?: string | undefined;
-}
-export type ParquetOptionsMapTargetTypeEnum = "MAP_TARGET_TYPE_UNSPECIFIED" | "ARRAY_OF_STRUCT";
-/** Parquet Options for load and make external tables. */
-export interface ParquetOptions {
-  /** Optional. Indicates how to represent a Parquet map if present. */
-  mapTargetType?: ParquetOptionsMapTargetTypeEnum | (string & {}) | undefined;
-  /** Optional. Indicates whether to infer Parquet ENUM logical type as STRING instead of BYTES by default. */
-  enumAsString?: boolean | undefined;
-  /** Optional. Indicates whether to use schema inference specifically for Parquet LIST logical type. */
-  enableListInference?: boolean | undefined;
-}
-/** Information related to a CSV data source. */
-export interface CsvOptions {
-  /** Optional. Controls the strategy used to match loaded columns to the schema. If not set, a sensible default is chosen based on how the schema is provided. If autodetect is used, then columns are matched by name. Otherwise, columns are matched by position. This is done to keep the behavior backward-compatible. Acceptable values are: POSITION - matches by position. This assumes that the columns are ordered the same way as the schema. NAME - matches by name. This reads the header row as column names and reorders columns to match the field names in the schema. */
-  sourceColumnMatch?: string | undefined;
-  /** Optional. Indicates if BigQuery should allow quoted data sections that contain newline characters in a CSV file. The default value is false. */
-  allowQuotedNewlines?: boolean | undefined;
-  /** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). */
-  fieldDelimiter?: string | undefined;
-  /** Optional. A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types. */
-  nullMarkers?: StringList | undefined;
-  /** Optional. Indicates if BigQuery should accept rows that are missing trailing optional columns. If true, BigQuery treats missing trailing columns as null values. If false, records with missing trailing columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. */
-  allowJaggedRows?: boolean | undefined;
-  /** Optional. The number of rows at the top of a CSV file that BigQuery will skip when reading the data. The default value is 0. This property is useful if you have header rows in the file that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
-  skipLeadingRows?: string | undefined;
-  /** Optional. Indicates if the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\x00' to '\x1F') are preserved. */
-  preserveAsciiControlCharacters?: boolean | undefined;
-  /** Optional. The value that is used to quote data sections in a CSV file. BigQuery converts the string to ISO-8859-1 encoding, and then uses the first byte of the encoded string to split the data in its raw, binary state. The default value is a double-quote ("). If your data does not contain quoted sections, set the property value to an empty string. If your data contains quoted newline characters, you must also set the allowQuotedNewlines property to true. To include the specific quote character within a quoted value, precede it with an additional matching quote character. For example, if you want to escape the default character ' " ', use ' "" '. */
-  quote?: string | undefined;
-  /** Optional. The character encoding of the data. The supported values are UTF-8, ISO-8859-1, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. BigQuery decodes the data after the raw, binary data has been split using the values of the quote and fieldDelimiter properties. */
-  encoding?: string | undefined;
-  /** Optional. Specifies a string that represents a null value in a CSV file. For example, if you specify "\N", BigQuery interprets "\N" as a null value when querying a CSV file. The default value is the empty string. If you set this property to a custom value, BigQuery throws an error if an empty string is present for all data types except for STRING and BYTE. For STRING and BYTE columns, BigQuery interprets the empty string as an empty value. */
-  nullMarker?: string | undefined;
-}
-export type ExternalDataConfigurationJsonExtensionEnum = "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON";
-export type ExternalDataConfigurationFileSetSpecTypeEnum =
-  | "FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH"
-  | "FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST";
-/** Options for configuring hive partitioning detect. */
-export interface HivePartitioningOptions {
-  /** Optional. When set, what mode of hive partitioning to use when reading data. The following modes are supported: * AUTO: automatically infer partition key name(s) and type(s). * STRINGS: automatically infer partition key name(s). All types are strings. * CUSTOM: partition key schema is encoded in the source URI prefix. Not all storage formats support hive partitioning. Requesting hive partitioning on an unsupported format will lead to an error. Currently supported formats are: JSON, CSV, ORC, Avro and Parquet. */
-  mode?: string | undefined;
-  /** Output only. For permanent external tables, this field is populated with the hive partition keys in the order they were inferred. The types of the partition keys can be deduced by checking the table schema (which will include the partition keys). Not every API will populate this field in the output. For example, Tables.Get will populate it, but Tables.List will not contain this field. */
-  fields?: StringList | undefined;
-  /** Optional. When hive partition detection is requested, a common prefix for all source uris must be required. The prefix must end immediately before the partition key encoding begins. For example, consider files following this data layout: gs://bucket/path_to_table/dt=2019-06-01/country=USA/id=7/file.avro gs://bucket/path_to_table/dt=2019-05-31/country=CA/id=3/file.avro When hive partitioning is requested with either AUTO or STRINGS detection, the common prefix can be either of gs://bucket/path_to_table or gs://bucket/path_to_table/. CUSTOM detection requires encoding the partitioning schema immediately after the common prefix. For CUSTOM, any of * gs://bucket/path_to_table/{dt:DATE}/{country:STRING}/{id:INTEGER} * gs://bucket/path_to_table/{dt:STRING}/{country:STRING}/{id:INTEGER} * gs://bucket/path_to_table/{dt:DATE}/{country:STRING}/{id:STRING} would all be valid source URI prefixes. */
-  sourceUriPrefix?: string | undefined;
-  /** Optional. If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. Note that this field should only be true when creating a permanent external table or querying a temporary external table. Hive-partitioned loads with require_partition_filter explicitly set to true will fail. */
-  requirePartitionFilter?: boolean | undefined;
-}
-export type ExternalDataConfigurationDecimalTargetTypesItemEnum =
-  | "DECIMAL_TARGET_TYPE_UNSPECIFIED"
-  | "NUMERIC"
-  | "BIGNUMERIC"
-  | "STRING";
-export type ExternalDataConfigurationDecimalTargetTypesItemEnumList = Array<
-  ExternalDataConfigurationDecimalTargetTypesItemEnum | (string & {})
->;
-export type ExternalDataConfigurationObjectMetadataEnum =
-  | "OBJECT_METADATA_UNSPECIFIED"
-  | "DIRECTORY"
-  | "SIMPLE";
-export type IntegerList = Array<number>;
-/** Json Options for load and make external tables. */
-export interface JsonOptions {
-  /** Optional. The character encoding of the data. The supported values are UTF-8, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. */
-  encoding?: string | undefined;
-}
-export interface ExternalDataConfiguration {
-  /** Optional. Additional properties to set if sourceFormat is set to AVRO. */
-  avroOptions?: AvroOptions | undefined;
-  /** Try to detect schema and format options automatically. Any option specified explicitly will be honored. */
-  autodetect?: boolean | undefined;
-  /** Optional. The connection specifying the credentials to be used to read external storage, such as Azure Blob, Cloud Storage, or S3. The connection_id can have the form `{project_id}.{location_id};{connection_id}` or `projects/{project_id}/locations/{location_id}/connections/{connection_id}`. */
-  connectionId?: string | undefined;
-  /** Optional. Additional options if sourceFormat is set to BIGTABLE. */
-  bigtableOptions?: BigtableOptions | undefined;
-  /** Optional. Metadata Cache Mode for the table. Set this to enable caching of metadata from external data source. */
-  metadataCacheMode?: ExternalDataConfigurationMetadataCacheModeEnum | (string & {}) | undefined;
-  /** Optional. Format used to parse TIMESTAMP values. Supports C-style and SQL-style values. */
-  timestampFormat?: string | undefined;
-  /** [Required] The fully-qualified URIs that point to your data in Google Cloud. For Google Cloud Storage URIs: Each URI can contain one '*' wildcard character and it must come after the 'bucket' name. Size limits related to load jobs apply to external data sources. For Google Cloud Bigtable URIs: Exactly one URI can be specified and it has be a fully specified and valid HTTPS URL for a Google Cloud Bigtable table. For Google Cloud Datastore backups, exactly one URI can be specified. Also, the '*' wildcard character is not allowed. */
-  sourceUris?: StringList | undefined;
-  /** Optional. Format used to parse DATE values. Supports C-style and SQL-style values. */
-  dateFormat?: string | undefined;
-  /** Optional. The compression type of the data source. Possible values include GZIP and NONE. The default value is NONE. This setting is ignored for Google Cloud Bigtable, Google Cloud Datastore backups, Avro, ORC and Parquet formats. An empty string is an invalid value. */
-  compression?: string | undefined;
-  /** Optional. The schema for the data. Schema is required for CSV and JSON formats if autodetect is not on. Schema is disallowed for Google Cloud Bigtable, Cloud Datastore backups, Avro, ORC and Parquet formats. */
-  schema?: TableSchema | undefined;
-  /** Optional. Additional options if sourceFormat is set to GOOGLE_SHEETS. */
-  googleSheetsOptions?: GoogleSheetsOptions | undefined;
-  /** Optional. Additional properties to set if sourceFormat is set to PARQUET. */
-  parquetOptions?: ParquetOptions | undefined;
-  /** Optional. Time zone used when parsing timestamp values that do not have specific time zone information (e.g. 2024-04-20 12:34:56). The expected format is a IANA timezone string (e.g. America/Los_Angeles). */
-  timeZone?: string | undefined;
-  /** Optional. Format used to parse DATETIME values. Supports C-style and SQL-style values. */
-  datetimeFormat?: string | undefined;
-  /** Optional. Additional properties to set if sourceFormat is set to CSV. */
-  csvOptions?: CsvOptions | undefined;
-  /** Optional. When creating an external table, the user can provide a reference file with the table schema. This is enabled for the following formats: AVRO, PARQUET, ORC. */
-  referenceFileSchemaUri?: string | undefined;
-  /** Optional. Load option to be used together with source_format newline-delimited JSON to indicate that a variant of JSON is being loaded. To load newline-delimited GeoJSON, specify GEOJSON (and source_format must be set to NEWLINE_DELIMITED_JSON). */
-  jsonExtension?: ExternalDataConfigurationJsonExtensionEnum | (string & {}) | undefined;
-  /** Optional. The maximum number of bad records that BigQuery can ignore when reading data. If the number of bad records exceeds this value, an invalid error is returned in the job result. The default value is 0, which requires that all records are valid. This setting is ignored for Google Cloud Bigtable, Google Cloud Datastore backups, Avro, ORC and Parquet formats. */
-  maxBadRecords?: number | undefined;
-  /** Optional. Specifies how source URIs are interpreted for constructing the file set to load. By default source URIs are expanded against the underlying storage. Other options include specifying manifest files. Only applicable to object storage systems. */
-  fileSetSpecType?: ExternalDataConfigurationFileSetSpecTypeEnum | (string & {}) | undefined;
-  /** Optional. When set, configures hive partitioning support. Not all storage formats support hive partitioning -- requesting hive partitioning on an unsupported format will lead to an error, as will providing an invalid specification. */
-  hivePartitioningOptions?: HivePartitioningOptions | undefined;
-  /** Optional. Format used to parse TIME values. Supports C-style and SQL-style values. */
-  timeFormat?: string | undefined;
-  /** Defines the list of possible SQL data types to which the source decimal values are converted. This list and the precision and the scale parameters of the decimal field determine the target type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in the specified list and if it supports the precision and the scale. STRING supports all precision and scale values. If none of the listed types supports the precision and the scale, the type supporting the widest range in the specified list is picked, and if a value exceeds the supported range when reading the data, an error will be thrown. Example: Suppose the value of this field is ["NUMERIC", "BIGNUMERIC"]. If (precision,scale) is: * (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> BIGNUMERIC (error if value exceeds supported range). This field cannot contain duplicate types. The order of the types in this field is ignored. For example, ["BIGNUMERIC", "NUMERIC"] is the same as ["NUMERIC", "BIGNUMERIC"] and NUMERIC always takes precedence over BIGNUMERIC. Defaults to ["NUMERIC", "STRING"] for ORC and ["NUMERIC"] for the other file formats. */
-  decimalTargetTypes?: ExternalDataConfigurationDecimalTargetTypesItemEnumList | undefined;
-  /** [Required] The data format. For CSV files, specify "CSV". For Google sheets, specify "GOOGLE_SHEETS". For newline-delimited JSON, specify "NEWLINE_DELIMITED_JSON". For Avro files, specify "AVRO". For Google Cloud Datastore backups, specify "DATASTORE_BACKUP". For Apache Iceberg tables, specify "ICEBERG". For ORC files, specify "ORC". For Parquet files, specify "PARQUET". [Beta] For Google Cloud Bigtable, specify "BIGTABLE". */
-  sourceFormat?: string | undefined;
-  /** Optional. Indicates if BigQuery should allow extra values that are not represented in the table schema. If true, the extra values are ignored. If false, records with extra columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. The sourceFormat property determines what BigQuery treats as an extra value: CSV: Trailing columns JSON: Named values that don't match any column names Google Cloud Bigtable: This setting is ignored. Google Cloud Datastore backups: This setting is ignored. Avro: This setting is ignored. ORC: This setting is ignored. Parquet: This setting is ignored. */
-  ignoreUnknownValues?: boolean | undefined;
-  /** Optional. ObjectMetadata is used to create Object Tables. Object Tables contain a listing of objects (with their metadata) found at the source_uris. If ObjectMetadata is set, source_format should be omitted. Currently SIMPLE is the only supported Object Metadata type. */
-  objectMetadata?: ExternalDataConfigurationObjectMetadataEnum | (string & {}) | undefined;
-  /** Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode. Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table. Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns. The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated. */
-  timestampTargetPrecision?: IntegerList | undefined;
-  /** Optional. Additional properties to set if sourceFormat is set to JSON. */
-  jsonOptions?: JsonOptions | undefined;
-}
-export type ExternalDataConfigurationMap = { [key: string]: ExternalDataConfiguration | undefined };
-/** A field or a column. */
-export interface StandardSqlField {
-  /** Optional. The name of this field. Can be absent for struct fields. */
-  name?: string | undefined;
-  /** Optional. The type of this parameter. Absent if not explicitly specified (e.g., CREATE FUNCTION statement can omit the return type; in this case the output parameter does not have this "type" field). */
-  type?: StandardSqlDataType | undefined;
-}
-export type StandardSqlFieldList = Array<StandardSqlField>;
-/** The representation of a SQL STRUCT type. */
-export interface StandardSqlStructType {
-  /** Fields within the struct. */
-  fields?: StandardSqlFieldList | undefined;
-}
-export type StandardSqlDataTypeTypeKindEnum =
-  | "TYPE_KIND_UNSPECIFIED"
-  | "INT64"
-  | "BOOL"
-  | "FLOAT64"
-  | "STRING"
-  | "BYTES"
-  | "TIMESTAMP"
-  | "DATE"
-  | "TIME"
-  | "DATETIME"
-  | "INTERVAL"
-  | "GEOGRAPHY"
-  | "NUMERIC"
-  | "BIGNUMERIC"
-  | "JSON"
-  | "ARRAY"
-  | "STRUCT"
-  | "RANGE"
-  | "UUID";
-/** The data type of a variable such as a function argument. Examples include: * INT64: `{"typeKind": "INT64"}` * ARRAY: { "typeKind": "ARRAY", "arrayElementType": {"typeKind": "STRING"} } * STRUCT>: { "typeKind": "STRUCT", "structType": { "fields": [ { "name": "x", "type": {"typeKind": "STRING"} }, { "name": "y", "type": { "typeKind": "ARRAY", "arrayElementType": {"typeKind": "DATE"} } } ] } } * RANGE: { "typeKind": "RANGE", "rangeElementType": {"typeKind": "DATE"} } */
-export interface StandardSqlDataType {
-  /** The type of the array's elements, if type_kind = "ARRAY". */
-  arrayElementType?: StandardSqlDataType | undefined;
-  /** The type of the range's elements, if type_kind = "RANGE". */
-  rangeElementType?: StandardSqlDataType | undefined;
-  /** The fields of this struct, in order, if type_kind = "STRUCT". */
-  structType?: StandardSqlStructType | undefined;
-  /** Required. The top level type of this field. Can be any GoogleSQL data type (e.g., "INT64", "DATE", "ARRAY"). */
-  typeKind?: StandardSqlDataTypeTypeKindEnum | (string & {}) | undefined;
-}
-export type StandardSqlDataTypeMap = { [key: string]: StandardSqlDataType | undefined };
-/** System variables given to a query. */
-export interface SystemVariables {
-  /** Output only. Value for each system variable. */
-  values?: DocumentMap | undefined;
-  /** Output only. Data type for each system variable. */
-  types?: StandardSqlDataTypeMap | undefined;
-}
-export interface QueryParameterTypeStructTypesItem {
-  /** Required. The type of this field. */
-  type?: QueryParameterType | undefined;
-  /** Optional. Human-oriented description of the field. */
-  description?: string | undefined;
-  /** Optional. The name of this field. */
-  name?: string | undefined;
-}
-export type QueryParameterTypeStructTypesItemList = Array<QueryParameterTypeStructTypesItem>;
-/** The type of a query parameter. */
-export interface QueryParameterType {
-  /** Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision) */
-  timestampPrecision?: string | undefined;
-  /** Optional. The types of the fields of this struct, in order, if this is a struct. */
-  structTypes?: QueryParameterTypeStructTypesItemList | undefined;
-  /** Required. The top level type of this field. */
-  type?: string | undefined;
-  /** Optional. The type of the array's elements, if this is an array. */
-  arrayType?: QueryParameterType | undefined;
-  /** Optional. The element type of the range, if this is a range. */
-  rangeElementType?: QueryParameterType | undefined;
-}
-export type QueryParameterValueMap = { [key: string]: QueryParameterValue | undefined };
-/** Represents the value of a range. */
-export interface RangeValue {
-  /** Optional. The end value of the range. A missing value represents an unbounded end. */
-  end?: QueryParameterValue | undefined;
-  /** Optional. The start value of the range. A missing value represents an unbounded start. */
-  start?: QueryParameterValue | undefined;
-}
-export type QueryParameterValueList = Array<QueryParameterValue>;
-/** The value of a query parameter. */
-export interface QueryParameterValue {
-  /** Optional. The value of this value, if a simple scalar type. */
-  value?: string | undefined;
-  /** The struct field values. */
-  structValues?: QueryParameterValueMap | undefined;
-  /** Optional. The range value, if this is a range type. */
-  rangeValue?: RangeValue | undefined;
-  /** Optional. The array values, if this is an array type. */
-  arrayValues?: QueryParameterValueList | undefined;
-}
-/** A parameter given to a query. */
-export interface QueryParameter {
-  /** Required. The type of this parameter. */
-  parameterType?: QueryParameterType | undefined;
-  /** Required. The value of this parameter. */
-  parameterValue?: QueryParameterValue | undefined;
-  /** Optional. If unset, this is a positional parameter. Otherwise, should be unique within a query. */
-  name?: string | undefined;
-}
-export type QueryParameterList = Array<QueryParameter>;
-export interface RangePartitioningRange {
-  /** [Experimental] The width of each interval. */
-  interval?: string | undefined;
-  /** [Experimental] The start of range partitioning, inclusive. */
-  start?: string | undefined;
-  /** [Experimental] The end of range partitioning, exclusive. */
-  end?: string | undefined;
-}
-export interface RangePartitioning {
-  /** [Experimental] Defines the ranges for range partitioning. */
-  range?: RangePartitioningRange | undefined;
-  /** Required. The name of the column to partition the table on. It must be a top-level, INT64 column whose mode is NULLABLE or REQUIRED. */
-  field?: string | undefined;
-}
-/** JobConfigurationQuery configures a BigQuery query job. */
-export interface JobConfigurationQuery {
-  /** Optional. Specifies a priority for the query. Possible values include INTERACTIVE and BATCH. The default value is INTERACTIVE. */
-  priority?: string | undefined;
-  /** Optional. Describes the table where the query results should be stored. This property must be set for large results that exceed the maximum response size. For queries that produce anonymous (cached) results, this field will be populated by BigQuery. */
-  destinationTable?: TableReference | undefined;
-  /** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. */
-  secureContext?: SecureContext | undefined;
-  /** [Required] SQL query text to execute. The useLegacySql field can be used to indicate whether the query uses legacy SQL or GoogleSQL. */
-  query?: string | undefined;
-  /** Time-based partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
-  timePartitioning?: TimePartitioning | undefined;
-  /** Limits the bytes billed for this job. Queries that will have bytes billed beyond this limit will fail (without incurring a charge). If unspecified, this will be set to your project default. */
-  maximumBytesBilled?: string | undefined;
-  /** GoogleSQL only. Set to POSITIONAL to use positional (?) query parameters or to NAMED to use named (@myparam) query parameters in this query. */
-  parameterMode?: string | undefined;
-  /** If this property is true, the job creates a new session using a randomly generated session_id. To continue using a created session with subsequent queries, pass the existing session identifier as a `ConnectionProperty` value. The session identifier is returned as part of the `SessionInfo` message within the query statistics. The new session's location will be set to `Job.JobReference.location` if it is present, otherwise it's set to the default location based on existing routing logic. */
-  createSession?: boolean | undefined;
-  /** Optional. Whether to look for the result in the query cache. The query cache is a best-effort cache that will be flushed whenever tables in the query are modified. Moreover, the query cache is only available when a query does not have a destination table specified. The default value is true. */
-  useQueryCache?: boolean | undefined;
-  /** Custom encryption configuration (e.g., Cloud KMS keys) */
-  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** Optional. Specifies the default dataset to use for unqualified table names in the query. This setting does not alter behavior of unqualified dataset names. Setting the system variable `@@dataset_id` achieves the same behavior. See https://cloud.google.com/bigquery/docs/reference/system-variables for more information on system variables. */
-  defaultDataset?: DatasetReference | undefined;
-  /** Optional. [Deprecated] Maximum billing tier allowed for this query. The billing tier controls the amount of compute resources allotted to the query, and multiplies the on-demand cost of the query accordingly. A query that runs within its allotted resources will succeed and indicate its billing tier in statistics.query.billingTier, but if the query exceeds its allotted resources, it will fail with billingTierLimitExceeded. WARNING: The billed byte amount can be multiplied by an amount up to this number! Most users should not need to alter this setting, and we recommend that you avoid introducing new uses of it. */
-  maximumBillingTier?: number | undefined;
-  /** Connection properties which can modify the query behavior. */
-  connectionProperties?: ConnectionPropertyList | undefined;
-  /** Optional. Specifies whether to use BigQuery's legacy SQL dialect for this query. The default value is true. If set to false, the query uses BigQuery's [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql). When useLegacySql is set to false, the value of flattenResults is ignored; query will be run as if flattenResults is false. */
-  useLegacySql?: boolean | undefined;
-  /** [Deprecated] This property is deprecated. */
-  preserveNulls?: boolean | undefined;
-  /** Options controlling the execution of scripts. */
-  scriptOptions?: ScriptOptions | undefined;
-  /** Optional. If true and query uses legacy SQL dialect, allows the query to produce arbitrarily large result tables at a slight cost in performance. Requires destinationTable to be set. For GoogleSQL queries, this flag is ignored and large results are always allowed. However, you must still set destinationTable when result size exceeds the allowed maximum response size. */
-  allowLargeResults?: boolean | undefined;
-  /** Optional. This is only supported for a SELECT query using a temporary table. If set, the query is allowed to write results incrementally to the temporary result table. This may incur a performance penalty. This option cannot be used with Legacy SQL. This feature is not yet available. */
-  writeIncrementalResults?: boolean | undefined;
-  /** [Optional] Specifies whether the query should be executed as a continuous query. The default value is false. */
-  continuous?: boolean | undefined;
-  /** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the data, removes the constraints, and uses the schema from the query result. * WRITE_TRUNCATE_DATA: If the table already exists, BigQuery overwrites the data, but keeps the constraints and schema of the existing table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_EMPTY. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. */
-  writeDisposition?: string | undefined;
-  /** Describes user-defined function resources used in the query. */
-  userDefinedFunctionResources?: UserDefinedFunctionResourceList | undefined;
-  /** Clustering specification for the destination table. */
-  clustering?: Clustering | undefined;
-  /** Optional. If true and query uses legacy SQL dialect, flattens all nested and repeated fields in the query results. allowLargeResults must be true if this is set to false. For GoogleSQL queries, this flag is ignored and results are never flattened. */
-  flattenResults?: boolean | undefined;
-  /** Optional. You can specify external table definitions, which operate as ephemeral tables that can be queried. These definitions are configured using a JSON map, where the string key represents the table identifier, and the value is the corresponding external data configuration object. */
-  tableDefinitions?: ExternalDataConfigurationMap | undefined;
-  /** Output only. System variables for GoogleSQL queries. A system variable is output if the variable is settable and its value differs from the system default. "@@" prefix is not included in the name of the System variables. */
-  systemVariables?: SystemVariables | undefined;
-  /** Query parameters for GoogleSQL queries. */
-  queryParameters?: QueryParameterList | undefined;
-  /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
-  createDisposition?: string | undefined;
-  /** Range partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
-  rangePartitioning?: RangePartitioning | undefined;
-  /** Allows the schema of the destination table to be updated as a side effect of the query job. Schema update options are supported in three cases: when writeDisposition is WRITE_APPEND; when writeDisposition is WRITE_TRUNCATE_DATA; when writeDisposition is WRITE_TRUNCATE and the destination table is a partition of a table, specified by partition decorators. For normal tables, WRITE_TRUNCATE will always overwrite the schema. One or more of the following values are specified: * ALLOW_FIELD_ADDITION: allow adding a nullable field to the schema. * ALLOW_FIELD_RELAXATION: allow relaxing a required field in the original schema to nullable. */
-  schemaUpdateOptions?: StringList | undefined;
-}
-export type JobConfigurationLoadDecimalTargetTypesItemEnum =
-  | "DECIMAL_TARGET_TYPE_UNSPECIFIED"
-  | "NUMERIC"
-  | "BIGNUMERIC"
-  | "STRING";
-export type JobConfigurationLoadDecimalTargetTypesItemEnumList = Array<
-  JobConfigurationLoadDecimalTargetTypesItemEnum | (string & {})
->;
-export type JobConfigurationLoadFileSetSpecTypeEnum =
-  | "FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH"
-  | "FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST";
-/** Properties for the destination table. */
-export interface DestinationTableProperties {
-  /** Internal use only. */
-  expirationTime?: string | undefined;
-  /** Optional. Friendly name for the destination table. If the table already exists, it should be same as the existing friendly name. */
-  friendlyName?: string | undefined;
-  /** Optional. The description for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current description is provided, the job will fail. */
-  description?: string | undefined;
-  /** Optional. The labels associated with this table. You can use these to organize and group your tables. This will only be used if the destination table is newly created. If the table already exists and labels are different than the current labels are provided, the job will fail. */
-  labels?: StringMap | undefined;
-}
-export type JobConfigurationLoadSourceColumnMatchEnum =
-  | "SOURCE_COLUMN_MATCH_UNSPECIFIED"
-  | "POSITION"
-  | "NAME";
-export type JobConfigurationLoadJsonExtensionEnum = "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON";
-export type JobConfigurationLoadColumnNameCharacterMapEnum =
-  | "COLUMN_NAME_CHARACTER_MAP_UNSPECIFIED"
-  | "STRICT"
-  | "V1"
-  | "V2";
-/** JobConfigurationLoad contains the configuration properties for loading data into a destination table. */
-export interface JobConfigurationLoad {
-  /** Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode. Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table. Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns. The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated. */
-  timestampTargetPrecision?: IntegerList | undefined;
-  /** Optional. Connection properties which can modify the load job behavior. Currently, only the 'session_id' connection property is supported, and is used to resolve _SESSION appearing as the dataset id. */
-  connectionProperties?: ConnectionPropertyList | undefined;
-  /** Defines the list of possible SQL data types to which the source decimal values are converted. This list and the precision and the scale parameters of the decimal field determine the target type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in the specified list and if it supports the precision and the scale. STRING supports all precision and scale values. If none of the listed types supports the precision and the scale, the type supporting the widest range in the specified list is picked, and if a value exceeds the supported range when reading the data, an error will be thrown. Example: Suppose the value of this field is ["NUMERIC", "BIGNUMERIC"]. If (precision,scale) is: * (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> BIGNUMERIC (error if value exceeds supported range). This field cannot contain duplicate types. The order of the types in this field is ignored. For example, ["BIGNUMERIC", "NUMERIC"] is the same as ["NUMERIC", "BIGNUMERIC"] and NUMERIC always takes precedence over BIGNUMERIC. Defaults to ["NUMERIC", "STRING"] for ORC and ["NUMERIC"] for the other file formats. */
-  decimalTargetTypes?: JobConfigurationLoadDecimalTargetTypesItemEnumList | undefined;
-  /** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the data, removes the constraints and uses the schema from the load job. * WRITE_TRUNCATE_DATA: If the table already exists, BigQuery overwrites the data, but keeps the constraints and schema of the existing table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_APPEND. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. */
-  writeDisposition?: string | undefined;
-  /** Optional. Date format used for parsing DATETIME values. */
-  datetimeFormat?: string | undefined;
-  /** Optional. Indicates if BigQuery should allow extra values that are not represented in the table schema. If true, the extra values are ignored. If false, records with extra columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. The sourceFormat property determines what BigQuery treats as an extra value: CSV: Trailing columns JSON: Named values that don't match any column names in the table schema Avro, Parquet, ORC: Fields in the file schema that don't exist in the table schema. */
-  ignoreUnknownValues?: boolean | undefined;
-  /** Optional. Specifies how source URIs are interpreted for constructing the file set to load. By default, source URIs are expanded against the underlying storage. You can also specify manifest files to control how the file set is constructed. This option is only applicable to object storage systems. */
-  fileSetSpecType?: JobConfigurationLoadFileSetSpecTypeEnum | (string & {}) | undefined;
-  /** Optional. When set, configures hive partitioning support. Not all storage formats support hive partitioning -- requesting hive partitioning on an unsupported format will lead to an error, as will providing an invalid specification. */
-  hivePartitioningOptions?: HivePartitioningOptions | undefined;
-  /** Optional. Additional properties to set if sourceFormat is set to PARQUET. */
-  parquetOptions?: ParquetOptions | undefined;
-  /** [Deprecated] The inline schema. For CSV schemas, specify as "Field1:Type1[,Field2:Type2]*". For example, "foo:STRING, bar:INTEGER, baz:FLOAT". */
-  schemaInline?: string | undefined;
-  /** Optional. Default time zone that will apply when parsing timestamp values that have no specific time zone. */
-  timeZone?: string | undefined;
-  /** Optional. Accept rows that are missing trailing optional columns. The missing values are treated as nulls. If false, records with missing trailing columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. Only applicable to CSV, ignored for other formats. */
-  allowJaggedRows?: boolean | undefined;
-  /** Allows the schema of the destination table to be updated as a side effect of the load job if a schema is autodetected or supplied in the job configuration. Schema update options are supported in three cases: when writeDisposition is WRITE_APPEND; when writeDisposition is WRITE_TRUNCATE_DATA; when writeDisposition is WRITE_TRUNCATE and the destination table is a partition of a table, specified by partition decorators. For normal tables, WRITE_TRUNCATE will always overwrite the schema. One or more of the following values are specified: * ALLOW_FIELD_ADDITION: allow adding a nullable field to the schema. * ALLOW_FIELD_RELAXATION: allow relaxing a required field in the original schema to nullable. */
-  schemaUpdateOptions?: StringList | undefined;
-  /** Optional. [Experimental] Configures the load job to copy files directly to the destination BigLake managed table, bypassing file content reading and rewriting. Copying files only is supported when all the following are true: * `source_uris` are located in the same Cloud Storage location as the destination table's `storage_uri` location. * `source_format` is `PARQUET`. * `destination_table` is an existing BigLake managed table. The table's schema does not have flexible column names. The table's columns do not have type parameters other than precision and scale. * No options other than the above are specified. */
-  copyFilesOnly?: boolean | undefined;
-  /** Optional. The schema for the destination table. The schema can be omitted if the destination table already exists, or if you're loading data from Google Cloud Datastore. */
-  schema?: TableSchema | undefined;
-  /** Optional. The user can provide a reference file with the reader schema. This file is only loaded if it is part of source URIs, but is not loaded otherwise. It is enabled for the following formats: AVRO, PARQUET, ORC. */
-  referenceFileSchemaUri?: string | undefined;
-  /** Optional. [Experimental] Properties with which to create the destination table if it is new. */
-  destinationTableProperties?: DestinationTableProperties | undefined;
-  /** Optional. The value that is used to quote data sections in a CSV file. BigQuery converts the string to ISO-8859-1 encoding, and then uses the first byte of the encoded string to split the data in its raw, binary state. The default value is a double-quote ('"'). If your data does not contain quoted sections, set the property value to an empty string. If your data contains quoted newline characters, you must also set the allowQuotedNewlines property to true. To include the specific quote character within a quoted value, precede it with an additional matching quote character. For example, if you want to escape the default character ' " ', use ' "" '. @default " */
-  quote?: string | undefined;
-  /** Optional. Date format used for parsing TIME values. */
-  timeFormat?: string | undefined;
-  /** Indicates if BigQuery should allow quoted data sections that contain newline characters in a CSV file. The default value is false. */
-  allowQuotedNewlines?: boolean | undefined;
-  /** Optional. When sourceFormat is set to "CSV", this indicates whether the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\x00' to '\x1F') are preserved. */
-  preserveAsciiControlCharacters?: boolean | undefined;
-  /** Optional. A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types. */
-  nullMarkers?: StringList | undefined;
-  /** [Required] The destination table to load the data into. */
-  destinationTable?: TableReference | undefined;
-  /** Optional. The format of the data files. For CSV files, specify "CSV". For datastore backups, specify "DATASTORE_BACKUP". For newline-delimited JSON, specify "NEWLINE_DELIMITED_JSON". For Avro, specify "AVRO". For parquet, specify "PARQUET". For orc, specify "ORC". The default value is CSV. */
-  sourceFormat?: string | undefined;
-  /** Optional. Date format used for parsing DATE values. */
-  dateFormat?: string | undefined;
-  /** [Required] The fully-qualified URIs that point to your data in Google Cloud. For Google Cloud Storage URIs: Each URI can contain one '*' wildcard character and it must come after the 'bucket' name. Size limits related to load jobs apply to external data sources. For Google Cloud Bigtable URIs: Exactly one URI can be specified and it has be a fully specified and valid HTTPS URL for a Google Cloud Bigtable table. For Google Cloud Datastore backups: Exactly one URI can be specified. Also, the '*' wildcard character is not allowed. */
-  sourceUris?: StringList | undefined;
-  /** Custom encryption configuration (e.g., Cloud KMS keys) */
-  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** Optional. Controls the strategy used to match loaded columns to the schema. If not set, a sensible default is chosen based on how the schema is provided. If autodetect is used, then columns are matched by name. Otherwise, columns are matched by position. This is done to keep the behavior backward-compatible. */
-  sourceColumnMatch?: JobConfigurationLoadSourceColumnMatchEnum | (string & {}) | undefined;
-  /** [Deprecated] The format of the schemaInline property. */
-  schemaInlineFormat?: string | undefined;
-  /** Optional. Indicates if we should automatically infer the options and schema for CSV and JSON sources. */
-  autodetect?: boolean | undefined;
-  /** Optional. Date format used for parsing TIMESTAMP values. */
-  timestampFormat?: string | undefined;
-  /** Optional. Specifies a string that represents a null value in a CSV file. For example, if you specify "\N", BigQuery interprets "\N" as a null value when loading a CSV file. The default value is the empty string. If you set this property to a custom value, BigQuery throws an error if an empty string is present for all data types except for STRING and BYTE. For STRING and BYTE columns, BigQuery interprets the empty string as an empty value. */
-  nullMarker?: string | undefined;
-  /** If sourceFormat is set to "DATASTORE_BACKUP", indicates which entity properties to load into BigQuery from a Cloud Datastore backup. Property names are case sensitive and must be top-level properties. If no properties are specified, BigQuery loads all properties. If any named property isn't found in the Cloud Datastore backup, an invalid error is returned in the job result. */
-  projectionFields?: StringList | undefined;
-  /** Time-based partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
-  timePartitioning?: TimePartitioning | undefined;
-  /** Clustering specification for the destination table. */
-  clustering?: Clustering | undefined;
-  /** Optional. The number of rows at the top of a CSV file that BigQuery will skip when loading the data. The default value is 0. This property is useful if you have header rows in the file that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
-  skipLeadingRows?: number | undefined;
-  /** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). */
-  fieldDelimiter?: string | undefined;
-  /** Optional. The character encoding of the data. The supported values are UTF-8, ISO-8859-1, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. BigQuery decodes the data after the raw, binary data has been split using the values of the `quote` and `fieldDelimiter` properties. If you don't specify an encoding, or if you specify a UTF-8 encoding when the CSV file is not UTF-8 encoded, BigQuery attempts to convert the data to UTF-8. Generally, your data loads successfully, but it may not match byte-for-byte what you expect. To avoid this, specify the correct encoding by using the `--encoding` flag. If BigQuery can't convert a character other than the ASCII `0` character, BigQuery converts the character to the standard Unicode replacement character: U+FFFD. */
-  encoding?: string | undefined;
-  /** Optional. Load option to be used together with source_format newline-delimited JSON to indicate that a variant of JSON is being loaded. To load newline-delimited GeoJSON, specify GEOJSON (and source_format must be set to NEWLINE_DELIMITED_JSON). */
-  jsonExtension?: JobConfigurationLoadJsonExtensionEnum | (string & {}) | undefined;
-  /** Optional. The maximum number of bad records that BigQuery can ignore when running the job. If the number of bad records exceeds this value, an invalid error is returned in the job result. The default value is 0, which requires that all records are valid. This is only supported for CSV and NEWLINE_DELIMITED_JSON file formats. */
-  maxBadRecords?: number | undefined;
-  /** Optional. If sourceFormat is set to "AVRO", indicates whether to interpret logical types as the corresponding BigQuery data type (for example, TIMESTAMP), instead of using the raw type (for example, INTEGER). */
-  useAvroLogicalTypes?: boolean | undefined;
-  /** Optional. Character map supported for column names in CSV/Parquet loads. Defaults to STRICT and can be overridden by Project Config Service. Using this option with unsupporting load formats will result in an error. */
-  columnNameCharacterMap?:
-    | JobConfigurationLoadColumnNameCharacterMapEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
-  createDisposition?: string | undefined;
-  /** Range partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
-  rangePartitioning?: RangePartitioning | undefined;
-  /** Optional. If this property is true, the job creates a new session using a randomly generated session_id. To continue using a created session with subsequent queries, pass the existing session identifier as a `ConnectionProperty` value. The session identifier is returned as part of the `SessionInfo` message within the query statistics. The new session's location will be set to `Job.JobReference.location` if it is present, otherwise it's set to the default location based on existing routing logic. */
-  createSession?: boolean | undefined;
-}
-export interface JobConfiguration {
-  /** Optional. A target limit on the rate of slot consumption by this job. If set to a value > 0, BigQuery will attempt to limit the rate of slot consumption by this job to keep it below the configured limit, even if the job is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available. */
-  maxSlots?: number | undefined;
-  /** [Pick one] Configures an extract job. */
-  extract?: JobConfigurationExtract | undefined;
-  /** Output only. The type of the job. Can be QUERY, LOAD, EXTRACT, COPY or UNKNOWN. */
-  jobType?: string | undefined;
-  /** Optional. If set, don't actually run this job. A valid query will return a mostly empty response with some processing statistics, while an invalid query will return the same error it would if it wasn't a dry run. Behavior of non-query jobs is undefined. */
-  dryRun?: boolean | undefined;
-  /** [Pick one] Copies a table. */
-  copy?: JobConfigurationTableCopy | undefined;
-  /** [Pick one] Configures a query job. */
-  query?: JobConfigurationQuery | undefined;
-  /** Optional. The reservation that job would use. User can specify a reservation to execute the job. If reservation is not set, reservation is determined based on the rules defined by the reservation assignments. The expected format is `projects/{project}/locations/{location}/reservations/{reservation}`. Forces the query to use on-demand billing when set to `none`, which requires the project or organization to have `reservation_override_mode` set to `ALLOW_ANY_OVERRIDE`. */
-  reservation?: string | undefined;
-  /** Optional. Job timeout in milliseconds relative to the job creation time. If this time limit is exceeded, BigQuery attempts to stop the job, but might not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete. */
-  jobTimeoutMs?: string | undefined;
-  /** [Pick one] Configures a load job. */
-  load?: JobConfigurationLoad | undefined;
-  /** The labels associated with this job. You can use these to organize and group your jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
-  labels?: StringMap | undefined;
-}
-/** Error details. */
-export interface ErrorProto {
-  /** A short error code that summarizes the error. */
-  reason?: string | undefined;
-  /** Debugging information. This property is internal to Google and should not be used. */
-  debugInfo?: string | undefined;
-  /** A human-readable description of the error. */
-  message?: string | undefined;
-  /** Specifies where the error occurred, if present. */
-  location?: string | undefined;
-}
-export type ErrorProtoList = Array<ErrorProto>;
-export interface JobStatus {
-  /** Output only. The first errors encountered during the running of the job. The final message includes the number of errors that caused the process to stop. Errors here do not necessarily mean that the job has not completed or was unsuccessful. */
-  errors?: ErrorProtoList | undefined;
-  /** Output only. Final error result of the job. If present, indicates that the job has completed and was unsuccessful. */
-  errorResult?: ErrorProto | undefined;
-  /** Output only. Running state of the job. Valid states include 'PENDING', 'RUNNING', and 'DONE'. */
-  state?: string | undefined;
-}
-export type JobStatisticsEditionEnum =
-  | "RESERVATION_EDITION_UNSPECIFIED"
-  | "STANDARD"
-  | "ENTERPRISE"
-  | "ENTERPRISE_PLUS";
-/** An operation within a stage. */
-export interface ExplainQueryStep {
-  /** Machine-readable operation type. */
-  kind?: string | undefined;
-  /** Human-readable description of the step(s). */
-  substeps?: StringList | undefined;
-}
-export type ExplainQueryStepList = Array<ExplainQueryStep>;
-export type ExplainQueryStageComputeModeEnum =
-  | "COMPUTE_MODE_UNSPECIFIED"
-  | "BIGQUERY"
-  | "BI_ENGINE";
-/** A single stage of query execution. */
-export interface ExplainQueryStage {
-  /** Stage end time represented as milliseconds since the epoch. */
-  endMs?: string | undefined;
-  /** Relative amount of time the slowest shard spent on CPU-bound tasks. */
-  computeRatioMax?: number | undefined;
-  /** Number of records written by the stage. */
-  recordsWritten?: string | undefined;
-  /** Milliseconds the slowest shard spent on writing output. */
-  writeMsMax?: string | undefined;
-  /** List of operations within the stage in dependency order (approximately chronological). */
-  steps?: ExplainQueryStepList | undefined;
-  /** Relative amount of time the slowest shard spent reading input. */
-  readRatioMax?: number | undefined;
-  /** Relative amount of time the average shard spent on CPU-bound tasks. */
-  computeRatioAvg?: number | undefined;
-  /** Number of records read into the stage. */
-  recordsRead?: string | undefined;
-  /** Relative amount of time the average shard spent on writing output. */
-  writeRatioAvg?: number | undefined;
-  /** Current status for this stage. */
-  status?: string | undefined;
-  /** Total number of bytes written to shuffle and spilled to disk. */
-  shuffleOutputBytesSpilled?: string | undefined;
-  /** IDs for stages that are inputs to this stage. */
-  inputStages?: StringList | undefined;
-  /** Milliseconds the average shard spent waiting to be scheduled. */
-  waitMsAvg?: string | undefined;
-  /** Number of parallel input segments completed. */
-  completedParallelInputs?: string | undefined;
-  /** Milliseconds the average shard spent reading input. */
-  readMsAvg?: string | undefined;
-  /** Milliseconds the slowest shard spent on CPU-bound tasks. */
-  computeMsMax?: string | undefined;
-  /** Slot-milliseconds used by the stage. */
-  slotMs?: string | undefined;
-  /** Milliseconds the average shard spent on writing output. */
-  writeMsAvg?: string | undefined;
-  /** Relative amount of time the slowest shard spent on writing output. */
-  writeRatioMax?: number | undefined;
-  /** Unique ID for the stage within the plan. */
-  id?: string | undefined;
-  /** Total number of bytes written to shuffle. */
-  shuffleOutputBytes?: string | undefined;
-  /** Stage start time represented as milliseconds since the epoch. */
-  startMs?: string | undefined;
-  /** Relative amount of time the average shard spent waiting to be scheduled. */
-  waitRatioAvg?: number | undefined;
-  /** Human-readable name for the stage. */
-  name?: string | undefined;
-  /** Milliseconds the average shard spent on CPU-bound tasks. */
-  computeMsAvg?: string | undefined;
-  /** Milliseconds the slowest shard spent waiting to be scheduled. */
-  waitMsMax?: string | undefined;
-  /** Milliseconds the slowest shard spent reading input. */
-  readMsMax?: string | undefined;
-  /** Number of parallel input segments to be processed */
-  parallelInputs?: string | undefined;
-  /** Output only. Compute mode for this stage. */
-  computeMode?: ExplainQueryStageComputeModeEnum | (string & {}) | undefined;
-  /** Relative amount of time the slowest shard spent waiting to be scheduled. */
-  waitRatioMax?: number | undefined;
-  /** Relative amount of time the average shard spent reading input. */
-  readRatioAvg?: number | undefined;
-}
-export type ExplainQueryStageList = Array<ExplainQueryStage>;
-/** Statistics for the EXPORT DATA statement as part of Query Job. EXTRACT JOB statistics are populated in JobStatistics4. */
-export interface ExportDataStatistics {
-  /** [Alpha] Number of destination rows generated in case of EXPORT DATA statement only. */
-  rowCount?: string | undefined;
-  /** Number of destination files generated in case of EXPORT DATA statement only. */
-  fileCount?: string | undefined;
+/** [Preview] Information related to sessions. */
+export interface SessionInfo {
+  /** Output only. The id of the session. */
+  sessionId?: string | undefined;
 }
 export type IncrementalResultStatsDisabledReasonEnum =
   | "DISABLED_REASON_UNSPECIFIED"
@@ -1038,729 +188,44 @@ export type IncrementalResultStatsDisabledReasonEnum =
   | "UNSUPPORTED_OPERATOR";
 /** Statistics related to Incremental Query Results. Populated as part of JobStatistics2. This feature is not yet available. */
 export interface IncrementalResultStats {
-  /** Output only. The time at which the result table's contents were completely replaced. May be absent if no results have been written or the query has completed. */
-  resultSetLastReplaceTime?: string | undefined;
-  /** Output only. Additional human-readable clarification, if available, for DisabledReason. */
-  disabledReasonDetails?: string | undefined;
   /** Output only. The time at which the first incremental result was written. If the query needed to restart internally, this only describes the final attempt. */
   firstIncrementalRowTime?: string | undefined;
   /** Output only. The time at which the result table's contents were modified. May be absent if no results have been written or the query has completed. */
   resultSetLastModifyTime?: string | undefined;
+  /** Output only. Reason why incremental query results are/were not written by the query. */
+  disabledReason?: IncrementalResultStatsDisabledReasonEnum | (string & {}) | undefined;
   /** Output only. Number of rows that were in the latest result set before query completion. */
   incrementalRowCount?: string | undefined;
   /** Output only. The time at which the last incremental result was written. Does not include the final result written after query completion. */
   lastIncrementalRowTime?: string | undefined;
-  /** Output only. Reason why incremental query results are/were not written by the query. */
-  disabledReason?: IncrementalResultStatsDisabledReasonEnum | (string & {}) | undefined;
+  /** Output only. The time at which the result table's contents were completely replaced. May be absent if no results have been written or the query has completed. */
+  resultSetLastReplaceTime?: string | undefined;
+  /** Output only. Additional human-readable clarification, if available, for DisabledReason. */
+  disabledReasonDetails?: string | undefined;
 }
-/** Spark job logs can be filtered by these fields in Cloud Logging. */
-export interface SparkLoggingInfo {
-  /** Output only. Project ID where the Spark logs were written. */
-  projectId?: string | undefined;
-  /** Output only. Resource type used for logging. */
-  resourceType?: string | undefined;
-}
-/** Statistics for a BigSpark query. Populated as part of JobStatistics2 */
-export interface SparkStatistics {
-  /** Output only. Spark job ID if a Spark job is created successfully. */
-  sparkJobId?: string | undefined;
-  /** Output only. Endpoints returned from Dataproc. Key list: - history_server_endpoint: A link to Spark job UI. */
-  endpoints?: StringMap | undefined;
-  /** Output only. The Google Cloud Storage bucket that is used as the default file system by the Spark application. This field is only filled when the Spark procedure uses the invoker security mode. The `gcsStagingBucket` bucket is inferred from the `@@spark_proc_properties.staging_bucket` system variable (if it is provided). Otherwise, BigQuery creates a default staging bucket for the job and returns the bucket name in this field. Example: * `gs://[bucket_name]` */
-  gcsStagingBucket?: string | undefined;
-  /** Output only. The Cloud KMS encryption key that is used to protect the resources created by the Spark job. If the Spark procedure uses the invoker security mode, the Cloud KMS encryption key is either inferred from the provided system variable, `@@spark_proc_properties.kms_key_name`, or the default key of the BigQuery job's project (if the CMEK organization policy is enforced). Otherwise, the Cloud KMS key is either inferred from the Spark connection associated with the procedure (if it is provided), or from the default key of the Spark connection's project if the CMEK organization policy is enforced. Example: * `projects/[kms_project_id]/locations/[region]/keyRings/[key_region]/cryptoKeys/[key]` */
-  kmsKeyName?: string | undefined;
-  /** Output only. Location where the Spark job is executed. A location is selected by BigQueury for jobs configured to run in a multi-region. */
-  sparkJobLocation?: string | undefined;
-  /** Output only. Logging info is used to generate a link to Cloud Logging. */
-  loggingInfo?: SparkLoggingInfo | undefined;
-}
-export type MaterializedViewRejectedReasonEnum =
-  | "REJECTED_REASON_UNSPECIFIED"
-  | "NO_DATA"
-  | "COST"
-  | "BASE_TABLE_TRUNCATED"
-  | "BASE_TABLE_DATA_CHANGE"
-  | "BASE_TABLE_PARTITION_EXPIRATION_CHANGE"
-  | "BASE_TABLE_EXPIRED_PARTITION"
-  | "BASE_TABLE_INCOMPATIBLE_METADATA_CHANGE"
-  | "TIME_ZONE"
-  | "OUT_OF_TIME_TRAVEL_WINDOW"
-  | "BASE_TABLE_FINE_GRAINED_SECURITY_POLICY"
-  | "BASE_TABLE_TOO_STALE";
-/** A materialized view considered for a query job. */
-export interface MaterializedView {
-  /** Whether the materialized view is chosen for the query. A materialized view can be chosen to rewrite multiple parts of the same query. If a materialized view is chosen to rewrite any part of the query, then this field is true, even if the materialized view was not chosen to rewrite others parts. */
-  chosen?: boolean | undefined;
-  /** If present, specifies a best-effort estimation of the bytes saved by using the materialized view rather than its base tables. */
-  estimatedBytesSaved?: string | undefined;
-  /** If present, specifies the reason why the materialized view was not chosen for the query. */
-  rejectedReason?: MaterializedViewRejectedReasonEnum | (string & {}) | undefined;
-  /** The candidate materialized view. */
-  tableReference?: TableReference | undefined;
-}
-export type MaterializedViewList = Array<MaterializedView>;
-/** Statistics of materialized views considered in a query job. */
-export interface MaterializedViewStatistics {
-  /** Materialized views considered for the query job. Only certain materialized views are used. For a detailed list, see the child message. If many materialized views are considered, then the list might be incomplete. */
-  materializedView?: MaterializedViewList | undefined;
-}
-/** Provides error statistics for the query job across all AI function calls. */
-export interface GenAiErrorStats {
-  /** A list of unique errors at query level (up to 5, truncated to 100 chars) */
-  errors?: StringList | undefined;
-}
-export type ModalityTokenCountModalityEnum =
-  | "MODALITY_UNSPECIFIED"
-  | "TEXT"
-  | "IMAGE"
-  | "VIDEO"
-  | "AUDIO"
-  | "DOCUMENT";
-/** Modality token count for a single modality. */
-export interface ModalityTokenCount {
-  /** Number of tokens. */
-  tokenCount?: string | undefined;
-  /** The modality associated with this token count. */
-  modality?: ModalityTokenCountModalityEnum | (string & {}) | undefined;
-}
-export type ModalityTokenCountList = Array<ModalityTokenCount>;
-export type EndpointGenAiStatsTrafficTypeEnum =
-  | "TRAFFIC_TYPE_UNSPECIFIED"
-  | "ON_DEMAND"
-  | "PROVISIONED_THROUGHPUT";
-/** GenAi stats for a single model endpoint and traffic type. */
-export interface EndpointGenAiStats {
-  /** Total number of tokens present in thoughts output. */
-  thoughtsTokenCount?: string | undefined;
-  /** List of modalities that were cached in the request input. There will be one ModalityTokenCount per modality and hence cache_tokens_details will be at most size N where N is the number of supported modalities. */
-  cacheTokensDetails?: ModalityTokenCountList | undefined;
-  /** Name of model endpoint that returns token information. e.g. gemini-2.0-flash, text-embedding-004, etc */
-  endpoint?: string | undefined;
-  /** List of modalities that were returned in the response. There will be one ModalityTokenCount per modality and hence candidates_tokens_details will be at most size N where N is the number of supported modalities. */
-  candidatesTokensDetails?: ModalityTokenCountList | undefined;
-  /** Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota. */
-  trafficType?: EndpointGenAiStatsTrafficTypeEnum | (string & {}) | undefined;
-  /** List of modalities that were processed in the request input. There will be one ModalityTokenCount per modality and hence prompt_tokens_details will be at most size N where N is the number of supported modalities. */
-  promptTokensDetails?: ModalityTokenCountList | undefined;
-}
-export type EndpointGenAiStatsList = Array<EndpointGenAiStats>;
-/** Provides cache statistics for a GenAi function call. */
-export interface GenAiFunctionCacheStats {
-  /** Number of rows served from cache. */
-  numCacheHitRows?: string | undefined;
-}
-/** Provides cost optimization statistics for a GenAi function call. */
-export interface GenAiFunctionCostOptimizationStats {
-  /** System generated message to provide insights into cost optimization state. */
-  message?: string | undefined;
-  /** Number of rows inferred via cost optimized workflow. */
-  numCostOptimizedRows?: string | undefined;
-}
-/** Provides error statistics for a GenAi function call. */
-export interface GenAiFunctionErrorStats {
-  /** A list of unique errors at function level (up to 5, truncated to 100 chars). */
-  errors?: StringList | undefined;
-  /** Number of failed rows processed by the function */
-  numFailedRows?: string | undefined;
-}
-/** Provides statistics for each Ai function call within a query. */
-export interface GenAiFunctionStats {
-  /** User input prompt of the function (truncated to 20 chars). */
-  prompt?: string | undefined;
-  /** Cache stats for the function. */
-  cacheStats?: GenAiFunctionCacheStats | undefined;
-  /** Name of the function. */
-  functionName?: string | undefined;
-  /** Cost optimization stats if applied on the rows processed by the function. */
-  costOptimizationStats?: GenAiFunctionCostOptimizationStats | undefined;
-  /** Error stats for the function. */
-  errorStats?: GenAiFunctionErrorStats | undefined;
-  /** Number of rows processed by this GenAi function. This includes all cost_optimized, llm_inferred and failed_rows. */
-  numProcessedRows?: string | undefined;
-}
-export type GenAiFunctionStatsList = Array<GenAiFunctionStats>;
-/** GenAi stats for the query job. */
-export interface GenAiStats {
-  /** Job level error stats across all GenAi functions */
-  errorStats?: GenAiErrorStats | undefined;
-  /** List of GenAiStats for the query job. Each item in the list represents the token consumption for each model endpoint and traffic type that the query was inferencing against. We only reports up to 50 items. */
-  endpointStats?: EndpointGenAiStatsList | undefined;
-  /** Function level stats for GenAI Functions. For more information, see [Generative AI overview](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview). */
-  functionStats?: GenAiFunctionStatsList | undefined;
-}
-/** Statistics for a search indexing job. Populated as part of JobStatistics2. */
-export interface SearchIndexingStats {
-  /** Output only. The base table for which the search index is being created or refreshed. */
-  baseTable?: TableReference | undefined;
-  /** Output only. The name of the search index. */
-  indexName?: string | undefined;
-}
-/** Details about the input data change insight. */
-export interface InputDataChange {
-  /** Output only. Records read difference percentage compared to a previous run. */
-  recordsReadDiffPercentage?: number | undefined;
-}
-/** Performance insights compared to the previous executions for a specific stage. */
-export interface StagePerformanceChangeInsight {
-  /** Output only. The stage id that the insight mapped to. */
-  stageId?: string | undefined;
-  /** Output only. Input data change insight of the query stage. */
-  inputDataChange?: InputDataChange | undefined;
-}
-export type StagePerformanceChangeInsightList = Array<StagePerformanceChangeInsight>;
-export type BiEngineReasonCodeEnum =
-  | "CODE_UNSPECIFIED"
+export type TrainingOptionsPcaSolverEnum = "UNSPECIFIED" | "FULL" | "RANDOMIZED" | "AUTO";
+export type TrainingOptionsBoosterTypeEnum = "BOOSTER_TYPE_UNSPECIFIED" | "GBTREE" | "DART";
+export type TrainingOptionsDataSplitMethodEnum =
+  | "DATA_SPLIT_METHOD_UNSPECIFIED"
+  | "RANDOM"
+  | "CUSTOM"
+  | "SEQUENTIAL"
+  | "NO_SPLIT"
+  | "AUTO_SPLIT";
+export type TrainingOptionsKmeansInitializationMethodEnum =
+  | "KMEANS_INITIALIZATION_METHOD_UNSPECIFIED"
+  | "RANDOM"
+  | "CUSTOM"
+  | "KMEANS_PLUS_PLUS";
+export type TrainingOptionsReservationAffinityTypeEnum =
+  | "RESERVATION_AFFINITY_TYPE_UNSPECIFIED"
   | "NO_RESERVATION"
-  | "INSUFFICIENT_RESERVATION"
-  | "UNSUPPORTED_SQL_TEXT"
-  | "INPUT_TOO_LARGE"
-  | "OTHER_REASON"
-  | "TABLE_EXCLUDED";
-/** Reason why BI Engine didn't accelerate the query (or sub-query). */
-export interface BiEngineReason {
-  /** Output only. High-level BI Engine reason for partial or disabled acceleration */
-  code?: BiEngineReasonCodeEnum | (string & {}) | undefined;
-  /** Output only. Free form human-readable reason for partial or disabled acceleration. */
-  message?: string | undefined;
-}
-export type BiEngineReasonList = Array<BiEngineReason>;
-/** Details about source stages which produce skewed data. */
-export interface SkewSource {
-  /** Output only. Max partition output size (in bytes) for this stage. */
-  outputBytesMax?: string | undefined;
-  /** Output only. 95-th percentile of partition output size (in bytes) for this stage. */
-  outputBytesP95?: string | undefined;
-  /** Output only. Stage id of the skew source stage. */
-  stageId?: string | undefined;
-  /** Output only. Median partition output size (in bytes) for this stage. */
-  outputBytesMedian?: string | undefined;
-}
-export type SkewSourceList = Array<SkewSource>;
-/** Partition skew detailed information. */
-export interface PartitionSkew {
-  /** Output only. Source stages which produce skewed data. */
-  skewSources?: SkewSourceList | undefined;
-}
-/** High cardinality join detailed information. */
-export interface HighCardinalityJoin {
-  /** Output only. Count of right input rows. */
-  rightRows?: string | undefined;
-  /** Output only. The index of the join operator in the ExplainQueryStep lists. */
-  stepIndex?: number | undefined;
-  /** Output only. Count of left input rows. */
-  leftRows?: string | undefined;
-  /** Output only. Count of the output rows. */
-  outputRows?: string | undefined;
-}
-export type HighCardinalityJoinList = Array<HighCardinalityJoin>;
-/** Standalone performance insights for a specific stage. */
-export interface StagePerformanceStandaloneInsight {
-  /** Output only. If present, the stage had the following reasons for being disqualified from BI Engine execution. */
-  biEngineReasons?: BiEngineReasonList | undefined;
-  /** Output only. Partition skew in the stage. */
-  partitionSkew?: PartitionSkew | undefined;
-  /** Output only. High cardinality joins in the stage. */
-  highCardinalityJoins?: HighCardinalityJoinList | undefined;
-  /** Output only. True if the stage has a slot contention issue. */
-  slotContention?: boolean | undefined;
-  /** Output only. The stage id that the insight mapped to. */
-  stageId?: string | undefined;
-  /** Output only. True if the stage has insufficient shuffle quota. */
-  insufficientShuffleQuota?: boolean | undefined;
-}
-export type StagePerformanceStandaloneInsightList = Array<StagePerformanceStandaloneInsight>;
-/** Column Metadata Index staleness detailed infnormation. */
-export interface MetadataCacheStalenessInsight {
-  /** Output only. The percent increase in staleness between the current job and the average staleness of previous jobs with the same query hash. */
-  stalenessPercentageIncrease?: number | undefined;
-  /** Output only. Average column metadata index staleness of previous runs with the same query hash. */
-  avgPreviousStalenessMs?: string | undefined;
-}
-/** Table-level performance insights compared to previous runs. These insights don't apply to specific query stages, rather they apply to the whole table. */
-export interface TableChangeInsight {
-  /** Output only. True if the table's column metadata index was not used in the current job, but was used in a previous job with the same query hash. */
-  metadataCacheNotUsedButUsedPreviously?: boolean | undefined;
-  /** Output only. If present, indicates that the table's metadata column index staleness has increased significantly compared to previous jobs with the same query hash. */
-  metadataCacheStalenessInsight?: MetadataCacheStalenessInsight | undefined;
-  /** Output only. The table that was queried. */
-  tableReference?: TableReference | undefined;
-}
-export type TableChangeInsightList = Array<TableChangeInsight>;
-/** Performance insights for the job. */
-export interface PerformanceInsights {
-  /** Output only. Average execution ms of previous runs. Indicates the job ran slow compared to previous executions. To find previous executions, use INFORMATION_SCHEMA tables and filter jobs with same query hash. */
-  avgPreviousExecutionMs?: string | undefined;
-  /** Output only. Query stage performance insights compared to previous runs, for diagnosing performance regression. */
-  stagePerformanceChangeInsights?: StagePerformanceChangeInsightList | undefined;
-  /** Output only. Standalone query stage performance insights, for exploring potential improvements. */
-  stagePerformanceStandaloneInsights?: StagePerformanceStandaloneInsightList | undefined;
-  /** Output only. Performance insights for table-level attributes that changed compared to previous runs. */
-  tableChangeInsights?: TableChangeInsightList | undefined;
-}
-/** Arima order, can be used for both non-seasonal and seasonal parts. */
-export interface ArimaOrder {
-  /** Order of the differencing part. */
-  d?: string | undefined;
-  /** Order of the autoregressive part. */
-  p?: string | undefined;
-  /** Order of the moving-average part. */
-  q?: string | undefined;
-}
-export type ArimaModelInfoSeasonalPeriodsItemEnum =
-  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
-  | "NO_SEASONALITY"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "YEARLY"
-  | "HOURLY";
-export type ArimaModelInfoSeasonalPeriodsItemEnumList = Array<
-  ArimaModelInfoSeasonalPeriodsItemEnum | (string & {})
->;
-/** ARIMA model fitting metrics. */
-export interface ArimaFittingMetrics {
-  /** Variance. */
-  variance?: number | undefined;
-  /** Log-likelihood. */
-  logLikelihood?: number | undefined;
-  /** AIC. */
-  aic?: number | undefined;
-}
-export type DoubleList = Array<number>;
-/** Arima coefficients. */
-export interface ArimaCoefficients {
-  /** Intercept coefficient, just a double not an array. */
-  interceptCoefficient?: number | undefined;
-  /** Moving-average coefficients, an array of double. */
-  movingAverageCoefficients?: DoubleList | undefined;
-  /** Auto-regressive coefficients, an array of double. */
-  autoRegressiveCoefficients?: DoubleList | undefined;
-}
-/** Arima model information. */
-export interface ArimaModelInfo {
-  /** The tuple of time_series_ids identifying this time series. It will be one of the unique tuples of values present in the time_series_id_columns specified during ARIMA model training. Only present when time_series_id_columns training option was used and the order of values here are same as the order of time_series_id_columns. */
-  timeSeriesIds?: StringList | undefined;
-  /** If true, holiday_effect is a part of time series decomposition result. */
-  hasHolidayEffect?: boolean | undefined;
-  /** If true, spikes_and_dips is a part of time series decomposition result. */
-  hasSpikesAndDips?: boolean | undefined;
-  /** Non-seasonal order. */
-  nonSeasonalOrder?: ArimaOrder | undefined;
-  /** If true, step_changes is a part of time series decomposition result. */
-  hasStepChanges?: boolean | undefined;
-  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
-  seasonalPeriods?: ArimaModelInfoSeasonalPeriodsItemEnumList | undefined;
-  /** The time_series_id value for this time series. It will be one of the unique values from the time_series_id_column specified during ARIMA model training. Only present when time_series_id_column training option was used. */
-  timeSeriesId?: string | undefined;
-  /** Whether Arima model fitted with drift or not. It is always false when d is not 1. */
-  hasDrift?: boolean | undefined;
-  /** Arima fitting metrics. */
-  arimaFittingMetrics?: ArimaFittingMetrics | undefined;
-  /** Arima coefficients. */
-  arimaCoefficients?: ArimaCoefficients | undefined;
-}
-export type ArimaModelInfoList = Array<ArimaModelInfo>;
-export type ArimaResultSeasonalPeriodsItemEnum =
-  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
-  | "NO_SEASONALITY"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "YEARLY"
-  | "HOURLY";
-export type ArimaResultSeasonalPeriodsItemEnumList = Array<
-  ArimaResultSeasonalPeriodsItemEnum | (string & {})
->;
-/** (Auto-)arima fitting result. Wrap everything in ArimaResult for easier refactoring if we want to use model-specific iteration results. */
-export interface ArimaResult {
-  /** This message is repeated because there are multiple arima models fitted in auto-arima. For non-auto-arima model, its size is one. */
-  arimaModelInfo?: ArimaModelInfoList | undefined;
-  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
-  seasonalPeriods?: ArimaResultSeasonalPeriodsItemEnumList | undefined;
-}
-/** Principal component infos, used only for eigen decomposition based models, e.g., PCA. Ordered by explained_variance in the descending order. */
-export interface PrincipalComponentInfo {
-  /** Explained variance by this principal component, which is simply the eigenvalue. */
-  explainedVariance?: number | undefined;
-  /** Id of the principal component. */
-  principalComponentId?: string | undefined;
-  /** Explained_variance over the total explained variance. */
-  explainedVarianceRatio?: number | undefined;
-  /** The explained_variance is pre-ordered in the descending order to compute the cumulative explained variance ratio. */
-  cumulativeExplainedVarianceRatio?: number | undefined;
-}
-export type PrincipalComponentInfoList = Array<PrincipalComponentInfo>;
-/** Information about a single cluster for clustering model. */
-export interface ClusterInfo {
-  /** Centroid id. */
-  centroidId?: string | undefined;
-  /** Cluster size, the total number of points assigned to the cluster. */
-  clusterSize?: string | undefined;
-  /** Cluster radius, the average distance from centroid to each point assigned to the cluster. */
-  clusterRadius?: number | undefined;
-}
-export type ClusterInfoList = Array<ClusterInfo>;
-/** Information about a single iteration of the training run. */
-export interface IterationResult {
-  /** Arima result. */
-  arimaResult?: ArimaResult | undefined;
-  /** The information of the principal components. */
-  principalComponentInfos?: PrincipalComponentInfoList | undefined;
-  /** Index of the iteration, 0 based. */
-  index?: number | undefined;
-  /** Loss computed on the eval data at the end of iteration. */
-  evalLoss?: number | undefined;
-  /** Time taken to run the iteration in milliseconds. */
-  durationMs?: string | undefined;
-  /** Loss computed on the training data at the end of iteration. */
-  trainingLoss?: number | undefined;
-  /** Learn rate used for this iteration. */
-  learnRate?: number | undefined;
-  /** Information about top clusters for clustering models. */
-  clusterInfos?: ClusterInfoList | undefined;
-}
-export type IterationResultList = Array<IterationResult>;
-/** Represents the count of a single category within the cluster. */
-export interface CategoryCount {
-  /** The name of category. */
-  category?: string | undefined;
-  /** The count of training samples matching the category within the cluster. */
-  count?: string | undefined;
-}
-export type CategoryCountList = Array<CategoryCount>;
-/** Representative value of a categorical feature. */
-export interface CategoricalValue {
-  /** Counts of all categories for the categorical feature. If there are more than ten categories, we return top ten (by count) and return one more CategoryCount with category "_OTHER_" and count as aggregate counts of remaining categories. */
-  categoryCounts?: CategoryCountList | undefined;
-}
-/** Representative value of a single feature within the cluster. */
-export interface FeatureValue {
-  /** The numerical feature value. This is the centroid value for this feature. */
-  numericalValue?: number | undefined;
-  /** The feature column name. */
-  featureColumn?: string | undefined;
-  /** The categorical feature value. */
-  categoricalValue?: CategoricalValue | undefined;
-}
-export type FeatureValueList = Array<FeatureValue>;
-/** Message containing the information about one cluster. */
-export interface Cluster {
-  /** Values of highly variant features for this cluster. */
-  featureValues?: FeatureValueList | undefined;
-  /** Centroid id. */
-  centroidId?: string | undefined;
-  /** Count of training data rows that were assigned to this cluster. */
-  count?: string | undefined;
-}
-export type ClusterList = Array<Cluster>;
-/** Evaluation metrics for clustering models. */
-export interface ClusteringMetrics {
-  /** Mean of squared distances between each sample to its cluster centroid. */
-  meanSquaredDistance?: number | undefined;
-  /** Davies-Bouldin index. */
-  daviesBouldinIndex?: number | undefined;
-  /** Information for all clusters. */
-  clusters?: ClusterList | undefined;
-}
-/** Model evaluation metrics for dimensionality reduction models. */
-export interface DimensionalityReductionMetrics {
-  /** Total percentage of variance explained by the selected principal components. */
-  totalExplainedVarianceRatio?: number | undefined;
-}
-export type ArimaFittingMetricsList = Array<ArimaFittingMetrics>;
-export type ArimaForecastingMetricsSeasonalPeriodsItemEnum =
-  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
-  | "NO_SEASONALITY"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "YEARLY"
-  | "HOURLY";
-export type ArimaForecastingMetricsSeasonalPeriodsItemEnumList = Array<
-  ArimaForecastingMetricsSeasonalPeriodsItemEnum | (string & {})
->;
-export type ArimaOrderList = Array<ArimaOrder>;
-export type ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnum =
-  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
-  | "NO_SEASONALITY"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "YEARLY"
-  | "HOURLY";
-export type ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnumList = Array<
-  ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnum | (string & {})
->;
-/** Model evaluation metrics for a single ARIMA forecasting model. */
-export interface ArimaSingleModelForecastingMetrics {
-  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
-  seasonalPeriods?: ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnumList | undefined;
-  /** The tuple of time_series_ids identifying this time series. It will be one of the unique tuples of values present in the time_series_id_columns specified during ARIMA model training. Only present when time_series_id_columns training option was used and the order of values here are same as the order of time_series_id_columns. */
-  timeSeriesIds?: StringList | undefined;
-  /** The time_series_id value for this time series. It will be one of the unique values from the time_series_id_column specified during ARIMA model training. Only present when time_series_id_column training option was used. */
-  timeSeriesId?: string | undefined;
-  /** Non-seasonal order. */
-  nonSeasonalOrder?: ArimaOrder | undefined;
-  /** Arima fitting metrics. */
-  arimaFittingMetrics?: ArimaFittingMetrics | undefined;
-  /** If true, holiday_effect is a part of time series decomposition result. */
-  hasHolidayEffect?: boolean | undefined;
-  /** If true, spikes_and_dips is a part of time series decomposition result. */
-  hasSpikesAndDips?: boolean | undefined;
-  /** Is arima model fitted with drift or not. It is always false when d is not 1. */
-  hasDrift?: boolean | undefined;
-  /** If true, step_changes is a part of time series decomposition result. */
-  hasStepChanges?: boolean | undefined;
-}
-export type ArimaSingleModelForecastingMetricsList = Array<ArimaSingleModelForecastingMetrics>;
-export type BooleanList = Array<boolean>;
-/** Model evaluation metrics for ARIMA forecasting models. */
-export interface ArimaForecastingMetrics {
-  /** Arima model fitting metrics. */
-  arimaFittingMetrics?: ArimaFittingMetricsList | undefined;
-  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
-  seasonalPeriods?: ArimaForecastingMetricsSeasonalPeriodsItemEnumList | undefined;
-  /** Id to differentiate different time series for the large-scale case. */
-  timeSeriesId?: StringList | undefined;
-  /** Non-seasonal order. */
-  nonSeasonalOrder?: ArimaOrderList | undefined;
-  /** Repeated as there can be many metric sets (one for each model) in auto-arima and the large-scale case. */
-  arimaSingleModelForecastingMetrics?: ArimaSingleModelForecastingMetricsList | undefined;
-  /** Whether Arima model fitted with drift or not. It is always false when d is not 1. */
-  hasDrift?: BooleanList | undefined;
-}
-/** A single entry in the confusion matrix. */
-export interface Entry {
-  /** The predicted label. For confidence_threshold > 0, we will also add an entry indicating the number of items under the confidence threshold. */
-  predictedLabel?: string | undefined;
-  /** Number of items being predicted as this label. */
-  itemCount?: string | undefined;
-}
-export type EntryList = Array<Entry>;
-/** A single row in the confusion matrix. */
-export interface Row {
-  /** The original label of this row. */
-  actualLabel?: string | undefined;
-  /** Info describing predicted label distribution. */
-  entries?: EntryList | undefined;
-}
-export type RowList = Array<Row>;
-/** Confusion matrix for multi-class classification models. */
-export interface ConfusionMatrix {
-  /** One row per actual label. */
-  rows?: RowList | undefined;
-  /** Confidence threshold used when computing the entries of the confusion matrix. */
-  confidenceThreshold?: number | undefined;
-}
-export type ConfusionMatrixList = Array<ConfusionMatrix>;
-/** Aggregate metrics for classification/classifier models. For multi-class models, the metrics are either macro-averaged or micro-averaged. When macro-averaged, the metrics are calculated for each label and then an unweighted average is taken of those values. When micro-averaged, the metric is calculated globally by counting the total number of correctly predicted rows. */
-export interface AggregateClassificationMetrics {
-  /** Threshold at which the metrics are computed. For binary classification models this is the positive class threshold. For multi-class classification models this is the confidence threshold. */
-  threshold?: number | undefined;
-  /** Recall is the fraction of actual positive labels that were given a positive prediction. For multiclass this is a macro-averaged metric. */
-  recall?: number | undefined;
-  /** Accuracy is the fraction of predictions given the correct label. For multiclass this is a micro-averaged metric. */
-  accuracy?: number | undefined;
-  /** Area Under a ROC Curve. For multiclass this is a macro-averaged metric. */
-  rocAuc?: number | undefined;
-  /** Precision is the fraction of actual positive predictions that had positive actual labels. For multiclass this is a macro-averaged metric treating each class as a binary classifier. */
-  precision?: number | undefined;
-  /** Logarithmic Loss. For multiclass this is a macro-averaged metric. */
-  logLoss?: number | undefined;
-  /** The F1 score is an average of recall and precision. For multiclass this is a macro-averaged metric. */
-  f1Score?: number | undefined;
-}
-/** Evaluation metrics for multi-class classification/classifier models. */
-export interface MultiClassClassificationMetrics {
-  /** Confusion matrix at different thresholds. */
-  confusionMatrixList?: ConfusionMatrixList | undefined;
-  /** Aggregate classification metrics. */
-  aggregateClassificationMetrics?: AggregateClassificationMetrics | undefined;
-}
-/** Evaluation metrics used by weighted-ALS models specified by feedback_type=implicit. */
-export interface RankingMetrics {
-  /** A metric to determine the goodness of a ranking calculated from the predicted confidence by comparing it to an ideal rank measured by the original ratings. */
-  normalizedDiscountedCumulativeGain?: number | undefined;
-  /** Similar to the mean squared error computed in regression and explicit recommendation models except instead of computing the rating directly, the output from evaluate is computed against a preference which is 1 or 0 depending on if the rating exists or not. */
-  meanSquaredError?: number | undefined;
-  /** Determines the goodness of a ranking by computing the percentile rank from the predicted confidence and dividing it by the original rank. */
-  averageRank?: number | undefined;
-  /** Calculates a precision per user for all the items by ranking them and then averages all the precisions across all the users. */
-  meanAveragePrecision?: number | undefined;
-}
-/** Evaluation metrics for regression and explicit feedback type matrix factorization models. */
-export interface RegressionMetrics {
-  /** Mean squared error. */
-  meanSquaredError?: number | undefined;
-  /** Mean squared log error. */
-  meanSquaredLogError?: number | undefined;
-  /** Mean absolute error. */
-  meanAbsoluteError?: number | undefined;
-  /** Median absolute error. */
-  medianAbsoluteError?: number | undefined;
-  /** R^2 score. This corresponds to r2_score in ML.EVALUATE. */
-  rSquared?: number | undefined;
-}
-/** Confusion matrix for binary classification models. */
-export interface BinaryConfusionMatrix {
-  /** Threshold value used when computing each of the following metric. */
-  positiveClassThreshold?: number | undefined;
-  /** Number of false samples predicted as false. */
-  falseNegatives?: string | undefined;
-  /** The fraction of actual positive labels that were given a positive prediction. */
-  recall?: number | undefined;
-  /** The equally weighted average of recall and precision. */
-  f1Score?: number | undefined;
-  /** Number of false samples predicted as true. */
-  falsePositives?: string | undefined;
-  /** The fraction of predictions given the correct label. */
-  accuracy?: number | undefined;
-  /** Number of true samples predicted as true. */
-  truePositives?: string | undefined;
-  /** The fraction of actual positive predictions that had positive actual labels. */
-  precision?: number | undefined;
-  /** Number of true samples predicted as false. */
-  trueNegatives?: string | undefined;
-}
-export type BinaryConfusionMatrixList = Array<BinaryConfusionMatrix>;
-/** Evaluation metrics for binary classification/classifier models. */
-export interface BinaryClassificationMetrics {
-  /** Binary confusion matrix at multiple thresholds. */
-  binaryConfusionMatrixList?: BinaryConfusionMatrixList | undefined;
-  /** Aggregate classification metrics. */
-  aggregateClassificationMetrics?: AggregateClassificationMetrics | undefined;
-  /** Label representing the negative class. */
-  negativeLabel?: string | undefined;
-  /** Label representing the positive class. */
-  positiveLabel?: string | undefined;
-}
-/** Evaluation metrics of a model. These are either computed on all training data or just the eval data based on whether eval data was used during training. These are not present for imported models. */
-export interface EvaluationMetrics {
-  /** Populated for clustering models. */
-  clusteringMetrics?: ClusteringMetrics | undefined;
-  /** Evaluation metrics when the model is a dimensionality reduction model, which currently includes PCA. */
-  dimensionalityReductionMetrics?: DimensionalityReductionMetrics | undefined;
-  /** Populated for ARIMA models. */
-  arimaForecastingMetrics?: ArimaForecastingMetrics | undefined;
-  /** Populated for multi-class classification/classifier models. */
-  multiClassClassificationMetrics?: MultiClassClassificationMetrics | undefined;
-  /** Populated for implicit feedback type matrix factorization models. */
-  rankingMetrics?: RankingMetrics | undefined;
-  /** Populated for regression models and explicit feedback type matrix factorization models. */
-  regressionMetrics?: RegressionMetrics | undefined;
-  /** Populated for binary classification/classifier models. */
-  binaryClassificationMetrics?: BinaryClassificationMetrics | undefined;
-}
-export type HparamTuningTrialStatusEnum =
-  | "TRIAL_STATUS_UNSPECIFIED"
-  | "NOT_STARTED"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "INFEASIBLE"
-  | "STOPPED_EARLY";
-export type TrainingOptionsDataFrequencyEnum =
-  | "DATA_FREQUENCY_UNSPECIFIED"
-  | "AUTO_FREQUENCY"
-  | "YEARLY"
-  | "QUARTERLY"
-  | "MONTHLY"
-  | "WEEKLY"
-  | "DAILY"
-  | "HOURLY"
-  | "PER_MINUTE";
-export type TrainingOptionsHolidayRegionEnum =
-  | "HOLIDAY_REGION_UNSPECIFIED"
-  | "GLOBAL"
-  | "NA"
-  | "JAPAC"
-  | "EMEA"
-  | "LAC"
-  | "AE"
-  | "AR"
-  | "AT"
-  | "AU"
-  | "BE"
-  | "BR"
-  | "CA"
-  | "CH"
-  | "CL"
-  | "CN"
-  | "CO"
-  | "CS"
-  | "CZ"
-  | "DE"
-  | "DK"
-  | "DZ"
-  | "EC"
-  | "EE"
-  | "EG"
-  | "ES"
-  | "FI"
-  | "FR"
-  | "GB"
-  | "GR"
-  | "HK"
-  | "HU"
-  | "ID"
-  | "IE"
-  | "IL"
-  | "IN"
-  | "IR"
-  | "IT"
-  | "JP"
-  | "KR"
-  | "LV"
-  | "MA"
-  | "MX"
-  | "MY"
-  | "NG"
-  | "NL"
-  | "NO"
-  | "NZ"
-  | "PE"
-  | "PH"
-  | "PK"
-  | "PL"
-  | "PT"
-  | "RO"
-  | "RS"
-  | "RU"
-  | "SA"
-  | "SE"
-  | "SG"
-  | "SI"
-  | "SK"
-  | "TH"
-  | "TR"
-  | "TW"
-  | "UA"
-  | "US"
-  | "VE"
-  | "VN"
-  | "ZA";
-export type TrainingOptionsDistanceTypeEnum = "DISTANCE_TYPE_UNSPECIFIED" | "EUCLIDEAN" | "COSINE";
-export type TrainingOptionsModelRegistryEnum = "MODEL_REGISTRY_UNSPECIFIED" | "VERTEX_AI";
-export type TrainingOptionsLearnRateStrategyEnum =
-  | "LEARN_RATE_STRATEGY_UNSPECIFIED"
-  | "LINE_SEARCH"
-  | "CONSTANT";
-export type TrainingOptionsColorSpaceEnum =
-  | "COLOR_SPACE_UNSPECIFIED"
-  | "RGB"
-  | "HSV"
-  | "YIQ"
-  | "YUV"
-  | "GRAYSCALE";
-export type TrainingOptionsLossTypeEnum =
-  | "LOSS_TYPE_UNSPECIFIED"
-  | "MEAN_SQUARED_LOSS"
-  | "MEAN_LOG_LOSS";
+  | "ANY_RESERVATION"
+  | "SPECIFIC_RESERVATION";
+export type TrainingOptionsDartNormalizeTypeEnum =
+  | "DART_NORMALIZE_TYPE_UNSPECIFIED"
+  | "TREE"
+  | "FOREST";
 export type TrainingOptionsHolidayRegionsItemEnum =
   | "HOLIDAY_REGION_UNSPECIFIED"
   | "GLOBAL"
@@ -1834,36 +299,115 @@ export type TrainingOptionsHolidayRegionsItemEnum =
 export type TrainingOptionsHolidayRegionsItemEnumList = Array<
   TrainingOptionsHolidayRegionsItemEnum | (string & {})
 >;
-export type TrainingOptionsDataSplitMethodEnum =
-  | "DATA_SPLIT_METHOD_UNSPECIFIED"
-  | "RANDOM"
-  | "CUSTOM"
-  | "SEQUENTIAL"
-  | "NO_SPLIT"
-  | "AUTO_SPLIT";
-export type TrainingOptionsReservationAffinityTypeEnum =
-  | "RESERVATION_AFFINITY_TYPE_UNSPECIFIED"
-  | "NO_RESERVATION"
-  | "ANY_RESERVATION"
-  | "SPECIFIC_RESERVATION";
+export type TrainingOptionsHolidayRegionEnum =
+  | "HOLIDAY_REGION_UNSPECIFIED"
+  | "GLOBAL"
+  | "NA"
+  | "JAPAC"
+  | "EMEA"
+  | "LAC"
+  | "AE"
+  | "AR"
+  | "AT"
+  | "AU"
+  | "BE"
+  | "BR"
+  | "CA"
+  | "CH"
+  | "CL"
+  | "CN"
+  | "CO"
+  | "CS"
+  | "CZ"
+  | "DE"
+  | "DK"
+  | "DZ"
+  | "EC"
+  | "EE"
+  | "EG"
+  | "ES"
+  | "FI"
+  | "FR"
+  | "GB"
+  | "GR"
+  | "HK"
+  | "HU"
+  | "ID"
+  | "IE"
+  | "IL"
+  | "IN"
+  | "IR"
+  | "IT"
+  | "JP"
+  | "KR"
+  | "LV"
+  | "MA"
+  | "MX"
+  | "MY"
+  | "NG"
+  | "NL"
+  | "NO"
+  | "NZ"
+  | "PE"
+  | "PH"
+  | "PK"
+  | "PL"
+  | "PT"
+  | "RO"
+  | "RS"
+  | "RU"
+  | "SA"
+  | "SE"
+  | "SG"
+  | "SI"
+  | "SK"
+  | "TH"
+  | "TR"
+  | "TW"
+  | "UA"
+  | "US"
+  | "VE"
+  | "VN"
+  | "ZA";
+export type TrainingOptionsDistanceTypeEnum = "DISTANCE_TYPE_UNSPECIFIED" | "EUCLIDEAN" | "COSINE";
 export type TrainingOptionsOptimizationStrategyEnum =
   | "OPTIMIZATION_STRATEGY_UNSPECIFIED"
   | "BATCH_GRADIENT_DESCENT"
   | "NORMAL_EQUATION";
-export type TrainingOptionsPcaSolverEnum = "UNSPECIFIED" | "FULL" | "RANDOMIZED" | "AUTO";
 export type DoubleMap = { [key: string]: number | undefined };
+export type TrainingOptionsColorSpaceEnum =
+  | "COLOR_SPACE_UNSPECIFIED"
+  | "RGB"
+  | "HSV"
+  | "YIQ"
+  | "YUV"
+  | "GRAYSCALE";
+export type TrainingOptionsModelRegistryEnum = "MODEL_REGISTRY_UNSPECIFIED" | "VERTEX_AI";
 export type TrainingOptionsTreeMethodEnum =
   | "TREE_METHOD_UNSPECIFIED"
   | "AUTO"
   | "EXACT"
   | "APPROX"
   | "HIST";
-export type TrainingOptionsFeedbackTypeEnum = "FEEDBACK_TYPE_UNSPECIFIED" | "IMPLICIT" | "EXPLICIT";
-export type TrainingOptionsKmeansInitializationMethodEnum =
-  | "KMEANS_INITIALIZATION_METHOD_UNSPECIFIED"
-  | "RANDOM"
-  | "CUSTOM"
-  | "KMEANS_PLUS_PLUS";
+export type TrainingOptionsLossTypeEnum =
+  | "LOSS_TYPE_UNSPECIFIED"
+  | "MEAN_SQUARED_LOSS"
+  | "MEAN_LOG_LOSS";
+export type TrainingOptionsCategoryEncodingMethodEnum =
+  | "ENCODING_METHOD_UNSPECIFIED"
+  | "ONE_HOT_ENCODING"
+  | "LABEL_ENCODING"
+  | "DUMMY_ENCODING";
+export type TrainingOptionsDataFrequencyEnum =
+  | "DATA_FREQUENCY_UNSPECIFIED"
+  | "AUTO_FREQUENCY"
+  | "YEARLY"
+  | "QUARTERLY"
+  | "MONTHLY"
+  | "WEEKLY"
+  | "DAILY"
+  | "HOURLY"
+  | "PER_MINUTE";
 export type TrainingOptionsHparamTuningObjectivesItemEnum =
   | "HPARAM_TUNING_OBJECTIVE_UNSPECIFIED"
   | "MEAN_ABSOLUTE_ERROR"
@@ -1885,246 +429,500 @@ export type TrainingOptionsHparamTuningObjectivesItemEnum =
 export type TrainingOptionsHparamTuningObjectivesItemEnumList = Array<
   TrainingOptionsHparamTuningObjectivesItemEnum | (string & {})
 >;
-export type TrainingOptionsCategoryEncodingMethodEnum =
-  | "ENCODING_METHOD_UNSPECIFIED"
-  | "ONE_HOT_ENCODING"
-  | "LABEL_ENCODING"
-  | "DUMMY_ENCODING";
-export type TrainingOptionsDartNormalizeTypeEnum =
-  | "DART_NORMALIZE_TYPE_UNSPECIFIED"
-  | "TREE"
-  | "FOREST";
-export type TrainingOptionsBoosterTypeEnum = "BOOSTER_TYPE_UNSPECIFIED" | "GBTREE" | "DART";
+/** Arima order, can be used for both non-seasonal and seasonal parts. */
+export interface ArimaOrder {
+  /** Order of the autoregressive part. */
+  p?: string | undefined;
+  /** Order of the differencing part. */
+  d?: string | undefined;
+  /** Order of the moving-average part. */
+  q?: string | undefined;
+}
+export type TrainingOptionsLearnRateStrategyEnum =
+  | "LEARN_RATE_STRATEGY_UNSPECIFIED"
+  | "LINE_SEARCH"
+  | "CONSTANT";
+export type TrainingOptionsFeedbackTypeEnum = "FEEDBACK_TYPE_UNSPECIFIED" | "IMPLICIT" | "EXPLICIT";
 /** Options used in model training. */
 export interface TrainingOptions {
-  /** The data frequency of a time series. */
-  dataFrequency?: TrainingOptionsDataFrequencyEnum | (string & {}) | undefined;
-  /** The geographical region based on which the holidays are considered in time series modeling. If a valid value is specified, then holiday effects modeling is enabled. */
-  holidayRegion?: TrainingOptionsHolidayRegionEnum | (string & {}) | undefined;
-  /** Subsample ratio of columns for each level for boosted tree models. */
-  colsampleBylevel?: number | undefined;
-  /** A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are the AR order, the degree of differencing, and the MA order. */
-  nonSeasonalOrder?: ArimaOrder | undefined;
-  /** Distance type for clustering models. */
-  distanceType?: TrainingOptionsDistanceTypeEnum | (string & {}) | undefined;
-  /** Minimum sum of instance weight needed in a child for boosted tree models. */
-  minTreeChildWeight?: string | undefined;
-  /** Whether or not p-value test should be computed for this model. Only available for linear and logistic regression models. */
-  calculatePValues?: boolean | undefined;
-  /** Dropout probability for dnn models. */
-  dropout?: number | undefined;
-  /** The model registry. */
-  modelRegistry?: TrainingOptionsModelRegistryEnum | (string & {}) | undefined;
-  /** Budget in hours for AutoML training. */
-  budgetHours?: number | undefined;
   /** The min value of the sum of non-seasonal p and q. */
   autoArimaMinOrder?: string | undefined;
-  /** Hyperparameter for matrix factoration when implicit feedback type is specified. */
-  walsAlpha?: number | undefined;
-  /** Google Cloud Storage URI from which the model was imported. Only applicable for imported models. */
-  modelUri?: string | undefined;
-  /** The minimum ratio of cumulative explained variance that needs to be given by the PCA model. */
-  pcaExplainedVarianceRatio?: number | undefined;
-  /** L1 regularization coefficient to activations. */
-  l1RegActivation?: number | undefined;
-  /** Optimizer used for training the neural nets. */
-  optimizer?: string | undefined;
-  /** The strategy to determine learn rate for the current iteration. */
-  learnRateStrategy?: TrainingOptionsLearnRateStrategyEnum | (string & {}) | undefined;
-  /** Corresponds to the label values of a reservation resource used by Vertex AI. This must be the full resource name of the reservation or reservation block. */
-  reservationAffinityValues?: StringList | undefined;
-  /** If true, detect step changes and make data adjustment in the input time series. */
-  adjustStepChanges?: boolean | undefined;
-  /** The column to split data with. This column won't be used as a feature. 1. When data_split_method is CUSTOM, the corresponding column should be boolean. The rows with true value tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the first DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are used as training data, and the rest are eval data. It respects the order in Orderable data types: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#data_type_properties */
-  dataSplitColumn?: string | undefined;
-  /** Name of the column used to determine the rows corresponding to control and test. Applies to contribution analysis models. */
-  isTestColumn?: string | undefined;
-  /** The contribution metric. Applies to contribution analysis models. Allowed formats supported are for summable and summable ratio contribution metrics. These include expressions such as `SUM(x)` or `SUM(x)/SUM(y)`, where x and y are column names from the base table. */
-  contributionMetric?: string | undefined;
-  /** When early_stop is true, stops training when accuracy improvement is less than 'min_relative_progress'. Used only for iterative training algorithms. */
-  minRelativeProgress?: number | undefined;
-  /** Whether to use approximate feature contribution method in XGBoost model explanation for global explain. */
-  approxGlobalFeatureContrib?: boolean | undefined;
-  /** Specifies the initial learning rate for the line search learn rate strategy. */
-  initialLearnRate?: number | undefined;
-  /** The fraction of the interpolated length of the time series that's used to model the time series trend component. All of the time points of the time series are used to model the non-trend component. This training option accelerates modeling training without sacrificing much forecasting accuracy. You can use this option with `minTimeSeriesLength` but not with `maxTimeSeriesLength`. */
-  timeSeriesLengthFraction?: number | undefined;
-  /** Enums for color space, used for processing images in Object Table. See more details at https://www.tensorflow.org/io/tutorials/colorspace. */
-  colorSpace?: TrainingOptionsColorSpaceEnum | (string & {}) | undefined;
-  /** User-selected XGBoost versions for training of XGBoost models. */
-  xgboostVersion?: string | undefined;
-  /** Number of principal components to keep in the PCA model. Must be <= the number of features. */
-  numPrincipalComponents?: string | undefined;
-  /** The maximum number of machine replicas that will be deployed on an endpoint. The default value is equal to min_replica_count. */
-  maxReplicaCount?: string | undefined;
-  /** The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5 hours. */
-  endpointIdleTtl?: string | undefined;
-  /** Name of the instance weight column for training data. This column isn't be used as a feature. */
-  instanceWeightColumn?: string | undefined;
-  /** Item column specified for matrix factorization models. */
-  itemColumn?: string | undefined;
-  /** If true, scale the feature values by dividing the feature standard deviation. Currently only apply to PCA. */
-  scaleFeatures?: boolean | undefined;
-  /** The forecast limit upper bound that was used during ARIMA model training with limits. */
-  forecastLimitUpperBound?: number | undefined;
-  /** Number of paths for the sampled Shapley explain method. */
-  sampledShapleyNumPaths?: string | undefined;
-  /** If true, clean spikes and dips in the input time series. */
-  cleanSpikesAndDips?: boolean | undefined;
-  /** The time series id columns that were used during ARIMA model training. */
-  timeSeriesIdColumns?: StringList | undefined;
-  /** Whether to train a model from the last checkpoint. */
-  warmStart?: boolean | undefined;
-  /** L1 regularization coefficient. */
-  l1Regularization?: number | undefined;
-  /** Number of parallel trees constructed during each iteration for boosted tree models. */
-  numParallelTree?: string | undefined;
-  /** Maximum number of trials to run in parallel. */
-  maxParallelTrials?: string | undefined;
-  /** Batch size for dnn models. */
-  batchSize?: string | undefined;
-  /** Type of loss function used during training run. */
-  lossType?: TrainingOptionsLossTypeEnum | (string & {}) | undefined;
-  /** The column used to provide the initial centroids for kmeans algorithm when kmeans_initialization_method is CUSTOM. */
-  kmeansInitializationColumn?: string | undefined;
-  /** If true, enable global explanation during training. */
-  enableGlobalExplain?: boolean | undefined;
-  /** The maximum number of time points in a time series that can be used in modeling the trend component of the time series. Don't use this option with the `timeSeriesLengthFraction` or `minTimeSeriesLength` options. */
-  maxTimeSeriesLength?: string | undefined;
-  /** A list of geographical regions that are used for time series modeling. */
-  holidayRegions?: TrainingOptionsHolidayRegionsItemEnumList | undefined;
-  /** Subsample ratio of columns when constructing each tree for boosted tree models. */
-  colsampleBytree?: number | undefined;
-  /** The type of the machine used to deploy and serve the model. */
-  machineType?: string | undefined;
-  /** If true, perform decompose time series and save the results. */
-  decomposeTimeSeries?: boolean | undefined;
-  /** The data split type for training and evaluation, e.g. RANDOM. */
-  dataSplitMethod?: TrainingOptionsDataSplitMethodEnum | (string & {}) | undefined;
-  /** Specifies the reservation affinity type used to configure a Vertex AI resource. The default value is `NO_RESERVATION`. */
-  reservationAffinityType?: TrainingOptionsReservationAffinityTypeEnum | (string & {}) | undefined;
-  /** Name of input label columns in training data. */
-  inputLabelColumns?: StringList | undefined;
-  /** User column specified for matrix factorization models. */
-  userColumn?: string | undefined;
-  /** The max value of the sum of non-seasonal p and q. */
-  autoArimaMaxOrder?: string | undefined;
-  /** Minimum split loss for boosted tree models. */
-  minSplitLoss?: number | undefined;
-  /** Whether the model should include intercept during model training. */
-  fitIntercept?: boolean | undefined;
-  /** Smoothing window size for the trend component. When a positive value is specified, a center moving average smoothing is applied on the history trend. When the smoothing window is out of the boundary at the beginning or the end of the trend, the first element or the last element is padded to fill the smoothing window before the average is applied. */
-  trendSmoothingWindowSize?: string | undefined;
-  /** Optimization strategy for training linear regression models. */
-  optimizationStrategy?: TrainingOptionsOptimizationStrategyEnum | (string & {}) | undefined;
-  /** Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree models. */
-  subsample?: number | undefined;
-  /** Learning rate in training. Used only for iterative training algorithms. */
-  learnRate?: number | undefined;
-  /** Hidden units for dnn models. */
-  hiddenUnits?: StringList | undefined;
-  /** The maximum number of iterations in training. Used only for iterative training algorithms. */
-  maxIterations?: string | undefined;
-  /** Number of clusters for clustering models. */
-  numClusters?: string | undefined;
-  /** Subsample ratio of columns for each node(split) for boosted tree models. */
-  colsampleBynode?: number | undefined;
-  /** Column to be designated as time series timestamp for ARIMA model. */
-  timeSeriesTimestampColumn?: string | undefined;
-  /** Whether to stop early when the loss doesn't improve significantly any more (compared to min_relative_progress). Used only for iterative training algorithms. */
-  earlyStop?: boolean | undefined;
-  /** Activation function of the neural nets. */
-  activationFn?: string | undefined;
-  /** Optional. Names of the columns to slice on. Applies to contribution analysis models. */
-  dimensionIdColumns?: StringList | undefined;
-  /** The time series id column that was used during ARIMA model training. */
-  timeSeriesIdColumn?: string | undefined;
-  /** The forecast limit lower bound that was used during ARIMA model training with limits. To see more details of the algorithm: https://otexts.com/fpp2/limits.html */
-  forecastLimitLowerBound?: number | undefined;
-  /** Column to be designated as time series data for ARIMA model. */
-  timeSeriesDataColumn?: string | undefined;
-  /** Num factors specified for matrix factorization models. */
-  numFactors?: string | undefined;
   /** The solver for PCA. */
   pcaSolver?: TrainingOptionsPcaSolverEnum | (string & {}) | undefined;
-  /** Number of integral steps for the integrated gradients explain method. */
-  integratedGradientsNumSteps?: string | undefined;
-  /** Whether to calculate class weights automatically based on the popularity of each label. */
-  autoClassWeights?: boolean | undefined;
-  /** Maximum depth of a tree for boosted tree models. */
-  maxTreeDepth?: string | undefined;
-  /** Weights associated with each label class, for rebalancing the training data. Only applicable for classification models. */
-  labelClassWeights?: DoubleMap | undefined;
-  /** Tree construction algorithm for boosted tree models. */
-  treeMethod?: TrainingOptionsTreeMethodEnum | (string & {}) | undefined;
-  /** The number of periods ahead that need to be forecasted. */
-  horizon?: string | undefined;
-  /** Include drift when fitting an ARIMA model. */
-  includeDrift?: boolean | undefined;
-  /** The name of a Vertex model garden publisher model. Format is `publishers/{publisher}/models/{model}@{optional_version_id}`. */
-  modelGardenModelName?: string | undefined;
-  /** Feedback type that specifies which algorithm to run for matrix factorization. */
-  feedbackType?: TrainingOptionsFeedbackTypeEnum | (string & {}) | undefined;
+  /** Number of paths for the sampled Shapley explain method. */
+  sampledShapleyNumPaths?: string | undefined;
   /** The minimum number of machine replicas that will be always deployed on an endpoint. This value must be greater than or equal to 1. The default value is 1. */
   minReplicaCount?: string | undefined;
-  /** The id of a Hugging Face model. For example, `google/gemma-2-2b-it`. */
-  huggingFaceModelId?: string | undefined;
+  /** Name of the instance weight column for training data. This column isn't be used as a feature. */
+  instanceWeightColumn?: string | undefined;
+  /** Specifies the initial learning rate for the line search learn rate strategy. */
+  initialLearnRate?: number | undefined;
+  /** Dropout probability for dnn models. */
+  dropout?: number | undefined;
+  /** Corresponds to the label values of a reservation resource used by Vertex AI. This must be the full resource name of the reservation or reservation block. */
+  reservationAffinityValues?: StringList | undefined;
+  /** Booster type for boosted tree models. */
+  boosterType?: TrainingOptionsBoosterTypeEnum | (string & {}) | undefined;
+  /** The data split type for training and evaluation, e.g. RANDOM. */
+  dataSplitMethod?: TrainingOptionsDataSplitMethodEnum | (string & {}) | undefined;
+  /** Number of parallel trees constructed during each iteration for boosted tree models. */
+  numParallelTree?: string | undefined;
+  /** Num factors specified for matrix factorization models. */
+  numFactors?: string | undefined;
+  /** Smoothing window size for the trend component. When a positive value is specified, a center moving average smoothing is applied on the history trend. When the smoothing window is out of the boundary at the beginning or the end of the trend, the first element or the last element is padded to fill the smoothing window before the average is applied. */
+  trendSmoothingWindowSize?: string | undefined;
+  /** Based on the selected TF version, the corresponding docker image is used to train external models. */
+  tfVersion?: string | undefined;
+  /** If true, perform decompose time series and save the results. */
+  decomposeTimeSeries?: boolean | undefined;
+  /** The minimum ratio of cumulative explained variance that needs to be given by the PCA model. */
+  pcaExplainedVarianceRatio?: number | undefined;
+  /** L1 regularization coefficient. */
+  l1Regularization?: number | undefined;
+  /** L2 regularization coefficient. */
+  l2Regularization?: number | undefined;
+  /** Name of the column used to determine the rows corresponding to control and test. Applies to contribution analysis models. */
+  isTestColumn?: string | undefined;
+  /** The fraction of the interpolated length of the time series that's used to model the time series trend component. All of the time points of the time series are used to model the non-trend component. This training option accelerates modeling training without sacrificing much forecasting accuracy. You can use this option with `minTimeSeriesLength` but not with `maxTimeSeriesLength`. */
+  timeSeriesLengthFraction?: number | undefined;
   /** The method used to initialize the centroids for kmeans algorithm. */
   kmeansInitializationMethod?:
     | TrainingOptionsKmeansInitializationMethodEnum
     | (string & {})
     | undefined;
-  /** The target evaluation metrics to optimize the hyperparameters for. */
-  hparamTuningObjectives?: TrainingOptionsHparamTuningObjectivesItemEnumList | undefined;
-  /** Categorical feature encoding method. */
-  categoryEncodingMethod?: TrainingOptionsCategoryEncodingMethodEnum | (string & {}) | undefined;
-  /** The apriori support minimum. Applies to contribution analysis models. */
-  minAprioriSupport?: number | undefined;
-  /** Whether to standardize numerical features. Default to true. */
-  standardizeFeatures?: boolean | undefined;
-  /** The minimum number of time points in a time series that are used in modeling the trend component of the time series. If you use this option you must also set the `timeSeriesLengthFraction` option. This training option ensures that enough time points are available when you use `timeSeriesLengthFraction` in trend modeling. This is particularly important when forecasting multiple time series in a single query using `timeSeriesIdColumn`. If the total number of time points is less than the `minTimeSeriesLength` value, then the query uses all available time points. */
-  minTimeSeriesLength?: string | undefined;
+  /** If true, clean spikes and dips in the input time series. */
+  cleanSpikesAndDips?: boolean | undefined;
+  /** Whether to calculate class weights automatically based on the popularity of each label. */
+  autoClassWeights?: boolean | undefined;
+  /** Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree models. */
+  subsample?: number | undefined;
+  /** Whether to stop early when the loss doesn't improve significantly any more (compared to min_relative_progress). Used only for iterative training algorithms. */
+  earlyStop?: boolean | undefined;
+  /** User-selected XGBoost versions for training of XGBoost models. */
+  xgboostVersion?: string | undefined;
+  /** Specifies the reservation affinity type used to configure a Vertex AI resource. The default value is `NO_RESERVATION`. */
+  reservationAffinityType?: TrainingOptionsReservationAffinityTypeEnum | (string & {}) | undefined;
+  /** The contribution metric. Applies to contribution analysis models. Allowed formats supported are for summable and summable ratio contribution metrics. These include expressions such as `SUM(x)` or `SUM(x)/SUM(y)`, where x and y are column names from the base table. */
+  contributionMetric?: string | undefined;
   /** Type of normalization algorithm for boosted tree models using dart booster. */
   dartNormalizeType?: TrainingOptionsDartNormalizeTypeEnum | (string & {}) | undefined;
-  /** The version aliases to apply in Vertex AI model registry. Always overwrite if the version aliases exists in a existing model. */
-  vertexAiModelVersionAliases?: StringList | undefined;
-  /** Booster type for boosted tree models. */
-  boosterType?: TrainingOptionsBoosterTypeEnum | (string & {}) | undefined;
-  /** Based on the selected TF version, the corresponding docker image is used to train external models. */
-  tfVersion?: string | undefined;
-  /** The fraction of evaluation data over the whole input data. The rest of data will be used as training data. The format should be double. Accurate to two decimal places. Default value is 0.2. */
-  dataSplitEvalFraction?: number | undefined;
-  /** Whether to enable auto ARIMA or not. */
-  autoArima?: boolean | undefined;
+  /** Name of input label columns in training data. */
+  inputLabelColumns?: StringList | undefined;
+  /** A list of geographical regions that are used for time series modeling. */
+  holidayRegions?: TrainingOptionsHolidayRegionsItemEnumList | undefined;
   /** Number of trials to run this hyperparameter tuning job. */
   numTrials?: string | undefined;
-  /** L2 regularization coefficient. */
-  l2Regularization?: number | undefined;
+  /** Number of integral steps for the integrated gradients explain method. */
+  integratedGradientsNumSteps?: string | undefined;
+  /** The column to split data with. This column won't be used as a feature. 1. When data_split_method is CUSTOM, the corresponding column should be boolean. The rows with true value tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the first DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are used as training data, and the rest are eval data. It respects the order in Orderable data types: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#data_type_properties */
+  dataSplitColumn?: string | undefined;
+  /** Column to be designated as time series timestamp for ARIMA model. */
+  timeSeriesTimestampColumn?: string | undefined;
+  /** The column used to provide the initial centroids for kmeans algorithm when kmeans_initialization_method is CUSTOM. */
+  kmeansInitializationColumn?: string | undefined;
+  /** The geographical region based on which the holidays are considered in time series modeling. If a valid value is specified, then holiday effects modeling is enabled. */
+  holidayRegion?: TrainingOptionsHolidayRegionEnum | (string & {}) | undefined;
+  /** Budget in hours for AutoML training. */
+  budgetHours?: number | undefined;
+  /** The id of a Hugging Face model. For example, `google/gemma-2-2b-it`. */
+  huggingFaceModelId?: string | undefined;
+  /** Distance type for clustering models. */
+  distanceType?: TrainingOptionsDistanceTypeEnum | (string & {}) | undefined;
+  /** Batch size for dnn models. */
+  batchSize?: string | undefined;
+  /** The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5 hours. */
+  endpointIdleTtl?: string | undefined;
+  /** Subsample ratio of columns for each node(split) for boosted tree models. */
+  colsampleBynode?: number | undefined;
+  /** If true, scale the feature values by dividing the feature standard deviation. Currently only apply to PCA. */
+  scaleFeatures?: boolean | undefined;
+  /** Whether to standardize numerical features. Default to true. */
+  standardizeFeatures?: boolean | undefined;
+  /** The apriori support minimum. Applies to contribution analysis models. */
+  minAprioriSupport?: number | undefined;
+  /** The maximum number of time points in a time series that can be used in modeling the trend component of the time series. Don't use this option with the `timeSeriesLengthFraction` or `minTimeSeriesLength` options. */
+  maxTimeSeriesLength?: string | undefined;
+  /** Activation function of the neural nets. */
+  activationFn?: string | undefined;
+  /** Maximum depth of a tree for boosted tree models. */
+  maxTreeDepth?: string | undefined;
+  /** L1 regularization coefficient to activations. */
+  l1RegActivation?: number | undefined;
+  /** Number of principal components to keep in the PCA model. Must be <= the number of features. */
+  numPrincipalComponents?: string | undefined;
+  /** Optimization strategy for training linear regression models. */
+  optimizationStrategy?: TrainingOptionsOptimizationStrategyEnum | (string & {}) | undefined;
+  /** Optimizer used for training the neural nets. */
+  optimizer?: string | undefined;
+  /** Include drift when fitting an ARIMA model. */
+  includeDrift?: boolean | undefined;
+  /** The time series id column that was used during ARIMA model training. */
+  timeSeriesIdColumn?: string | undefined;
+  /** The type of the machine used to deploy and serve the model. */
+  machineType?: string | undefined;
+  /** Whether to use approximate feature contribution method in XGBoost model explanation for global explain. */
+  approxGlobalFeatureContrib?: boolean | undefined;
+  /** Whether the model should include intercept during model training. */
+  fitIntercept?: boolean | undefined;
+  /** The maximum number of machine replicas that will be deployed on an endpoint. The default value is equal to min_replica_count. */
+  maxReplicaCount?: string | undefined;
+  /** If true, enable global explanation during training. */
+  enableGlobalExplain?: boolean | undefined;
+  /** Weights associated with each label class, for rebalancing the training data. Only applicable for classification models. */
+  labelClassWeights?: DoubleMap | undefined;
+  /** Enums for color space, used for processing images in Object Table. See more details at https://www.tensorflow.org/io/tutorials/colorspace. */
+  colorSpace?: TrainingOptionsColorSpaceEnum | (string & {}) | undefined;
+  /** The forecast limit upper bound that was used during ARIMA model training with limits. */
+  forecastLimitUpperBound?: number | undefined;
+  /** Whether or not p-value test should be computed for this model. Only available for linear and logistic regression models. */
+  calculatePValues?: boolean | undefined;
+  /** Subsample ratio of columns for each level for boosted tree models. */
+  colsampleBylevel?: number | undefined;
+  /** Whether to enable auto ARIMA or not. */
+  autoArima?: boolean | undefined;
+  /** Number of clusters for clustering models. */
+  numClusters?: string | undefined;
+  /** The maximum number of iterations in training. Used only for iterative training algorithms. */
+  maxIterations?: string | undefined;
+  /** The name of a Vertex model garden publisher model. Format is `publishers/{publisher}/models/{model}@{optional_version_id}`. */
+  modelGardenModelName?: string | undefined;
+  /** Maximum number of trials to run in parallel. */
+  maxParallelTrials?: string | undefined;
+  /** Google Cloud Storage URI from which the model was imported. Only applicable for imported models. */
+  modelUri?: string | undefined;
+  /** The model registry. */
+  modelRegistry?: TrainingOptionsModelRegistryEnum | (string & {}) | undefined;
+  /** Tree construction algorithm for boosted tree models. */
+  treeMethod?: TrainingOptionsTreeMethodEnum | (string & {}) | undefined;
+  /** Optional. Names of the columns to slice on. Applies to contribution analysis models. */
+  dimensionIdColumns?: StringList | undefined;
+  /** The number of periods ahead that need to be forecasted. */
+  horizon?: string | undefined;
+  /** When early_stop is true, stops training when accuracy improvement is less than 'min_relative_progress'. Used only for iterative training algorithms. */
+  minRelativeProgress?: number | undefined;
+  /** Type of loss function used during training run. */
+  lossType?: TrainingOptionsLossTypeEnum | (string & {}) | undefined;
+  /** Column to be designated as time series data for ARIMA model. */
+  timeSeriesDataColumn?: string | undefined;
+  /** The max value of the sum of non-seasonal p and q. */
+  autoArimaMaxOrder?: string | undefined;
+  /** Whether to train a model from the last checkpoint. */
+  warmStart?: boolean | undefined;
+  /** Categorical feature encoding method. */
+  categoryEncodingMethod?: TrainingOptionsCategoryEncodingMethodEnum | (string & {}) | undefined;
+  /** Hyperparameter for matrix factoration when implicit feedback type is specified. */
+  walsAlpha?: number | undefined;
+  /** Subsample ratio of columns when constructing each tree for boosted tree models. */
+  colsampleBytree?: number | undefined;
+  /** Minimum sum of instance weight needed in a child for boosted tree models. */
+  minTreeChildWeight?: string | undefined;
+  /** The minimum number of time points in a time series that are used in modeling the trend component of the time series. If you use this option you must also set the `timeSeriesLengthFraction` option. This training option ensures that enough time points are available when you use `timeSeriesLengthFraction` in trend modeling. This is particularly important when forecasting multiple time series in a single query using `timeSeriesIdColumn`. If the total number of time points is less than the `minTimeSeriesLength` value, then the query uses all available time points. */
+  minTimeSeriesLength?: string | undefined;
+  /** User column specified for matrix factorization models. */
+  userColumn?: string | undefined;
+  /** If true, detect step changes and make data adjustment in the input time series. */
+  adjustStepChanges?: boolean | undefined;
+  /** Item column specified for matrix factorization models. */
+  itemColumn?: string | undefined;
+  /** Learning rate in training. Used only for iterative training algorithms. */
+  learnRate?: number | undefined;
   /** Corresponds to the label key of a reservation resource used by Vertex AI. To target a SPECIFIC_RESERVATION by name, use `compute.googleapis.com/reservation-name` as the key and specify the name of your reservation as its value. */
   reservationAffinityKey?: string | undefined;
+  /** The time series id columns that were used during ARIMA model training. */
+  timeSeriesIdColumns?: StringList | undefined;
+  /** The data frequency of a time series. */
+  dataFrequency?: TrainingOptionsDataFrequencyEnum | (string & {}) | undefined;
+  /** The version aliases to apply in Vertex AI model registry. Always overwrite if the version aliases exists in a existing model. */
+  vertexAiModelVersionAliases?: StringList | undefined;
+  /** The fraction of evaluation data over the whole input data. The rest of data will be used as training data. The format should be double. Accurate to two decimal places. Default value is 0.2. */
+  dataSplitEvalFraction?: number | undefined;
+  /** The target evaluation metrics to optimize the hyperparameters for. */
+  hparamTuningObjectives?: TrainingOptionsHparamTuningObjectivesItemEnumList | undefined;
+  /** Hidden units for dnn models. */
+  hiddenUnits?: StringList | undefined;
+  /** A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are the AR order, the degree of differencing, and the MA order. */
+  nonSeasonalOrder?: ArimaOrder | undefined;
+  /** The strategy to determine learn rate for the current iteration. */
+  learnRateStrategy?: TrainingOptionsLearnRateStrategyEnum | (string & {}) | undefined;
+  /** Minimum split loss for boosted tree models. */
+  minSplitLoss?: number | undefined;
+  /** Feedback type that specifies which algorithm to run for matrix factorization. */
+  feedbackType?: TrainingOptionsFeedbackTypeEnum | (string & {}) | undefined;
+  /** The forecast limit lower bound that was used during ARIMA model training with limits. To see more details of the algorithm: https://otexts.com/fpp2/limits.html */
+  forecastLimitLowerBound?: number | undefined;
+}
+export type HparamTuningTrialStatusEnum =
+  | "TRIAL_STATUS_UNSPECIFIED"
+  | "NOT_STARTED"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "INFEASIBLE"
+  | "STOPPED_EARLY";
+/** Evaluation metrics for regression and explicit feedback type matrix factorization models. */
+export interface RegressionMetrics {
+  /** Mean squared error. */
+  meanSquaredError?: number | undefined;
+  /** Mean squared log error. */
+  meanSquaredLogError?: number | undefined;
+  /** Mean absolute error. */
+  meanAbsoluteError?: number | undefined;
+  /** R^2 score. This corresponds to r2_score in ML.EVALUATE. */
+  rSquared?: number | undefined;
+  /** Median absolute error. */
+  medianAbsoluteError?: number | undefined;
+}
+/** Represents the count of a single category within the cluster. */
+export interface CategoryCount {
+  /** The name of category. */
+  category?: string | undefined;
+  /** The count of training samples matching the category within the cluster. */
+  count?: string | undefined;
+}
+export type CategoryCountList = Array<CategoryCount>;
+/** Representative value of a categorical feature. */
+export interface CategoricalValue {
+  /** Counts of all categories for the categorical feature. If there are more than ten categories, we return top ten (by count) and return one more CategoryCount with category "_OTHER_" and count as aggregate counts of remaining categories. */
+  categoryCounts?: CategoryCountList | undefined;
+}
+/** Representative value of a single feature within the cluster. */
+export interface FeatureValue {
+  /** The categorical feature value. */
+  categoricalValue?: CategoricalValue | undefined;
+  /** The feature column name. */
+  featureColumn?: string | undefined;
+  /** The numerical feature value. This is the centroid value for this feature. */
+  numericalValue?: number | undefined;
+}
+export type FeatureValueList = Array<FeatureValue>;
+/** Message containing the information about one cluster. */
+export interface Cluster {
+  /** Values of highly variant features for this cluster. */
+  featureValues?: FeatureValueList | undefined;
+  /** Centroid id. */
+  centroidId?: string | undefined;
+  /** Count of training data rows that were assigned to this cluster. */
+  count?: string | undefined;
+}
+export type ClusterList = Array<Cluster>;
+/** Evaluation metrics for clustering models. */
+export interface ClusteringMetrics {
+  /** Information for all clusters. */
+  clusters?: ClusterList | undefined;
+  /** Mean of squared distances between each sample to its cluster centroid. */
+  meanSquaredDistance?: number | undefined;
+  /** Davies-Bouldin index. */
+  daviesBouldinIndex?: number | undefined;
+}
+/** A single entry in the confusion matrix. */
+export interface Entry {
+  /** Number of items being predicted as this label. */
+  itemCount?: string | undefined;
+  /** The predicted label. For confidence_threshold > 0, we will also add an entry indicating the number of items under the confidence threshold. */
+  predictedLabel?: string | undefined;
+}
+export type EntryList = Array<Entry>;
+/** A single row in the confusion matrix. */
+export interface Row {
+  /** The original label of this row. */
+  actualLabel?: string | undefined;
+  /** Info describing predicted label distribution. */
+  entries?: EntryList | undefined;
+}
+export type RowList = Array<Row>;
+/** Confusion matrix for multi-class classification models. */
+export interface ConfusionMatrix {
+  /** Confidence threshold used when computing the entries of the confusion matrix. */
+  confidenceThreshold?: number | undefined;
+  /** One row per actual label. */
+  rows?: RowList | undefined;
+}
+export type ConfusionMatrixList = Array<ConfusionMatrix>;
+/** Aggregate metrics for classification/classifier models. For multi-class models, the metrics are either macro-averaged or micro-averaged. When macro-averaged, the metrics are calculated for each label and then an unweighted average is taken of those values. When micro-averaged, the metric is calculated globally by counting the total number of correctly predicted rows. */
+export interface AggregateClassificationMetrics {
+  /** Area Under a ROC Curve. For multiclass this is a macro-averaged metric. */
+  rocAuc?: number | undefined;
+  /** Logarithmic Loss. For multiclass this is a macro-averaged metric. */
+  logLoss?: number | undefined;
+  /** Precision is the fraction of actual positive predictions that had positive actual labels. For multiclass this is a macro-averaged metric treating each class as a binary classifier. */
+  precision?: number | undefined;
+  /** The F1 score is an average of recall and precision. For multiclass this is a macro-averaged metric. */
+  f1Score?: number | undefined;
+  /** Accuracy is the fraction of predictions given the correct label. For multiclass this is a micro-averaged metric. */
+  accuracy?: number | undefined;
+  /** Threshold at which the metrics are computed. For binary classification models this is the positive class threshold. For multi-class classification models this is the confidence threshold. */
+  threshold?: number | undefined;
+  /** Recall is the fraction of actual positive labels that were given a positive prediction. For multiclass this is a macro-averaged metric. */
+  recall?: number | undefined;
+}
+/** Evaluation metrics for multi-class classification/classifier models. */
+export interface MultiClassClassificationMetrics {
+  /** Confusion matrix at different thresholds. */
+  confusionMatrixList?: ConfusionMatrixList | undefined;
+  /** Aggregate classification metrics. */
+  aggregateClassificationMetrics?: AggregateClassificationMetrics | undefined;
+}
+/** Confusion matrix for binary classification models. */
+export interface BinaryConfusionMatrix {
+  /** The fraction of predictions given the correct label. */
+  accuracy?: number | undefined;
+  /** Number of false samples predicted as false. */
+  falseNegatives?: string | undefined;
+  /** The fraction of actual positive labels that were given a positive prediction. */
+  recall?: number | undefined;
+  /** Number of true samples predicted as false. */
+  trueNegatives?: string | undefined;
+  /** The fraction of actual positive predictions that had positive actual labels. */
+  precision?: number | undefined;
+  /** Number of true samples predicted as true. */
+  truePositives?: string | undefined;
+  /** The equally weighted average of recall and precision. */
+  f1Score?: number | undefined;
+  /** Threshold value used when computing each of the following metric. */
+  positiveClassThreshold?: number | undefined;
+  /** Number of false samples predicted as true. */
+  falsePositives?: string | undefined;
+}
+export type BinaryConfusionMatrixList = Array<BinaryConfusionMatrix>;
+/** Evaluation metrics for binary classification/classifier models. */
+export interface BinaryClassificationMetrics {
+  /** Label representing the positive class. */
+  positiveLabel?: string | undefined;
+  /** Aggregate classification metrics. */
+  aggregateClassificationMetrics?: AggregateClassificationMetrics | undefined;
+  /** Label representing the negative class. */
+  negativeLabel?: string | undefined;
+  /** Binary confusion matrix at multiple thresholds. */
+  binaryConfusionMatrixList?: BinaryConfusionMatrixList | undefined;
+}
+/** Evaluation metrics used by weighted-ALS models specified by feedback_type=implicit. */
+export interface RankingMetrics {
+  /** Determines the goodness of a ranking by computing the percentile rank from the predicted confidence and dividing it by the original rank. */
+  averageRank?: number | undefined;
+  /** Similar to the mean squared error computed in regression and explicit recommendation models except instead of computing the rating directly, the output from evaluate is computed against a preference which is 1 or 0 depending on if the rating exists or not. */
+  meanSquaredError?: number | undefined;
+  /** Calculates a precision per user for all the items by ranking them and then averages all the precisions across all the users. */
+  meanAveragePrecision?: number | undefined;
+  /** A metric to determine the goodness of a ranking calculated from the predicted confidence by comparing it to an ideal rank measured by the original ratings. */
+  normalizedDiscountedCumulativeGain?: number | undefined;
+}
+/** Model evaluation metrics for dimensionality reduction models. */
+export interface DimensionalityReductionMetrics {
+  /** Total percentage of variance explained by the selected principal components. */
+  totalExplainedVarianceRatio?: number | undefined;
+}
+export type ArimaForecastingMetricsSeasonalPeriodsItemEnum =
+  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
+  | "NO_SEASONALITY"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "YEARLY"
+  | "HOURLY";
+export type ArimaForecastingMetricsSeasonalPeriodsItemEnumList = Array<
+  ArimaForecastingMetricsSeasonalPeriodsItemEnum | (string & {})
+>;
+export type ArimaOrderList = Array<ArimaOrder>;
+export type BooleanList = Array<boolean>;
+/** ARIMA model fitting metrics. */
+export interface ArimaFittingMetrics {
+  /** Log-likelihood. */
+  logLikelihood?: number | undefined;
+  /** AIC. */
+  aic?: number | undefined;
+  /** Variance. */
+  variance?: number | undefined;
+}
+export type ArimaFittingMetricsList = Array<ArimaFittingMetrics>;
+export type ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnum =
+  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
+  | "NO_SEASONALITY"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "YEARLY"
+  | "HOURLY";
+export type ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnumList = Array<
+  ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnum | (string & {})
+>;
+/** Model evaluation metrics for a single ARIMA forecasting model. */
+export interface ArimaSingleModelForecastingMetrics {
+  /** Arima fitting metrics. */
+  arimaFittingMetrics?: ArimaFittingMetrics | undefined;
+  /** The tuple of time_series_ids identifying this time series. It will be one of the unique tuples of values present in the time_series_id_columns specified during ARIMA model training. Only present when time_series_id_columns training option was used and the order of values here are same as the order of time_series_id_columns. */
+  timeSeriesIds?: StringList | undefined;
+  /** If true, spikes_and_dips is a part of time series decomposition result. */
+  hasSpikesAndDips?: boolean | undefined;
+  /** If true, step_changes is a part of time series decomposition result. */
+  hasStepChanges?: boolean | undefined;
+  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
+  seasonalPeriods?: ArimaSingleModelForecastingMetricsSeasonalPeriodsItemEnumList | undefined;
+  /** Non-seasonal order. */
+  nonSeasonalOrder?: ArimaOrder | undefined;
+  /** Is arima model fitted with drift or not. It is always false when d is not 1. */
+  hasDrift?: boolean | undefined;
+  /** The time_series_id value for this time series. It will be one of the unique values from the time_series_id_column specified during ARIMA model training. Only present when time_series_id_column training option was used. */
+  timeSeriesId?: string | undefined;
+  /** If true, holiday_effect is a part of time series decomposition result. */
+  hasHolidayEffect?: boolean | undefined;
+}
+export type ArimaSingleModelForecastingMetricsList = Array<ArimaSingleModelForecastingMetrics>;
+/** Model evaluation metrics for ARIMA forecasting models. */
+export interface ArimaForecastingMetrics {
+  /** Id to differentiate different time series for the large-scale case. */
+  timeSeriesId?: StringList | undefined;
+  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
+  seasonalPeriods?: ArimaForecastingMetricsSeasonalPeriodsItemEnumList | undefined;
+  /** Non-seasonal order. */
+  nonSeasonalOrder?: ArimaOrderList | undefined;
+  /** Whether Arima model fitted with drift or not. It is always false when d is not 1. */
+  hasDrift?: BooleanList | undefined;
+  /** Arima model fitting metrics. */
+  arimaFittingMetrics?: ArimaFittingMetricsList | undefined;
+  /** Repeated as there can be many metric sets (one for each model) in auto-arima and the large-scale case. */
+  arimaSingleModelForecastingMetrics?: ArimaSingleModelForecastingMetricsList | undefined;
+}
+/** Evaluation metrics of a model. These are either computed on all training data or just the eval data based on whether eval data was used during training. These are not present for imported models. */
+export interface EvaluationMetrics {
+  /** Populated for regression models and explicit feedback type matrix factorization models. */
+  regressionMetrics?: RegressionMetrics | undefined;
+  /** Populated for clustering models. */
+  clusteringMetrics?: ClusteringMetrics | undefined;
+  /** Populated for multi-class classification/classifier models. */
+  multiClassClassificationMetrics?: MultiClassClassificationMetrics | undefined;
+  /** Populated for binary classification/classifier models. */
+  binaryClassificationMetrics?: BinaryClassificationMetrics | undefined;
+  /** Populated for implicit feedback type matrix factorization models. */
+  rankingMetrics?: RankingMetrics | undefined;
+  /** Evaluation metrics when the model is a dimensionality reduction model, which currently includes PCA. */
+  dimensionalityReductionMetrics?: DimensionalityReductionMetrics | undefined;
+  /** Populated for ARIMA models. */
+  arimaForecastingMetrics?: ArimaForecastingMetrics | undefined;
 }
 /** Training info of a trial in [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models. */
 export interface HparamTuningTrial {
-  /** Evaluation metrics of this trial calculated on the test data. Empty in Job API. */
-  evaluationMetrics?: EvaluationMetrics | undefined;
-  /** Loss computed on the eval data at the end of trial. */
-  evalLoss?: number | undefined;
+  /** Starting time of the trial. */
+  startTimeMs?: string | undefined;
+  /** Ending time of the trial. */
+  endTimeMs?: string | undefined;
+  /** The hyperprameters selected for this trial. */
+  hparams?: TrainingOptions | undefined;
+  /** Loss computed on the training data at the end of trial. */
+  trainingLoss?: number | undefined;
   /** Error message for FAILED and INFEASIBLE trial. */
   errorMessage?: string | undefined;
+  /** Loss computed on the eval data at the end of trial. */
+  evalLoss?: number | undefined;
   /** The status of the trial. */
   status?: HparamTuningTrialStatusEnum | (string & {}) | undefined;
   /** Hyperparameter tuning evaluation metrics of this trial calculated on the eval data. Unlike evaluation_metrics, only the fields corresponding to the hparam_tuning_objectives are set. */
   hparamTuningEvaluationMetrics?: EvaluationMetrics | undefined;
   /** 1-based index of the trial. */
   trialId?: string | undefined;
-  /** Ending time of the trial. */
-  endTimeMs?: string | undefined;
-  /** The hyperprameters selected for this trial. */
-  hparams?: TrainingOptions | undefined;
-  /** Starting time of the trial. */
-  startTimeMs?: string | undefined;
-  /** Loss computed on the training data at the end of trial. */
-  trainingLoss?: number | undefined;
+  /** Evaluation metrics of this trial calculated on the test data. Empty in Job API. */
+  evaluationMetrics?: EvaluationMetrics | undefined;
 }
 export type HparamTuningTrialList = Array<HparamTuningTrial>;
 export type MlStatisticsModelTypeEnum =
@@ -2154,122 +952,316 @@ export type MlStatisticsModelTypeEnum =
   | "ONNX"
   | "TRANSFORM_ONLY"
   | "CONTRIBUTION_ANALYSIS";
+export type ArimaModelInfoSeasonalPeriodsItemEnum =
+  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
+  | "NO_SEASONALITY"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "YEARLY"
+  | "HOURLY";
+export type ArimaModelInfoSeasonalPeriodsItemEnumList = Array<
+  ArimaModelInfoSeasonalPeriodsItemEnum | (string & {})
+>;
+export type DoubleList = Array<number>;
+/** Arima coefficients. */
+export interface ArimaCoefficients {
+  /** Intercept coefficient, just a double not an array. */
+  interceptCoefficient?: number | undefined;
+  /** Moving-average coefficients, an array of double. */
+  movingAverageCoefficients?: DoubleList | undefined;
+  /** Auto-regressive coefficients, an array of double. */
+  autoRegressiveCoefficients?: DoubleList | undefined;
+}
+/** Arima model information. */
+export interface ArimaModelInfo {
+  /** Whether Arima model fitted with drift or not. It is always false when d is not 1. */
+  hasDrift?: boolean | undefined;
+  /** If true, holiday_effect is a part of time series decomposition result. */
+  hasHolidayEffect?: boolean | undefined;
+  /** The time_series_id value for this time series. It will be one of the unique values from the time_series_id_column specified during ARIMA model training. Only present when time_series_id_column training option was used. */
+  timeSeriesId?: string | undefined;
+  /** Non-seasonal order. */
+  nonSeasonalOrder?: ArimaOrder | undefined;
+  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
+  seasonalPeriods?: ArimaModelInfoSeasonalPeriodsItemEnumList | undefined;
+  /** If true, step_changes is a part of time series decomposition result. */
+  hasStepChanges?: boolean | undefined;
+  /** Arima coefficients. */
+  arimaCoefficients?: ArimaCoefficients | undefined;
+  /** Arima fitting metrics. */
+  arimaFittingMetrics?: ArimaFittingMetrics | undefined;
+  /** The tuple of time_series_ids identifying this time series. It will be one of the unique tuples of values present in the time_series_id_columns specified during ARIMA model training. Only present when time_series_id_columns training option was used and the order of values here are same as the order of time_series_id_columns. */
+  timeSeriesIds?: StringList | undefined;
+  /** If true, spikes_and_dips is a part of time series decomposition result. */
+  hasSpikesAndDips?: boolean | undefined;
+}
+export type ArimaModelInfoList = Array<ArimaModelInfo>;
+export type ArimaResultSeasonalPeriodsItemEnum =
+  | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
+  | "NO_SEASONALITY"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "YEARLY"
+  | "HOURLY";
+export type ArimaResultSeasonalPeriodsItemEnumList = Array<
+  ArimaResultSeasonalPeriodsItemEnum | (string & {})
+>;
+/** (Auto-)arima fitting result. Wrap everything in ArimaResult for easier refactoring if we want to use model-specific iteration results. */
+export interface ArimaResult {
+  /** This message is repeated because there are multiple arima models fitted in auto-arima. For non-auto-arima model, its size is one. */
+  arimaModelInfo?: ArimaModelInfoList | undefined;
+  /** Seasonal periods. Repeated because multiple periods are supported for one time series. */
+  seasonalPeriods?: ArimaResultSeasonalPeriodsItemEnumList | undefined;
+}
+/** Principal component infos, used only for eigen decomposition based models, e.g., PCA. Ordered by explained_variance in the descending order. */
+export interface PrincipalComponentInfo {
+  /** Explained variance by this principal component, which is simply the eigenvalue. */
+  explainedVariance?: number | undefined;
+  /** Explained_variance over the total explained variance. */
+  explainedVarianceRatio?: number | undefined;
+  /** Id of the principal component. */
+  principalComponentId?: string | undefined;
+  /** The explained_variance is pre-ordered in the descending order to compute the cumulative explained variance ratio. */
+  cumulativeExplainedVarianceRatio?: number | undefined;
+}
+export type PrincipalComponentInfoList = Array<PrincipalComponentInfo>;
+/** Information about a single cluster for clustering model. */
+export interface ClusterInfo {
+  /** Cluster radius, the average distance from centroid to each point assigned to the cluster. */
+  clusterRadius?: number | undefined;
+  /** Centroid id. */
+  centroidId?: string | undefined;
+  /** Cluster size, the total number of points assigned to the cluster. */
+  clusterSize?: string | undefined;
+}
+export type ClusterInfoList = Array<ClusterInfo>;
+/** Information about a single iteration of the training run. */
+export interface IterationResult {
+  /** Time taken to run the iteration in milliseconds. */
+  durationMs?: string | undefined;
+  /** Loss computed on the training data at the end of iteration. */
+  trainingLoss?: number | undefined;
+  /** Loss computed on the eval data at the end of iteration. */
+  evalLoss?: number | undefined;
+  /** Arima result. */
+  arimaResult?: ArimaResult | undefined;
+  /** The information of the principal components. */
+  principalComponentInfos?: PrincipalComponentInfoList | undefined;
+  /** Information about top clusters for clustering models. */
+  clusterInfos?: ClusterInfoList | undefined;
+  /** Learn rate used for this iteration. */
+  learnRate?: number | undefined;
+  /** Index of the iteration, 0 based. */
+  index?: number | undefined;
+}
+export type IterationResultList = Array<IterationResult>;
 export type MlStatisticsTrainingTypeEnum =
   | "TRAINING_TYPE_UNSPECIFIED"
   | "SINGLE_TRAINING"
   | "HPARAM_TUNING";
 /** Job statistics specific to a BigQuery ML training job. */
 export interface MlStatistics {
-  /** Results for all completed iterations. Empty for [hyperparameter tuning jobs](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview). */
-  iterationResults?: IterationResultList | undefined;
-  /** Output only. Maximum number of iterations specified as max_iterations in the 'CREATE MODEL' query. The actual number of iterations may be less than this number due to early stop. */
-  maxIterations?: string | undefined;
   /** Output only. Trials of a [hyperparameter tuning job](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) sorted by trial_id. */
   hparamTrials?: HparamTuningTrialList | undefined;
   /** Output only. The type of the model that is being trained. */
   modelType?: MlStatisticsModelTypeEnum | (string & {}) | undefined;
+  /** Results for all completed iterations. Empty for [hyperparameter tuning jobs](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview). */
+  iterationResults?: IterationResultList | undefined;
   /** Output only. Training type of the job. */
   trainingType?: MlStatisticsTrainingTypeEnum | (string & {}) | undefined;
+  /** Output only. Maximum number of iterations specified as max_iterations in the 'CREATE MODEL' query. The actual number of iterations may be less than this number due to early stop. */
+  maxIterations?: string | undefined;
 }
-/** Id path of a property graph. */
-export interface PropertyGraphReference {
-  /** Required. The ID of the dataset containing this property graph. */
-  datasetId?: string | undefined;
-  /** Required. The ID of the property graph. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters. */
-  propertyGraphId?: string | undefined;
-  /** Required. The ID of the project containing this property graph. */
+export interface TableReference {
+  /** Required. The ID of the project containing this table. */
   projectId?: string | undefined;
-}
-export type PropertyGraphReferenceList = Array<PropertyGraphReference>;
-/** Id path of a row access policy. */
-export interface RowAccessPolicyReference {
-  /** Required. The ID of the dataset containing this row access policy. */
-  datasetId?: string | undefined;
-  /** Required. The ID of the table containing this row access policy. */
+  /** Required. The ID of the table. The ID can contain Unicode characters in category L (letter), M (mark), N (number), Pc (connector, including underscore), Pd (dash), and Zs (space). For more information, see [General Category](https://wikipedia.org/wiki/Unicode_character_property#General_Category). The maximum length is 1,024 characters. Certain operations allow suffixing of the table ID with a partition decorator, such as `sample_table$20190123`. */
   tableId?: string | undefined;
-  /** Required. The ID of the row access policy. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters. */
-  policyId?: string | undefined;
-  /** Required. The ID of the project containing this row access policy. */
-  projectId?: string | undefined;
+  /** Required. The ID of the dataset containing this table. */
+  datasetId?: string | undefined;
 }
-/** Summary of the state of query execution at a given time. */
-export interface QueryTimelineSample {
-  /** Total shuffle usage ratio in shuffle RAM per reservation of this query. This will be provided for reservation customers only. */
-  shuffleRamUsageRatio?: number | undefined;
-  /** Total parallel units of work completed by this query. */
-  completedUnits?: string | undefined;
-  /** Milliseconds elapsed since the start of query execution. */
-  elapsedMs?: string | undefined;
-  /** Cumulative slot-ms consumed by the query. */
-  totalSlotMs?: string | undefined;
-  /** Total number of active workers. This does not correspond directly to slot usage. This is the largest value observed since the last sample. */
-  activeUnits?: string | undefined;
-  /** Units of work that can be scheduled immediately. Providing additional slots for these units of work will accelerate the query, if no other query in the reservation needs additional slots. */
-  estimatedRunnableUnits?: string | undefined;
-  /** Total units of work remaining for the query. This number can be revised (increased or decreased) while the query is running. */
-  pendingUnits?: string | undefined;
+/** Column Metadata Index staleness detailed infnormation. */
+export interface MetadataCacheStalenessInsight {
+  /** Output only. The percent increase in staleness between the current job and the average staleness of previous jobs with the same query hash. */
+  stalenessPercentageIncrease?: number | undefined;
+  /** Output only. Average column metadata index staleness of previous runs with the same query hash. */
+  avgPreviousStalenessMs?: string | undefined;
 }
-export type QueryTimelineSampleList = Array<QueryTimelineSample>;
-export type ObjectStorageStatsCloudProviderEnum =
-  | "CLOUD_PROVIDER_UNSPECIFIED"
-  | "GCP"
-  | "AWS"
-  | "AZURE";
-/** Storage and caching statistics for object storage. */
-export interface ObjectStorageStats {
-  /** Total bytes read from the GCP Lakehouse-internal cache, avoiding an object storage read. */
-  cacheBytesRead?: string | undefined;
-  /** The cloud provider for this block of statistics. */
-  cloudProvider?: ObjectStorageStatsCloudProviderEnum | (string & {}) | undefined;
-  /** Total bytes read directly from the cloud provider's storage. */
-  objectStorageBytesRead?: string | undefined;
+/** Table-level performance insights compared to previous runs. These insights don't apply to specific query stages, rather they apply to the whole table. */
+export interface TableChangeInsight {
+  /** Output only. The table that was queried. */
+  tableReference?: TableReference | undefined;
+  /** Output only. True if the table's column metadata index was not used in the current job, but was used in a previous job with the same query hash. */
+  metadataCacheNotUsedButUsedPreviously?: boolean | undefined;
+  /** Output only. If present, indicates that the table's metadata column index staleness has increased significantly compared to previous jobs with the same query hash. */
+  metadataCacheStalenessInsight?: MetadataCacheStalenessInsight | undefined;
 }
-export type ObjectStorageStatsList = Array<ObjectStorageStats>;
-/** Statistics for a LOAD query. */
-export interface LoadQueryStatistics {
-  /** Output only. The number of bad records encountered while processing a LOAD query. Note that if the job has failed because of more bad records encountered than the maximum allowed in the load job configuration, then this number can be less than the total number of bad records present in the input data. */
-  badRecords?: string | undefined;
-  /** Output only. This field is deprecated. The number of bytes of source data copied over the network for a `LOAD` query. `transferred_bytes` has the canonical value for physical transferred bytes, which is used for BigQuery Omni billing. */
-  bytesTransferred?: string | undefined;
-  /** Output only. Number of source files in a LOAD query. */
-  inputFiles?: string | undefined;
-  /** Output only. Number of bytes of source data in a LOAD query. */
-  inputFileBytes?: string | undefined;
-  /** Output only. Size of the loaded data in bytes. Note that while a LOAD query is in the running state, this value may change. */
-  outputBytes?: string | undefined;
-  /** Output only. Number of rows imported in a LOAD query. Note that while a LOAD query is in the running state, this value may change. */
+export type TableChangeInsightList = Array<TableChangeInsight>;
+/** Details about the input data change insight. */
+export interface InputDataChange {
+  /** Output only. Records read difference percentage compared to a previous run. */
+  recordsReadDiffPercentage?: number | undefined;
+}
+/** Performance insights compared to the previous executions for a specific stage. */
+export interface StagePerformanceChangeInsight {
+  /** Output only. The stage id that the insight mapped to. */
+  stageId?: string | undefined;
+  /** Output only. Input data change insight of the query stage. */
+  inputDataChange?: InputDataChange | undefined;
+}
+export type StagePerformanceChangeInsightList = Array<StagePerformanceChangeInsight>;
+/** High cardinality join detailed information. */
+export interface HighCardinalityJoin {
+  /** Output only. Count of right input rows. */
+  rightRows?: string | undefined;
+  /** Output only. The index of the join operator in the ExplainQueryStep lists. */
+  stepIndex?: number | undefined;
+  /** Output only. Count of left input rows. */
+  leftRows?: string | undefined;
+  /** Output only. Count of the output rows. */
   outputRows?: string | undefined;
 }
-/** The external service cost is a portion of the total cost, these costs are not additive with total_bytes_billed. Moreover, this field only track external service costs that will show up as BigQuery costs (e.g. training BigQuery ML job with google cloud CAIP or Automl Tables services), not other costs which may be accrued by running the query (e.g. reading from Bigtable or Cloud Storage). The external service costs with different billing sku (e.g. CAIP job is charged based on VM usage) are converted to BigQuery billed_bytes and slot_ms with equivalent amount of US dollars. Services may not directly correlate to these metrics, but these are the equivalents for billing purposes. Output only. */
-export interface ExternalServiceCost {
-  /** External service cost in terms of bigquery slot milliseconds. */
-  slotMs?: string | undefined;
-  /** External service cost in terms of bigquery bytes processed. */
-  bytesProcessed?: string | undefined;
-  /** The billing method used for the external job. This field, set to `SERVICES_SKU`, is only used when billing under the services SKU. Otherwise, it is unspecified for backward compatibility. */
-  billingMethod?: string | undefined;
-  /** Non-preemptable reserved slots used for external job. For example, reserved slots for Cloua AI Platform job are the VM usages converted to BigQuery slot with equivalent mount of price. */
-  reservedSlotCount?: string | undefined;
-  /** External service cost in terms of bigquery bytes billed. */
-  bytesBilled?: string | undefined;
-  /** External service name. */
-  externalService?: string | undefined;
+export type HighCardinalityJoinList = Array<HighCardinalityJoin>;
+export type BiEngineReasonCodeEnum =
+  | "CODE_UNSPECIFIED"
+  | "NO_RESERVATION"
+  | "INSUFFICIENT_RESERVATION"
+  | "UNSUPPORTED_SQL_TEXT"
+  | "INPUT_TOO_LARGE"
+  | "OTHER_REASON"
+  | "TABLE_EXCLUDED";
+/** Reason why BI Engine didn't accelerate the query (or sub-query). */
+export interface BiEngineReason {
+  /** Output only. High-level BI Engine reason for partial or disabled acceleration */
+  code?: BiEngineReasonCodeEnum | (string & {}) | undefined;
+  /** Output only. Free form human-readable reason for partial or disabled acceleration. */
+  message?: string | undefined;
 }
-export type ExternalServiceCostList = Array<ExternalServiceCost>;
-/** Id path of a routine. */
-export interface RoutineReference {
-  /** Required. The ID of the routine. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters. */
-  routineId?: string | undefined;
-  /** Required. The ID of the dataset containing this routine. */
+export type BiEngineReasonList = Array<BiEngineReason>;
+/** Details about source stages which produce skewed data. */
+export interface SkewSource {
+  /** Output only. Max partition output size (in bytes) for this stage. */
+  outputBytesMax?: string | undefined;
+  /** Output only. 95-th percentile of partition output size (in bytes) for this stage. */
+  outputBytesP95?: string | undefined;
+  /** Output only. Stage id of the skew source stage. */
+  stageId?: string | undefined;
+  /** Output only. Median partition output size (in bytes) for this stage. */
+  outputBytesMedian?: string | undefined;
+}
+export type SkewSourceList = Array<SkewSource>;
+/** Partition skew detailed information. */
+export interface PartitionSkew {
+  /** Output only. Source stages which produce skewed data. */
+  skewSources?: SkewSourceList | undefined;
+}
+/** Standalone performance insights for a specific stage. */
+export interface StagePerformanceStandaloneInsight {
+  /** Output only. High cardinality joins in the stage. */
+  highCardinalityJoins?: HighCardinalityJoinList | undefined;
+  /** Output only. True if the stage has a slot contention issue. */
+  slotContention?: boolean | undefined;
+  /** Output only. If present, the stage had the following reasons for being disqualified from BI Engine execution. */
+  biEngineReasons?: BiEngineReasonList | undefined;
+  /** Output only. Partition skew in the stage. */
+  partitionSkew?: PartitionSkew | undefined;
+  /** Output only. The stage id that the insight mapped to. */
+  stageId?: string | undefined;
+  /** Output only. True if the stage has insufficient shuffle quota. */
+  insufficientShuffleQuota?: boolean | undefined;
+}
+export type StagePerformanceStandaloneInsightList = Array<StagePerformanceStandaloneInsight>;
+/** Performance insights for the job. */
+export interface PerformanceInsights {
+  /** Output only. Performance insights for table-level attributes that changed compared to previous runs. */
+  tableChangeInsights?: TableChangeInsightList | undefined;
+  /** Output only. Query stage performance insights compared to previous runs, for diagnosing performance regression. */
+  stagePerformanceChangeInsights?: StagePerformanceChangeInsightList | undefined;
+  /** Output only. Standalone query stage performance insights, for exploring potential improvements. */
+  stagePerformanceStandaloneInsights?: StagePerformanceStandaloneInsightList | undefined;
+  /** Output only. Average execution ms of previous runs. Indicates the job ran slow compared to previous executions. To find previous executions, use INFORMATION_SCHEMA tables and filter jobs with same query hash. */
+  avgPreviousExecutionMs?: string | undefined;
+}
+export type BiEngineStatisticsAccelerationModeEnum =
+  | "BI_ENGINE_ACCELERATION_MODE_UNSPECIFIED"
+  | "BI_ENGINE_DISABLED"
+  | "PARTIAL_INPUT"
+  | "FULL_INPUT"
+  | "FULL_QUERY";
+export type BiEngineStatisticsBiEngineModeEnum =
+  | "ACCELERATION_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "PARTIAL"
+  | "FULL";
+/** Statistics for a BI Engine specific query. Populated as part of JobStatistics2 */
+export interface BiEngineStatistics {
+  /** Output only. Specifies which mode of BI Engine acceleration was performed (if any). */
+  accelerationMode?: BiEngineStatisticsAccelerationModeEnum | (string & {}) | undefined;
+  /** Output only. Specifies which mode of BI Engine acceleration was performed (if any). */
+  biEngineMode?: BiEngineStatisticsBiEngineModeEnum | (string & {}) | undefined;
+  /** In case of DISABLED or PARTIAL bi_engine_mode, these contain the explanatory reasons as to why BI Engine could not accelerate. In case the full query was accelerated, this field is not populated. */
+  biEngineReasons?: BiEngineReasonList | undefined;
+}
+export interface JobStatistics2ReservationUsageItem {
+  /** Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. */
+  name?: string | undefined;
+  /** Total slot milliseconds used by the reservation for a particular job. */
+  slotMs?: string | undefined;
+}
+export type JobStatistics2ReservationUsageItemList = Array<JobStatistics2ReservationUsageItem>;
+/** Statistics for the EXPORT DATA statement as part of Query Job. EXTRACT JOB statistics are populated in JobStatistics4. */
+export interface ExportDataStatistics {
+  /** [Alpha] Number of destination rows generated in case of EXPORT DATA statement only. */
+  rowCount?: string | undefined;
+  /** Number of destination files generated in case of EXPORT DATA statement only. */
+  fileCount?: string | undefined;
+}
+export type TableReferenceList = Array<TableReference>;
+/** Identifier for a dataset. */
+export interface DatasetReference {
+  /** Required. A unique ID for this dataset, without the project name. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 1,024 characters. */
   datasetId?: string | undefined;
-  /** Required. The ID of the project containing this routine. */
+  /** Optional. The ID of the project containing this dataset. */
   projectId?: string | undefined;
 }
-export type RoutineReferenceList = Array<RoutineReference>;
-/** Query optimization information for a QUERY job. */
-export interface QueryInfo {
-  /** Output only. Information about query optimizations. */
-  optimizationDetails?: DocumentMap | undefined;
+export type TableMetadataCacheUsageUnusedReasonEnum =
+  | "UNUSED_REASON_UNSPECIFIED"
+  | "EXCEEDED_MAX_STALENESS"
+  | "METADATA_CACHING_NOT_ENABLED"
+  | "OTHER_REASON";
+/** The column metadata index pruning statistics. */
+export interface PruningStats {
+  /** The number of parallel inputs scanned. */
+  preCmetaPruningParallelInputCount?: string | undefined;
+  /** The number of parallel inputs matched. */
+  postCmetaPruningParallelInputCount?: string | undefined;
+  /** The number of partitions matched. */
+  postCmetaPruningPartitionCount?: string | undefined;
+}
+/** Table level detail on the usage of metadata caching. Only set for Metadata caching eligible tables referenced in the query. */
+export interface TableMetadataCacheUsage {
+  /** Metadata caching eligible table referenced in the query. */
+  tableReference?: TableReference | undefined;
+  /** Reason for not using metadata caching for the table. */
+  unusedReason?: TableMetadataCacheUsageUnusedReasonEnum | (string & {}) | undefined;
+  /** Free form human-readable reason metadata caching was unused for the job. */
+  explanation?: string | undefined;
+  /** [Table type](https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.type). */
+  tableType?: string | undefined;
+  /** The column metadata index pruning statistics. */
+  pruningStats?: PruningStats | undefined;
+  /** Duration since last refresh as of this job for managed tables (indicates metadata cache staleness as seen by this job). */
+  staleness?: string | undefined;
+}
+export type TableMetadataCacheUsageList = Array<TableMetadataCacheUsage>;
+/** Statistics for metadata caching in queried tables. */
+export interface MetadataCacheStatistics {
+  /** Set for the Metadata caching eligible tables referenced in the query. */
+  tableMetadataCacheUsage?: TableMetadataCacheUsageList | undefined;
 }
 export type IndexUnusedReasonCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -2296,14 +1288,14 @@ export type IndexUnusedReasonCodeEnum =
   | "OTHER_REASON";
 /** Reason about why no search index was used in the search query (or sub-query). */
 export interface IndexUnusedReason {
-  /** Specifies the base table involved in the reason that no search index was used. */
-  baseTable?: TableReference | undefined;
   /** Free form human-readable reason for the scenario when no search index was used. */
   message?: string | undefined;
-  /** Specifies the high-level reason for the scenario when no search index was used. */
-  code?: IndexUnusedReasonCodeEnum | (string & {}) | undefined;
   /** Specifies the name of the unused search index, if available. */
   indexName?: string | undefined;
+  /** Specifies the base table involved in the reason that no search index was used. */
+  baseTable?: TableReference | undefined;
+  /** Specifies the high-level reason for the scenario when no search index was used. */
+  code?: IndexUnusedReasonCodeEnum | (string & {}) | undefined;
 }
 export type IndexUnusedReasonList = Array<IndexUnusedReason>;
 export type StoredColumnsUnusedReasonCodeEnum =
@@ -2316,12 +1308,12 @@ export type StoredColumnsUnusedReasonCodeEnum =
   | "OTHER_REASON";
 /** If the stored column was not used, explain why. */
 export interface StoredColumnsUnusedReason {
-  /** Specifies which columns were not covered by the stored columns for the specified code up to 20 columns. This is populated when the code is STORED_COLUMNS_COVER_INSUFFICIENT and BASE_TABLE_HAS_CLS. */
-  uncoveredColumns?: StringList | undefined;
-  /** Specifies the high-level reason for the unused scenario, each reason must have a code associated. */
-  code?: StoredColumnsUnusedReasonCodeEnum | (string & {}) | undefined;
   /** Specifies the detailed description for the scenario. */
   message?: string | undefined;
+  /** Specifies the high-level reason for the unused scenario, each reason must have a code associated. */
+  code?: StoredColumnsUnusedReasonCodeEnum | (string & {}) | undefined;
+  /** Specifies which columns were not covered by the stored columns for the specified code up to 20 columns. This is populated when the code is STORED_COLUMNS_COVER_INSUFFICIENT and BASE_TABLE_HAS_CLS. */
+  uncoveredColumns?: StringList | undefined;
 }
 export type StoredColumnsUnusedReasonList = Array<StoredColumnsUnusedReason>;
 /** Indicates the stored columns usage in the query. */
@@ -2348,99 +1340,11 @@ export interface VectorSearchStatistics {
   /** Specifies the index usage mode for the query. */
   indexUsageMode?: VectorSearchStatisticsIndexUsageModeEnum | (string & {}) | undefined;
 }
-export type DmlStatisticsDmlModeEnum =
-  | "DML_MODE_UNSPECIFIED"
-  | "COARSE_GRAINED_DML"
-  | "FINE_GRAINED_DML";
-export type DmlStatisticsFineGrainedDmlUnusedReasonEnum =
-  | "FINE_GRAINED_DML_UNUSED_REASON_UNSPECIFIED"
-  | "MAX_PARTITION_SIZE_EXCEEDED"
-  | "TABLE_NOT_ENROLLED"
-  | "DML_IN_MULTI_STATEMENT_TRANSACTION";
-/** Detailed statistics for DML statements */
-export interface DmlStatistics {
-  /** Output only. DML mode used. */
-  dmlMode?: DmlStatisticsDmlModeEnum | (string & {}) | undefined;
-  /** Output only. Number of deleted Rows. populated by DML DELETE, MERGE and TRUNCATE statements. */
-  deletedRowCount?: string | undefined;
-  /** Output only. Number of inserted Rows. Populated by DML INSERT and MERGE statements */
-  insertedRowCount?: string | undefined;
-  /** Output only. Reason for disabling fine-grained DML if applicable. */
-  fineGrainedDmlUnusedReason?:
-    | DmlStatisticsFineGrainedDmlUnusedReasonEnum
-    | (string & {})
-    | undefined;
-  /** Output only. Number of updated Rows. Populated by DML UPDATE and MERGE statements. */
-  updatedRowCount?: string | undefined;
-}
-export interface BigQueryModelTraining {
-  /** Deprecated. */
-  expectedTotalIterations?: string | undefined;
-  /** Deprecated. */
-  currentIteration?: number | undefined;
-}
-/** The column metadata index pruning statistics. */
-export interface PruningStats {
-  /** The number of parallel inputs matched. */
-  postCmetaPruningParallelInputCount?: string | undefined;
-  /** The number of parallel inputs scanned. */
-  preCmetaPruningParallelInputCount?: string | undefined;
-  /** The number of partitions matched. */
-  postCmetaPruningPartitionCount?: string | undefined;
-}
-export type TableMetadataCacheUsageUnusedReasonEnum =
-  | "UNUSED_REASON_UNSPECIFIED"
-  | "EXCEEDED_MAX_STALENESS"
-  | "METADATA_CACHING_NOT_ENABLED"
-  | "OTHER_REASON";
-/** Table level detail on the usage of metadata caching. Only set for Metadata caching eligible tables referenced in the query. */
-export interface TableMetadataCacheUsage {
-  /** The column metadata index pruning statistics. */
-  pruningStats?: PruningStats | undefined;
-  /** [Table type](https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.type). */
-  tableType?: string | undefined;
-  /** Metadata caching eligible table referenced in the query. */
-  tableReference?: TableReference | undefined;
-  /** Duration since last refresh as of this job for managed tables (indicates metadata cache staleness as seen by this job). */
-  staleness?: string | undefined;
-  /** Reason for not using metadata caching for the table. */
-  unusedReason?: TableMetadataCacheUsageUnusedReasonEnum | (string & {}) | undefined;
-  /** Free form human-readable reason metadata caching was unused for the job. */
-  explanation?: string | undefined;
-}
-export type TableMetadataCacheUsageList = Array<TableMetadataCacheUsage>;
-/** Statistics for metadata caching in queried tables. */
-export interface MetadataCacheStatistics {
-  /** Set for the Metadata caching eligible tables referenced in the query. */
-  tableMetadataCacheUsage?: TableMetadataCacheUsageList | undefined;
-}
-export interface JobStatistics2ReservationUsageItem {
-  /** Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. */
-  name?: string | undefined;
-  /** Total slot milliseconds used by the reservation for a particular job. */
-  slotMs?: string | undefined;
-}
-export type JobStatistics2ReservationUsageItemList = Array<JobStatistics2ReservationUsageItem>;
-export type BiEngineStatisticsBiEngineModeEnum =
-  | "ACCELERATION_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "PARTIAL"
-  | "FULL";
-export type BiEngineStatisticsAccelerationModeEnum =
-  | "BI_ENGINE_ACCELERATION_MODE_UNSPECIFIED"
-  | "BI_ENGINE_DISABLED"
-  | "PARTIAL_INPUT"
-  | "FULL_INPUT"
-  | "FULL_QUERY";
-/** Statistics for a BI Engine specific query. Populated as part of JobStatistics2 */
-export interface BiEngineStatistics {
-  /** Output only. Specifies which mode of BI Engine acceleration was performed (if any). */
-  biEngineMode?: BiEngineStatisticsBiEngineModeEnum | (string & {}) | undefined;
-  /** Output only. Specifies which mode of BI Engine acceleration was performed (if any). */
-  accelerationMode?: BiEngineStatisticsAccelerationModeEnum | (string & {}) | undefined;
-  /** In case of DISABLED or PARTIAL bi_engine_mode, these contain the explanatory reasons as to why BI Engine could not accelerate. In case the full query was accelerated, this field is not populated. */
-  biEngineReasons?: BiEngineReasonList | undefined;
-}
+export type SearchStatisticsIndexUsageModeEnum =
+  | "INDEX_USAGE_MODE_UNSPECIFIED"
+  | "UNUSED"
+  | "PARTIALLY_USED"
+  | "FULLY_USED";
 /** Statistics for index pruning. */
 export interface IndexPruningStats {
   /** The number of parallel inputs before index pruning. */
@@ -2453,19 +1357,14 @@ export interface IndexPruningStats {
   baseTable?: TableReference | undefined;
 }
 export type IndexPruningStatsList = Array<IndexPruningStats>;
-export type SearchStatisticsIndexUsageModeEnum =
-  | "INDEX_USAGE_MODE_UNSPECIFIED"
-  | "UNUSED"
-  | "PARTIALLY_USED"
-  | "FULLY_USED";
 /** Statistics for a search query. Populated as part of JobStatistics2. */
 export interface SearchStatistics {
-  /** Search index pruning statistics, one for each base table that has a search index. If a base table does not have a search index or the index does not help with pruning on the base table, then there is no pruning statistics for that table. */
-  indexPruningStats?: IndexPruningStatsList | undefined;
   /** When `indexUsageMode` is `UNUSED` or `PARTIALLY_USED`, this field explains why indexes were not used in all or part of the search query. If `indexUsageMode` is `FULLY_USED`, this field is not populated. */
   indexUnusedReasons?: IndexUnusedReasonList | undefined;
   /** Specifies the index usage mode for the query. */
   indexUsageMode?: SearchStatisticsIndexUsageModeEnum | (string & {}) | undefined;
+  /** Search index pruning statistics, one for each base table that has a search index. If a base table does not have a search index or the index does not help with pruning on the base table, then there is no pruning statistics for that table. */
+  indexPruningStats?: IndexPruningStatsList | undefined;
 }
 /** Statistics for a vector search indexing job. Populated as part of JobStatistics2. */
 export interface VectorSearchIndexingStats {
@@ -2474,112 +1373,576 @@ export interface VectorSearchIndexingStats {
   /** Output only. The name of the vector index. */
   indexName?: string | undefined;
 }
+export type ExplainQueryStageComputeModeEnum =
+  | "COMPUTE_MODE_UNSPECIFIED"
+  | "BIGQUERY"
+  | "BI_ENGINE";
+/** An operation within a stage. */
+export interface ExplainQueryStep {
+  /** Human-readable description of the step(s). */
+  substeps?: StringList | undefined;
+  /** Machine-readable operation type. */
+  kind?: string | undefined;
+}
+export type ExplainQueryStepList = Array<ExplainQueryStep>;
+/** A single stage of query execution. */
+export interface ExplainQueryStage {
+  /** Milliseconds the average shard spent on CPU-bound tasks. */
+  computeMsAvg?: string | undefined;
+  /** Stage end time represented as milliseconds since the epoch. */
+  endMs?: string | undefined;
+  /** Relative amount of time the slowest shard spent waiting to be scheduled. */
+  waitRatioMax?: number | undefined;
+  /** IDs for stages that are inputs to this stage. */
+  inputStages?: StringList | undefined;
+  /** Current status for this stage. */
+  status?: string | undefined;
+  /** Output only. Compute mode for this stage. */
+  computeMode?: ExplainQueryStageComputeModeEnum | (string & {}) | undefined;
+  /** Total number of bytes written to shuffle and spilled to disk. */
+  shuffleOutputBytesSpilled?: string | undefined;
+  /** Milliseconds the average shard spent waiting to be scheduled. */
+  waitMsAvg?: string | undefined;
+  /** Unique ID for the stage within the plan. */
+  id?: string | undefined;
+  /** Milliseconds the average shard spent on writing output. */
+  writeMsAvg?: string | undefined;
+  /** Milliseconds the slowest shard spent on writing output. */
+  writeMsMax?: string | undefined;
+  /** Relative amount of time the slowest shard spent on CPU-bound tasks. */
+  computeRatioMax?: number | undefined;
+  /** Stage start time represented as milliseconds since the epoch. */
+  startMs?: string | undefined;
+  /** Number of records read into the stage. */
+  recordsRead?: string | undefined;
+  /** Number of parallel input segments completed. */
+  completedParallelInputs?: string | undefined;
+  /** Milliseconds the slowest shard spent on CPU-bound tasks. */
+  computeMsMax?: string | undefined;
+  /** Number of records written by the stage. */
+  recordsWritten?: string | undefined;
+  /** Milliseconds the slowest shard spent waiting to be scheduled. */
+  waitMsMax?: string | undefined;
+  /** Total number of bytes written to shuffle. */
+  shuffleOutputBytes?: string | undefined;
+  /** List of operations within the stage in dependency order (approximately chronological). */
+  steps?: ExplainQueryStepList | undefined;
+  /** Slot-milliseconds used by the stage. */
+  slotMs?: string | undefined;
+  /** Relative amount of time the slowest shard spent on writing output. */
+  writeRatioMax?: number | undefined;
+  /** Relative amount of time the average shard spent on CPU-bound tasks. */
+  computeRatioAvg?: number | undefined;
+  /** Number of parallel input segments to be processed */
+  parallelInputs?: string | undefined;
+  /** Relative amount of time the slowest shard spent reading input. */
+  readRatioMax?: number | undefined;
+  /** Relative amount of time the average shard spent on writing output. */
+  writeRatioAvg?: number | undefined;
+  /** Milliseconds the average shard spent reading input. */
+  readMsAvg?: string | undefined;
+  /** Relative amount of time the average shard spent reading input. */
+  readRatioAvg?: number | undefined;
+  /** Relative amount of time the average shard spent waiting to be scheduled. */
+  waitRatioAvg?: number | undefined;
+  /** Human-readable name for the stage. */
+  name?: string | undefined;
+  /** Milliseconds the slowest shard spent reading input. */
+  readMsMax?: string | undefined;
+}
+export type ExplainQueryStageList = Array<ExplainQueryStage>;
+export type DmlStatisticsDmlModeEnum =
+  | "DML_MODE_UNSPECIFIED"
+  | "COARSE_GRAINED_DML"
+  | "FINE_GRAINED_DML";
+export type DmlStatisticsFineGrainedDmlUnusedReasonEnum =
+  | "FINE_GRAINED_DML_UNUSED_REASON_UNSPECIFIED"
+  | "MAX_PARTITION_SIZE_EXCEEDED"
+  | "TABLE_NOT_ENROLLED"
+  | "DML_IN_MULTI_STATEMENT_TRANSACTION";
+/** Detailed statistics for DML statements */
+export interface DmlStatistics {
+  /** Output only. Number of deleted Rows. populated by DML DELETE, MERGE and TRUNCATE statements. */
+  deletedRowCount?: string | undefined;
+  /** Output only. DML mode used. */
+  dmlMode?: DmlStatisticsDmlModeEnum | (string & {}) | undefined;
+  /** Output only. Reason for disabling fine-grained DML if applicable. */
+  fineGrainedDmlUnusedReason?:
+    | DmlStatisticsFineGrainedDmlUnusedReasonEnum
+    | (string & {})
+    | undefined;
+  /** Output only. Number of inserted Rows. Populated by DML INSERT and MERGE statements */
+  insertedRowCount?: string | undefined;
+  /** Output only. Number of updated Rows. Populated by DML UPDATE and MERGE statements. */
+  updatedRowCount?: string | undefined;
+}
+/** Statistics for a LOAD query. */
+export interface LoadQueryStatistics {
+  /** Output only. The number of bad records encountered while processing a LOAD query. Note that if the job has failed because of more bad records encountered than the maximum allowed in the load job configuration, then this number can be less than the total number of bad records present in the input data. */
+  badRecords?: string | undefined;
+  /** Output only. Number of rows imported in a LOAD query. Note that while a LOAD query is in the running state, this value may change. */
+  outputRows?: string | undefined;
+  /** Output only. Number of source files in a LOAD query. */
+  inputFiles?: string | undefined;
+  /** Output only. Size of the loaded data in bytes. Note that while a LOAD query is in the running state, this value may change. */
+  outputBytes?: string | undefined;
+  /** Output only. Number of bytes of source data in a LOAD query. */
+  inputFileBytes?: string | undefined;
+  /** Output only. This field is deprecated. The number of bytes of source data copied over the network for a `LOAD` query. `transferred_bytes` has the canonical value for physical transferred bytes, which is used for BigQuery Omni billing. */
+  bytesTransferred?: string | undefined;
+}
+/** Id path of a property graph. */
+export interface PropertyGraphReference {
+  /** Required. The ID of the project containing this property graph. */
+  projectId?: string | undefined;
+  /** Required. The ID of the property graph. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters. */
+  propertyGraphId?: string | undefined;
+  /** Required. The ID of the dataset containing this property graph. */
+  datasetId?: string | undefined;
+}
+export type PropertyGraphReferenceList = Array<PropertyGraphReference>;
+export type ObjectStorageStatsCloudProviderEnum =
+  | "CLOUD_PROVIDER_UNSPECIFIED"
+  | "GCP"
+  | "AWS"
+  | "AZURE";
+/** Storage and caching statistics for object storage. */
+export interface ObjectStorageStats {
+  /** The cloud provider for this block of statistics. */
+  cloudProvider?: ObjectStorageStatsCloudProviderEnum | (string & {}) | undefined;
+  /** Total bytes read from the GCP Lakehouse-internal cache, avoiding an object storage read. */
+  cacheBytesRead?: string | undefined;
+  /** Total bytes read directly from the cloud provider's storage. */
+  objectStorageBytesRead?: string | undefined;
+}
+export type ObjectStorageStatsList = Array<ObjectStorageStats>;
+/** Id path of a routine. */
+export interface RoutineReference {
+  /** Required. The ID of the dataset containing this routine. */
+  datasetId?: string | undefined;
+  /** Required. The ID of the routine. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters. */
+  routineId?: string | undefined;
+  /** Required. The ID of the project containing this routine. */
+  projectId?: string | undefined;
+}
+export type RoutineReferenceList = Array<RoutineReference>;
+export type DocumentMap = { [key: string]: unknown | undefined };
+/** Query optimization information for a QUERY job. */
+export interface QueryInfo {
+  /** Output only. Information about query optimizations. */
+  optimizationDetails?: DocumentMap | undefined;
+}
+export type MaterializedViewRejectedReasonEnum =
+  | "REJECTED_REASON_UNSPECIFIED"
+  | "NO_DATA"
+  | "COST"
+  | "BASE_TABLE_TRUNCATED"
+  | "BASE_TABLE_DATA_CHANGE"
+  | "BASE_TABLE_PARTITION_EXPIRATION_CHANGE"
+  | "BASE_TABLE_EXPIRED_PARTITION"
+  | "BASE_TABLE_INCOMPATIBLE_METADATA_CHANGE"
+  | "TIME_ZONE"
+  | "OUT_OF_TIME_TRAVEL_WINDOW"
+  | "BASE_TABLE_FINE_GRAINED_SECURITY_POLICY"
+  | "BASE_TABLE_TOO_STALE";
+/** A materialized view considered for a query job. */
+export interface MaterializedView {
+  /** If present, specifies a best-effort estimation of the bytes saved by using the materialized view rather than its base tables. */
+  estimatedBytesSaved?: string | undefined;
+  /** If present, specifies the reason why the materialized view was not chosen for the query. */
+  rejectedReason?: MaterializedViewRejectedReasonEnum | (string & {}) | undefined;
+  /** The candidate materialized view. */
+  tableReference?: TableReference | undefined;
+  /** Whether the materialized view is chosen for the query. A materialized view can be chosen to rewrite multiple parts of the same query. If a materialized view is chosen to rewrite any part of the query, then this field is true, even if the materialized view was not chosen to rewrite others parts. */
+  chosen?: boolean | undefined;
+}
+export type MaterializedViewList = Array<MaterializedView>;
+/** Statistics of materialized views considered in a query job. */
+export interface MaterializedViewStatistics {
+  /** Materialized views considered for the query job. Only certain materialized views are used. For a detailed list, see the child message. If many materialized views are considered, then the list might be incomplete. */
+  materializedView?: MaterializedViewList | undefined;
+}
+/** Id path of a row access policy. */
+export interface RowAccessPolicyReference {
+  /** Required. The ID of the table containing this row access policy. */
+  tableId?: string | undefined;
+  /** Required. The ID of the row access policy. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 256 characters. */
+  policyId?: string | undefined;
+  /** Required. The ID of the project containing this row access policy. */
+  projectId?: string | undefined;
+  /** Required. The ID of the dataset containing this row access policy. */
+  datasetId?: string | undefined;
+}
+/** Statistics for a search indexing job. Populated as part of JobStatistics2. */
+export interface SearchIndexingStats {
+  /** Output only. The base table for which the search index is being created or refreshed. */
+  baseTable?: TableReference | undefined;
+  /** Output only. The name of the search index. */
+  indexName?: string | undefined;
+}
+/** The external service cost is a portion of the total cost, these costs are not additive with total_bytes_billed. Moreover, this field only track external service costs that will show up as BigQuery costs (e.g. training BigQuery ML job with google cloud CAIP or Automl Tables services), not other costs which may be accrued by running the query (e.g. reading from Bigtable or Cloud Storage). The external service costs with different billing sku (e.g. CAIP job is charged based on VM usage) are converted to BigQuery billed_bytes and slot_ms with equivalent amount of US dollars. Services may not directly correlate to these metrics, but these are the equivalents for billing purposes. Output only. */
+export interface ExternalServiceCost {
+  /** The billing method used for the external job. This field, set to `SERVICES_SKU`, is only used when billing under the services SKU. Otherwise, it is unspecified for backward compatibility. */
+  billingMethod?: string | undefined;
+  /** External service cost in terms of bigquery bytes processed. */
+  bytesProcessed?: string | undefined;
+  /** External service cost in terms of bigquery slot milliseconds. */
+  slotMs?: string | undefined;
+  /** Non-preemptable reserved slots used for external job. For example, reserved slots for Cloua AI Platform job are the VM usages converted to BigQuery slot with equivalent mount of price. */
+  reservedSlotCount?: string | undefined;
+  /** External service name. */
+  externalService?: string | undefined;
+  /** External service cost in terms of bigquery bytes billed. */
+  bytesBilled?: string | undefined;
+}
+export type ExternalServiceCostList = Array<ExternalServiceCost>;
+/** Provides error statistics for the query job across all AI function calls. */
+export interface GenAiErrorStats {
+  /** A list of unique errors at query level (up to 5, truncated to 100 chars) */
+  errors?: StringList | undefined;
+}
+/** Provides cache statistics for a GenAi function call. */
+export interface GenAiFunctionCacheStats {
+  /** Number of rows served from cache. */
+  numCacheHitRows?: string | undefined;
+}
+/** Provides cost optimization statistics for a GenAi function call. */
+export interface GenAiFunctionCostOptimizationStats {
+  /** Number of rows inferred via cost optimized workflow. */
+  numCostOptimizedRows?: string | undefined;
+  /** System generated message to provide insights into cost optimization state. */
+  message?: string | undefined;
+}
+/** Provides error statistics for a GenAi function call. */
+export interface GenAiFunctionErrorStats {
+  /** A list of unique errors at function level (up to 5, truncated to 100 chars). */
+  errors?: StringList | undefined;
+  /** Number of failed rows processed by the function */
+  numFailedRows?: string | undefined;
+}
+/** Provides statistics for each Ai function call within a query. */
+export interface GenAiFunctionStats {
+  /** User input prompt of the function (truncated to 20 chars). */
+  prompt?: string | undefined;
+  /** Cache stats for the function. */
+  cacheStats?: GenAiFunctionCacheStats | undefined;
+  /** Number of rows processed by this GenAi function. This includes all cost_optimized, llm_inferred and failed_rows. */
+  numProcessedRows?: string | undefined;
+  /** Cost optimization stats if applied on the rows processed by the function. */
+  costOptimizationStats?: GenAiFunctionCostOptimizationStats | undefined;
+  /** Error stats for the function. */
+  errorStats?: GenAiFunctionErrorStats | undefined;
+  /** Name of the function. */
+  functionName?: string | undefined;
+}
+export type GenAiFunctionStatsList = Array<GenAiFunctionStats>;
+/** GenAi stats for the query job. */
+export interface GenAiStats {
+  /** Job level error stats across all GenAi functions */
+  errorStats?: GenAiErrorStats | undefined;
+  /** Function level stats for GenAI Functions. For more information, see [Generative AI overview](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview). */
+  functionStats?: GenAiFunctionStatsList | undefined;
+}
+export interface QueryParameterTypeStructTypesItem {
+  /** Required. The type of this field. */
+  type?: QueryParameterType | undefined;
+  /** Optional. Human-oriented description of the field. */
+  description?: string | undefined;
+  /** Optional. The name of this field. */
+  name?: string | undefined;
+}
+export type QueryParameterTypeStructTypesItemList = Array<QueryParameterTypeStructTypesItem>;
+/** The type of a query parameter. */
+export interface QueryParameterType {
+  /** Required. The top level type of this field. */
+  type?: string | undefined;
+  /** Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision) */
+  timestampPrecision?: string | undefined;
+  /** Optional. The types of the fields of this struct, in order, if this is a struct. */
+  structTypes?: QueryParameterTypeStructTypesItemList | undefined;
+  /** Optional. The type of the array's elements, if this is an array. */
+  arrayType?: QueryParameterType | undefined;
+  /** Optional. The element type of the range, if this is a range. */
+  rangeElementType?: QueryParameterType | undefined;
+}
+export type QueryParameterValueList = Array<QueryParameterValue>;
+/** Represents the value of a range. */
+export interface RangeValue {
+  /** Optional. The start value of the range. A missing value represents an unbounded start. */
+  start?: QueryParameterValue | undefined;
+  /** Optional. The end value of the range. A missing value represents an unbounded end. */
+  end?: QueryParameterValue | undefined;
+}
+export type QueryParameterValueMap = { [key: string]: QueryParameterValue | undefined };
+/** The value of a query parameter. */
+export interface QueryParameterValue {
+  /** Optional. The array values, if this is an array type. */
+  arrayValues?: QueryParameterValueList | undefined;
+  /** Optional. The range value, if this is a range type. */
+  rangeValue?: RangeValue | undefined;
+  /** Optional. The value of this value, if a simple scalar type. */
+  value?: string | undefined;
+  /** The struct field values. */
+  structValues?: QueryParameterValueMap | undefined;
+}
+/** A parameter given to a query. */
+export interface QueryParameter {
+  /** Required. The type of this parameter. */
+  parameterType?: QueryParameterType | undefined;
+  /** Required. The value of this parameter. */
+  parameterValue?: QueryParameterValue | undefined;
+  /** Optional. If unset, this is a positional parameter. Otherwise, should be unique within a query. */
+  name?: string | undefined;
+}
+export type QueryParameterList = Array<QueryParameter>;
+/** Data policy option. For more information, see [Mask data by applying data policies to a column](https://docs.cloud.google.com/bigquery/docs/column-data-masking#data-policies-on-column). */
+export interface DataPolicyOption {
+  /** Data policy resource name in the form of projects/project_id/locations/location_id/dataPolicies/data_policy_id. */
+  name?: string | undefined;
+}
+export type DataPolicyOptionList = Array<DataPolicyOption>;
+export interface TableFieldSchemaPolicyTags {
+  /** A list of policy tag resource names. For example, "projects/1/locations/eu/taxonomies/2/policyTags/3". At most 1 policy tag is currently allowed. */
+  names?: StringList | undefined;
+}
+/** Definition of the expression used to generate the field. */
+export interface GeneratedExpressionInfo {
+  /** Optional. Whether the generated column is stored in the table. */
+  stored?: boolean | undefined;
+  /** Optional. The generation expression (e.g. AI.EMBED(...)) used to generate the field. */
+  generationExpression?: string | undefined;
+  /** Optional. Whether the column generation is done asynchronously. */
+  asynchronous?: boolean | undefined;
+}
+export type GeneratedColumnGeneratedModeEnum =
+  | "GENERATED_MODE_UNSPECIFIED"
+  | "GENERATED_ALWAYS"
+  | "GENERATED_BY_DEFAULT";
+/** Optional. Definition of how values are generated for the field. Only valid for top-level schema fields (not nested fields). */
+export interface GeneratedColumn {
+  /** Definition of the expression used to generate the field. */
+  generatedExpressionInfo?: GeneratedExpressionInfo | undefined;
+  /** Optional. Dictates when system generated values are used to populate the field. */
+  generatedMode?: GeneratedColumnGeneratedModeEnum | (string & {}) | undefined;
+}
+/** A list of data policy options. For more information, see [Mask data by applying data policies to a column](https://docs.cloud.google.com/bigquery/docs/column-data-masking#data-policies-on-column). */
+export interface DataPolicyList {
+  /** Contains a list of data policy options. At most 9 data policies are allowed per field. */
+  dataPolicies?: DataPolicyOptionList | undefined;
+}
+export type TableFieldSchemaRoundingModeEnum =
+  | "ROUNDING_MODE_UNSPECIFIED"
+  | "ROUND_HALF_AWAY_FROM_ZERO"
+  | "ROUND_HALF_EVEN";
+export interface TableFieldSchemaRangeElementType {
+  /** Required. The type of a field element. For more information, see TableFieldSchema.type. */
+  type?: string | undefined;
+}
+export interface TableFieldSchemaCategories {
+  /** Deprecated. */
+  names?: StringList | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+export interface TableFieldSchemaDataGovernanceTagsInfo {
+  /** Optional. The data governance tags added to this field are used for field-level access control. Only one data governance tag is currently supported on a field. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "parent-id/pii" where parent-id is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "sensitive". See [Tag definitions](https://cloud.google.com/iam/docs/tags-access-control#definitions) for more details. For example: "parent-id/pii": "sensitive", "myProject/cost_center": "sales" */
+  dataGovernanceTags?: StringMap | undefined;
+}
+/** A field in TableSchema */
+export interface TableFieldSchema {
+  /** Optional. Data policies attached to this field, used for field-level access control. */
+  dataPolicies?: DataPolicyOptionList | undefined;
+  /** Optional. The policy tags attached to this field, used for field-level access control. If not set, defaults to empty policy_tags. */
+  policyTags?: TableFieldSchemaPolicyTags | undefined;
+  /** Optional. Maximum length of values of this field for STRINGS or BYTES. If max_length is not specified, no maximum length constraint is imposed on this field. If type = "STRING", then max_length represents the maximum UTF-8 length of strings in this field. If type = "BYTES", then max_length represents the maximum number of bytes in this field. It is invalid to set this field if type != "STRING" and != "BYTES". */
+  maxLength?: string | undefined;
+  /** Optional. Precision (maximum number of total digits in base 10) and scale (maximum number of digits in the fractional part in base 10) constraints for values of this field for NUMERIC or BIGNUMERIC. It is invalid to set precision or scale if type != "NUMERIC" and != "BIGNUMERIC". If precision and scale are not specified, no value range constraint is imposed on this field insofar as values are permitted by the type. Values of this NUMERIC or BIGNUMERIC field must be in this range when: * Precision (P) and scale (S) are specified: [-10P-S + 10-S, 10P-S - 10-S] * Precision (P) is specified but not scale (and thus scale is interpreted to be equal to zero): [-10P + 1, 10P - 1]. Acceptable values for precision and scale if both are specified: * If type = "NUMERIC": 1 <= precision - scale <= 29 and 0 <= scale <= 9. * If type = "BIGNUMERIC": 1 <= precision - scale <= 38 and 0 <= scale <= 38. Acceptable values for precision if only precision is specified but not scale (and thus scale is interpreted to be equal to zero): * If type = "NUMERIC": 1 <= precision <= 29. * If type = "BIGNUMERIC": 1 <= precision <= 38. If scale is specified but not precision, then it is invalid. */
+  precision?: string | undefined;
+  /** Required. The field name. The name must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_), and must start with a letter or underscore. The maximum length is 300 characters. */
+  name?: string | undefined;
+  /** Optional. Definition of the foreign data type. Only valid for top-level schema fields (not nested fields). If the type is FOREIGN, this field is required. */
+  foreignTypeDefinition?: string | undefined;
+  /** Optional. The field description. The maximum length is 1,024 characters. */
+  description?: string | undefined;
+  /** Optional. Definition of how values are generated for the field. Only valid for top-level schema fields (not nested fields). */
+  generatedColumn?: GeneratedColumn | undefined;
+  /** Optional. Describes the nested schema fields if the type property is set to RECORD. */
+  fields?: TableFieldSchemaList | undefined;
+  /** Required. The field data type. Possible values include: * STRING * BYTES * INTEGER (or INT64) * FLOAT (or FLOAT64) * BOOLEAN (or BOOL) * TIMESTAMP * DATE * TIME * DATETIME * GEOGRAPHY * NUMERIC * BIGNUMERIC * JSON * RECORD (or STRUCT) * RANGE Use of RECORD/STRUCT indicates that the field contains a nested schema. */
+  type?: string | undefined;
+  /** Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision) */
+  timestampPrecision?: string | undefined;
+  /** Optional. The field mode. Possible values include NULLABLE, REQUIRED and REPEATED. The default value is NULLABLE. */
+  mode?: string | undefined;
+  /** Optional. A SQL expression to specify the [default value] (https://cloud.google.com/bigquery/docs/default-values) for this field. */
+  defaultValueExpression?: string | undefined;
+  /** Optional. See documentation for precision. */
+  scale?: string | undefined;
+  /** Optional. Specifies data policies attached to this field, used for field-level access control. When set, this will be the source of truth for data policy information. */
+  dataPolicyList?: DataPolicyList | undefined;
+  /** Optional. Specifies the rounding mode to be used when storing values of NUMERIC and BIGNUMERIC type. */
+  roundingMode?: TableFieldSchemaRoundingModeEnum | (string & {}) | undefined;
+  /** Optional. Field collation can be set only when the type of field is STRING. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
+  collation?: string | undefined;
+  /** Represents the type of a field element. */
+  rangeElementType?: TableFieldSchemaRangeElementType | undefined;
+  /** Deprecated. */
+  categories?: TableFieldSchemaCategories | undefined;
+  /** Optional. Specifies the data governance tags on this field. This field works with other column-level security fields as follows: * **Precedence**: If a data governance tag is attached to a column, it takes precedence over the policy tag attached to the column. However, if a data policy is attached to a column, it takes precedence over the data governance tag. * **Patching behavior**: Describes how this field behaves during a `Table.patch` schema update: * **Unset**: If the `data_governance_tags_info` field is omitted from the update request, the existing tags on the column are preserved. * **Empty Field**: To clear data governance tags from a column, send the `data_governance_tags_info` field as an empty object. This removes all tags from the column. * **Updating tags**: To replace an existing tag, send the field with the new tag. */
+  dataGovernanceTagsInfo?: TableFieldSchemaDataGovernanceTagsInfo | undefined;
+}
+export type TableFieldSchemaList = Array<TableFieldSchema>;
+export type ForeignTypeInfoTypeSystemEnum = "TYPE_SYSTEM_UNSPECIFIED" | "HIVE";
+/** Metadata about the foreign data type definition such as the system in which the type is defined. */
+export interface ForeignTypeInfo {
+  /** Required. Specifies the system which defines the foreign data type. */
+  typeSystem?: ForeignTypeInfoTypeSystemEnum | (string & {}) | undefined;
+}
+/** Schema of a table */
+export interface TableSchema {
+  /** Describes the fields in a table. */
+  fields?: TableFieldSchemaList | undefined;
+  /** Optional. Specifies metadata of the foreign data type definition in field schema (TableFieldSchema.foreign_type_definition). */
+  foreignTypeInfo?: ForeignTypeInfo | undefined;
+}
+/** Spark job logs can be filtered by these fields in Cloud Logging. */
+export interface SparkLoggingInfo {
+  /** Output only. Project ID where the Spark logs were written. */
+  projectId?: string | undefined;
+  /** Output only. Resource type used for logging. */
+  resourceType?: string | undefined;
+}
+/** Statistics for a BigSpark query. Populated as part of JobStatistics2 */
+export interface SparkStatistics {
+  /** Output only. Location where the Spark job is executed. A location is selected by BigQueury for jobs configured to run in a multi-region. */
+  sparkJobLocation?: string | undefined;
+  /** Output only. Logging info is used to generate a link to Cloud Logging. */
+  loggingInfo?: SparkLoggingInfo | undefined;
+  /** Output only. Spark job ID if a Spark job is created successfully. */
+  sparkJobId?: string | undefined;
+  /** Output only. Endpoints returned from Dataproc. Key list: - history_server_endpoint: A link to Spark job UI. */
+  endpoints?: StringMap | undefined;
+  /** Output only. The Google Cloud Storage bucket that is used as the default file system by the Spark application. This field is only filled when the Spark procedure uses the invoker security mode. The `gcsStagingBucket` bucket is inferred from the `@@spark_proc_properties.staging_bucket` system variable (if it is provided). Otherwise, BigQuery creates a default staging bucket for the job and returns the bucket name in this field. Example: * `gs://[bucket_name]` */
+  gcsStagingBucket?: string | undefined;
+  /** Output only. The Cloud KMS encryption key that is used to protect the resources created by the Spark job. If the Spark procedure uses the invoker security mode, the Cloud KMS encryption key is either inferred from the provided system variable, `@@spark_proc_properties.kms_key_name`, or the default key of the BigQuery job's project (if the CMEK organization policy is enforced). Otherwise, the Cloud KMS key is either inferred from the Spark connection associated with the procedure (if it is provided), or from the default key of the Spark connection's project if the CMEK organization policy is enforced. Example: * `projects/[kms_project_id]/locations/[region]/keyRings/[key_region]/cryptoKeys/[key]` */
+  kmsKeyName?: string | undefined;
+}
+export interface BigQueryModelTraining {
+  /** Deprecated. */
+  expectedTotalIterations?: string | undefined;
+  /** Deprecated. */
+  currentIteration?: number | undefined;
+}
 /** Statistics for a query job. */
 export interface JobStatistics2 {
-  /** Output only. Whether the query result was fetched from the query cache. */
-  cacheHit?: boolean | undefined;
-  /** Output only. Referenced logical views for the job. */
-  referencedLogicalViews?: TableReferenceList | undefined;
-  /** Output only. Describes execution plan for the query. */
-  queryPlan?: ExplainQueryStageList | undefined;
-  /** Output only. Stats for EXPORT DATA statement. */
-  exportDataStatistics?: ExportDataStatistics | undefined;
-  /** Output only. Statistics related to incremental query results, if enabled for the query. This feature is not yet available. */
-  incrementalResultStats?: IncrementalResultStats | undefined;
-  /** Deprecated. */
-  modelTrainingCurrentIteration?: number | undefined;
-  /** Output only. Total slot milliseconds for the job that ran on external services and billed on the services SKU. This field is only populated for jobs that have external service costs, and is the total of the usage for costs whose billing method is `"SERVICES_SKU"`. */
-  totalServicesSkuSlotMs?: string | undefined;
-  /** Output only. Statistics of a Spark procedure job. */
-  sparkStatistics?: SparkStatistics | undefined;
-  /** Output only. Statistics of materialized views of a query job. */
-  materializedViewStatistics?: MaterializedViewStatistics | undefined;
-  /** Output only. The type of query statement, if valid. Possible values: * `SELECT`: [`SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_list) statement. * `ASSERT`: [`ASSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/debugging-statements#assert) statement. * `INSERT`: [`INSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) statement. * `UPDATE`: [`UPDATE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#update_statement) statement. * `DELETE`: [`DELETE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `MERGE`: [`MERGE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `TRUNCATE_TABLE`: [`TRUNCATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#truncate_table_statement) statement. * `CREATE_TABLE`: [`CREATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement, without `AS SELECT`. * `CREATE_TABLE_AS_SELECT`: [`CREATE TABLE AS SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. * `CREATE_VIEW`: [`CREATE VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement) statement. * `CREATE_MODEL`: [`CREATE MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-create#create_model_statement) statement. * `CREATE_MATERIALIZED_VIEW`: [`CREATE MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) statement. * `CREATE_FUNCTION`: [`CREATE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_function_statement) statement. * `CREATE_TABLE_FUNCTION`: [`CREATE TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_function_statement) statement. * `CREATE_PROCEDURE`: [`CREATE PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_procedure) statement. * `CREATE_ROW_ACCESS_POLICY`: [`CREATE ROW ACCESS POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_row_access_policy_statement) statement. * `CREATE_SCHEMA`: [`CREATE SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement) statement. * `CREATE_EXTERNAL_SCHEMA`: [`CREATE EXTERNAL SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_schema_statement) statement. * `CREATE_EXTERNAL_TABLE`: [`CREATE EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) statement. * `CREATE_SNAPSHOT_TABLE`: [`CREATE SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_snapshot_table_statement) statement. * `CREATE_SEARCH_INDEX`: [`CREATE SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) statement. * `CREATE_VECTOR_INDEX`: [`CREATE VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_vector_index_statement) statement. * `CREATE_CONNECTION`: [`CREATE CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_connection_statement) statement. * `CREATE_DATA_POLICY`: [`CREATE DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_data_policy_statement) statement. * `CREATE_PROPERTY_GRAPH`: [`CREATE PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) statement. * `CREATE_CAPACITY`: [`CREATE CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_capacity_statement) statement. * `CREATE_RESERVATION`: [`CREATE RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_reservation_statement) statement. * `CREATE_ASSIGNMENT`: [`CREATE ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) statement. * `DROP_TABLE`: [`DROP TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_statement) statement. * `DROP_EXTERNAL_TABLE`: [`DROP EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_external_table_statement) statement. * `DROP_VIEW`: [`DROP VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_view_statement) statement. * `DROP_MODEL`: [`DROP MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-drop-model) statement. * `DROP_MATERIALIZED_VIEW`: [`DROP MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_materialized_view_statement) statement. * `DROP_FUNCTION`: [`DROP FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_function_statement) statement. * `DROP_TABLE_FUNCTION`: [`DROP TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_function) statement. * `DROP_PROCEDURE`: [`DROP PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement. * `DROP_SEARCH_INDEX`: [`DROP SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_search_index) statement. * `DROP_VECTOR_INDEX`: [`DROP VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_vector_index) statement. * `DROP_SCHEMA`: [`DROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_schema_statement) statement. * `UNDROP_SCHEMA`: [`UNDROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#undrop_schema_statement) statement. * `DROP_SNAPSHOT_TABLE`: [`DROP SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_snapshot_table_statement) statement. * `DROP_ROW_ACCESS_POLICY`: [`DROP [ALL] ROW ACCESS POLICY|POLICIES`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_row_access_policy_statement) statement. * `DROP_CONNECTION`: [`DROP CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_connection_statement) statement. * `DROP_DATA_POLICY`: [`DROP DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_data_policy) statement. * `DROP_PROPERTY_GRAPH`: [`DROP PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_drop_graph) statement. * `DROP_CAPACITY`: [`DROP CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_capacity_statement) statement. * `DROP_RESERVATION`: [`DROP RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_reservation_statement) statement. * `DROP_ASSIGNMENT`: [`DROP ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) statement. * `ALTER_TABLE`: [`ALTER TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) statement. * `ALTER_VIEW`: [`ALTER VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_view_set_options_statement) statement. * `ALTER_MATERIALIZED_VIEW`: [`ALTER MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) statement. * `ALTER_SCHEMA`: [`ALTER SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_schema_set_options_statement) statement. * `ALTER_MODEL`: [`ALTER MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-alter-model) statement. * `ALTER_SEARCH_INDEX`: [`ALTER SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_search_index_statement) statement. * `ALTER_VECTOR_INDEX`: [`ALTER VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_vector_index_rebuild_statement) statement. * `ALTER_CONNECTION`: [`ALTER CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_connection_set_options_statement) statement. * `ALTER_DATA_POLICY`: [`ALTER DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_data_policy_statement) statement. * `ALTER_PROJECT`: [`ALTER PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_project_set_options_statement) statement. * `ALTER_ORGANIZATION`: [`ALTER ORGANIZATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_organization_set_options_statement) statement. * `ALTER_BI_CAPACITY`: [`ALTER BI_CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_bi_capacity_set_options_statement) statement. * `ALTER_CAPACITY`: [`ALTER CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_capacity_set_options_statement) statement. * `ALTER_RESERVATION`: [`ALTER RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_reservation_set_options_statement) statement. * `SCRIPT`: [`SCRIPT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language) statement. * `CALL`: [`CALL`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. * `BEGIN_TRANSACTION`: [`BEGIN TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#begin_transaction) statement. * `COMMIT_TRANSACTION`: [`COMMIT TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#commit_transaction) statement. * `ROLLBACK_TRANSACTION`: [`ROLLBACK TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#rollback_transaction) statement. * `EXPORT_DATA`: [`EXPORT DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#export_data_statement) statement. * `EXPORT_MODEL`: [`EXPORT MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-export-model) statement. * `EXPORT_METADATA`: [`EXPORT TABLE METADATA`](https://cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) statement, for BigLake Iceberg tables. * `LOAD_DATA`: [`LOAD DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements#load_data_statement) statement. * `GRANT_ON_SCHEMA`: [`GRANT ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_TABLE`: [`GRANT ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. Also used for `GRANT ... ON EXTERNAL TABLE`. * `GRANT_ON_VIEW`: [`GRANT ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_PROJECT`: [`GRANT ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `REVOKE_ON_SCHEMA`: [`REVOKE ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_TABLE`: [`REVOKE ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. Also used for `REVOKE ... ON EXTERNAL TABLE`. * `REVOKE_ON_VIEW`: [`REVOKE ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_PROJECT`: [`REVOKE ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. */
-  statementType?: string | undefined;
-  /** Output only. Referenced dataset for DCL statement. */
-  dclTargetDataset?: DatasetReference | undefined;
-  /** Output only. The table after rename. Present only for ALTER TABLE RENAME TO query. */
-  ddlDestinationTable?: TableReference | undefined;
-  /** Output only. Statistics related to GenAI usage in the query. */
-  genAiStats?: GenAiStats | undefined;
-  /** Output only. Search indexing specific statistics. */
-  searchIndexingStats?: SearchIndexingStats | undefined;
-  /** Output only. Performance insights. */
-  performanceInsights?: PerformanceInsights | undefined;
-  /** Output only. Statistics of a BigQuery ML training job. */
-  mlStatistics?: MlStatistics | undefined;
-  /** Output only. Referenced property graphs for the job. Queries that reference more than 50 property graphs will not have a complete list. */
-  referencedPropertyGraphs?: PropertyGraphReferenceList | undefined;
-  /** Output only. If the project is configured to use on-demand pricing, then this field contains the total bytes billed for the job. If the project is configured to use flat-rate pricing, then you are not billed for bytes and this field is informational only. */
-  totalBytesBilled?: string | undefined;
-  /** Output only. The DDL target table. Present only for CREATE/DROP TABLE/VIEW and DROP ALL ROW ACCESS POLICIES queries. */
-  ddlTargetTable?: TableReference | undefined;
-  /** Output only. The DDL target row access policy. Present only for CREATE/DROP ROW ACCESS POLICY queries. */
-  ddlTargetRowAccessPolicy?: RowAccessPolicyReference | undefined;
-  /** Output only. Describes a timeline of job execution. */
-  timeline?: QueryTimelineSampleList | undefined;
-  /** Output only. Storage and caching statistics per cloud provider for queries over object storage. */
-  objectStorageStats?: ObjectStorageStatsList | undefined;
-  /** Output only. GoogleSQL only: list of undeclared query parameters detected during a dry run validation. */
-  undeclaredQueryParameters?: QueryParameterList | undefined;
-  /** Output only. Statistics for a LOAD query. */
-  loadQueryStatistics?: LoadQueryStatistics | undefined;
-  /** Output only. The number of row access policies affected by a DDL statement. Present only for DROP ALL ROW ACCESS POLICIES queries. */
-  ddlAffectedRowAccessPolicyCount?: string | undefined;
   /** Output only. Billing tier for the job. This is a BigQuery-specific concept which is not related to the Google Cloud notion of "free tier". The value here is a measure of the query's resource consumption relative to the amount of data scanned. For on-demand queries, the limit is 100, and all queries within this limit are billed at the standard on-demand rates. On-demand queries that exceed this limit will fail with a billingTierLimitExceeded error. */
   billingTier?: number | undefined;
+  /** Output only. Statistics related to incremental query results, if enabled for the query. This feature is not yet available. */
+  incrementalResultStats?: IncrementalResultStats | undefined;
+  /** Output only. Slot-milliseconds for the job. */
+  totalSlotMs?: string | undefined;
+  /** Output only. Statistics of a BigQuery ML training job. */
+  mlStatistics?: MlStatistics | undefined;
+  /** Output only. Performance insights. */
+  performanceInsights?: PerformanceInsights | undefined;
+  /** Output only. BI Engine specific Statistics. */
+  biEngineStatistics?: BiEngineStatistics | undefined;
+  /** Output only. Job resource usage breakdown by reservation. This field reported misleading information and will no longer be populated. */
+  reservationUsage?: JobStatistics2ReservationUsageItemList | undefined;
+  /** Output only. Stats for EXPORT DATA statement. */
+  exportDataStatistics?: ExportDataStatistics | undefined;
   /** Output only. Referenced tables for the job. */
   referencedTables?: TableReferenceList | undefined;
+  /** Output only. The DDL target dataset. Present only for CREATE/ALTER/DROP SCHEMA(dataset) queries. */
+  ddlTargetDataset?: DatasetReference | undefined;
+  /** Deprecated. */
+  modelTrainingCurrentIteration?: number | undefined;
+  /** Output only. The DDL operation performed, possibly dependent on the pre-existence of the DDL target. */
+  ddlOperationPerformed?: string | undefined;
+  /** Output only. The type of query statement, if valid. Possible values: * `SELECT`: [`SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_list) statement. * `ASSERT`: [`ASSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/debugging-statements#assert) statement. * `INSERT`: [`INSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) statement. * `UPDATE`: [`UPDATE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#update_statement) statement. * `DELETE`: [`DELETE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `MERGE`: [`MERGE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `TRUNCATE_TABLE`: [`TRUNCATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#truncate_table_statement) statement. * `CREATE_TABLE`: [`CREATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement, without `AS SELECT`. * `CREATE_TABLE_AS_SELECT`: [`CREATE TABLE AS SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. * `CREATE_VIEW`: [`CREATE VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement) statement. * `CREATE_MODEL`: [`CREATE MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-create#create_model_statement) statement. * `CREATE_MATERIALIZED_VIEW`: [`CREATE MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) statement. * `CREATE_FUNCTION`: [`CREATE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_function_statement) statement. * `CREATE_TABLE_FUNCTION`: [`CREATE TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_function_statement) statement. * `CREATE_PROCEDURE`: [`CREATE PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_procedure) statement. * `CREATE_ROW_ACCESS_POLICY`: [`CREATE ROW ACCESS POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_row_access_policy_statement) statement. * `CREATE_SCHEMA`: [`CREATE SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement) statement. * `CREATE_EXTERNAL_SCHEMA`: [`CREATE EXTERNAL SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_schema_statement) statement. * `CREATE_EXTERNAL_TABLE`: [`CREATE EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) statement. * `CREATE_SNAPSHOT_TABLE`: [`CREATE SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_snapshot_table_statement) statement. * `CREATE_SEARCH_INDEX`: [`CREATE SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) statement. * `CREATE_VECTOR_INDEX`: [`CREATE VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_vector_index_statement) statement. * `CREATE_CONNECTION`: [`CREATE CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_connection_statement) statement. * `CREATE_DATA_POLICY`: [`CREATE DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_data_policy_statement) statement. * `CREATE_PROPERTY_GRAPH`: [`CREATE PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) statement. * `CREATE_CAPACITY`: [`CREATE CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_capacity_statement) statement. * `CREATE_RESERVATION`: [`CREATE RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_reservation_statement) statement. * `CREATE_ASSIGNMENT`: [`CREATE ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) statement. * `DROP_TABLE`: [`DROP TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_statement) statement. * `DROP_EXTERNAL_TABLE`: [`DROP EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_external_table_statement) statement. * `DROP_VIEW`: [`DROP VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_view_statement) statement. * `DROP_MODEL`: [`DROP MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-drop-model) statement. * `DROP_MATERIALIZED_VIEW`: [`DROP MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_materialized_view_statement) statement. * `DROP_FUNCTION`: [`DROP FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_function_statement) statement. * `DROP_TABLE_FUNCTION`: [`DROP TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_function) statement. * `DROP_PROCEDURE`: [`DROP PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement. * `DROP_SEARCH_INDEX`: [`DROP SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_search_index) statement. * `DROP_VECTOR_INDEX`: [`DROP VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_vector_index) statement. * `DROP_SCHEMA`: [`DROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_schema_statement) statement. * `UNDROP_SCHEMA`: [`UNDROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#undrop_schema_statement) statement. * `DROP_SNAPSHOT_TABLE`: [`DROP SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_snapshot_table_statement) statement. * `DROP_ROW_ACCESS_POLICY`: [`DROP [ALL] ROW ACCESS POLICY|POLICIES`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_row_access_policy_statement) statement. * `DROP_CONNECTION`: [`DROP CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_connection_statement) statement. * `DROP_DATA_POLICY`: [`DROP DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_data_policy) statement. * `DROP_PROPERTY_GRAPH`: [`DROP PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_drop_graph) statement. * `DROP_CAPACITY`: [`DROP CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_capacity_statement) statement. * `DROP_RESERVATION`: [`DROP RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_reservation_statement) statement. * `DROP_ASSIGNMENT`: [`DROP ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) statement. * `ALTER_TABLE`: [`ALTER TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) statement. * `ALTER_VIEW`: [`ALTER VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_view_set_options_statement) statement. * `ALTER_MATERIALIZED_VIEW`: [`ALTER MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) statement. * `ALTER_SCHEMA`: [`ALTER SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_schema_set_options_statement) statement. * `ALTER_MODEL`: [`ALTER MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-alter-model) statement. * `ALTER_SEARCH_INDEX`: [`ALTER SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_search_index_statement) statement. * `ALTER_VECTOR_INDEX`: [`ALTER VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_vector_index_rebuild_statement) statement. * `ALTER_CONNECTION`: [`ALTER CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_connection_set_options_statement) statement. * `ALTER_DATA_POLICY`: [`ALTER DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_data_policy_statement) statement. * `ALTER_PROJECT`: [`ALTER PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_project_set_options_statement) statement. * `ALTER_ORGANIZATION`: [`ALTER ORGANIZATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_organization_set_options_statement) statement. * `ALTER_BI_CAPACITY`: [`ALTER BI_CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_bi_capacity_set_options_statement) statement. * `ALTER_CAPACITY`: [`ALTER CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_capacity_set_options_statement) statement. * `ALTER_RESERVATION`: [`ALTER RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_reservation_set_options_statement) statement. * `SCRIPT`: [`SCRIPT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language) statement. * `CALL`: [`CALL`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. * `BEGIN_TRANSACTION`: [`BEGIN TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#begin_transaction) statement. * `COMMIT_TRANSACTION`: [`COMMIT TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#commit_transaction) statement. * `ROLLBACK_TRANSACTION`: [`ROLLBACK TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#rollback_transaction) statement. * `EXPORT_DATA`: [`EXPORT DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#export_data_statement) statement. * `EXPORT_MODEL`: [`EXPORT MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-export-model) statement. * `EXPORT_METADATA`: [`EXPORT TABLE METADATA`](https://cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) statement, for BigLake Iceberg tables. * `LOAD_DATA`: [`LOAD DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements#load_data_statement) statement. * `GRANT_ON_SCHEMA`: [`GRANT ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_TABLE`: [`GRANT ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. Also used for `GRANT ... ON EXTERNAL TABLE`. * `GRANT_ON_VIEW`: [`GRANT ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_PROJECT`: [`GRANT ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `REVOKE_ON_SCHEMA`: [`REVOKE ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_TABLE`: [`REVOKE ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. Also used for `REVOKE ... ON EXTERNAL TABLE`. * `REVOKE_ON_VIEW`: [`REVOKE ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_PROJECT`: [`REVOKE ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. */
+  statementType?: string | undefined;
+  /** Output only. Statistics of metadata cache usage in a query for BigLake tables. */
+  metadataCacheStatistics?: MetadataCacheStatistics | undefined;
+  /** Output only. If the project is configured to use on-demand pricing, then this field contains the total bytes billed for the job. If the project is configured to use flat-rate pricing, then you are not billed for bytes and this field is informational only. */
+  totalBytesBilled?: string | undefined;
+  /** Output only. Referenced table for DCL statement. */
+  dclTargetTable?: TableReference | undefined;
+  /** Output only. Vector Search query specific statistics. */
+  vectorSearchStatistics?: VectorSearchStatistics | undefined;
+  /** Output only. Referenced view for DCL statement. */
+  dclTargetView?: TableReference | undefined;
+  /** Output only. Whether the query result was fetched from the query cache. */
+  cacheHit?: boolean | undefined;
+  /** Output only. Search query specific statistics. */
+  searchStatistics?: SearchStatistics | undefined;
+  /** Output only. Describes a timeline of job execution. */
+  timeline?: QueryTimelineSampleList | undefined;
+  /** Output only. Total bytes processed for the job. */
+  totalBytesProcessed?: string | undefined;
+  /** Output only. Referenced dataset for DCL statement. */
+  dclTargetDataset?: DatasetReference | undefined;
+  /** Output only. Vector Search indexing specific statistics. */
+  vectorSearchIndexingStats?: VectorSearchIndexingStats | undefined;
+  /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
+  numDmlAffectedRows?: string | undefined;
+  /** Output only. Describes execution plan for the query. */
+  queryPlan?: ExplainQueryStageList | undefined;
+  /** Output only. Detailed statistics for DML statements INSERT, UPDATE, DELETE, MERGE or TRUNCATE. */
+  dmlStats?: DmlStatistics | undefined;
+  /** Output only. Statistics for a LOAD query. */
+  loadQueryStatistics?: LoadQueryStatistics | undefined;
+  /** Output only. For dry-run jobs, totalBytesProcessed is an estimate and this field specifies the accuracy of the estimate. Possible values can be: UNKNOWN: accuracy of the estimate is unknown. PRECISE: estimate is precise. LOWER_BOUND: estimate is lower bound of what the query would cost. UPPER_BOUND: estimate is upper bound of what the query would cost. */
+  totalBytesProcessedAccuracy?: string | undefined;
+  /** Output only. Referenced property graphs for the job. Queries that reference more than 50 property graphs will not have a complete list. */
+  referencedPropertyGraphs?: PropertyGraphReferenceList | undefined;
+  /** Output only. Storage and caching statistics per cloud provider for queries over object storage. */
+  objectStorageStats?: ObjectStorageStatsList | undefined;
+  /** Output only. Referenced routines for the job. */
+  referencedRoutines?: RoutineReferenceList | undefined;
+  /** Output only. The DDL target table. Present only for CREATE/DROP TABLE/VIEW and DROP ALL ROW ACCESS POLICIES queries. */
+  ddlTargetTable?: TableReference | undefined;
+  /** Output only. Query optimization information for a QUERY job. */
+  queryInfo?: QueryInfo | undefined;
+  /** Deprecated. */
+  modelTrainingExpectedTotalIteration?: string | undefined;
+  /** Output only. The table after rename. Present only for ALTER TABLE RENAME TO query. */
+  ddlDestinationTable?: TableReference | undefined;
+  /** Output only. Total slot milliseconds for the job that ran on external services and billed on the services SKU. This field is only populated for jobs that have external service costs, and is the total of the usage for costs whose billing method is `"SERVICES_SKU"`. */
+  totalServicesSkuSlotMs?: string | undefined;
+  /** Output only. Statistics of materialized views of a query job. */
+  materializedViewStatistics?: MaterializedViewStatistics | undefined;
+  /** Output only. The DDL target row access policy. Present only for CREATE/DROP ROW ACCESS POLICY queries. */
+  ddlTargetRowAccessPolicy?: RowAccessPolicyReference | undefined;
+  /** Output only. Referenced logical views for the job. */
+  referencedLogicalViews?: TableReferenceList | undefined;
   /** Output only. Total bytes transferred for BigQuery Omni queries from the remote cloud back to Google Cloud. This tracks data movement over Google-managed connections (like query results). It doesn't include input data read from the external data lake (for example, S3) because that data stays within the remote cloud. */
   transferredBytes?: string | undefined;
   /** Output only. Total number of partitions processed from all partitioned tables referenced in the job. */
   totalPartitionsProcessed?: string | undefined;
-  /** Output only. Job cost breakdown as bigquery internal cost and external service costs. */
-  externalServiceCosts?: ExternalServiceCostList | undefined;
-  /** Output only. The schema of the results. Present only for successful dry run of non-legacy SQL queries. */
-  schema?: TableSchema | undefined;
-  /** Output only. For dry-run jobs, totalBytesProcessed is an estimate and this field specifies the accuracy of the estimate. Possible values can be: UNKNOWN: accuracy of the estimate is unknown. PRECISE: estimate is precise. LOWER_BOUND: estimate is lower bound of what the query would cost. UPPER_BOUND: estimate is upper bound of what the query would cost. */
-  totalBytesProcessedAccuracy?: string | undefined;
-  /** Output only. Referenced routines for the job. */
-  referencedRoutines?: RoutineReferenceList | undefined;
-  /** Output only. Query optimization information for a QUERY job. */
-  queryInfo?: QueryInfo | undefined;
-  /** Output only. Vector Search query specific statistics. */
-  vectorSearchStatistics?: VectorSearchStatistics | undefined;
-  /** Deprecated. */
-  modelTrainingExpectedTotalIteration?: string | undefined;
-  /** Output only. Detailed statistics for DML statements INSERT, UPDATE, DELETE, MERGE or TRUNCATE. */
-  dmlStats?: DmlStatistics | undefined;
+  /** Output only. Search indexing specific statistics. */
+  searchIndexingStats?: SearchIndexingStats | undefined;
   /** Output only. [Beta] The DDL target routine. Present only for CREATE/DROP FUNCTION/PROCEDURE queries. */
   ddlTargetRoutine?: RoutineReference | undefined;
-  /** Deprecated. */
-  modelTraining?: BigQueryModelTraining | undefined;
-  /** Output only. The DDL target dataset. Present only for CREATE/ALTER/DROP SCHEMA(dataset) queries. */
-  ddlTargetDataset?: DatasetReference | undefined;
-  /** Output only. The DDL operation performed, possibly dependent on the pre-existence of the DDL target. */
-  ddlOperationPerformed?: string | undefined;
-  /** Output only. Referenced table for DCL statement. */
-  dclTargetTable?: TableReference | undefined;
-  /** Output only. Referenced view for DCL statement. */
-  dclTargetView?: TableReference | undefined;
-  /** Output only. Statistics of metadata cache usage in a query for BigLake tables. */
-  metadataCacheStatistics?: MetadataCacheStatistics | undefined;
-  /** Output only. Job resource usage breakdown by reservation. This field reported misleading information and will no longer be populated. */
-  reservationUsage?: JobStatistics2ReservationUsageItemList | undefined;
-  /** Output only. BI Engine specific Statistics. */
-  biEngineStatistics?: BiEngineStatistics | undefined;
+  /** Output only. Job cost breakdown as bigquery internal cost and external service costs. */
+  externalServiceCosts?: ExternalServiceCostList | undefined;
   /** Output only. The original estimate of bytes processed for the job. */
   estimatedBytesProcessed?: string | undefined;
-  /** Output only. Slot-milliseconds for the job. */
-  totalSlotMs?: string | undefined;
-  /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
-  numDmlAffectedRows?: string | undefined;
-  /** Output only. Total bytes processed for the job. */
-  totalBytesProcessed?: string | undefined;
-  /** Output only. Search query specific statistics. */
-  searchStatistics?: SearchStatistics | undefined;
-  /** Output only. Vector Search indexing specific statistics. */
-  vectorSearchIndexingStats?: VectorSearchIndexingStats | undefined;
+  /** Output only. Statistics related to GenAI usage in the query. */
+  genAiStats?: GenAiStats | undefined;
+  /** Output only. GoogleSQL only: list of undeclared query parameters detected during a dry run validation. */
+  undeclaredQueryParameters?: QueryParameterList | undefined;
+  /** Output only. The schema of the results. Present only for successful dry run of non-legacy SQL queries. */
+  schema?: TableSchema | undefined;
+  /** Output only. Statistics of a Spark procedure job. */
+  sparkStatistics?: SparkStatistics | undefined;
+  /** Deprecated. */
+  modelTraining?: BigQueryModelTraining | undefined;
+  /** Output only. The number of row access policies affected by a DDL statement. Present only for DROP ALL ROW ACCESS POLICIES queries. */
+  ddlAffectedRowAccessPolicyCount?: string | undefined;
+}
+/** Statistics for row-level security. */
+export interface RowLevelSecurityStatistics {
+  /** Whether any accessed data was protected by row access policies. */
+  rowLevelSecurityApplied?: boolean | undefined;
 }
 /** Statistics for data-masking. */
 export interface DataMaskingStatistics {
@@ -2588,21 +1951,12 @@ export interface DataMaskingStatistics {
 }
 /** Statistics for a copy job. */
 export interface JobStatistics5 {
+  /** Output only. Destination region for a cross-region copy job. Not set for in-region copy jobs. */
+  remoteDestinationRegion?: string | undefined;
   /** Output only. Number of logical bytes copied to the destination table. */
   copiedLogicalBytes?: string | undefined;
   /** Output only. Number of rows copied to the destination table. */
   copiedRows?: string | undefined;
-  /** Output only. Destination region for a cross-region copy job. Not set for in-region copy jobs. */
-  remoteDestinationRegion?: string | undefined;
-}
-/** Statistics for an extract job. */
-export interface JobStatistics4 {
-  /** Output only. Number of user bytes extracted into the result. This is the byte count as computed by BigQuery for billing purposes and doesn't have any relationship with the number of actual result bytes extracted in the desired format. */
-  inputBytes?: string | undefined;
-  /** Output only. Describes a timeline of job execution. */
-  timeline?: QueryTimelineSampleList | undefined;
-  /** Output only. Number of files per destination URI or URI pattern specified in the extract configuration. These values will be in the same order as the URIs specified in the 'destinationUris' field. */
-  destinationUriFileCounts?: StringList | undefined;
 }
 export type ScriptStatisticsEvaluationKindEnum =
   | "EVALUATION_KIND_UNSPECIFIED"
@@ -2610,16 +1964,16 @@ export type ScriptStatisticsEvaluationKindEnum =
   | "EXPRESSION";
 /** Represents the location of the statement/expression being evaluated. Line and column numbers are defined as follows: - Line and column numbers start with one. That is, line 1 column 1 denotes the start of the script. - When inside a stored procedure, all line/column numbers are relative to the procedure body, not the script in which the procedure was defined. - Start/end positions exclude leading/trailing comments and whitespace. The end position always ends with a ";", when present. - Multi-byte Unicode characters are treated as just one column. - If the original script (or procedure definition) contains TAB characters, a tab "snaps" the indentation forward to the nearest multiple of 8 characters, plus 1. For example, a TAB on column 1, 2, 3, 4, 5, 6 , or 8 will advance the next character to column 9. A TAB on column 9, 10, 11, 12, 13, 14, 15, or 16 will advance the next character to column 17. */
 export interface ScriptStackFrame {
-  /** Output only. One-based end column. */
-  endColumn?: number | undefined;
-  /** Output only. One-based start column. */
-  startColumn?: number | undefined;
-  /** Output only. Text of the current statement/expression. */
-  text?: string | undefined;
-  /** Output only. One-based end line. */
-  endLine?: number | undefined;
   /** Output only. Name of the active procedure, empty if in a top-level script. */
   procedureId?: string | undefined;
+  /** Output only. Text of the current statement/expression. */
+  text?: string | undefined;
+  /** Output only. One-based start column. */
+  startColumn?: number | undefined;
+  /** Output only. One-based end column. */
+  endColumn?: number | undefined;
+  /** Output only. One-based end line. */
+  endLine?: number | undefined;
   /** Output only. One-based start line. */
   startLine?: number | undefined;
 }
@@ -2631,90 +1985,89 @@ export interface ScriptStatistics {
   /** Stack trace showing the line/column/procedure name of each frame on the stack at the point where the current evaluation happened. The leaf frame is first, the primary script is last. Never empty. */
   stackFrames?: ScriptStackFrameList | undefined;
 }
-/** [Alpha] Information of a multi-statement transaction. */
-export interface TransactionInfo {
-  /** Output only. [Alpha] Id of the transaction. */
-  transactionId?: string | undefined;
-}
 /** Statistics for a load job. */
 export interface JobStatistics3 {
-  /** Output only. Number of source files in a load job. */
-  inputFiles?: string | undefined;
-  /** Output only. Size of the loaded data in bytes. Note that while a load job is in the running state, this value may change. */
-  outputBytes?: string | undefined;
   /** Output only. The number of bad records encountered. Note that if the job has failed because of more bad records encountered than the maximum allowed in the load job configuration, then this number can be less than the total number of bad records present in the input data. */
   badRecords?: string | undefined;
-  /** Output only. Number of bytes of source data in a load job. */
-  inputFileBytes?: string | undefined;
-  /** Output only. Describes a timeline of job execution. */
-  timeline?: QueryTimelineSampleList | undefined;
   /** Output only. Number of rows imported in a load job. Note that while an import job is in the running state, this value may change. */
   outputRows?: string | undefined;
+  /** Output only. Describes a timeline of job execution. */
+  timeline?: QueryTimelineSampleList | undefined;
+  /** Output only. Number of bytes of source data in a load job. */
+  inputFileBytes?: string | undefined;
+  /** Output only. Size of the loaded data in bytes. Note that while a load job is in the running state, this value may change. */
+  outputBytes?: string | undefined;
+  /** Output only. Number of source files in a load job. */
+  inputFiles?: string | undefined;
 }
-/** Statistics for row-level security. */
-export interface RowLevelSecurityStatistics {
-  /** Whether any accessed data was protected by row access policies. */
-  rowLevelSecurityApplied?: boolean | undefined;
+export type JobStatisticsEditionEnum =
+  | "RESERVATION_EDITION_UNSPECIFIED"
+  | "STANDARD"
+  | "ENTERPRISE"
+  | "ENTERPRISE_PLUS";
+/** A job reference is a fully qualified identifier for referring to a job. */
+export interface JobReference {
+  /** Required. The ID of the project containing this job. */
+  projectId?: string | undefined;
+  /** Optional. The geographic location of the job. The default value is US. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations */
+  location?: string | undefined;
+  /** Required. The ID of the job. The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), or dashes (-). The maximum length is 1,024 characters. */
+  jobId?: string | undefined;
 }
 export type JobStatisticsReservationUsageItem = JobStatistics2ReservationUsageItem;
 export type JobStatisticsReservationUsageItemList = Array<JobStatistics2ReservationUsageItem>;
-/** [Preview] Information related to sessions. */
-export interface SessionInfo {
-  /** Output only. The id of the session. */
-  sessionId?: string | undefined;
-}
 /** Statistics for a single job execution. */
 export interface JobStatistics {
-  /** Output only. Name of edition corresponding to the reservation for this job at the time of this update. */
-  edition?: JobStatisticsEditionEnum | (string & {}) | undefined;
+  /** Output only. Statistics for an extract job. */
+  extract?: JobStatistics4 | undefined;
+  /** Output only. The list of remote regions from which a global query accesses data. This field is populated only for parent global query jobs in the primary execution region. It is empty for child global query jobs and single-region queries. For more information, see [Global queries](https://cloud.google.com/bigquery/docs/global-queries). */
+  globalQueryRemoteRegions?: StringList | undefined;
+  /** Output only. [Alpha] Information of the multi-statement transaction if this job is part of one. This property is only expected on a child job or a job that is in a session. A script parent job is not part of the transaction started in the script. */
+  transactionInfo?: TransactionInfo | undefined;
+  /** Output only. Information of the session if this job is part of one. */
+  sessionInfo?: SessionInfo | undefined;
+  /** Output only. End time of this job, in milliseconds since the epoch. This field will be present whenever a job is in the DONE state. */
+  endTime?: string | undefined;
+  /** Output only. Quotas which delayed this job's start time. */
+  quotaDeferments?: StringList | undefined;
+  /** Output only. Number of child jobs executed. */
+  numChildJobs?: string | undefined;
   /** Output only. Statistics for a query job. */
   query?: JobStatistics2 | undefined;
-  /** Output only. The duration in milliseconds of the execution of the final attempt of this job, as BigQuery may internally re-attempt to execute the job. */
-  finalExecutionDurationMs?: string | undefined;
-  /** Output only. Statistics for data-masking. Present only for query and extract jobs. */
-  dataMaskingStatistics?: DataMaskingStatistics | undefined;
   /** Output only. Total bytes processed for the job. */
   totalBytesProcessed?: string | undefined;
   /** Output only. Start time of this job, in milliseconds since the epoch. This field will be present when the job transitions from the PENDING state to either RUNNING or DONE. */
   startTime?: string | undefined;
-  /** Output only. Creation time of this job, in milliseconds since the epoch. This field will be present on all jobs. */
-  creationTime?: string | undefined;
-  /** Output only. The reservation group path of the reservation assigned to this job. This field has a limit of 10 nested reservation groups. This is to maintain consistency between reservations info schema and jobs info schema. The first reservation group is the root reservation group and the last is the leaf or lowest level reservation group. */
-  reservationGroupPath?: StringList | undefined;
-  /** Output only. Statistics for a copy job. */
-  copy?: JobStatistics5 | undefined;
-  /** Output only. Slot-milliseconds for the job. */
-  totalSlotMs?: string | undefined;
-  /** Output only. [TrustedTester] Job progress (0.0 -> 1.0) for LOAD and EXTRACT jobs. */
-  completionRatio?: number | undefined;
-  /** Output only. Statistics for an extract job. */
-  extract?: JobStatistics4 | undefined;
-  /** Output only. If this a child job of a script, specifies information about the context of this job within the script. */
-  scriptStatistics?: ScriptStatistics | undefined;
-  /** Output only. Quotas which delayed this job's start time. */
-  quotaDeferments?: StringList | undefined;
-  /** Output only. [Alpha] Information of the multi-statement transaction if this job is part of one. This property is only expected on a child job or a job that is in a session. A script parent job is not part of the transaction started in the script. */
-  transactionInfo?: TransactionInfo | undefined;
-  /** Output only. End time of this job, in milliseconds since the epoch. This field will be present whenever a job is in the DONE state. */
-  endTime?: string | undefined;
-  /** Output only. Statistics for a load job. */
-  load?: JobStatistics3 | undefined;
-  /** Output only. The list of remote regions from which a global query accesses data. This field is populated only for parent global query jobs in the primary execution region. It is empty for child global query jobs and single-region queries. For more information, see [Global queries](https://cloud.google.com/bigquery/docs/global-queries). */
-  globalQueryRemoteRegions?: StringList | undefined;
-  /** Output only. If this is a child job, specifies the job ID of the parent. */
-  parentJobId?: string | undefined;
-  /** Output only. Reference to the parent global query job, if this is a child global query job. This field is populated only for child global query jobs (remote subqueries or cross-region table copy jobs) executed in remote regions on behalf of a global query. It contains the project ID, job ID, and location of the parent global query job. It is unset for parent global query jobs and single-region queries. For more information, see [Global queries](https://cloud.google.com/bigquery/docs/global-queries). */
-  parentGlobalQueryJob?: JobReference | undefined;
   /** Output only. Statistics for row-level security. Present only for query and extract jobs. */
   rowLevelSecurityStatistics?: RowLevelSecurityStatistics | undefined;
-  /** Output only. Job resource usage breakdown by reservation. This field reported misleading information and will no longer be populated. */
-  reservationUsage?: JobStatisticsReservationUsageItemList | undefined;
-  /** Output only. Information of the session if this job is part of one. */
-  sessionInfo?: SessionInfo | undefined;
-  /** Output only. Number of child jobs executed. */
-  numChildJobs?: string | undefined;
+  /** Output only. If this is a child job, specifies the job ID of the parent. */
+  parentJobId?: string | undefined;
+  /** Output only. Statistics for data-masking. Present only for query and extract jobs. */
+  dataMaskingStatistics?: DataMaskingStatistics | undefined;
+  /** Output only. Statistics for a copy job. */
+  copy?: JobStatistics5 | undefined;
   /** Output only. Name of the primary reservation assigned to this job. Note that this could be different than reservations reported in the reservation usage field if parent reservations were used to execute this job. */
   reservation_id?: string | undefined;
+  /** Output only. The reservation group path of the reservation assigned to this job. This field has a limit of 10 nested reservation groups. This is to maintain consistency between reservations info schema and jobs info schema. The first reservation group is the root reservation group and the last is the leaf or lowest level reservation group. */
+  reservationGroupPath?: StringList | undefined;
+  /** Output only. If this a child job of a script, specifies information about the context of this job within the script. */
+  scriptStatistics?: ScriptStatistics | undefined;
+  /** Output only. Slot-milliseconds for the job. */
+  totalSlotMs?: string | undefined;
+  /** Output only. Statistics for a load job. */
+  load?: JobStatistics3 | undefined;
+  /** Output only. Name of edition corresponding to the reservation for this job at the time of this update. */
+  edition?: JobStatisticsEditionEnum | (string & {}) | undefined;
+  /** Output only. Reference to the parent global query job, if this is a child global query job. This field is populated only for child global query jobs (remote subqueries or cross-region table copy jobs) executed in remote regions on behalf of a global query. It contains the project ID, job ID, and location of the parent global query job. It is unset for parent global query jobs and single-region queries. For more information, see [Global queries](https://cloud.google.com/bigquery/docs/global-queries). */
+  parentGlobalQueryJob?: JobReference | undefined;
+  /** Output only. Creation time of this job, in milliseconds since the epoch. This field will be present on all jobs. */
+  creationTime?: string | undefined;
+  /** Output only. Job resource usage breakdown by reservation. This field reported misleading information and will no longer be populated. */
+  reservationUsage?: JobStatisticsReservationUsageItemList | undefined;
+  /** Output only. The duration in milliseconds of the execution of the final attempt of this job, as BigQuery may internally re-attempt to execute the job. */
+  finalExecutionDurationMs?: string | undefined;
+  /** Output only. [TrustedTester] Job progress (0.0 -> 1.0) for LOAD and EXTRACT jobs. */
+  completionRatio?: number | undefined;
 }
 export type JobCreationReasonCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -2727,44 +2080,652 @@ export interface JobCreationReason {
   /** Output only. Specifies the high level reason why a Job was created. */
   code?: JobCreationReasonCodeEnum | (string & {}) | undefined;
 }
+/** Configures table clustering. */
+export interface Clustering {
+  /** One or more fields on which data should be clustered. Only top-level, non-repeated, simple-type fields are supported. The ordering of the clustering fields should be prioritized from most to least important for filtering purposes. For additional information, see [Introduction to clustered tables](https://cloud.google.com/bigquery/docs/clustered-tables#limitations). */
+  fields?: StringList | undefined;
+}
+export type IntegerList = Array<number>;
+/** Options for configuring hive partitioning detect. */
+export interface HivePartitioningOptions {
+  /** Optional. When set, what mode of hive partitioning to use when reading data. The following modes are supported: * AUTO: automatically infer partition key name(s) and type(s). * STRINGS: automatically infer partition key name(s). All types are strings. * CUSTOM: partition key schema is encoded in the source URI prefix. Not all storage formats support hive partitioning. Requesting hive partitioning on an unsupported format will lead to an error. Currently supported formats are: JSON, CSV, ORC, Avro and Parquet. */
+  mode?: string | undefined;
+  /** Optional. If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. Note that this field should only be true when creating a permanent external table or querying a temporary external table. Hive-partitioned loads with require_partition_filter explicitly set to true will fail. */
+  requirePartitionFilter?: boolean | undefined;
+  /** Optional. When hive partition detection is requested, a common prefix for all source uris must be required. The prefix must end immediately before the partition key encoding begins. For example, consider files following this data layout: gs://bucket/path_to_table/dt=2019-06-01/country=USA/id=7/file.avro gs://bucket/path_to_table/dt=2019-05-31/country=CA/id=3/file.avro When hive partitioning is requested with either AUTO or STRINGS detection, the common prefix can be either of gs://bucket/path_to_table or gs://bucket/path_to_table/. CUSTOM detection requires encoding the partitioning schema immediately after the common prefix. For CUSTOM, any of * gs://bucket/path_to_table/{dt:DATE}/{country:STRING}/{id:INTEGER} * gs://bucket/path_to_table/{dt:STRING}/{country:STRING}/{id:INTEGER} * gs://bucket/path_to_table/{dt:DATE}/{country:STRING}/{id:STRING} would all be valid source URI prefixes. */
+  sourceUriPrefix?: string | undefined;
+  /** Output only. For permanent external tables, this field is populated with the hive partition keys in the order they were inferred. The types of the partition keys can be deduced by checking the table schema (which will include the partition keys). Not every API will populate this field in the output. For example, Tables.Get will populate it, but Tables.List will not contain this field. */
+  fields?: StringList | undefined;
+}
+/** Properties for the destination table. */
+export interface DestinationTableProperties {
+  /** Optional. Friendly name for the destination table. If the table already exists, it should be same as the existing friendly name. */
+  friendlyName?: string | undefined;
+  /** Internal use only. */
+  expirationTime?: string | undefined;
+  /** Optional. The labels associated with this table. You can use these to organize and group your tables. This will only be used if the destination table is newly created. If the table already exists and labels are different than the current labels are provided, the job will fail. */
+  labels?: StringMap | undefined;
+  /** Optional. The description for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current description is provided, the job will fail. */
+  description?: string | undefined;
+}
+export type JobConfigurationLoadDecimalTargetTypesItemEnum =
+  | "DECIMAL_TARGET_TYPE_UNSPECIFIED"
+  | "NUMERIC"
+  | "BIGNUMERIC"
+  | "STRING";
+export type JobConfigurationLoadDecimalTargetTypesItemEnumList = Array<
+  JobConfigurationLoadDecimalTargetTypesItemEnum | (string & {})
+>;
+export interface TimePartitioning {
+  /** Optional. Number of milliseconds for which to keep the storage for a partition. A wrapper is used here because 0 is an invalid value. */
+  expirationMs?: string | undefined;
+  /** Optional. If not set, the table is partitioned by pseudo column '_PARTITIONTIME'; if set, the table is partitioned by this field. The field must be a top-level TIMESTAMP or DATE field. Its mode must be NULLABLE or REQUIRED. A wrapper is used here because an empty string is an invalid value. */
+  field?: string | undefined;
+  /** Required. The supported types are DAY, HOUR, MONTH, and YEAR, which will generate one partition per day, hour, month, and year, respectively. */
+  type?: string | undefined;
+  /** If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. This field is deprecated; please set the field with the same name on the table itself instead. This field needs a wrapper because we want to output the default value, false, if the user explicitly set it. */
+  requirePartitionFilter?: boolean | undefined;
+}
+export type JobConfigurationLoadSourceColumnMatchEnum =
+  | "SOURCE_COLUMN_MATCH_UNSPECIFIED"
+  | "POSITION"
+  | "NAME";
+/** A connection-level property to customize query behavior. Under JDBC, these correspond directly to connection properties passed to the DriverManager. Under ODBC, these correspond to properties in the connection string. Currently supported connection properties: * **dataset_project_id**: represents the default project for datasets that are used in the query. Setting the system variable `@@dataset_project_id` achieves the same behavior. For more information about system variables, see: https://cloud.google.com/bigquery/docs/reference/system-variables * **time_zone**: represents the default timezone used to run the query. * **session_id**: associates the query with a given session. * **query_label**: associates the query with a given job label. If set, all subsequent queries in a script or session will have this label. For the format in which a you can specify a query label, see labels in the JobConfiguration resource type: https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobconfiguration * **service_account**: indicates the service account to use to run a continuous query. If set, the query job uses the service account to access Google Cloud resources. Service account access is bounded by the IAM permissions that you have granted to the service account. Additional properties are allowed, but ignored. Specifying multiple connection properties with the same key returns an error. */
+export interface ConnectionProperty {
+  /** The key of the property to set. */
+  key?: string | undefined;
+  /** The value of the property to set. */
+  value?: string | undefined;
+}
+export type ConnectionPropertyList = Array<ConnectionProperty>;
+export interface RangePartitioningRange {
+  /** [Experimental] The width of each interval. */
+  interval?: string | undefined;
+  /** [Experimental] The end of range partitioning, exclusive. */
+  end?: string | undefined;
+  /** [Experimental] The start of range partitioning, inclusive. */
+  start?: string | undefined;
+}
+export interface RangePartitioning {
+  /** Required. The name of the column to partition the table on. It must be a top-level, INT64 column whose mode is NULLABLE or REQUIRED. */
+  field?: string | undefined;
+  /** [Experimental] Defines the ranges for range partitioning. */
+  range?: RangePartitioningRange | undefined;
+}
+export type JobConfigurationLoadJsonExtensionEnum = "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON";
+export type ParquetOptionsMapTargetTypeEnum = "MAP_TARGET_TYPE_UNSPECIFIED" | "ARRAY_OF_STRUCT";
+/** Parquet Options for load and make external tables. */
+export interface ParquetOptions {
+  /** Optional. Indicates whether to use schema inference specifically for Parquet LIST logical type. */
+  enableListInference?: boolean | undefined;
+  /** Optional. Indicates how to represent a Parquet map if present. */
+  mapTargetType?: ParquetOptionsMapTargetTypeEnum | (string & {}) | undefined;
+  /** Optional. Indicates whether to infer Parquet ENUM logical type as STRING instead of BYTES by default. */
+  enumAsString?: boolean | undefined;
+}
+export type JobConfigurationLoadFileSetSpecTypeEnum =
+  | "FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH"
+  | "FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST";
+/** Configuration for Cloud KMS encryption settings. */
+export interface EncryptionConfiguration {
+  /** Optional. Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table. The BigQuery Service Account associated with your project requires access to this encryption key. */
+  kmsKeyName?: string | undefined;
+}
+export type JobConfigurationLoadColumnNameCharacterMapEnum =
+  | "COLUMN_NAME_CHARACTER_MAP_UNSPECIFIED"
+  | "STRICT"
+  | "V1"
+  | "V2";
+/** JobConfigurationLoad contains the configuration properties for loading data into a destination table. */
+export interface JobConfigurationLoad {
+  /** Optional. Indicates if we should automatically infer the options and schema for CSV and JSON sources. */
+  autodetect?: boolean | undefined;
+  /** Clustering specification for the destination table. */
+  clustering?: Clustering | undefined;
+  /** Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode. Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table. Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns. The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated. */
+  timestampTargetPrecision?: IntegerList | undefined;
+  /** Optional. When set, configures hive partitioning support. Not all storage formats support hive partitioning -- requesting hive partitioning on an unsupported format will lead to an error, as will providing an invalid specification. */
+  hivePartitioningOptions?: HivePartitioningOptions | undefined;
+  /** Optional. A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types. */
+  nullMarkers?: StringList | undefined;
+  /** Optional. Specifies a string that represents a null value in a CSV file. For example, if you specify "\N", BigQuery interprets "\N" as a null value when loading a CSV file. The default value is the empty string. If you set this property to a custom value, BigQuery throws an error if an empty string is present for all data types except for STRING and BYTE. For STRING and BYTE columns, BigQuery interprets the empty string as an empty value. */
+  nullMarker?: string | undefined;
+  /** Optional. [Experimental] Properties with which to create the destination table if it is new. */
+  destinationTableProperties?: DestinationTableProperties | undefined;
+  /** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). */
+  fieldDelimiter?: string | undefined;
+  /** Allows the schema of the destination table to be updated as a side effect of the load job if a schema is autodetected or supplied in the job configuration. Schema update options are supported in three cases: when writeDisposition is WRITE_APPEND; when writeDisposition is WRITE_TRUNCATE_DATA; when writeDisposition is WRITE_TRUNCATE and the destination table is a partition of a table, specified by partition decorators. For normal tables, WRITE_TRUNCATE will always overwrite the schema. One or more of the following values are specified: * ALLOW_FIELD_ADDITION: allow adding a nullable field to the schema. * ALLOW_FIELD_RELAXATION: allow relaxing a required field in the original schema to nullable. */
+  schemaUpdateOptions?: StringList | undefined;
+  /** Optional. If this property is true, the job creates a new session using a randomly generated session_id. To continue using a created session with subsequent queries, pass the existing session identifier as a `ConnectionProperty` value. The session identifier is returned as part of the `SessionInfo` message within the query statistics. The new session's location will be set to `Job.JobReference.location` if it is present, otherwise it's set to the default location based on existing routing logic. */
+  createSession?: boolean | undefined;
+  /** Defines the list of possible SQL data types to which the source decimal values are converted. This list and the precision and the scale parameters of the decimal field determine the target type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in the specified list and if it supports the precision and the scale. STRING supports all precision and scale values. If none of the listed types supports the precision and the scale, the type supporting the widest range in the specified list is picked, and if a value exceeds the supported range when reading the data, an error will be thrown. Example: Suppose the value of this field is ["NUMERIC", "BIGNUMERIC"]. If (precision,scale) is: * (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> BIGNUMERIC (error if value exceeds supported range). This field cannot contain duplicate types. The order of the types in this field is ignored. For example, ["BIGNUMERIC", "NUMERIC"] is the same as ["NUMERIC", "BIGNUMERIC"] and NUMERIC always takes precedence over BIGNUMERIC. Defaults to ["NUMERIC", "STRING"] for ORC and ["NUMERIC"] for the other file formats. */
+  decimalTargetTypes?: JobConfigurationLoadDecimalTargetTypesItemEnumList | undefined;
+  /** Optional. Date format used for parsing TIMESTAMP values. */
+  timestampFormat?: string | undefined;
+  /** Optional. The format of the data files. For CSV files, specify "CSV". For datastore backups, specify "DATASTORE_BACKUP". For newline-delimited JSON, specify "NEWLINE_DELIMITED_JSON". For Avro, specify "AVRO". For parquet, specify "PARQUET". For orc, specify "ORC". The default value is CSV. */
+  sourceFormat?: string | undefined;
+  /** Optional. The character encoding of the data. The supported values are UTF-8, ISO-8859-1, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. BigQuery decodes the data after the raw, binary data has been split using the values of the `quote` and `fieldDelimiter` properties. If you don't specify an encoding, or if you specify a UTF-8 encoding when the CSV file is not UTF-8 encoded, BigQuery attempts to convert the data to UTF-8. Generally, your data loads successfully, but it may not match byte-for-byte what you expect. To avoid this, specify the correct encoding by using the `--encoding` flag. If BigQuery can't convert a character other than the ASCII `0` character, BigQuery converts the character to the standard Unicode replacement character: U+FFFD. */
+  encoding?: string | undefined;
+  /** Time-based partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
+  timePartitioning?: TimePartitioning | undefined;
+  /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
+  createDisposition?: string | undefined;
+  /** Optional. Date format used for parsing TIME values. */
+  timeFormat?: string | undefined;
+  /** Optional. [Experimental] Configures the load job to copy files directly to the destination BigLake managed table, bypassing file content reading and rewriting. Copying files only is supported when all the following are true: * `source_uris` are located in the same Cloud Storage location as the destination table's `storage_uri` location. * `source_format` is `PARQUET`. * `destination_table` is an existing BigLake managed table. The table's schema does not have flexible column names. The table's columns do not have type parameters other than precision and scale. * No options other than the above are specified. */
+  copyFilesOnly?: boolean | undefined;
+  /** Optional. The maximum number of bad records that BigQuery can ignore when running the job. If the number of bad records exceeds this value, an invalid error is returned in the job result. The default value is 0, which requires that all records are valid. This is only supported for CSV and NEWLINE_DELIMITED_JSON file formats. */
+  maxBadRecords?: number | undefined;
+  /** [Deprecated] The inline schema. For CSV schemas, specify as "Field1:Type1[,Field2:Type2]*". For example, "foo:STRING, bar:INTEGER, baz:FLOAT". */
+  schemaInline?: string | undefined;
+  /** Optional. Date format used for parsing DATE values. */
+  dateFormat?: string | undefined;
+  /** Indicates if BigQuery should allow quoted data sections that contain newline characters in a CSV file. The default value is false. */
+  allowQuotedNewlines?: boolean | undefined;
+  /** Optional. Controls the strategy used to match loaded columns to the schema. If not set, a sensible default is chosen based on how the schema is provided. If autodetect is used, then columns are matched by name. Otherwise, columns are matched by position. This is done to keep the behavior backward-compatible. */
+  sourceColumnMatch?: JobConfigurationLoadSourceColumnMatchEnum | (string & {}) | undefined;
+  /** Optional. Connection properties which can modify the load job behavior. Currently, only the 'session_id' connection property is supported, and is used to resolve _SESSION appearing as the dataset id. */
+  connectionProperties?: ConnectionPropertyList | undefined;
+  /** Optional. The schema for the destination table. The schema can be omitted if the destination table already exists, or if you're loading data from Google Cloud Datastore. */
+  schema?: TableSchema | undefined;
+  /** Optional. When sourceFormat is set to "CSV", this indicates whether the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\x00' to '\x1F') are preserved. */
+  preserveAsciiControlCharacters?: boolean | undefined;
+  /** If sourceFormat is set to "DATASTORE_BACKUP", indicates which entity properties to load into BigQuery from a Cloud Datastore backup. Property names are case sensitive and must be top-level properties. If no properties are specified, BigQuery loads all properties. If any named property isn't found in the Cloud Datastore backup, an invalid error is returned in the job result. */
+  projectionFields?: StringList | undefined;
+  /** Optional. Indicates if BigQuery should allow extra values that are not represented in the table schema. If true, the extra values are ignored. If false, records with extra columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. The sourceFormat property determines what BigQuery treats as an extra value: CSV: Trailing columns JSON: Named values that don't match any column names in the table schema Avro, Parquet, ORC: Fields in the file schema that don't exist in the table schema. */
+  ignoreUnknownValues?: boolean | undefined;
+  /** Optional. Accept rows that are missing trailing optional columns. The missing values are treated as nulls. If false, records with missing trailing columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. Only applicable to CSV, ignored for other formats. */
+  allowJaggedRows?: boolean | undefined;
+  /** [Required] The destination table to load the data into. */
+  destinationTable?: TableReference | undefined;
+  /** Range partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
+  rangePartitioning?: RangePartitioning | undefined;
+  /** Optional. The value that is used to quote data sections in a CSV file. BigQuery converts the string to ISO-8859-1 encoding, and then uses the first byte of the encoded string to split the data in its raw, binary state. The default value is a double-quote ('"'). If your data does not contain quoted sections, set the property value to an empty string. If your data contains quoted newline characters, you must also set the allowQuotedNewlines property to true. To include the specific quote character within a quoted value, precede it with an additional matching quote character. For example, if you want to escape the default character ' " ', use ' "" '. @default " */
+  quote?: string | undefined;
+  /** Optional. Load option to be used together with source_format newline-delimited JSON to indicate that a variant of JSON is being loaded. To load newline-delimited GeoJSON, specify GEOJSON (and source_format must be set to NEWLINE_DELIMITED_JSON). */
+  jsonExtension?: JobConfigurationLoadJsonExtensionEnum | (string & {}) | undefined;
+  /** Optional. Additional properties to set if sourceFormat is set to PARQUET. */
+  parquetOptions?: ParquetOptions | undefined;
+  /** Optional. The user can provide a reference file with the reader schema. This file is only loaded if it is part of source URIs, but is not loaded otherwise. It is enabled for the following formats: AVRO, PARQUET, ORC. */
+  referenceFileSchemaUri?: string | undefined;
+  /** Optional. Specifies how source URIs are interpreted for constructing the file set to load. By default, source URIs are expanded against the underlying storage. You can also specify manifest files to control how the file set is constructed. This option is only applicable to object storage systems. */
+  fileSetSpecType?: JobConfigurationLoadFileSetSpecTypeEnum | (string & {}) | undefined;
+  /** [Required] The fully-qualified URIs that point to your data in Google Cloud. For Google Cloud Storage URIs: Each URI can contain one '*' wildcard character and it must come after the 'bucket' name. Size limits related to load jobs apply to external data sources. For Google Cloud Bigtable URIs: Exactly one URI can be specified and it has be a fully specified and valid HTTPS URL for a Google Cloud Bigtable table. For Google Cloud Datastore backups: Exactly one URI can be specified. Also, the '*' wildcard character is not allowed. */
+  sourceUris?: StringList | undefined;
+  /** Optional. Date format used for parsing DATETIME values. */
+  datetimeFormat?: string | undefined;
+  /** Custom encryption configuration (e.g., Cloud KMS keys) */
+  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Optional. If sourceFormat is set to "AVRO", indicates whether to interpret logical types as the corresponding BigQuery data type (for example, TIMESTAMP), instead of using the raw type (for example, INTEGER). */
+  useAvroLogicalTypes?: boolean | undefined;
+  /** Optional. Character map supported for column names in CSV/Parquet loads. Defaults to STRICT and can be overridden by Project Config Service. Using this option with unsupporting load formats will result in an error. */
+  columnNameCharacterMap?:
+    | JobConfigurationLoadColumnNameCharacterMapEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the data, removes the constraints and uses the schema from the load job. * WRITE_TRUNCATE_DATA: If the table already exists, BigQuery overwrites the data, but keeps the constraints and schema of the existing table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_APPEND. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. */
+  writeDisposition?: string | undefined;
+  /** Optional. The number of rows at the top of a CSV file that BigQuery will skip when loading the data. The default value is 0. This property is useful if you have header rows in the file that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
+  skipLeadingRows?: number | undefined;
+  /** [Deprecated] The format of the schemaInline property. */
+  schemaInlineFormat?: string | undefined;
+  /** Optional. Default time zone that will apply when parsing timestamp values that have no specific time zone. */
+  timeZone?: string | undefined;
+}
+export type ScriptOptionsKeyResultStatementEnum =
+  | "KEY_RESULT_STATEMENT_KIND_UNSPECIFIED"
+  | "LAST"
+  | "FIRST_SELECT";
+/** Options related to script execution. */
+export interface ScriptOptions {
+  /** Timeout period for each statement in a script. */
+  statementTimeoutMs?: string | undefined;
+  /** Limit on the number of bytes billed per statement. Exceeding this budget results in an error. */
+  statementByteBudget?: string | undefined;
+  /** Determines which statement in the script represents the "key result", used to populate the schema and query results of the script job. Default is LAST. */
+  keyResultStatement?: ScriptOptionsKeyResultStatementEnum | (string & {}) | undefined;
+}
+/** This is used for defining User Defined Function (UDF) resources only when using legacy SQL. Users of GoogleSQL should leverage either DDL (e.g. CREATE [TEMPORARY] FUNCTION ... ) or the Routines API to define UDF resources. For additional information on migrating, see: https://cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql#differences_in_user-defined_javascript_functions */
+export interface UserDefinedFunctionResource {
+  /** [Pick one] An inline resource that contains code for a user-defined function (UDF). Providing a inline code resource is equivalent to providing a URI for a file containing the same code. */
+  inlineCode?: string | undefined;
+  /** [Pick one] A code resource to load from a Google Cloud Storage URI (gs://bucket/path). */
+  resourceUri?: string | undefined;
+}
+export type UserDefinedFunctionResourceList = Array<UserDefinedFunctionResource>;
+/** A set of key-value pairs representing the secure context. */
+export interface SecureContext {
+  /** Optional. A set of key-value pairs representing the secure parameter values. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. */
+  secureParameterEntries?: DocumentMap | undefined;
+}
+/** Json Options for load and make external tables. */
+export interface JsonOptions {
+  /** Optional. The character encoding of the data. The supported values are UTF-8, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. */
+  encoding?: string | undefined;
+}
+/** Options for external data sources. */
+export interface AvroOptions {
+  /** Optional. If sourceFormat is set to "AVRO", indicates whether to interpret logical types as the corresponding BigQuery data type (for example, TIMESTAMP), instead of using the raw type (for example, INTEGER). */
+  useAvroLogicalTypes?: boolean | undefined;
+}
+/** Information related to a CSV data source. */
+export interface CsvOptions {
+  /** Optional. Controls the strategy used to match loaded columns to the schema. If not set, a sensible default is chosen based on how the schema is provided. If autodetect is used, then columns are matched by name. Otherwise, columns are matched by position. This is done to keep the behavior backward-compatible. Acceptable values are: POSITION - matches by position. This assumes that the columns are ordered the same way as the schema. NAME - matches by name. This reads the header row as column names and reorders columns to match the field names in the schema. */
+  sourceColumnMatch?: string | undefined;
+  /** Optional. A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types. */
+  nullMarkers?: StringList | undefined;
+  /** Optional. Indicates if BigQuery should allow quoted data sections that contain newline characters in a CSV file. The default value is false. */
+  allowQuotedNewlines?: boolean | undefined;
+  /** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). */
+  fieldDelimiter?: string | undefined;
+  /** Optional. Specifies a string that represents a null value in a CSV file. For example, if you specify "\N", BigQuery interprets "\N" as a null value when querying a CSV file. The default value is the empty string. If you set this property to a custom value, BigQuery throws an error if an empty string is present for all data types except for STRING and BYTE. For STRING and BYTE columns, BigQuery interprets the empty string as an empty value. */
+  nullMarker?: string | undefined;
+  /** Optional. Indicates if the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\x00' to '\x1F') are preserved. */
+  preserveAsciiControlCharacters?: boolean | undefined;
+  /** Optional. The character encoding of the data. The supported values are UTF-8, ISO-8859-1, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. BigQuery decodes the data after the raw, binary data has been split using the values of the quote and fieldDelimiter properties. */
+  encoding?: string | undefined;
+  /** Optional. The value that is used to quote data sections in a CSV file. BigQuery converts the string to ISO-8859-1 encoding, and then uses the first byte of the encoded string to split the data in its raw, binary state. The default value is a double-quote ("). If your data does not contain quoted sections, set the property value to an empty string. If your data contains quoted newline characters, you must also set the allowQuotedNewlines property to true. To include the specific quote character within a quoted value, precede it with an additional matching quote character. For example, if you want to escape the default character ' " ', use ' "" '. */
+  quote?: string | undefined;
+  /** Optional. The number of rows at the top of a CSV file that BigQuery will skip when reading the data. The default value is 0. This property is useful if you have header rows in the file that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
+  skipLeadingRows?: string | undefined;
+  /** Optional. Indicates if BigQuery should accept rows that are missing trailing optional columns. If true, BigQuery treats missing trailing columns as null values. If false, records with missing trailing columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. */
+  allowJaggedRows?: boolean | undefined;
+}
+/** Options specific to Google Sheets data sources. */
+export interface GoogleSheetsOptions {
+  /** Optional. The number of rows at the top of a sheet that BigQuery will skip when reading the data. The default value is 0. This property is useful if you have header rows that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
+  skipLeadingRows?: string | undefined;
+  /** Optional. Range of a sheet to query from. Only used when non-empty. Typical format: sheet_name!top_left_cell_id:bottom_right_cell_id For example: sheet1!A1:B20 */
+  range?: string | undefined;
+}
+export type ExternalDataConfigurationDecimalTargetTypesItemEnum =
+  | "DECIMAL_TARGET_TYPE_UNSPECIFIED"
+  | "NUMERIC"
+  | "BIGNUMERIC"
+  | "STRING";
+export type ExternalDataConfigurationDecimalTargetTypesItemEnumList = Array<
+  ExternalDataConfigurationDecimalTargetTypesItemEnum | (string & {})
+>;
+export type ExternalDataConfigurationMetadataCacheModeEnum =
+  | "METADATA_CACHE_MODE_UNSPECIFIED"
+  | "AUTOMATIC"
+  | "MANUAL";
+export type ExternalDataConfigurationJsonExtensionEnum = "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON";
+export type ExternalDataConfigurationObjectMetadataEnum =
+  | "OBJECT_METADATA_UNSPECIFIED"
+  | "DIRECTORY"
+  | "SIMPLE";
+export type ExternalDataConfigurationFileSetSpecTypeEnum =
+  | "FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH"
+  | "FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST";
+/** Information related to a Bigtable protobuf column. */
+export interface BigtableProtoConfig {
+  /** Optional. The fully qualified proto message name of the protobuf. In the format of "foo.bar.Message". */
+  protoMessageName?: string | undefined;
+  /** Optional. The ID of the Bigtable SchemaBundle resource associated with this protobuf. The ID should be referred to within the parent table, e.g., `foo` rather than `projects/{project}/instances/{instance}/tables/{table}/schemaBundles/foo`. See [more details on Bigtable SchemaBundles](https://docs.cloud.google.com/bigtable/docs/create-manage-protobuf-schemas). */
+  schemaBundleId?: string | undefined;
+}
+/** Information related to a Bigtable column. */
+export interface BigtableColumn {
+  /** Optional. The type to convert the value in cells of this column. The values are expected to be encoded using HBase Bytes.toBytes function when using the BINARY encoding value. Following BigQuery types are allowed (case-sensitive): * BYTES * STRING * INTEGER * FLOAT * BOOLEAN * JSON Default type is BYTES. 'type' can also be set at the column family level. However, the setting at this level takes precedence if 'type' is set at both levels. */
+  type?: string | undefined;
+  /** Qualifier string. */
+  qualifierString?: string | undefined;
+  /** Optional. Protobuf-specific configurations, only takes effect when the encoding is PROTO_BINARY. */
+  protoConfig?: BigtableProtoConfig | undefined;
+  /** Optional. If this is set, only the latest version of value in this column are exposed. 'onlyReadLatest' can also be set at the column family level. However, the setting at this level takes precedence if 'onlyReadLatest' is set at both levels. */
+  onlyReadLatest?: boolean | undefined;
+  /** Optional. The encoding of the values when the type is not STRING. Acceptable encoding values are: TEXT - indicates values are alphanumeric text strings. BINARY - indicates values are encoded using HBase Bytes.toBytes family of functions. PROTO_BINARY - indicates values are encoded using serialized proto messages. This can only be used in combination with JSON type. 'encoding' can also be set at the column family level. However, the setting at this level takes precedence if 'encoding' is set at both levels. */
+  encoding?: string | undefined;
+  /** [Required] Qualifier of the column. Columns in the parent column family that has this exact qualifier are exposed as `.` field. If the qualifier is valid UTF-8 string, it can be specified in the qualifier_string field. Otherwise, a base-64 encoded value must be set to qualifier_encoded. The column field name is the same as the column qualifier. However, if the qualifier is not a valid BigQuery field identifier i.e. does not match a-zA-Z*, a valid identifier must be provided as field_name. */
+  qualifierEncoded?: string | undefined;
+  /** Optional. If the qualifier is not a valid BigQuery field identifier i.e. does not match a-zA-Z*, a valid identifier must be provided as the column field name and is used as field name in queries. */
+  fieldName?: string | undefined;
+}
+export type BigtableColumnList = Array<BigtableColumn>;
+/** Information related to a Bigtable column family. */
+export interface BigtableColumnFamily {
+  /** Optional. The type to convert the value in cells of this column family. The values are expected to be encoded using HBase Bytes.toBytes function when using the BINARY encoding value. Following BigQuery types are allowed (case-sensitive): * BYTES * STRING * INTEGER * FLOAT * BOOLEAN * JSON Default type is BYTES. This can be overridden for a specific column by listing that column in 'columns' and specifying a type for it. */
+  type?: string | undefined;
+  /** Optional. The encoding of the values when the type is not STRING. Acceptable encoding values are: TEXT - indicates values are alphanumeric text strings. BINARY - indicates values are encoded using HBase Bytes.toBytes family of functions. PROTO_BINARY - indicates values are encoded using serialized proto messages. This can only be used in combination with JSON type. This can be overridden for a specific column by listing that column in 'columns' and specifying an encoding for it. */
+  encoding?: string | undefined;
+  /** Optional. If this is set only the latest version of value are exposed for all columns in this column family. This can be overridden for a specific column by listing that column in 'columns' and specifying a different setting for that column. */
+  onlyReadLatest?: boolean | undefined;
+  /** Identifier of the column family. */
+  familyId?: string | undefined;
+  /** Optional. Protobuf-specific configurations, only takes effect when the encoding is PROTO_BINARY. */
+  protoConfig?: BigtableProtoConfig | undefined;
+  /** Optional. Lists of columns that should be exposed as individual fields as opposed to a list of (column name, value) pairs. All columns whose qualifier matches a qualifier in this list can be accessed as `.`. Other columns can be accessed as a list through the `.Column` field. */
+  columns?: BigtableColumnList | undefined;
+}
+export type BigtableColumnFamilyList = Array<BigtableColumnFamily>;
+/** Options specific to Google Cloud Bigtable data sources. */
+export interface BigtableOptions {
+  /** Optional. If field is true, then the column families that are not specified in columnFamilies list are not exposed in the table schema. Otherwise, they are read with BYTES type values. The default value is false. */
+  ignoreUnspecifiedColumnFamilies?: boolean | undefined;
+  /** Optional. List of column families to expose in the table schema along with their types. This list restricts the column families that can be referenced in queries and specifies their value types. You can use this list to do type conversions - see the 'type' field for more details. If you leave this list empty, all column families are present in the table schema and their values are read as BYTES. During a query only the column families referenced in that query are read from Bigtable. */
+  columnFamilies?: BigtableColumnFamilyList | undefined;
+  /** Optional. If field is true, then each column family will be read as a single JSON column. Otherwise they are read as a repeated cell structure containing timestamp/value tuples. The default value is false. */
+  outputColumnFamiliesAsJson?: boolean | undefined;
+  /** Optional. If field is true, then the rowkey column families will be read and converted to string. Otherwise they are read with BYTES type values and users need to manually cast them with CAST if necessary. The default value is false. */
+  readRowkeyAsString?: boolean | undefined;
+}
+export interface ExternalDataConfiguration {
+  /** [Required] The data format. For CSV files, specify "CSV". For Google sheets, specify "GOOGLE_SHEETS". For newline-delimited JSON, specify "NEWLINE_DELIMITED_JSON". For Avro files, specify "AVRO". For Google Cloud Datastore backups, specify "DATASTORE_BACKUP". For Apache Iceberg tables, specify "ICEBERG". For ORC files, specify "ORC". For Parquet files, specify "PARQUET". [Beta] For Google Cloud Bigtable, specify "BIGTABLE". */
+  sourceFormat?: string | undefined;
+  /** Optional. Format used to parse TIME values. Supports C-style and SQL-style values. */
+  timeFormat?: string | undefined;
+  /** Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode. Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table. Possible values include: Not Specified, [], or [6]: timestamp(6) for all auto detected TIMESTAMP columns [6, 12]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. [12]: timestamp(12) for all auto detected TIMESTAMP columns. The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated. */
+  timestampTargetPrecision?: IntegerList | undefined;
+  /** Optional. Additional properties to set if sourceFormat is set to JSON. */
+  jsonOptions?: JsonOptions | undefined;
+  /** Optional. Additional properties to set if sourceFormat is set to AVRO. */
+  avroOptions?: AvroOptions | undefined;
+  /** Optional. Format used to parse DATE values. Supports C-style and SQL-style values. */
+  dateFormat?: string | undefined;
+  /** Optional. The maximum number of bad records that BigQuery can ignore when reading data. If the number of bad records exceeds this value, an invalid error is returned in the job result. The default value is 0, which requires that all records are valid. This setting is ignored for Google Cloud Bigtable, Google Cloud Datastore backups, Avro, ORC and Parquet formats. */
+  maxBadRecords?: number | undefined;
+  /** Optional. Indicates if BigQuery should allow extra values that are not represented in the table schema. If true, the extra values are ignored. If false, records with extra columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. The sourceFormat property determines what BigQuery treats as an extra value: CSV: Trailing columns JSON: Named values that don't match any column names Google Cloud Bigtable: This setting is ignored. Google Cloud Datastore backups: This setting is ignored. Avro: This setting is ignored. ORC: This setting is ignored. Parquet: This setting is ignored. */
+  ignoreUnknownValues?: boolean | undefined;
+  /** Optional. Additional properties to set if sourceFormat is set to CSV. */
+  csvOptions?: CsvOptions | undefined;
+  /** Optional. Format used to parse TIMESTAMP values. Supports C-style and SQL-style values. */
+  timestampFormat?: string | undefined;
+  /** Try to detect schema and format options automatically. Any option specified explicitly will be honored. */
+  autodetect?: boolean | undefined;
+  /** Optional. Time zone used when parsing timestamp values that do not have specific time zone information (e.g. 2024-04-20 12:34:56). The expected format is a IANA timezone string (e.g. America/Los_Angeles). */
+  timeZone?: string | undefined;
+  /** Optional. Additional options if sourceFormat is set to GOOGLE_SHEETS. */
+  googleSheetsOptions?: GoogleSheetsOptions | undefined;
+  /** Defines the list of possible SQL data types to which the source decimal values are converted. This list and the precision and the scale parameters of the decimal field determine the target type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in the specified list and if it supports the precision and the scale. STRING supports all precision and scale values. If none of the listed types supports the precision and the scale, the type supporting the widest range in the specified list is picked, and if a value exceeds the supported range when reading the data, an error will be thrown. Example: Suppose the value of this field is ["NUMERIC", "BIGNUMERIC"]. If (precision,scale) is: * (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> BIGNUMERIC (error if value exceeds supported range). This field cannot contain duplicate types. The order of the types in this field is ignored. For example, ["BIGNUMERIC", "NUMERIC"] is the same as ["NUMERIC", "BIGNUMERIC"] and NUMERIC always takes precedence over BIGNUMERIC. Defaults to ["NUMERIC", "STRING"] for ORC and ["NUMERIC"] for the other file formats. */
+  decimalTargetTypes?: ExternalDataConfigurationDecimalTargetTypesItemEnumList | undefined;
+  /** Optional. Metadata Cache Mode for the table. Set this to enable caching of metadata from external data source. */
+  metadataCacheMode?: ExternalDataConfigurationMetadataCacheModeEnum | (string & {}) | undefined;
+  /** Optional. Load option to be used together with source_format newline-delimited JSON to indicate that a variant of JSON is being loaded. To load newline-delimited GeoJSON, specify GEOJSON (and source_format must be set to NEWLINE_DELIMITED_JSON). */
+  jsonExtension?: ExternalDataConfigurationJsonExtensionEnum | (string & {}) | undefined;
+  /** Optional. When set, configures hive partitioning support. Not all storage formats support hive partitioning -- requesting hive partitioning on an unsupported format will lead to an error, as will providing an invalid specification. */
+  hivePartitioningOptions?: HivePartitioningOptions | undefined;
+  /** Optional. The connection specifying the credentials to be used to read external storage, such as Azure Blob, Cloud Storage, or S3. The connection_id can have the form `{project_id}.{location_id};{connection_id}` or `projects/{project_id}/locations/{location_id}/connections/{connection_id}`. */
+  connectionId?: string | undefined;
+  /** Optional. ObjectMetadata is used to create Object Tables. Object Tables contain a listing of objects (with their metadata) found at the source_uris. If ObjectMetadata is set, source_format should be omitted. Currently SIMPLE is the only supported Object Metadata type. */
+  objectMetadata?: ExternalDataConfigurationObjectMetadataEnum | (string & {}) | undefined;
+  /** Optional. Additional properties to set if sourceFormat is set to PARQUET. */
+  parquetOptions?: ParquetOptions | undefined;
+  /** Optional. Format used to parse DATETIME values. Supports C-style and SQL-style values. */
+  datetimeFormat?: string | undefined;
+  /** Optional. The compression type of the data source. Possible values include GZIP and NONE. The default value is NONE. This setting is ignored for Google Cloud Bigtable, Google Cloud Datastore backups, Avro, ORC and Parquet formats. An empty string is an invalid value. */
+  compression?: string | undefined;
+  /** Optional. Specifies how source URIs are interpreted for constructing the file set to load. By default source URIs are expanded against the underlying storage. Other options include specifying manifest files. Only applicable to object storage systems. */
+  fileSetSpecType?: ExternalDataConfigurationFileSetSpecTypeEnum | (string & {}) | undefined;
+  /** Optional. When creating an external table, the user can provide a reference file with the table schema. This is enabled for the following formats: AVRO, PARQUET, ORC. */
+  referenceFileSchemaUri?: string | undefined;
+  /** [Required] The fully-qualified URIs that point to your data in Google Cloud. For Google Cloud Storage URIs: Each URI can contain one '*' wildcard character and it must come after the 'bucket' name. Size limits related to load jobs apply to external data sources. For Google Cloud Bigtable URIs: Exactly one URI can be specified and it has be a fully specified and valid HTTPS URL for a Google Cloud Bigtable table. For Google Cloud Datastore backups, exactly one URI can be specified. Also, the '*' wildcard character is not allowed. */
+  sourceUris?: StringList | undefined;
+  /** Optional. The schema for the data. Schema is required for CSV and JSON formats if autodetect is not on. Schema is disallowed for Google Cloud Bigtable, Cloud Datastore backups, Avro, ORC and Parquet formats. */
+  schema?: TableSchema | undefined;
+  /** Optional. Additional options if sourceFormat is set to BIGTABLE. */
+  bigtableOptions?: BigtableOptions | undefined;
+}
+export type ExternalDataConfigurationMap = { [key: string]: ExternalDataConfiguration | undefined };
+export type StandardSqlDataTypeTypeKindEnum =
+  | "TYPE_KIND_UNSPECIFIED"
+  | "INT64"
+  | "BOOL"
+  | "FLOAT64"
+  | "STRING"
+  | "BYTES"
+  | "TIMESTAMP"
+  | "DATE"
+  | "TIME"
+  | "DATETIME"
+  | "INTERVAL"
+  | "GEOGRAPHY"
+  | "NUMERIC"
+  | "BIGNUMERIC"
+  | "JSON"
+  | "ARRAY"
+  | "STRUCT"
+  | "RANGE"
+  | "UUID";
+/** A field or a column. */
+export interface StandardSqlField {
+  /** Optional. The type of this parameter. Absent if not explicitly specified (e.g., CREATE FUNCTION statement can omit the return type; in this case the output parameter does not have this "type" field). */
+  type?: StandardSqlDataType | undefined;
+  /** Optional. The name of this field. Can be absent for struct fields. */
+  name?: string | undefined;
+}
+export type StandardSqlFieldList = Array<StandardSqlField>;
+/** The representation of a SQL STRUCT type. */
+export interface StandardSqlStructType {
+  /** Fields within the struct. */
+  fields?: StandardSqlFieldList | undefined;
+}
+/** The data type of a variable such as a function argument. Examples include: * INT64: `{"typeKind": "INT64"}` * ARRAY: { "typeKind": "ARRAY", "arrayElementType": {"typeKind": "STRING"} } * STRUCT>: { "typeKind": "STRUCT", "structType": { "fields": [ { "name": "x", "type": {"typeKind": "STRING"} }, { "name": "y", "type": { "typeKind": "ARRAY", "arrayElementType": {"typeKind": "DATE"} } } ] } } * RANGE: { "typeKind": "RANGE", "rangeElementType": {"typeKind": "DATE"} } */
+export interface StandardSqlDataType {
+  /** The type of the range's elements, if type_kind = "RANGE". */
+  rangeElementType?: StandardSqlDataType | undefined;
+  /** Required. The top level type of this field. Can be any GoogleSQL data type (e.g., "INT64", "DATE", "ARRAY"). */
+  typeKind?: StandardSqlDataTypeTypeKindEnum | (string & {}) | undefined;
+  /** The type of the array's elements, if type_kind = "ARRAY". */
+  arrayElementType?: StandardSqlDataType | undefined;
+  /** The fields of this struct, in order, if type_kind = "STRUCT". */
+  structType?: StandardSqlStructType | undefined;
+}
+export type StandardSqlDataTypeMap = { [key: string]: StandardSqlDataType | undefined };
+/** System variables given to a query. */
+export interface SystemVariables {
+  /** Output only. Data type for each system variable. */
+  types?: StandardSqlDataTypeMap | undefined;
+  /** Output only. Value for each system variable. */
+  values?: DocumentMap | undefined;
+}
+/** JobConfigurationQuery configures a BigQuery query job. */
+export interface JobConfigurationQuery {
+  /** Range partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
+  rangePartitioning?: RangePartitioning | undefined;
+  /** Options controlling the execution of scripts. */
+  scriptOptions?: ScriptOptions | undefined;
+  /** Clustering specification for the destination table. */
+  clustering?: Clustering | undefined;
+  /** Time-based partitioning specification for the destination table. Only one of timePartitioning and rangePartitioning should be specified. */
+  timePartitioning?: TimePartitioning | undefined;
+  /** GoogleSQL only. Set to POSITIONAL to use positional (?) query parameters or to NAMED to use named (@myparam) query parameters in this query. */
+  parameterMode?: string | undefined;
+  /** [Required] SQL query text to execute. The useLegacySql field can be used to indicate whether the query uses legacy SQL or GoogleSQL. */
+  query?: string | undefined;
+  /** [Optional] Specifies whether the query should be executed as a continuous query. The default value is false. */
+  continuous?: boolean | undefined;
+  /** Optional. If true and query uses legacy SQL dialect, allows the query to produce arbitrarily large result tables at a slight cost in performance. Requires destinationTable to be set. For GoogleSQL queries, this flag is ignored and large results are always allowed. However, you must still set destinationTable when result size exceeds the allowed maximum response size. */
+  allowLargeResults?: boolean | undefined;
+  /** Optional. If true and query uses legacy SQL dialect, flattens all nested and repeated fields in the query results. allowLargeResults must be true if this is set to false. For GoogleSQL queries, this flag is ignored and results are never flattened. */
+  flattenResults?: boolean | undefined;
+  /** Optional. Whether to look for the result in the query cache. The query cache is a best-effort cache that will be flushed whenever tables in the query are modified. Moreover, the query cache is only available when a query does not have a destination table specified. The default value is true. */
+  useQueryCache?: boolean | undefined;
+  /** Optional. This is only supported for a SELECT query using a temporary table. If set, the query is allowed to write results incrementally to the temporary result table. This may incur a performance penalty. This option cannot be used with Legacy SQL. This feature is not yet available. */
+  writeIncrementalResults?: boolean | undefined;
+  /** If this property is true, the job creates a new session using a randomly generated session_id. To continue using a created session with subsequent queries, pass the existing session identifier as a `ConnectionProperty` value. The session identifier is returned as part of the `SessionInfo` message within the query statistics. The new session's location will be set to `Job.JobReference.location` if it is present, otherwise it's set to the default location based on existing routing logic. */
+  createSession?: boolean | undefined;
+  /** Connection properties which can modify the query behavior. */
+  connectionProperties?: ConnectionPropertyList | undefined;
+  /** Custom encryption configuration (e.g., Cloud KMS keys) */
+  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Optional. Specifies the default dataset to use for unqualified table names in the query. This setting does not alter behavior of unqualified dataset names. Setting the system variable `@@dataset_id` achieves the same behavior. See https://cloud.google.com/bigquery/docs/reference/system-variables for more information on system variables. */
+  defaultDataset?: DatasetReference | undefined;
+  /** Optional. Specifies whether to use BigQuery's legacy SQL dialect for this query. The default value is true. If set to false, the query uses BigQuery's [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql). When useLegacySql is set to false, the value of flattenResults is ignored; query will be run as if flattenResults is false. */
+  useLegacySql?: boolean | undefined;
+  /** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the data, removes the constraints, and uses the schema from the query result. * WRITE_TRUNCATE_DATA: If the table already exists, BigQuery overwrites the data, but keeps the constraints and schema of the existing table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_EMPTY. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. */
+  writeDisposition?: string | undefined;
+  /** Optional. Specifies a priority for the query. Possible values include INTERACTIVE and BATCH. The default value is INTERACTIVE. */
+  priority?: string | undefined;
+  /** [Deprecated] This property is deprecated. */
+  preserveNulls?: boolean | undefined;
+  /** Describes user-defined function resources used in the query. */
+  userDefinedFunctionResources?: UserDefinedFunctionResourceList | undefined;
+  /** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. */
+  secureContext?: SecureContext | undefined;
+  /** Optional. Describes the table where the query results should be stored. This property must be set for large results that exceed the maximum response size. For queries that produce anonymous (cached) results, this field will be populated by BigQuery. */
+  destinationTable?: TableReference | undefined;
+  /** Optional. You can specify external table definitions, which operate as ephemeral tables that can be queried. These definitions are configured using a JSON map, where the string key represents the table identifier, and the value is the corresponding external data configuration object. */
+  tableDefinitions?: ExternalDataConfigurationMap | undefined;
+  /** Optional. [Deprecated] Maximum billing tier allowed for this query. The billing tier controls the amount of compute resources allotted to the query, and multiplies the on-demand cost of the query accordingly. A query that runs within its allotted resources will succeed and indicate its billing tier in statistics.query.billingTier, but if the query exceeds its allotted resources, it will fail with billingTierLimitExceeded. WARNING: The billed byte amount can be multiplied by an amount up to this number! Most users should not need to alter this setting, and we recommend that you avoid introducing new uses of it. */
+  maximumBillingTier?: number | undefined;
+  /** Limits the bytes billed for this job. Queries that will have bytes billed beyond this limit will fail (without incurring a charge). If unspecified, this will be set to your project default. */
+  maximumBytesBilled?: string | undefined;
+  /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
+  createDisposition?: string | undefined;
+  /** Query parameters for GoogleSQL queries. */
+  queryParameters?: QueryParameterList | undefined;
+  /** Output only. System variables for GoogleSQL queries. A system variable is output if the variable is settable and its value differs from the system default. "@@" prefix is not included in the name of the System variables. */
+  systemVariables?: SystemVariables | undefined;
+  /** Allows the schema of the destination table to be updated as a side effect of the query job. Schema update options are supported in three cases: when writeDisposition is WRITE_APPEND; when writeDisposition is WRITE_TRUNCATE_DATA; when writeDisposition is WRITE_TRUNCATE and the destination table is a partition of a table, specified by partition decorators. For normal tables, WRITE_TRUNCATE will always overwrite the schema. One or more of the following values are specified: * ALLOW_FIELD_ADDITION: allow adding a nullable field to the schema. * ALLOW_FIELD_RELAXATION: allow relaxing a required field in the original schema to nullable. */
+  schemaUpdateOptions?: StringList | undefined;
+}
+export type JobConfigurationTableCopyOperationTypeEnum =
+  | "OPERATION_TYPE_UNSPECIFIED"
+  | "COPY"
+  | "SNAPSHOT"
+  | "RESTORE"
+  | "CLONE";
+/** JobConfigurationTableCopy configures a job that copies data from one table to another. For more information on copying tables, see [Copy a table](https://cloud.google.com/bigquery/docs/managing-tables#copy-table). */
+export interface JobConfigurationTableCopy {
+  /** Optional. Supported operation types in table copy job. */
+  operationType?: JobConfigurationTableCopyOperationTypeEnum | (string & {}) | undefined;
+  /** Custom encryption configuration (e.g., Cloud KMS keys). */
+  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the table data and uses the schema and table constraints from the source table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_EMPTY. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. */
+  writeDisposition?: string | undefined;
+  /** [Pick one] Source tables to copy. */
+  sourceTables?: TableReferenceList | undefined;
+  /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
+  createDisposition?: string | undefined;
+  /** [Required] The destination table. */
+  destinationTable?: TableReference | undefined;
+  /** [Pick one] Source table to copy. */
+  sourceTable?: TableReference | undefined;
+  /** Optional. The time when the destination table expires. Expired tables will be deleted and their storage reclaimed. */
+  destinationExpirationTime?: string | undefined;
+}
+/** Id path of a model. */
+export interface ModelReference {
+  /** Required. The ID of the project containing this model. */
+  projectId?: string | undefined;
+  /** Required. The ID of the model. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 1,024 characters. */
+  modelId?: string | undefined;
+  /** Required. The ID of the dataset containing this model. */
+  datasetId?: string | undefined;
+}
+/** Options related to model extraction. */
+export interface ModelExtractOptions {
+  /** The 1-based ID of the trial to be exported from a hyperparameter tuning model. If not specified, the trial with id = [Model](https://cloud.google.com/bigquery/docs/reference/rest/v2/models#resource:-model).defaultTrialId is exported. This field is ignored for models not trained with hyperparameter tuning. */
+  trialId?: string | undefined;
+}
+/** JobConfigurationExtract configures a job that exports data from a BigQuery table into Google Cloud Storage. */
+export interface JobConfigurationExtract {
+  /** [Pick one] DEPRECATED: Use destinationUris instead, passing only one URI as necessary. The fully-qualified Google Cloud Storage URI where the extracted table should be written. */
+  destinationUri?: string | undefined;
+  /** Optional. When extracting data in CSV format, this defines the delimiter to use between fields in the exported data. Default is ','. Not applicable when extracting models. */
+  fieldDelimiter?: string | undefined;
+  /** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of an extract job on tables with row access policies. */
+  secureContext?: SecureContext | undefined;
+  /** Optional. The compression type to use for exported files. Possible values include DEFLATE, GZIP, NONE, SNAPPY, and ZSTD. The default value is NONE. Not all compression formats are support for all file formats. DEFLATE is only supported for Avro. ZSTD is only supported for Parquet. Not applicable when extracting models. */
+  compression?: string | undefined;
+  /** Optional. Whether to print out a header row in the results. Default is true. Not applicable when extracting models. */
+  printHeader?: boolean | undefined;
+  /** [Pick one] A list of fully-qualified Google Cloud Storage URIs where the extracted table should be written. */
+  destinationUris?: StringList | undefined;
+  /** Optional. Applicable to formats: PARQUET. If enabled, BigQuery to Parquet export will write the native Parquet Geography type instead of the default GeoParquet type. */
+  nativeGeographyExportEnabled?: boolean | undefined;
+  /** A reference to the model being exported. */
+  sourceModel?: ModelReference | undefined;
+  /** A reference to the table being exported. */
+  sourceTable?: TableReference | undefined;
+  /** Whether to use logical types when extracting to AVRO format. Not applicable when extracting models. */
+  useAvroLogicalTypes?: boolean | undefined;
+  /** Optional. The exported file format. Possible values include CSV, NEWLINE_DELIMITED_JSON, PARQUET, or AVRO for tables and ML_TF_SAVED_MODEL or ML_XGBOOST_BOOSTER for models. The default value for tables is CSV. Tables with nested or repeated fields cannot be exported as CSV. The default value for models is ML_TF_SAVED_MODEL. */
+  destinationFormat?: string | undefined;
+  /** Optional. Model extract options only applicable when extracting models. */
+  modelExtractOptions?: ModelExtractOptions | undefined;
+}
+export interface JobConfiguration {
+  /** Optional. If set, don't actually run this job. A valid query will return a mostly empty response with some processing statistics, while an invalid query will return the same error it would if it wasn't a dry run. Behavior of non-query jobs is undefined. */
+  dryRun?: boolean | undefined;
+  /** The labels associated with this job. You can use these to organize and group your jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
+  labels?: StringMap | undefined;
+  /** [Pick one] Configures a load job. */
+  load?: JobConfigurationLoad | undefined;
+  /** [Pick one] Configures a query job. */
+  query?: JobConfigurationQuery | undefined;
+  /** Optional. The reservation that job would use. User can specify a reservation to execute the job. If reservation is not set, reservation is determined based on the rules defined by the reservation assignments. The expected format is `projects/{project}/locations/{location}/reservations/{reservation}`. Forces the query to use on-demand billing when set to `none`, which requires the project or organization to have `reservation_override_mode` set to `ALLOW_ANY_OVERRIDE`. */
+  reservation?: string | undefined;
+  /** Output only. The type of the job. Can be QUERY, LOAD, EXTRACT, COPY or UNKNOWN. */
+  jobType?: string | undefined;
+  /** Optional. Job timeout in milliseconds relative to the job creation time. If this time limit is exceeded, BigQuery attempts to stop the job, but might not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete. */
+  jobTimeoutMs?: string | undefined;
+  /** [Pick one] Copies a table. */
+  copy?: JobConfigurationTableCopy | undefined;
+  /** Optional. A target limit on the rate of slot consumption by this job. If set to a value > 0, BigQuery will attempt to limit the rate of slot consumption by this job to keep it below the configured limit, even if the job is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available. */
+  maxSlots?: number | undefined;
+  /** [Pick one] Configures an extract job. */
+  extract?: JobConfigurationExtract | undefined;
+}
+/** Error details. */
+export interface ErrorProto {
+  /** Debugging information. This property is internal to Google and should not be used. */
+  debugInfo?: string | undefined;
+  /** Specifies where the error occurred, if present. */
+  location?: string | undefined;
+  /** A short error code that summarizes the error. */
+  reason?: string | undefined;
+  /** A human-readable description of the error. */
+  message?: string | undefined;
+}
+export type ErrorProtoList = Array<ErrorProto>;
+export interface JobStatus {
+  /** Output only. The first errors encountered during the running of the job. The final message includes the number of errors that caused the process to stop. Errors here do not necessarily mean that the job has not completed or was unsuccessful. */
+  errors?: ErrorProtoList | undefined;
+  /** Output only. Running state of the job. Valid states include 'PENDING', 'RUNNING', and 'DONE'. */
+  state?: string | undefined;
+  /** Output only. Final error result of the job. If present, indicates that the job has completed and was unsuccessful. */
+  errorResult?: ErrorProto | undefined;
+}
 export interface Job {
-  /** Output only. A hash of this resource. */
-  etag?: string | undefined;
-  /** Optional. Reference describing the unique-per-user name of the job. */
-  jobReference?: JobReference | undefined;
-  /** Output only. A URL that can be used to access the resource again. */
-  selfLink?: string | undefined;
   /** Output only. Opaque ID field of the job. */
   id?: string | undefined;
-  /** Output only. Email address of the user who ran the job. */
-  user_email?: string | undefined;
-  /** Output only. [Full-projection-only] String representation of identity of requesting party. Populated for both first- and third-party identities. Only present for APIs that support third-party identities. */
-  principal_subject?: string | undefined;
-  /** Required. Describes the job configuration. */
-  configuration?: JobConfiguration | undefined;
-  /** Output only. The status of this job. Examine this value when polling an asynchronous job to see if the job is complete. */
-  status?: JobStatus | undefined;
-  /** Output only. The type of the resource. */
-  kind?: string | undefined;
   /** Output only. Information about the job, including starting time and ending time of the job. */
   statistics?: JobStatistics | undefined;
   /** Output only. The reason why a Job was created. */
   jobCreationReason?: JobCreationReason | undefined;
+  /** Required. Describes the job configuration. */
+  configuration?: JobConfiguration | undefined;
+  /** Output only. Email address of the user who ran the job. */
+  user_email?: string | undefined;
+  /** Output only. A hash of this resource. */
+  etag?: string | undefined;
+  /** Output only. [Full-projection-only] String representation of identity of requesting party. Populated for both first- and third-party identities. Only present for APIs that support third-party identities. */
+  principal_subject?: string | undefined;
+  /** Output only. The status of this job. Examine this value when polling an asynchronous job to see if the job is complete. */
+  status?: JobStatus | undefined;
+  /** Output only. The type of the resource. */
+  kind?: string | undefined;
+  /** Optional. Reference describing the unique-per-user name of the job. */
+  jobReference?: JobReference | undefined;
+  /** Output only. A URL that can be used to access the resource again. */
+  selfLink?: string | undefined;
 }
 /** Describes format of a jobs cancellation response. */
 export interface JobCancelResponse {
-  /** The resource type of the response. */
-  kind?: string | undefined;
   /** The final state of the job. */
   job?: Job | undefined;
+  /** The resource type of the response. */
+  kind?: string | undefined;
 }
 export interface DeleteDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of dataset being deleted */
-  datasetId: string;
   /** If True, delete all the tables in the dataset. If False and the dataset contains tables, the request will fail. Default is False */
   deleteContents?: boolean | undefined;
+  /** Required. Dataset ID of dataset being deleted */
+  datasetId: string;
   /** Required. Project ID of the dataset being deleted */
   projectId: string;
 }
@@ -2772,12 +2733,12 @@ export interface DeleteDatasetsResponse {}
 export interface DeleteJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The geographic location of the job. Required. For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
-  location?: string | undefined;
-  /** Required. Job ID of the job for which metadata is to be deleted. If this is a parent job which has child jobs, the metadata from all child jobs will be deleted as well. Direct deletion of the metadata of child jobs is not allowed. */
-  jobId: string;
   /** Required. Project ID of the job for which metadata is to be deleted. */
   projectId: string;
+  /** Required. Job ID of the job for which metadata is to be deleted. If this is a parent job which has child jobs, the metadata from all child jobs will be deleted as well. Direct deletion of the metadata of child jobs is not allowed. */
+  jobId: string;
+  /** The geographic location of the job. Required. For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
+  location?: string | undefined;
 }
 export interface DeleteJobsResponse {}
 export interface DeleteModelsRequest {
@@ -2785,19 +2746,19 @@ export interface DeleteModelsRequest {
   fields?: string | undefined;
   /** Required. Project ID of the model to delete. */
   projectId: string;
-  /** Required. Dataset ID of the model to delete. */
-  datasetId: string;
   /** Required. Model ID of the model to delete. */
   modelId: string;
+  /** Required. Dataset ID of the model to delete. */
+  datasetId: string;
 }
 export interface DeleteModelsResponse {}
 export interface DeleteRoutinesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the routine to delete */
-  datasetId: string;
   /** Required. Routine ID of the routine to delete */
   routineId: string;
+  /** Required. Dataset ID of the routine to delete */
+  datasetId: string;
   /** Required. Project ID of the routine to delete */
   projectId: string;
 }
@@ -2805,16 +2766,16 @@ export interface DeleteRoutinesResponse {}
 export interface DeleteRowAccessPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the table to delete the row access policy. */
-  projectId: string;
   /** Required. Policy ID of the row access policy. */
   policyId: string;
   /** Required. Table ID of the table to delete the row access policy. */
   tableId: string;
-  /** If set to true, it deletes the row access policy even if it's the last row access policy on the table and the deletion will widen the access rather narrowing it. */
-  force?: boolean | undefined;
+  /** Required. Project ID of the table to delete the row access policy. */
+  projectId: string;
   /** Required. Dataset ID of the table to delete the row access policy. */
   datasetId: string;
+  /** If set to true, it deletes the row access policy even if it's the last row access policy on the table and the deletion will widen the access rather narrowing it. */
+  force?: boolean | undefined;
 }
 export interface DeleteRowAccessPoliciesResponse {}
 export interface DeleteTablesRequest {
@@ -2840,24 +2801,35 @@ export interface GetDatasetsRequest {
   fields?: string | undefined;
   /** Required. Project ID of the requested dataset */
   projectId: string;
-  /** Optional. The version of the access policy schema to fetch. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for conditional access policy binding in datasets must specify version 3. Dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. This field will be mapped to [IAM Policy version] (https://cloud.google.com/iam/docs/policies#versions) and will be used to fetch policy from IAM. If unset or if 0 or 1 value is used for dataset with conditional bindings, access entry with condition will have role string appended by 'withcond' string followed by a hash value. For example : { "access": [ { "role": "roles/bigquery.dataViewer_with_conditionalbinding_7a34awqsda", "userByEmail": "user@example.com", } ] } Please refer https://cloud.google.com/iam/docs/troubleshooting-withcond for more details. */
-  accessPolicyVersion?: number | undefined;
   /** Required. Dataset ID of the requested dataset */
   datasetId: string;
+  /** Optional. The version of the access policy schema to fetch. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for conditional access policy binding in datasets must specify version 3. Dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. This field will be mapped to [IAM Policy version] (https://cloud.google.com/iam/docs/policies#versions) and will be used to fetch policy from IAM. If unset or if 0 or 1 value is used for dataset with conditional bindings, access entry with condition will have role string appended by 'withcond' string followed by a hash value. For example : { "access": [ { "role": "roles/bigquery.dataViewer_with_conditionalbinding_7a34awqsda", "userByEmail": "user@example.com", } ] } Please refer https://cloud.google.com/iam/docs/troubleshooting-withcond for more details. */
+  accessPolicyVersion?: number | undefined;
   /** Optional. Specifies the view that determines which dataset information is returned. By default, metadata and ACL information are returned. */
   datasetView?: GetDatasetsDatasetViewEnum | (string & {}) | undefined;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
+/** Configures the access a dataset defined in an external metadata storage. */
+export interface ExternalDatasetReference {
+  /** Required. The connection id that is used to access the external_source. Format: projects/{project_id}/locations/{location_id}/connections/{connection_id} */
+  connection?: string | undefined;
+  /** Required. External source that backs this dataset. */
+  externalSource?: string | undefined;
 }
+export type RestrictionConfigTypeEnum = "RESTRICTION_TYPE_UNSPECIFIED" | "RESTRICTED_DATA_EGRESS";
+export interface RestrictionConfig {
+  /** Output only. Specifies the type of dataset/table restriction. */
+  type?: RestrictionConfigTypeEnum | (string & {}) | undefined;
+}
+export type LinkedDatasetMetadataLinkStateEnum = "LINK_STATE_UNSPECIFIED" | "LINKED" | "UNLINKED";
+/** Metadata about the Linked Dataset. */
+export interface LinkedDatasetMetadata {
+  /** Output only. Specifies whether Linked Dataset is currently in a linked state or not. */
+  linkState?: LinkedDatasetMetadataLinkStateEnum | (string & {}) | undefined;
+}
+export type DatasetDefaultRoundingModeEnum =
+  | "ROUNDING_MODE_UNSPECIFIED"
+  | "ROUND_HALF_AWAY_FROM_ZERO"
+  | "ROUND_HALF_EVEN";
 export type DatasetAccessEntryTargetTypesItemEnum =
   | "TARGET_TYPE_UNSPECIFIED"
   | "VIEWS"
@@ -2867,32 +2839,43 @@ export type DatasetAccessEntryTargetTypesItemEnumList = Array<
 >;
 /** Grants all resources of particular types in a particular dataset read access to the current dataset. Similar to how individually authorized views work, updates to any resource granted through its dataset (including creation of new resources) requires read permission to referenced resources, plus write permission to the authorizing dataset. */
 export interface DatasetAccessEntry {
-  /** The dataset this entry applies to */
-  dataset?: DatasetReference | undefined;
   /** Which resources in the dataset this entry applies to. Currently, only views are supported, but additional target types may be added in the future. */
   targetTypes?: DatasetAccessEntryTargetTypesItemEnumList | undefined;
+  /** The dataset this entry applies to */
+  dataset?: DatasetReference | undefined;
+}
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 export interface DatasetAccessItem {
-  /** An IAM role ID that should be granted to the user, group, or domain specified in this access entry. The following legacy mappings will be applied: * `OWNER`: `roles/bigquery.dataOwner` * `WRITER`: `roles/bigquery.dataEditor` * `READER`: `roles/bigquery.dataViewer` This field will accept any of the above formats, but will return only the legacy format. For example, if you set this field to "roles/bigquery.dataOwner", it will be returned back as "OWNER". */
-  role?: string | undefined;
   /** [Pick one] A special group to grant access to. Possible values include: * projectOwners: Owners of the enclosing project. * projectReaders: Readers of the enclosing project. * projectWriters: Writers of the enclosing project. * allAuthenticatedUsers: All authenticated BigQuery users. Maps to similarly-named IAM members. */
   specialGroup?: string | undefined;
-  /** [Pick one] An email address of a user to grant access to. For example: fred@example.com. Maps to IAM policy member "user:EMAIL" or "serviceAccount:EMAIL". */
-  userByEmail?: string | undefined;
-  /** [Pick one] An email address of a Google Group to grant access to. Maps to IAM policy member "group:GROUP". */
-  groupByEmail?: string | undefined;
-  /** [Pick one] A routine from a different dataset to grant access to. Queries executed against that routine will have read access to views/tables/routines in this dataset. Only UDF is supported for now. The role field is not required when this field is set. If that routine is updated by any user, access to the routine needs to be granted again via an update operation. */
-  routine?: RoutineReference | undefined;
-  /** Optional. condition for the binding. If CEL expression in this field is true, this access binding will be considered */
-  condition?: Expr | undefined;
-  /** [Pick one] A grant authorizing all resources of a particular type in a particular dataset access to this dataset. Only views are supported for now. The role field is not required when this field is set. If that dataset is deleted and re-created, its access needs to be granted again via an update operation. */
-  dataset?: DatasetAccessEntry | undefined;
-  /** [Pick one] A domain to grant access to. Any users signed in with the domain specified will be granted the specified access. Example: "example.com". Maps to IAM policy member "domain:DOMAIN". */
-  domain?: string | undefined;
-  /** [Pick one] A view from a different dataset to grant access to. Queries executed against that view will have read access to views/tables/routines in this dataset. The role field is not required when this field is set. If that view is updated by any user, access to the view needs to be granted again via an update operation. */
-  view?: TableReference | undefined;
   /** [Pick one] Some other type of member that appears in the IAM Policy but isn't a user, group, domain, or special group. */
   iamMember?: string | undefined;
+  /** [Pick one] An email address of a Google Group to grant access to. Maps to IAM policy member "group:GROUP". */
+  groupByEmail?: string | undefined;
+  /** [Pick one] A view from a different dataset to grant access to. Queries executed against that view will have read access to views/tables/routines in this dataset. The role field is not required when this field is set. If that view is updated by any user, access to the view needs to be granted again via an update operation. */
+  view?: TableReference | undefined;
+  /** [Pick one] A routine from a different dataset to grant access to. Queries executed against that routine will have read access to views/tables/routines in this dataset. Only UDF is supported for now. The role field is not required when this field is set. If that routine is updated by any user, access to the routine needs to be granted again via an update operation. */
+  routine?: RoutineReference | undefined;
+  /** [Pick one] An email address of a user to grant access to. For example: fred@example.com. Maps to IAM policy member "user:EMAIL" or "serviceAccount:EMAIL". */
+  userByEmail?: string | undefined;
+  /** [Pick one] A grant authorizing all resources of a particular type in a particular dataset access to this dataset. Only views are supported for now. The role field is not required when this field is set. If that dataset is deleted and re-created, its access needs to be granted again via an update operation. */
+  dataset?: DatasetAccessEntry | undefined;
+  /** Optional. condition for the binding. If CEL expression in this field is true, this access binding will be considered */
+  condition?: Expr | undefined;
+  /** An IAM role ID that should be granted to the user, group, or domain specified in this access entry. The following legacy mappings will be applied: * `OWNER`: `roles/bigquery.dataOwner` * `WRITER`: `roles/bigquery.dataEditor` * `READER`: `roles/bigquery.dataViewer` This field will accept any of the above formats, but will return only the legacy format. For example, if you set this field to "roles/bigquery.dataOwner", it will be returned back as "OWNER". */
+  role?: string | undefined;
+  /** [Pick one] A domain to grant access to. Any users signed in with the domain specified will be granted the specified access. Example: "example.com". Maps to IAM policy member "domain:DOMAIN". */
+  domain?: string | undefined;
 }
 export type DatasetAccessItemList = Array<DatasetAccessItem>;
 /** A dataset source type which refers to another BigQuery dataset. */
@@ -2900,22 +2883,10 @@ export interface LinkedDatasetSource {
   /** The source dataset reference contains project numbers and not project ids. */
   sourceDataset?: DatasetReference | undefined;
 }
-/** Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema, or namespace represented by the current dataset. */
-export interface ExternalCatalogDatasetOptions {
-  /** Optional. A map of key value pairs defining the parameters and properties of the open source schema. Maximum size of 2MiB. */
-  parameters?: StringMap | undefined;
-  /** Optional. The storage location URI for all tables in the dataset. Equivalent to hive metastore's database locationUri. Maximum length of 1024 characters. */
-  defaultStorageLocationUri?: string | undefined;
-}
-export type DatasetDefaultRoundingModeEnum =
-  | "ROUNDING_MODE_UNSPECIFIED"
-  | "ROUND_HALF_AWAY_FROM_ZERO"
-  | "ROUND_HALF_EVEN";
-/** Options set by the user when creating the replica. These include region-specific dataset values, for example default KMS key name. When a resource is replicated, the destination region's replica contains values that should be overwritten in the destination region. */
-export interface ReplicaOptions {
-  /** Optional. The default Cloud KMS encryption key resource name for the replica. */
-  defaultKmsKeyName?: string | undefined;
-}
+export type DatasetStorageBillingModelEnum =
+  | "STORAGE_BILLING_MODEL_UNSPECIFIED"
+  | "LOGICAL"
+  | "PHYSICAL";
 export type ReplicaReplicaStateEnum =
   | "REPLICA_STATE_UNSPECIFIED"
   | "PRIMARY"
@@ -2923,33 +2894,39 @@ export type ReplicaReplicaStateEnum =
   | "ASSIGNED_PRIMARY"
   | "PREVIOUSLY_ASSIGNED_PRIMARY"
   | "BACKFILLING";
-/** The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross-region replicated (CRR) dataset. */
+/** Options set by the user when creating the replica. These include region-specific dataset values, for example default KMS key name. When a resource is replicated, the destination region's replica contains values that should be overwritten in the destination region. */
+export interface ReplicaOptions {
+  /** Optional. Default KMS encryption key name. */
+  defaultKmsKeyName?: string | undefined;
+}
+/** The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross region replicated (CRR) dataset. */
 export interface Replica {
-  /** Output only. The failover reservation resource name for the replica's region if this replica is used for disaster recovery (DR). Fully-qualified format, for example: "projects/{project}/locations/{location}/reservations/{reservation}". The location portion of the format is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1". */
-  failoverReservationUri?: string | undefined;
-  /** Required. The user-visible string identifier for this dataset replica. For example, `us-east4-replica`. */
-  id?: string | undefined;
-  /** Optional. Contains modification options for the replica, such as setting a Cloud KMS key. */
-  replicaOptions?: ReplicaOptions | undefined;
-  /** Output only. The timestamp when the replica was created. For any dataset's first replica, this matches the dataset's `creation_time`. */
-  creationTime?: string | undefined;
-  /** Output only. The time at which the replica was assigned primary. Only one replica has this field populated at any point. */
-  primaryAssignmentTime?: string | undefined;
-  /** Output only. The time when the backfill was completed and the replica is ready to use. */
-  backfillCompletionTime?: string | undefined;
-  /** Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system uses current reads in the new primary replica. */
-  primaryAssignmentCompletionTime?: string | undefined;
-  /** Required. The logical BigQuery region where this replica is located. This is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1". For more information, see [Dataset locations](https://cloud.google.com/bigquery/docs/locations). */
-  location?: string | undefined;
-  /** Output only. The current replication state of the replica. */
+  /** Output only. Gives an explicit indicator of the replica primary state. */
   replicaState?: ReplicaReplicaStateEnum | (string & {}) | undefined;
+  /** Optional. Contains modify options on the replica such as set a kms key on the replica. */
+  replicaOptions?: ReplicaOptions | undefined;
+  /** Output only. The time when the backfill was completed and replica is ready to use. */
+  backfillCompletionTime?: string | undefined;
+  /** Output only. Failover reservation ID for the replica's region if this replica is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation" The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". */
+  failoverReservationUri?: string | undefined;
+  /** Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time. */
+  creationTime?: string | undefined;
+  /** Output only. The time at which the replica was assigned primary. Only one replica will have this field populated at any point. */
+  primaryAssignmentTime?: string | undefined;
+  /** Required. The user-visible string identifier for this dataset replica. This is generally named after the region. */
+  id?: string | undefined;
+  /** Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica. */
+  primaryAssignmentCompletionTime?: string | undefined;
+  /** Required. The logical bigquery region where this replica is located. This is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". */
+  location?: string | undefined;
 }
 export type ReplicaList = Array<Replica>;
-export type LinkedDatasetMetadataLinkStateEnum = "LINK_STATE_UNSPECIFIED" | "LINKED" | "UNLINKED";
-/** Metadata about the Linked Dataset. */
-export interface LinkedDatasetMetadata {
-  /** Output only. Specifies whether Linked Dataset is currently in a linked state or not. */
-  linkState?: LinkedDatasetMetadataLinkStateEnum | (string & {}) | undefined;
+/** Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema, or namespace represented by the current dataset. */
+export interface ExternalCatalogDatasetOptions {
+  /** Optional. A map of key value pairs defining the parameters and properties of the open source schema. Maximum size of 2MiB. */
+  parameters?: StringMap | undefined;
+  /** Optional. The storage location URI for all tables in the dataset. Equivalent to hive metastore's database locationUri. Maximum length of 1024 characters. */
+  defaultStorageLocationUri?: string | undefined;
 }
 export interface DatasetTagsItem {
   /** Required. The namespaced friendly name of the tag key, e.g. "12345/environment" where 12345 is org id. */
@@ -2958,90 +2935,74 @@ export interface DatasetTagsItem {
   tagValue?: string | undefined;
 }
 export type DatasetTagsItemList = Array<DatasetTagsItem>;
-/** Configures the access a dataset defined in an external metadata storage. */
-export interface ExternalDatasetReference {
-  /** Required. The connection id that is used to access the external_source. Format: projects/{project_id}/locations/{location_id}/connections/{connection_id} */
-  connection?: string | undefined;
-  /** Required. External source that backs this dataset. */
-  externalSource?: string | undefined;
-}
-export type DatasetStorageBillingModelEnum =
-  | "STORAGE_BILLING_MODEL_UNSPECIFIED"
-  | "LOGICAL"
-  | "PHYSICAL";
-export type RestrictionConfigTypeEnum = "RESTRICTION_TYPE_UNSPECIFIED" | "RESTRICTED_DATA_EGRESS";
-export interface RestrictionConfig {
-  /** Output only. Specifies the type of dataset/table restriction. */
-  type?: RestrictionConfigTypeEnum | (string & {}) | undefined;
-}
 /** Represents a BigQuery dataset. */
 export interface Dataset {
-  /** Optional. An array of objects that define dataset access for one or more entities. You can set this property when inserting or updating a dataset in order to control who is allowed to access the data. If unspecified at dataset creation time, BigQuery adds default dataset access for the following entities: access.specialGroup: projectReaders; access.role: READER; access.specialGroup: projectWriters; access.role: WRITER; access.specialGroup: projectOwners; access.role: OWNER; access.userByEmail: [dataset creator email]; access.role: OWNER; If you patch a dataset, then this field is overwritten by the patched dataset's access field. To add entities, you must supply the entire existing access array in addition to any new entities that you want to add. */
-  access?: DatasetAccessItemList | undefined;
-  /** Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored. */
-  linkedDatasetSource?: LinkedDatasetSource | undefined;
-  /** Output only. The time when this dataset was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
-  /** This default partition expiration, expressed in milliseconds. When new time-partitioned tables are created in a dataset where this property is set, the table will inherit this value, propagated as the `TimePartitioning.expirationMs` property on the new table. If you set `TimePartitioning.expirationMs` explicitly when creating a table, the `defaultPartitionExpirationMs` of the containing dataset is ignored. When creating a partitioned table, if `defaultPartitionExpirationMs` is set, the `defaultTableExpirationMs` value is ignored and the table will not be inherit a table expiration deadline. */
-  defaultPartitionExpirationMs?: string | undefined;
   /** Output only. A hash of the resource. */
   etag?: string | undefined;
-  /** Optional. Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema or namespace represented by the current dataset. */
-  externalCatalogDatasetOptions?: ExternalCatalogDatasetOptions | undefined;
-  /** The default encryption key for all tables in the dataset. After this property is set, the encryption key of all newly-created tables in the dataset is set to this value unless the table creation request or query explicitly overrides the key. */
-  defaultEncryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** Output only. The resource type. */
-  kind?: string | undefined;
-  /** Output only. The fully-qualified unique name of the dataset in the format projectId:datasetId. The dataset name without the project name is given in the datasetId field. When creating a new dataset, leave this field blank, and instead specify the datasetId field. */
-  id?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days). The default value is 168 hours if this is not set. */
-  maxTimeTravelHours?: string | undefined;
-  /** Optional. Defines the default rounding mode specification of new tables created within this dataset. During table creation, if this field is specified, the table within this dataset will inherit the default rounding mode of the dataset. Setting the default rounding mode on a table overrides this option. Existing tables in the dataset are unaffected. If columns are defined during that table creation, they will immediately inherit the table's default rounding mode, unless otherwise specified. */
-  defaultRoundingMode?: DatasetDefaultRoundingModeEnum | (string & {}) | undefined;
-  /** Optional. The list of replicas in a cross region replicated or disaster recovery dataset. */
-  replicas?: ReplicaList | undefined;
-  /** Optional. The default lifetime of all tables in the dataset, in milliseconds. The minimum lifetime value is 3600000 milliseconds (one hour). To clear an existing default expiration with a PATCH request, set to 0. Once this property is set, all newly-created tables in the dataset will have an expirationTime property set to the creation time plus the value in this property, and changing the value will only affect new tables, not existing ones. When the expirationTime for a given table is reached, that table will be deleted automatically. If a table's expirationTime is modified or removed before the table expires, or if you provide an explicit expirationTime when creating a table, that value takes precedence over the default expiration time indicated by this property. */
-  defaultTableExpirationMs?: string | undefined;
-  /** Optional. The [tags](https://cloud.google.com/bigquery/docs/tags) attached to this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "123456789012/environment" where 123456789012 is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "Production". See [Tag definitions](https://cloud.google.com/iam/docs/tags-access-control#definitions) for more details. */
-  resourceTags?: StringMap | undefined;
-  /** Output only. Metadata about the LinkedDataset. Filled out when the dataset type is LINKED. */
-  linkedDatasetMetadata?: LinkedDatasetMetadata | undefined;
-  /** Output only. Tags for the dataset. To provide tags as inputs, use the `resourceTags` field. */
-  tags?: DatasetTagsItemList | undefined;
-  /** Optional. A user-friendly description of the dataset. */
-  description?: string | undefined;
-  /** Output only. A URL that can be used to access the resource again. You can use this URL in Get or Update requests to the resource. */
-  selfLink?: string | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzi?: boolean | undefined;
   /** The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
   location?: string | undefined;
-  /** Optional. Defines the default collation specification of future tables created in the dataset. If a table is created in this dataset without table-level default collation, then the table inherits the dataset default collation, which is applied to the string fields that do not have explicit collation specified. A change to this field affects only tables created afterwards, and does not alter the existing tables. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
-  defaultCollation?: string | undefined;
-  /** The labels associated with this dataset. You can use these to organize and group your datasets. You can set this property when inserting or updating a dataset. See [Creating and Updating Dataset Labels](https://cloud.google.com/bigquery/docs/creating-managing-labels#creating_and_updating_dataset_labels) for more information. */
-  labels?: StringMap | undefined;
-  /** Optional. A descriptive name for the dataset. */
-  friendlyName?: string | undefined;
-  /** Required. A reference that identifies the dataset. */
-  datasetReference?: DatasetReference | undefined;
-  /** Optional. TRUE if the dataset and its table names are case-insensitive, otherwise FALSE. By default, this is FALSE, which means the dataset and its table names are case-sensitive. This field does not affect routine references. */
-  isCaseInsensitive?: boolean | undefined;
-  /** Output only. Same as `type` in `ListFormatDataset`. The type of the dataset, one of: * DEFAULT - only accessible by owner and authorized accounts, * PUBLIC - accessible by everyone, * LINKED - linked dataset, * EXTERNAL - dataset with definition in external metadata catalog, * BIGLAKE_ICEBERG - a Biglake dataset accessible through the Iceberg API, * BIGLAKE_HIVE - a Biglake dataset accessible through the Hive API. */
-  type?: string | undefined;
+  /** Output only. The resource type. */
+  kind?: string | undefined;
   /** Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. */
   externalDatasetReference?: ExternalDatasetReference | undefined;
-  /** Output only. The origin of the dataset, one of: * (Unset) - Native BigQuery Dataset * BIGLAKE - Dataset is backed by a namespace stored natively in Biglake */
-  catalogSource?: string | undefined;
-  /** Optional. Updates storage_billing_model for the dataset. */
-  storageBillingModel?: DatasetStorageBillingModelEnum | (string & {}) | undefined;
-  /** Optional. Output only. Restriction config for all tables and dataset. If set, restrict certain accesses on the dataset and all its tables based on the config. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. */
-  restrictions?: RestrictionConfig | undefined;
-  /** Optional. The failover reservation associated with the dataset, in regionless format. For example, `{admin_project}.{failover_reservation}`. To learn about failover reservations, see [Managed disaster recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-recovery#overview). */
-  failoverReservationId?: string | undefined;
+  /** Optional. The [tags](https://cloud.google.com/bigquery/docs/tags) attached to this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "123456789012/environment" where 123456789012 is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "Production". See [Tag definitions](https://cloud.google.com/iam/docs/tags-access-control#definitions) for more details. */
+  resourceTags?: StringMap | undefined;
+  /** Optional. Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days). The default value is 168 hours if this is not set. */
+  maxTimeTravelHours?: string | undefined;
   /** Output only. The date when this dataset was last modified, in milliseconds since the epoch. */
   lastModifiedTime?: string | undefined;
+  /** The labels associated with this dataset. You can use these to organize and group your datasets. You can set this property when inserting or updating a dataset. See [Creating and Updating Dataset Labels](https://cloud.google.com/bigquery/docs/creating-managing-labels#creating_and_updating_dataset_labels) for more information. */
+  labels?: StringMap | undefined;
+  /** Optional. Output only. Restriction config for all tables and dataset. If set, restrict certain accesses on the dataset and all its tables based on the config. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. */
+  restrictions?: RestrictionConfig | undefined;
+  /** This default partition expiration, expressed in milliseconds. When new time-partitioned tables are created in a dataset where this property is set, the table will inherit this value, propagated as the `TimePartitioning.expirationMs` property on the new table. If you set `TimePartitioning.expirationMs` explicitly when creating a table, the `defaultPartitionExpirationMs` of the containing dataset is ignored. When creating a partitioned table, if `defaultPartitionExpirationMs` is set, the `defaultTableExpirationMs` value is ignored and the table will not be inherit a table expiration deadline. */
+  defaultPartitionExpirationMs?: string | undefined;
+  /** Optional. The default lifetime of all tables in the dataset, in milliseconds. The minimum lifetime value is 3600000 milliseconds (one hour). To clear an existing default expiration with a PATCH request, set to 0. Once this property is set, all newly-created tables in the dataset will have an expirationTime property set to the creation time plus the value in this property, and changing the value will only affect new tables, not existing ones. When the expirationTime for a given table is reached, that table will be deleted automatically. If a table's expirationTime is modified or removed before the table expires, or if you provide an explicit expirationTime when creating a table, that value takes precedence over the default expiration time indicated by this property. */
+  defaultTableExpirationMs?: string | undefined;
+  /** Required. A reference that identifies the dataset. */
+  datasetReference?: DatasetReference | undefined;
+  /** Optional. A descriptive name for the dataset. */
+  friendlyName?: string | undefined;
+  /** Output only. Metadata about the LinkedDataset. Filled out when the dataset type is LINKED. */
+  linkedDatasetMetadata?: LinkedDatasetMetadata | undefined;
+  /** Output only. A URL that can be used to access the resource again. You can use this URL in Get or Update requests to the resource. */
+  selfLink?: string | undefined;
+  /** Optional. Defines the default rounding mode specification of new tables created within this dataset. During table creation, if this field is specified, the table within this dataset will inherit the default rounding mode of the dataset. Setting the default rounding mode on a table overrides this option. Existing tables in the dataset are unaffected. If columns are defined during that table creation, they will immediately inherit the table's default rounding mode, unless otherwise specified. */
+  defaultRoundingMode?: DatasetDefaultRoundingModeEnum | (string & {}) | undefined;
+  /** Optional. TRUE if the dataset and its table names are case-insensitive, otherwise FALSE. By default, this is FALSE, which means the dataset and its table names are case-sensitive. This field does not affect routine references. */
+  isCaseInsensitive?: boolean | undefined;
+  /** Optional. An array of objects that define dataset access for one or more entities. You can set this property when inserting or updating a dataset in order to control who is allowed to access the data. If unspecified at dataset creation time, BigQuery adds default dataset access for the following entities: access.specialGroup: projectReaders; access.role: READER; access.specialGroup: projectWriters; access.role: WRITER; access.specialGroup: projectOwners; access.role: OWNER; access.userByEmail: [dataset creator email]; access.role: OWNER; If you patch a dataset, then this field is overwritten by the patched dataset's access field. To add entities, you must supply the entire existing access array in addition to any new entities that you want to add. */
+  access?: DatasetAccessItemList | undefined;
+  /** Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored. */
+  linkedDatasetSource?: LinkedDatasetSource | undefined;
+  /** Optional. Updates storage_billing_model for the dataset. */
+  storageBillingModel?: DatasetStorageBillingModelEnum | (string & {}) | undefined;
+  /** Output only. The origin of the dataset, one of: * (Unset) - Native BigQuery Dataset * BIGLAKE - Dataset is backed by a namespace stored natively in Biglake */
+  catalogSource?: string | undefined;
+  /** Optional. The list of replicas in a cross region replicated or disaster recovery dataset. */
+  replicas?: ReplicaList | undefined;
+  /** The default encryption key for all tables in the dataset. After this property is set, the encryption key of all newly-created tables in the dataset is set to this value unless the table creation request or query explicitly overrides the key. */
+  defaultEncryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema or namespace represented by the current dataset. */
+  externalCatalogDatasetOptions?: ExternalCatalogDatasetOptions | undefined;
+  /** Optional. Defines the default collation specification of future tables created in the dataset. If a table is created in this dataset without table-level default collation, then the table inherits the dataset default collation, which is applied to the string fields that do not have explicit collation specified. A change to this field affects only tables created afterwards, and does not alter the existing tables. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
+  defaultCollation?: string | undefined;
+  /** Optional. A user-friendly description of the dataset. */
+  description?: string | undefined;
+  /** Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview */
+  failoverReservationId?: string | undefined;
+  /** Output only. Same as `type` in `ListFormatDataset`. The type of the dataset, one of: * DEFAULT - only accessible by owner and authorized accounts, * PUBLIC - accessible by everyone, * LINKED - linked dataset, * EXTERNAL - dataset with definition in external metadata catalog, * BIGLAKE_ICEBERG - a Biglake dataset accessible through the Iceberg API, * BIGLAKE_HIVE - a Biglake dataset accessible through the Hive API. */
+  type?: string | undefined;
+  /** Output only. The fully-qualified unique name of the dataset in the format projectId:datasetId. The dataset name without the project name is given in the datasetId field. When creating a new dataset, leave this field blank, and instead specify the datasetId field. */
+  id?: string | undefined;
+  /** Output only. Tags for the dataset. To provide tags as inputs, use the `resourceTags` field. */
+  tags?: DatasetTagsItemList | undefined;
+  /** Output only. The time when this dataset was created, in milliseconds since the epoch. */
+  creationTime?: string | undefined;
 }
 /** Encapsulates settings provided to GetIamPolicy. */
 export interface GetPolicyOptions {
@@ -3061,12 +3022,12 @@ export interface GetIamPolicyRoutinesRequest extends GetIamPolicyRequest {
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
@@ -3076,26 +3037,26 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
   /** The configuration for logging of each type of permission. */
   auditLogConfigs?: AuditLogConfigList | undefined;
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -3126,194 +3087,13 @@ export interface GetJobsRequest {
 export interface GetModelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Model ID of the requested model. */
-  modelId: string;
-  /** Required. Project ID of the requested model. */
-  projectId: string;
   /** Required. Dataset ID of the requested model. */
   datasetId: string;
+  /** Required. Project ID of the requested model. */
+  projectId: string;
+  /** Required. Model ID of the requested model. */
+  modelId: string;
 }
-/** Discrete candidates of an int hyperparameter. */
-export interface IntCandidates {
-  /** Candidates for the int parameter in increasing order. */
-  candidates?: StringList | undefined;
-}
-/** Range of an int hyperparameter. */
-export interface IntRange {
-  /** Min value of the int parameter. */
-  min?: string | undefined;
-  /** Max value of the int parameter. */
-  max?: string | undefined;
-}
-/** Search space for an int hyperparameter. */
-export interface IntHparamSearchSpace {
-  /** Candidates of the int hyperparameter. */
-  candidates?: IntCandidates | undefined;
-  /** Range of the int hyperparameter. */
-  range?: IntRange | undefined;
-}
-/** An array of int. */
-export interface IntArray {
-  /** Elements in the int array. */
-  elements?: StringList | undefined;
-}
-export type IntArrayList = Array<IntArray>;
-/** Search space for int array. */
-export interface IntArrayHparamSearchSpace {
-  /** Candidates for the int array parameter. */
-  candidates?: IntArrayList | undefined;
-}
-/** Search space for string and enum. */
-export interface StringHparamSearchSpace {
-  /** Canididates for the string or enum parameter in lower case. */
-  candidates?: StringList | undefined;
-}
-/** Discrete candidates of a double hyperparameter. */
-export interface DoubleCandidates {
-  /** Candidates for the double parameter in increasing order. */
-  candidates?: DoubleList | undefined;
-}
-/** Range of a double hyperparameter. */
-export interface DoubleRange {
-  /** Max value of the double parameter. */
-  max?: number | undefined;
-  /** Min value of the double parameter. */
-  min?: number | undefined;
-}
-/** Search space for a double hyperparameter. */
-export interface DoubleHparamSearchSpace {
-  /** Candidates of the double hyperparameter. */
-  candidates?: DoubleCandidates | undefined;
-  /** Range of the double hyperparameter. */
-  range?: DoubleRange | undefined;
-}
-/** Hyperparameter search spaces. These should be a subset of training_options. */
-export interface HparamSearchSpaces {
-  /** Maximum depth of a tree for boosted tree models. */
-  maxTreeDepth?: IntHparamSearchSpace | undefined;
-  /** Hidden units for neural network models. */
-  hiddenUnits?: IntArrayHparamSearchSpace | undefined;
-  /** Tree construction algorithm for boosted tree models. */
-  treeMethod?: StringHparamSearchSpace | undefined;
-  /** L2 regularization coefficient. */
-  l2Reg?: DoubleHparamSearchSpace | undefined;
-  /** Mini batch sample size. */
-  batchSize?: IntHparamSearchSpace | undefined;
-  /** Learning rate of training jobs. */
-  learnRate?: DoubleHparamSearchSpace | undefined;
-  /** Number of clusters for k-means. */
-  numClusters?: IntHparamSearchSpace | undefined;
-  /** Number of latent factors to train on. */
-  numFactors?: IntHparamSearchSpace | undefined;
-  /** Dart normalization type for boosted tree models. */
-  dartNormalizeType?: StringHparamSearchSpace | undefined;
-  /** Minimum sum of instance weight needed in a child for boosted tree models. */
-  minTreeChildWeight?: IntHparamSearchSpace | undefined;
-  /** L1 regularization coefficient. */
-  l1Reg?: DoubleHparamSearchSpace | undefined;
-  /** Number of parallel trees for boosted tree models. */
-  numParallelTree?: IntHparamSearchSpace | undefined;
-  /** Subsample the training data to grow tree to prevent overfitting for boosted tree models. */
-  subsample?: DoubleHparamSearchSpace | undefined;
-  /** Hyperparameter for matrix factoration when implicit feedback type is specified. */
-  walsAlpha?: DoubleHparamSearchSpace | undefined;
-  /** Dropout probability for dnn model training and boosted tree models using dart booster. */
-  dropout?: DoubleHparamSearchSpace | undefined;
-  /** Activation functions of neural network models. */
-  activationFn?: StringHparamSearchSpace | undefined;
-  /** Subsample ratio of columns for each level for boosted tree models. */
-  colsampleBylevel?: DoubleHparamSearchSpace | undefined;
-  /** Optimizer of TF models. */
-  optimizer?: StringHparamSearchSpace | undefined;
-  /** Subsample ratio of columns when constructing each tree for boosted tree models. */
-  colsampleBytree?: DoubleHparamSearchSpace | undefined;
-  /** Minimum split loss for boosted tree models. */
-  minSplitLoss?: DoubleHparamSearchSpace | undefined;
-  /** Booster type for boosted tree models. */
-  boosterType?: StringHparamSearchSpace | undefined;
-  /** Subsample ratio of columns for each node(split) for boosted tree models. */
-  colsampleBynode?: DoubleHparamSearchSpace | undefined;
-}
-/** Explanation for a single feature. */
-export interface Explanation {
-  /** The full feature name. For non-numerical features, will be formatted like `.`. Overall size of feature name will always be truncated to first 120 characters. */
-  featureName?: string | undefined;
-  /** Attribution of feature. */
-  attribution?: number | undefined;
-}
-export type ExplanationList = Array<Explanation>;
-/** Global explanations containing the top most important features after training. */
-export interface GlobalExplanation {
-  /** A list of the top global explanations. Sorted by absolute value of attribution in descending order. */
-  explanations?: ExplanationList | undefined;
-  /** Class label for this set of global explanations. Will be empty/null for binary logistic and linear regression models. Sorted alphabetically in descending order. */
-  classLabel?: string | undefined;
-}
-export type GlobalExplanationList = Array<GlobalExplanation>;
-/** Data split result. This contains references to the training and evaluation data tables that were used to train the model. */
-export interface DataSplitResult {
-  /** Table reference of the test data after split. */
-  testTable?: TableReference | undefined;
-  /** Table reference of the training data after split. */
-  trainingTable?: TableReference | undefined;
-  /** Table reference of the evaluation data after split. */
-  evaluationTable?: TableReference | undefined;
-}
-/** Information about a single training query run for the model. */
-export interface TrainingRun {
-  /** The model id in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this training run. */
-  vertexAiModelId?: string | undefined;
-  /** Output only. Global explanation contains the explanation of top features on the class level. Applies to classification models only. */
-  classLevelGlobalExplanations?: GlobalExplanationList | undefined;
-  /** Output only. The start time of this training run. */
-  startTime?: string | undefined;
-  /** Output only. Data split result of the training run. Only set when the input data is actually split. */
-  dataSplitResult?: DataSplitResult | undefined;
-  /** Output only. Options that were used for this training run, includes user specified and default options that were used. */
-  trainingOptions?: TrainingOptions | undefined;
-  /** Output only. Global explanation contains the explanation of top features on the model level. Applies to both regression and classification models. */
-  modelLevelGlobalExplanation?: GlobalExplanation | undefined;
-  /** Output only. The model version in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this training run. */
-  vertexAiModelVersion?: string | undefined;
-  /** Output only. The start time of this training run, in milliseconds since epoch. */
-  trainingStartTime?: string | undefined;
-  /** Output only. The evaluation metrics over training/eval data that were computed at the end of training. */
-  evaluationMetrics?: EvaluationMetrics | undefined;
-  /** Output only. Output of each iteration run, results.size() <= max_iterations. */
-  results?: IterationResultList | undefined;
-}
-export type TrainingRunList = Array<TrainingRun>;
-export type RemoteModelInfoRemoteServiceTypeEnum =
-  | "REMOTE_SERVICE_TYPE_UNSPECIFIED"
-  | "CLOUD_AI_TRANSLATE_V3"
-  | "CLOUD_AI_VISION_V1"
-  | "CLOUD_AI_NATURAL_LANGUAGE_V1"
-  | "CLOUD_AI_SPEECH_TO_TEXT_V2";
-/** Remote Model Info */
-export interface RemoteModelInfo {
-  /** Output only. The remote service type for remote model. */
-  remoteServiceType?: RemoteModelInfoRemoteServiceTypeEnum | (string & {}) | undefined;
-  /** Output only. The model version for LLM. */
-  remoteModelVersion?: string | undefined;
-  /** Output only. Fully qualified name of the user-provided connection object of the remote model. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
-  connection?: string | undefined;
-  /** Output only. The name of the speech recognizer to use for speech recognition. The expected format is `projects/{project}/locations/{location}/recognizers/{recognizer}`. Customers can specify this field at model creation. If not specified, a default recognizer `projects/{model project}/locations/global/recognizers/_` will be used. See more details at [recognizers](https://cloud.google.com/speech-to-text/v2/docs/reference/rest/v2/projects.locations.recognizers) */
-  speechRecognizer?: string | undefined;
-  /** Output only. The endpoint for remote model. */
-  endpoint?: string | undefined;
-  /** Output only. Max number of rows in each batch sent to the remote service. If unset, the number of rows in each batch is set dynamically. */
-  maxBatchingRows?: string | undefined;
-}
-/** Information about a single transform column. */
-export interface TransformColumn {
-  /** Output only. The SQL expression used in the column transform. */
-  transformSql?: string | undefined;
-  /** Output only. Data type of the column after the transform. */
-  type?: StandardSqlDataType | undefined;
-  /** Output only. Name of the column. */
-  name?: string | undefined;
-}
-export type TransformColumnList = Array<TransformColumn>;
 export type ModelModelTypeEnum =
   | "MODEL_TYPE_UNSPECIFIED"
   | "LINEAR_REGRESSION"
@@ -3341,49 +3121,230 @@ export type ModelModelTypeEnum =
   | "ONNX"
   | "TRANSFORM_ONLY"
   | "CONTRIBUTION_ANALYSIS";
+/** Range of an int hyperparameter. */
+export interface IntRange {
+  /** Min value of the int parameter. */
+  min?: string | undefined;
+  /** Max value of the int parameter. */
+  max?: string | undefined;
+}
+/** Discrete candidates of an int hyperparameter. */
+export interface IntCandidates {
+  /** Candidates for the int parameter in increasing order. */
+  candidates?: StringList | undefined;
+}
+/** Search space for an int hyperparameter. */
+export interface IntHparamSearchSpace {
+  /** Range of the int hyperparameter. */
+  range?: IntRange | undefined;
+  /** Candidates of the int hyperparameter. */
+  candidates?: IntCandidates | undefined;
+}
+/** Discrete candidates of a double hyperparameter. */
+export interface DoubleCandidates {
+  /** Candidates for the double parameter in increasing order. */
+  candidates?: DoubleList | undefined;
+}
+/** Range of a double hyperparameter. */
+export interface DoubleRange {
+  /** Max value of the double parameter. */
+  max?: number | undefined;
+  /** Min value of the double parameter. */
+  min?: number | undefined;
+}
+/** Search space for a double hyperparameter. */
+export interface DoubleHparamSearchSpace {
+  /** Candidates of the double hyperparameter. */
+  candidates?: DoubleCandidates | undefined;
+  /** Range of the double hyperparameter. */
+  range?: DoubleRange | undefined;
+}
+/** Search space for string and enum. */
+export interface StringHparamSearchSpace {
+  /** Canididates for the string or enum parameter in lower case. */
+  candidates?: StringList | undefined;
+}
+/** An array of int. */
+export interface IntArray {
+  /** Elements in the int array. */
+  elements?: StringList | undefined;
+}
+export type IntArrayList = Array<IntArray>;
+/** Search space for int array. */
+export interface IntArrayHparamSearchSpace {
+  /** Candidates for the int array parameter. */
+  candidates?: IntArrayList | undefined;
+}
+/** Hyperparameter search spaces. These should be a subset of training_options. */
+export interface HparamSearchSpaces {
+  /** Number of latent factors to train on. */
+  numFactors?: IntHparamSearchSpace | undefined;
+  /** Subsample ratio of columns for each level for boosted tree models. */
+  colsampleBylevel?: DoubleHparamSearchSpace | undefined;
+  /** Subsample ratio of columns for each node(split) for boosted tree models. */
+  colsampleBynode?: DoubleHparamSearchSpace | undefined;
+  /** Dart normalization type for boosted tree models. */
+  dartNormalizeType?: StringHparamSearchSpace | undefined;
+  /** L2 regularization coefficient. */
+  l2Reg?: DoubleHparamSearchSpace | undefined;
+  /** Maximum depth of a tree for boosted tree models. */
+  maxTreeDepth?: IntHparamSearchSpace | undefined;
+  /** Number of parallel trees for boosted tree models. */
+  numParallelTree?: IntHparamSearchSpace | undefined;
+  /** Minimum sum of instance weight needed in a child for boosted tree models. */
+  minTreeChildWeight?: IntHparamSearchSpace | undefined;
+  /** Learning rate of training jobs. */
+  learnRate?: DoubleHparamSearchSpace | undefined;
+  /** Tree construction algorithm for boosted tree models. */
+  treeMethod?: StringHparamSearchSpace | undefined;
+  /** Optimizer of TF models. */
+  optimizer?: StringHparamSearchSpace | undefined;
+  /** Minimum split loss for boosted tree models. */
+  minSplitLoss?: DoubleHparamSearchSpace | undefined;
+  /** L1 regularization coefficient. */
+  l1Reg?: DoubleHparamSearchSpace | undefined;
+  /** Activation functions of neural network models. */
+  activationFn?: StringHparamSearchSpace | undefined;
+  /** Hyperparameter for matrix factoration when implicit feedback type is specified. */
+  walsAlpha?: DoubleHparamSearchSpace | undefined;
+  /** Booster type for boosted tree models. */
+  boosterType?: StringHparamSearchSpace | undefined;
+  /** Hidden units for neural network models. */
+  hiddenUnits?: IntArrayHparamSearchSpace | undefined;
+  /** Mini batch sample size. */
+  batchSize?: IntHparamSearchSpace | undefined;
+  /** Subsample the training data to grow tree to prevent overfitting for boosted tree models. */
+  subsample?: DoubleHparamSearchSpace | undefined;
+  /** Subsample ratio of columns when constructing each tree for boosted tree models. */
+  colsampleBytree?: DoubleHparamSearchSpace | undefined;
+  /** Dropout probability for dnn model training and boosted tree models using dart booster. */
+  dropout?: DoubleHparamSearchSpace | undefined;
+  /** Number of clusters for k-means. */
+  numClusters?: IntHparamSearchSpace | undefined;
+}
+/** Explanation for a single feature. */
+export interface Explanation {
+  /** Attribution of feature. */
+  attribution?: number | undefined;
+  /** The full feature name. For non-numerical features, will be formatted like `.`. Overall size of feature name will always be truncated to first 120 characters. */
+  featureName?: string | undefined;
+}
+export type ExplanationList = Array<Explanation>;
+/** Global explanations containing the top most important features after training. */
+export interface GlobalExplanation {
+  /** Class label for this set of global explanations. Will be empty/null for binary logistic and linear regression models. Sorted alphabetically in descending order. */
+  classLabel?: string | undefined;
+  /** A list of the top global explanations. Sorted by absolute value of attribution in descending order. */
+  explanations?: ExplanationList | undefined;
+}
+export type GlobalExplanationList = Array<GlobalExplanation>;
+/** Data split result. This contains references to the training and evaluation data tables that were used to train the model. */
+export interface DataSplitResult {
+  /** Table reference of the training data after split. */
+  trainingTable?: TableReference | undefined;
+  /** Table reference of the test data after split. */
+  testTable?: TableReference | undefined;
+  /** Table reference of the evaluation data after split. */
+  evaluationTable?: TableReference | undefined;
+}
+/** Information about a single training query run for the model. */
+export interface TrainingRun {
+  /** Output only. The evaluation metrics over training/eval data that were computed at the end of training. */
+  evaluationMetrics?: EvaluationMetrics | undefined;
+  /** Output only. Options that were used for this training run, includes user specified and default options that were used. */
+  trainingOptions?: TrainingOptions | undefined;
+  /** Output only. The model version in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this training run. */
+  vertexAiModelVersion?: string | undefined;
+  /** Output only. Global explanation contains the explanation of top features on the class level. Applies to classification models only. */
+  classLevelGlobalExplanations?: GlobalExplanationList | undefined;
+  /** Output only. The start time of this training run, in milliseconds since epoch. */
+  trainingStartTime?: string | undefined;
+  /** Output only. Data split result of the training run. Only set when the input data is actually split. */
+  dataSplitResult?: DataSplitResult | undefined;
+  /** Output only. Global explanation contains the explanation of top features on the model level. Applies to both regression and classification models. */
+  modelLevelGlobalExplanation?: GlobalExplanation | undefined;
+  /** Output only. The start time of this training run. */
+  startTime?: string | undefined;
+  /** The model id in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this training run. */
+  vertexAiModelId?: string | undefined;
+  /** Output only. Output of each iteration run, results.size() <= max_iterations. */
+  results?: IterationResultList | undefined;
+}
+export type TrainingRunList = Array<TrainingRun>;
+export type RemoteModelInfoRemoteServiceTypeEnum =
+  | "REMOTE_SERVICE_TYPE_UNSPECIFIED"
+  | "CLOUD_AI_TRANSLATE_V3"
+  | "CLOUD_AI_VISION_V1"
+  | "CLOUD_AI_NATURAL_LANGUAGE_V1"
+  | "CLOUD_AI_SPEECH_TO_TEXT_V2";
+/** Remote Model Info */
+export interface RemoteModelInfo {
+  /** Output only. Max number of rows in each batch sent to the remote service. If unset, the number of rows in each batch is set dynamically. */
+  maxBatchingRows?: string | undefined;
+  /** Output only. The remote service type for remote model. */
+  remoteServiceType?: RemoteModelInfoRemoteServiceTypeEnum | (string & {}) | undefined;
+  /** Output only. The model version for LLM. */
+  remoteModelVersion?: string | undefined;
+  /** Output only. The endpoint for remote model. */
+  endpoint?: string | undefined;
+  /** Output only. The name of the speech recognizer to use for speech recognition. The expected format is `projects/{project}/locations/{location}/recognizers/{recognizer}`. Customers can specify this field at model creation. If not specified, a default recognizer `projects/{model project}/locations/global/recognizers/_` will be used. See more details at [recognizers](https://cloud.google.com/speech-to-text/v2/docs/reference/rest/v2/projects.locations.recognizers) */
+  speechRecognizer?: string | undefined;
+  /** Output only. Fully qualified name of the user-provided connection object of the remote model. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
+  connection?: string | undefined;
+}
+/** Information about a single transform column. */
+export interface TransformColumn {
+  /** Output only. Data type of the column after the transform. */
+  type?: StandardSqlDataType | undefined;
+  /** Output only. The SQL expression used in the column transform. */
+  transformSql?: string | undefined;
+  /** Output only. Name of the column. */
+  name?: string | undefined;
+}
+export type TransformColumnList = Array<TransformColumn>;
 export interface Model {
-  /** Optional. A user-friendly description of this model. */
-  description?: string | undefined;
-  /** Output only. Input feature columns for the model inference. If the model is trained with TRANSFORM clause, these are the input of the TRANSFORM clause. */
-  featureColumns?: StandardSqlFieldList | undefined;
-  /** Output only. The default trial_id to use in TVFs when the trial_id is not passed in. For single-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, this is the best trial ID. For multi-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, this is the smallest trial ID among all Pareto optimal trials. */
-  defaultTrialId?: string | undefined;
-  /** Output only. All hyperparameter search spaces in this model. */
-  hparamSearchSpaces?: HparamSearchSpaces | undefined;
-  /** Output only. For single-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, it only contains the best trial. For multi-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, it contains all Pareto optimal trials sorted by trial_id. */
-  optimalTrialIds?: StringList | undefined;
-  /** Information for all training runs in increasing order of start_time. */
-  trainingRuns?: TrainingRunList | undefined;
-  /** Custom encryption configuration (e.g., Cloud KMS keys). This shows the encryption configuration of the model data while stored in BigQuery storage. This field can be used with PatchModel to update encryption key for an already encrypted model. */
-  encryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** The labels associated with this model. You can use these to organize and group your models. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
-  labels?: StringMap | undefined;
-  /** Required. Unique identifier for this model. */
-  modelReference?: ModelReference | undefined;
-  /** Optional. A descriptive name for this model. */
-  friendlyName?: string | undefined;
-  /** Output only. A hash of this resource. */
-  etag?: string | undefined;
-  /** The best trial_id across all training runs. */
-  bestTrialId?: string | undefined;
-  /** Output only. The time when this model was last modified, in millisecs since the epoch. */
-  lastModifiedTime?: string | undefined;
-  /** Optional. The time when this model expires, in milliseconds since the epoch. If not present, the model will persist indefinitely. Expired models will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created models. */
-  expirationTime?: string | undefined;
-  /** Output only. The geographic location where the model resides. This value is inherited from the dataset. */
-  location?: string | undefined;
-  /** Output only. Label columns that were used to train this model. The output of the model will have a "predicted_" prefix to these columns. */
-  labelColumns?: StandardSqlFieldList | undefined;
-  /** Output only. Remote model info */
-  remoteModelInfo?: RemoteModelInfo | undefined;
-  /** Output only. Trials of a [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) model sorted by trial_id. */
-  hparamTrials?: HparamTuningTrialList | undefined;
-  /** Output only. The time when this model was created, in millisecs since the epoch. */
-  creationTime?: string | undefined;
-  /** Output only. This field will be populated if a TRANSFORM clause was used to train a model. TRANSFORM clause (if used) takes feature_columns as input and outputs transform_columns. transform_columns then are used to train the model. */
-  transformColumns?: TransformColumnList | undefined;
   /** Output only. Type of the model resource. */
   modelType?: ModelModelTypeEnum | (string & {}) | undefined;
+  /** Output only. All hyperparameter search spaces in this model. */
+  hparamSearchSpaces?: HparamSearchSpaces | undefined;
+  /** The best trial_id across all training runs. */
+  bestTrialId?: string | undefined;
+  /** Output only. Input feature columns for the model inference. If the model is trained with TRANSFORM clause, these are the input of the TRANSFORM clause. */
+  featureColumns?: StandardSqlFieldList | undefined;
+  /** Output only. Trials of a [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) model sorted by trial_id. */
+  hparamTrials?: HparamTuningTrialList | undefined;
+  /** Custom encryption configuration (e.g., Cloud KMS keys). This shows the encryption configuration of the model data while stored in BigQuery storage. This field can be used with PatchModel to update encryption key for an already encrypted model. */
+  encryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Information for all training runs in increasing order of start_time. */
+  trainingRuns?: TrainingRunList | undefined;
+  /** Output only. A hash of this resource. */
+  etag?: string | undefined;
+  /** Output only. The time when this model was created, in millisecs since the epoch. */
+  creationTime?: string | undefined;
+  /** Output only. The default trial_id to use in TVFs when the trial_id is not passed in. For single-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, this is the best trial ID. For multi-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, this is the smallest trial ID among all Pareto optimal trials. */
+  defaultTrialId?: string | undefined;
+  /** Required. Unique identifier for this model. */
+  modelReference?: ModelReference | undefined;
+  /** Output only. For single-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, it only contains the best trial. For multi-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, it contains all Pareto optimal trials sorted by trial_id. */
+  optimalTrialIds?: StringList | undefined;
+  /** Output only. Remote model info */
+  remoteModelInfo?: RemoteModelInfo | undefined;
+  /** The labels associated with this model. You can use these to organize and group your models. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
+  labels?: StringMap | undefined;
+  /** Optional. A descriptive name for this model. */
+  friendlyName?: string | undefined;
+  /** Output only. Label columns that were used to train this model. The output of the model will have a "predicted_" prefix to these columns. */
+  labelColumns?: StandardSqlFieldList | undefined;
+  /** Optional. A user-friendly description of this model. */
+  description?: string | undefined;
+  /** Output only. This field will be populated if a TRANSFORM clause was used to train a model. TRANSFORM clause (if used) takes feature_columns as input and outputs transform_columns. transform_columns then are used to train the model. */
+  transformColumns?: TransformColumnList | undefined;
+  /** Optional. The time when this model expires, in milliseconds since the epoch. If not present, the model will persist indefinitely. Expired models will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created models. */
+  expirationTime?: string | undefined;
+  /** Output only. The time when this model was last modified, in millisecs since the epoch. */
+  lastModifiedTime?: string | undefined;
+  /** Output only. The geographic location where the model resides. This value is inherited from the dataset. */
+  location?: string | undefined;
 }
 export type GetQueryResultsJobsFormatOptions_timestampOutputFormatEnum =
   | "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED"
@@ -3393,27 +3354,27 @@ export type GetQueryResultsJobsFormatOptions_timestampOutputFormatEnum =
 export interface GetQueryResultsJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Job ID of the query job. */
+  jobId: string;
+  /** Required. Project ID of the query job. */
+  projectId: string;
+  /** Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 10 seconds (10,000 milliseconds). If the query is complete, the jobComplete field in the response is true. If the query has not yet completed, jobComplete is false. You can request a longer timeout period in the timeoutMs field. However, the call is not guaranteed to wait for the specified timeout; it typically returns after around 200 seconds (200,000 milliseconds), even if the query is not complete. If jobComplete is false, you can continue to wait for the query to complete by calling the getQueryResults method until the jobComplete field in the getQueryResults response is true. */
+  timeoutMs?: number | undefined;
   /** Optional. The API output format for a timestamp. This offers more explicit control over the timestamp output format as compared to the existing `use_int64_timestamp` option. */
   "formatOptions.timestampOutputFormat"?:
     | GetQueryResultsJobsFormatOptions_timestampOutputFormatEnum
     | (string & {})
     | undefined;
-  /** Required. Project ID of the query job. */
-  projectId: string;
-  /** Maximum number of results to read. */
-  maxResults?: number | undefined;
-  /** The geographic location of the job. You must specify the location to run the job for the following scenarios: * If the location to run a job is not in the `us` or the `eu` multi-regional location * If the job's location is in a single region (for example, `us-central1`) For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
-  location?: string | undefined;
   /** Optional. Output timestamp as usec int64. Default is false. */
   "formatOptions.useInt64Timestamp"?: boolean | undefined;
+  /** Maximum number of results to read. */
+  maxResults?: number | undefined;
   /** Page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
-  /** Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 10 seconds (10,000 milliseconds). If the query is complete, the jobComplete field in the response is true. If the query has not yet completed, jobComplete is false. You can request a longer timeout period in the timeoutMs field. However, the call is not guaranteed to wait for the specified timeout; it typically returns after around 200 seconds (200,000 milliseconds), even if the query is not complete. If jobComplete is false, you can continue to wait for the query to complete by calling the getQueryResults method until the jobComplete field in the getQueryResults response is true. */
-  timeoutMs?: number | undefined;
   /** Zero-based index of the starting row. */
   startIndex?: string | undefined;
-  /** Required. Job ID of the query job. */
-  jobId: string;
+  /** The geographic location of the job. You must specify the location to run the job for the following scenarios: * If the location to run a job is not in the `us` or the `eu` multi-regional location * If the job's location is in a single region (for example, `us-central1`) For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
+  location?: string | undefined;
 }
 export interface TableCell {
   v?: unknown | undefined;
@@ -3426,165 +3387,66 @@ export interface TableRow {
 export type TableRowList = Array<TableRow>;
 /** Response object of GetQueryResults. */
 export interface GetQueryResultsResponse {
-  /** Reference to the BigQuery Job that was created to run the query. This field will be present even if the original request timed out, in which case GetQueryResults can be used to read the results once the query has completed. Since this API only returns the first page of results, subsequent pages can be fetched via the same mechanism (GetQueryResults). */
-  jobReference?: JobReference | undefined;
-  /** The total number of rows in the complete query result set, which can be more than the number of rows in this single page of results. Present only when the query completes successfully. */
-  totalRows?: string | undefined;
-  /** The resource type of the response. */
-  kind?: string | undefined;
-  /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
-  numDmlAffectedRows?: string | undefined;
-  /** The schema of the results. Present only when the query completes successfully. */
-  schema?: TableSchema | undefined;
   /** A token used for paging results. When this token is non-empty, it indicates additional results are available. */
   pageToken?: string | undefined;
+  /** The total number of rows in the complete query result set, which can be more than the number of rows in this single page of results. Present only when the query completes successfully. */
+  totalRows?: string | undefined;
+  /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
+  numDmlAffectedRows?: string | undefined;
+  /** Whether the query has completed or not. If rows or totalRows are present, this will always be true. If this is false, totalRows will not be available. */
+  jobComplete?: boolean | undefined;
+  /** Whether the query result was fetched from the query cache. */
+  cacheHit?: boolean | undefined;
+  /** A hash of this response. */
+  etag?: string | undefined;
   /** An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above. Present only when the query completes successfully. The REST-based representation of this data leverages a series of JSON f,v objects for indicating fields and values. */
   rows?: TableRowList | undefined;
   /** The total number of bytes processed for this query. */
   totalBytesProcessed?: string | undefined;
-  /** Whether the query result was fetched from the query cache. */
-  cacheHit?: boolean | undefined;
+  /** Reference to the BigQuery Job that was created to run the query. This field will be present even if the original request timed out, in which case GetQueryResults can be used to read the results once the query has completed. Since this API only returns the first page of results, subsequent pages can be fetched via the same mechanism (GetQueryResults). */
+  jobReference?: JobReference | undefined;
+  /** The resource type of the response. */
+  kind?: string | undefined;
   /** Output only. The first errors or warnings encountered during the running of the job. The final message includes the number of errors that caused the process to stop. Errors here do not necessarily mean that the job has completed or was unsuccessful. For more information about error messages, see [Error messages](https://cloud.google.com/bigquery/docs/error-messages). */
   errors?: ErrorProtoList | undefined;
-  /** A hash of this response. */
-  etag?: string | undefined;
-  /** Whether the query has completed or not. If rows or totalRows are present, this will always be true. If this is false, totalRows will not be available. */
-  jobComplete?: boolean | undefined;
+  /** The schema of the results. Present only when the query completes successfully. */
+  schema?: TableSchema | undefined;
 }
 export interface GetRoutinesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the requested routine */
-  datasetId: string;
-  /** Required. Routine ID of the requested routine */
-  routineId: string;
   /** If set, only the Routine fields in the field mask are returned in the response. If unset, all Routine fields are returned. */
   readMask?: string | undefined;
   /** Required. Project ID of the requested routine */
   projectId: string;
-}
-/** A table type */
-export interface StandardSqlTableType {
-  /** The columns in this table type */
-  columns?: StandardSqlFieldList | undefined;
+  /** Required. Routine ID of the requested routine */
+  routineId: string;
+  /** Required. Dataset ID of the requested routine */
+  datasetId: string;
 }
 /** Options for a user-defined Spark routine. */
 export interface SparkOptions {
+  /** Custom container image for the runtime environment. */
+  containerImage?: string | undefined;
+  /** The fully qualified name of a class in jar_uris, for example, com.example.wordcount. Exactly one of main_class and main_jar_uri field should be set for Java/Scala language type. */
+  mainClass?: string | undefined;
+  /** Fully qualified name of the user-provided Spark connection object. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
+  connection?: string | undefined;
+  /** Runtime version. If not specified, the default runtime version is used. */
+  runtimeVersion?: string | undefined;
+  /** Configuration properties as a set of key/value pairs, which will be passed on to the Spark application. For more information, see [Apache Spark](https://spark.apache.org/docs/latest/index.html) and the [procedure option list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#procedure_option_list). */
+  properties?: StringMap | undefined;
+  /** Archive files to be extracted into the working directory of each executor. For more information about Apache Spark, see [Apache Spark](https://spark.apache.org/docs/latest/index.html). */
+  archiveUris?: StringList | undefined;
+  /** The main file/jar URI of the Spark application. Exactly one of the definition_body field and the main_file_uri field must be set for Python. Exactly one of main_class and main_file_uri field should be set for Java/Scala language type. */
+  mainFileUri?: string | undefined;
   /** Python files to be placed on the PYTHONPATH for PySpark application. Supported file types: `.py`, `.egg`, and `.zip`. For more information about Apache Spark, see [Apache Spark](https://spark.apache.org/docs/latest/index.html). */
   pyFileUris?: StringList | undefined;
   /** JARs to include on the driver and executor CLASSPATH. For more information about Apache Spark, see [Apache Spark](https://spark.apache.org/docs/latest/index.html). */
   jarUris?: StringList | undefined;
   /** Files to be placed in the working directory of each executor. For more information about Apache Spark, see [Apache Spark](https://spark.apache.org/docs/latest/index.html). */
   fileUris?: StringList | undefined;
-  /** Fully qualified name of the user-provided Spark connection object. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
-  connection?: string | undefined;
-  /** The main file/jar URI of the Spark application. Exactly one of the definition_body field and the main_file_uri field must be set for Python. Exactly one of main_class and main_file_uri field should be set for Java/Scala language type. */
-  mainFileUri?: string | undefined;
-  /** The fully qualified name of a class in jar_uris, for example, com.example.wordcount. Exactly one of main_class and main_jar_uri field should be set for Java/Scala language type. */
-  mainClass?: string | undefined;
-  /** Archive files to be extracted into the working directory of each executor. For more information about Apache Spark, see [Apache Spark](https://spark.apache.org/docs/latest/index.html). */
-  archiveUris?: StringList | undefined;
-  /** Configuration properties as a set of key/value pairs, which will be passed on to the Spark application. For more information, see [Apache Spark](https://spark.apache.org/docs/latest/index.html) and the [procedure option list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#procedure_option_list). */
-  properties?: StringMap | undefined;
-  /** Custom container image for the runtime environment. */
-  containerImage?: string | undefined;
-  /** Runtime version. If not specified, the default runtime version is used. */
-  runtimeVersion?: string | undefined;
 }
-export type RoutineDataGovernanceTypeEnum = "DATA_GOVERNANCE_TYPE_UNSPECIFIED" | "DATA_MASKING";
-/** Information about a package installed in the routine execution environment. */
-export interface InstalledPackage {
-  /** Output only. The source repository from which this package was installed. Populated only when the package was installed from an additional package repository. E.g. 'https://my-region-python.pkg.dev/my-project/my-repo/simple' */
-  sourceRepository?: string | undefined;
-  /** Output only. The version of the installed package. */
-  version?: string | undefined;
-  /** Output only. The name of the installed package. */
-  name?: string | undefined;
-}
-export type InstalledPackageList = Array<InstalledPackage>;
-export type RoutineBuildStatusBuildStateEnum =
-  | "BUILD_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "SUCCEEDED"
-  | "FAILED";
-/** The status of a routine build. */
-export interface RoutineBuildStatus {
-  /** Output only. The list of installed packages in the routine's execution environment. Populated only after the build succeeds. */
-  installedPackages?: InstalledPackageList | undefined;
-  /** Output only. A result object that will be present only if the build has failed. */
-  errorResult?: ErrorProto | undefined;
-  /** Output only. The size of the image in bytes. Populated only after the build succeeds. */
-  imageSizeBytes?: string | undefined;
-  /** Output only. The current build state of the routine. */
-  buildState?: RoutineBuildStatusBuildStateEnum | (string & {}) | undefined;
-  /** Output only. The time when the build state was updated last. */
-  buildStateUpdateTime?: string | undefined;
-  /** Output only. The time taken for the image build. Populated only after the build succeeds or fails. */
-  buildDuration?: string | undefined;
-}
-export type RoutineDeterminismLevelEnum =
-  | "DETERMINISM_LEVEL_UNSPECIFIED"
-  | "DETERMINISTIC"
-  | "NOT_DETERMINISTIC";
-export type RoutineLanguageEnum =
-  | "LANGUAGE_UNSPECIFIED"
-  | "SQL"
-  | "JAVASCRIPT"
-  | "PYTHON"
-  | "JAVA"
-  | "SCALA";
-/** Options for a user-defined Python function. */
-export interface PythonOptions {
-  /** Optional. Fully qualified name of the connection whose service account will be used to authenticate to private package repositories during build-time. Format: "projects/{project_id}/locations/{location_id}/connections/{connection_id}" */
-  buildConnection?: string | undefined;
-  /** Required. The name of the function defined in Python code as the entry point when the Python UDF is invoked. */
-  entryPoint?: string | undefined;
-  /** Optional. A list of Python package names along with versions to be installed. Example: ["pandas>=2.1", "google-cloud-translate==3.11"]. For more information, see [Use third-party packages](https://cloud.google.com/bigquery/docs/user-defined-functions-python#third-party-packages). */
-  packages?: StringList | undefined;
-  /** Optional. The list of additional package repositories to search when resolving Python packages. These repositories are searched in addition to the default public PyPI. Only repositories hosted in Artifact Registry (.pkg.dev) are supported. Only pre-compiled Wheel (.whl) packages are supported from these repositories. E.g. ['https://my-region-python.pkg.dev/my-project/my-repo/simple'] */
-  extraPackageRepositories?: StringList | undefined;
-}
-/** Options for a remote user-defined function. */
-export interface RemoteFunctionOptions {
-  /** Fully qualified name of the user-provided connection object which holds the authentication information to send requests to the remote service. Format: ```"projects/{projectId}/locations/{locationId}/connections/{connectionId}"``` */
-  connection?: string | undefined;
-  /** User-defined context as a set of key/value pairs, which will be sent as function invocation context together with batched arguments in the requests to the remote service. The total number of bytes of keys and values must be less than 8KB. */
-  userDefinedContext?: StringMap | undefined;
-  /** Endpoint of the user-provided remote service, e.g. ```https://us-east1-my_gcf_project.cloudfunctions.net/remote_add``` */
-  endpoint?: string | undefined;
-  /** Max number of rows in each batch sent to the remote service. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. */
-  maxBatchingRows?: string | undefined;
-}
-export type RoutineRoutineTypeEnum =
-  | "ROUTINE_TYPE_UNSPECIFIED"
-  | "SCALAR_FUNCTION"
-  | "PROCEDURE"
-  | "TABLE_VALUED_FUNCTION"
-  | "AGGREGATE_FUNCTION";
-export type RoutineSecurityModeEnum = "SECURITY_MODE_UNSPECIFIED" | "DEFINER" | "INVOKER";
-export type ArgumentModeEnum = "MODE_UNSPECIFIED" | "IN" | "OUT" | "INOUT";
-export type ArgumentArgumentKindEnum =
-  | "ARGUMENT_KIND_UNSPECIFIED"
-  | "FIXED_TYPE"
-  | "ANY_TYPE"
-  | "FIXED_TABLE"
-  | "ANY_TABLE";
-/** Input/output argument of a function or a stored procedure. */
-export interface Argument {
-  /** Set if argument_kind == FIXED_TYPE. */
-  dataType?: StandardSqlDataType | undefined;
-  /** Optional. Specifies whether the argument is input or output. Can be set for procedures only. */
-  mode?: ArgumentModeEnum | (string & {}) | undefined;
-  /** Optional. Defaults to FIXED_TYPE. */
-  argumentKind?: ArgumentArgumentKindEnum | (string & {}) | undefined;
-  /** Optional. Set if argument_kind == FIXED_TABLE. */
-  tableType?: StandardSqlTableType | undefined;
-  /** Optional. The name of this argument. Can be absent for function return argument. */
-  name?: string | undefined;
-  /** Optional. Whether the argument is an aggregate function parameter. Must be Unset for routine types other than AGGREGATE_FUNCTION. For AGGREGATE_FUNCTION, if set to false, it is equivalent to adding "NOT AGGREGATE" clause in DDL; Otherwise, it is equivalent to omitting "NOT AGGREGATE" clause in DDL. */
-  isAggregate?: boolean | undefined;
-}
-export type ArgumentList = Array<Argument>;
 /** Configuration of a volume mount for the Python UDF container that executes the managed function. */
 export interface ExternalVolumeMount {
   /** Optional. The absolute path within the container where the volume should be mounted. */
@@ -3595,90 +3457,189 @@ export interface ExternalVolumeMount {
 export type ExternalVolumeMountList = Array<ExternalVolumeMount>;
 /** Options for the runtime of the external system. */
 export interface ExternalRuntimeOptions {
-  /** Optional. Language runtime version. Example: `python-3.11`. */
-  runtimeVersion?: string | undefined;
-  /** Optional. Amount of CPU provisioned for a Python UDF container instance. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits) */
-  containerCpu?: number | undefined;
-  /** Optional. Maximum number of rows in each batch sent to the external runtime. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. */
-  maxBatchingRows?: string | undefined;
-  /** Optional. Fully qualified name of the connection whose service account will be used to execute the code in the container. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
-  runtimeConnection?: string | undefined;
-  /** Optional. Maximum number of requests that a Python UDF instance can handle concurrently. If absent or if `0`, the default concurrency value is used. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits). */
-  containerRequestConcurrency?: string | undefined;
   /** Optional. Amount of memory provisioned for a Python UDF container instance. Format: {number}{unit} where unit is one of "M", "G", "Mi" and "Gi" (e.g. 1G, 512Mi). If not specified, the default value is 512Mi. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits) */
   containerMemory?: string | undefined;
+  /** Optional. Maximum number of requests that a Python UDF instance can handle concurrently. If absent or if `0`, the default concurrency value is used. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits). */
+  containerRequestConcurrency?: string | undefined;
+  /** Optional. Fully qualified name of the connection whose service account will be used to execute the code in the container. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
+  runtimeConnection?: string | undefined;
   /** Optional. List of volume mounts for the Python UDF container that executes the managed function. */
   volumeMounts?: ExternalVolumeMountList | undefined;
+  /** Optional. Maximum number of rows in each batch sent to the external runtime. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. */
+  maxBatchingRows?: string | undefined;
+  /** Optional. Amount of CPU provisioned for a Python UDF container instance. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits) */
+  containerCpu?: number | undefined;
+  /** Optional. Language runtime version. Example: `python-3.11`. */
+  runtimeVersion?: string | undefined;
+}
+export type RoutineSecurityModeEnum = "SECURITY_MODE_UNSPECIFIED" | "DEFINER" | "INVOKER";
+export type RoutineRoutineTypeEnum =
+  | "ROUTINE_TYPE_UNSPECIFIED"
+  | "SCALAR_FUNCTION"
+  | "PROCEDURE"
+  | "TABLE_VALUED_FUNCTION"
+  | "AGGREGATE_FUNCTION";
+export type RoutineDataGovernanceTypeEnum = "DATA_GOVERNANCE_TYPE_UNSPECIFIED" | "DATA_MASKING";
+/** Options for a user-defined Python function. */
+export interface PythonOptions {
+  /** Required. The name of the function defined in Python code as the entry point when the Python UDF is invoked. */
+  entryPoint?: string | undefined;
+  /** Optional. Fully qualified name of the connection whose service account will be used to authenticate to private package repositories during build-time. Format: "projects/{project_id}/locations/{location_id}/connections/{connection_id}" */
+  buildConnection?: string | undefined;
+  /** Optional. The list of additional package repositories to search when resolving Python packages. These repositories are searched in addition to the default public PyPI. Only repositories hosted in Artifact Registry (.pkg.dev) are supported. Only pre-compiled Wheel (.whl) packages are supported from these repositories. E.g. ['https://my-region-python.pkg.dev/my-project/my-repo/simple'] */
+  extraPackageRepositories?: StringList | undefined;
+  /** Optional. A list of Python package names along with versions to be installed. Example: ["pandas>=2.1", "google-cloud-translate==3.11"]. For more information, see [Use third-party packages](https://cloud.google.com/bigquery/docs/user-defined-functions-python#third-party-packages). */
+  packages?: StringList | undefined;
+}
+export type RoutineLanguageEnum =
+  | "LANGUAGE_UNSPECIFIED"
+  | "SQL"
+  | "JAVASCRIPT"
+  | "PYTHON"
+  | "JAVA"
+  | "SCALA";
+/** A table type */
+export interface StandardSqlTableType {
+  /** The columns in this table type */
+  columns?: StandardSqlFieldList | undefined;
+}
+export type RoutineDeterminismLevelEnum =
+  | "DETERMINISM_LEVEL_UNSPECIFIED"
+  | "DETERMINISTIC"
+  | "NOT_DETERMINISTIC";
+export type ArgumentArgumentKindEnum =
+  | "ARGUMENT_KIND_UNSPECIFIED"
+  | "FIXED_TYPE"
+  | "ANY_TYPE"
+  | "FIXED_TABLE"
+  | "ANY_TABLE";
+export type ArgumentModeEnum = "MODE_UNSPECIFIED" | "IN" | "OUT" | "INOUT";
+/** Input/output argument of a function or a stored procedure. */
+export interface Argument {
+  /** Optional. Defaults to FIXED_TYPE. */
+  argumentKind?: ArgumentArgumentKindEnum | (string & {}) | undefined;
+  /** Optional. Specifies whether the argument is input or output. Can be set for procedures only. */
+  mode?: ArgumentModeEnum | (string & {}) | undefined;
+  /** Optional. The name of this argument. Can be absent for function return argument. */
+  name?: string | undefined;
+  /** Set if argument_kind == FIXED_TYPE. */
+  dataType?: StandardSqlDataType | undefined;
+  /** Optional. Whether the argument is an aggregate function parameter. Must be Unset for routine types other than AGGREGATE_FUNCTION. For AGGREGATE_FUNCTION, if set to false, it is equivalent to adding "NOT AGGREGATE" clause in DDL; Otherwise, it is equivalent to omitting "NOT AGGREGATE" clause in DDL. */
+  isAggregate?: boolean | undefined;
+  /** Optional. Set if argument_kind == FIXED_TABLE. */
+  tableType?: StandardSqlTableType | undefined;
+}
+export type ArgumentList = Array<Argument>;
+export type RoutineBuildStatusBuildStateEnum =
+  | "BUILD_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "SUCCEEDED"
+  | "FAILED";
+/** Information about a package installed in the routine execution environment. */
+export interface InstalledPackage {
+  /** Output only. The source repository from which this package was installed. Populated only when the package was installed from an additional package repository. E.g. 'https://my-region-python.pkg.dev/my-project/my-repo/simple' */
+  sourceRepository?: string | undefined;
+  /** Output only. The version of the installed package. */
+  version?: string | undefined;
+  /** Output only. The name of the installed package. */
+  name?: string | undefined;
+}
+export type InstalledPackageList = Array<InstalledPackage>;
+/** The status of a routine build. */
+export interface RoutineBuildStatus {
+  /** Output only. A result object that will be present only if the build has failed. */
+  errorResult?: ErrorProto | undefined;
+  /** Output only. The time when the build state was updated last. */
+  buildStateUpdateTime?: string | undefined;
+  /** Output only. The size of the image in bytes. Populated only after the build succeeds. */
+  imageSizeBytes?: string | undefined;
+  /** Output only. The time taken for the image build. Populated only after the build succeeds or fails. */
+  buildDuration?: string | undefined;
+  /** Output only. The current build state of the routine. */
+  buildState?: RoutineBuildStatusBuildStateEnum | (string & {}) | undefined;
+  /** Output only. The list of installed packages in the routine's execution environment. Populated only after the build succeeds. */
+  installedPackages?: InstalledPackageList | undefined;
+}
+/** Options for a remote user-defined function. */
+export interface RemoteFunctionOptions {
+  /** User-defined context as a set of key/value pairs, which will be sent as function invocation context together with batched arguments in the requests to the remote service. The total number of bytes of keys and values must be less than 8KB. */
+  userDefinedContext?: StringMap | undefined;
+  /** Fully qualified name of the user-provided connection object which holds the authentication information to send requests to the remote service. Format: ```"projects/{projectId}/locations/{locationId}/connections/{connectionId}"``` */
+  connection?: string | undefined;
+  /** Max number of rows in each batch sent to the remote service. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. */
+  maxBatchingRows?: string | undefined;
+  /** Endpoint of the user-provided remote service, e.g. ```https://us-east1-my_gcf_project.cloudfunctions.net/remote_add``` */
+  endpoint?: string | undefined;
 }
 /** A user-defined function or a stored procedure. */
 export interface Routine {
-  /** Optional. Can be set only if routine_type = "TABLE_VALUED_FUNCTION". If absent, the return table type is inferred from definition_body at query time in each query that references this routine. If present, then the columns in the evaluated table result will be cast to match the column types specified in return table type, at query time. */
-  returnTableType?: StandardSqlTableType | undefined;
-  /** Optional. If language = "JAVASCRIPT", this field stores the path of the imported JAVASCRIPT libraries. */
-  importedLibraries?: StringList | undefined;
-  /** Output only. The time when this routine was last modified, in milliseconds since the epoch. */
-  lastModifiedTime?: string | undefined;
-  /** Required. Reference describing the ID of this routine. */
-  routineReference?: RoutineReference | undefined;
   /** Optional. Spark specific options. */
   sparkOptions?: SparkOptions | undefined;
-  /** Optional. If set to `DATA_MASKING`, the function is validated and made available as a masking function. For more information, see [Create custom masking routines](https://cloud.google.com/bigquery/docs/user-defined-functions#custom-mask). */
-  dataGovernanceType?: RoutineDataGovernanceTypeEnum | (string & {}) | undefined;
+  /** Optional. Options for the runtime of the external system executing the routine. This field is only applicable for Python UDFs. [Preview](https://cloud.google.com/products/#product-launch-stages) */
+  externalRuntimeOptions?: ExternalRuntimeOptions | undefined;
   /** Output only. The time when this routine was created, in milliseconds since the epoch. */
   creationTime?: string | undefined;
+  /** Output only. The time when this routine was last modified, in milliseconds since the epoch. */
+  lastModifiedTime?: string | undefined;
+  /** Optional. The security mode of the routine, if defined. If not defined, the security mode is automatically determined from the routine's configuration. */
+  securityMode?: RoutineSecurityModeEnum | (string & {}) | undefined;
   /** Output only. A hash of this resource. */
   etag?: string | undefined;
-  /** Output only. The build status of the routine. This field is only applicable to Python UDFs. [Preview](https://cloud.google.com/products/#product-launch-stages) */
-  buildStatus?: RoutineBuildStatus | undefined;
+  /** Required. The type of routine. */
+  routineType?: RoutineRoutineTypeEnum | (string & {}) | undefined;
+  /** Optional. If set to `DATA_MASKING`, the function is validated and made available as a masking function. For more information, see [Create custom masking routines](https://cloud.google.com/bigquery/docs/user-defined-functions#custom-mask). */
+  dataGovernanceType?: RoutineDataGovernanceTypeEnum | (string & {}) | undefined;
+  /** Optional. Options for the Python UDF. [Preview](https://cloud.google.com/products/#product-launch-stages) */
+  pythonOptions?: PythonOptions | undefined;
+  /** Optional. Defaults to "SQL" if remote_function_options field is absent, not set otherwise. */
+  language?: RoutineLanguageEnum | (string & {}) | undefined;
+  /** Optional. Can be set only if routine_type = "TABLE_VALUED_FUNCTION". If absent, the return table type is inferred from definition_body at query time in each query that references this routine. If present, then the columns in the evaluated table result will be cast to match the column types specified in return table type, at query time. */
+  returnTableType?: StandardSqlTableType | undefined;
+  /** Optional. The determinism level of the JavaScript UDF, if defined. */
+  determinismLevel?: RoutineDeterminismLevelEnum | (string & {}) | undefined;
+  /** Required. Reference describing the ID of this routine. */
+  routineReference?: RoutineReference | undefined;
+  /** Optional if language = "SQL"; required otherwise. Cannot be set if routine_type = "TABLE_VALUED_FUNCTION". If absent, the return type is inferred from definition_body at query time in each query that references this routine. If present, then the evaluated result will be cast to the specified returned type at query time. For example, for the functions created with the following statements: * `CREATE FUNCTION Add(x FLOAT64, y FLOAT64) RETURNS FLOAT64 AS (x + y);` * `CREATE FUNCTION Increment(x FLOAT64) AS (Add(x, 1));` * `CREATE FUNCTION Decrement(x FLOAT64) RETURNS FLOAT64 AS (Add(x, -1));` The return_type is `{type_kind: "FLOAT64"}` for `Add` and `Decrement`, and is absent for `Increment` (inferred as FLOAT64 at query time). Suppose the function `Add` is replaced by `CREATE OR REPLACE FUNCTION Add(x INT64, y INT64) AS (x + y);` Then the inferred return type of `Increment` is automatically changed to INT64 at query time, while the return type of `Decrement` remains FLOAT64. */
+  returnType?: StandardSqlDataType | undefined;
   /** Optional. The description of the routine, if defined. */
   description?: string | undefined;
   /** Required. The body of the routine. For functions, this is the expression in the AS clause. If `language = "SQL"`, it is the substring inside (but excluding) the parentheses. For example, for the function created with the following statement: `CREATE FUNCTION JoinLines(x string, y string) as (concat(x, "\n", y))` The definition_body is `concat(x, "\n", y)` (\n is not replaced with linebreak). If `language="JAVASCRIPT"`, it is the evaluated string in the AS clause. For example, for the function created with the following statement: `CREATE FUNCTION f() RETURNS STRING LANGUAGE js AS 'return "\n";\n'` The definition_body is `return "\n";\n` Note that both \n are replaced with linebreaks. If `definition_body` references another routine, then that routine must be fully qualified with its project ID. */
   definitionBody?: string | undefined;
-  /** Optional. The determinism level of the JavaScript UDF, if defined. */
-  determinismLevel?: RoutineDeterminismLevelEnum | (string & {}) | undefined;
-  /** Optional. Defaults to "SQL" if remote_function_options field is absent, not set otherwise. */
-  language?: RoutineLanguageEnum | (string & {}) | undefined;
-  /** Optional. Options for the Python UDF. [Preview](https://cloud.google.com/products/#product-launch-stages) */
-  pythonOptions?: PythonOptions | undefined;
-  /** Optional. Remote function specific options. */
-  remoteFunctionOptions?: RemoteFunctionOptions | undefined;
-  /** Optional if language = "SQL"; required otherwise. Cannot be set if routine_type = "TABLE_VALUED_FUNCTION". If absent, the return type is inferred from definition_body at query time in each query that references this routine. If present, then the evaluated result will be cast to the specified returned type at query time. For example, for the functions created with the following statements: * `CREATE FUNCTION Add(x FLOAT64, y FLOAT64) RETURNS FLOAT64 AS (x + y);` * `CREATE FUNCTION Increment(x FLOAT64) AS (Add(x, 1));` * `CREATE FUNCTION Decrement(x FLOAT64) RETURNS FLOAT64 AS (Add(x, -1));` The return_type is `{type_kind: "FLOAT64"}` for `Add` and `Decrement`, and is absent for `Increment` (inferred as FLOAT64 at query time). Suppose the function `Add` is replaced by `CREATE OR REPLACE FUNCTION Add(x INT64, y INT64) AS (x + y);` Then the inferred return type of `Increment` is automatically changed to INT64 at query time, while the return type of `Decrement` remains FLOAT64. */
-  returnType?: StandardSqlDataType | undefined;
-  /** Required. The type of routine. */
-  routineType?: RoutineRoutineTypeEnum | (string & {}) | undefined;
-  /** Optional. The security mode of the routine, if defined. If not defined, the security mode is automatically determined from the routine's configuration. */
-  securityMode?: RoutineSecurityModeEnum | (string & {}) | undefined;
-  /** Optional. */
-  arguments?: ArgumentList | undefined;
-  /** Optional. Options for the runtime of the external system executing the routine. This field is only applicable for Python UDFs. [Preview](https://cloud.google.com/products/#product-launch-stages) */
-  externalRuntimeOptions?: ExternalRuntimeOptions | undefined;
   /** Optional. Use this option to catch many common errors. Error checking is not exhaustive, and successfully creating a procedure doesn't guarantee that the procedure will successfully execute at runtime. If `strictMode` is set to `TRUE`, the procedure body is further checked for errors such as non-existent tables or columns. The `CREATE PROCEDURE` statement fails if the body fails any of these checks. If `strictMode` is set to `FALSE`, the procedure body is checked only for syntax. For procedures that invoke themselves recursively, specify `strictMode=FALSE` to avoid non-existent procedure errors during validation. Default value is `TRUE`. */
   strictMode?: boolean | undefined;
+  /** Optional. */
+  arguments?: ArgumentList | undefined;
+  /** Output only. The build status of the routine. This field is only applicable to Python UDFs. [Preview](https://cloud.google.com/products/#product-launch-stages) */
+  buildStatus?: RoutineBuildStatus | undefined;
+  /** Optional. Remote function specific options. */
+  remoteFunctionOptions?: RemoteFunctionOptions | undefined;
+  /** Optional. If language = "JAVASCRIPT", this field stores the path of the imported JAVASCRIPT libraries. */
+  importedLibraries?: StringList | undefined;
 }
 export interface GetRowAccessPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Project ID of the table to get the row access policy. */
   projectId: string;
-  /** Required. Dataset ID of the table to get the row access policy. */
-  datasetId: string;
   /** Required. Table ID of the table to get the row access policy. */
   tableId: string;
+  /** Required. Dataset ID of the table to get the row access policy. */
+  datasetId: string;
   /** Required. Policy ID of the row access policy. */
   policyId: string;
 }
 /** Represents access on a subset of rows on the specified table, defined by its filter predicate. Access to the subset of rows is controlled by its IAM policy. */
 export interface RowAccessPolicy {
+  /** Optional. Input only. The optional list of iam_member users or groups that specifies the initial members that the row-level access policy should be created with. grantees types: - "user:alice@example.com": An email address that represents a specific Google account. - "serviceAccount:my-other-app@appspot.gserviceaccount.com": An email address that represents a service account. - "group:admins@example.com": An email address that represents a Google group. - "domain:example.com":The Google Workspace domain (primary) that represents all the users of that domain. - "allAuthenticatedUsers": A special identifier that represents all service accounts and all users on the internet who have authenticated with a Google Account. This identifier includes accounts that aren't connected to a Google Workspace or Cloud Identity domain, such as personal Gmail accounts. Users who aren't authenticated, such as anonymous visitors, aren't included. - "allUsers":A special identifier that represents anyone who is on the internet, including authenticated and unauthenticated users. Because BigQuery requires authentication before a user can access the service, allUsers includes only authenticated users. */
+  grantees?: StringList | undefined;
   /** Required. A SQL boolean expression that represents the rows defined by this row access policy, similar to the boolean expression in a WHERE clause of a SELECT query on a table. References to other tables, routines, and temporary functions are not supported. Examples: region="EU" date_field = CAST('2019-9-27' as DATE) nullable_field is not NULL numeric_field BETWEEN 1.0 AND 5.0 */
   filterPredicate?: string | undefined;
   /** Required. Reference describing the ID of this row access policy. */
   rowAccessPolicyReference?: RowAccessPolicyReference | undefined;
-  /** Optional. Input only. The optional list of iam_member users or groups that specifies the initial members that the row-level access policy should be created with. grantees types: - "user:alice@example.com": An email address that represents a specific Google account. - "serviceAccount:my-other-app@appspot.gserviceaccount.com": An email address that represents a service account. - "group:admins@example.com": An email address that represents a Google group. - "domain:example.com":The Google Workspace domain (primary) that represents all the users of that domain. - "allAuthenticatedUsers": A special identifier that represents all service accounts and all users on the internet who have authenticated with a Google Account. This identifier includes accounts that aren't connected to a Google Workspace or Cloud Identity domain, such as personal Gmail accounts. Users who aren't authenticated, such as anonymous visitors, aren't included. - "allUsers":A special identifier that represents anyone who is on the internet, including authenticated and unauthenticated users. Because BigQuery requires authentication before a user can access the service, allUsers includes only authenticated users. */
-  grantees?: StringList | undefined;
-  /** Output only. The time when this row access policy was last modified, in milliseconds since the epoch. */
-  lastModifiedTime?: string | undefined;
   /** Output only. A hash of this resource. */
   etag?: string | undefined;
+  /** Output only. The time when this row access policy was last modified, in milliseconds since the epoch. */
+  lastModifiedTime?: string | undefined;
   /** Output only. The time when this row access policy was created, in milliseconds since the epoch. */
   creationTime?: string | undefined;
 }
@@ -3703,179 +3664,40 @@ export type GetTablesViewEnum =
 export interface GetTablesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the requested table */
-  projectId: string;
-  /** Optional. Specifies the view that determines which table information is returned. By default, basic table information and storage statistics (STORAGE_STATS) are returned. */
-  view?: GetTablesViewEnum | (string & {}) | undefined;
-  /** Required. Table ID of the requested table */
-  tableId: string;
-  /** Required. Dataset ID of the requested table */
-  datasetId: string;
   /** List of table schema fields to return (comma-separated). If unspecified, all fields are returned. A fieldMask cannot be used here because the fields will automatically be converted from camelCase to snake_case and the conversion will fail if there are underscores. Since these are fields in BigQuery table schemas, underscores are allowed. */
   selectedFields?: string | undefined;
-}
-/** Information about base table and clone time of a table clone. */
-export interface CloneDefinition {
-  /** Required. The time at which the base table was cloned. This value is reported in the JSON response using RFC3339 format. */
-  cloneTime?: string | undefined;
-  /** Required. Reference describing the ID of the table that was cloned. */
-  baseTableReference?: TableReference | undefined;
-}
-export interface Streamingbuffer {
-  /** Output only. A lower-bound estimate of the number of rows currently in the streaming buffer. */
-  estimatedRows?: string | undefined;
-  /** Output only. A lower-bound estimate of the number of bytes currently in the streaming buffer. */
-  estimatedBytes?: string | undefined;
-  /** Output only. Contains the timestamp of the oldest entry in the streaming buffer, in milliseconds since the epoch, if the streaming buffer is available. */
-  oldestEntryTime?: string | undefined;
-}
-export interface TableConstraintsPrimaryKey {
-  /** Required. The columns that are composed of the primary key constraint. */
-  columns?: StringList | undefined;
-}
-export interface TableConstraintsForeignKeysItemReferencedTable {
-  datasetId?: string | undefined;
-  projectId?: string | undefined;
-  tableId?: string | undefined;
-}
-export interface TableConstraintsForeignKeysItemColumnReferencesItem {
-  /** Required. The column that composes the foreign key. */
-  referencingColumn?: string | undefined;
-  /** Required. The column in the primary key that are referenced by the referencing_column. */
-  referencedColumn?: string | undefined;
-}
-export type TableConstraintsForeignKeysItemColumnReferencesItemList =
-  Array<TableConstraintsForeignKeysItemColumnReferencesItem>;
-export interface TableConstraintsForeignKeysItem {
-  referencedTable?: TableConstraintsForeignKeysItemReferencedTable | undefined;
-  /** Required. The columns that compose the foreign key. */
-  columnReferences?: TableConstraintsForeignKeysItemColumnReferencesItemList | undefined;
-  /** Optional. Set only if the foreign key constraint is named. */
-  name?: string | undefined;
-}
-export type TableConstraintsForeignKeysItemList = Array<TableConstraintsForeignKeysItem>;
-/** The TableConstraints defines the primary key and foreign key. */
-export interface TableConstraints {
-  /** Represents the primary key constraint on a table's columns. */
-  primaryKey?: TableConstraintsPrimaryKey | undefined;
-  /** Optional. Present only if the table has a foreign key. The foreign key is not enforced. */
-  foreignKeys?: TableConstraintsForeignKeysItemList | undefined;
-}
-/** Status of a materialized view. The last refresh timestamp status is omitted here, but is present in the MaterializedViewDefinition message. */
-export interface MaterializedViewStatus {
-  /** Output only. Error result of the last automatic refresh. If present, indicates that the last automatic refresh was unsuccessful. */
-  lastRefreshStatus?: ErrorProto | undefined;
-  /** Output only. Refresh watermark of materialized view. The base tables' data were collected into the materialized view cache until this time. */
-  refreshWatermark?: string | undefined;
-}
-/** The partitioning column information. */
-export interface PartitionedColumn {
-  /** Required. The name of the partition column. */
-  field?: string | undefined;
-}
-export type PartitionedColumnList = Array<PartitionedColumn>;
-/** The partitioning information, which includes managed table, external table and metastore partitioned table partition information. */
-export interface PartitioningDefinition {
-  /** Optional. Details about each partitioning column. This field is output only for all partitioning types other than metastore partitioned tables. BigQuery native tables only support 1 partitioning column. Other table types may support 0, 1 or more partitioning columns. For metastore partitioned tables, the order must match the definition order in the Hive Metastore, where it must match the physical layout of the table. For example, CREATE TABLE a_table(id BIGINT, name STRING) PARTITIONED BY (city STRING, state STRING). In this case the values must be ['city', 'state'] in that order. */
-  partitionedColumn?: PartitionedColumnList | undefined;
+  /** Required. Dataset ID of the requested table */
+  datasetId: string;
+  /** Required. Table ID of the requested table */
+  tableId: string;
+  /** Optional. Specifies the view that determines which table information is returned. By default, basic table information and storage statistics (STORAGE_STATS) are returned. */
+  view?: GetTablesViewEnum | (string & {}) | undefined;
+  /** Required. Project ID of the requested table */
+  projectId: string;
 }
 /** Definition and configuration of a materialized view. */
 export interface MaterializedViewDefinition {
-  /** Required. A query whose results are persisted. */
-  query?: string | undefined;
+  /** Optional. Enable automatic refresh of the materialized view when the base table is updated. The default value is "true". */
+  enableRefresh?: boolean | undefined;
   /** Optional. The maximum frequency at which this materialized view will be refreshed. The default value is "1800000" (30 minutes). */
   refreshIntervalMs?: string | undefined;
   /** Output only. The time when this materialized view was last refreshed, in milliseconds since the epoch. */
   lastRefreshTime?: string | undefined;
-  /** Optional. Enable automatic refresh of the materialized view when the base table is updated. The default value is "true". */
-  enableRefresh?: boolean | undefined;
+  /** Required. A query whose results are persisted. */
+  query?: string | undefined;
   /** Optional. This option declares the intention to construct a materialized view that isn't refreshed incrementally. Non-incremental materialized views support an expanded range of SQL queries. The `allow_non_incremental_definition` option can't be changed after the materialized view is created. */
   allowNonIncrementalDefinition?: boolean | undefined;
   /** [Optional] Max staleness of data that could be returned when materizlized view is queried (formatted as Google SQL Interval type). */
   maxStaleness?: string | undefined;
 }
-export type BigLakeConfigurationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
-export type BigLakeConfigurationMetadataExportModeEnum =
-  | "METADATA_EXPORT_MODE_UNSPECIFIED"
-  | "ASYNC"
-  | "MANUAL";
-export type BigLakeConfigurationTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
-/** Configuration for BigQuery tables for Apache Iceberg (formerly BigLake managed tables.) */
-export interface BigLakeConfiguration {
-  /** Optional. The format version of the table. ICEBERG supported format versions: "2" (Default), "3". */
-  tableFormatVersion?: string | undefined;
-  /** Optional. The file format the table data is stored in. */
-  fileFormat?: BigLakeConfigurationFileFormatEnum | (string & {}) | undefined;
-  /** Optional. The type of Metadata Export for BigLake Managed Tables. */
-  metadataExportMode?: BigLakeConfigurationMetadataExportModeEnum | (string & {}) | undefined;
-  /** Optional. The fully qualified location prefix of the external folder where table data is stored. The '*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/` */
-  storageUri?: string | undefined;
-  /** Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection_id can have the form `{project}.{location}.{connection_id}` or `projects/{project}/locations/{location}/connections/{connection_id}". */
-  connectionId?: string | undefined;
-  /** Optional. The table format the metadata only snapshots are stored in. */
-  tableFormat?: BigLakeConfigurationTableFormatEnum | (string & {}) | undefined;
-}
-/** Output-only policy member strings of a Google Cloud resource's built-in identity. */
-export interface ResourcePolicyMember {
-  /** Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5` */
-  iamPolicyUidPrincipal?: string | undefined;
-  /** Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter` */
-  iamPolicyNamePrincipal?: string | undefined;
-}
-export interface BqmlTrainingRunTrainingOptions {
-  warmStart?: boolean | undefined;
-  l2Reg?: number | undefined;
-  lineSearchInitLearnRate?: number | undefined;
-  earlyStop?: boolean | undefined;
-  learnRateStrategy?: string | undefined;
-  minRelProgress?: number | undefined;
-  l1Reg?: number | undefined;
-  maxIteration?: string | undefined;
-  learnRate?: number | undefined;
-}
-export interface BqmlIterationResult {
-  /** Deprecated. */
-  evalLoss?: number | undefined;
-  /** Deprecated. */
-  trainingLoss?: number | undefined;
-  /** Deprecated. */
-  durationMs?: string | undefined;
-  /** Deprecated. */
-  index?: number | undefined;
-  /** Deprecated. */
-  learnRate?: number | undefined;
-}
-export type BqmlIterationResultList = Array<BqmlIterationResult>;
-export interface BqmlTrainingRun {
-  /** Deprecated. */
-  trainingOptions?: BqmlTrainingRunTrainingOptions | undefined;
-  /** Deprecated. */
-  startTime?: string | undefined;
-  /** Deprecated. */
-  state?: string | undefined;
-  /** Deprecated. */
-  iterationResults?: BqmlIterationResultList | undefined;
-}
-export type BqmlTrainingRunList = Array<BqmlTrainingRun>;
-export interface ModelDefinitionModelOptions {
-  modelType?: string | undefined;
-  labels?: StringList | undefined;
-  lossType?: string | undefined;
-}
-export interface ModelDefinition {
-  /** Deprecated. */
-  trainingRuns?: BqmlTrainingRunList | undefined;
-  /** Deprecated. */
-  modelOptions?: ModelDefinitionModelOptions | undefined;
-}
 /** Serializer and deserializer information. */
 export interface SerDeInfo {
+  /** Optional. Name of the SerDe. The maximum length is 256 characters. */
+  name?: string | undefined;
   /** Required. Specifies a fully-qualified class name of the serialization library that is responsible for the translation of data between table representation and the underlying low-level input and output format structures. The maximum length is 256 characters. */
   serializationLibrary?: string | undefined;
   /** Optional. Key-value pairs that define the initialization parameters for the serialization library. Maximum size 10 Kib. */
   parameters?: StringMap | undefined;
-  /** Optional. Name of the SerDe. The maximum length is 256 characters. */
-  name?: string | undefined;
 }
 /** Contains information about how a table's data is stored and accessed by open source query engines. */
 export interface StorageDescriptor {
@@ -3890,19 +3712,30 @@ export interface StorageDescriptor {
 }
 /** Metadata about open source compatible table. The fields contained in these options correspond to Hive metastore's table-level properties. */
 export interface ExternalCatalogTableOptions {
+  /** Optional. A storage descriptor containing information about the physical storage of this table. */
+  storageDescriptor?: StorageDescriptor | undefined;
   /** Optional. A map of the key-value pairs defining the parameters and properties of the open source table. Corresponds with Hive metastore table parameters. Maximum size of 4MiB. */
   parameters?: StringMap | undefined;
   /** Optional. A connection ID that specifies the credentials to be used to read external storage, such as Azure Blob, Cloud Storage, or Amazon S3. This connection is needed to read the open source table from BigQuery. The connection_id format must be either `..` or `projects//locations//connections/`. */
   connectionId?: string | undefined;
-  /** Optional. A storage descriptor containing information about the physical storage of this table. */
-  storageDescriptor?: StorageDescriptor | undefined;
 }
-/** Information about base table and snapshot time of the snapshot. */
-export interface SnapshotDefinition {
-  /** Required. Reference describing the ID of the table that was snapshot. */
+/** The partitioning column information. */
+export interface PartitionedColumn {
+  /** Required. The name of the partition column. */
+  field?: string | undefined;
+}
+export type PartitionedColumnList = Array<PartitionedColumn>;
+/** The partitioning information, which includes managed table, external table and metastore partitioned table partition information. */
+export interface PartitioningDefinition {
+  /** Optional. Details about each partitioning column. This field is output only for all partitioning types other than metastore partitioned tables. BigQuery native tables only support 1 partitioning column. Other table types may support 0, 1 or more partitioning columns. For metastore partitioned tables, the order must match the definition order in the Hive Metastore, where it must match the physical layout of the table. For example, CREATE TABLE a_table(id BIGINT, name STRING) PARTITIONED BY (city STRING, state STRING). In this case the values must be ['city', 'state'] in that order. */
+  partitionedColumn?: PartitionedColumnList | undefined;
+}
+/** Information about base table and clone time of a table clone. */
+export interface CloneDefinition {
+  /** Required. The time at which the base table was cloned. This value is reported in the JSON response using RFC3339 format. */
+  cloneTime?: string | undefined;
+  /** Required. Reference describing the ID of the table that was cloned. */
   baseTableReference?: TableReference | undefined;
-  /** Required. The time at which the base table was snapshot. This value is reported in the JSON response using RFC3339 format. */
-  snapshotTime?: string | undefined;
 }
 export type TableDefaultRoundingModeEnum =
   | "ROUNDING_MODE_UNSPECIFIED"
@@ -3916,25 +3749,91 @@ export type TableReplicationInfoReplicationStatusEnum =
   | "UNSUPPORTED_CONFIGURATION";
 /** Replication info of a table created using `AS REPLICA` DDL like: `CREATE MATERIALIZED VIEW mv1 AS REPLICA OF src_mv` */
 export interface TableReplicationInfo {
-  /** Optional. Specifies the interval at which the source table is polled for updates. It's Optional. If not specified, default replication interval would be applied. */
-  replicationIntervalMs?: string | undefined;
-  /** Optional. Output only. Replication error that will permanently stopped table replication. */
-  replicationError?: ErrorProto | undefined;
-  /** Optional. Output only. Replication status of configured replication. */
-  replicationStatus?: TableReplicationInfoReplicationStatusEnum | (string & {}) | undefined;
   /** Required. Source table reference that is replicated. */
   sourceTable?: TableReference | undefined;
+  /** Optional. Output only. Replication error that will permanently stopped table replication. */
+  replicationError?: ErrorProto | undefined;
   /** Optional. Output only. If source is a materialized view, this field signifies the last refresh time of the source. */
   replicatedSourceLastRefreshTime?: string | undefined;
+  /** Optional. Specifies the interval at which the source table is polled for updates. It's Optional. If not specified, default replication interval would be applied. */
+  replicationIntervalMs?: string | undefined;
+  /** Optional. Output only. Replication status of configured replication. */
+  replicationStatus?: TableReplicationInfoReplicationStatusEnum | (string & {}) | undefined;
 }
-/** A view can be represented in multiple ways. Each representation has its own dialect. This message stores the metadata required for these representations. */
-export interface ForeignViewDefinition {
-  /** Optional. Represents the dialect of the query. */
-  dialect?: string | undefined;
-  /** Required. The query that defines the view. */
-  query?: string | undefined;
+export interface TableConstraintsForeignKeysItemColumnReferencesItem {
+  /** Required. The column that composes the foreign key. */
+  referencingColumn?: string | undefined;
+  /** Required. The column in the primary key that are referenced by the referencing_column. */
+  referencedColumn?: string | undefined;
 }
-export type ForeignViewDefinitionList = Array<ForeignViewDefinition>;
+export type TableConstraintsForeignKeysItemColumnReferencesItemList =
+  Array<TableConstraintsForeignKeysItemColumnReferencesItem>;
+export interface TableConstraintsForeignKeysItemReferencedTable {
+  datasetId?: string | undefined;
+  projectId?: string | undefined;
+  tableId?: string | undefined;
+}
+export interface TableConstraintsForeignKeysItem {
+  /** Required. The columns that compose the foreign key. */
+  columnReferences?: TableConstraintsForeignKeysItemColumnReferencesItemList | undefined;
+  referencedTable?: TableConstraintsForeignKeysItemReferencedTable | undefined;
+  /** Optional. Set only if the foreign key constraint is named. */
+  name?: string | undefined;
+}
+export type TableConstraintsForeignKeysItemList = Array<TableConstraintsForeignKeysItem>;
+export interface TableConstraintsPrimaryKey {
+  /** Required. The columns that are composed of the primary key constraint. */
+  columns?: StringList | undefined;
+}
+/** The TableConstraints defines the primary key and foreign key. */
+export interface TableConstraints {
+  /** Optional. Present only if the table has a foreign key. The foreign key is not enforced. */
+  foreignKeys?: TableConstraintsForeignKeysItemList | undefined;
+  /** Represents the primary key constraint on a table's columns. */
+  primaryKey?: TableConstraintsPrimaryKey | undefined;
+}
+export interface Streamingbuffer {
+  /** Output only. Contains the timestamp of the oldest entry in the streaming buffer, in milliseconds since the epoch, if the streaming buffer is available. */
+  oldestEntryTime?: string | undefined;
+  /** Output only. A lower-bound estimate of the number of rows currently in the streaming buffer. */
+  estimatedRows?: string | undefined;
+  /** Output only. A lower-bound estimate of the number of bytes currently in the streaming buffer. */
+  estimatedBytes?: string | undefined;
+}
+export type TableManagedTableTypeEnum = "MANAGED_TABLE_TYPE_UNSPECIFIED" | "NATIVE" | "BIGLAKE";
+export type BigLakeConfigurationMetadataExportModeEnum =
+  | "METADATA_EXPORT_MODE_UNSPECIFIED"
+  | "ASYNC"
+  | "MANUAL";
+export type BigLakeConfigurationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
+export type BigLakeConfigurationTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
+/** Configuration for BigQuery tables for Apache Iceberg (formerly BigLake managed tables.) */
+export interface BigLakeConfiguration {
+  /** Optional. The type of Metadata Export for BigLake Managed Tables. */
+  metadataExportMode?: BigLakeConfigurationMetadataExportModeEnum | (string & {}) | undefined;
+  /** Optional. The fully qualified location prefix of the external folder where table data is stored. The '*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/` */
+  storageUri?: string | undefined;
+  /** Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection_id can have the form `{project}.{location}.{connection_id}` or `projects/{project}/locations/{location}/connections/{connection_id}". */
+  connectionId?: string | undefined;
+  /** Optional. The file format the table data is stored in. */
+  fileFormat?: BigLakeConfigurationFileFormatEnum | (string & {}) | undefined;
+  /** Optional. The table format the metadata only snapshots are stored in. */
+  tableFormat?: BigLakeConfigurationTableFormatEnum | (string & {}) | undefined;
+}
+/** Information about base table and snapshot time of the snapshot. */
+export interface SnapshotDefinition {
+  /** Required. Reference describing the ID of the table that was snapshot. */
+  baseTableReference?: TableReference | undefined;
+  /** Required. The time at which the base table was snapshot. This value is reported in the JSON response using RFC3339 format. */
+  snapshotTime?: string | undefined;
+}
+/** Represents privacy policy associated with "aggregation threshold" method. */
+export interface AggregationThresholdPolicy {
+  /** Optional. The privacy unit column(s) associated with this policy. For now, only one column per data source object (table, view) is allowed as a privacy unit column. Representing as a repeated field in metadata for extensibility to multiple columns in future. Duplicates and Repeated struct fields are not allowed. For nested fields, use dot notation ("outer.inner") */
+  privacyUnitColumns?: StringList | undefined;
+  /** Optional. The threshold for the "aggregation threshold" policy. */
+  threshold?: string | undefined;
+}
 export type JoinRestrictionPolicyJoinConditionEnum =
   | "JOIN_CONDITION_UNSPECIFIED"
   | "JOIN_ANY"
@@ -3943,169 +3842,229 @@ export type JoinRestrictionPolicyJoinConditionEnum =
   | "JOIN_BLOCKED";
 /** Represents privacy policy associated with "join restrictions". Join restriction gives data providers the ability to enforce joins on the 'join_allowed_columns' when data is queried from a privacy protected view. */
 export interface JoinRestrictionPolicy {
-  /** Optional. Specifies if a join is required or not on queries for the view. Default is JOIN_CONDITION_UNSPECIFIED. */
-  joinCondition?: JoinRestrictionPolicyJoinConditionEnum | (string & {}) | undefined;
   /** Optional. The only columns that joins are allowed on. This field is must be specified for join_conditions JOIN_ANY and JOIN_ALL and it cannot be set for JOIN_BLOCKED. */
   joinAllowedColumns?: StringList | undefined;
-}
-/** Represents privacy policy associated with "aggregation threshold" method. */
-export interface AggregationThresholdPolicy {
-  /** Optional. The threshold for the "aggregation threshold" policy. */
-  threshold?: string | undefined;
-  /** Optional. The privacy unit column(s) associated with this policy. For now, only one column per data source object (table, view) is allowed as a privacy unit column. Representing as a repeated field in metadata for extensibility to multiple columns in future. Duplicates and Repeated struct fields are not allowed. For nested fields, use dot notation ("outer.inner") */
-  privacyUnitColumns?: StringList | undefined;
+  /** Optional. Specifies if a join is required or not on queries for the view. Default is JOIN_CONDITION_UNSPECIFIED. */
+  joinCondition?: JoinRestrictionPolicyJoinConditionEnum | (string & {}) | undefined;
 }
 /** Represents privacy policy associated with "differential privacy" method. */
 export interface DifferentialPrivacyPolicy {
-  /** Optional. The delta value that is used per query. Delta represents the probability that any row will fail to be epsilon differentially private. Indicates the risk associated with exposing aggregate rows in the result of a query. */
-  deltaPerQuery?: number | undefined;
-  /** Optional. The privacy unit column associated with this policy. Differential privacy policies can only have one privacy unit column per data source object (table, view). */
-  privacyUnitColumn?: string | undefined;
-  /** Output only. The delta budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase. */
-  deltaBudgetRemaining?: number | undefined;
-  /** Optional. The maximum groups contributed value that is used per query. Represents the maximum number of groups to which each protected entity can contribute. Changing this value does not improve or worsen privacy. The best value for accuracy and utility depends on the query and data. */
-  maxGroupsContributed?: string | undefined;
   /** Optional. The maximum epsilon value that a query can consume. If the subscriber specifies epsilon as a parameter in a SELECT query, it must be less than or equal to this value. The epsilon parameter controls the amount of noise that is added to the groups -- a higher epsilon means less noise. */
   maxEpsilonPerQuery?: number | undefined;
-  /** Output only. The epsilon budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase. */
-  epsilonBudgetRemaining?: number | undefined;
-  /** Optional. The total delta budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of delta that is pre-defined by the contributor through the privacy policy delta_per_query field. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget. */
-  deltaBudget?: number | undefined;
+  /** Optional. The privacy unit column associated with this policy. Differential privacy policies can only have one privacy unit column per data source object (table, view). */
+  privacyUnitColumn?: string | undefined;
   /** Optional. The total epsilon budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of epsilon they request in their query. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget. */
   epsilonBudget?: number | undefined;
+  /** Optional. The total delta budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of delta that is pre-defined by the contributor through the privacy policy delta_per_query field. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget. */
+  deltaBudget?: number | undefined;
+  /** Optional. The maximum groups contributed value that is used per query. Represents the maximum number of groups to which each protected entity can contribute. Changing this value does not improve or worsen privacy. The best value for accuracy and utility depends on the query and data. */
+  maxGroupsContributed?: string | undefined;
+  /** Output only. The epsilon budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase. */
+  epsilonBudgetRemaining?: number | undefined;
+  /** Optional. The delta value that is used per query. Delta represents the probability that any row will fail to be epsilon differentially private. Indicates the risk associated with exposing aggregate rows in the result of a query. */
+  deltaPerQuery?: number | undefined;
+  /** Output only. The delta budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase. */
+  deltaBudgetRemaining?: number | undefined;
 }
 /** Represents privacy policy that contains the privacy requirements specified by the data owner. Currently, this is only supported on views. */
 export interface PrivacyPolicy {
-  /** Optional. Join restriction policy is outside of the one of policies, since this policy can be set along with other policies. This policy gives data providers the ability to enforce joins on the 'join_allowed_columns' when data is queried from a privacy protected view. */
-  joinRestrictionPolicy?: JoinRestrictionPolicy | undefined;
   /** Optional. Policy used for aggregation thresholds. */
   aggregationThresholdPolicy?: AggregationThresholdPolicy | undefined;
+  /** Optional. Join restriction policy is outside of the one of policies, since this policy can be set along with other policies. This policy gives data providers the ability to enforce joins on the 'join_allowed_columns' when data is queried from a privacy protected view. */
+  joinRestrictionPolicy?: JoinRestrictionPolicy | undefined;
   /** Optional. Policy used for differential privacy. */
   differentialPrivacyPolicy?: DifferentialPrivacyPolicy | undefined;
 }
+/** A view can be represented in multiple ways. Each representation has its own dialect. This message stores the metadata required for these representations. */
+export interface ForeignViewDefinition {
+  /** Required. The query that defines the view. */
+  query?: string | undefined;
+  /** Optional. Represents the dialect of the query. */
+  dialect?: string | undefined;
+}
+export type ForeignViewDefinitionList = Array<ForeignViewDefinition>;
 /** Describes the definition of a logical view. */
 export interface ViewDefinition {
-  /** True if the column names are explicitly specified. For example by using the 'CREATE VIEW v(c1, c2) AS ...' syntax. Can only be set for GoogleSQL views. */
-  useExplicitColumnNames?: boolean | undefined;
-  /** Optional. Foreign view representations. */
-  foreignDefinitions?: ForeignViewDefinitionList | undefined;
-  /** Required. A query that BigQuery executes when the view is referenced. */
-  query?: string | undefined;
-  /** Optional. Specifies the privacy policy for the view. */
-  privacyPolicy?: PrivacyPolicy | undefined;
   /** Specifies whether to use BigQuery's legacy SQL for this view. The default value is true. If set to false, the view uses BigQuery's [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql). Queries and views that reference this view must use the same flag value. A wrapper is used here because the default value is True. */
   useLegacySql?: boolean | undefined;
+  /** Optional. Specifies the privacy policy for the view. */
+  privacyPolicy?: PrivacyPolicy | undefined;
   /** Describes user-defined function resources used in the query. */
   userDefinedFunctionResources?: UserDefinedFunctionResourceList | undefined;
+  /** Optional. Foreign view representations. */
+  foreignDefinitions?: ForeignViewDefinitionList | undefined;
+  /** True if the column names are explicitly specified. For example by using the 'CREATE VIEW v(c1, c2) AS ...' syntax. Can only be set for GoogleSQL views. */
+  useExplicitColumnNames?: boolean | undefined;
+  /** Required. A query that BigQuery executes when the view is referenced. */
+  query?: string | undefined;
 }
-export type TableManagedTableTypeEnum = "MANAGED_TABLE_TYPE_UNSPECIFIED" | "NATIVE" | "BIGLAKE";
+export interface ModelDefinitionModelOptions {
+  lossType?: string | undefined;
+  labels?: StringList | undefined;
+  modelType?: string | undefined;
+}
+export interface BqmlTrainingRunTrainingOptions {
+  warmStart?: boolean | undefined;
+  l1Reg?: number | undefined;
+  minRelProgress?: number | undefined;
+  earlyStop?: boolean | undefined;
+  maxIteration?: string | undefined;
+  lineSearchInitLearnRate?: number | undefined;
+  learnRateStrategy?: string | undefined;
+  l2Reg?: number | undefined;
+  learnRate?: number | undefined;
+}
+export interface BqmlIterationResult {
+  /** Deprecated. */
+  durationMs?: string | undefined;
+  /** Deprecated. */
+  evalLoss?: number | undefined;
+  /** Deprecated. */
+  learnRate?: number | undefined;
+  /** Deprecated. */
+  trainingLoss?: number | undefined;
+  /** Deprecated. */
+  index?: number | undefined;
+}
+export type BqmlIterationResultList = Array<BqmlIterationResult>;
+export interface BqmlTrainingRun {
+  /** Deprecated. */
+  startTime?: string | undefined;
+  /** Deprecated. */
+  state?: string | undefined;
+  /** Deprecated. */
+  trainingOptions?: BqmlTrainingRunTrainingOptions | undefined;
+  /** Deprecated. */
+  iterationResults?: BqmlIterationResultList | undefined;
+}
+export type BqmlTrainingRunList = Array<BqmlTrainingRun>;
+export interface ModelDefinition {
+  /** Deprecated. */
+  modelOptions?: ModelDefinitionModelOptions | undefined;
+  /** Deprecated. */
+  trainingRuns?: BqmlTrainingRunList | undefined;
+}
+/** Status of a materialized view. The last refresh timestamp status is omitted here, but is present in the MaterializedViewDefinition message. */
+export interface MaterializedViewStatus {
+  /** Output only. Refresh watermark of materialized view. The base tables' data were collected into the materialized view cache until this time. */
+  refreshWatermark?: string | undefined;
+  /** Output only. Error result of the last automatic refresh. If present, indicates that the last automatic refresh was unsuccessful. */
+  lastRefreshStatus?: ErrorProto | undefined;
+}
+/** Output-only policy member strings of a Google Cloud resource's built-in identity. */
+export interface ResourcePolicyMember {
+  /** Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter` */
+  iamPolicyNamePrincipal?: string | undefined;
+  /** Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5` */
+  iamPolicyUidPrincipal?: string | undefined;
+}
 export interface Table {
+  /** Optional. The materialized view definition. */
+  materializedView?: MaterializedViewDefinition | undefined;
+  /** Clustering specification for the table. Must be specified with time-based partitioning, data in the table will be first partitioned and subsequently clustered. */
+  clustering?: Clustering | undefined;
+  /** Required. Reference describing the ID of this table. */
+  tableReference?: TableReference | undefined;
+  /** Output only. Number of physical bytes used by current live data storage. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
+  numCurrentPhysicalBytes?: string | undefined;
+  /** Optional. Options defining open source compatible table. */
+  externalCatalogTableOptions?: ExternalCatalogTableOptions | undefined;
+  /** Output only. Number of physical bytes more than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
+  numLongTermPhysicalBytes?: string | undefined;
+  /** Optional. Output only. Table references of all replicas currently active on the table. */
+  replicas?: TableReferenceList | undefined;
+  /** Output only. Number of logical bytes that are more than 90 days old. */
+  numLongTermLogicalBytes?: string | undefined;
+  /** Optional. The partition information for all table formats, including managed partitioned tables, hive partitioned tables, iceberg partitioned, and metastore partitioned tables. This field is only populated for metastore partitioned tables. For other table formats, this is an output only field. */
+  partitionDefinition?: PartitioningDefinition | undefined;
+  /** Output only. Describes the table type. The following values are supported: * `TABLE`: A normal BigQuery table. * `VIEW`: A virtual table defined by a SQL query. * `EXTERNAL`: A table that references data stored in an external storage system, such as Google Cloud Storage. * `MATERIALIZED_VIEW`: A precomputed view defined by a SQL query. * `SNAPSHOT`: An immutable BigQuery table that preserves the contents of a base table at a particular time. See additional information on [table snapshots](https://cloud.google.com/bigquery/docs/table-snapshots-intro). The default value is `TABLE`. */
+  type?: string | undefined;
   /** Output only. Contains information about the clone. This value is set via the clone operation. */
   cloneDefinition?: CloneDefinition | undefined;
+  /** Optional. Defines the default rounding mode specification of new decimal fields (NUMERIC OR BIGNUMERIC) in the table. During table creation or update, if a decimal field is added to this table without an explicit rounding mode specified, then the field inherits the table default rounding mode. Changing this field doesn't affect existing fields. */
+  defaultRoundingMode?: TableDefaultRoundingModeEnum | (string & {}) | undefined;
+  /** Custom encryption configuration (e.g., Cloud KMS keys). */
+  encryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Output only. The number of rows of data in this table, excluding any data in the streaming buffer. */
+  numRows?: string | undefined;
+  /** Output only. The time when this table was created, in milliseconds since the epoch. */
+  creationTime?: string | undefined;
+  /** Output only. The size of this table in logical bytes, excluding any data in the streaming buffer. */
+  numBytes?: string | undefined;
+  /** Optional. Table replication info for table created `AS REPLICA` DDL like: `CREATE MATERIALIZED VIEW mv1 AS REPLICA OF src_mv` */
+  tableReplicationInfo?: TableReplicationInfo | undefined;
+  /** Optional. Tables Primary Key and Foreign Key information */
+  tableConstraints?: TableConstraints | undefined;
+  /** The labels associated with this table. You can use these to organize and group your tables. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
+  labels?: StringMap | undefined;
+  /** Optional. A user-friendly description of this table. */
+  description?: string | undefined;
+  /** Output only. The physical size of this table in bytes. This includes storage used for time travel. */
+  numPhysicalBytes?: string | undefined;
+  /** Optional. The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created tables. */
+  expirationTime?: string | undefined;
   /** Output only. The geographic location where the table resides. This value is inherited from the dataset. */
   location?: string | undefined;
   /** Output only. Contains information regarding this table's streaming buffer, if one is present. This field will be absent if the table is not being streamed to or if there is no data in the streaming buffer. */
   streamingBuffer?: Streamingbuffer | undefined;
-  /** Optional. Tables Primary Key and Foreign Key information */
-  tableConstraints?: TableConstraints | undefined;
-  /** Optional. The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created tables. */
-  expirationTime?: string | undefined;
-  /** Output only. The number of partitions present in the table or materialized view. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numPartitions?: string | undefined;
-  /** Optional. Defines the default collation specification of new STRING fields in the table. During table creation or update, if a STRING field is added to this table without explicit collation specified, then the table inherits the table default collation. A change to this field affects only fields added afterwards, and does not alter the existing fields. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
-  defaultCollation?: string | undefined;
-  /** Output only. The materialized view status. */
-  materializedViewStatus?: MaterializedViewStatus | undefined;
-  /** Output only. An opaque ID uniquely identifying the table. */
-  id?: string | undefined;
-  /** Clustering specification for the table. Must be specified with time-based partitioning, data in the table will be first partitioned and subsequently clustered. */
-  clustering?: Clustering | undefined;
-  /** Output only. Number of logical bytes that are less than 90 days old. */
-  numActiveLogicalBytes?: string | undefined;
-  /** Optional. The partition information for all table formats, including managed partitioned tables, hive partitioned tables, iceberg partitioned, and metastore partitioned tables. This field is only populated for metastore partitioned tables. For other table formats, this is an output only field. */
-  partitionDefinition?: PartitioningDefinition | undefined;
   /** Output only. Number of physical bytes less than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
   numActivePhysicalBytes?: string | undefined;
-  /** Output only. The number of rows of data in this table, excluding any data in the streaming buffer. */
-  numRows?: string | undefined;
-  /** Output only. Number of physical bytes used by time travel storage (deleted or changed data). This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numTimeTravelPhysicalBytes?: string | undefined;
-  /** Optional. The materialized view definition. */
-  materializedView?: MaterializedViewDefinition | undefined;
-  /** Optional. The maximum staleness of data that could be returned when the table (or stale MV) is queried. Staleness encoded as a string encoding of sql IntervalValue type. */
-  maxStaleness?: string | undefined;
-  /** Optional. A user-friendly description of this table. */
-  description?: string | undefined;
-  /** If specified, configures time-based partitioning for this table. */
-  timePartitioning?: TimePartitioning | undefined;
-  /** Output only. Number of logical bytes that are more than 90 days old. */
-  numLongTermLogicalBytes?: string | undefined;
-  /** Optional. Output only. Table references of all replicas currently active on the table. */
-  replicas?: TableReferenceList | undefined;
-  /** Optional. Specifies the configuration of a BigQuery table for Apache Iceberg. */
-  biglakeConfiguration?: BigLakeConfiguration | undefined;
-  /** Required. Reference describing the ID of this table. */
-  tableReference?: TableReference | undefined;
-  /** Output only. The physical size of this table in bytes. This includes storage used for time travel. */
-  numPhysicalBytes?: string | undefined;
-  /** If specified, configures range partitioning for this table. */
-  rangePartitioning?: RangePartitioning | undefined;
-  /** Output only. Contains the resource identity token of the view that users can use to include in their policy bindings for authorization. This should be set only for views. */
-  policyMember?: ResourcePolicyMember | undefined;
-  /** Optional. Output only. Restriction config for table. If set, restrict certain accesses on the table based on the config. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. */
-  restrictions?: RestrictionConfig | undefined;
-  /** Deprecated. */
-  model?: ModelDefinition | undefined;
-  /** Optional. Options defining open source compatible table. */
-  externalCatalogTableOptions?: ExternalCatalogTableOptions | undefined;
-  /** Output only. Number of physical bytes used by current live data storage. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numCurrentPhysicalBytes?: string | undefined;
-  /** Output only. A URL that can be used to access this resource again. */
-  selfLink?: string | undefined;
-  /** The labels associated with this table. You can use these to organize and group your tables. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
-  labels?: StringMap | undefined;
-  /** Output only. Contains information about the snapshot. This value is set via snapshot creation. */
-  snapshotDefinition?: SnapshotDefinition | undefined;
-  /** Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table. */
-  externalDataConfiguration?: ExternalDataConfiguration | undefined;
-  /** Optional. A descriptive name for this table. */
-  friendlyName?: string | undefined;
-  /** Optional. Defines the default rounding mode specification of new decimal fields (NUMERIC OR BIGNUMERIC) in the table. During table creation or update, if a decimal field is added to this table without an explicit rounding mode specified, then the field inherits the table default rounding mode. Changing this field doesn't affect existing fields. */
-  defaultRoundingMode?: TableDefaultRoundingModeEnum | (string & {}) | undefined;
-  /** Optional. Table replication info for table created `AS REPLICA` DDL like: `CREATE MATERIALIZED VIEW mv1 AS REPLICA OF src_mv` */
-  tableReplicationInfo?: TableReplicationInfo | undefined;
-  /** Output only. The time when this table was last modified, in milliseconds since the epoch. */
-  lastModifiedTime?: string | undefined;
-  /** Output only. The number of logical bytes in the table that are considered "long-term storage". */
-  numLongTermBytes?: string | undefined;
-  /** Output only. Describes the table type. The following values are supported: * `TABLE`: A normal BigQuery table. * `VIEW`: A virtual table defined by a SQL query. * `EXTERNAL`: A table that references data stored in an external storage system, such as Google Cloud Storage. * `MATERIALIZED_VIEW`: A precomputed view defined by a SQL query. * `SNAPSHOT`: An immutable BigQuery table that preserves the contents of a base table at a particular time. See additional information on [table snapshots](https://cloud.google.com/bigquery/docs/table-snapshots-intro). The default value is `TABLE`. */
-  type?: string | undefined;
-  /** The type of resource ID. */
-  kind?: string | undefined;
-  /** [Optional] The tags associated with this table. Tag keys are globally unique. See additional information on [tags](https://cloud.google.com/iam/docs/tags-access-control#definitions). An object containing a list of "key": value pairs. The key is the namespaced friendly name of the tag key, e.g. "12345/environment" where 12345 is parent id. The value is the friendly short name of the tag value, e.g. "production". */
-  resourceTags?: StringMap | undefined;
-  /** Optional. If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. */
-  requirePartitionFilter?: boolean | undefined;
-  /** Output only. A hash of this resource. */
-  etag?: string | undefined;
-  /** Output only. The physical size of this table in bytes. This also includes storage used for time travel. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numTotalPhysicalBytes?: string | undefined;
-  /** Optional. The view definition. */
-  view?: ViewDefinition | undefined;
-  /** Optional. Describes the schema of this table. */
-  schema?: TableSchema | undefined;
-  /** Output only. Number of physical bytes more than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numLongTermPhysicalBytes?: string | undefined;
-  /** Output only. The size of this table in logical bytes, excluding any data in the streaming buffer. */
-  numBytes?: string | undefined;
   /** Optional. If set, overrides the default managed table type configured in the dataset. */
   managedTableType?: TableManagedTableTypeEnum | (string & {}) | undefined;
+  /** Output only. An opaque ID uniquely identifying the table. */
+  id?: string | undefined;
+  /** Optional. Specifies the configuration of a BigQuery table for Apache Iceberg. */
+  biglakeConfiguration?: BigLakeConfiguration | undefined;
+  /** Output only. Contains information about the snapshot. This value is set via snapshot creation. */
+  snapshotDefinition?: SnapshotDefinition | undefined;
+  /** Optional. If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. */
+  requirePartitionFilter?: boolean | undefined;
+  /** Output only. A URL that can be used to access this resource again. */
+  selfLink?: string | undefined;
+  /** Output only. Number of logical bytes that are less than 90 days old. */
+  numActiveLogicalBytes?: string | undefined;
+  /** If specified, configures range partitioning for this table. */
+  rangePartitioning?: RangePartitioning | undefined;
+  /** Optional. The view definition. */
+  view?: ViewDefinition | undefined;
+  /** Optional. The maximum staleness of data that could be returned when the table (or stale MV) is queried. Staleness encoded as a string encoding of sql IntervalValue type. */
+  maxStaleness?: string | undefined;
+  /** Output only. The time when this table was last modified, in milliseconds since the epoch. */
+  lastModifiedTime?: string | undefined;
+  /** Output only. The physical size of this table in bytes. This also includes storage used for time travel. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
+  numTotalPhysicalBytes?: string | undefined;
+  /** Deprecated. */
+  model?: ModelDefinition | undefined;
+  /** Optional. Describes the schema of this table. */
+  schema?: TableSchema | undefined;
+  /** Output only. Number of physical bytes used by time travel storage (deleted or changed data). This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
+  numTimeTravelPhysicalBytes?: string | undefined;
+  /** The type of resource ID. */
+  kind?: string | undefined;
+  /** Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table. */
+  externalDataConfiguration?: ExternalDataConfiguration | undefined;
+  /** Output only. The number of logical bytes in the table that are considered "long-term storage". */
+  numLongTermBytes?: string | undefined;
+  /** Output only. The materialized view status. */
+  materializedViewStatus?: MaterializedViewStatus | undefined;
   /** Output only. Total number of logical bytes in the table or materialized view. */
   numTotalLogicalBytes?: string | undefined;
-  /** Custom encryption configuration (e.g., Cloud KMS keys). */
-  encryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** Output only. The time when this table was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
+  /** If specified, configures time-based partitioning for this table. */
+  timePartitioning?: TimePartitioning | undefined;
+  /** Optional. Defines the default collation specification of new STRING fields in the table. During table creation or update, if a STRING field is added to this table without explicit collation specified, then the table inherits the table default collation. A change to this field affects only fields added afterwards, and does not alter the existing fields. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
+  defaultCollation?: string | undefined;
+  /** Output only. A hash of this resource. */
+  etag?: string | undefined;
+  /** [Optional] The tags associated with this table. Tag keys are globally unique. See additional information on [tags](https://cloud.google.com/iam/docs/tags-access-control#definitions). An object containing a list of "key": value pairs. The key is the namespaced friendly name of the tag key, e.g. "12345/environment" where 12345 is parent id. The value is the friendly short name of the tag value, e.g. "production". */
+  resourceTags?: StringMap | undefined;
+  /** Output only. The number of partitions present in the table or materialized view. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
+  numPartitions?: string | undefined;
+  /** Optional. Output only. Restriction config for table. If set, restrict certain accesses on the table based on the config. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. */
+  restrictions?: RestrictionConfig | undefined;
+  /** Optional. A descriptive name for this table. */
+  friendlyName?: string | undefined;
+  /** Output only. Contains the resource identity token of the view that users can use to include in their policy bindings for authorization. This should be set only for views. */
+  policyMember?: ResourcePolicyMember | undefined;
 }
 export type JsonValue = unknown;
 /** Represents a single JSON object. */
@@ -4119,27 +4078,27 @@ export interface TableDataInsertAllRequestRowsItem {
 export type TableDataInsertAllRequestRowsItemList = Array<TableDataInsertAllRequestRowsItem>;
 /** Request for sending a single streaming insert. */
 export interface TableDataInsertAllRequest {
-  /** Optional. Insert all valid rows of a request, even if invalid rows exist. The default value is false, which causes the entire request to fail if any invalid rows exist. */
-  skipInvalidRows?: boolean | undefined;
-  rows?: TableDataInsertAllRequestRowsItemList | undefined;
   /** Optional. If specified, treats the destination table as a base template, and inserts the rows into an instance table named "{destination}{templateSuffix}". BigQuery will manage creation of the instance table, using the schema of the base template table. See https://cloud.google.com/bigquery/streaming-data-into-bigquery#template-tables for considerations when working with templates tables. */
   templateSuffix?: string | undefined;
-  /** Optional. Unique request trace id. Used for debugging purposes only. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended. */
-  traceId?: string | undefined;
-  /** Optional. Accept rows that contain values that do not match the schema. The unknown values are ignored. Default is false, which treats unknown values as errors. */
-  ignoreUnknownValues?: boolean | undefined;
   /** Optional. The resource type of the response. The value is not checked at the backend. Historically, it has been set to "bigquery#tableDataInsertAllRequest" but you are not required to set it. */
   kind?: string | undefined;
+  /** Optional. Accept rows that contain values that do not match the schema. The unknown values are ignored. Default is false, which treats unknown values as errors. */
+  ignoreUnknownValues?: boolean | undefined;
+  rows?: TableDataInsertAllRequestRowsItemList | undefined;
+  /** Optional. Unique request trace id. Used for debugging purposes only. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended. */
+  traceId?: string | undefined;
+  /** Optional. Insert all valid rows of a request, even if invalid rows exist. The default value is false, which causes the entire request to fail if any invalid rows exist. */
+  skipInvalidRows?: boolean | undefined;
 }
 export interface InsertAllTabledataRequest extends TableDataInsertAllRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Project ID of the destination. */
+  projectId: string;
   /** Required. Table ID of the destination. */
   tableId: string;
   /** Required. Dataset ID of the destination. */
   datasetId: string;
-  /** Required. Project ID of the destination. */
-  projectId: string;
 }
 export interface TableDataInsertAllResponseInsertErrorsItem {
   /** Error information for the row indicated by the index property. */
@@ -4151,10 +4110,10 @@ export type TableDataInsertAllResponseInsertErrorsItemList =
   Array<TableDataInsertAllResponseInsertErrorsItem>;
 /** Describes the format of a streaming insert response. */
 export interface TableDataInsertAllResponse {
-  /** Describes specific errors encountered while processing the request. */
-  insertErrors?: TableDataInsertAllResponseInsertErrorsItemList | undefined;
   /** Returns "bigquery#tableDataInsertAllResponse". */
   kind?: string | undefined;
+  /** Describes specific errors encountered while processing the request. */
+  insertErrors?: TableDataInsertAllResponseInsertErrorsItemList | undefined;
 }
 export interface InsertDatasetsRequest extends Dataset {
   /** Selector specifying which fields to include in a partial response. */
@@ -4185,157 +4144,157 @@ export interface InsertRoutinesRequest extends Routine {
 export interface InsertRowAccessPoliciesRequest extends RowAccessPolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the table to get the row access policy. */
-  datasetId: string;
-  /** Required. Table ID of the table to get the row access policy. */
-  tableId: string;
   /** Required. Project ID of the table to get the row access policy. */
   projectId: string;
+  /** Required. Table ID of the table to get the row access policy. */
+  tableId: string;
+  /** Required. Dataset ID of the table to get the row access policy. */
+  datasetId: string;
 }
 export interface InsertTablesRequest extends Table {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the new table */
-  projectId: string;
   /** Required. Dataset ID of the new table */
   datasetId: string;
+  /** Required. Project ID of the new table */
+  projectId: string;
 }
 export interface ListDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Whether to list all datasets, including hidden ones */
-  all?: boolean | undefined;
-  /** Required. Project ID of the datasets to be listed */
-  projectId: string;
+  /** An expression for filtering the results of the request by label. The syntax is `labels.[:]`. Multiple filters can be AND-ed together by connecting with a space. Example: `labels.department:receiving labels.active`. See [Filtering datasets using labels](https://cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels) for details. */
+  filter?: string | undefined;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   maxResults?: number | undefined;
   /** Page token, returned by a previous call, to request the next page of results */
   pageToken?: string | undefined;
-  /** An expression for filtering the results of the request by label. The syntax is `labels.[:]`. Multiple filters can be AND-ed together by connecting with a space. Example: `labels.department:receiving labels.active`. See [Filtering datasets using labels](https://cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels) for details. */
-  filter?: string | undefined;
+  /** Required. Project ID of the datasets to be listed */
+  projectId: string;
+  /** Whether to list all datasets, including hidden ones */
+  all?: boolean | undefined;
 }
 export interface DatasetListDatasetsItem {
-  /** The geographic location where the dataset resides. */
-  location?: string | undefined;
-  /** An alternate name for the dataset. The friendly name is purely decorative in nature. */
-  friendlyName?: string | undefined;
-  /** The dataset reference. Use this property to access specific parts of the dataset's ID, such as project ID or dataset ID. */
-  datasetReference?: DatasetReference | undefined;
-  /** The fully-qualified, unique, opaque ID of the dataset. */
-  id?: string | undefined;
   /** Output only. Same as `type` in `Dataset`. The type of the dataset, one of: * DEFAULT - only accessible by owner and authorized accounts, * PUBLIC - accessible by everyone, * LINKED - linked dataset, * EXTERNAL - dataset with definition in external metadata catalog, * BIGLAKE_ICEBERG - a Biglake dataset accessible through the Iceberg API, * BIGLAKE_HIVE - a Biglake dataset accessible through the Hive API. */
   type?: string | undefined;
-  /** Output only. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. */
-  externalDatasetReference?: ExternalDatasetReference | undefined;
-  /** Output only. The origin of the dataset, one of: * (Unset) - Native BigQuery Dataset. * BIGLAKE - Dataset is backed by a namespace stored natively in Biglake. */
-  catalogSource?: string | undefined;
+  /** The dataset reference. Use this property to access specific parts of the dataset's ID, such as project ID or dataset ID. */
+  datasetReference?: DatasetReference | undefined;
+  /** An alternate name for the dataset. The friendly name is purely decorative in nature. */
+  friendlyName?: string | undefined;
   /** The resource type. This property always returns the value "bigquery#dataset" */
   kind?: string | undefined;
   /** The labels associated with this dataset. You can use these to organize and group your datasets. */
   labels?: StringMap | undefined;
+  /** The fully-qualified, unique, opaque ID of the dataset. */
+  id?: string | undefined;
+  /** The geographic location where the dataset resides. */
+  location?: string | undefined;
+  /** Output only. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. */
+  externalDatasetReference?: ExternalDatasetReference | undefined;
+  /** Output only. The origin of the dataset, one of: * (Unset) - Native BigQuery Dataset. * BIGLAKE - Dataset is backed by a namespace stored natively in Biglake. */
+  catalogSource?: string | undefined;
 }
 export type DatasetListDatasetsItemList = Array<DatasetListDatasetsItem>;
 /** Response format for a page of results when listing datasets. */
 export interface DatasetList {
   /** A list of skipped locations that were unreachable. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations. Example: "europe-west5" */
   unreachable?: StringList | undefined;
-  /** An array of the dataset resources in the project. Each resource contains basic information. For full information about a particular dataset resource, use the Datasets: get method. This property is omitted when there are no datasets in the project. */
-  datasets?: DatasetListDatasetsItemList | undefined;
   /** Output only. The resource type. This property always returns the value "bigquery#datasetList" */
   kind?: string | undefined;
   /** Output only. A hash value of the results page. You can use this property to determine if the page has changed since the last request. */
   etag?: string | undefined;
   /** A token that can be used to request the next results page. This property is omitted on the final results page. */
   nextPageToken?: string | undefined;
+  /** An array of the dataset resources in the project. Each resource contains basic information. For full information about a particular dataset resource, use the Datasets: get method. This property is omitted when there are no datasets in the project. */
+  datasets?: DatasetListDatasetsItemList | undefined;
 }
-export type ListJobsProjectionEnum = "full" | "minimal";
 export type ListJobsStateFilterEnum = "done" | "pending" | "running";
 export type ListJobsStateFilterEnumList = Array<ListJobsStateFilterEnum | (string & {})>;
+export type ListJobsProjectionEnum = "full" | "minimal";
 export interface ListJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Restrict information returned to a set of selected fields */
-  projection?: ListJobsProjectionEnum | (string & {}) | undefined;
-  /** If set, show only child jobs of the specified parent. Otherwise, show all top-level jobs. */
-  parentJobId?: string | undefined;
-  /** Min value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created after or at this timestamp are returned. */
-  minCreationTime?: string | undefined;
-  /** Max value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created before or at this timestamp are returned. */
-  maxCreationTime?: string | undefined;
-  /** Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
   /** Filter for job state */
   stateFilter?: ListJobsStateFilterEnumList | undefined;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   maxResults?: number | undefined;
-  /** Project ID of the jobs to list. */
-  projectId: string;
+  /** Max value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created before or at this timestamp are returned. */
+  maxCreationTime?: string | undefined;
+  /** Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
   /** Whether to display jobs owned by all users in the project. Default False. */
   allUsers?: boolean | undefined;
+  /** If set, show only child jobs of the specified parent. Otherwise, show all top-level jobs. */
+  parentJobId?: string | undefined;
+  /** Min value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created after or at this timestamp are returned. */
+  minCreationTime?: string | undefined;
+  /** Restrict information returned to a set of selected fields */
+  projection?: ListJobsProjectionEnum | (string & {}) | undefined;
+  /** Project ID of the jobs to list. */
+  projectId: string;
 }
 export interface JobListJobsItem {
-  /** Unique opaque ID of the job. */
-  jobReference?: JobReference | undefined;
-  /** Output only. Information about the job, including starting time and ending time of the job. */
-  statistics?: JobStatistics | undefined;
-  /** [Full-projection-only] String representation of identity of requesting party. Populated for both first- and third-party identities. Only present for APIs that support third-party identities. */
-  principal_subject?: string | undefined;
-  /** A result object that will be present only if the job has failed. */
-  errorResult?: ErrorProto | undefined;
-  /** Unique opaque ID of the job. */
-  id?: string | undefined;
-  /** Running state of the job. When the state is DONE, errorResult can be checked to determine whether the job succeeded or failed. */
-  state?: string | undefined;
   /** [Full-projection-only] Email address of the user who ran the job. */
   user_email?: string | undefined;
+  /** Unique opaque ID of the job. */
+  id?: string | undefined;
+  /** Output only. Information about the job, including starting time and ending time of the job. */
+  statistics?: JobStatistics | undefined;
+  /** A result object that will be present only if the job has failed. */
+  errorResult?: ErrorProto | undefined;
   /** The resource type. */
   kind?: string | undefined;
   /** [Full-projection-only] Describes the status of this job. */
   status?: JobStatus | undefined;
+  /** Unique opaque ID of the job. */
+  jobReference?: JobReference | undefined;
   /** Required. Describes the job configuration. */
   configuration?: JobConfiguration | undefined;
+  /** Running state of the job. When the state is DONE, errorResult can be checked to determine whether the job succeeded or failed. */
+  state?: string | undefined;
+  /** [Full-projection-only] String representation of identity of requesting party. Populated for both first- and third-party identities. Only present for APIs that support third-party identities. */
+  principal_subject?: string | undefined;
 }
 export type JobListJobsItemList = Array<JobListJobsItem>;
 /** JobList is the response format for a jobs.list call. */
 export interface JobList {
-  /** A hash of this page of results. */
-  etag?: string | undefined;
-  /** A list of skipped locations that were unreachable. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations. Example: "europe-west5" */
-  unreachable?: StringList | undefined;
-  /** The resource type of the response. */
-  kind?: string | undefined;
-  /** A token to request the next page of results. */
-  nextPageToken?: string | undefined;
   /** List of jobs that were requested. */
   jobs?: JobListJobsItemList | undefined;
+  /** A list of skipped locations that were unreachable. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations. Example: "europe-west5" */
+  unreachable?: StringList | undefined;
+  /** A token to request the next page of results. */
+  nextPageToken?: string | undefined;
+  /** A hash of this page of results. */
+  etag?: string | undefined;
+  /** The resource type of the response. */
+  kind?: string | undefined;
 }
 export interface ListModelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the models to list. */
-  datasetId: string;
+  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
+  maxResults?: number | undefined;
   /** Page token, returned by a previous call to request the next page of results */
   pageToken?: string | undefined;
   /** Required. Project ID of the models to list. */
   projectId: string;
-  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
-  maxResults?: number | undefined;
+  /** Required. Dataset ID of the models to list. */
+  datasetId: string;
 }
 export type ModelList = Array<Model>;
 /** Response format for a single page when listing BigQuery ML models. */
 export interface ListModelsResponse {
-  /** Models in the requested dataset. Only the following fields are populated: model_reference, model_type, creation_time, last_modified_time and labels. */
-  models?: ModelList | undefined;
   /** A token to request the next page of results. */
   nextPageToken?: string | undefined;
+  /** Models in the requested dataset. Only the following fields are populated: model_reference, model_type, creation_time, last_modified_time and labels. */
+  models?: ModelList | undefined;
 }
 export interface ListProjectsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page token, returned by a previous call, to request the next page of results. If not present, no further pages are present. */
-  pageToken?: string | undefined;
   /** `maxResults` unset returns all results, up to 50 per page. Additionally, the number of projects in a page may be fewer than `maxResults` because projects are retrieved and then filtered to only projects with the BigQuery API enabled. */
   maxResults?: number | undefined;
+  /** Page token, returned by a previous call, to request the next page of results. If not present, no further pages are present. */
+  pageToken?: string | undefined;
 }
 /** A unique reference to a project. */
 export interface ProjectReference {
@@ -4343,46 +4302,46 @@ export interface ProjectReference {
   projectId?: string | undefined;
 }
 export interface ProjectListProjectsItem {
-  /** The resource type. */
-  kind?: string | undefined;
-  /** A descriptive name for this project. A wrapper is used here because friendlyName can be set to the empty string. */
-  friendlyName?: string | undefined;
-  /** The numeric ID of this project. */
-  numericId?: string | undefined;
-  /** A unique reference to this project. */
-  projectReference?: ProjectReference | undefined;
   /** An opaque ID of this project. */
   id?: string | undefined;
+  /** A unique reference to this project. */
+  projectReference?: ProjectReference | undefined;
+  /** The numeric ID of this project. */
+  numericId?: string | undefined;
+  /** A descriptive name for this project. A wrapper is used here because friendlyName can be set to the empty string. */
+  friendlyName?: string | undefined;
+  /** The resource type. */
+  kind?: string | undefined;
 }
 export type ProjectListProjectsItemList = Array<ProjectListProjectsItem>;
 /** Response object of ListProjects */
 export interface ProjectList {
-  /** A hash of the page of results. */
-  etag?: string | undefined;
   /** Use this token to request the next page of results. */
   nextPageToken?: string | undefined;
-  /** The resource type of the response. */
-  kind?: string | undefined;
-  /** The total number of projects in the page. A wrapper is used here because the field should still be in the response when the value is 0. */
-  totalItems?: number | undefined;
+  /** A hash of the page of results. */
+  etag?: string | undefined;
   /** Projects to which the user has at least READ access. This field can be omitted if `totalItems` is 0. */
   projects?: ProjectListProjectsItemList | undefined;
+  /** The total number of projects in the page. A wrapper is used here because the field should still be in the response when the value is 0. */
+  totalItems?: number | undefined;
+  /** The resource type of the response. */
+  kind?: string | undefined;
 }
 export interface ListRoutinesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the routines to list */
-  datasetId: string;
   /** Page token, returned by a previous call, to request the next page of results */
   pageToken?: string | undefined;
-  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
-  maxResults?: number | undefined;
-  /** If set, then only the Routines matching this filter are returned. The supported format is `routineType:{RoutineType}`, where `{RoutineType}` is a RoutineType enum. For example: `routineType:SCALAR_FUNCTION`. */
-  filter?: string | undefined;
-  /** If set, then only the Routine fields in the field mask, as well as project_id, dataset_id and routine_id, are returned in the response. If unset, then the following Routine fields are returned: etag, project_id, dataset_id, routine_id, routine_type, creation_time, last_modified_time, and language. */
-  readMask?: string | undefined;
   /** Required. Project ID of the routines to list */
   projectId: string;
+  /** If set, then only the Routine fields in the field mask, as well as project_id, dataset_id and routine_id, are returned in the response. If unset, then the following Routine fields are returned: etag, project_id, dataset_id, routine_id, routine_type, creation_time, last_modified_time, and language. */
+  readMask?: string | undefined;
+  /** If set, then only the Routines matching this filter are returned. The supported format is `routineType:{RoutineType}`, where `{RoutineType}` is a RoutineType enum. For example: `routineType:SCALAR_FUNCTION`. */
+  filter?: string | undefined;
+  /** Required. Dataset ID of the routines to list */
+  datasetId: string;
+  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
+  maxResults?: number | undefined;
 }
 export type RoutineList = Array<Routine>;
 /** Describes the format of a single result page when listing routines. */
@@ -4395,16 +4354,16 @@ export interface ListRoutinesResponse {
 export interface ListRowAccessPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
   /** Required. Project ID of the row access policies to list. */
   projectId: string;
+  /** Required. Dataset ID of row access policies to list. */
+  datasetId: string;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   pageSize?: number | undefined;
   /** Required. Table ID of the table to list row access policies. */
   tableId: string;
-  /** Required. Dataset ID of row access policies to list. */
-  datasetId: string;
-  /** Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
 }
 export type RowAccessPolicyList = Array<RowAccessPolicy>;
 /** Response message for the ListRowAccessPolicies method. */
@@ -4422,51 +4381,51 @@ export type ListTabledataFormatOptions_timestampOutputFormatEnum =
 export interface ListTabledataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** To retrieve the next page of table data, set this field to the string provided in the pageToken field of the response body from your previous call to tabledata.list. */
+  pageToken?: string | undefined;
+  /** Subset of fields to return, supports select into sub fields. Example: selected_fields = "a,e.d.f"; */
+  selectedFields?: string | undefined;
+  /** Required. Dataset id of the table to list. */
+  datasetId: string;
+  /** Required. Table id of the table to list. */
+  tableId: string;
+  /** Start row index of the table. */
+  startIndex?: string | undefined;
+  /** Required. Project id of the table to list. */
+  projectId: string;
+  /** Optional. Output timestamp as usec int64. Default is false. */
+  "formatOptions.useInt64Timestamp"?: boolean | undefined;
+  /** Row limit of the table. */
+  maxResults?: number | undefined;
   /** Optional. The API output format for a timestamp. This offers more explicit control over the timestamp output format as compared to the existing `use_int64_timestamp` option. */
   "formatOptions.timestampOutputFormat"?:
     | ListTabledataFormatOptions_timestampOutputFormatEnum
     | (string & {})
     | undefined;
-  /** Required. Dataset id of the table to list. */
-  datasetId: string;
-  /** Optional. Output timestamp as usec int64. Default is false. */
-  "formatOptions.useInt64Timestamp"?: boolean | undefined;
-  /** Start row index of the table. */
-  startIndex?: string | undefined;
-  /** To retrieve the next page of table data, set this field to the string provided in the pageToken field of the response body from your previous call to tabledata.list. */
-  pageToken?: string | undefined;
-  /** Required. Table id of the table to list. */
-  tableId: string;
-  /** Row limit of the table. */
-  maxResults?: number | undefined;
-  /** Subset of fields to return, supports select into sub fields. Example: selected_fields = "a,e.d.f"; */
-  selectedFields?: string | undefined;
-  /** Required. Project id of the table to list. */
-  projectId: string;
 }
 export interface TableDataList {
+  /** A hash of this page of results. */
+  etag?: string | undefined;
   /** Rows of results. */
   rows?: TableRowList | undefined;
   /** Total rows of the entire table. In order to show default value 0 we have to present it as string. */
   totalRows?: string | undefined;
-  /** A token used for paging results. Providing this token instead of the startIndex parameter can help you retrieve stable results when an underlying table is changing. */
-  pageToken?: string | undefined;
   /** The resource type of the response. */
   kind?: string | undefined;
-  /** A hash of this page of results. */
-  etag?: string | undefined;
+  /** A token used for paging results. Providing this token instead of the startIndex parameter can help you retrieve stable results when an underlying table is changing. */
+  pageToken?: string | undefined;
 }
 export interface ListTablesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
-  maxResults?: number | undefined;
+  /** Page token, returned by a previous call, to request the next page of results */
+  pageToken?: string | undefined;
   /** Required. Project ID of the tables to list */
   projectId: string;
   /** Required. Dataset ID of the tables to list */
   datasetId: string;
-  /** Page token, returned by a previous call, to request the next page of results */
-  pageToken?: string | undefined;
+  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
+  maxResults?: number | undefined;
 }
 export interface TableListTablesItemView {
   /** Specifies the privacy policy for the view. */
@@ -4475,44 +4434,44 @@ export interface TableListTablesItemView {
   useLegacySql?: boolean | undefined;
 }
 export interface TableListTablesItem {
-  /** The range partitioning for this table. */
-  rangePartitioning?: RangePartitioning | undefined;
+  /** An opaque ID of the table. */
+  id?: string | undefined;
   /** Clustering specification for this table, if configured. */
   clustering?: Clustering | undefined;
-  /** The user-friendly name for this table. */
-  friendlyName?: string | undefined;
-  /** The resource type. */
-  kind?: string | undefined;
-  /** Optional. If set to true, queries including this table must specify a partition filter. This filter is used for partition elimination. */
-  requirePartitionFilter?: boolean | undefined;
-  /** Information about a logical view. */
-  view?: TableListTablesItemView | undefined;
+  /** The range partitioning for this table. */
+  rangePartitioning?: RangePartitioning | undefined;
   /** A reference uniquely identifying table. */
   tableReference?: TableReference | undefined;
-  /** Output only. The time when this table was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
+  /** Optional. If set to true, queries including this table must specify a partition filter. This filter is used for partition elimination. */
+  requirePartitionFilter?: boolean | undefined;
   /** The time-based partitioning for this table. */
   timePartitioning?: TimePartitioning | undefined;
   /** The labels associated with this table. You can use these to organize and group your tables. */
   labels?: StringMap | undefined;
-  /** The type of table. */
-  type?: string | undefined;
-  /** An opaque ID of the table. */
-  id?: string | undefined;
   /** The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. */
   expirationTime?: string | undefined;
+  /** The type of table. */
+  type?: string | undefined;
+  /** Output only. The time when this table was created, in milliseconds since the epoch. */
+  creationTime?: string | undefined;
+  /** Information about a logical view. */
+  view?: TableListTablesItemView | undefined;
+  /** The user-friendly name for this table. */
+  friendlyName?: string | undefined;
+  /** The resource type. */
+  kind?: string | undefined;
 }
 export type TableListTablesItemList = Array<TableListTablesItem>;
 /** Partial projection of the metadata for a given table in a list response. */
 export interface TableList {
-  /** A hash of this page of results. */
-  etag?: string | undefined;
+  /** Tables in the requested dataset. */
+  tables?: TableListTablesItemList | undefined;
   /** The total number of tables in the dataset. */
   totalItems?: number | undefined;
   /** The type of list. */
   kind?: string | undefined;
-  /** Tables in the requested dataset. */
-  tables?: TableListTablesItemList | undefined;
+  /** A hash of this page of results. */
+  etag?: string | undefined;
   /** A token to request the next page of results. */
   nextPageToken?: string | undefined;
 }
@@ -4524,36 +4483,36 @@ export type PatchDatasetsUpdateModeEnum =
 export interface PatchDatasetsRequest extends Dataset {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the dataset being updated */
-  datasetId: string;
   /** Optional. The version of the provided access policy schema. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. This version refers to the schema version of the access policy and not the version of access policy. This field's value can be equal or more than the access policy schema provided in the request. For example, * Operations updating conditional access policy binding in datasets must specify version 3. Some of the operations are : - Adding a new access policy entry with condition. - Removing an access policy entry with condition. - Updating an access policy entry with condition. * But dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. If unset or if 0 or 1 value is used for dataset with conditional bindings, request will be rejected. This field will be mapped to IAM Policy version (https://cloud.google.com/iam/docs/policies#versions) and will be used to set policy in IAM. */
   accessPolicyVersion?: number | undefined;
   /** Optional. Specifies the fields of dataset that update/patch operation is targeting By default, both metadata and ACL fields are updated. */
   updateMode?: PatchDatasetsUpdateModeEnum | (string & {}) | undefined;
+  /** Required. Dataset ID of the dataset being updated */
+  datasetId: string;
   /** Required. Project ID of the dataset being updated */
   projectId: string;
 }
 export interface PatchModelsRequest extends Model {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Dataset ID of the model to patch. */
+  datasetId: string;
   /** Required. Model ID of the model to patch. */
   modelId: string;
   /** Required. Project ID of the model to patch. */
   projectId: string;
-  /** Required. Dataset ID of the model to patch. */
-  datasetId: string;
 }
 export interface PatchTablesRequest extends Table {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Table ID of the table to update */
-  tableId: string;
   /** Optional. When true will autodetect schema, else will keep original schema */
   autodetect_schema?: boolean | undefined;
   /** Required. Dataset ID of the table to update */
   datasetId: string;
   /** Required. Project ID of the table to update */
   projectId: string;
+  /** Required. Table ID of the table to update */
+  tableId: string;
 }
 export type ArrowSerializationOptionsPicosTimestampPrecisionEnum =
   | "PICOS_TIMESTAMP_PRECISION_UNSPECIFIED"
@@ -4574,18 +4533,6 @@ export interface ArrowSerializationOptions {
   /** The compression codec to use for Arrow buffers in serialized record batches. */
   bufferCompression?: ArrowSerializationOptionsBufferCompressionEnum | (string & {}) | undefined;
 }
-export type DataFormatOptionsTimestampOutputFormatEnum =
-  | "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED"
-  | "FLOAT64"
-  | "INT64"
-  | "ISO8601_STRING";
-/** Options for data format adjustments. */
-export interface DataFormatOptions {
-  /** Optional. Output timestamp as usec int64. Default is false. */
-  useInt64Timestamp?: boolean | undefined;
-  /** Optional. The API output format for a timestamp. This offers more explicit control over the timestamp output format as compared to the existing `use_int64_timestamp` option. */
-  timestampOutputFormat?: DataFormatOptionsTimestampOutputFormatEnum | (string & {}) | undefined;
-}
 export type QueryRequestQueryResultsFormatEnum =
   | "QUERY_RESULTS_FORMAT_UNSPECIFIED"
   | "STRUCT_ENCODING"
@@ -4594,64 +4541,76 @@ export type QueryRequestJobCreationModeEnum =
   | "JOB_CREATION_MODE_UNSPECIFIED"
   | "JOB_CREATION_REQUIRED"
   | "JOB_CREATION_OPTIONAL";
+export type DataFormatOptionsTimestampOutputFormatEnum =
+  | "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED"
+  | "FLOAT64"
+  | "INT64"
+  | "ISO8601_STRING";
+/** Options for data format adjustments. */
+export interface DataFormatOptions {
+  /** Optional. The API output format for a timestamp. This offers more explicit control over the timestamp output format as compared to the existing `use_int64_timestamp` option. */
+  timestampOutputFormat?: DataFormatOptionsTimestampOutputFormatEnum | (string & {}) | undefined;
+  /** Optional. Output timestamp as usec int64. Default is false. */
+  useInt64Timestamp?: boolean | undefined;
+}
 /** Describes the format of the jobs.query request. */
 export interface QueryRequest {
-  /** Specifies whether to use BigQuery's legacy SQL dialect for this query. The default value is true. If set to false, the query uses BigQuery's [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql). When useLegacySql is set to false, the value of flattenResults is ignored; query will be run as if flattenResults is false. */
-  useLegacySql?: boolean | undefined;
-  /** Optional. Job timeout in milliseconds. If this time limit is exceeded, BigQuery will attempt to stop a longer job, but may not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete. This timeout applies to the query even if a job does not need to be created. */
-  jobTimeoutMs?: string | undefined;
-  /** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. */
-  secureContext?: SecureContext | undefined;
-  /** Optional. If true, creates a new session using a randomly generated session_id. If false, runs query with an existing session_id passed in ConnectionProperty, otherwise runs query in non-session mode. The session location will be set to QueryRequest.location if it is present, otherwise it's set to the default location based on existing routing logic. */
-  createSession?: boolean | undefined;
-  /** Optional. Whether to look for the result in the query cache. The query cache is a best-effort cache that will be flushed whenever tables in the query are modified. The default value is true. */
-  useQueryCache?: boolean | undefined;
-  /** Optional. Specifies the default datasetId and projectId to assume for any unqualified table names in the query. If not set, all table names in the query string must be qualified in the format 'datasetId.tableId'. */
-  defaultDataset?: DatasetReference | undefined;
-  /** The geographic location where the job should run. For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
-  location?: string | undefined;
-  /** [Optional] Specifies whether the query should be executed as a continuous query. The default value is false. */
-  continuous?: boolean | undefined;
-  /** GoogleSQL only. Set to POSITIONAL to use positional (?) query parameters or to NAMED to use named (@myparam) query parameters in this query. */
-  parameterMode?: string | undefined;
   /** Optional. Options specific to the Apache Arrow output format. */
   arrowSerializationOptions?: ArrowSerializationOptions | undefined;
-  /** Optional. Custom encryption configuration (e.g., Cloud KMS keys) */
-  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** Optional. If set to true, BigQuery doesn't run the job. Instead, if the query is valid, BigQuery returns statistics about the job such as how many bytes would be processed. If the query is invalid, an error returns. The default value is false. */
-  dryRun?: boolean | undefined;
-  /** Optional. Output format adjustments. */
-  formatOptions?: DataFormatOptions | undefined;
-  /** This property is deprecated. */
-  preserveNulls?: boolean | undefined;
+  /** Required. A query string to execute, using Google Standard SQL or legacy SQL syntax. Example: "SELECT COUNT(f1) FROM myProjectId.myDatasetId.myTableId". */
+  query?: string | undefined;
   /** Optional. The query results format. If the value is anything other than `STRUCT_ENCODING` or unspecified: * The schema of the results is provided in the `QueryResponse.results_schema` field. * The results of the first page are provided in the `QueryResponse.results` field. * The `QueryResponse.rows` is not populated. * The `QueryResponse.schema` for `QueryResponse.rows` is not populated since it is the schema of the `QueryResponse.rows`. [Preview](https://cloud.google.com/products/#product-launch-stages) */
   queryResultsFormat?: QueryRequestQueryResultsFormatEnum | (string & {}) | undefined;
-  /** Query parameters for GoogleSQL queries. */
-  queryParameters?: QueryParameterList | undefined;
-  /** The resource type of the request. */
-  kind?: string | undefined;
+  /** The geographic location where the job should run. For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
+  location?: string | undefined;
+  /** GoogleSQL only. Set to POSITIONAL to use positional (?) query parameters or to NAMED to use named (@myparam) query parameters in this query. */
+  parameterMode?: string | undefined;
+  /** Optional. The labels associated with this query. Labels can be used to organize and group query jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label keys must start with a letter and each label in the list must have a different key. */
+  labels?: StringMap | undefined;
   /** Optional. This is only supported for SELECT query. If set, the query is allowed to write results incrementally to the temporary result table. This may incur a performance penalty. This option cannot be used with Legacy SQL. This feature is not yet available. */
   writeIncrementalResults?: boolean | undefined;
   /** Optional. If not set, jobs are always required. If set, the query request will follow the behavior described JobCreationMode. */
   jobCreationMode?: QueryRequestJobCreationModeEnum | (string & {}) | undefined;
-  /** Optional. The maximum number of rows of data to return per page of results. Setting this flag to a small value such as 1000 and then paging through results might improve reliability when the query result set is large. In addition to this limit, responses are also limited to 10 MB. By default, there is no maximum row count, and only the byte limit applies. */
-  maxResults?: number | undefined;
-  /** Optional. Connection properties which can modify the query behavior. */
-  connectionProperties?: ConnectionPropertyList | undefined;
-  /** Optional. The labels associated with this query. Labels can be used to organize and group query jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label keys must start with a letter and each label in the list must have a different key. */
-  labels?: StringMap | undefined;
-  /** Optional. Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 10 seconds (10,000 milliseconds). If the query is complete, the jobComplete field in the response is true. If the query has not yet completed, jobComplete is false. You can request a longer timeout period in the timeoutMs field. However, the call is not guaranteed to wait for the specified timeout; it typically returns after around 200 seconds (200,000 milliseconds), even if the query is not complete. If jobComplete is false, you can continue to wait for the query to complete by calling the getQueryResults method until the jobComplete field in the getQueryResults response is true. */
-  timeoutMs?: number | undefined;
-  /** Optional. A target limit on the rate of slot consumption by this query. If set to a value > 0, BigQuery will attempt to limit the rate of slot consumption by this query to keep it below the configured limit, even if the query is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available. */
-  maxSlots?: number | undefined;
+  /** Specifies whether to use BigQuery's legacy SQL dialect for this query. The default value is true. If set to false, the query uses BigQuery's [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql). When useLegacySql is set to false, the value of flattenResults is ignored; query will be run as if flattenResults is false. */
+  useLegacySql?: boolean | undefined;
   /** Optional. The reservation that jobs.query request would use. User can specify a reservation to execute the job.query. The expected format is `projects/{project}/locations/{location}/reservations/{reservation}`. Forces the query to use on-demand billing when set to `none`. This requires the project or organization to have `reservation_override_mode` set to `ALLOW_ANY_OVERRIDE`. */
   reservation?: string | undefined;
-  /** Optional. A unique user provided identifier to ensure idempotent behavior for queries. Note that this is different from the job_id. It has the following properties: 1. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended. 2. Read only queries can ignore this token since they are nullipotent by definition. 3. For the purposes of idempotency ensured by the request_id, a request is considered duplicate of another only if they have the same request_id and are actually duplicates. When determining whether a request is a duplicate of another request, all parameters in the request that may affect the result are considered. For example, query, connection_properties, query_parameters, use_legacy_sql are parameters that affect the result and are considered when determining whether a request is a duplicate, but properties like timeout_ms don't affect the result and are thus not considered. Dry run query requests are never considered duplicate of another request. 4. When a duplicate mutating query request is detected, it returns: a. the results of the mutation if it completes successfully within the timeout. b. the running operation if it is still in progress at the end of the timeout. 5. Its lifetime is limited to 15 minutes. In other words, if two requests are sent with the same request_id, but more than 15 minutes apart, idempotency is not guaranteed. */
-  requestId?: string | undefined;
-  /** Required. A query string to execute, using Google Standard SQL or legacy SQL syntax. Example: "SELECT COUNT(f1) FROM myProjectId.myDatasetId.myTableId". */
-  query?: string | undefined;
+  /** Optional. Whether to look for the result in the query cache. The query cache is a best-effort cache that will be flushed whenever tables in the query are modified. The default value is true. */
+  useQueryCache?: boolean | undefined;
+  /** Query parameters for GoogleSQL queries. */
+  queryParameters?: QueryParameterList | undefined;
+  /** Optional. Connection properties which can modify the query behavior. */
+  connectionProperties?: ConnectionPropertyList | undefined;
+  /** Optional. If true, creates a new session using a randomly generated session_id. If false, runs query with an existing session_id passed in ConnectionProperty, otherwise runs query in non-session mode. The session location will be set to QueryRequest.location if it is present, otherwise it's set to the default location based on existing routing logic. */
+  createSession?: boolean | undefined;
+  /** Optional. Specifies the default datasetId and projectId to assume for any unqualified table names in the query. If not set, all table names in the query string must be qualified in the format 'datasetId.tableId'. */
+  defaultDataset?: DatasetReference | undefined;
+  /** Optional. Job timeout in milliseconds. If this time limit is exceeded, BigQuery will attempt to stop a longer job, but may not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete. This timeout applies to the query even if a job does not need to be created. */
+  jobTimeoutMs?: string | undefined;
+  /** Optional. A target limit on the rate of slot consumption by this query. If set to a value > 0, BigQuery will attempt to limit the rate of slot consumption by this query to keep it below the configured limit, even if the query is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available. */
+  maxSlots?: number | undefined;
+  /** [Optional] Specifies whether the query should be executed as a continuous query. The default value is false. */
+  continuous?: boolean | undefined;
+  /** Optional. Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 10 seconds (10,000 milliseconds). If the query is complete, the jobComplete field in the response is true. If the query has not yet completed, jobComplete is false. You can request a longer timeout period in the timeoutMs field. However, the call is not guaranteed to wait for the specified timeout; it typically returns after around 200 seconds (200,000 milliseconds), even if the query is not complete. If jobComplete is false, you can continue to wait for the query to complete by calling the getQueryResults method until the jobComplete field in the getQueryResults response is true. */
+  timeoutMs?: number | undefined;
+  /** This property is deprecated. */
+  preserveNulls?: boolean | undefined;
   /** Optional. Limits the bytes billed for this query. Queries with bytes billed above this limit will fail (without incurring a charge). If unspecified, the project default is used. */
   maximumBytesBilled?: string | undefined;
+  /** Optional. The maximum number of rows of data to return per page of results. Setting this flag to a small value such as 1000 and then paging through results might improve reliability when the query result set is large. In addition to this limit, responses are also limited to 10 MB. By default, there is no maximum row count, and only the byte limit applies. */
+  maxResults?: number | undefined;
+  /** The resource type of the request. */
+  kind?: string | undefined;
+  /** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. */
+  secureContext?: SecureContext | undefined;
+  /** Optional. Custom encryption configuration (e.g., Cloud KMS keys) */
+  destinationEncryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Optional. A unique user provided identifier to ensure idempotent behavior for queries. Note that this is different from the job_id. It has the following properties: 1. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended. 2. Read only queries can ignore this token since they are nullipotent by definition. 3. For the purposes of idempotency ensured by the request_id, a request is considered duplicate of another only if they have the same request_id and are actually duplicates. When determining whether a request is a duplicate of another request, all parameters in the request that may affect the result are considered. For example, query, connection_properties, query_parameters, use_legacy_sql are parameters that affect the result and are considered when determining whether a request is a duplicate, but properties like timeout_ms don't affect the result and are thus not considered. Dry run query requests are never considered duplicate of another request. 4. When a duplicate mutating query request is detected, it returns: a. the results of the mutation if it completes successfully within the timeout. b. the running operation if it is still in progress at the end of the timeout. 5. Its lifetime is limited to 15 minutes. In other words, if two requests are sent with the same request_id, but more than 15 minutes apart, idempotency is not guaranteed. */
+  requestId?: string | undefined;
+  /** Optional. If set to true, BigQuery doesn't run the job. Instead, if the query is valid, BigQuery returns statistics about the job such as how many bytes would be processed. If the query is invalid, an error returns. The default value is false. */
+  dryRun?: boolean | undefined;
+  /** Optional. Output format adjustments. */
+  formatOptions?: DataFormatOptions | undefined;
 }
 export interface QueryJobsRequest extends QueryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4659,67 +4618,67 @@ export interface QueryJobsRequest extends QueryRequest {
   /** Required. Project ID of the query request. */
   projectId: string;
 }
-/** Arrow schema as specified in https://arrow.apache.org/docs/python/api/datatypes.html and serialized to bytes using IPC: https://arrow.apache.org/docs/format/Columnar.html#serialization-and-interprocess-communication-ipc See code samples on how this message can be deserialized. [Preview](https://cloud.google.com/products/#product-launch-stages) */
-export interface ArrowSchema {
-  /** IPC serialized Arrow schema. */
-  serializedSchema?: string | undefined;
-}
 /** Arrow RecordBatch. [Preview](https://cloud.google.com/products/#product-launch-stages) */
 export interface ArrowRecordBatch {
   /** IPC-serialized Arrow RecordBatch. */
   serializedRecordBatch?: string | undefined;
 }
+/** Arrow schema as specified in https://arrow.apache.org/docs/python/api/datatypes.html and serialized to bytes using IPC: https://arrow.apache.org/docs/format/Columnar.html#serialization-and-interprocess-communication-ipc See code samples on how this message can be deserialized. [Preview](https://cloud.google.com/products/#product-launch-stages) */
+export interface ArrowSchema {
+  /** IPC serialized Arrow schema. */
+  serializedSchema?: string | undefined;
+}
 export interface QueryResponse {
+  /** A token used for paging results. A non-empty token indicates that additional results are available. To see additional results, query the [`jobs.getQueryResults`](https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults) method. For more information, see [Paging through table data](https://cloud.google.com/bigquery/docs/paging-results). */
+  pageToken?: string | undefined;
+  /** Auto-generated ID for the query. */
+  queryId?: string | undefined;
+  /** Output only. The first errors or warnings encountered during the running of the job. The final message includes the number of errors that caused the process to stop. Errors here do not necessarily mean that the job has completed or was unsuccessful. For more information about error messages, see [Error messages](https://cloud.google.com/bigquery/docs/error-messages). */
+  errors?: ErrorProtoList | undefined;
+  /** Optional. The reason why a Job was created. Only relevant when a job_reference is present in the response. If job_reference is not present it will always be unset. */
+  jobCreationReason?: JobCreationReason | undefined;
+  /** Output only. Creation time of this query, in milliseconds since the epoch. This field will be present on all queries. */
+  creationTime?: string | undefined;
+  /** Whether the query result was fetched from the query cache. */
+  cacheHit?: boolean | undefined;
+  /** Reference to the Job that was created to run the query. This field will be present even if the original request timed out, in which case GetQueryResults can be used to read the results once the query has completed. Since this API only returns the first page of results, subsequent pages can be fetched via the same mechanism (GetQueryResults). If job_creation_mode was set to `JOB_CREATION_OPTIONAL` and the query completes without creating a job, this field will be empty. */
+  jobReference?: JobReference | undefined;
+  /** Output only. Start time of this query, in milliseconds since the epoch. This field will be present when the query job transitions from the PENDING state to either RUNNING or DONE. */
+  startTime?: string | undefined;
+  /** Output only. If the project is configured to use on-demand pricing, then this field contains the total bytes billed for the job. If the project is configured to use flat-rate pricing, then you are not billed for bytes and this field is informational only. */
+  totalBytesBilled?: string | undefined;
   /** The total number of rows in the complete query result set, which can be more than the number of rows in this single page of results. */
   totalRows?: string | undefined;
+  /** The resource type. */
+  kind?: string | undefined;
+  /** Output only. End time of this query, in milliseconds since the epoch. This field will be present whenever a query job is in the DONE state. */
+  endTime?: string | undefined;
+  /** The schema of the results. Present only when the query completes successfully. */
+  schema?: TableSchema | undefined;
+  /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
+  numDmlAffectedRows?: string | undefined;
+  /** Output only. Detailed statistics for DML statements INSERT, UPDATE, DELETE, MERGE or TRUNCATE. */
+  dmlStats?: DmlStatistics | undefined;
+  /** Output only. Number of slot ms the user is actually billed for. */
+  totalSlotMs?: string | undefined;
+  /** The total number of bytes processed for this query. If this query was a dry run, this is the number of bytes that would be processed if the query were run. */
+  totalBytesProcessed?: string | undefined;
+  /** Output only. Serialized row data in Arrow RecordBatch format. */
+  arrowRecordBatch?: ArrowRecordBatch | undefined;
+  /** Output only. The geographic location of the query. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations */
+  location?: string | undefined;
+  /** An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above. */
+  rows?: TableRowList | undefined;
+  /** Output only. Arrow schema */
+  arrowSchema?: ArrowSchema | undefined;
   /** Output only. Information of the session if this job is part of one. */
   sessionInfo?: SessionInfo | undefined;
   /** Whether the query has completed or not. If rows or totalRows are present, this will always be true. If this is false, totalRows will not be available. */
   jobComplete?: boolean | undefined;
-  /** Output only. The geographic location of the query. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations */
-  location?: string | undefined;
-  /** Output only. Start time of this query, in milliseconds since the epoch. This field will be present when the query job transitions from the PENDING state to either RUNNING or DONE. */
-  startTime?: string | undefined;
-  /** Optional. The reason why a Job was created. Only relevant when a job_reference is present in the response. If job_reference is not present it will always be unset. */
-  jobCreationReason?: JobCreationReason | undefined;
-  /** Output only. The first errors or warnings encountered during the running of the job. The final message includes the number of errors that caused the process to stop. Errors here do not necessarily mean that the job has completed or was unsuccessful. For more information about error messages, see [Error messages](https://cloud.google.com/bigquery/docs/error-messages). */
-  errors?: ErrorProtoList | undefined;
-  /** Reference to the Job that was created to run the query. This field will be present even if the original request timed out, in which case GetQueryResults can be used to read the results once the query has completed. Since this API only returns the first page of results, subsequent pages can be fetched via the same mechanism (GetQueryResults). If job_creation_mode was set to `JOB_CREATION_OPTIONAL` and the query completes without creating a job, this field will be empty. */
-  jobReference?: JobReference | undefined;
-  /** Output only. Creation time of this query, in milliseconds since the epoch. This field will be present on all queries. */
-  creationTime?: string | undefined;
-  /** Auto-generated ID for the query. */
-  queryId?: string | undefined;
-  /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
-  numDmlAffectedRows?: string | undefined;
-  /** Output only. Number of slot ms the user is actually billed for. */
-  totalSlotMs?: string | undefined;
-  /** Output only. The type of query statement, if valid. Possible values: * `SELECT`: [`SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_list) statement. * `ASSERT`: [`ASSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/debugging-statements#assert) statement. * `INSERT`: [`INSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) statement. * `UPDATE`: [`UPDATE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#update_statement) statement. * `DELETE`: [`DELETE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `MERGE`: [`MERGE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `TRUNCATE_TABLE`: [`TRUNCATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#truncate_table_statement) statement. * `CREATE_TABLE`: [`CREATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement, without `AS SELECT`. * `CREATE_TABLE_AS_SELECT`: [`CREATE TABLE AS SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. * `CREATE_VIEW`: [`CREATE VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement) statement. * `CREATE_MODEL`: [`CREATE MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-create#create_model_statement) statement. * `CREATE_MATERIALIZED_VIEW`: [`CREATE MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) statement. * `CREATE_FUNCTION`: [`CREATE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_function_statement) statement. * `CREATE_TABLE_FUNCTION`: [`CREATE TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_function_statement) statement. * `CREATE_PROCEDURE`: [`CREATE PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_procedure) statement. * `CREATE_ROW_ACCESS_POLICY`: [`CREATE ROW ACCESS POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_row_access_policy_statement) statement. * `CREATE_SCHEMA`: [`CREATE SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement) statement. * `CREATE_EXTERNAL_SCHEMA`: [`CREATE EXTERNAL SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_schema_statement) statement. * `CREATE_EXTERNAL_TABLE`: [`CREATE EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) statement. * `CREATE_SNAPSHOT_TABLE`: [`CREATE SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_snapshot_table_statement) statement. * `CREATE_SEARCH_INDEX`: [`CREATE SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) statement. * `CREATE_VECTOR_INDEX`: [`CREATE VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_vector_index_statement) statement. * `CREATE_CONNECTION`: [`CREATE CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_connection_statement) statement. * `CREATE_DATA_POLICY`: [`CREATE DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_data_policy_statement) statement. * `CREATE_PROPERTY_GRAPH`: [`CREATE PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) statement. * `CREATE_CAPACITY`: [`CREATE CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_capacity_statement) statement. * `CREATE_RESERVATION`: [`CREATE RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_reservation_statement) statement. * `CREATE_ASSIGNMENT`: [`CREATE ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) statement. * `DROP_TABLE`: [`DROP TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_statement) statement. * `DROP_EXTERNAL_TABLE`: [`DROP EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_external_table_statement) statement. * `DROP_VIEW`: [`DROP VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_view_statement) statement. * `DROP_MODEL`: [`DROP MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-drop-model) statement. * `DROP_MATERIALIZED_VIEW`: [`DROP MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_materialized_view_statement) statement. * `DROP_FUNCTION`: [`DROP FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_function_statement) statement. * `DROP_TABLE_FUNCTION`: [`DROP TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_function) statement. * `DROP_PROCEDURE`: [`DROP PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement. * `DROP_SEARCH_INDEX`: [`DROP SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_search_index) statement. * `DROP_VECTOR_INDEX`: [`DROP VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_vector_index) statement. * `DROP_SCHEMA`: [`DROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_schema_statement) statement. * `UNDROP_SCHEMA`: [`UNDROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#undrop_schema_statement) statement. * `DROP_SNAPSHOT_TABLE`: [`DROP SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_snapshot_table_statement) statement. * `DROP_ROW_ACCESS_POLICY`: [`DROP [ALL] ROW ACCESS POLICY|POLICIES`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_row_access_policy_statement) statement. * `DROP_CONNECTION`: [`DROP CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_connection_statement) statement. * `DROP_DATA_POLICY`: [`DROP DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_data_policy) statement. * `DROP_PROPERTY_GRAPH`: [`DROP PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_drop_graph) statement. * `DROP_CAPACITY`: [`DROP CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_capacity_statement) statement. * `DROP_RESERVATION`: [`DROP RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_reservation_statement) statement. * `DROP_ASSIGNMENT`: [`DROP ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) statement. * `ALTER_TABLE`: [`ALTER TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) statement. * `ALTER_VIEW`: [`ALTER VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_view_set_options_statement) statement. * `ALTER_MATERIALIZED_VIEW`: [`ALTER MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) statement. * `ALTER_SCHEMA`: [`ALTER SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_schema_set_options_statement) statement. * `ALTER_MODEL`: [`ALTER MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-alter-model) statement. * `ALTER_SEARCH_INDEX`: [`ALTER SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_search_index_statement) statement. * `ALTER_VECTOR_INDEX`: [`ALTER VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_vector_index_rebuild_statement) statement. * `ALTER_CONNECTION`: [`ALTER CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_connection_set_options_statement) statement. * `ALTER_DATA_POLICY`: [`ALTER DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_data_policy_statement) statement. * `ALTER_PROJECT`: [`ALTER PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_project_set_options_statement) statement. * `ALTER_ORGANIZATION`: [`ALTER ORGANIZATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_organization_set_options_statement) statement. * `ALTER_BI_CAPACITY`: [`ALTER BI_CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_bi_capacity_set_options_statement) statement. * `ALTER_CAPACITY`: [`ALTER CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_capacity_set_options_statement) statement. * `ALTER_RESERVATION`: [`ALTER RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_reservation_set_options_statement) statement. * `SCRIPT`: [`SCRIPT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language) statement. * `CALL`: [`CALL`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. * `BEGIN_TRANSACTION`: [`BEGIN TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#begin_transaction) statement. * `COMMIT_TRANSACTION`: [`COMMIT TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#commit_transaction) statement. * `ROLLBACK_TRANSACTION`: [`ROLLBACK TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#rollback_transaction) statement. * `EXPORT_DATA`: [`EXPORT DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#export_data_statement) statement. * `EXPORT_MODEL`: [`EXPORT MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-export-model) statement. * `EXPORT_METADATA`: [`EXPORT TABLE METADATA`](https://cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) statement, for BigLake Iceberg tables. * `LOAD_DATA`: [`LOAD DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements#load_data_statement) statement. * `GRANT_ON_SCHEMA`: [`GRANT ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_TABLE`: [`GRANT ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. Also used for `GRANT ... ON EXTERNAL TABLE`. * `GRANT_ON_VIEW`: [`GRANT ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_PROJECT`: [`GRANT ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `REVOKE_ON_SCHEMA`: [`REVOKE ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_TABLE`: [`REVOKE ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. Also used for `REVOKE ... ON EXTERNAL TABLE`. * `REVOKE_ON_VIEW`: [`REVOKE ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_PROJECT`: [`REVOKE ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. */
-  statementType?: string | undefined;
-  /** The schema of the results. Present only when the query completes successfully. */
-  schema?: TableSchema | undefined;
-  /** An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above. */
-  rows?: TableRowList | undefined;
-  /** Whether the query result was fetched from the query cache. */
-  cacheHit?: boolean | undefined;
-  /** A token used for paging results. A non-empty token indicates that additional results are available. To see additional results, query the [`jobs.getQueryResults`](https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults) method. For more information, see [Paging through table data](https://cloud.google.com/bigquery/docs/paging-results). */
-  pageToken?: string | undefined;
-  /** The total number of bytes processed for this query. If this query was a dry run, this is the number of bytes that would be processed if the query were run. */
-  totalBytesProcessed?: string | undefined;
-  /** Output only. Arrow schema */
-  arrowSchema?: ArrowSchema | undefined;
-  /** The resource type. */
-  kind?: string | undefined;
-  /** Output only. Detailed statistics for DML statements INSERT, UPDATE, DELETE, MERGE or TRUNCATE. */
-  dmlStats?: DmlStatistics | undefined;
-  /** Output only. Serialized row data in Arrow RecordBatch format. */
-  arrowRecordBatch?: ArrowRecordBatch | undefined;
-  /** Output only. End time of this query, in milliseconds since the epoch. This field will be present whenever a query job is in the DONE state. */
-  endTime?: string | undefined;
   /** Output only. The number of rows out of `total_rows` returned in this response. [Preview](https://cloud.google.com/products/#product-launch-stages) */
   pageRowCount?: string | undefined;
-  /** Output only. If the project is configured to use on-demand pricing, then this field contains the total bytes billed for the job. If the project is configured to use flat-rate pricing, then you are not billed for bytes and this field is informational only. */
-  totalBytesBilled?: string | undefined;
+  /** Output only. The type of query statement, if valid. Possible values: * `SELECT`: [`SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_list) statement. * `ASSERT`: [`ASSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/debugging-statements#assert) statement. * `INSERT`: [`INSERT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) statement. * `UPDATE`: [`UPDATE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#update_statement) statement. * `DELETE`: [`DELETE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `MERGE`: [`MERGE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. * `TRUNCATE_TABLE`: [`TRUNCATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#truncate_table_statement) statement. * `CREATE_TABLE`: [`CREATE TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement, without `AS SELECT`. * `CREATE_TABLE_AS_SELECT`: [`CREATE TABLE AS SELECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. * `CREATE_VIEW`: [`CREATE VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement) statement. * `CREATE_MODEL`: [`CREATE MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-create#create_model_statement) statement. * `CREATE_MATERIALIZED_VIEW`: [`CREATE MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) statement. * `CREATE_FUNCTION`: [`CREATE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_function_statement) statement. * `CREATE_TABLE_FUNCTION`: [`CREATE TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_function_statement) statement. * `CREATE_PROCEDURE`: [`CREATE PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_procedure) statement. * `CREATE_ROW_ACCESS_POLICY`: [`CREATE ROW ACCESS POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_row_access_policy_statement) statement. * `CREATE_SCHEMA`: [`CREATE SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement) statement. * `CREATE_EXTERNAL_SCHEMA`: [`CREATE EXTERNAL SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_schema_statement) statement. * `CREATE_EXTERNAL_TABLE`: [`CREATE EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) statement. * `CREATE_SNAPSHOT_TABLE`: [`CREATE SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_snapshot_table_statement) statement. * `CREATE_SEARCH_INDEX`: [`CREATE SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) statement. * `CREATE_VECTOR_INDEX`: [`CREATE VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_vector_index_statement) statement. * `CREATE_CONNECTION`: [`CREATE CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_connection_statement) statement. * `CREATE_DATA_POLICY`: [`CREATE DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_data_policy_statement) statement. * `CREATE_PROPERTY_GRAPH`: [`CREATE PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) statement. * `CREATE_CAPACITY`: [`CREATE CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_capacity_statement) statement. * `CREATE_RESERVATION`: [`CREATE RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_reservation_statement) statement. * `CREATE_ASSIGNMENT`: [`CREATE ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) statement. * `DROP_TABLE`: [`DROP TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_statement) statement. * `DROP_EXTERNAL_TABLE`: [`DROP EXTERNAL TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_external_table_statement) statement. * `DROP_VIEW`: [`DROP VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_view_statement) statement. * `DROP_MODEL`: [`DROP MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-drop-model) statement. * `DROP_MATERIALIZED_VIEW`: [`DROP MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_materialized_view_statement) statement. * `DROP_FUNCTION`: [`DROP FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_function_statement) statement. * `DROP_TABLE_FUNCTION`: [`DROP TABLE FUNCTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_function) statement. * `DROP_PROCEDURE`: [`DROP PROCEDURE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement. * `DROP_SEARCH_INDEX`: [`DROP SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_search_index) statement. * `DROP_VECTOR_INDEX`: [`DROP VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_vector_index) statement. * `DROP_SCHEMA`: [`DROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_schema_statement) statement. * `UNDROP_SCHEMA`: [`UNDROP SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#undrop_schema_statement) statement. * `DROP_SNAPSHOT_TABLE`: [`DROP SNAPSHOT TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_snapshot_table_statement) statement. * `DROP_ROW_ACCESS_POLICY`: [`DROP [ALL] ROW ACCESS POLICY|POLICIES`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_row_access_policy_statement) statement. * `DROP_CONNECTION`: [`DROP CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_connection_statement) statement. * `DROP_DATA_POLICY`: [`DROP DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_data_policy) statement. * `DROP_PROPERTY_GRAPH`: [`DROP PROPERTY GRAPH`](https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_drop_graph) statement. * `DROP_CAPACITY`: [`DROP CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_capacity_statement) statement. * `DROP_RESERVATION`: [`DROP RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_reservation_statement) statement. * `DROP_ASSIGNMENT`: [`DROP ASSIGNMENT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) statement. * `ALTER_TABLE`: [`ALTER TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) statement. * `ALTER_VIEW`: [`ALTER VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_view_set_options_statement) statement. * `ALTER_MATERIALIZED_VIEW`: [`ALTER MATERIALIZED VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) statement. * `ALTER_SCHEMA`: [`ALTER SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_schema_set_options_statement) statement. * `ALTER_MODEL`: [`ALTER MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-alter-model) statement. * `ALTER_SEARCH_INDEX`: [`ALTER SEARCH INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_search_index_statement) statement. * `ALTER_VECTOR_INDEX`: [`ALTER VECTOR INDEX`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_vector_index_rebuild_statement) statement. * `ALTER_CONNECTION`: [`ALTER CONNECTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_connection_set_options_statement) statement. * `ALTER_DATA_POLICY`: [`ALTER DATA_POLICY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_data_policy_statement) statement. * `ALTER_PROJECT`: [`ALTER PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_project_set_options_statement) statement. * `ALTER_ORGANIZATION`: [`ALTER ORGANIZATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_organization_set_options_statement) statement. * `ALTER_BI_CAPACITY`: [`ALTER BI_CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_bi_capacity_set_options_statement) statement. * `ALTER_CAPACITY`: [`ALTER CAPACITY`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_capacity_set_options_statement) statement. * `ALTER_RESERVATION`: [`ALTER RESERVATION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_reservation_set_options_statement) statement. * `SCRIPT`: [`SCRIPT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language) statement. * `CALL`: [`CALL`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. * `BEGIN_TRANSACTION`: [`BEGIN TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#begin_transaction) statement. * `COMMIT_TRANSACTION`: [`COMMIT TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#commit_transaction) statement. * `ROLLBACK_TRANSACTION`: [`ROLLBACK TRANSACTION`](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#rollback_transaction) statement. * `EXPORT_DATA`: [`EXPORT DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#export_data_statement) statement. * `EXPORT_MODEL`: [`EXPORT MODEL`](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-export-model) statement. * `EXPORT_METADATA`: [`EXPORT TABLE METADATA`](https://cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) statement, for BigLake Iceberg tables. * `LOAD_DATA`: [`LOAD DATA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements#load_data_statement) statement. * `GRANT_ON_SCHEMA`: [`GRANT ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_TABLE`: [`GRANT ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. Also used for `GRANT ... ON EXTERNAL TABLE`. * `GRANT_ON_VIEW`: [`GRANT ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `GRANT_ON_PROJECT`: [`GRANT ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. * `REVOKE_ON_SCHEMA`: [`REVOKE ... ON SCHEMA`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_TABLE`: [`REVOKE ... ON TABLE`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. Also used for `REVOKE ... ON EXTERNAL TABLE`. * `REVOKE_ON_VIEW`: [`REVOKE ... ON VIEW`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. * `REVOKE_ON_PROJECT`: [`REVOKE ... ON PROJECT`](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. */
+  statementType?: string | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
@@ -4776,10 +4735,10 @@ export interface UndeleteDatasetRequest {
 export interface UndeleteDatasetsRequest extends UndeleteDatasetRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the dataset to be undeleted */
-  projectId: string;
   /** Required. Dataset ID of dataset being deleted */
   datasetId: string;
+  /** Required. Project ID of the dataset to be undeleted */
+  projectId: string;
 }
 export type UpdateDatasetsUpdateModeEnum =
   | "UPDATE_MODE_UNSPECIFIED"
@@ -4789,48 +4748,48 @@ export type UpdateDatasetsUpdateModeEnum =
 export interface UpdateDatasetsRequest extends Dataset {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the fields of dataset that update/patch operation is targeting By default, both metadata and ACL fields are updated. */
-  updateMode?: UpdateDatasetsUpdateModeEnum | (string & {}) | undefined;
   /** Required. Project ID of the dataset being updated */
   projectId: string;
-  /** Required. Dataset ID of the dataset being updated */
-  datasetId: string;
+  /** Optional. Specifies the fields of dataset that update/patch operation is targeting By default, both metadata and ACL fields are updated. */
+  updateMode?: UpdateDatasetsUpdateModeEnum | (string & {}) | undefined;
   /** Optional. The version of the provided access policy schema. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. This version refers to the schema version of the access policy and not the version of access policy. This field's value can be equal or more than the access policy schema provided in the request. For example, * Operations updating conditional access policy binding in datasets must specify version 3. Some of the operations are : - Adding a new access policy entry with condition. - Removing an access policy entry with condition. - Updating an access policy entry with condition. * But dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. If unset or if 0 or 1 value is used for dataset with conditional bindings, request will be rejected. This field will be mapped to IAM Policy version (https://cloud.google.com/iam/docs/policies#versions) and will be used to set policy in IAM. */
   accessPolicyVersion?: number | undefined;
+  /** Required. Dataset ID of the dataset being updated */
+  datasetId: string;
 }
 export interface UpdateRoutinesRequest extends Routine {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Project ID of the routine to update */
   projectId: string;
-  /** Required. Dataset ID of the routine to update */
-  datasetId: string;
   /** Required. Routine ID of the routine to update */
   routineId: string;
+  /** Required. Dataset ID of the routine to update */
+  datasetId: string;
 }
 export interface UpdateRowAccessPoliciesRequest extends RowAccessPolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset ID of the table to get the row access policy. */
-  datasetId: string;
   /** Required. Table ID of the table to get the row access policy. */
   tableId: string;
-  /** Required. Policy ID of the row access policy. */
-  policyId: string;
   /** Required. Project ID of the table to get the row access policy. */
   projectId: string;
+  /** Required. Policy ID of the row access policy. */
+  policyId: string;
+  /** Required. Dataset ID of the table to get the row access policy. */
+  datasetId: string;
 }
 export interface UpdateTablesRequest extends Table {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the table to update */
-  projectId: string;
   /** Required. Table ID of the table to update */
   tableId: string;
-  /** Optional. When true will autodetect schema, else will keep original schema */
-  autodetect_schema?: boolean | undefined;
   /** Required. Dataset ID of the table to update */
   datasetId: string;
+  /** Required. Project ID of the table to update */
+  projectId: string;
+  /** Optional. When true will autodetect schema, else will keep original schema */
+  autodetect_schema?: boolean | undefined;
 }
 export type BatchDeleteRowAccessPoliciesError =
   | NotFound
@@ -5727,11 +5686,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
           policyId: S.String.pipe(T.Label()),
           tableId: S.String.pipe(T.Label()),
-          force: S.optional(S.Boolean.pipe(T.Query())),
+          projectId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5768,8 +5727,8 @@ function __c2(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
-          accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
+          accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
           datasetView: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5786,10 +5745,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
           title: S.optional(S.String),
+          expression: S.optional(S.String),
           location: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
   }
@@ -5820,40 +5779,39 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataset: S.optional(__S(2016, __c63, 0)),
-          targetTypes: S.optional(__S(1952, __c61, 0)),
+          linkState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DatasetAccessEntry" });
+      ).annotate({ identifier: "LinkedDatasetMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(S.String),
+          targetTypes: S.optional(__S(1952, __c61, 0)),
+          dataset: S.optional(__S(2016, __c63, 0)),
+        }),
+      ).annotate({ identifier: "DatasetAccessEntry" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           specialGroup: S.optional(S.String),
-          userByEmail: S.optional(S.String),
-          groupByEmail: S.optional(S.String),
-          routine: S.optional(__S(1984, __c62, 0)),
-          condition: S.optional(__S(96, __c3, 0)),
-          dataset: S.optional(__S(192, __c6, 0)),
-          domain: S.optional(S.String),
-          view: S.optional(__S(1888, __c59, 0)),
           iamMember: S.optional(S.String),
+          groupByEmail: S.optional(S.String),
+          view: S.optional(__S(1888, __c59, 0)),
+          routine: S.optional(__S(1984, __c62, 0)),
+          userByEmail: S.optional(S.String),
+          dataset: S.optional(__S(193, __c6, 1)),
+          condition: S.optional(__S(96, __c3, 0)),
+          role: S.optional(S.String),
+          domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatasetAccessItem" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
     case 3:
+      return S.Array(__S(194, __c6, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           sourceDataset: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "LinkedDatasetSource" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(1856, __c58, 0)),
-          defaultStorageLocationUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExternalCatalogDatasetOptions" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5863,15 +5821,15 @@ function __c6(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          failoverReservationUri: S.optional(S.String),
-          id: S.optional(S.String),
+          replicaState: S.optional(S.String),
           replicaOptions: S.optional(__S(197, __c6, 5)),
+          backfillCompletionTime: S.optional(S.String),
+          failoverReservationUri: S.optional(S.String),
           creationTime: S.optional(S.String),
           primaryAssignmentTime: S.optional(S.String),
-          backfillCompletionTime: S.optional(S.String),
+          id: S.optional(S.String),
           primaryAssignmentCompletionTime: S.optional(S.String),
           location: S.optional(S.String),
-          replicaState: S.optional(S.String),
         }),
       ).annotate({ identifier: "Replica" });
     case 7:
@@ -5879,9 +5837,10 @@ function __c6(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          linkState: S.optional(S.String),
+          parameters: S.optional(__S(1856, __c58, 0)),
+          defaultStorageLocationUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LinkedDatasetMetadata" });
+      ).annotate({ identifier: "ExternalCatalogDatasetOptions" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5894,39 +5853,39 @@ function __c6(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          access: S.optional(__S(194, __c6, 2)),
-          linkedDatasetSource: S.optional(__S(195, __c6, 3)),
-          creationTime: S.optional(S.String),
-          defaultPartitionExpirationMs: S.optional(S.String),
           etag: S.optional(S.String),
-          externalCatalogDatasetOptions: S.optional(__S(196, __c6, 4)),
-          defaultEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          maxTimeTravelHours: S.optional(S.String),
-          defaultRoundingMode: S.optional(S.String),
-          replicas: S.optional(__S(199, __c6, 7)),
-          defaultTableExpirationMs: S.optional(S.String),
-          resourceTags: S.optional(__S(1856, __c58, 0)),
-          linkedDatasetMetadata: S.optional(__S(200, __c6, 8)),
-          tags: S.optional(__S(202, __c6, 10)),
-          description: S.optional(S.String),
-          selfLink: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
           location: S.optional(S.String),
-          defaultCollation: S.optional(S.String),
-          labels: S.optional(__S(1856, __c58, 0)),
-          friendlyName: S.optional(S.String),
-          datasetReference: S.optional(__S(2016, __c63, 0)),
-          isCaseInsensitive: S.optional(S.Boolean),
-          type: S.optional(S.String),
+          kind: S.optional(S.String),
           externalDatasetReference: S.optional(__S(160, __c5, 0)),
-          catalogSource: S.optional(S.String),
-          storageBillingModel: S.optional(S.String),
-          restrictions: S.optional(__S(128, __c4, 0)),
-          failoverReservationId: S.optional(S.String),
+          resourceTags: S.optional(__S(1856, __c58, 0)),
+          maxTimeTravelHours: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
+          labels: S.optional(__S(1856, __c58, 0)),
+          restrictions: S.optional(__S(128, __c4, 0)),
+          defaultPartitionExpirationMs: S.optional(S.String),
+          defaultTableExpirationMs: S.optional(S.String),
+          datasetReference: S.optional(__S(2016, __c63, 0)),
+          friendlyName: S.optional(S.String),
+          linkedDatasetMetadata: S.optional(__S(192, __c6, 0)),
+          selfLink: S.optional(S.String),
+          defaultRoundingMode: S.optional(S.String),
+          isCaseInsensitive: S.optional(S.Boolean),
+          access: S.optional(__S(195, __c6, 3)),
+          linkedDatasetSource: S.optional(__S(196, __c6, 4)),
+          storageBillingModel: S.optional(S.String),
+          catalogSource: S.optional(S.String),
+          replicas: S.optional(__S(199, __c6, 7)),
+          defaultEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          externalCatalogDatasetOptions: S.optional(__S(200, __c6, 8)),
+          defaultCollation: S.optional(S.String),
+          description: S.optional(S.String),
+          failoverReservationId: S.optional(S.String),
+          type: S.optional(S.String),
+          id: S.optional(S.String),
+          tags: S.optional(__S(202, __c6, 10)),
+          creationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dataset" });
   }
@@ -5972,9 +5931,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          condition: S.optional(__S(96, __c3, 0)),
           role: S.optional(S.String),
           members: S.optional(__S(1376, __c43, 0)),
-          condition: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 1:
@@ -5982,8 +5941,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(1376, __c43, 0)),
+          logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 3:
@@ -5991,8 +5950,8 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
           auditLogConfigs: S.optional(__S(291, __c9, 3)),
+          service: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 5:
@@ -6000,8 +5959,8 @@ function __c9(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           bindings: S.optional(__S(289, __c9, 1)),
+          etag: S.optional(S.String),
           auditConfigs: S.optional(__S(293, __c9, 5)),
           version: S.optional(S.Number),
         }),
@@ -6073,9 +6032,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          modelId: S.String.pipe(T.Label()),
-          projectId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
+          modelId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6091,89 +6050,89 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          candidates: S.optional(__S(1376, __c43, 0)),
-        }),
-      ).annotate({ identifier: "IntCandidates" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           min: S.optional(S.String),
           max: S.optional(S.String),
         }),
       ).annotate({ identifier: "IntRange" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          candidates: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "IntCandidates" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          candidates: S.optional(__S(448, __c14, 0)),
-          range: S.optional(__S(449, __c14, 1)),
+          range: S.optional(__S(448, __c14, 0)),
+          candidates: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "IntHparamSearchSpace" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1376, __c43, 0)),
-        }),
-      ).annotate({ identifier: "IntArray" });
-    case 4:
-      return S.Array(__S(451, __c14, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          candidates: S.optional(__S(452, __c14, 4)),
-        }),
-      ).annotate({ identifier: "IntArrayHparamSearchSpace" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           candidates: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "DoubleCandidates" });
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           max: S.optional(S.Number),
           min: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DoubleRange" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          candidates: S.optional(__S(451, __c14, 3)),
+          range: S.optional(__S(452, __c14, 4)),
+        }),
+      ).annotate({ identifier: "DoubleHparamSearchSpace" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          elements: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "IntArray" });
+    case 7:
+      return S.Array(__S(454, __c14, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          candidates: S.optional(__S(454, __c14, 6)),
-          range: S.optional(__S(455, __c14, 7)),
+          candidates: S.optional(__S(455, __c14, 7)),
         }),
-      ).annotate({ identifier: "DoubleHparamSearchSpace" });
+      ).annotate({ identifier: "IntArrayHparamSearchSpace" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          maxTreeDepth: S.optional(__S(450, __c14, 2)),
-          hiddenUnits: S.optional(__S(453, __c14, 5)),
-          treeMethod: S.optional(__S(448, __c14, 0)),
-          l2Reg: S.optional(__S(456, __c14, 8)),
-          batchSize: S.optional(__S(450, __c14, 2)),
-          learnRate: S.optional(__S(456, __c14, 8)),
-          numClusters: S.optional(__S(450, __c14, 2)),
           numFactors: S.optional(__S(450, __c14, 2)),
-          dartNormalizeType: S.optional(__S(448, __c14, 0)),
-          minTreeChildWeight: S.optional(__S(450, __c14, 2)),
-          l1Reg: S.optional(__S(456, __c14, 8)),
+          colsampleBylevel: S.optional(__S(453, __c14, 5)),
+          colsampleBynode: S.optional(__S(453, __c14, 5)),
+          dartNormalizeType: S.optional(__S(449, __c14, 1)),
+          l2Reg: S.optional(__S(453, __c14, 5)),
+          maxTreeDepth: S.optional(__S(450, __c14, 2)),
           numParallelTree: S.optional(__S(450, __c14, 2)),
-          subsample: S.optional(__S(456, __c14, 8)),
-          walsAlpha: S.optional(__S(456, __c14, 8)),
-          dropout: S.optional(__S(456, __c14, 8)),
-          activationFn: S.optional(__S(448, __c14, 0)),
-          colsampleBylevel: S.optional(__S(456, __c14, 8)),
-          optimizer: S.optional(__S(448, __c14, 0)),
-          colsampleBytree: S.optional(__S(456, __c14, 8)),
-          minSplitLoss: S.optional(__S(456, __c14, 8)),
-          boosterType: S.optional(__S(448, __c14, 0)),
-          colsampleBynode: S.optional(__S(456, __c14, 8)),
+          minTreeChildWeight: S.optional(__S(450, __c14, 2)),
+          learnRate: S.optional(__S(453, __c14, 5)),
+          treeMethod: S.optional(__S(449, __c14, 1)),
+          optimizer: S.optional(__S(449, __c14, 1)),
+          minSplitLoss: S.optional(__S(453, __c14, 5)),
+          l1Reg: S.optional(__S(453, __c14, 5)),
+          activationFn: S.optional(__S(449, __c14, 1)),
+          walsAlpha: S.optional(__S(453, __c14, 5)),
+          boosterType: S.optional(__S(449, __c14, 1)),
+          hiddenUnits: S.optional(__S(456, __c14, 8)),
+          batchSize: S.optional(__S(450, __c14, 2)),
+          subsample: S.optional(__S(453, __c14, 5)),
+          colsampleBytree: S.optional(__S(453, __c14, 5)),
+          dropout: S.optional(__S(453, __c14, 5)),
+          numClusters: S.optional(__S(450, __c14, 2)),
         }),
       ).annotate({ identifier: "HparamSearchSpaces" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          featureName: S.optional(S.String),
           attribution: S.optional(S.Number),
+          featureName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Explanation" });
     case 11:
@@ -6181,8 +6140,8 @@ function __c14(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          explanations: S.optional(__S(459, __c14, 11)),
           classLabel: S.optional(S.String),
+          explanations: S.optional(__S(459, __c14, 11)),
         }),
       ).annotate({ identifier: "GlobalExplanation" });
     case 13:
@@ -6190,24 +6149,24 @@ function __c14(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          testTable: S.optional(__S(1888, __c59, 0)),
           trainingTable: S.optional(__S(1888, __c59, 0)),
+          testTable: S.optional(__S(1888, __c59, 0)),
           evaluationTable: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "DataSplitResult" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          vertexAiModelId: S.optional(S.String),
-          classLevelGlobalExplanations: S.optional(__S(461, __c14, 13)),
-          startTime: S.optional(S.String),
-          dataSplitResult: S.optional(__S(462, __c14, 14)),
-          trainingOptions: S.optional(__S(2155, __c67, 11)),
-          modelLevelGlobalExplanation: S.optional(__S(460, __c14, 12)),
+          evaluationMetrics: S.optional(__S(2144, __c67, 0)),
+          trainingOptions: S.optional(__S(2114, __c66, 2)),
           vertexAiModelVersion: S.optional(S.String),
+          classLevelGlobalExplanations: S.optional(__S(461, __c14, 13)),
           trainingStartTime: S.optional(S.String),
-          evaluationMetrics: S.optional(__S(2153, __c67, 9)),
-          results: S.optional(__S(2124, __c66, 12)),
+          dataSplitResult: S.optional(__S(462, __c14, 14)),
+          modelLevelGlobalExplanation: S.optional(__S(460, __c14, 12)),
+          startTime: S.optional(S.String),
+          vertexAiModelId: S.optional(S.String),
+          results: S.optional(__S(2156, __c67, 12)),
         }),
       ).annotate({ identifier: "TrainingRun" });
     case 16:
@@ -6215,19 +6174,19 @@ function __c14(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
+          maxBatchingRows: S.optional(S.String),
           remoteServiceType: S.optional(S.String),
           remoteModelVersion: S.optional(S.String),
-          connection: S.optional(S.String),
-          speechRecognizer: S.optional(S.String),
           endpoint: S.optional(S.String),
-          maxBatchingRows: S.optional(S.String),
+          speechRecognizer: S.optional(S.String),
+          connection: S.optional(S.String),
         }),
       ).annotate({ identifier: "RemoteModelInfo" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          transformSql: S.optional(S.String),
           type: S.optional(__S(2051, __c64, 3)),
+          transformSql: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransformColumn" });
@@ -6236,27 +6195,27 @@ function __c14(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          featureColumns: S.optional(__S(2049, __c64, 1)),
-          defaultTrialId: S.optional(S.String),
-          hparamSearchSpaces: S.optional(__S(457, __c14, 9)),
-          optimalTrialIds: S.optional(__S(1376, __c43, 0)),
-          trainingRuns: S.optional(__S(464, __c14, 16)),
-          encryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          labels: S.optional(__S(1856, __c58, 0)),
-          modelReference: S.optional(__S(2112, __c66, 0)),
-          friendlyName: S.optional(S.String),
-          etag: S.optional(S.String),
-          bestTrialId: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
-          expirationTime: S.optional(S.String),
-          location: S.optional(S.String),
-          labelColumns: S.optional(__S(2049, __c64, 1)),
-          remoteModelInfo: S.optional(__S(465, __c14, 17)),
-          hparamTrials: S.optional(__S(2157, __c67, 13)),
-          creationTime: S.optional(S.String),
-          transformColumns: S.optional(__S(467, __c14, 19)),
           modelType: S.optional(S.String),
+          hparamSearchSpaces: S.optional(__S(457, __c14, 9)),
+          bestTrialId: S.optional(S.String),
+          featureColumns: S.optional(__S(2049, __c64, 1)),
+          hparamTrials: S.optional(__S(2146, __c67, 2)),
+          encryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          trainingRuns: S.optional(__S(464, __c14, 16)),
+          etag: S.optional(S.String),
+          creationTime: S.optional(S.String),
+          defaultTrialId: S.optional(S.String),
+          modelReference: S.optional(__S(2157, __c67, 13)),
+          optimalTrialIds: S.optional(__S(1376, __c43, 0)),
+          remoteModelInfo: S.optional(__S(465, __c14, 17)),
+          labels: S.optional(__S(1856, __c58, 0)),
+          friendlyName: S.optional(S.String),
+          labelColumns: S.optional(__S(2049, __c64, 1)),
+          description: S.optional(S.String),
+          transformColumns: S.optional(__S(467, __c14, 19)),
+          expirationTime: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Model" });
   }
@@ -6267,15 +6226,15 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "formatOptions.timestampOutputFormat": S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          "formatOptions.useInt64Timestamp": S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          timeoutMs: S.optional(S.Number.pipe(T.Query())),
-          startIndex: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
+          timeoutMs: S.optional(S.Number.pipe(T.Query())),
+          "formatOptions.timestampOutputFormat": S.optional(S.String.pipe(T.Query())),
+          "formatOptions.useInt64Timestamp": S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          startIndex: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6287,18 +6246,18 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobReference: S.optional(__S(2272, __c71, 0)),
-          totalRows: S.optional(S.String),
-          kind: S.optional(S.String),
-          numDmlAffectedRows: S.optional(S.String),
-          schema: S.optional(__S(2219, __c69, 11)),
           pageToken: S.optional(S.String),
+          totalRows: S.optional(S.String),
+          numDmlAffectedRows: S.optional(S.String),
+          jobComplete: S.optional(S.Boolean),
+          cacheHit: S.optional(S.Boolean),
+          etag: S.optional(S.String),
           rows: S.optional(__S(515, __c16, 3)),
           totalBytesProcessed: S.optional(S.String),
-          cacheHit: S.optional(S.Boolean),
+          jobReference: S.optional(__S(2272, __c71, 0)),
+          kind: S.optional(S.String),
           errors: S.optional(__S(2240, __c70, 0)),
-          etag: S.optional(S.String),
-          jobComplete: S.optional(S.Boolean),
+          schema: S.optional(__S(2219, __c69, 11)),
         }),
       ).annotate({ identifier: "GetQueryResultsResponse" });
   }
@@ -6329,10 +6288,10 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          datasetId: S.String.pipe(T.Label()),
-          routineId: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          routineId: S.String.pipe(T.Label()),
+          datasetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6348,25 +6307,68 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(2049, __c64, 1)),
-        }),
-      ).annotate({ identifier: "StandardSqlTableType" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          containerImage: S.optional(S.String),
+          mainClass: S.optional(S.String),
+          connection: S.optional(S.String),
+          runtimeVersion: S.optional(S.String),
+          properties: S.optional(__S(1856, __c58, 0)),
+          archiveUris: S.optional(__S(1376, __c43, 0)),
+          mainFileUri: S.optional(S.String),
           pyFileUris: S.optional(__S(1376, __c43, 0)),
           jarUris: S.optional(__S(1376, __c43, 0)),
           fileUris: S.optional(__S(1376, __c43, 0)),
-          connection: S.optional(S.String),
-          mainFileUri: S.optional(S.String),
-          mainClass: S.optional(S.String),
-          archiveUris: S.optional(__S(1376, __c43, 0)),
-          properties: S.optional(__S(1856, __c58, 0)),
-          containerImage: S.optional(S.String),
-          runtimeVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "SparkOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mountPath: S.optional(S.String),
+          sourcePath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalVolumeMount" });
     case 2:
+      return S.Array(__S(577, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          containerMemory: S.optional(S.String),
+          containerRequestConcurrency: S.optional(S.String),
+          runtimeConnection: S.optional(S.String),
+          volumeMounts: S.optional(__S(578, __c18, 2)),
+          maxBatchingRows: S.optional(S.String),
+          containerCpu: S.optional(S.Number),
+          runtimeVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalRuntimeOptions" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          entryPoint: S.optional(S.String),
+          buildConnection: S.optional(S.String),
+          extraPackageRepositories: S.optional(__S(1376, __c43, 0)),
+          packages: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "PythonOptions" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(2049, __c64, 1)),
+        }),
+      ).annotate({ identifier: "StandardSqlTableType" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          argumentKind: S.optional(S.String),
+          mode: S.optional(S.String),
+          name: S.optional(S.String),
+          dataType: S.optional(__S(2051, __c64, 3)),
+          isAggregate: S.optional(S.Boolean),
+          tableType: S.optional(__S(581, __c18, 5)),
+        }),
+      ).annotate({ identifier: "Argument" });
+    case 7:
+      return S.Array(__S(582, __c18, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sourceRepository: S.optional(S.String),
@@ -6374,95 +6376,52 @@ function __c18(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstalledPackage" });
-    case 3:
-      return S.Array(__S(578, __c18, 2));
-    case 4:
+    case 9:
+      return S.Array(__S(584, __c18, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          installedPackages: S.optional(__S(579, __c18, 3)),
           errorResult: S.optional(__S(2176, __c68, 0)),
-          imageSizeBytes: S.optional(S.String),
-          buildState: S.optional(S.String),
           buildStateUpdateTime: S.optional(S.String),
+          imageSizeBytes: S.optional(S.String),
           buildDuration: S.optional(S.String),
+          buildState: S.optional(S.String),
+          installedPackages: S.optional(__S(585, __c18, 9)),
         }),
       ).annotate({ identifier: "RoutineBuildStatus" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          buildConnection: S.optional(S.String),
-          entryPoint: S.optional(S.String),
-          packages: S.optional(__S(1376, __c43, 0)),
-          extraPackageRepositories: S.optional(__S(1376, __c43, 0)),
-        }),
-      ).annotate({ identifier: "PythonOptions" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          connection: S.optional(S.String),
-          userDefinedContext: S.optional(__S(1856, __c58, 0)),
-          endpoint: S.optional(S.String),
-          maxBatchingRows: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemoteFunctionOptions" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          dataType: S.optional(__S(2051, __c64, 3)),
-          mode: S.optional(S.String),
-          argumentKind: S.optional(S.String),
-          tableType: S.optional(__S(576, __c18, 0)),
-          name: S.optional(S.String),
-          isAggregate: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Argument" });
-    case 8:
-      return S.Array(__S(583, __c18, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          mountPath: S.optional(S.String),
-          sourcePath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExternalVolumeMount" });
-    case 10:
-      return S.Array(__S(585, __c18, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          runtimeVersion: S.optional(S.String),
-          containerCpu: S.optional(S.Number),
+          userDefinedContext: S.optional(__S(1856, __c58, 0)),
+          connection: S.optional(S.String),
           maxBatchingRows: S.optional(S.String),
-          runtimeConnection: S.optional(S.String),
-          containerRequestConcurrency: S.optional(S.String),
-          containerMemory: S.optional(S.String),
-          volumeMounts: S.optional(__S(586, __c18, 10)),
+          endpoint: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExternalRuntimeOptions" });
+      ).annotate({ identifier: "RemoteFunctionOptions" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          returnTableType: S.optional(__S(576, __c18, 0)),
-          importedLibraries: S.optional(__S(1376, __c43, 0)),
-          lastModifiedTime: S.optional(S.String),
-          routineReference: S.optional(__S(1984, __c62, 0)),
-          sparkOptions: S.optional(__S(577, __c18, 1)),
-          dataGovernanceType: S.optional(S.String),
+          sparkOptions: S.optional(__S(576, __c18, 0)),
+          externalRuntimeOptions: S.optional(__S(579, __c18, 3)),
           creationTime: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          securityMode: S.optional(S.String),
           etag: S.optional(S.String),
-          buildStatus: S.optional(__S(580, __c18, 4)),
+          routineType: S.optional(S.String),
+          dataGovernanceType: S.optional(S.String),
+          pythonOptions: S.optional(__S(580, __c18, 4)),
+          language: S.optional(S.String),
+          returnTableType: S.optional(__S(581, __c18, 5)),
+          determinismLevel: S.optional(S.String),
+          routineReference: S.optional(__S(1984, __c62, 0)),
+          returnType: S.optional(__S(2051, __c64, 3)),
           description: S.optional(S.String),
           definitionBody: S.optional(S.String),
-          determinismLevel: S.optional(S.String),
-          language: S.optional(S.String),
-          pythonOptions: S.optional(__S(581, __c18, 5)),
-          remoteFunctionOptions: S.optional(__S(582, __c18, 6)),
-          returnType: S.optional(__S(2051, __c64, 3)),
-          routineType: S.optional(S.String),
-          securityMode: S.optional(S.String),
-          arguments: S.optional(__S(584, __c18, 8)),
-          externalRuntimeOptions: S.optional(__S(587, __c18, 11)),
           strictMode: S.optional(S.Boolean),
+          arguments: S.optional(__S(583, __c18, 7)),
+          buildStatus: S.optional(__S(586, __c18, 10)),
+          remoteFunctionOptions: S.optional(__S(587, __c18, 11)),
+          importedLibraries: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "Routine" });
   }
@@ -6474,8 +6433,8 @@ function __c19(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
-          datasetId: S.String.pipe(T.Label()),
           tableId: S.String.pipe(T.Label()),
+          datasetId: S.String.pipe(T.Label()),
           policyId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6492,11 +6451,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          grantees: S.optional(__S(1376, __c43, 0)),
           filterPredicate: S.optional(S.String),
           rowAccessPolicyReference: S.optional(__S(2304, __c72, 0)),
-          grantees: S.optional(__S(1376, __c43, 0)),
-          lastModifiedTime: S.optional(S.String),
           etag: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
           creationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RowAccessPolicy" });
@@ -6532,11 +6491,11 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
-          tableId: S.String.pipe(T.Label()),
-          datasetId: S.String.pipe(T.Label()),
           selectedFields: S.optional(S.String.pipe(T.Query())),
+          datasetId: S.String.pipe(T.Label()),
+          tableId: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6552,35 +6511,35 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          joinCondition: S.optional(S.String),
-          joinAllowedColumns: S.optional(__S(1376, __c43, 0)),
+          privacyUnitColumns: S.optional(__S(1376, __c43, 0)),
+          threshold: S.optional(S.String),
         }),
-      ).annotate({ identifier: "JoinRestrictionPolicy" });
+      ).annotate({ identifier: "AggregationThresholdPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          threshold: S.optional(S.String),
-          privacyUnitColumns: S.optional(__S(1376, __c43, 0)),
+          joinAllowedColumns: S.optional(__S(1376, __c43, 0)),
+          joinCondition: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AggregationThresholdPolicy" });
+      ).annotate({ identifier: "JoinRestrictionPolicy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deltaPerQuery: S.optional(S.Number),
-          privacyUnitColumn: S.optional(S.String),
-          deltaBudgetRemaining: S.optional(S.Number),
-          maxGroupsContributed: S.optional(S.String),
           maxEpsilonPerQuery: S.optional(S.Number),
-          epsilonBudgetRemaining: S.optional(S.Number),
-          deltaBudget: S.optional(S.Number),
+          privacyUnitColumn: S.optional(S.String),
           epsilonBudget: S.optional(S.Number),
+          deltaBudget: S.optional(S.Number),
+          maxGroupsContributed: S.optional(S.String),
+          epsilonBudgetRemaining: S.optional(S.Number),
+          deltaPerQuery: S.optional(S.Number),
+          deltaBudgetRemaining: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DifferentialPrivacyPolicy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          joinRestrictionPolicy: S.optional(__S(736, __c23, 0)),
-          aggregationThresholdPolicy: S.optional(__S(737, __c23, 1)),
+          aggregationThresholdPolicy: S.optional(__S(736, __c23, 0)),
+          joinRestrictionPolicy: S.optional(__S(737, __c23, 1)),
           differentialPrivacyPolicy: S.optional(__S(738, __c23, 2)),
         }),
       ).annotate({ identifier: "PrivacyPolicy" });
@@ -6591,25 +6550,80 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enableRefresh: S.optional(S.Boolean),
+          refreshIntervalMs: S.optional(S.String),
+          lastRefreshTime: S.optional(S.String),
+          query: S.optional(S.String),
+          allowNonIncrementalDefinition: S.optional(S.Boolean),
+          maxStaleness: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaterializedViewDefinition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          serializationLibrary: S.optional(S.String),
+          parameters: S.optional(__S(1856, __c58, 0)),
+        }),
+      ).annotate({ identifier: "SerDeInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          inputFormat: S.optional(S.String),
+          locationUri: S.optional(S.String),
+          serdeInfo: S.optional(__S(769, __c24, 1)),
+          outputFormat: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StorageDescriptor" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          storageDescriptor: S.optional(__S(770, __c24, 2)),
+          parameters: S.optional(__S(1856, __c58, 0)),
+          connectionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalCatalogTableOptions" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PartitionedColumn" });
+    case 5:
+      return S.Array(__S(772, __c24, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          partitionedColumn: S.optional(__S(773, __c24, 5)),
+        }),
+      ).annotate({ identifier: "PartitioningDefinition" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           cloneTime: S.optional(S.String),
           baseTableReference: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "CloneDefinition" });
-    case 1:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          estimatedRows: S.optional(S.String),
-          estimatedBytes: S.optional(S.String),
-          oldestEntryTime: S.optional(S.String),
+          sourceTable: S.optional(__S(1888, __c59, 0)),
+          replicationError: S.optional(__S(2176, __c68, 0)),
+          replicatedSourceLastRefreshTime: S.optional(S.String),
+          replicationIntervalMs: S.optional(S.String),
+          replicationStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Streamingbuffer" });
-    case 2:
+      ).annotate({ identifier: "TableReplicationInfo" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(1376, __c43, 0)),
+          referencingColumn: S.optional(S.String),
+          referencedColumn: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TableConstraintsPrimaryKey" });
-    case 3:
+      ).annotate({ identifier: "TableConstraintsForeignKeysItemColumnReferencesItem" });
+    case 10:
+      return S.Array(__S(777, __c24, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           datasetId: S.optional(S.String),
@@ -6617,252 +6631,196 @@ function __c24(j: number): any {
           tableId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TableConstraintsForeignKeysItemReferencedTable" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          referencingColumn: S.optional(S.String),
-          referencedColumn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TableConstraintsForeignKeysItemColumnReferencesItem" });
-    case 5:
-      return S.Array(__S(772, __c24, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          referencedTable: S.optional(__S(771, __c24, 3)),
-          columnReferences: S.optional(__S(773, __c24, 5)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TableConstraintsForeignKeysItem" });
-    case 7:
-      return S.Array(__S(774, __c24, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          primaryKey: S.optional(__S(770, __c24, 2)),
-          foreignKeys: S.optional(__S(775, __c24, 7)),
-        }),
-      ).annotate({ identifier: "TableConstraints" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          lastRefreshStatus: S.optional(__S(2176, __c68, 0)),
-          refreshWatermark: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaterializedViewStatus" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PartitionedColumn" });
-    case 11:
-      return S.Array(__S(778, __c24, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          partitionedColumn: S.optional(__S(779, __c24, 11)),
+          columnReferences: S.optional(__S(778, __c24, 10)),
+          referencedTable: S.optional(__S(779, __c24, 11)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PartitioningDefinition" });
+      ).annotate({ identifier: "TableConstraintsForeignKeysItem" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.String),
-          refreshIntervalMs: S.optional(S.String),
-          lastRefreshTime: S.optional(S.String),
-          enableRefresh: S.optional(S.Boolean),
-          allowNonIncrementalDefinition: S.optional(S.Boolean),
-          maxStaleness: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaterializedViewDefinition" });
+      return S.Array(__S(780, __c24, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          tableFormatVersion: S.optional(S.String),
-          fileFormat: S.optional(S.String),
-          metadataExportMode: S.optional(S.String),
-          storageUri: S.optional(S.String),
-          connectionId: S.optional(S.String),
-          tableFormat: S.optional(S.String),
+          columns: S.optional(__S(1376, __c43, 0)),
         }),
-      ).annotate({ identifier: "BigLakeConfiguration" });
+      ).annotate({ identifier: "TableConstraintsPrimaryKey" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          iamPolicyUidPrincipal: S.optional(S.String),
-          iamPolicyNamePrincipal: S.optional(S.String),
+          foreignKeys: S.optional(__S(781, __c24, 13)),
+          primaryKey: S.optional(__S(782, __c24, 14)),
         }),
-      ).annotate({ identifier: "ResourcePolicyMember" });
+      ).annotate({ identifier: "TableConstraints" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          warmStart: S.optional(S.Boolean),
-          l2Reg: S.optional(S.Number),
-          lineSearchInitLearnRate: S.optional(S.Number),
-          earlyStop: S.optional(S.Boolean),
-          learnRateStrategy: S.optional(S.String),
-          minRelProgress: S.optional(S.Number),
-          l1Reg: S.optional(S.Number),
-          maxIteration: S.optional(S.String),
-          learnRate: S.optional(S.Number),
+          oldestEntryTime: S.optional(S.String),
+          estimatedRows: S.optional(S.String),
+          estimatedBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BqmlTrainingRunTrainingOptions" });
+      ).annotate({ identifier: "Streamingbuffer" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          evalLoss: S.optional(S.Number),
-          trainingLoss: S.optional(S.Number),
-          durationMs: S.optional(S.String),
-          index: S.optional(S.Number),
-          learnRate: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BqmlIterationResult" });
-    case 18:
-      return S.Array(__S(785, __c24, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          trainingOptions: S.optional(__S(784, __c24, 16)),
-          startTime: S.optional(S.String),
-          state: S.optional(S.String),
-          iterationResults: S.optional(__S(786, __c24, 18)),
-        }),
-      ).annotate({ identifier: "BqmlTrainingRun" });
-    case 20:
-      return S.Array(__S(787, __c24, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          modelType: S.optional(S.String),
-          labels: S.optional(__S(1376, __c43, 0)),
-          lossType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModelDefinitionModelOptions" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          trainingRuns: S.optional(__S(788, __c24, 20)),
-          modelOptions: S.optional(__S(789, __c24, 21)),
-        }),
-      ).annotate({ identifier: "ModelDefinition" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          serializationLibrary: S.optional(S.String),
-          parameters: S.optional(__S(1856, __c58, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SerDeInfo" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          inputFormat: S.optional(S.String),
-          locationUri: S.optional(S.String),
-          serdeInfo: S.optional(__S(791, __c24, 23)),
-          outputFormat: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StorageDescriptor" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(1856, __c58, 0)),
+          metadataExportMode: S.optional(S.String),
+          storageUri: S.optional(S.String),
           connectionId: S.optional(S.String),
-          storageDescriptor: S.optional(__S(792, __c24, 24)),
+          fileFormat: S.optional(S.String),
+          tableFormat: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExternalCatalogTableOptions" });
-    case 26:
+      ).annotate({ identifier: "BigLakeConfiguration" });
+    case 18:
       return S.suspend(() =>
         S.Struct({
           baseTableReference: S.optional(__S(1888, __c59, 0)),
           snapshotTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotDefinition" });
-    case 27:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          replicationIntervalMs: S.optional(S.String),
-          replicationError: S.optional(__S(2176, __c68, 0)),
-          replicationStatus: S.optional(S.String),
-          sourceTable: S.optional(__S(1888, __c59, 0)),
-          replicatedSourceLastRefreshTime: S.optional(S.String),
+          query: S.optional(S.String),
+          dialect: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TableReplicationInfo" });
+      ).annotate({ identifier: "ForeignViewDefinition" });
+    case 20:
+      return S.Array(__S(787, __c24, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          useLegacySql: S.optional(S.Boolean),
+          privacyPolicy: S.optional(__S(739, __c23, 3)),
+          userDefinedFunctionResources: S.optional(__S(2372, __c74, 4)),
+          foreignDefinitions: S.optional(__S(788, __c24, 20)),
+          useExplicitColumnNames: S.optional(S.Boolean),
+          query: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ViewDefinition" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          lossType: S.optional(S.String),
+          labels: S.optional(__S(1376, __c43, 0)),
+          modelType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModelDefinitionModelOptions" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          warmStart: S.optional(S.Boolean),
+          l1Reg: S.optional(S.Number),
+          minRelProgress: S.optional(S.Number),
+          earlyStop: S.optional(S.Boolean),
+          maxIteration: S.optional(S.String),
+          lineSearchInitLearnRate: S.optional(S.Number),
+          learnRateStrategy: S.optional(S.String),
+          l2Reg: S.optional(S.Number),
+          learnRate: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BqmlTrainingRunTrainingOptions" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          durationMs: S.optional(S.String),
+          evalLoss: S.optional(S.Number),
+          learnRate: S.optional(S.Number),
+          trainingLoss: S.optional(S.Number),
+          index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BqmlIterationResult" });
+    case 25:
+      return S.Array(__S(792, __c24, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String),
+          state: S.optional(S.String),
+          trainingOptions: S.optional(__S(791, __c24, 23)),
+          iterationResults: S.optional(__S(793, __c24, 25)),
+        }),
+      ).annotate({ identifier: "BqmlTrainingRun" });
+    case 27:
+      return S.Array(__S(794, __c24, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          dialect: S.optional(S.String),
-          query: S.optional(S.String),
+          modelOptions: S.optional(__S(790, __c24, 22)),
+          trainingRuns: S.optional(__S(795, __c24, 27)),
         }),
-      ).annotate({ identifier: "ForeignViewDefinition" });
+      ).annotate({ identifier: "ModelDefinition" });
     case 29:
-      return S.Array(__S(796, __c24, 28));
+      return S.suspend(() =>
+        S.Struct({
+          refreshWatermark: S.optional(S.String),
+          lastRefreshStatus: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "MaterializedViewStatus" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          useExplicitColumnNames: S.optional(S.Boolean),
-          foreignDefinitions: S.optional(__S(797, __c24, 29)),
-          query: S.optional(S.String),
-          privacyPolicy: S.optional(__S(739, __c23, 3)),
-          useLegacySql: S.optional(S.Boolean),
-          userDefinedFunctionResources: S.optional(__S(2370, __c74, 2)),
+          iamPolicyNamePrincipal: S.optional(S.String),
+          iamPolicyUidPrincipal: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ViewDefinition" });
+      ).annotate({ identifier: "ResourcePolicyMember" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          cloneDefinition: S.optional(__S(768, __c24, 0)),
-          location: S.optional(S.String),
-          streamingBuffer: S.optional(__S(769, __c24, 1)),
-          tableConstraints: S.optional(__S(776, __c24, 8)),
-          expirationTime: S.optional(S.String),
-          numPartitions: S.optional(S.String),
-          defaultCollation: S.optional(S.String),
-          materializedViewStatus: S.optional(__S(777, __c24, 9)),
-          id: S.optional(S.String),
-          clustering: S.optional(__S(2337, __c73, 1)),
-          numActiveLogicalBytes: S.optional(S.String),
-          partitionDefinition: S.optional(__S(780, __c24, 12)),
-          numActivePhysicalBytes: S.optional(S.String),
-          numRows: S.optional(S.String),
-          numTimeTravelPhysicalBytes: S.optional(S.String),
-          materializedView: S.optional(__S(781, __c24, 13)),
-          maxStaleness: S.optional(S.String),
-          description: S.optional(S.String),
-          timePartitioning: S.optional(__S(2336, __c73, 0)),
-          numLongTermLogicalBytes: S.optional(S.String),
-          replicas: S.optional(__S(2368, __c74, 0)),
-          biglakeConfiguration: S.optional(__S(782, __c24, 14)),
+          materializedView: S.optional(__S(768, __c24, 0)),
+          clustering: S.optional(__S(2336, __c73, 0)),
           tableReference: S.optional(__S(1888, __c59, 0)),
-          numPhysicalBytes: S.optional(S.String),
-          rangePartitioning: S.optional(__S(2339, __c73, 3)),
-          policyMember: S.optional(__S(783, __c24, 15)),
-          restrictions: S.optional(__S(128, __c4, 0)),
-          model: S.optional(__S(790, __c24, 22)),
-          externalCatalogTableOptions: S.optional(__S(793, __c24, 25)),
           numCurrentPhysicalBytes: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          labels: S.optional(__S(1856, __c58, 0)),
-          snapshotDefinition: S.optional(__S(794, __c24, 26)),
-          externalDataConfiguration: S.optional(__S(2383, __c74, 15)),
-          friendlyName: S.optional(S.String),
-          defaultRoundingMode: S.optional(S.String),
-          tableReplicationInfo: S.optional(__S(795, __c24, 27)),
-          lastModifiedTime: S.optional(S.String),
-          numLongTermBytes: S.optional(S.String),
-          type: S.optional(S.String),
-          kind: S.optional(S.String),
-          resourceTags: S.optional(__S(1856, __c58, 0)),
-          requirePartitionFilter: S.optional(S.Boolean),
-          etag: S.optional(S.String),
-          numTotalPhysicalBytes: S.optional(S.String),
-          view: S.optional(__S(798, __c24, 30)),
-          schema: S.optional(__S(2219, __c69, 11)),
+          externalCatalogTableOptions: S.optional(__S(771, __c24, 3)),
           numLongTermPhysicalBytes: S.optional(S.String),
-          numBytes: S.optional(S.String),
-          managedTableType: S.optional(S.String),
-          numTotalLogicalBytes: S.optional(S.String),
+          replicas: S.optional(__S(2368, __c74, 0)),
+          numLongTermLogicalBytes: S.optional(S.String),
+          partitionDefinition: S.optional(__S(774, __c24, 6)),
+          type: S.optional(S.String),
+          cloneDefinition: S.optional(__S(775, __c24, 7)),
+          defaultRoundingMode: S.optional(S.String),
           encryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          numRows: S.optional(S.String),
           creationTime: S.optional(S.String),
+          numBytes: S.optional(S.String),
+          tableReplicationInfo: S.optional(__S(776, __c24, 8)),
+          tableConstraints: S.optional(__S(783, __c24, 15)),
+          labels: S.optional(__S(1856, __c58, 0)),
+          description: S.optional(S.String),
+          numPhysicalBytes: S.optional(S.String),
+          expirationTime: S.optional(S.String),
+          location: S.optional(S.String),
+          streamingBuffer: S.optional(__S(784, __c24, 16)),
+          numActivePhysicalBytes: S.optional(S.String),
+          managedTableType: S.optional(S.String),
+          id: S.optional(S.String),
+          biglakeConfiguration: S.optional(__S(785, __c24, 17)),
+          snapshotDefinition: S.optional(__S(786, __c24, 18)),
+          requirePartitionFilter: S.optional(S.Boolean),
+          selfLink: S.optional(S.String),
+          numActiveLogicalBytes: S.optional(S.String),
+          rangePartitioning: S.optional(__S(2339, __c73, 3)),
+          view: S.optional(__S(789, __c24, 21)),
+          maxStaleness: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          numTotalPhysicalBytes: S.optional(S.String),
+          model: S.optional(__S(796, __c24, 28)),
+          schema: S.optional(__S(2219, __c69, 11)),
+          numTimeTravelPhysicalBytes: S.optional(S.String),
+          kind: S.optional(S.String),
+          externalDataConfiguration: S.optional(__S(2383, __c74, 15)),
+          numLongTermBytes: S.optional(S.String),
+          materializedViewStatus: S.optional(__S(797, __c24, 29)),
+          numTotalLogicalBytes: S.optional(S.String),
+          timePartitioning: S.optional(__S(2337, __c73, 1)),
+          defaultCollation: S.optional(S.String),
+          etag: S.optional(S.String),
+          resourceTags: S.optional(__S(1856, __c58, 0)),
+          numPartitions: S.optional(S.String),
+          restrictions: S.optional(__S(128, __c4, 0)),
+          friendlyName: S.optional(S.String),
+          policyMember: S.optional(__S(798, __c24, 30)),
         }),
       ).annotate({ identifier: "Table" });
   }
@@ -6883,12 +6841,12 @@ function __c25(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          skipInvalidRows: S.optional(S.Boolean),
-          rows: S.optional(__S(802, __c25, 2)),
           templateSuffix: S.optional(S.String),
-          traceId: S.optional(S.String),
-          ignoreUnknownValues: S.optional(S.Boolean),
           kind: S.optional(S.String),
+          ignoreUnknownValues: S.optional(S.Boolean),
+          rows: S.optional(__S(802, __c25, 2)),
+          traceId: S.optional(S.String),
+          skipInvalidRows: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TableDataInsertAllRequest" });
     case 4:
@@ -6897,9 +6855,9 @@ function __c25(j: number): any {
           __S(803, __c25, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            projectId: S.String.pipe(T.Label()),
             tableId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6921,8 +6879,8 @@ function __c25(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          insertErrors: S.optional(__S(806, __c25, 6)),
           kind: S.optional(S.String),
+          insertErrors: S.optional(__S(806, __c25, 6)),
         }),
       ).annotate({ identifier: "TableDataInsertAllResponse" });
   }
@@ -7004,9 +6962,9 @@ function __c29(j: number): any {
           __S(640, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            datasetId: S.String.pipe(T.Label()),
-            tableId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
+            tableId: S.String.pipe(T.Label()),
+            datasetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7026,8 +6984,8 @@ function __c30(j: number): any {
           __S(799, __c24, 31),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7045,11 +7003,11 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          all: S.optional(S.Boolean.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          projectId: S.String.pipe(T.Label()),
+          all: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7061,15 +7019,15 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          friendlyName: S.optional(S.String),
-          datasetReference: S.optional(__S(2016, __c63, 0)),
-          id: S.optional(S.String),
           type: S.optional(S.String),
-          externalDatasetReference: S.optional(__S(160, __c5, 0)),
-          catalogSource: S.optional(S.String),
+          datasetReference: S.optional(__S(2016, __c63, 0)),
+          friendlyName: S.optional(S.String),
           kind: S.optional(S.String),
           labels: S.optional(__S(1856, __c58, 0)),
+          id: S.optional(S.String),
+          location: S.optional(S.String),
+          externalDatasetReference: S.optional(__S(160, __c5, 0)),
+          catalogSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatasetListDatasetsItem" });
     case 2:
@@ -7078,10 +7036,10 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(1376, __c43, 0)),
-          datasets: S.optional(__S(994, __c31, 2)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          datasets: S.optional(__S(994, __c31, 2)),
         }),
       ).annotate({ identifier: "DatasetList" });
   }
@@ -7092,15 +7050,15 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projection: S.optional(S.String.pipe(T.Query())),
-          parentJobId: S.optional(S.String.pipe(T.Query())),
-          minCreationTime: S.optional(S.String.pipe(T.Query())),
-          maxCreationTime: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           stateFilter: S.optional(__S(1952, __c61, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
+          maxCreationTime: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           allUsers: S.optional(S.Boolean.pipe(T.Query())),
+          parentJobId: S.optional(S.String.pipe(T.Query())),
+          minCreationTime: S.optional(S.String.pipe(T.Query())),
+          projection: S.optional(S.String.pipe(T.Query())),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7112,16 +7070,16 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobReference: S.optional(__S(2272, __c71, 0)),
-          statistics: S.optional(__S(2523, __c78, 27)),
-          principal_subject: S.optional(S.String),
-          errorResult: S.optional(__S(2176, __c68, 0)),
-          id: S.optional(S.String),
-          state: S.optional(S.String),
           user_email: S.optional(S.String),
+          id: S.optional(S.String),
+          statistics: S.optional(__S(2507, __c78, 11)),
+          errorResult: S.optional(__S(2176, __c68, 0)),
           kind: S.optional(S.String),
-          status: S.optional(__S(2443, __c76, 11)),
-          configuration: S.optional(__S(2442, __c76, 10)),
+          status: S.optional(__S(2519, __c78, 23)),
+          jobReference: S.optional(__S(2272, __c71, 0)),
+          configuration: S.optional(__S(2518, __c78, 22)),
+          state: S.optional(S.String),
+          principal_subject: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobListJobsItem" });
     case 2:
@@ -7129,11 +7087,11 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          unreachable: S.optional(__S(1376, __c43, 0)),
-          kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           jobs: S.optional(__S(1026, __c32, 2)),
+          unreachable: S.optional(__S(1376, __c43, 0)),
+          nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobList" });
   }
@@ -7144,10 +7102,10 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          datasetId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          datasetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7161,8 +7119,8 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          models: S.optional(__S(1057, __c33, 1)),
           nextPageToken: S.optional(S.String),
+          models: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "ListModelsResponse" });
   }
@@ -7173,8 +7131,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7192,11 +7150,11 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          friendlyName: S.optional(S.String),
-          numericId: S.optional(S.String),
-          projectReference: S.optional(__S(1089, __c34, 1)),
           id: S.optional(S.String),
+          projectReference: S.optional(__S(1089, __c34, 1)),
+          numericId: S.optional(S.String),
+          friendlyName: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectListProjectsItem" });
     case 3:
@@ -7204,11 +7162,11 @@ function __c34(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
-          totalItems: S.optional(S.Number),
+          etag: S.optional(S.String),
           projects: S.optional(__S(1091, __c34, 3)),
+          totalItems: S.optional(S.Number),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectList" });
   }
@@ -7219,12 +7177,12 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          datasetId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          readMask: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          readMask: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          datasetId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7250,11 +7208,11 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          datasetId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           tableId: S.String.pipe(T.Label()),
-          datasetId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7280,15 +7238,15 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "formatOptions.timestampOutputFormat": S.optional(S.String.pipe(T.Query())),
-          datasetId: S.String.pipe(T.Label()),
-          "formatOptions.useInt64Timestamp": S.optional(S.Boolean.pipe(T.Query())),
-          startIndex: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          tableId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           selectedFields: S.optional(S.String.pipe(T.Query())),
+          datasetId: S.String.pipe(T.Label()),
+          tableId: S.String.pipe(T.Label()),
+          startIndex: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          "formatOptions.useInt64Timestamp": S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          "formatOptions.timestampOutputFormat": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7300,11 +7258,11 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          etag: S.optional(S.String),
           rows: S.optional(__S(515, __c16, 3)),
           totalRows: S.optional(S.String),
-          pageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          etag: S.optional(S.String),
+          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "TableDataList" });
   }
@@ -7315,10 +7273,10 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7337,19 +7295,19 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          clustering: S.optional(__S(2336, __c73, 0)),
           rangePartitioning: S.optional(__S(2339, __c73, 3)),
-          clustering: S.optional(__S(2337, __c73, 1)),
+          tableReference: S.optional(__S(1888, __c59, 0)),
+          requirePartitionFilter: S.optional(S.Boolean),
+          timePartitioning: S.optional(__S(2337, __c73, 1)),
+          labels: S.optional(__S(1856, __c58, 0)),
+          expirationTime: S.optional(S.String),
+          type: S.optional(S.String),
+          creationTime: S.optional(S.String),
+          view: S.optional(__S(1217, __c38, 1)),
           friendlyName: S.optional(S.String),
           kind: S.optional(S.String),
-          requirePartitionFilter: S.optional(S.Boolean),
-          view: S.optional(__S(1217, __c38, 1)),
-          tableReference: S.optional(__S(1888, __c59, 0)),
-          creationTime: S.optional(S.String),
-          timePartitioning: S.optional(__S(2336, __c73, 0)),
-          labels: S.optional(__S(1856, __c58, 0)),
-          type: S.optional(S.String),
-          id: S.optional(S.String),
-          expirationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TableListTablesItem" });
     case 3:
@@ -7357,10 +7315,10 @@ function __c38(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          tables: S.optional(__S(1219, __c38, 3)),
           totalItems: S.optional(S.Number),
           kind: S.optional(S.String),
-          tables: S.optional(__S(1219, __c38, 3)),
+          etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "TableList" });
@@ -7374,9 +7332,9 @@ function __c39(j: number): any {
           __S(203, __c6, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            datasetId: S.String.pipe(T.Label()),
             accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
             updateMode: S.optional(S.String.pipe(T.Query())),
+            datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7397,9 +7355,9 @@ function __c40(j: number): any {
           __S(468, __c14, 20),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            datasetId: S.String.pipe(T.Label()),
             modelId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
-            datasetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7419,10 +7377,10 @@ function __c41(j: number): any {
           __S(799, __c24, 31),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            tableId: S.String.pipe(T.Label()),
             autodetect_schema: S.optional(S.Boolean.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
+            tableId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7439,8 +7397,8 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean),
           policyIds: S.optional(__S(1376, __c43, 0)),
+          force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BatchDeleteRowAccessPoliciesRequest" });
     case 1:
@@ -7449,8 +7407,8 @@ function __c42(j: number): any {
           __S(1344, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            tableId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
+            tableId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7489,41 +7447,41 @@ function __c45(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          useInt64Timestamp: S.optional(S.Boolean),
           timestampOutputFormat: S.optional(S.String),
+          useInt64Timestamp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataFormatOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          useLegacySql: S.optional(S.Boolean),
-          jobTimeoutMs: S.optional(S.String),
-          secureContext: S.optional(__S(2529, __c79, 1)),
-          createSession: S.optional(S.Boolean),
-          useQueryCache: S.optional(S.Boolean),
-          defaultDataset: S.optional(__S(2016, __c63, 0)),
-          location: S.optional(S.String),
-          continuous: S.optional(S.Boolean),
-          parameterMode: S.optional(S.String),
           arrowSerializationOptions: S.optional(__S(1440, __c45, 0)),
-          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          dryRun: S.optional(S.Boolean),
-          formatOptions: S.optional(__S(1441, __c45, 1)),
-          preserveNulls: S.optional(S.Boolean),
+          query: S.optional(S.String),
           queryResultsFormat: S.optional(S.String),
-          queryParameters: S.optional(__S(2540, __c79, 12)),
-          kind: S.optional(S.String),
+          location: S.optional(S.String),
+          parameterMode: S.optional(S.String),
+          labels: S.optional(__S(1856, __c58, 0)),
           writeIncrementalResults: S.optional(S.Boolean),
           jobCreationMode: S.optional(S.String),
-          maxResults: S.optional(S.Number),
-          connectionProperties: S.optional(__S(2531, __c79, 3)),
-          labels: S.optional(__S(1856, __c58, 0)),
-          timeoutMs: S.optional(S.Number),
-          maxSlots: S.optional(S.Number),
+          useLegacySql: S.optional(S.Boolean),
           reservation: S.optional(S.String),
-          requestId: S.optional(S.String),
-          query: S.optional(S.String),
+          useQueryCache: S.optional(S.Boolean),
+          queryParameters: S.optional(__S(2539, __c79, 11)),
+          connectionProperties: S.optional(__S(2541, __c79, 13)),
+          createSession: S.optional(S.Boolean),
+          defaultDataset: S.optional(__S(2016, __c63, 0)),
+          jobTimeoutMs: S.optional(S.String),
+          maxSlots: S.optional(S.Number),
+          continuous: S.optional(S.Boolean),
+          timeoutMs: S.optional(S.Number),
+          preserveNulls: S.optional(S.Boolean),
           maximumBytesBilled: S.optional(S.String),
+          maxResults: S.optional(S.Number),
+          kind: S.optional(S.String),
+          secureContext: S.optional(__S(2542, __c79, 14)),
+          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          requestId: S.optional(S.String),
+          dryRun: S.optional(S.Boolean),
+          formatOptions: S.optional(__S(1441, __c45, 1)),
         }),
       ).annotate({ identifier: "QueryRequest" });
     case 3:
@@ -7545,43 +7503,43 @@ function __c45(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serializedSchema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ArrowSchema" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           serializedRecordBatch: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArrowRecordBatch" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          serializedSchema: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ArrowSchema" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalRows: S.optional(S.String),
-          sessionInfo: S.optional(__S(2542, __c79, 14)),
-          jobComplete: S.optional(S.Boolean),
-          location: S.optional(S.String),
-          startTime: S.optional(S.String),
-          jobCreationReason: S.optional(__S(2560, __c80, 0)),
-          errors: S.optional(__S(2240, __c70, 0)),
-          jobReference: S.optional(__S(2272, __c71, 0)),
-          creationTime: S.optional(S.String),
-          queryId: S.optional(S.String),
-          numDmlAffectedRows: S.optional(S.String),
-          totalSlotMs: S.optional(S.String),
-          statementType: S.optional(S.String),
-          schema: S.optional(__S(2219, __c69, 11)),
-          rows: S.optional(__S(515, __c16, 3)),
-          cacheHit: S.optional(S.Boolean),
           pageToken: S.optional(S.String),
-          totalBytesProcessed: S.optional(S.String),
-          arrowSchema: S.optional(__S(1444, __c45, 4)),
-          kind: S.optional(S.String),
-          dmlStats: S.optional(__S(2541, __c79, 13)),
-          arrowRecordBatch: S.optional(__S(1445, __c45, 5)),
-          endTime: S.optional(S.String),
-          pageRowCount: S.optional(S.String),
+          queryId: S.optional(S.String),
+          errors: S.optional(__S(2240, __c70, 0)),
+          jobCreationReason: S.optional(__S(2560, __c80, 0)),
+          creationTime: S.optional(S.String),
+          cacheHit: S.optional(S.Boolean),
+          jobReference: S.optional(__S(2272, __c71, 0)),
+          startTime: S.optional(S.String),
           totalBytesBilled: S.optional(S.String),
+          totalRows: S.optional(S.String),
+          kind: S.optional(S.String),
+          endTime: S.optional(S.String),
+          schema: S.optional(__S(2219, __c69, 11)),
+          numDmlAffectedRows: S.optional(S.String),
+          dmlStats: S.optional(__S(2529, __c79, 1)),
+          totalSlotMs: S.optional(S.String),
+          totalBytesProcessed: S.optional(S.String),
+          arrowRecordBatch: S.optional(__S(1444, __c45, 4)),
+          location: S.optional(S.String),
+          rows: S.optional(__S(515, __c16, 3)),
+          arrowSchema: S.optional(__S(1445, __c45, 5)),
+          sessionInfo: S.optional(__S(2528, __c79, 0)),
+          jobComplete: S.optional(S.Boolean),
+          pageRowCount: S.optional(S.String),
+          statementType: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryResponse" });
   }
@@ -7721,8 +7679,8 @@ function __c53(j: number): any {
           __S(1696, __c53, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7742,10 +7700,10 @@ function __c54(j: number): any {
           __S(203, __c6, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMode: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
-            datasetId: S.String.pipe(T.Label()),
+            updateMode: S.optional(S.String.pipe(T.Query())),
             accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
+            datasetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7766,8 +7724,8 @@ function __c55(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
-            datasetId: S.String.pipe(T.Label()),
             routineId: S.String.pipe(T.Label()),
+            datasetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7787,10 +7745,10 @@ function __c56(j: number): any {
           __S(640, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            datasetId: S.String.pipe(T.Label()),
             tableId: S.String.pipe(T.Label()),
-            policyId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
+            policyId: S.String.pipe(T.Label()),
+            datasetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7808,9 +7766,9 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
-          jobId: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          jobId: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7822,8 +7780,8 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           job: S.optional(__S(2400, __c75, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobCancelResponse" });
   }
@@ -7867,8 +7825,8 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          routineId: S.optional(S.String),
           datasetId: S.optional(S.String),
+          routineId: S.optional(S.String),
           projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoutineReference" });
@@ -7879,8 +7837,8 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
           datasetId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatasetReference" });
   }
@@ -7890,8 +7848,8 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           type: S.optional(S.suspend(() => __S(2051, __c64, 3))),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "StandardSqlField" });
     case 1:
@@ -7905,10 +7863,10 @@ function __c64(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          arrayElementType: S.optional(__S(2051, __c64, 3)),
           rangeElementType: S.optional(__S(2051, __c64, 3)),
-          structType: S.optional(__S(2050, __c64, 2)),
           typeKind: S.optional(S.String),
+          arrayElementType: S.optional(__S(2051, __c64, 3)),
+          structType: S.optional(__S(2050, __c64, 2)),
         }),
       ).annotate({ identifier: "StandardSqlDataType" });
   }
@@ -7922,29 +7880,334 @@ function __c65(j: number): any {
 function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          modelId: S.optional(S.String),
-          projectId: S.optional(S.String),
-          datasetId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModelReference" });
+      return S.Record(S.String, S.Number);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          d: S.optional(S.String),
           p: S.optional(S.String),
+          d: S.optional(S.String),
           q: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArimaOrder" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          variance: S.optional(S.Number),
+          autoArimaMinOrder: S.optional(S.String),
+          pcaSolver: S.optional(S.String),
+          sampledShapleyNumPaths: S.optional(S.String),
+          minReplicaCount: S.optional(S.String),
+          instanceWeightColumn: S.optional(S.String),
+          initialLearnRate: S.optional(S.Number),
+          dropout: S.optional(S.Number),
+          reservationAffinityValues: S.optional(__S(1376, __c43, 0)),
+          boosterType: S.optional(S.String),
+          dataSplitMethod: S.optional(S.String),
+          numParallelTree: S.optional(S.String),
+          numFactors: S.optional(S.String),
+          trendSmoothingWindowSize: S.optional(S.String),
+          tfVersion: S.optional(S.String),
+          decomposeTimeSeries: S.optional(S.Boolean),
+          pcaExplainedVarianceRatio: S.optional(S.Number),
+          l1Regularization: S.optional(S.Number),
+          l2Regularization: S.optional(S.Number),
+          isTestColumn: S.optional(S.String),
+          timeSeriesLengthFraction: S.optional(S.Number),
+          kmeansInitializationMethod: S.optional(S.String),
+          cleanSpikesAndDips: S.optional(S.Boolean),
+          autoClassWeights: S.optional(S.Boolean),
+          subsample: S.optional(S.Number),
+          earlyStop: S.optional(S.Boolean),
+          xgboostVersion: S.optional(S.String),
+          reservationAffinityType: S.optional(S.String),
+          contributionMetric: S.optional(S.String),
+          dartNormalizeType: S.optional(S.String),
+          inputLabelColumns: S.optional(__S(1376, __c43, 0)),
+          holidayRegions: S.optional(__S(1952, __c61, 0)),
+          numTrials: S.optional(S.String),
+          integratedGradientsNumSteps: S.optional(S.String),
+          dataSplitColumn: S.optional(S.String),
+          timeSeriesTimestampColumn: S.optional(S.String),
+          kmeansInitializationColumn: S.optional(S.String),
+          holidayRegion: S.optional(S.String),
+          budgetHours: S.optional(S.Number),
+          huggingFaceModelId: S.optional(S.String),
+          distanceType: S.optional(S.String),
+          batchSize: S.optional(S.String),
+          endpointIdleTtl: S.optional(S.String),
+          colsampleBynode: S.optional(S.Number),
+          scaleFeatures: S.optional(S.Boolean),
+          standardizeFeatures: S.optional(S.Boolean),
+          minAprioriSupport: S.optional(S.Number),
+          maxTimeSeriesLength: S.optional(S.String),
+          activationFn: S.optional(S.String),
+          maxTreeDepth: S.optional(S.String),
+          l1RegActivation: S.optional(S.Number),
+          numPrincipalComponents: S.optional(S.String),
+          optimizationStrategy: S.optional(S.String),
+          optimizer: S.optional(S.String),
+          includeDrift: S.optional(S.Boolean),
+          timeSeriesIdColumn: S.optional(S.String),
+          machineType: S.optional(S.String),
+          approxGlobalFeatureContrib: S.optional(S.Boolean),
+          fitIntercept: S.optional(S.Boolean),
+          maxReplicaCount: S.optional(S.String),
+          enableGlobalExplain: S.optional(S.Boolean),
+          labelClassWeights: S.optional(__S(2112, __c66, 0)),
+          colorSpace: S.optional(S.String),
+          forecastLimitUpperBound: S.optional(S.Number),
+          calculatePValues: S.optional(S.Boolean),
+          colsampleBylevel: S.optional(S.Number),
+          autoArima: S.optional(S.Boolean),
+          numClusters: S.optional(S.String),
+          maxIterations: S.optional(S.String),
+          modelGardenModelName: S.optional(S.String),
+          maxParallelTrials: S.optional(S.String),
+          modelUri: S.optional(S.String),
+          modelRegistry: S.optional(S.String),
+          treeMethod: S.optional(S.String),
+          dimensionIdColumns: S.optional(__S(1376, __c43, 0)),
+          horizon: S.optional(S.String),
+          minRelativeProgress: S.optional(S.Number),
+          lossType: S.optional(S.String),
+          timeSeriesDataColumn: S.optional(S.String),
+          autoArimaMaxOrder: S.optional(S.String),
+          warmStart: S.optional(S.Boolean),
+          categoryEncodingMethod: S.optional(S.String),
+          walsAlpha: S.optional(S.Number),
+          colsampleBytree: S.optional(S.Number),
+          minTreeChildWeight: S.optional(S.String),
+          minTimeSeriesLength: S.optional(S.String),
+          userColumn: S.optional(S.String),
+          adjustStepChanges: S.optional(S.Boolean),
+          itemColumn: S.optional(S.String),
+          learnRate: S.optional(S.Number),
+          reservationAffinityKey: S.optional(S.String),
+          timeSeriesIdColumns: S.optional(__S(1376, __c43, 0)),
+          dataFrequency: S.optional(S.String),
+          vertexAiModelVersionAliases: S.optional(__S(1376, __c43, 0)),
+          dataSplitEvalFraction: S.optional(S.Number),
+          hparamTuningObjectives: S.optional(__S(1952, __c61, 0)),
+          hiddenUnits: S.optional(__S(1376, __c43, 0)),
+          nonSeasonalOrder: S.optional(__S(2113, __c66, 1)),
+          learnRateStrategy: S.optional(S.String),
+          minSplitLoss: S.optional(S.Number),
+          feedbackType: S.optional(S.String),
+          forecastLimitLowerBound: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TrainingOptions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          meanSquaredError: S.optional(S.Number),
+          meanSquaredLogError: S.optional(S.Number),
+          meanAbsoluteError: S.optional(S.Number),
+          rSquared: S.optional(S.Number),
+          medianAbsoluteError: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RegressionMetrics" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.String),
+          count: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CategoryCount" });
+    case 5:
+      return S.Array(__S(2116, __c66, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          categoryCounts: S.optional(__S(2117, __c66, 5)),
+        }),
+      ).annotate({ identifier: "CategoricalValue" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          categoricalValue: S.optional(__S(2118, __c66, 6)),
+          featureColumn: S.optional(S.String),
+          numericalValue: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FeatureValue" });
+    case 8:
+      return S.Array(__S(2119, __c66, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          featureValues: S.optional(__S(2120, __c66, 8)),
+          centroidId: S.optional(S.String),
+          count: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Cluster" });
+    case 10:
+      return S.Array(__S(2121, __c66, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          clusters: S.optional(__S(2122, __c66, 10)),
+          meanSquaredDistance: S.optional(S.Number),
+          daviesBouldinIndex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ClusteringMetrics" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          itemCount: S.optional(S.String),
+          predictedLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Entry" });
+    case 13:
+      return S.Array(__S(2124, __c66, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          actualLabel: S.optional(S.String),
+          entries: S.optional(__S(2125, __c66, 13)),
+        }),
+      ).annotate({ identifier: "Row" });
+    case 15:
+      return S.Array(__S(2126, __c66, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          confidenceThreshold: S.optional(S.Number),
+          rows: S.optional(__S(2127, __c66, 15)),
+        }),
+      ).annotate({ identifier: "ConfusionMatrix" });
+    case 17:
+      return S.Array(__S(2128, __c66, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          rocAuc: S.optional(S.Number),
+          logLoss: S.optional(S.Number),
+          precision: S.optional(S.Number),
+          f1Score: S.optional(S.Number),
+          accuracy: S.optional(S.Number),
+          threshold: S.optional(S.Number),
+          recall: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AggregateClassificationMetrics" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          confusionMatrixList: S.optional(__S(2129, __c66, 17)),
+          aggregateClassificationMetrics: S.optional(__S(2130, __c66, 18)),
+        }),
+      ).annotate({ identifier: "MultiClassClassificationMetrics" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          accuracy: S.optional(S.Number),
+          falseNegatives: S.optional(S.String),
+          recall: S.optional(S.Number),
+          trueNegatives: S.optional(S.String),
+          precision: S.optional(S.Number),
+          truePositives: S.optional(S.String),
+          f1Score: S.optional(S.Number),
+          positiveClassThreshold: S.optional(S.Number),
+          falsePositives: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BinaryConfusionMatrix" });
+    case 21:
+      return S.Array(__S(2132, __c66, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          positiveLabel: S.optional(S.String),
+          aggregateClassificationMetrics: S.optional(__S(2130, __c66, 18)),
+          negativeLabel: S.optional(S.String),
+          binaryConfusionMatrixList: S.optional(__S(2133, __c66, 21)),
+        }),
+      ).annotate({ identifier: "BinaryClassificationMetrics" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          averageRank: S.optional(S.Number),
+          meanSquaredError: S.optional(S.Number),
+          meanAveragePrecision: S.optional(S.Number),
+          normalizedDiscountedCumulativeGain: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RankingMetrics" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          totalExplainedVarianceRatio: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DimensionalityReductionMetrics" });
+    case 25:
+      return S.Array(__S(2113, __c66, 1));
+    case 26:
+      return S.Array(S.Boolean);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
           logLikelihood: S.optional(S.Number),
           aic: S.optional(S.Number),
+          variance: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ArimaFittingMetrics" });
+    case 28:
+      return S.Array(__S(2139, __c66, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          arimaFittingMetrics: S.optional(__S(2139, __c66, 27)),
+          timeSeriesIds: S.optional(__S(1376, __c43, 0)),
+          hasSpikesAndDips: S.optional(S.Boolean),
+          hasStepChanges: S.optional(S.Boolean),
+          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
+          nonSeasonalOrder: S.optional(__S(2113, __c66, 1)),
+          hasDrift: S.optional(S.Boolean),
+          timeSeriesId: S.optional(S.String),
+          hasHolidayEffect: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ArimaSingleModelForecastingMetrics" });
+    case 30:
+      return S.Array(__S(2141, __c66, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          timeSeriesId: S.optional(__S(1376, __c43, 0)),
+          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
+          nonSeasonalOrder: S.optional(__S(2137, __c66, 25)),
+          hasDrift: S.optional(__S(2138, __c66, 26)),
+          arimaFittingMetrics: S.optional(__S(2140, __c66, 28)),
+          arimaSingleModelForecastingMetrics: S.optional(__S(2142, __c66, 30)),
+        }),
+      ).annotate({ identifier: "ArimaForecastingMetrics" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          regressionMetrics: S.optional(__S(2115, __c66, 3)),
+          clusteringMetrics: S.optional(__S(2123, __c66, 11)),
+          multiClassClassificationMetrics: S.optional(__S(2131, __c66, 19)),
+          binaryClassificationMetrics: S.optional(__S(2134, __c66, 22)),
+          rankingMetrics: S.optional(__S(2135, __c66, 23)),
+          dimensionalityReductionMetrics: S.optional(__S(2136, __c66, 24)),
+          arimaForecastingMetrics: S.optional(__S(2143, __c66, 31)),
+        }),
+      ).annotate({ identifier: "EvaluationMetrics" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          startTimeMs: S.optional(S.String),
+          endTimeMs: S.optional(S.String),
+          hparams: S.optional(__S(2114, __c66, 2)),
+          trainingLoss: S.optional(S.Number),
+          errorMessage: S.optional(S.String),
+          evalLoss: S.optional(S.Number),
+          status: S.optional(S.String),
+          hparamTuningEvaluationMetrics: S.optional(__S(2144, __c67, 0)),
+          trialId: S.optional(S.String),
+          evaluationMetrics: S.optional(__S(2144, __c67, 0)),
+        }),
+      ).annotate({ identifier: "HparamTuningTrial" });
+    case 2:
+      return S.Array(__S(2145, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7956,24 +8219,24 @@ function __c66(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timeSeriesIds: S.optional(__S(1376, __c43, 0)),
-          hasHolidayEffect: S.optional(S.Boolean),
-          hasSpikesAndDips: S.optional(S.Boolean),
-          nonSeasonalOrder: S.optional(__S(2113, __c66, 1)),
-          hasStepChanges: S.optional(S.Boolean),
-          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
-          timeSeriesId: S.optional(S.String),
           hasDrift: S.optional(S.Boolean),
-          arimaFittingMetrics: S.optional(__S(2114, __c66, 2)),
-          arimaCoefficients: S.optional(__S(2115, __c66, 3)),
+          hasHolidayEffect: S.optional(S.Boolean),
+          timeSeriesId: S.optional(S.String),
+          nonSeasonalOrder: S.optional(__S(2113, __c66, 1)),
+          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
+          hasStepChanges: S.optional(S.Boolean),
+          arimaCoefficients: S.optional(__S(2147, __c67, 3)),
+          arimaFittingMetrics: S.optional(__S(2139, __c66, 27)),
+          timeSeriesIds: S.optional(__S(1376, __c43, 0)),
+          hasSpikesAndDips: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ArimaModelInfo" });
     case 5:
-      return S.Array(__S(2116, __c66, 4));
+      return S.Array(__S(2148, __c67, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          arimaModelInfo: S.optional(__S(2117, __c66, 5)),
+          arimaModelInfo: S.optional(__S(2149, __c67, 5)),
           seasonalPeriods: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "ArimaResult" });
@@ -7981,351 +8244,46 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           explainedVariance: S.optional(S.Number),
-          principalComponentId: S.optional(S.String),
           explainedVarianceRatio: S.optional(S.Number),
+          principalComponentId: S.optional(S.String),
           cumulativeExplainedVarianceRatio: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PrincipalComponentInfo" });
     case 8:
-      return S.Array(__S(2119, __c66, 7));
+      return S.Array(__S(2151, __c67, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
+          clusterRadius: S.optional(S.Number),
           centroidId: S.optional(S.String),
           clusterSize: S.optional(S.String),
-          clusterRadius: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClusterInfo" });
     case 10:
-      return S.Array(__S(2121, __c66, 9));
+      return S.Array(__S(2153, __c67, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          arimaResult: S.optional(__S(2118, __c66, 6)),
-          principalComponentInfos: S.optional(__S(2120, __c66, 8)),
-          index: S.optional(S.Number),
-          evalLoss: S.optional(S.Number),
           durationMs: S.optional(S.String),
           trainingLoss: S.optional(S.Number),
+          evalLoss: S.optional(S.Number),
+          arimaResult: S.optional(__S(2150, __c67, 6)),
+          principalComponentInfos: S.optional(__S(2152, __c67, 8)),
+          clusterInfos: S.optional(__S(2154, __c67, 10)),
           learnRate: S.optional(S.Number),
-          clusterInfos: S.optional(__S(2122, __c66, 10)),
+          index: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IterationResult" });
     case 12:
-      return S.Array(__S(2123, __c66, 11));
+      return S.Array(__S(2155, __c67, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          count: S.optional(S.String),
+          projectId: S.optional(S.String),
+          modelId: S.optional(S.String),
+          datasetId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CategoryCount" });
-    case 14:
-      return S.Array(__S(2125, __c66, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          categoryCounts: S.optional(__S(2126, __c66, 14)),
-        }),
-      ).annotate({ identifier: "CategoricalValue" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          numericalValue: S.optional(S.Number),
-          featureColumn: S.optional(S.String),
-          categoricalValue: S.optional(__S(2127, __c66, 15)),
-        }),
-      ).annotate({ identifier: "FeatureValue" });
-    case 17:
-      return S.Array(__S(2128, __c66, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          featureValues: S.optional(__S(2129, __c66, 17)),
-          centroidId: S.optional(S.String),
-          count: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Cluster" });
-    case 19:
-      return S.Array(__S(2130, __c66, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          meanSquaredDistance: S.optional(S.Number),
-          daviesBouldinIndex: S.optional(S.Number),
-          clusters: S.optional(__S(2131, __c66, 19)),
-        }),
-      ).annotate({ identifier: "ClusteringMetrics" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          totalExplainedVarianceRatio: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DimensionalityReductionMetrics" });
-    case 22:
-      return S.Array(__S(2114, __c66, 2));
-    case 23:
-      return S.Array(__S(2113, __c66, 1));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
-          timeSeriesIds: S.optional(__S(1376, __c43, 0)),
-          timeSeriesId: S.optional(S.String),
-          nonSeasonalOrder: S.optional(__S(2113, __c66, 1)),
-          arimaFittingMetrics: S.optional(__S(2114, __c66, 2)),
-          hasHolidayEffect: S.optional(S.Boolean),
-          hasSpikesAndDips: S.optional(S.Boolean),
-          hasDrift: S.optional(S.Boolean),
-          hasStepChanges: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ArimaSingleModelForecastingMetrics" });
-    case 25:
-      return S.Array(__S(2136, __c66, 24));
-    case 26:
-      return S.Array(S.Boolean);
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          arimaFittingMetrics: S.optional(__S(2134, __c66, 22)),
-          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
-          timeSeriesId: S.optional(__S(1376, __c43, 0)),
-          nonSeasonalOrder: S.optional(__S(2135, __c66, 23)),
-          arimaSingleModelForecastingMetrics: S.optional(__S(2137, __c66, 25)),
-          hasDrift: S.optional(__S(2138, __c66, 26)),
-        }),
-      ).annotate({ identifier: "ArimaForecastingMetrics" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          predictedLabel: S.optional(S.String),
-          itemCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Entry" });
-    case 29:
-      return S.Array(__S(2140, __c66, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          actualLabel: S.optional(S.String),
-          entries: S.optional(__S(2141, __c66, 29)),
-        }),
-      ).annotate({ identifier: "Row" });
-    case 31:
-      return S.Array(__S(2142, __c66, 30));
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          rows: S.optional(__S(2143, __c66, 31)),
-          confidenceThreshold: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ConfusionMatrix" });
-    case 1:
-      return S.Array(__S(2144, __c67, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          threshold: S.optional(S.Number),
-          recall: S.optional(S.Number),
-          accuracy: S.optional(S.Number),
-          rocAuc: S.optional(S.Number),
-          precision: S.optional(S.Number),
-          logLoss: S.optional(S.Number),
-          f1Score: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AggregateClassificationMetrics" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          confusionMatrixList: S.optional(__S(2145, __c67, 1)),
-          aggregateClassificationMetrics: S.optional(__S(2146, __c67, 2)),
-        }),
-      ).annotate({ identifier: "MultiClassClassificationMetrics" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          normalizedDiscountedCumulativeGain: S.optional(S.Number),
-          meanSquaredError: S.optional(S.Number),
-          averageRank: S.optional(S.Number),
-          meanAveragePrecision: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RankingMetrics" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          meanSquaredError: S.optional(S.Number),
-          meanSquaredLogError: S.optional(S.Number),
-          meanAbsoluteError: S.optional(S.Number),
-          medianAbsoluteError: S.optional(S.Number),
-          rSquared: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RegressionMetrics" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          positiveClassThreshold: S.optional(S.Number),
-          falseNegatives: S.optional(S.String),
-          recall: S.optional(S.Number),
-          f1Score: S.optional(S.Number),
-          falsePositives: S.optional(S.String),
-          accuracy: S.optional(S.Number),
-          truePositives: S.optional(S.String),
-          precision: S.optional(S.Number),
-          trueNegatives: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BinaryConfusionMatrix" });
-    case 7:
-      return S.Array(__S(2150, __c67, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          binaryConfusionMatrixList: S.optional(__S(2151, __c67, 7)),
-          aggregateClassificationMetrics: S.optional(__S(2146, __c67, 2)),
-          negativeLabel: S.optional(S.String),
-          positiveLabel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BinaryClassificationMetrics" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          clusteringMetrics: S.optional(__S(2132, __c66, 20)),
-          dimensionalityReductionMetrics: S.optional(__S(2133, __c66, 21)),
-          arimaForecastingMetrics: S.optional(__S(2139, __c66, 27)),
-          multiClassClassificationMetrics: S.optional(__S(2147, __c67, 3)),
-          rankingMetrics: S.optional(__S(2148, __c67, 4)),
-          regressionMetrics: S.optional(__S(2149, __c67, 5)),
-          binaryClassificationMetrics: S.optional(__S(2152, __c67, 8)),
-        }),
-      ).annotate({ identifier: "EvaluationMetrics" });
-    case 10:
-      return S.Record(S.String, S.Number);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          dataFrequency: S.optional(S.String),
-          holidayRegion: S.optional(S.String),
-          colsampleBylevel: S.optional(S.Number),
-          nonSeasonalOrder: S.optional(__S(2113, __c66, 1)),
-          distanceType: S.optional(S.String),
-          minTreeChildWeight: S.optional(S.String),
-          calculatePValues: S.optional(S.Boolean),
-          dropout: S.optional(S.Number),
-          modelRegistry: S.optional(S.String),
-          budgetHours: S.optional(S.Number),
-          autoArimaMinOrder: S.optional(S.String),
-          walsAlpha: S.optional(S.Number),
-          modelUri: S.optional(S.String),
-          pcaExplainedVarianceRatio: S.optional(S.Number),
-          l1RegActivation: S.optional(S.Number),
-          optimizer: S.optional(S.String),
-          learnRateStrategy: S.optional(S.String),
-          reservationAffinityValues: S.optional(__S(1376, __c43, 0)),
-          adjustStepChanges: S.optional(S.Boolean),
-          dataSplitColumn: S.optional(S.String),
-          isTestColumn: S.optional(S.String),
-          contributionMetric: S.optional(S.String),
-          minRelativeProgress: S.optional(S.Number),
-          approxGlobalFeatureContrib: S.optional(S.Boolean),
-          initialLearnRate: S.optional(S.Number),
-          timeSeriesLengthFraction: S.optional(S.Number),
-          colorSpace: S.optional(S.String),
-          xgboostVersion: S.optional(S.String),
-          numPrincipalComponents: S.optional(S.String),
-          maxReplicaCount: S.optional(S.String),
-          endpointIdleTtl: S.optional(S.String),
-          instanceWeightColumn: S.optional(S.String),
-          itemColumn: S.optional(S.String),
-          scaleFeatures: S.optional(S.Boolean),
-          forecastLimitUpperBound: S.optional(S.Number),
-          sampledShapleyNumPaths: S.optional(S.String),
-          cleanSpikesAndDips: S.optional(S.Boolean),
-          timeSeriesIdColumns: S.optional(__S(1376, __c43, 0)),
-          warmStart: S.optional(S.Boolean),
-          l1Regularization: S.optional(S.Number),
-          numParallelTree: S.optional(S.String),
-          maxParallelTrials: S.optional(S.String),
-          batchSize: S.optional(S.String),
-          lossType: S.optional(S.String),
-          kmeansInitializationColumn: S.optional(S.String),
-          enableGlobalExplain: S.optional(S.Boolean),
-          maxTimeSeriesLength: S.optional(S.String),
-          holidayRegions: S.optional(__S(1952, __c61, 0)),
-          colsampleBytree: S.optional(S.Number),
-          machineType: S.optional(S.String),
-          decomposeTimeSeries: S.optional(S.Boolean),
-          dataSplitMethod: S.optional(S.String),
-          reservationAffinityType: S.optional(S.String),
-          inputLabelColumns: S.optional(__S(1376, __c43, 0)),
-          userColumn: S.optional(S.String),
-          autoArimaMaxOrder: S.optional(S.String),
-          minSplitLoss: S.optional(S.Number),
-          fitIntercept: S.optional(S.Boolean),
-          trendSmoothingWindowSize: S.optional(S.String),
-          optimizationStrategy: S.optional(S.String),
-          subsample: S.optional(S.Number),
-          learnRate: S.optional(S.Number),
-          hiddenUnits: S.optional(__S(1376, __c43, 0)),
-          maxIterations: S.optional(S.String),
-          numClusters: S.optional(S.String),
-          colsampleBynode: S.optional(S.Number),
-          timeSeriesTimestampColumn: S.optional(S.String),
-          earlyStop: S.optional(S.Boolean),
-          activationFn: S.optional(S.String),
-          dimensionIdColumns: S.optional(__S(1376, __c43, 0)),
-          timeSeriesIdColumn: S.optional(S.String),
-          forecastLimitLowerBound: S.optional(S.Number),
-          timeSeriesDataColumn: S.optional(S.String),
-          numFactors: S.optional(S.String),
-          pcaSolver: S.optional(S.String),
-          integratedGradientsNumSteps: S.optional(S.String),
-          autoClassWeights: S.optional(S.Boolean),
-          maxTreeDepth: S.optional(S.String),
-          labelClassWeights: S.optional(__S(2154, __c67, 10)),
-          treeMethod: S.optional(S.String),
-          horizon: S.optional(S.String),
-          includeDrift: S.optional(S.Boolean),
-          modelGardenModelName: S.optional(S.String),
-          feedbackType: S.optional(S.String),
-          minReplicaCount: S.optional(S.String),
-          huggingFaceModelId: S.optional(S.String),
-          kmeansInitializationMethod: S.optional(S.String),
-          hparamTuningObjectives: S.optional(__S(1952, __c61, 0)),
-          categoryEncodingMethod: S.optional(S.String),
-          minAprioriSupport: S.optional(S.Number),
-          standardizeFeatures: S.optional(S.Boolean),
-          minTimeSeriesLength: S.optional(S.String),
-          dartNormalizeType: S.optional(S.String),
-          vertexAiModelVersionAliases: S.optional(__S(1376, __c43, 0)),
-          boosterType: S.optional(S.String),
-          tfVersion: S.optional(S.String),
-          dataSplitEvalFraction: S.optional(S.Number),
-          autoArima: S.optional(S.Boolean),
-          numTrials: S.optional(S.String),
-          l2Regularization: S.optional(S.Number),
-          reservationAffinityKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TrainingOptions" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          evaluationMetrics: S.optional(__S(2153, __c67, 9)),
-          evalLoss: S.optional(S.Number),
-          errorMessage: S.optional(S.String),
-          status: S.optional(S.String),
-          hparamTuningEvaluationMetrics: S.optional(__S(2153, __c67, 9)),
-          trialId: S.optional(S.String),
-          endTimeMs: S.optional(S.String),
-          hparams: S.optional(__S(2155, __c67, 11)),
-          startTimeMs: S.optional(S.String),
-          trainingLoss: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HparamTuningTrial" });
-    case 13:
-      return S.Array(__S(2156, __c67, 12));
+      ).annotate({ identifier: "ModelReference" });
   }
 }
 function __c68(j: number): any {
@@ -8333,10 +8291,10 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reason: S.optional(S.String),
           debugInfo: S.optional(S.String),
-          message: S.optional(S.String),
           location: S.optional(S.String),
+          reason: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorProto" });
   }
@@ -8346,88 +8304,88 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          typeSystem: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ForeignTypeInfo" });
+      ).annotate({ identifier: "DataPolicyOption" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TableFieldSchemaRangeElementType" });
+      return S.Array(__S(2208, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           names: S.optional(__S(1376, __c43, 0)),
         }),
-      ).annotate({ identifier: "TableFieldSchemaCategories" });
+      ).annotate({ identifier: "TableFieldSchemaPolicyTags" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          stored: S.optional(S.Boolean),
+          generationExpression: S.optional(S.String),
+          asynchronous: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GeneratedExpressionInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          generatedExpressionInfo: S.optional(__S(2211, __c69, 3)),
+          generatedMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GeneratedColumn" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          dataPolicies: S.optional(__S(2209, __c69, 1)),
+        }),
+      ).annotate({ identifier: "DataPolicyList" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TableFieldSchemaRangeElementType" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           dataGovernanceTags: S.optional(__S(1856, __c58, 0)),
         }),
       ).annotate({ identifier: "TableFieldSchemaDataGovernanceTagsInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          asynchronous: S.optional(S.Boolean),
-          stored: S.optional(S.Boolean),
-          generationExpression: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GeneratedExpressionInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          generatedExpressionInfo: S.optional(__S(2212, __c69, 4)),
-          generatedMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GeneratedColumn" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataPolicyOption" });
-    case 7:
-      return S.Array(__S(2214, __c69, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          dataPolicies: S.optional(__S(2215, __c69, 7)),
-        }),
-      ).annotate({ identifier: "DataPolicyList" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          rangeElementType: S.optional(__S(2209, __c69, 1)),
-          foreignTypeDefinition: S.optional(S.String),
-          mode: S.optional(S.String),
-          type: S.optional(S.String),
-          description: S.optional(S.String),
-          collation: S.optional(S.String),
-          timestampPrecision: S.optional(S.String),
-          roundingMode: S.optional(S.String),
-          name: S.optional(S.String),
-          categories: S.optional(__S(2210, __c69, 2)),
-          dataGovernanceTagsInfo: S.optional(__S(2211, __c69, 3)),
-          generatedColumn: S.optional(__S(2213, __c69, 5)),
-          maxLength: S.optional(S.String),
-          scale: S.optional(S.String),
-          dataPolicyList: S.optional(__S(2216, __c69, 8)),
-          dataPolicies: S.optional(__S(2215, __c69, 7)),
-          defaultValueExpression: S.optional(S.String),
-          fields: S.optional(S.suspend(() => __S(2218, __c69, 10))),
-          precision: S.optional(S.String),
+          dataPolicies: S.optional(__S(2209, __c69, 1)),
           policyTags: S.optional(__S(2210, __c69, 2)),
+          maxLength: S.optional(S.String),
+          precision: S.optional(S.String),
+          name: S.optional(S.String),
+          foreignTypeDefinition: S.optional(S.String),
+          description: S.optional(S.String),
+          generatedColumn: S.optional(__S(2212, __c69, 4)),
+          fields: S.optional(S.suspend(() => __S(2217, __c69, 9))),
+          type: S.optional(S.String),
+          timestampPrecision: S.optional(S.String),
+          mode: S.optional(S.String),
+          defaultValueExpression: S.optional(S.String),
+          scale: S.optional(S.String),
+          dataPolicyList: S.optional(__S(2213, __c69, 5)),
+          roundingMode: S.optional(S.String),
+          collation: S.optional(S.String),
+          rangeElementType: S.optional(__S(2214, __c69, 6)),
+          categories: S.optional(__S(2210, __c69, 2)),
+          dataGovernanceTagsInfo: S.optional(__S(2215, __c69, 7)),
         }),
       ).annotate({ identifier: "TableFieldSchema" });
+    case 9:
+      return S.Array(__S(2216, __c69, 8));
     case 10:
-      return S.Array(__S(2217, __c69, 9));
+      return S.suspend(() =>
+        S.Struct({
+          typeSystem: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ForeignTypeInfo" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          foreignTypeInfo: S.optional(__S(2208, __c69, 0)),
-          fields: S.optional(__S(2218, __c69, 10)),
+          fields: S.optional(__S(2217, __c69, 9)),
+          foreignTypeInfo: S.optional(__S(2218, __c69, 10)),
         }),
       ).annotate({ identifier: "TableSchema" });
   }
@@ -8443,9 +8401,9 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobId: S.optional(S.String),
           projectId: S.optional(S.String),
           location: S.optional(S.String),
+          jobId: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobReference" });
   }
@@ -8455,10 +8413,10 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetId: S.optional(S.String),
           tableId: S.optional(S.String),
           policyId: S.optional(S.String),
           projectId: S.optional(S.String),
+          datasetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RowAccessPolicyReference" });
   }
@@ -8468,31 +8426,31 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(S.String),
-          type: S.optional(S.String),
-          requirePartitionFilter: S.optional(S.Boolean),
-          expirationMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimePartitioning" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           fields: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "Clustering" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expirationMs: S.optional(S.String),
+          field: S.optional(S.String),
+          type: S.optional(S.String),
+          requirePartitionFilter: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "TimePartitioning" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(S.String),
-          start: S.optional(S.String),
           end: S.optional(S.String),
+          start: S.optional(S.String),
         }),
       ).annotate({ identifier: "RangePartitioningRange" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          range: S.optional(__S(2338, __c73, 2)),
           field: S.optional(S.String),
+          range: S.optional(__S(2338, __c73, 2)),
         }),
       ).annotate({ identifier: "RangePartitioning" });
   }
@@ -8504,136 +8462,136 @@ function __c74(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          mode: S.optional(S.String),
+          requirePartitionFilter: S.optional(S.Boolean),
+          sourceUriPrefix: S.optional(S.String),
+          fields: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "HivePartitioningOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enableListInference: S.optional(S.Boolean),
+          mapTargetType: S.optional(S.String),
+          enumAsString: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ParquetOptions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           inlineCode: S.optional(S.String),
           resourceUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserDefinedFunctionResource" });
-    case 2:
-      return S.Array(__S(2369, __c74, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(2371, __c74, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          encoding: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JsonOptions" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           useAvroLogicalTypes: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AvroOptions" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          schemaBundleId: S.optional(S.String),
-          protoMessageName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigtableProtoConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          fieldName: S.optional(S.String),
-          onlyReadLatest: S.optional(S.Boolean),
-          protoConfig: S.optional(__S(2372, __c74, 4)),
-          qualifierEncoded: S.optional(S.String),
-          encoding: S.optional(S.String),
-          qualifierString: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigtableColumn" });
-    case 6:
-      return S.Array(__S(2373, __c74, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          onlyReadLatest: S.optional(S.Boolean),
+          sourceColumnMatch: S.optional(S.String),
+          nullMarkers: S.optional(__S(1376, __c43, 0)),
+          allowQuotedNewlines: S.optional(S.Boolean),
+          fieldDelimiter: S.optional(S.String),
+          nullMarker: S.optional(S.String),
+          preserveAsciiControlCharacters: S.optional(S.Boolean),
           encoding: S.optional(S.String),
-          columns: S.optional(__S(2374, __c74, 6)),
-          type: S.optional(S.String),
-          familyId: S.optional(S.String),
-          protoConfig: S.optional(__S(2372, __c74, 4)),
+          quote: S.optional(S.String),
+          skipLeadingRows: S.optional(S.String),
+          allowJaggedRows: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BigtableColumnFamily" });
+      ).annotate({ identifier: "CsvOptions" });
     case 8:
-      return S.Array(__S(2375, __c74, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          readRowkeyAsString: S.optional(S.Boolean),
-          ignoreUnspecifiedColumnFamilies: S.optional(S.Boolean),
-          outputColumnFamiliesAsJson: S.optional(S.Boolean),
-          columnFamilies: S.optional(__S(2376, __c74, 8)),
-        }),
-      ).annotate({ identifier: "BigtableOptions" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           skipLeadingRows: S.optional(S.String),
           range: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleSheetsOptions" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          mapTargetType: S.optional(S.String),
-          enumAsString: S.optional(S.Boolean),
-          enableListInference: S.optional(S.Boolean),
+          protoMessageName: S.optional(S.String),
+          schemaBundleId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ParquetOptions" });
+      ).annotate({ identifier: "BigtableProtoConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          qualifierString: S.optional(S.String),
+          protoConfig: S.optional(__S(2377, __c74, 9)),
+          onlyReadLatest: S.optional(S.Boolean),
+          encoding: S.optional(S.String),
+          qualifierEncoded: S.optional(S.String),
+          fieldName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigtableColumn" });
+    case 11:
+      return S.Array(__S(2378, __c74, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          sourceColumnMatch: S.optional(S.String),
-          allowQuotedNewlines: S.optional(S.Boolean),
-          fieldDelimiter: S.optional(S.String),
-          nullMarkers: S.optional(__S(1376, __c43, 0)),
-          allowJaggedRows: S.optional(S.Boolean),
-          skipLeadingRows: S.optional(S.String),
-          preserveAsciiControlCharacters: S.optional(S.Boolean),
-          quote: S.optional(S.String),
+          type: S.optional(S.String),
           encoding: S.optional(S.String),
-          nullMarker: S.optional(S.String),
+          onlyReadLatest: S.optional(S.Boolean),
+          familyId: S.optional(S.String),
+          protoConfig: S.optional(__S(2377, __c74, 9)),
+          columns: S.optional(__S(2379, __c74, 11)),
         }),
-      ).annotate({ identifier: "CsvOptions" });
+      ).annotate({ identifier: "BigtableColumnFamily" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String),
-          fields: S.optional(__S(1376, __c43, 0)),
-          sourceUriPrefix: S.optional(S.String),
-          requirePartitionFilter: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "HivePartitioningOptions" });
+      return S.Array(__S(2380, __c74, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(S.String),
+          ignoreUnspecifiedColumnFamilies: S.optional(S.Boolean),
+          columnFamilies: S.optional(__S(2381, __c74, 13)),
+          outputColumnFamiliesAsJson: S.optional(S.Boolean),
+          readRowkeyAsString: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "JsonOptions" });
+      ).annotate({ identifier: "BigtableOptions" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          avroOptions: S.optional(__S(2371, __c74, 3)),
-          autodetect: S.optional(S.Boolean),
-          connectionId: S.optional(S.String),
-          bigtableOptions: S.optional(__S(2377, __c74, 9)),
-          metadataCacheMode: S.optional(S.String),
-          timestampFormat: S.optional(S.String),
-          sourceUris: S.optional(__S(1376, __c43, 0)),
-          dateFormat: S.optional(S.String),
-          compression: S.optional(S.String),
-          schema: S.optional(__S(2219, __c69, 11)),
-          googleSheetsOptions: S.optional(__S(2378, __c74, 10)),
-          parquetOptions: S.optional(__S(2379, __c74, 11)),
-          timeZone: S.optional(S.String),
-          datetimeFormat: S.optional(S.String),
-          csvOptions: S.optional(__S(2380, __c74, 12)),
-          referenceFileSchemaUri: S.optional(S.String),
-          jsonExtension: S.optional(S.String),
-          maxBadRecords: S.optional(S.Number),
-          fileSetSpecType: S.optional(S.String),
-          hivePartitioningOptions: S.optional(__S(2381, __c74, 13)),
-          timeFormat: S.optional(S.String),
-          decimalTargetTypes: S.optional(__S(1952, __c61, 0)),
           sourceFormat: S.optional(S.String),
-          ignoreUnknownValues: S.optional(S.Boolean),
-          objectMetadata: S.optional(S.String),
+          timeFormat: S.optional(S.String),
           timestampTargetPrecision: S.optional(__S(2080, __c65, 0)),
-          jsonOptions: S.optional(__S(2382, __c74, 14)),
+          jsonOptions: S.optional(__S(2373, __c74, 5)),
+          avroOptions: S.optional(__S(2374, __c74, 6)),
+          dateFormat: S.optional(S.String),
+          maxBadRecords: S.optional(S.Number),
+          ignoreUnknownValues: S.optional(S.Boolean),
+          csvOptions: S.optional(__S(2375, __c74, 7)),
+          timestampFormat: S.optional(S.String),
+          autodetect: S.optional(S.Boolean),
+          timeZone: S.optional(S.String),
+          googleSheetsOptions: S.optional(__S(2376, __c74, 8)),
+          decimalTargetTypes: S.optional(__S(1952, __c61, 0)),
+          metadataCacheMode: S.optional(S.String),
+          jsonExtension: S.optional(S.String),
+          hivePartitioningOptions: S.optional(__S(2369, __c74, 1)),
+          connectionId: S.optional(S.String),
+          objectMetadata: S.optional(S.String),
+          parquetOptions: S.optional(__S(2370, __c74, 2)),
+          datetimeFormat: S.optional(S.String),
+          compression: S.optional(S.String),
+          fileSetSpecType: S.optional(S.String),
+          referenceFileSchemaUri: S.optional(S.String),
+          sourceUris: S.optional(__S(1376, __c43, 0)),
+          schema: S.optional(__S(2219, __c69, 11)),
+          bigtableOptions: S.optional(__S(2382, __c74, 14)),
         }),
       ).annotate({ identifier: "ExternalDataConfiguration" });
   }
@@ -8643,17 +8601,17 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          statistics: S.optional(__S(2507, __c78, 11)),
+          jobCreationReason: S.optional(__S(2560, __c80, 0)),
+          configuration: S.optional(__S(2518, __c78, 22)),
+          user_email: S.optional(S.String),
           etag: S.optional(S.String),
+          principal_subject: S.optional(S.String),
+          status: S.optional(__S(2519, __c78, 23)),
+          kind: S.optional(S.String),
           jobReference: S.optional(__S(2272, __c71, 0)),
           selfLink: S.optional(S.String),
-          id: S.optional(S.String),
-          user_email: S.optional(S.String),
-          principal_subject: S.optional(S.String),
-          configuration: S.optional(__S(2442, __c76, 10)),
-          status: S.optional(__S(2443, __c76, 11)),
-          kind: S.optional(S.String),
-          statistics: S.optional(__S(2523, __c78, 27)),
-          jobCreationReason: S.optional(__S(2560, __c80, 0)),
         }),
       ).annotate({ identifier: "Job" });
   }
@@ -8663,398 +8621,86 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trialId: S.optional(S.String),
+          pendingUnits: S.optional(S.String),
+          elapsedMs: S.optional(S.String),
+          completedUnits: S.optional(S.String),
+          activeUnits: S.optional(S.String),
+          estimatedRunnableUnits: S.optional(S.String),
+          totalSlotMs: S.optional(S.String),
+          shuffleRamUsageRatio: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ModelExtractOptions" });
+      ).annotate({ identifier: "QueryTimelineSample" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          fieldDelimiter: S.optional(S.String),
-          destinationFormat: S.optional(S.String),
-          modelExtractOptions: S.optional(__S(2432, __c76, 0)),
-          compression: S.optional(S.String),
-          destinationUris: S.optional(__S(1376, __c43, 0)),
-          nativeGeographyExportEnabled: S.optional(S.Boolean),
-          useAvroLogicalTypes: S.optional(S.Boolean),
-          printHeader: S.optional(S.Boolean),
-          sourceModel: S.optional(__S(2112, __c66, 0)),
-          secureContext: S.optional(__S(2529, __c79, 1)),
-          sourceTable: S.optional(__S(1888, __c59, 0)),
-          destinationUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "JobConfigurationExtract" });
+      return S.Array(__S(2432, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          recoverFromFailsafeStorage: S.optional(S.Boolean),
-          createDisposition: S.optional(S.String),
-          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          operationType: S.optional(S.String),
-          writeDisposition: S.optional(S.String),
-          destinationExpirationTime: S.optional(S.String),
-          sourceTable: S.optional(__S(1888, __c59, 0)),
-          sourceTables: S.optional(__S(2368, __c74, 0)),
-          destinationTable: S.optional(__S(1888, __c59, 0)),
+          destinationUriFileCounts: S.optional(__S(1376, __c43, 0)),
+          timeline: S.optional(__S(2433, __c76, 1)),
+          inputBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "JobConfigurationTableCopy" });
+      ).annotate({ identifier: "JobStatistics4" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keyResultStatement: S.optional(S.String),
-          statementByteBudget: S.optional(S.String),
-          statementTimeoutMs: S.optional(S.String),
+          transactionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ScriptOptions" });
+      ).annotate({ identifier: "TransactionInfo" });
     case 4:
-      return S.Record(S.String, __S(2383, __c74, 15));
+      return S.suspend(() =>
+        S.Struct({
+          firstIncrementalRowTime: S.optional(S.String),
+          resultSetLastModifyTime: S.optional(S.String),
+          disabledReason: S.optional(S.String),
+          incrementalRowCount: S.optional(S.String),
+          lastIncrementalRowTime: S.optional(S.String),
+          resultSetLastReplaceTime: S.optional(S.String),
+          disabledReasonDetails: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IncrementalResultStats" });
     case 5:
-      return S.Record(S.String, __S(2051, __c64, 3));
+      return S.suspend(() =>
+        S.Struct({
+          hparamTrials: S.optional(__S(2146, __c67, 2)),
+          modelType: S.optional(S.String),
+          iterationResults: S.optional(__S(2156, __c67, 12)),
+          trainingType: S.optional(S.String),
+          maxIterations: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MlStatistics" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(2528, __c79, 0)),
-          types: S.optional(__S(2437, __c76, 5)),
+          stalenessPercentageIncrease: S.optional(S.Number),
+          avgPreviousStalenessMs: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SystemVariables" });
+      ).annotate({ identifier: "MetadataCacheStalenessInsight" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.String),
-          destinationTable: S.optional(__S(1888, __c59, 0)),
-          secureContext: S.optional(__S(2529, __c79, 1)),
-          query: S.optional(S.String),
-          timePartitioning: S.optional(__S(2336, __c73, 0)),
-          maximumBytesBilled: S.optional(S.String),
-          parameterMode: S.optional(S.String),
-          createSession: S.optional(S.Boolean),
-          useQueryCache: S.optional(S.Boolean),
-          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          defaultDataset: S.optional(__S(2016, __c63, 0)),
-          maximumBillingTier: S.optional(S.Number),
-          connectionProperties: S.optional(__S(2531, __c79, 3)),
-          useLegacySql: S.optional(S.Boolean),
-          preserveNulls: S.optional(S.Boolean),
-          scriptOptions: S.optional(__S(2435, __c76, 3)),
-          allowLargeResults: S.optional(S.Boolean),
-          writeIncrementalResults: S.optional(S.Boolean),
-          continuous: S.optional(S.Boolean),
-          writeDisposition: S.optional(S.String),
-          userDefinedFunctionResources: S.optional(__S(2370, __c74, 2)),
-          clustering: S.optional(__S(2337, __c73, 1)),
-          flattenResults: S.optional(S.Boolean),
-          tableDefinitions: S.optional(__S(2436, __c76, 4)),
-          systemVariables: S.optional(__S(2438, __c76, 6)),
-          queryParameters: S.optional(__S(2540, __c79, 12)),
-          createDisposition: S.optional(S.String),
-          rangePartitioning: S.optional(__S(2339, __c73, 3)),
-          schemaUpdateOptions: S.optional(__S(1376, __c43, 0)),
-        }),
-      ).annotate({ identifier: "JobConfigurationQuery" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          expirationTime: S.optional(S.String),
-          friendlyName: S.optional(S.String),
-          description: S.optional(S.String),
-          labels: S.optional(__S(1856, __c58, 0)),
-        }),
-      ).annotate({ identifier: "DestinationTableProperties" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          timestampTargetPrecision: S.optional(__S(2080, __c65, 0)),
-          connectionProperties: S.optional(__S(2531, __c79, 3)),
-          decimalTargetTypes: S.optional(__S(1952, __c61, 0)),
-          writeDisposition: S.optional(S.String),
-          datetimeFormat: S.optional(S.String),
-          ignoreUnknownValues: S.optional(S.Boolean),
-          fileSetSpecType: S.optional(S.String),
-          hivePartitioningOptions: S.optional(__S(2381, __c74, 13)),
-          parquetOptions: S.optional(__S(2379, __c74, 11)),
-          schemaInline: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          allowJaggedRows: S.optional(S.Boolean),
-          schemaUpdateOptions: S.optional(__S(1376, __c43, 0)),
-          copyFilesOnly: S.optional(S.Boolean),
-          schema: S.optional(__S(2219, __c69, 11)),
-          referenceFileSchemaUri: S.optional(S.String),
-          destinationTableProperties: S.optional(__S(2440, __c76, 8)),
-          quote: S.optional(S.String),
-          timeFormat: S.optional(S.String),
-          allowQuotedNewlines: S.optional(S.Boolean),
-          preserveAsciiControlCharacters: S.optional(S.Boolean),
-          nullMarkers: S.optional(__S(1376, __c43, 0)),
-          destinationTable: S.optional(__S(1888, __c59, 0)),
-          sourceFormat: S.optional(S.String),
-          dateFormat: S.optional(S.String),
-          sourceUris: S.optional(__S(1376, __c43, 0)),
-          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          sourceColumnMatch: S.optional(S.String),
-          schemaInlineFormat: S.optional(S.String),
-          autodetect: S.optional(S.Boolean),
-          timestampFormat: S.optional(S.String),
-          nullMarker: S.optional(S.String),
-          projectionFields: S.optional(__S(1376, __c43, 0)),
-          timePartitioning: S.optional(__S(2336, __c73, 0)),
-          clustering: S.optional(__S(2337, __c73, 1)),
-          skipLeadingRows: S.optional(S.Number),
-          fieldDelimiter: S.optional(S.String),
-          encoding: S.optional(S.String),
-          jsonExtension: S.optional(S.String),
-          maxBadRecords: S.optional(S.Number),
-          useAvroLogicalTypes: S.optional(S.Boolean),
-          columnNameCharacterMap: S.optional(S.String),
-          createDisposition: S.optional(S.String),
-          rangePartitioning: S.optional(__S(2339, __c73, 3)),
-          createSession: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "JobConfigurationLoad" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          maxSlots: S.optional(S.Number),
-          extract: S.optional(__S(2433, __c76, 1)),
-          jobType: S.optional(S.String),
-          dryRun: S.optional(S.Boolean),
-          copy: S.optional(__S(2434, __c76, 2)),
-          query: S.optional(__S(2439, __c76, 7)),
-          reservation: S.optional(S.String),
-          jobTimeoutMs: S.optional(S.String),
-          load: S.optional(__S(2441, __c76, 9)),
-          labels: S.optional(__S(1856, __c58, 0)),
-        }),
-      ).annotate({ identifier: "JobConfiguration" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(2240, __c70, 0)),
-          errorResult: S.optional(__S(2176, __c68, 0)),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "JobStatus" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          substeps: S.optional(__S(1376, __c43, 0)),
-        }),
-      ).annotate({ identifier: "ExplainQueryStep" });
-    case 13:
-      return S.Array(__S(2444, __c76, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          endMs: S.optional(S.String),
-          computeRatioMax: S.optional(S.Number),
-          recordsWritten: S.optional(S.String),
-          writeMsMax: S.optional(S.String),
-          steps: S.optional(__S(2445, __c76, 13)),
-          readRatioMax: S.optional(S.Number),
-          computeRatioAvg: S.optional(S.Number),
-          recordsRead: S.optional(S.String),
-          writeRatioAvg: S.optional(S.Number),
-          status: S.optional(S.String),
-          shuffleOutputBytesSpilled: S.optional(S.String),
-          inputStages: S.optional(__S(1376, __c43, 0)),
-          waitMsAvg: S.optional(S.String),
-          completedParallelInputs: S.optional(S.String),
-          readMsAvg: S.optional(S.String),
-          computeMsMax: S.optional(S.String),
-          slotMs: S.optional(S.String),
-          writeMsAvg: S.optional(S.String),
-          writeRatioMax: S.optional(S.Number),
-          id: S.optional(S.String),
-          shuffleOutputBytes: S.optional(S.String),
-          startMs: S.optional(S.String),
-          waitRatioAvg: S.optional(S.Number),
-          name: S.optional(S.String),
-          computeMsAvg: S.optional(S.String),
-          waitMsMax: S.optional(S.String),
-          readMsMax: S.optional(S.String),
-          parallelInputs: S.optional(S.String),
-          computeMode: S.optional(S.String),
-          waitRatioMax: S.optional(S.Number),
-          readRatioAvg: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ExplainQueryStage" });
-    case 15:
-      return S.Array(__S(2446, __c76, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          rowCount: S.optional(S.String),
-          fileCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportDataStatistics" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          resultSetLastReplaceTime: S.optional(S.String),
-          disabledReasonDetails: S.optional(S.String),
-          firstIncrementalRowTime: S.optional(S.String),
-          resultSetLastModifyTime: S.optional(S.String),
-          incrementalRowCount: S.optional(S.String),
-          lastIncrementalRowTime: S.optional(S.String),
-          disabledReason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IncrementalResultStats" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.optional(S.String),
-          resourceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SparkLoggingInfo" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          sparkJobId: S.optional(S.String),
-          endpoints: S.optional(__S(1856, __c58, 0)),
-          gcsStagingBucket: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
-          sparkJobLocation: S.optional(S.String),
-          loggingInfo: S.optional(__S(2450, __c76, 18)),
-        }),
-      ).annotate({ identifier: "SparkStatistics" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          chosen: S.optional(S.Boolean),
-          estimatedBytesSaved: S.optional(S.String),
-          rejectedReason: S.optional(S.String),
           tableReference: S.optional(__S(1888, __c59, 0)),
+          metadataCacheNotUsedButUsedPreviously: S.optional(S.Boolean),
+          metadataCacheStalenessInsight: S.optional(__S(2438, __c76, 6)),
         }),
-      ).annotate({ identifier: "MaterializedView" });
-    case 21:
-      return S.Array(__S(2452, __c76, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          materializedView: S.optional(__S(2453, __c76, 21)),
-        }),
-      ).annotate({ identifier: "MaterializedViewStatistics" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(1376, __c43, 0)),
-        }),
-      ).annotate({ identifier: "GenAiErrorStats" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          tokenCount: S.optional(S.String),
-          modality: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModalityTokenCount" });
-    case 25:
-      return S.Array(__S(2456, __c76, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          thoughtsTokenCount: S.optional(S.String),
-          cacheTokensDetails: S.optional(__S(2457, __c76, 25)),
-          endpoint: S.optional(S.String),
-          candidatesTokensDetails: S.optional(__S(2457, __c76, 25)),
-          trafficType: S.optional(S.String),
-          promptTokensDetails: S.optional(__S(2457, __c76, 25)),
-        }),
-      ).annotate({ identifier: "EndpointGenAiStats" });
-    case 27:
-      return S.Array(__S(2458, __c76, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          numCacheHitRows: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenAiFunctionCacheStats" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          numCostOptimizedRows: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenAiFunctionCostOptimizationStats" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(1376, __c43, 0)),
-          numFailedRows: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenAiFunctionErrorStats" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          prompt: S.optional(S.String),
-          cacheStats: S.optional(__S(2460, __c76, 28)),
-          functionName: S.optional(S.String),
-          costOptimizationStats: S.optional(__S(2461, __c76, 29)),
-          errorStats: S.optional(__S(2462, __c76, 30)),
-          numProcessedRows: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenAiFunctionStats" });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2463, __c76, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          errorStats: S.optional(__S(2455, __c76, 23)),
-          endpointStats: S.optional(__S(2459, __c76, 27)),
-          functionStats: S.optional(__S(2464, __c77, 0)),
-        }),
-      ).annotate({ identifier: "GenAiStats" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          baseTable: S.optional(__S(1888, __c59, 0)),
-          indexName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchIndexingStats" });
-    case 3:
+      ).annotate({ identifier: "TableChangeInsight" });
+    case 8:
+      return S.Array(__S(2439, __c76, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           recordsReadDiffPercentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InputDataChange" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          stageId: S.optional(S.String),
-          inputDataChange: S.optional(__S(2467, __c77, 3)),
-        }),
-      ).annotate({ identifier: "StagePerformanceChangeInsight" });
-    case 5:
-      return S.Array(__S(2468, __c77, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BiEngineReason" });
-    case 7:
-      return S.Array(__S(2470, __c77, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          outputBytesMax: S.optional(S.String),
-          outputBytesP95: S.optional(S.String),
-          stageId: S.optional(S.String),
-          outputBytesMedian: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SkewSource" });
-    case 9:
-      return S.Array(__S(2472, __c77, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          skewSources: S.optional(__S(2473, __c77, 9)),
+          stageId: S.optional(S.String),
+          inputDataChange: S.optional(__S(2441, __c76, 9)),
         }),
-      ).annotate({ identifier: "PartitionSkew" });
+      ).annotate({ identifier: "StagePerformanceChangeInsight" });
     case 11:
+      return S.Array(__S(2442, __c76, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           rightRows: S.optional(S.String),
@@ -9063,218 +8709,151 @@ function __c77(j: number): any {
           outputRows: S.optional(S.String),
         }),
       ).annotate({ identifier: "HighCardinalityJoin" });
-    case 12:
-      return S.Array(__S(2475, __c77, 11));
     case 13:
+      return S.Array(__S(2444, __c76, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          biEngineReasons: S.optional(__S(2471, __c77, 7)),
-          partitionSkew: S.optional(__S(2474, __c77, 10)),
-          highCardinalityJoins: S.optional(__S(2476, __c77, 12)),
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BiEngineReason" });
+    case 15:
+      return S.Array(__S(2446, __c76, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          outputBytesMax: S.optional(S.String),
+          outputBytesP95: S.optional(S.String),
+          stageId: S.optional(S.String),
+          outputBytesMedian: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkewSource" });
+    case 17:
+      return S.Array(__S(2448, __c76, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          skewSources: S.optional(__S(2449, __c76, 17)),
+        }),
+      ).annotate({ identifier: "PartitionSkew" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          highCardinalityJoins: S.optional(__S(2445, __c76, 13)),
           slotContention: S.optional(S.Boolean),
+          biEngineReasons: S.optional(__S(2447, __c76, 15)),
+          partitionSkew: S.optional(__S(2450, __c76, 18)),
           stageId: S.optional(S.String),
           insufficientShuffleQuota: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StagePerformanceStandaloneInsight" });
-    case 14:
-      return S.Array(__S(2477, __c77, 13));
-    case 15:
+    case 20:
+      return S.Array(__S(2451, __c76, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          stalenessPercentageIncrease: S.optional(S.Number),
-          avgPreviousStalenessMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MetadataCacheStalenessInsight" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          metadataCacheNotUsedButUsedPreviously: S.optional(S.Boolean),
-          metadataCacheStalenessInsight: S.optional(__S(2479, __c77, 15)),
-          tableReference: S.optional(__S(1888, __c59, 0)),
-        }),
-      ).annotate({ identifier: "TableChangeInsight" });
-    case 17:
-      return S.Array(__S(2480, __c77, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
+          tableChangeInsights: S.optional(__S(2440, __c76, 8)),
+          stagePerformanceChangeInsights: S.optional(__S(2443, __c76, 11)),
+          stagePerformanceStandaloneInsights: S.optional(__S(2452, __c76, 20)),
           avgPreviousExecutionMs: S.optional(S.String),
-          stagePerformanceChangeInsights: S.optional(__S(2469, __c77, 5)),
-          stagePerformanceStandaloneInsights: S.optional(__S(2478, __c77, 14)),
-          tableChangeInsights: S.optional(__S(2481, __c77, 17)),
         }),
       ).annotate({ identifier: "PerformanceInsights" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          iterationResults: S.optional(__S(2124, __c66, 12)),
-          maxIterations: S.optional(S.String),
-          hparamTrials: S.optional(__S(2157, __c67, 13)),
-          modelType: S.optional(S.String),
-          trainingType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MlStatistics" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          datasetId: S.optional(S.String),
-          propertyGraphId: S.optional(S.String),
-          projectId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PropertyGraphReference" });
-    case 21:
-      return S.Array(__S(2484, __c77, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          shuffleRamUsageRatio: S.optional(S.Number),
-          completedUnits: S.optional(S.String),
-          elapsedMs: S.optional(S.String),
-          totalSlotMs: S.optional(S.String),
-          activeUnits: S.optional(S.String),
-          estimatedRunnableUnits: S.optional(S.String),
-          pendingUnits: S.optional(S.String),
+          accelerationMode: S.optional(S.String),
+          biEngineMode: S.optional(S.String),
+          biEngineReasons: S.optional(__S(2447, __c76, 15)),
         }),
-      ).annotate({ identifier: "QueryTimelineSample" });
+      ).annotate({ identifier: "BiEngineStatistics" });
     case 23:
-      return S.Array(__S(2486, __c77, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          cacheBytesRead: S.optional(S.String),
-          cloudProvider: S.optional(S.String),
-          objectStorageBytesRead: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ObjectStorageStats" });
-    case 25:
-      return S.Array(__S(2488, __c77, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          badRecords: S.optional(S.String),
-          bytesTransferred: S.optional(S.String),
-          inputFiles: S.optional(S.String),
-          inputFileBytes: S.optional(S.String),
-          outputBytes: S.optional(S.String),
-          outputRows: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoadQueryStatistics" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          slotMs: S.optional(S.String),
-          bytesProcessed: S.optional(S.String),
-          billingMethod: S.optional(S.String),
-          reservedSlotCount: S.optional(S.String),
-          bytesBilled: S.optional(S.String),
-          externalService: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExternalServiceCost" });
-    case 28:
-      return S.Array(__S(2491, __c77, 27));
-    case 29:
-      return S.Array(__S(1984, __c62, 0));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          optimizationDetails: S.optional(__S(2528, __c79, 0)),
-        }),
-      ).annotate({ identifier: "QueryInfo" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          baseTable: S.optional(__S(1888, __c59, 0)),
-          message: S.optional(S.String),
-          code: S.optional(S.String),
-          indexName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IndexUnusedReason" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2495, __c77, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          uncoveredColumns: S.optional(__S(1376, __c43, 0)),
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StoredColumnsUnusedReason" });
-    case 2:
-      return S.Array(__S(2497, __c78, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          baseTable: S.optional(__S(1888, __c59, 0)),
-          isQueryAccelerated: S.optional(S.Boolean),
-          storedColumnsUnusedReasons: S.optional(__S(2498, __c78, 2)),
-        }),
-      ).annotate({ identifier: "StoredColumnsUsage" });
-    case 4:
-      return S.Array(__S(2499, __c78, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          indexUnusedReasons: S.optional(__S(2496, __c78, 0)),
-          storedColumnsUsages: S.optional(__S(2500, __c78, 4)),
-          indexUsageMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VectorSearchStatistics" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          expectedTotalIterations: S.optional(S.String),
-          currentIteration: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BigQueryModelTraining" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          postCmetaPruningParallelInputCount: S.optional(S.String),
-          preCmetaPruningParallelInputCount: S.optional(S.String),
-          postCmetaPruningPartitionCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PruningStats" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          pruningStats: S.optional(__S(2503, __c78, 7)),
-          tableType: S.optional(S.String),
-          tableReference: S.optional(__S(1888, __c59, 0)),
-          staleness: S.optional(S.String),
-          unusedReason: S.optional(S.String),
-          explanation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TableMetadataCacheUsage" });
-    case 9:
-      return S.Array(__S(2504, __c78, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          tableMetadataCacheUsage: S.optional(__S(2505, __c78, 9)),
-        }),
-      ).annotate({ identifier: "MetadataCacheStatistics" });
-    case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           slotMs: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobStatistics2ReservationUsageItem" });
-    case 12:
-      return S.Array(__S(2507, __c78, 11));
-    case 13:
+    case 24:
+      return S.Array(__S(2455, __c76, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          biEngineMode: S.optional(S.String),
-          accelerationMode: S.optional(S.String),
-          biEngineReasons: S.optional(__S(2471, __c77, 7)),
+          rowCount: S.optional(S.String),
+          fileCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BiEngineStatistics" });
-    case 14:
+      ).annotate({ identifier: "ExportDataStatistics" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          preCmetaPruningParallelInputCount: S.optional(S.String),
+          postCmetaPruningParallelInputCount: S.optional(S.String),
+          postCmetaPruningPartitionCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PruningStats" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          tableReference: S.optional(__S(1888, __c59, 0)),
+          unusedReason: S.optional(S.String),
+          explanation: S.optional(S.String),
+          tableType: S.optional(S.String),
+          pruningStats: S.optional(__S(2458, __c76, 26)),
+          staleness: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TableMetadataCacheUsage" });
+    case 28:
+      return S.Array(__S(2459, __c76, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          tableMetadataCacheUsage: S.optional(__S(2460, __c76, 28)),
+        }),
+      ).annotate({ identifier: "MetadataCacheStatistics" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          indexName: S.optional(S.String),
+          baseTable: S.optional(__S(1888, __c59, 0)),
+          code: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IndexUnusedReason" });
+    case 31:
+      return S.Array(__S(2462, __c76, 30));
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          code: S.optional(S.String),
+          uncoveredColumns: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "StoredColumnsUnusedReason" });
+    case 1:
+      return S.Array(__S(2464, __c77, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          baseTable: S.optional(__S(1888, __c59, 0)),
+          isQueryAccelerated: S.optional(S.Boolean),
+          storedColumnsUnusedReasons: S.optional(__S(2465, __c77, 1)),
+        }),
+      ).annotate({ identifier: "StoredColumnsUsage" });
+    case 3:
+      return S.Array(__S(2466, __c77, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          indexUnusedReasons: S.optional(__S(2463, __c76, 31)),
+          storedColumnsUsages: S.optional(__S(2467, __c77, 3)),
+          indexUsageMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VectorSearchStatistics" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           preIndexPruningParallelInputCount: S.optional(S.String),
@@ -9283,258 +8862,613 @@ function __c78(j: number): any {
           baseTable: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "IndexPruningStats" });
+    case 6:
+      return S.Array(__S(2469, __c77, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          indexUnusedReasons: S.optional(__S(2463, __c76, 31)),
+          indexUsageMode: S.optional(S.String),
+          indexPruningStats: S.optional(__S(2470, __c77, 6)),
+        }),
+      ).annotate({ identifier: "SearchStatistics" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          baseTable: S.optional(__S(1888, __c59, 0)),
+          indexName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VectorSearchIndexingStats" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          substeps: S.optional(__S(1376, __c43, 0)),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExplainQueryStep" });
+    case 10:
+      return S.Array(__S(2473, __c77, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          computeMsAvg: S.optional(S.String),
+          endMs: S.optional(S.String),
+          waitRatioMax: S.optional(S.Number),
+          inputStages: S.optional(__S(1376, __c43, 0)),
+          status: S.optional(S.String),
+          computeMode: S.optional(S.String),
+          shuffleOutputBytesSpilled: S.optional(S.String),
+          waitMsAvg: S.optional(S.String),
+          id: S.optional(S.String),
+          writeMsAvg: S.optional(S.String),
+          writeMsMax: S.optional(S.String),
+          computeRatioMax: S.optional(S.Number),
+          startMs: S.optional(S.String),
+          recordsRead: S.optional(S.String),
+          completedParallelInputs: S.optional(S.String),
+          computeMsMax: S.optional(S.String),
+          recordsWritten: S.optional(S.String),
+          waitMsMax: S.optional(S.String),
+          shuffleOutputBytes: S.optional(S.String),
+          steps: S.optional(__S(2474, __c77, 10)),
+          slotMs: S.optional(S.String),
+          writeRatioMax: S.optional(S.Number),
+          computeRatioAvg: S.optional(S.Number),
+          parallelInputs: S.optional(S.String),
+          readRatioMax: S.optional(S.Number),
+          writeRatioAvg: S.optional(S.Number),
+          readMsAvg: S.optional(S.String),
+          readRatioAvg: S.optional(S.Number),
+          waitRatioAvg: S.optional(S.Number),
+          name: S.optional(S.String),
+          readMsMax: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExplainQueryStage" });
+    case 12:
+      return S.Array(__S(2475, __c77, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          badRecords: S.optional(S.String),
+          outputRows: S.optional(S.String),
+          inputFiles: S.optional(S.String),
+          outputBytes: S.optional(S.String),
+          inputFileBytes: S.optional(S.String),
+          bytesTransferred: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoadQueryStatistics" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          propertyGraphId: S.optional(S.String),
+          datasetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PropertyGraphReference" });
     case 15:
-      return S.Array(__S(2510, __c78, 14));
+      return S.Array(__S(2478, __c77, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          indexPruningStats: S.optional(__S(2511, __c78, 15)),
-          indexUnusedReasons: S.optional(__S(2496, __c78, 0)),
-          indexUsageMode: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
+          cacheBytesRead: S.optional(S.String),
+          objectStorageBytesRead: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SearchStatistics" });
+      ).annotate({ identifier: "ObjectStorageStats" });
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          cacheHit: S.optional(S.Boolean),
-          referencedLogicalViews: S.optional(__S(2368, __c74, 0)),
-          queryPlan: S.optional(__S(2447, __c76, 15)),
-          exportDataStatistics: S.optional(__S(2448, __c76, 16)),
-          incrementalResultStats: S.optional(__S(2449, __c76, 17)),
-          modelTrainingCurrentIteration: S.optional(S.Number),
-          totalServicesSkuSlotMs: S.optional(S.String),
-          sparkStatistics: S.optional(__S(2451, __c76, 19)),
-          materializedViewStatistics: S.optional(__S(2454, __c76, 22)),
-          statementType: S.optional(S.String),
-          dclTargetDataset: S.optional(__S(2016, __c63, 0)),
-          ddlDestinationTable: S.optional(__S(1888, __c59, 0)),
-          genAiStats: S.optional(__S(2465, __c77, 1)),
-          searchIndexingStats: S.optional(__S(2466, __c77, 2)),
-          performanceInsights: S.optional(__S(2482, __c77, 18)),
-          mlStatistics: S.optional(__S(2483, __c77, 19)),
-          referencedPropertyGraphs: S.optional(__S(2485, __c77, 21)),
-          totalBytesBilled: S.optional(S.String),
-          ddlTargetTable: S.optional(__S(1888, __c59, 0)),
-          ddlTargetRowAccessPolicy: S.optional(__S(2304, __c72, 0)),
-          timeline: S.optional(__S(2487, __c77, 23)),
-          objectStorageStats: S.optional(__S(2489, __c77, 25)),
-          undeclaredQueryParameters: S.optional(__S(2540, __c79, 12)),
-          loadQueryStatistics: S.optional(__S(2490, __c77, 26)),
-          ddlAffectedRowAccessPolicyCount: S.optional(S.String),
-          billingTier: S.optional(S.Number),
-          referencedTables: S.optional(__S(2368, __c74, 0)),
-          transferredBytes: S.optional(S.String),
-          totalPartitionsProcessed: S.optional(S.String),
-          externalServiceCosts: S.optional(__S(2492, __c77, 28)),
-          schema: S.optional(__S(2219, __c69, 11)),
-          totalBytesProcessedAccuracy: S.optional(S.String),
-          referencedRoutines: S.optional(__S(2493, __c77, 29)),
-          queryInfo: S.optional(__S(2494, __c77, 30)),
-          vectorSearchStatistics: S.optional(__S(2501, __c78, 5)),
-          modelTrainingExpectedTotalIteration: S.optional(S.String),
-          dmlStats: S.optional(__S(2541, __c79, 13)),
-          ddlTargetRoutine: S.optional(__S(1984, __c62, 0)),
-          modelTraining: S.optional(__S(2502, __c78, 6)),
-          ddlTargetDataset: S.optional(__S(2016, __c63, 0)),
-          ddlOperationPerformed: S.optional(S.String),
-          dclTargetTable: S.optional(__S(1888, __c59, 0)),
-          dclTargetView: S.optional(__S(1888, __c59, 0)),
-          metadataCacheStatistics: S.optional(__S(2506, __c78, 10)),
-          reservationUsage: S.optional(__S(2508, __c78, 12)),
-          biEngineStatistics: S.optional(__S(2509, __c78, 13)),
-          estimatedBytesProcessed: S.optional(S.String),
-          totalSlotMs: S.optional(S.String),
-          numDmlAffectedRows: S.optional(S.String),
-          totalBytesProcessed: S.optional(S.String),
-          searchStatistics: S.optional(__S(2512, __c78, 16)),
-          vectorSearchIndexingStats: S.optional(__S(2466, __c77, 2)),
-        }),
-      ).annotate({ identifier: "JobStatistics2" });
+      return S.Array(__S(2480, __c77, 16));
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          dataMaskingApplied: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DataMaskingStatistics" });
+      return S.Array(__S(1984, __c62, 0));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          copiedLogicalBytes: S.optional(S.String),
-          copiedRows: S.optional(S.String),
-          remoteDestinationRegion: S.optional(S.String),
+          optimizationDetails: S.optional(__S(2530, __c79, 2)),
         }),
-      ).annotate({ identifier: "JobStatistics5" });
+      ).annotate({ identifier: "QueryInfo" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          inputBytes: S.optional(S.String),
-          timeline: S.optional(__S(2487, __c77, 23)),
-          destinationUriFileCounts: S.optional(__S(1376, __c43, 0)),
+          estimatedBytesSaved: S.optional(S.String),
+          rejectedReason: S.optional(S.String),
+          tableReference: S.optional(__S(1888, __c59, 0)),
+          chosen: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "JobStatistics4" });
+      ).annotate({ identifier: "MaterializedView" });
     case 21:
+      return S.Array(__S(2484, __c77, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          endColumn: S.optional(S.Number),
-          startColumn: S.optional(S.Number),
-          text: S.optional(S.String),
-          endLine: S.optional(S.Number),
-          procedureId: S.optional(S.String),
-          startLine: S.optional(S.Number),
+          materializedView: S.optional(__S(2485, __c77, 21)),
         }),
-      ).annotate({ identifier: "ScriptStackFrame" });
-    case 22:
-      return S.Array(__S(2517, __c78, 21));
+      ).annotate({ identifier: "MaterializedViewStatistics" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          evaluationKind: S.optional(S.String),
-          stackFrames: S.optional(__S(2518, __c78, 22)),
+          billingMethod: S.optional(S.String),
+          bytesProcessed: S.optional(S.String),
+          slotMs: S.optional(S.String),
+          reservedSlotCount: S.optional(S.String),
+          externalService: S.optional(S.String),
+          bytesBilled: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ScriptStatistics" });
+      ).annotate({ identifier: "ExternalServiceCost" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          transactionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TransactionInfo" });
+      return S.Array(__S(2487, __c77, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          inputFiles: S.optional(S.String),
-          outputBytes: S.optional(S.String),
-          badRecords: S.optional(S.String),
-          inputFileBytes: S.optional(S.String),
-          timeline: S.optional(__S(2487, __c77, 23)),
-          outputRows: S.optional(S.String),
+          errors: S.optional(__S(1376, __c43, 0)),
         }),
-      ).annotate({ identifier: "JobStatistics3" });
+      ).annotate({ identifier: "GenAiErrorStats" });
     case 26:
+      return S.suspend(() =>
+        S.Struct({
+          numCacheHitRows: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenAiFunctionCacheStats" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          numCostOptimizedRows: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenAiFunctionCostOptimizationStats" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(1376, __c43, 0)),
+          numFailedRows: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenAiFunctionErrorStats" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          prompt: S.optional(S.String),
+          cacheStats: S.optional(__S(2490, __c77, 26)),
+          numProcessedRows: S.optional(S.String),
+          costOptimizationStats: S.optional(__S(2491, __c77, 27)),
+          errorStats: S.optional(__S(2492, __c77, 28)),
+          functionName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenAiFunctionStats" });
+    case 30:
+      return S.Array(__S(2493, __c77, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          errorStats: S.optional(__S(2489, __c77, 25)),
+          functionStats: S.optional(__S(2494, __c77, 30)),
+        }),
+      ).annotate({ identifier: "GenAiStats" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          resourceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SparkLoggingInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sparkJobLocation: S.optional(S.String),
+          loggingInfo: S.optional(__S(2496, __c78, 0)),
+          sparkJobId: S.optional(S.String),
+          endpoints: S.optional(__S(1856, __c58, 0)),
+          gcsStagingBucket: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SparkStatistics" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          expectedTotalIterations: S.optional(S.String),
+          currentIteration: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BigQueryModelTraining" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          billingTier: S.optional(S.Number),
+          incrementalResultStats: S.optional(__S(2436, __c76, 4)),
+          totalSlotMs: S.optional(S.String),
+          mlStatistics: S.optional(__S(2437, __c76, 5)),
+          performanceInsights: S.optional(__S(2453, __c76, 21)),
+          biEngineStatistics: S.optional(__S(2454, __c76, 22)),
+          reservationUsage: S.optional(__S(2456, __c76, 24)),
+          exportDataStatistics: S.optional(__S(2457, __c76, 25)),
+          referencedTables: S.optional(__S(2368, __c74, 0)),
+          ddlTargetDataset: S.optional(__S(2016, __c63, 0)),
+          modelTrainingCurrentIteration: S.optional(S.Number),
+          ddlOperationPerformed: S.optional(S.String),
+          statementType: S.optional(S.String),
+          metadataCacheStatistics: S.optional(__S(2461, __c76, 29)),
+          totalBytesBilled: S.optional(S.String),
+          dclTargetTable: S.optional(__S(1888, __c59, 0)),
+          vectorSearchStatistics: S.optional(__S(2468, __c77, 4)),
+          dclTargetView: S.optional(__S(1888, __c59, 0)),
+          cacheHit: S.optional(S.Boolean),
+          searchStatistics: S.optional(__S(2471, __c77, 7)),
+          timeline: S.optional(__S(2433, __c76, 1)),
+          totalBytesProcessed: S.optional(S.String),
+          dclTargetDataset: S.optional(__S(2016, __c63, 0)),
+          vectorSearchIndexingStats: S.optional(__S(2472, __c77, 8)),
+          numDmlAffectedRows: S.optional(S.String),
+          queryPlan: S.optional(__S(2476, __c77, 12)),
+          dmlStats: S.optional(__S(2529, __c79, 1)),
+          loadQueryStatistics: S.optional(__S(2477, __c77, 13)),
+          totalBytesProcessedAccuracy: S.optional(S.String),
+          referencedPropertyGraphs: S.optional(__S(2479, __c77, 15)),
+          objectStorageStats: S.optional(__S(2481, __c77, 17)),
+          referencedRoutines: S.optional(__S(2482, __c77, 18)),
+          ddlTargetTable: S.optional(__S(1888, __c59, 0)),
+          queryInfo: S.optional(__S(2483, __c77, 19)),
+          modelTrainingExpectedTotalIteration: S.optional(S.String),
+          ddlDestinationTable: S.optional(__S(1888, __c59, 0)),
+          totalServicesSkuSlotMs: S.optional(S.String),
+          materializedViewStatistics: S.optional(__S(2486, __c77, 22)),
+          ddlTargetRowAccessPolicy: S.optional(__S(2304, __c72, 0)),
+          referencedLogicalViews: S.optional(__S(2368, __c74, 0)),
+          transferredBytes: S.optional(S.String),
+          totalPartitionsProcessed: S.optional(S.String),
+          searchIndexingStats: S.optional(__S(2472, __c77, 8)),
+          ddlTargetRoutine: S.optional(__S(1984, __c62, 0)),
+          externalServiceCosts: S.optional(__S(2488, __c77, 24)),
+          estimatedBytesProcessed: S.optional(S.String),
+          genAiStats: S.optional(__S(2495, __c77, 31)),
+          undeclaredQueryParameters: S.optional(__S(2539, __c79, 11)),
+          schema: S.optional(__S(2219, __c69, 11)),
+          sparkStatistics: S.optional(__S(2497, __c78, 1)),
+          modelTraining: S.optional(__S(2498, __c78, 2)),
+          ddlAffectedRowAccessPolicyCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JobStatistics2" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           rowLevelSecurityApplied: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RowLevelSecurityStatistics" });
-    case 27:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          edition: S.optional(S.String),
-          query: S.optional(__S(2513, __c78, 17)),
-          finalExecutionDurationMs: S.optional(S.String),
-          dataMaskingStatistics: S.optional(__S(2514, __c78, 18)),
+          dataMaskingApplied: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DataMaskingStatistics" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          remoteDestinationRegion: S.optional(S.String),
+          copiedLogicalBytes: S.optional(S.String),
+          copiedRows: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JobStatistics5" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          procedureId: S.optional(S.String),
+          text: S.optional(S.String),
+          startColumn: S.optional(S.Number),
+          endColumn: S.optional(S.Number),
+          endLine: S.optional(S.Number),
+          startLine: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ScriptStackFrame" });
+    case 8:
+      return S.Array(__S(2503, __c78, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          evaluationKind: S.optional(S.String),
+          stackFrames: S.optional(__S(2504, __c78, 8)),
+        }),
+      ).annotate({ identifier: "ScriptStatistics" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          badRecords: S.optional(S.String),
+          outputRows: S.optional(S.String),
+          timeline: S.optional(__S(2433, __c76, 1)),
+          inputFileBytes: S.optional(S.String),
+          outputBytes: S.optional(S.String),
+          inputFiles: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JobStatistics3" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          extract: S.optional(__S(2434, __c76, 2)),
+          globalQueryRemoteRegions: S.optional(__S(1376, __c43, 0)),
+          transactionInfo: S.optional(__S(2435, __c76, 3)),
+          sessionInfo: S.optional(__S(2528, __c79, 0)),
+          endTime: S.optional(S.String),
+          quotaDeferments: S.optional(__S(1376, __c43, 0)),
+          numChildJobs: S.optional(S.String),
+          query: S.optional(__S(2499, __c78, 3)),
           totalBytesProcessed: S.optional(S.String),
           startTime: S.optional(S.String),
-          creationTime: S.optional(S.String),
-          reservationGroupPath: S.optional(__S(1376, __c43, 0)),
-          copy: S.optional(__S(2515, __c78, 19)),
-          totalSlotMs: S.optional(S.String),
-          completionRatio: S.optional(S.Number),
-          extract: S.optional(__S(2516, __c78, 20)),
-          scriptStatistics: S.optional(__S(2519, __c78, 23)),
-          quotaDeferments: S.optional(__S(1376, __c43, 0)),
-          transactionInfo: S.optional(__S(2520, __c78, 24)),
-          endTime: S.optional(S.String),
-          load: S.optional(__S(2521, __c78, 25)),
-          globalQueryRemoteRegions: S.optional(__S(1376, __c43, 0)),
+          rowLevelSecurityStatistics: S.optional(__S(2500, __c78, 4)),
           parentJobId: S.optional(S.String),
-          parentGlobalQueryJob: S.optional(__S(2272, __c71, 0)),
-          rowLevelSecurityStatistics: S.optional(__S(2522, __c78, 26)),
-          reservationUsage: S.optional(__S(2508, __c78, 12)),
-          sessionInfo: S.optional(__S(2542, __c79, 14)),
-          numChildJobs: S.optional(S.String),
+          dataMaskingStatistics: S.optional(__S(2501, __c78, 5)),
+          copy: S.optional(__S(2502, __c78, 6)),
           reservation_id: S.optional(S.String),
+          reservationGroupPath: S.optional(__S(1376, __c43, 0)),
+          scriptStatistics: S.optional(__S(2505, __c78, 9)),
+          totalSlotMs: S.optional(S.String),
+          load: S.optional(__S(2506, __c78, 10)),
+          edition: S.optional(S.String),
+          parentGlobalQueryJob: S.optional(__S(2272, __c71, 0)),
+          creationTime: S.optional(S.String),
+          reservationUsage: S.optional(__S(2456, __c76, 24)),
+          finalExecutionDurationMs: S.optional(S.String),
+          completionRatio: S.optional(S.Number),
         }),
       ).annotate({ identifier: "JobStatistics" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          friendlyName: S.optional(S.String),
+          expirationTime: S.optional(S.String),
+          labels: S.optional(__S(1856, __c58, 0)),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DestinationTableProperties" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          autodetect: S.optional(S.Boolean),
+          clustering: S.optional(__S(2336, __c73, 0)),
+          timestampTargetPrecision: S.optional(__S(2080, __c65, 0)),
+          hivePartitioningOptions: S.optional(__S(2369, __c74, 1)),
+          nullMarkers: S.optional(__S(1376, __c43, 0)),
+          nullMarker: S.optional(S.String),
+          destinationTableProperties: S.optional(__S(2508, __c78, 12)),
+          fieldDelimiter: S.optional(S.String),
+          schemaUpdateOptions: S.optional(__S(1376, __c43, 0)),
+          createSession: S.optional(S.Boolean),
+          decimalTargetTypes: S.optional(__S(1952, __c61, 0)),
+          timestampFormat: S.optional(S.String),
+          sourceFormat: S.optional(S.String),
+          encoding: S.optional(S.String),
+          timePartitioning: S.optional(__S(2337, __c73, 1)),
+          createDisposition: S.optional(S.String),
+          timeFormat: S.optional(S.String),
+          copyFilesOnly: S.optional(S.Boolean),
+          maxBadRecords: S.optional(S.Number),
+          schemaInline: S.optional(S.String),
+          dateFormat: S.optional(S.String),
+          allowQuotedNewlines: S.optional(S.Boolean),
+          sourceColumnMatch: S.optional(S.String),
+          connectionProperties: S.optional(__S(2541, __c79, 13)),
+          schema: S.optional(__S(2219, __c69, 11)),
+          preserveAsciiControlCharacters: S.optional(S.Boolean),
+          projectionFields: S.optional(__S(1376, __c43, 0)),
+          ignoreUnknownValues: S.optional(S.Boolean),
+          allowJaggedRows: S.optional(S.Boolean),
+          destinationTable: S.optional(__S(1888, __c59, 0)),
+          rangePartitioning: S.optional(__S(2339, __c73, 3)),
+          quote: S.optional(S.String),
+          jsonExtension: S.optional(S.String),
+          parquetOptions: S.optional(__S(2370, __c74, 2)),
+          referenceFileSchemaUri: S.optional(S.String),
+          fileSetSpecType: S.optional(S.String),
+          sourceUris: S.optional(__S(1376, __c43, 0)),
+          datetimeFormat: S.optional(S.String),
+          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          useAvroLogicalTypes: S.optional(S.Boolean),
+          columnNameCharacterMap: S.optional(S.String),
+          writeDisposition: S.optional(S.String),
+          skipLeadingRows: S.optional(S.Number),
+          schemaInlineFormat: S.optional(S.String),
+          timeZone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JobConfigurationLoad" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          statementTimeoutMs: S.optional(S.String),
+          statementByteBudget: S.optional(S.String),
+          keyResultStatement: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScriptOptions" });
+    case 15:
+      return S.Record(S.String, __S(2383, __c74, 15));
+    case 16:
+      return S.Record(S.String, __S(2051, __c64, 3));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          types: S.optional(__S(2512, __c78, 16)),
+          values: S.optional(__S(2530, __c79, 2)),
+        }),
+      ).annotate({ identifier: "SystemVariables" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          rangePartitioning: S.optional(__S(2339, __c73, 3)),
+          scriptOptions: S.optional(__S(2510, __c78, 14)),
+          clustering: S.optional(__S(2336, __c73, 0)),
+          timePartitioning: S.optional(__S(2337, __c73, 1)),
+          parameterMode: S.optional(S.String),
+          query: S.optional(S.String),
+          continuous: S.optional(S.Boolean),
+          allowLargeResults: S.optional(S.Boolean),
+          flattenResults: S.optional(S.Boolean),
+          useQueryCache: S.optional(S.Boolean),
+          writeIncrementalResults: S.optional(S.Boolean),
+          createSession: S.optional(S.Boolean),
+          connectionProperties: S.optional(__S(2541, __c79, 13)),
+          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          defaultDataset: S.optional(__S(2016, __c63, 0)),
+          useLegacySql: S.optional(S.Boolean),
+          writeDisposition: S.optional(S.String),
+          priority: S.optional(S.String),
+          preserveNulls: S.optional(S.Boolean),
+          userDefinedFunctionResources: S.optional(__S(2372, __c74, 4)),
+          secureContext: S.optional(__S(2542, __c79, 14)),
+          destinationTable: S.optional(__S(1888, __c59, 0)),
+          tableDefinitions: S.optional(__S(2511, __c78, 15)),
+          maximumBillingTier: S.optional(S.Number),
+          maximumBytesBilled: S.optional(S.String),
+          createDisposition: S.optional(S.String),
+          queryParameters: S.optional(__S(2539, __c79, 11)),
+          systemVariables: S.optional(__S(2513, __c78, 17)),
+          schemaUpdateOptions: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "JobConfigurationQuery" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          operationType: S.optional(S.String),
+          destinationEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
+          writeDisposition: S.optional(S.String),
+          sourceTables: S.optional(__S(2368, __c74, 0)),
+          createDisposition: S.optional(S.String),
+          destinationTable: S.optional(__S(1888, __c59, 0)),
+          sourceTable: S.optional(__S(1888, __c59, 0)),
+          destinationExpirationTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JobConfigurationTableCopy" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          trialId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModelExtractOptions" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          destinationUri: S.optional(S.String),
+          fieldDelimiter: S.optional(S.String),
+          secureContext: S.optional(__S(2542, __c79, 14)),
+          compression: S.optional(S.String),
+          printHeader: S.optional(S.Boolean),
+          destinationUris: S.optional(__S(1376, __c43, 0)),
+          nativeGeographyExportEnabled: S.optional(S.Boolean),
+          sourceModel: S.optional(__S(2157, __c67, 13)),
+          sourceTable: S.optional(__S(1888, __c59, 0)),
+          useAvroLogicalTypes: S.optional(S.Boolean),
+          destinationFormat: S.optional(S.String),
+          modelExtractOptions: S.optional(__S(2516, __c78, 20)),
+        }),
+      ).annotate({ identifier: "JobConfigurationExtract" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          dryRun: S.optional(S.Boolean),
+          labels: S.optional(__S(1856, __c58, 0)),
+          load: S.optional(__S(2509, __c78, 13)),
+          query: S.optional(__S(2514, __c78, 18)),
+          reservation: S.optional(S.String),
+          jobType: S.optional(S.String),
+          jobTimeoutMs: S.optional(S.String),
+          copy: S.optional(__S(2515, __c78, 19)),
+          maxSlots: S.optional(S.Number),
+          extract: S.optional(__S(2517, __c78, 21)),
+        }),
+      ).annotate({ identifier: "JobConfiguration" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(2240, __c70, 0)),
+          state: S.optional(S.String),
+          errorResult: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "JobStatus" });
   }
 }
 function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          sessionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SessionInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secureParameterEntries: S.optional(__S(2528, __c79, 0)),
+          deletedRowCount: S.optional(S.String),
+          dmlMode: S.optional(S.String),
+          fineGrainedDmlUnusedReason: S.optional(S.String),
+          insertedRowCount: S.optional(S.String),
+          updatedRowCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecureContext" });
+      ).annotate({ identifier: "DmlStatistics" });
     case 2:
+      return S.Record(S.String, S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.suspend(() => __S(2533, __c79, 5))),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryParameterTypeStructTypesItem" });
+    case 4:
+      return S.Array(__S(2531, __c79, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          timestampPrecision: S.optional(S.String),
+          structTypes: S.optional(__S(2532, __c79, 4)),
+          arrayType: S.optional(__S(2533, __c79, 5)),
+          rangeElementType: S.optional(__S(2533, __c79, 5)),
+        }),
+      ).annotate({ identifier: "QueryParameterType" });
+    case 6:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2537, __c79, 9)));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.optional(S.suspend(() => __S(2537, __c79, 9))),
+          end: S.optional(S.suspend(() => __S(2537, __c79, 9))),
+        }),
+      ).annotate({ identifier: "RangeValue" });
+    case 8:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(2537, __c79, 9)),
+      );
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          arrayValues: S.optional(__S(2534, __c79, 6)),
+          rangeValue: S.optional(__S(2535, __c79, 7)),
+          value: S.optional(S.String),
+          structValues: S.optional(__S(2536, __c79, 8)),
+        }),
+      ).annotate({ identifier: "QueryParameterValue" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          parameterType: S.optional(__S(2533, __c79, 5)),
+          parameterValue: S.optional(__S(2537, __c79, 9)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryParameter" });
+    case 11:
+      return S.Array(__S(2538, __c79, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionProperty" });
-    case 3:
-      return S.Array(__S(2530, __c79, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.suspend(() => __S(2534, __c79, 6))),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryParameterTypeStructTypesItem" });
-    case 5:
-      return S.Array(__S(2532, __c79, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          timestampPrecision: S.optional(S.String),
-          structTypes: S.optional(__S(2533, __c79, 5)),
-          type: S.optional(S.String),
-          arrayType: S.optional(__S(2534, __c79, 6)),
-          rangeElementType: S.optional(__S(2534, __c79, 6)),
-        }),
-      ).annotate({ identifier: "QueryParameterType" });
-    case 7:
-      return S.Record(
-        S.String,
-        /*@__PURE__*/ S.suspend(() => __S(2538, __c79, 10)),
-      );
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          end: S.optional(S.suspend(() => __S(2538, __c79, 10))),
-          start: S.optional(S.suspend(() => __S(2538, __c79, 10))),
-        }),
-      ).annotate({ identifier: "RangeValue" });
-    case 9:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2538, __c79, 10)));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          structValues: S.optional(__S(2535, __c79, 7)),
-          rangeValue: S.optional(__S(2536, __c79, 8)),
-          arrayValues: S.optional(__S(2537, __c79, 9)),
-        }),
-      ).annotate({ identifier: "QueryParameterValue" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          parameterType: S.optional(__S(2534, __c79, 6)),
-          parameterValue: S.optional(__S(2538, __c79, 10)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryParameter" });
-    case 12:
-      return S.Array(__S(2539, __c79, 11));
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          dmlMode: S.optional(S.String),
-          deletedRowCount: S.optional(S.String),
-          insertedRowCount: S.optional(S.String),
-          fineGrainedDmlUnusedReason: S.optional(S.String),
-          updatedRowCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DmlStatistics" });
+      return S.Array(__S(2540, __c79, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.optional(S.String),
+          secureParameterEntries: S.optional(__S(2530, __c79, 2)),
         }),
-      ).annotate({ identifier: "SessionInfo" });
+      ).annotate({ identifier: "SecureContext" });
   }
 }
 function __c80(j: number): any {
@@ -9555,10 +9489,10 @@ function __c81(j: number): any {
           __S(799, __c24, 31),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
             tableId: S.String.pipe(T.Label()),
-            autodetect_schema: S.optional(S.Boolean.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
+            autodetect_schema: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9576,8 +9510,8 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          datasetId: S.String.pipe(T.Label()),
           deleteContents: S.optional(S.Boolean.pipe(T.Query())),
+          datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9595,9 +9529,9 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
+          jobId: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9615,8 +9549,8 @@ function __c84(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
-          datasetId: S.String.pipe(T.Label()),
           modelId: S.String.pipe(T.Label()),
+          datasetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9633,8 +9567,8 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          datasetId: S.String.pipe(T.Label()),
           routineId: S.String.pipe(T.Label()),
+          datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
