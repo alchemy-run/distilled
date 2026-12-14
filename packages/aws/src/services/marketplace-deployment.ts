@@ -214,10 +214,10 @@ export interface ListTagsForResourceResponse {
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type DeploymentParameterName = string;
-export type SecretString = string | redacted.Redacted<string>;
+export type SecretString = redacted.Redacted<string>;
 export interface DeploymentParameterInput {
   name: string;
-  secretString: string | redacted.Redacted<string>;
+  secretString: redacted.Redacted<string>;
 }
 export type TagKey = string;
 export type TagValue = string;

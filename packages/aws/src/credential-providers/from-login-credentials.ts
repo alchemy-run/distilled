@@ -141,8 +141,8 @@ const saveToken = (loginSession: string, token: LoginToken) => {
 
 const toCredentials = (token: LoginAccessToken): AwsCredentialIdentity => ({
   accessKeyId: token.accessKeyId,
-  secretAccessKey: token.secretAccessKey,
-  sessionToken: token.sessionToken,
+  secretAccessKey: Redacted.make(token.secretAccessKey),
+  ...(token.sessionToken && { sessionToken: Redacted.make(token.sessionToken) }),
   expiration: new Date(token.expiresAt),
   ...(token.accountId && { accountId: token.accountId }),
 });
@@ -298,12 +298,17 @@ const refresh = (
       tokenInput: {
         clientId: token.clientId,
         grantType: "refresh_token",
-        refreshToken: token.refreshToken,
+        refreshToken: Redacted.make(token.refreshToken),
       },
     }).pipe(
       Effect.provideService(
         Credentials,
-        Effect.succeed(fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, region)),
+        Effect.succeed(
+          fromAwsCredentialIdentity(
+            { accessKeyId: "", secretAccessKey: Redacted.make("") },
+            region,
+          ),
+        ),
       ),
       withDpop(proof),
       withHttpClient,

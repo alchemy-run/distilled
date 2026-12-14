@@ -237,11 +237,11 @@ export interface AssociateSoftwareToImageBuilderRequest {
   SoftwareNames?: string[] | undefined;
 }
 export interface AssociateSoftwareToImageBuilderResult {}
-export type Username = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
 export type AuthenticationType = "API" | "SAML" | "USERPOOL" | "AWS_AD" | (string & {});
 export interface UserStackAssociation {
   StackName?: string | undefined;
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   AuthenticationType?: AuthenticationType | undefined;
   SendEmailNotification?: boolean | undefined;
 }
@@ -467,9 +467,9 @@ export interface CreateAppBlockBuilderStreamingURLRequest {
   AppBlockBuilderName?: string | undefined;
   Validity?: number | undefined;
 }
-export type StreamingUrl = string | redacted.Redacted<string>;
+export type StreamingUrl = redacted.Redacted<string>;
 export interface CreateAppBlockBuilderStreamingURLResult {
-  StreamingURL?: string | redacted.Redacted<string> | undefined;
+  StreamingURL?: redacted.Redacted<string> | undefined;
   Expires?: Date | undefined;
 }
 export type PlatformType =
@@ -522,11 +522,11 @@ export interface CreateApplicationResult {
 export type DirectoryName = string;
 export type OrganizationalUnitDistinguishedName = string;
 export type OrganizationalUnitDistinguishedNamesList = string[];
-export type AccountName = string | redacted.Redacted<string>;
-export type AccountPassword = string | redacted.Redacted<string>;
+export type AccountName = redacted.Redacted<string>;
+export type AccountPassword = redacted.Redacted<string>;
 export interface ServiceAccountCredentials {
-  AccountName?: string | redacted.Redacted<string> | undefined;
-  AccountPassword?: string | redacted.Redacted<string> | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
+  AccountPassword?: redacted.Redacted<string> | undefined;
 }
 export type CertificateBasedAuthStatus =
   | "DISABLED"
@@ -842,7 +842,7 @@ export interface CreateImageBuilderStreamingURLRequest {
   Validity?: number | undefined;
 }
 export interface CreateImageBuilderStreamingURLResult {
-  StreamingURL?: string | redacted.Redacted<string> | undefined;
+  StreamingURL?: redacted.Redacted<string> | undefined;
   Expires?: Date | undefined;
 }
 export type WorkspaceImageId = string;
@@ -855,16 +855,16 @@ export interface RuntimeValidationConfig {
 export type AgentSoftwareVersion = "CURRENT_LATEST" | "ALWAYS_LATEST" | (string & {});
 export type AppName = string;
 export type AppDisplayName = string;
-export type FilePath = string | redacted.Redacted<string>;
-export type LaunchParameters = string | redacted.Redacted<string>;
+export type FilePath = redacted.Redacted<string>;
+export type LaunchParameters = redacted.Redacted<string>;
 export interface ApplicationConfig {
   Name?: string | undefined;
   DisplayName?: string | undefined;
-  AbsoluteAppPath?: string | redacted.Redacted<string> | undefined;
-  AbsoluteIconPath?: string | redacted.Redacted<string> | undefined;
-  AbsoluteManifestPath?: string | redacted.Redacted<string> | undefined;
-  WorkingDirectory?: string | redacted.Redacted<string> | undefined;
-  LaunchParameters?: string | redacted.Redacted<string> | undefined;
+  AbsoluteAppPath?: redacted.Redacted<string> | undefined;
+  AbsoluteIconPath?: redacted.Redacted<string> | undefined;
+  AbsoluteManifestPath?: redacted.Redacted<string> | undefined;
+  WorkingDirectory?: redacted.Redacted<string> | undefined;
+  LaunchParameters?: redacted.Redacted<string> | undefined;
 }
 export type AppCatalogConfig = ApplicationConfig[];
 export interface CreateImportedImageRequest {
@@ -1098,7 +1098,7 @@ export interface CreateStreamingURLRequest {
   SessionContext?: string | undefined;
 }
 export interface CreateStreamingURLResult {
-  StreamingURL?: string | redacted.Redacted<string> | undefined;
+  StreamingURL?: redacted.Redacted<string> | undefined;
   Expires?: Date | undefined;
 }
 export type ThemeFooterLinkDisplayName = string;
@@ -1156,12 +1156,12 @@ export interface CreateUsageReportSubscriptionResult {
   Schedule?: UsageReportSchedule | undefined;
 }
 export type MessageAction = "SUPPRESS" | "RESEND" | (string & {});
-export type UserAttributeValue = string | redacted.Redacted<string>;
+export type UserAttributeValue = redacted.Redacted<string>;
 export interface CreateUserRequest {
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   MessageAction?: MessageAction | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   AuthenticationType?: AuthenticationType | undefined;
 }
 export interface CreateUserResult {}
@@ -1234,7 +1234,7 @@ export interface DeleteThemeForStackResult {}
 export interface DeleteUsageReportSubscriptionRequest {}
 export interface DeleteUsageReportSubscriptionResult {}
 export interface DeleteUserRequest {
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   AuthenticationType?: AuthenticationType | undefined;
 }
 export interface DeleteUserResult {}
@@ -1595,11 +1595,11 @@ export interface DescribeUsersRequest {
 }
 export interface User {
   Arn?: string | undefined;
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
   Status?: string | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   CreatedTime?: Date | undefined;
   AuthenticationType?: AuthenticationType | undefined;
 }
@@ -1610,7 +1610,7 @@ export interface DescribeUsersResult {
 }
 export interface DescribeUserStackAssociationsRequest {
   StackName?: string | undefined;
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   AuthenticationType?: AuthenticationType | undefined;
   MaxResults?: number | undefined;
   NextToken?: string | undefined;
@@ -1626,7 +1626,7 @@ export interface DescribeUserStackAssociationsResult {
   NextToken?: string | undefined;
 }
 export interface DisableUserRequest {
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   AuthenticationType?: AuthenticationType | undefined;
 }
 export interface DisableUserResult {}
@@ -1661,7 +1661,7 @@ export interface DrainSessionInstanceRequest {
 }
 export interface DrainSessionInstanceResult {}
 export interface EnableUserRequest {
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   AuthenticationType?: AuthenticationType | undefined;
 }
 export interface EnableUserResult {}

@@ -219,10 +219,10 @@ export interface CreateCodeScanOutput {
 }
 export type CollectorType = "AWS_COLLECTOR" | (string & {});
 export type KubernetesClusterRoleArn = string;
-export type KubernetesClusterExternalId = string | redacted.Redacted<string>;
+export type KubernetesClusterExternalId = redacted.Redacted<string>;
 export interface KubernetesClusterRoleConfiguration {
   roleArn: string;
-  externalId?: string | redacted.Redacted<string> | undefined;
+  externalId?: redacted.Redacted<string> | undefined;
 }
 export type CollectorClientToken = string;
 export interface CreateCollectorInput {
@@ -298,13 +298,13 @@ export interface CreateEnvironmentOutput {
 }
 export type IntegrationClientToken = string;
 export type IntegrationName = string;
-export type AuthorizationCode = string | redacted.Redacted<string>;
-export type OAuthState = string | redacted.Redacted<string>;
-export type RedirectUrl = string | redacted.Redacted<string>;
+export type AuthorizationCode = redacted.Redacted<string>;
+export type OAuthState = redacted.Redacted<string>;
+export type RedirectUrl = redacted.Redacted<string>;
 export interface GitHubAuthorizationConfiguration {
-  authorizationCode: string | redacted.Redacted<string>;
-  state: string | redacted.Redacted<string>;
-  redirectUrl?: string | redacted.Redacted<string> | undefined;
+  authorizationCode: redacted.Redacted<string>;
+  state: redacted.Redacted<string>;
+  redirectUrl?: redacted.Redacted<string> | undefined;
 }
 export type GitHubOrganizationName = string;
 export interface GitHubConfiguration {
@@ -314,20 +314,20 @@ export interface GitHubConfiguration {
 export type GitLabInstanceUrl = string;
 export type GitLabTargetType = "GROUP" | "PROJECT" | (string & {});
 export type GitLabTargetPath = string;
-export type GitLabAccessToken = string | redacted.Redacted<string>;
+export type GitLabAccessToken = redacted.Redacted<string>;
 export interface GitLabConfiguration {
   instanceUrl: string;
   targetType: GitLabTargetType;
   targetPath: string;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type IntegrationS3BucketName = string;
 export type IntegrationS3RoleArn = string;
-export type IntegrationS3ExternalId = string | redacted.Redacted<string>;
+export type IntegrationS3ExternalId = redacted.Redacted<string>;
 export interface S3Configuration {
   bucket: string;
   roleArn: string;
-  externalId: string | redacted.Redacted<string>;
+  externalId: redacted.Redacted<string>;
 }
 export type ProviderConfiguration =
   | { github: GitHubConfiguration; gitlab?: undefined; s3?: undefined }
@@ -1378,11 +1378,11 @@ export type ResourcePolicyTargetArn = string;
 export interface GetResourcePolicyInput {
   arn: string;
 }
-export type ResourcePolicyDocument = string | redacted.Redacted<string>;
+export type ResourcePolicyDocument = redacted.Redacted<string>;
 export type ResourcePolicyRevisionId = string;
 export interface GetResourcePolicyOutput {
   arn: string;
-  policy: string | redacted.Redacted<string>;
+  policy: redacted.Redacted<string>;
   revisionId: string;
 }
 export type ManagedPolicyId = string;
@@ -1737,15 +1737,15 @@ export interface ListTagsForResourceInput {
 export interface ListTagsForResourceOutput {
   tags?: { [key: string]: string | undefined } | undefined;
 }
-export type ResourcePolicyInputDocument = string | redacted.Redacted<string>;
+export type ResourcePolicyInputDocument = redacted.Redacted<string>;
 export interface PutResourcePolicyInput {
   arn: string;
-  policy?: string | redacted.Redacted<string> | undefined;
+  policy?: redacted.Redacted<string> | undefined;
   expectedRevisionId?: string | undefined;
 }
 export interface PutResourcePolicyOutput {
   arn: string;
-  policy: string | redacted.Redacted<string>;
+  policy: redacted.Redacted<string>;
   revisionId: string;
 }
 export type IntegrationAuthorizationProviderType = "GITHUB" | (string & {});
@@ -1756,7 +1756,7 @@ export interface StartIntegrationAuthorizationInput {
 export type OAuthCodeChallenge = string;
 export type OAuthCodeChallengeMethod = "S256" | (string & {});
 export interface StartIntegrationAuthorizationOutput {
-  state: string | redacted.Redacted<string>;
+  state: redacted.Redacted<string>;
   codeChallenge: string;
   codeChallengeMethod: OAuthCodeChallengeMethod;
   expiresAt: Date;
@@ -1816,7 +1816,7 @@ export interface UpdateEnvironmentOutput {
 }
 export interface UpdateS3Configuration {
   roleArn: string;
-  externalId?: string | redacted.Redacted<string> | undefined;
+  externalId?: redacted.Redacted<string> | undefined;
 }
 export type UpdateProviderConfiguration = { s3: UpdateS3Configuration };
 export interface UpdateIntegrationInput {

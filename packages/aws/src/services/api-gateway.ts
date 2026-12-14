@@ -163,7 +163,7 @@ export interface CreateApiKeyRequest {
   description?: string | undefined;
   enabled?: boolean | undefined;
   generateDistinctId?: boolean | undefined;
-  value?: string | redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
   stageKeys?: StageKey[] | undefined;
   customerId?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -171,7 +171,7 @@ export interface CreateApiKeyRequest {
 export type ListOfString = string[];
 export interface ApiKey {
   id?: string | undefined;
-  value?: string | redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
   name?: string | undefined;
   customerId?: string | undefined;
   description?: string | undefined;

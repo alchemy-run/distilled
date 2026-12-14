@@ -5300,12 +5300,12 @@ export interface CreateModelBiasJobDefinitionResponse {
 export interface ModelCardSecurityConfig {
   KmsKeyId?: string | undefined;
 }
-export type ModelCardContent = string | redacted.Redacted<string>;
+export type ModelCardContent = redacted.Redacted<string>;
 export type ModelCardStatus = "Draft" | "PendingReview" | "Approved" | "Archived" | (string & {});
 export interface CreateModelCardRequest {
   ModelCardName?: string | undefined;
   SecurityConfig?: ModelCardSecurityConfig | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -5449,7 +5449,7 @@ export interface ModelPackageSecurityConfig {
   KmsKeyId?: string | undefined;
 }
 export interface ModelPackageModelCard {
-  ModelCardContent?: string | redacted.Redacted<string> | undefined;
+  ModelCardContent?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
 }
 export type StageDescription = string;
@@ -6736,7 +6736,7 @@ export interface CognitoConfig {
   UserPool?: string | undefined;
   ClientId?: string | undefined;
 }
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
 export type OidcEndpoint = string;
 export type Scope = string;
 export type AuthenticationRequestExtraParamsKey = string;
@@ -6744,7 +6744,7 @@ export type AuthenticationRequestExtraParamsValue = string;
 export type AuthenticationRequestExtraParams = { [key: string]: string | undefined };
 export interface OidcConfig {
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Issuer?: string | undefined;
   AuthorizationEndpoint?: string | undefined;
   TokenEndpoint?: string | undefined;
@@ -10698,7 +10698,7 @@ export interface DescribeModelCardResponse {
   ModelCardArn: string;
   ModelCardName: string;
   ModelCardVersion: number;
-  Content: string | redacted.Redacted<string>;
+  Content: redacted.Redacted<string>;
   ModelCardStatus: ModelCardStatus;
   SecurityConfig?: ModelCardSecurityConfig | undefined;
   CreationTime: Date;
@@ -16477,7 +16477,7 @@ export interface ModelCard {
   ModelCardArn?: string | undefined;
   ModelCardName?: string | undefined;
   ModelCardVersion?: number | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
   SecurityConfig?: ModelCardSecurityConfig | undefined;
   CreationTime?: Date | undefined;
@@ -18133,7 +18133,7 @@ export interface UpdateMlflowTrackingServerResponse {
 }
 export interface UpdateModelCardRequest {
   ModelCardName?: string | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
 }
 export interface UpdateModelCardResponse {

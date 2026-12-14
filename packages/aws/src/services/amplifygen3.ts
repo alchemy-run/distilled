@@ -412,12 +412,12 @@ export type ResourceConfiguration =
   | { S3?: undefined; Dsql?: undefined; Bedrock: BedrockConfiguration; Custom?: undefined }
   | { S3?: undefined; Dsql?: undefined; Bedrock?: undefined; Custom: CustomConfiguration };
 export type EnvironmentVariableKey = string;
-export type EnvironmentVariableValue = string | redacted.Redacted<string>;
+export type EnvironmentVariableValue = redacted.Redacted<string>;
 export type EnvironmentVariableType = "PLAINTEXT" | "SENSITIVE" | (string & {});
 export interface IntegrationEnvironmentVariableInput {
   Key: string;
   KeyOverride?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Type?: EnvironmentVariableType | undefined;
 }
 export type IntegrationEnvironmentVariableInputList = IntegrationEnvironmentVariableInput[];
@@ -473,10 +473,10 @@ export interface ZipUploadRequest {
 export interface CreateSourceUploadRequest {
   ZipUpload: ZipUploadRequest;
 }
-export type PresignedUrl = string | redacted.Redacted<string>;
+export type PresignedUrl = redacted.Redacted<string>;
 export interface ZipUpload {
   Digest: string;
-  UploadUrl: string | redacted.Redacted<string>;
+  UploadUrl: redacted.Redacted<string>;
   UrlExpiresAt: Date;
 }
 export interface CreateSourceUploadResponse {
@@ -661,10 +661,10 @@ export interface GetApiKeyRequest {
   BranchArn: string;
   ApiKeyId: string;
 }
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export type ApiKeyStatus = "ACTIVE" | "INACTIVE" | (string & {});
 export interface GetApiKeyResponse {
-  ApiKey: string | redacted.Redacted<string>;
+  ApiKey: redacted.Redacted<string>;
   ApiKeyId: string;
   CreatedAt: Date;
   Status: ApiKeyStatus;
@@ -832,7 +832,7 @@ export type EnvironmentVariableSourceIntegrationArn = string;
 export type EnvironmentVariableScope = "BUILD" | "RUNTIME" | "ALL" | "BACKEND" | (string & {});
 export interface EnvironmentVariableOutput {
   Key: string;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Type: EnvironmentVariableType;
   Comment?: string | undefined;
   SourceIntegrationArn?: string | undefined;
@@ -1182,7 +1182,7 @@ export interface GetIntegrationConfigurationRequest {
 export interface IntegrationEnvironmentVariable {
   Key: string;
   KeyOverride?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Type?: EnvironmentVariableType | undefined;
 }
 export type IntegrationEnvironmentVariableList = IntegrationEnvironmentVariable[];
@@ -1617,7 +1617,7 @@ export interface ListTagsForResourceResponse {
 }
 export interface EnvironmentVariableInput {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
   Type: EnvironmentVariableType;
   Comment?: string | undefined;
   Scope?: EnvironmentVariableScope | undefined;
@@ -1629,11 +1629,11 @@ export interface PutEnvironmentVariablesRequest {
   EnvironmentVariables: EnvironmentVariableInput[];
 }
 export interface PutEnvironmentVariablesResponse {}
-export type OidcClientSecret = string | redacted.Redacted<string>;
+export type OidcClientSecret = redacted.Redacted<string>;
 export interface OidcConfig {
   IssuerUrl: string;
   ClientId: string;
-  ClientSecret: string | redacted.Redacted<string>;
+  ClientSecret: redacted.Redacted<string>;
   TokenType?: AccessControlTokenType | undefined;
   TokenValidations?: string[] | undefined;
   AuthorizationEndpoint?: string | undefined;
@@ -1688,7 +1688,7 @@ export interface RevokeApiKeyResponse {
 }
 export interface RotateIdentityProviderSecretRequest {
   AppName: string;
-  ClientSecret: string | redacted.Redacted<string>;
+  ClientSecret: redacted.Redacted<string>;
 }
 export interface RotateIdentityProviderSecretResponse {}
 export interface StartAuthorizationFlowRequest {

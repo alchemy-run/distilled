@@ -161,10 +161,10 @@ export class UnsupportedTLD
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type DomainName = string;
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface AcceptDomainTransferFromAnotherAwsAccountRequest {
   DomainName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export type OperationId = string;
 export interface AcceptDomainTransferFromAnotherAwsAccountResponse {
@@ -218,10 +218,10 @@ export interface CheckDomainAvailabilityResponse {
   Availability?: DomainAvailability | undefined;
   Price?: PriceWithCurrency | undefined;
 }
-export type DomainAuthCode = string | redacted.Redacted<string>;
+export type DomainAuthCode = redacted.Redacted<string>;
 export interface CheckDomainTransferabilityRequest {
   DomainName: string;
-  AuthCode?: string | redacted.Redacted<string> | undefined;
+  AuthCode?: redacted.Redacted<string> | undefined;
 }
 export type Transferable =
   | "TRANSFERABLE"
@@ -300,7 +300,7 @@ export interface Nameserver {
   GlueIps?: string[] | undefined;
 }
 export type NameserverList = Nameserver[];
-export type ContactName = string | redacted.Redacted<string>;
+export type ContactName = redacted.Redacted<string>;
 export type ContactType =
   | "PERSON"
   | "COMPANY"
@@ -308,9 +308,9 @@ export type ContactType =
   | "PUBLIC_BODY"
   | "RESELLER"
   | (string & {});
-export type AddressLine = string | redacted.Redacted<string>;
-export type City = string | redacted.Redacted<string>;
-export type State = string | redacted.Redacted<string>;
+export type AddressLine = redacted.Redacted<string>;
+export type City = redacted.Redacted<string>;
+export type State = redacted.Redacted<string>;
 export type CountryCode =
   | "AC"
   | "AD"
@@ -564,9 +564,9 @@ export type CountryCode =
   | "ZM"
   | "ZW"
   | (string & {});
-export type ZipCode = string | redacted.Redacted<string>;
-export type ContactNumber = string | redacted.Redacted<string>;
-export type Email = string | redacted.Redacted<string>;
+export type ZipCode = redacted.Redacted<string>;
+export type ContactNumber = redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export type ExtraParamName =
   | "DUNS_NUMBER"
   | "BRAND_NUMBER"
@@ -603,26 +603,26 @@ export type ExtraParamName =
   | "AU_POLICY_REASON"
   | "AU_REGISTRANT_NAME"
   | (string & {});
-export type ExtraParamValue = string | redacted.Redacted<string>;
+export type ExtraParamValue = redacted.Redacted<string>;
 export interface ExtraParam {
   Name: ExtraParamName;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type ExtraParamList = ExtraParam[];
 export interface ContactDetail {
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   ContactType?: ContactType | undefined;
-  OrganizationName?: string | redacted.Redacted<string> | undefined;
-  AddressLine1?: string | redacted.Redacted<string> | undefined;
-  AddressLine2?: string | redacted.Redacted<string> | undefined;
-  City?: string | redacted.Redacted<string> | undefined;
-  State?: string | redacted.Redacted<string> | undefined;
+  OrganizationName?: redacted.Redacted<string> | undefined;
+  AddressLine1?: redacted.Redacted<string> | undefined;
+  AddressLine2?: redacted.Redacted<string> | undefined;
+  City?: redacted.Redacted<string> | undefined;
+  State?: redacted.Redacted<string> | undefined;
   CountryCode?: CountryCode | undefined;
-  ZipCode?: string | redacted.Redacted<string> | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
-  Fax?: string | redacted.Redacted<string> | undefined;
+  ZipCode?: redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  Fax?: redacted.Redacted<string> | undefined;
   ExtraParams?: ExtraParam[] | undefined;
 }
 export type RegistrarName = string;
@@ -656,8 +656,8 @@ export interface GetDomainDetailResponse {
   RegistrarName?: string | undefined;
   WhoIsServer?: string | undefined;
   RegistrarUrl?: string | undefined;
-  AbuseContactEmail?: string | redacted.Redacted<string> | undefined;
-  AbuseContactPhone?: string | redacted.Redacted<string> | undefined;
+  AbuseContactEmail?: redacted.Redacted<string> | undefined;
+  AbuseContactPhone?: redacted.Redacted<string> | undefined;
   RegistryDomainId?: string | undefined;
   CreationDate?: Date | undefined;
   UpdatedDate?: Date | undefined;
@@ -886,7 +886,7 @@ export interface ResendContactReachabilityEmailRequest {
 }
 export interface ResendContactReachabilityEmailResponse {
   domainName?: string | undefined;
-  emailAddress?: string | redacted.Redacted<string> | undefined;
+  emailAddress?: redacted.Redacted<string> | undefined;
   isAlreadyVerified?: boolean | undefined;
 }
 export interface ResendOperationAuthorizationRequest {
@@ -904,14 +904,14 @@ export interface RetrieveDomainAuthCodeRequest {
   DomainName: string;
 }
 export interface RetrieveDomainAuthCodeResponse {
-  AuthCode?: string | redacted.Redacted<string> | undefined;
+  AuthCode?: redacted.Redacted<string> | undefined;
 }
 export interface TransferDomainRequest {
   DomainName: string;
   IdnLangCode?: string | undefined;
   DurationInYears?: number | undefined;
   Nameservers?: Nameserver[] | undefined;
-  AuthCode?: string | redacted.Redacted<string> | undefined;
+  AuthCode?: redacted.Redacted<string> | undefined;
   AutoRenew?: boolean | undefined;
   AdminContact: ContactDetail;
   RegistrantContact: ContactDetail;
@@ -933,7 +933,7 @@ export interface TransferDomainToAnotherAwsAccountRequest {
 }
 export interface TransferDomainToAnotherAwsAccountResponse {
   OperationId?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateDomainContactRequest {
   DomainName: string;
@@ -956,10 +956,10 @@ export interface UpdateDomainContactPrivacyRequest {
 export interface UpdateDomainContactPrivacyResponse {
   OperationId?: string | undefined;
 }
-export type FIAuthKey = string | redacted.Redacted<string>;
+export type FIAuthKey = redacted.Redacted<string>;
 export interface UpdateDomainNameserversRequest {
   DomainName: string;
-  FIAuthKey?: string | redacted.Redacted<string> | undefined;
+  FIAuthKey?: redacted.Redacted<string> | undefined;
   Nameservers: Nameserver[];
 }
 export interface UpdateDomainNameserversResponse {

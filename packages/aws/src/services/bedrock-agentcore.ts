@@ -213,14 +213,14 @@ export type UserId = string;
 export type PaymentAgentName = string;
 export type PaymentManagerArn = string;
 export type PaymentIntentId = string;
-export type PartnerCallbackResult = string | redacted.Redacted<string>;
+export type PartnerCallbackResult = redacted.Redacted<string>;
 export type ClientToken = string;
 export interface AuthorizePaymentIntentRequest {
   userId?: string | undefined;
   agentName?: string | undefined;
   paymentManagerArn: string;
   paymentIntentId: string;
-  partnerCallbackResult?: string | redacted.Redacted<string> | undefined;
+  partnerCallbackResult?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export type PaymentIntentVersion = number;
@@ -322,8 +322,8 @@ export type MemoryId = string;
 export type RequestIdentifier = string;
 export type Namespace = string;
 export type NamespacesList = string[];
-export type SensitiveString = string | redacted.Redacted<string>;
-export type MemoryContent = { text: string | redacted.Redacted<string> };
+export type SensitiveString = redacted.Redacted<string>;
+export type MemoryContent = { text: redacted.Redacted<string> };
 export type MemoryStrategyId = string;
 export type MetadataKey = string;
 export type StringValue = string;
@@ -443,10 +443,10 @@ export interface CapturePaymentIntentResponse {
   paymentIntent: PaymentIntent;
   capture: Capture;
 }
-export type UserTokenType = string | redacted.Redacted<string>;
+export type UserTokenType = redacted.Redacted<string>;
 export type UserIdType = string;
 export type UserIdentifier =
-  | { userToken: string | redacted.Redacted<string>; userId?: undefined }
+  | { userToken: redacted.Redacted<string>; userId?: undefined }
   | { userToken?: undefined; userId: string };
 export type RequestUri = string;
 export interface CompleteResourceTokenAuthRequest {
@@ -546,16 +546,16 @@ export interface CreateBuyerApprovalUrlRequest {
   parentOrigin: string;
   clientToken?: string | undefined;
 }
-export type BuyerApprovalUrl = string | redacted.Redacted<string>;
+export type BuyerApprovalUrl = redacted.Redacted<string>;
 export interface CreateBuyerApprovalUrlResponse {
   paymentIntentId: string;
   paymentIntentVersion: number;
-  buyerApprovalUrl: string | redacted.Redacted<string>;
+  buyerApprovalUrl: redacted.Redacted<string>;
   expiresAt: Date;
 }
 export type ActorId = string;
 export type SessionId = string;
-export type Content = { text: string | redacted.Redacted<string> };
+export type Content = { text: redacted.Redacted<string> };
 export type Role = "ASSISTANT" | "USER" | "TOOL" | "OTHER" | (string & {});
 export interface Conversational {
   content: Content;
@@ -613,13 +613,13 @@ export interface CreateEventOutput {
 }
 export type PaymentInstrumentType = "EMBEDDED_CRYPTO_WALLET" | (string & {});
 export type CryptoWalletNetwork = "ETHEREUM" | "SOLANA" | (string & {});
-export type Email = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export interface LinkedAccountEmail {
-  emailAddress: string | redacted.Redacted<string>;
+  emailAddress: redacted.Redacted<string>;
 }
-export type PhoneNumber = string | redacted.Redacted<string>;
+export type PhoneNumber = redacted.Redacted<string>;
 export interface LinkedAccountSms {
-  phoneNumber: string | redacted.Redacted<string>;
+  phoneNumber: redacted.Redacted<string>;
 }
 export type JwtKeyId = string;
 export interface LinkedAccountDeveloperJwt {
@@ -628,7 +628,7 @@ export interface LinkedAccountDeveloperJwt {
 }
 export interface OAuth2Authentication {
   sub: string;
-  emailAddress?: string | redacted.Redacted<string> | undefined;
+  emailAddress?: redacted.Redacted<string> | undefined;
   name?: string | undefined;
   username?: string | undefined;
 }
@@ -917,7 +917,7 @@ export interface EvaluateRequest {
 export type EvaluatorArn = string;
 export type EvaluatorName = string;
 export type EvaluationDimensionName = string;
-export type EvaluationExplanation = string | redacted.Redacted<string>;
+export type EvaluationExplanation = redacted.Redacted<string>;
 export interface TokenUsage {
   inputTokens?: number | undefined;
   outputTokens?: number | undefined;
@@ -932,7 +932,7 @@ export interface EvaluationResultContent {
   evaluatorId: string;
   evaluatorName: string;
   evaluationDimensionName?: string | undefined;
-  explanation?: string | redacted.Redacted<string> | undefined;
+  explanation?: redacted.Redacted<string> | undefined;
   context: Context;
   value?: number | undefined;
   label?: string | undefined;
@@ -1020,15 +1020,15 @@ export interface GetAgentInsightRequest {
   agentInsightId: string;
 }
 export type InsightType = "FAILURE" | (string & {});
-export type InsightName = string | redacted.Redacted<string>;
-export type InsightDescription = string | redacted.Redacted<string>;
+export type InsightName = redacted.Redacted<string>;
+export type InsightDescription = redacted.Redacted<string>;
 export type FindingTargetId = string;
 export type FindingTargetType = "SPAN_ID" | "TRACE_ID" | "SPAN_NAME" | (string & {});
-export type FindingDescription = string | redacted.Redacted<string>;
+export type FindingDescription = redacted.Redacted<string>;
 export interface SessionFinding {
   targetId?: string | undefined;
   targetType?: FindingTargetType | undefined;
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   category?: string | undefined;
   confidence?: number | undefined;
 }
@@ -1039,14 +1039,14 @@ export interface SampleSession {
   findings?: SessionFinding[] | undefined;
 }
 export type InsightSampleSessionList = SampleSession[];
-export type RootCauseName = string | redacted.Redacted<string>;
-export type RootCauseExplanation = string | redacted.Redacted<string>;
-export type SuggestedFix = string | redacted.Redacted<string>;
+export type RootCauseName = redacted.Redacted<string>;
+export type RootCauseExplanation = redacted.Redacted<string>;
+export type SuggestedFix = redacted.Redacted<string>;
 export interface InsightRootCause {
-  name: string | redacted.Redacted<string>;
-  explanation: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  explanation: redacted.Redacted<string>;
   affectedSessionCount?: number | undefined;
-  suggestedFix?: string | redacted.Redacted<string> | undefined;
+  suggestedFix?: redacted.Redacted<string> | undefined;
   sampleSessions?: SampleSession[] | undefined;
 }
 export type InsightRootCauseList = InsightRootCause[];
@@ -1058,8 +1058,8 @@ export type AgentInsightCustomerMetadataStatus =
 export type AgentInsightArchiveStatus = "ACTIVE" | "ARCHIVED" | (string & {});
 export interface GetAgentInsightResponse {
   type: InsightType;
-  name: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   createdAt: Date;
   affectedSessionCount?: number | undefined;
   sampleSessions?: SampleSession[] | undefined;
@@ -1150,8 +1150,8 @@ export interface EvaluationJobResults {
 }
 export interface InsightResult {
   type: InsightType;
-  name: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   createdAt: Date;
   affectedSessionCount?: number | undefined;
   sampleSessions?: SampleSession[] | undefined;
@@ -1801,7 +1801,7 @@ export type RecommendationType =
   | "SYSTEM_PROMPT_RECOMMENDATION"
   | "TOOL_DESCRIPTION_RECOMMENDATION"
   | (string & {});
-export type SystemPromptText = string | redacted.Redacted<string>;
+export type SystemPromptText = redacted.Redacted<string>;
 export type ConfigurationBundleVersionId = string;
 export interface SystemPromptConfigurationBundle {
   bundleArn: string;
@@ -1809,7 +1809,7 @@ export interface SystemPromptConfigurationBundle {
   systemPromptJsonPath: string;
 }
 export type SystemPromptConfig =
-  | { text: string | redacted.Redacted<string>; configurationBundle?: undefined }
+  | { text: redacted.Redacted<string>; configurationBundle?: undefined }
   | { text?: undefined; configurationBundle: SystemPromptConfigurationBundle };
 export type LogGroupArnList = string[];
 export type CloudWatchLogsFilterOperator =
@@ -1889,8 +1889,8 @@ export interface SystemPromptRecommendationConfig {
   evaluationConfig?: RecommendationEvaluationConfig | undefined;
 }
 export type RecommendationToolName = string;
-export type ToolDescriptionText = string | redacted.Redacted<string>;
-export type ToolDescriptionConfig = { text: string | redacted.Redacted<string> };
+export type ToolDescriptionText = redacted.Redacted<string>;
+export type ToolDescriptionConfig = { text: redacted.Redacted<string> };
 export interface ToolDescriptionInput {
   toolName: string;
   toolDescription: ToolDescriptionConfig;
@@ -1933,7 +1933,7 @@ export type RecommendationExplanation = string;
 export type RecommendationErrorCode = string;
 export type RecommendationErrorMessage = string;
 export interface SystemPromptRecommendationResult {
-  recommendedSystemPrompt?: string | redacted.Redacted<string> | undefined;
+  recommendedSystemPrompt?: redacted.Redacted<string> | undefined;
   configurationBundle?: RecommendationResultConfigurationBundle | undefined;
   explanation?: string | undefined;
   errorCode?: string | undefined;
@@ -1941,7 +1941,7 @@ export interface SystemPromptRecommendationResult {
 }
 export interface ToolDescriptionOutput {
   toolName: string;
-  recommendedToolDescription?: string | redacted.Redacted<string> | undefined;
+  recommendedToolDescription?: redacted.Redacted<string> | undefined;
   explanation?: string | undefined;
 }
 export type ToolDescriptionResultList = ToolDescriptionOutput[];
@@ -1973,15 +1973,15 @@ export interface GetRecommendationResponse {
   recommendationResult?: RecommendationResult | undefined;
   kmsKeyArn?: string | undefined;
 }
-export type WorkloadIdentityTokenType = string | redacted.Redacted<string>;
+export type WorkloadIdentityTokenType = redacted.Redacted<string>;
 export type CredentialProviderName = string;
 export interface GetResourceApiKeyRequest {
-  workloadIdentityToken: string | redacted.Redacted<string>;
+  workloadIdentityToken: redacted.Redacted<string>;
   resourceCredentialProviderName: string;
 }
-export type ApiKeyType = string | redacted.Redacted<string>;
+export type ApiKeyType = redacted.Redacted<string>;
 export interface GetResourceApiKeyResponse {
-  apiKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
 }
 export type ScopeType = string;
 export type ScopesListType = string[];
@@ -1992,34 +1992,32 @@ export type Oauth2FlowType =
   | (string & {});
 export type ResourceOauth2ReturnUrlType = string;
 export type CustomRequestKeyType = string;
-export type CustomRequestValueType = string | redacted.Redacted<string>;
-export type CustomRequestParametersType = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
-export type State = string | redacted.Redacted<string>;
+export type CustomRequestValueType = redacted.Redacted<string>;
+export type CustomRequestParametersType = { [key: string]: redacted.Redacted<string> | undefined };
+export type State = redacted.Redacted<string>;
 export type ResourceType = string;
 export type ResourcesListType = string[];
 export type AudienceType = string;
 export type AudiencesListType = string[];
 export interface GetResourceOauth2TokenRequest {
-  workloadIdentityToken: string | redacted.Redacted<string>;
+  workloadIdentityToken: redacted.Redacted<string>;
   resourceCredentialProviderName: string;
   scopes: string[];
   oauth2Flow: Oauth2FlowType;
   sessionUri?: string | undefined;
   resourceOauth2ReturnUrl?: string | undefined;
   forceAuthentication?: boolean | undefined;
-  customParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  customState?: string | redacted.Redacted<string> | undefined;
+  customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  customState?: redacted.Redacted<string> | undefined;
   resources?: string[] | undefined;
   audiences?: string[] | undefined;
 }
-export type AuthorizationUrlType = string | redacted.Redacted<string>;
-export type AccessTokenType = string | redacted.Redacted<string>;
+export type AuthorizationUrlType = redacted.Redacted<string>;
+export type AccessTokenType = redacted.Redacted<string>;
 export type SessionStatus = "IN_PROGRESS" | "FAILED" | (string & {});
 export interface GetResourceOauth2TokenResponse {
-  authorizationUrl?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  authorizationUrl?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   sessionUri?: string | undefined;
   sessionStatus?: SessionStatus | undefined;
 }
@@ -2036,11 +2034,11 @@ export interface CoinbaseCdpTokenRequestInput {
 }
 export type StripePrivyRequestHostType = string;
 export type StripePrivyRequestPathType = string;
-export type StripePrivyRequestBodyType = string | redacted.Redacted<string>;
+export type StripePrivyRequestBodyType = redacted.Redacted<string>;
 export interface StripePrivyTokenRequestInput {
   requestHost?: string | undefined;
   requestPath: string;
-  requestBody: string | redacted.Redacted<string>;
+  requestBody: redacted.Redacted<string>;
   includeAuthorizationSignature?: boolean | undefined;
 }
 export interface StripeTokenRequestInput {}
@@ -2071,35 +2069,35 @@ export type PaymentTokenRequestInput =
       payPalTokenRequest: PayPalTokenRequestInput;
     };
 export interface GetResourcePaymentTokenRequest {
-  workloadIdentityToken: string | redacted.Redacted<string>;
+  workloadIdentityToken: redacted.Redacted<string>;
   resourceCredentialProviderName: string;
   paymentTokenRequest: PaymentTokenRequestInput;
 }
-export type CoinbaseCdpPaymentJwtTokenType = string | redacted.Redacted<string>;
+export type CoinbaseCdpPaymentJwtTokenType = redacted.Redacted<string>;
 export interface CoinbaseCdpTokenResponseOutput {
-  bearerToken: string | redacted.Redacted<string>;
-  walletAuthToken?: string | redacted.Redacted<string> | undefined;
+  bearerToken: redacted.Redacted<string>;
+  walletAuthToken?: redacted.Redacted<string> | undefined;
 }
-export type StripePrivyAuthorizationSignatureType = string | redacted.Redacted<string>;
+export type StripePrivyAuthorizationSignatureType = redacted.Redacted<string>;
 export type StripePrivyAppIdType = string;
-export type StripePrivyBasicAuthTokenType = string | redacted.Redacted<string>;
+export type StripePrivyBasicAuthTokenType = redacted.Redacted<string>;
 export interface StripePrivyTokenResponseOutput {
-  authorizationSignature?: string | redacted.Redacted<string> | undefined;
+  authorizationSignature?: redacted.Redacted<string> | undefined;
   requestExpiry?: number | undefined;
   appId: string;
-  basicAuthToken: string | redacted.Redacted<string>;
+  basicAuthToken: redacted.Redacted<string>;
 }
-export type StripeBearerTokenType = string | redacted.Redacted<string>;
+export type StripeBearerTokenType = redacted.Redacted<string>;
 export type StripePublishableKeyType = string;
 export interface StripeTokenResponseOutput {
-  bearerToken: string | redacted.Redacted<string>;
+  bearerToken: redacted.Redacted<string>;
   publishableKey?: string | undefined;
 }
-export type PayPalBearerTokenType = string | redacted.Redacted<string>;
+export type PayPalBearerTokenType = redacted.Redacted<string>;
 export type PayPalScopeType = string;
 export type PayPalEnvironmentType = "LIVE" | "SANDBOX" | (string & {});
 export interface PayPalTokenResponseOutput {
-  bearerToken: string | redacted.Redacted<string>;
+  bearerToken: redacted.Redacted<string>;
   tokenExpiry?: number | undefined;
   scope?: string | undefined;
   environment?: PayPalEnvironmentType | undefined;
@@ -2137,21 +2135,21 @@ export interface GetWorkloadAccessTokenRequest {
   workloadName: string;
 }
 export interface GetWorkloadAccessTokenResponse {
-  workloadAccessToken: string | redacted.Redacted<string>;
+  workloadAccessToken: redacted.Redacted<string>;
 }
 export interface GetWorkloadAccessTokenForJWTRequest {
   workloadName: string;
-  userToken: string | redacted.Redacted<string>;
+  userToken: redacted.Redacted<string>;
 }
 export interface GetWorkloadAccessTokenForJWTResponse {
-  workloadAccessToken: string | redacted.Redacted<string>;
+  workloadAccessToken: redacted.Redacted<string>;
 }
 export interface GetWorkloadAccessTokenForUserIdRequest {
   workloadName: string;
   userId: string;
 }
 export interface GetWorkloadAccessTokenForUserIdResponse {
-  workloadAccessToken: string | redacted.Redacted<string>;
+  workloadAccessToken: redacted.Redacted<string>;
 }
 export type IngestPayloadType =
   | { conversational: Conversational; json?: undefined }
@@ -2191,7 +2189,7 @@ export interface InitiatePaymentIntentResponse {
 }
 export type MimeType = string;
 export type StringType = string;
-export type Body = Uint8Array | redacted.Redacted<Uint8Array>;
+export type Body = redacted.Redacted<Uint8Array>;
 export interface InvokeAgentRuntimeRequest {
   contentType?: string | undefined;
   accept?: string | undefined;
@@ -2620,7 +2618,7 @@ export type StringList = string[];
 export interface InputContentBlock {
   path: string;
   text?: string | undefined;
-  blob?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  blob?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type InputContentBlockList = InputContentBlock[];
 export type LanguageRuntime = "nodejs" | "deno" | "python" | (string & {});
@@ -2773,7 +2771,7 @@ export interface InvokeCodeInterpreterResponse {
 export type HarnessArn = string;
 export type HarnessEndpointName = string;
 export type HarnessConversationRole = "user" | "assistant" | (string & {});
-export type SensitiveText = string | redacted.Redacted<string>;
+export type SensitiveText = redacted.Redacted<string>;
 export type HarnessToolName = string;
 export type HarnessToolUseId = string;
 export type SensitiveJson = unknown;
@@ -2786,7 +2784,7 @@ export interface HarnessToolUseBlock {
   serverName?: string | undefined;
 }
 export type HarnessToolResultContentBlock =
-  | { text: string | redacted.Redacted<string>; json?: undefined }
+  | { text: redacted.Redacted<string>; json?: undefined }
   | { text?: undefined; json: any };
 export type HarnessToolResultContentBlocks = HarnessToolResultContentBlock[];
 export type HarnessToolUseStatus = "success" | "error" | (string & {});
@@ -2805,7 +2803,7 @@ export type HarnessReasoningContentBlock =
   | { reasoningText?: undefined; redactedContent: Uint8Array };
 export type HarnessContentBlock =
   | {
-      text: string | redacted.Redacted<string>;
+      text: redacted.Redacted<string>;
       toolUse?: undefined;
       toolResult?: undefined;
       reasoningContent?: undefined;
@@ -2852,12 +2850,12 @@ export interface HarnessBedrockModelConfig {
   additionalParams?: any | undefined;
 }
 export type ApiKeyArn = string;
-export type HarnessOpenAiApiBase = string | redacted.Redacted<string>;
+export type HarnessOpenAiApiBase = redacted.Redacted<string>;
 export type HarnessOpenAiApiFormat = "chat_completions" | "responses" | (string & {});
 export interface HarnessOpenAiModelConfig {
   modelId: string;
   apiKeyArn: string;
-  apiBase?: string | redacted.Redacted<string> | undefined;
+  apiBase?: redacted.Redacted<string> | undefined;
   maxTokens?: number | undefined;
   temperature?: number | undefined;
   topP?: number | undefined;
@@ -2874,11 +2872,11 @@ export interface HarnessGeminiModelConfig {
   topK?: number | undefined;
   additionalParams?: any | undefined;
 }
-export type HarnessLiteLlmApiBase = string | redacted.Redacted<string>;
+export type HarnessLiteLlmApiBase = redacted.Redacted<string>;
 export interface HarnessLiteLlmModelConfig {
   modelId: string;
   apiKeyArn?: string | undefined;
-  apiBase?: string | redacted.Redacted<string> | undefined;
+  apiBase?: redacted.Redacted<string> | undefined;
   maxTokens?: number | undefined;
   temperature?: number | undefined;
   topP?: number | undefined;
@@ -2909,7 +2907,7 @@ export type HarnessModelConfiguration =
       geminiModelConfig?: undefined;
       liteLlmModelConfig: HarnessLiteLlmModelConfig;
     };
-export type HarnessSystemContentBlock = { text: string | redacted.Redacted<string> };
+export type HarnessSystemContentBlock = { text: redacted.Redacted<string> };
 export type HarnessSystemPrompt = HarnessSystemContentBlock[];
 export type HarnessToolType =
   | "remote_mcp"
@@ -2918,7 +2916,7 @@ export type HarnessToolType =
   | "inline_function"
   | "agentcore_code_interpreter"
   | (string & {});
-export type HarnessRemoteMcpUrl = string | redacted.Redacted<string>;
+export type HarnessRemoteMcpUrl = redacted.Redacted<string>;
 export type HttpHeaderKey = string;
 export type HttpHeaderValue = string;
 export type HttpHeadersMap = { [key: string]: string | undefined };
@@ -2930,7 +2928,7 @@ export type HarnessRemoteMcpOutboundAuth =
   | { awsIam: IamCredentialProvider; none?: undefined }
   | { awsIam?: undefined; none: Record<string, never> };
 export interface HarnessRemoteMcpConfig {
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   headers?: { [key: string]: string | undefined } | undefined;
   outboundAuth?: HarnessRemoteMcpOutboundAuth | undefined;
 }
@@ -2942,10 +2940,8 @@ export type OAuthCredentialProviderArn = string;
 export type OAuthScope = string;
 export type OAuthScopes = string[];
 export type OAuthCustomParametersKey = string;
-export type OAuthCustomParametersValue = string | redacted.Redacted<string>;
-export type OAuthCustomParameters = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type OAuthCustomParametersValue = redacted.Redacted<string>;
+export type OAuthCustomParameters = { [key: string]: redacted.Redacted<string> | undefined };
 export type OAuthGrantType =
   | "CLIENT_CREDENTIALS"
   | "AUTHORIZATION_CODE"
@@ -2955,7 +2951,7 @@ export type OAuthDefaultReturnUrl = string;
 export interface OAuthCredentialProvider {
   providerArn: string;
   scopes: string[];
-  customParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   grantType?: OAuthGrantType | undefined;
   defaultReturnUrl?: string | undefined;
 }
@@ -2967,9 +2963,9 @@ export interface HarnessAgentCoreGatewayConfig {
   gatewayArn: string;
   outboundAuth?: HarnessGatewayOutboundAuth | undefined;
 }
-export type HarnessInlineFunctionDescription = string | redacted.Redacted<string>;
+export type HarnessInlineFunctionDescription = redacted.Redacted<string>;
 export interface HarnessInlineFunctionConfig {
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   inputSchema: any;
 }
 export type HarnessCodeInterpreterArn = string;
@@ -3087,26 +3083,22 @@ export interface HarnessContentBlockStartEvent {
   start: HarnessContentBlockStart;
 }
 export interface HarnessToolUseBlockDelta {
-  input: string | redacted.Redacted<string>;
+  input: redacted.Redacted<string>;
 }
 export type HarnessToolResultBlockDelta =
-  | { text: string | redacted.Redacted<string>; json?: undefined }
+  | { text: redacted.Redacted<string>; json?: undefined }
   | { text?: undefined; json: any };
 export type HarnessToolResultBlocksDelta = HarnessToolResultBlockDelta[];
 export type HarnessReasoningContentBlockDelta =
   | { text: string; redactedContent?: undefined; signature?: undefined }
-  | {
-      text?: undefined;
-      redactedContent: Uint8Array | redacted.Redacted<Uint8Array>;
-      signature?: undefined;
-    }
+  | { text?: undefined; redactedContent: redacted.Redacted<Uint8Array>; signature?: undefined }
   | { text?: undefined; redactedContent?: undefined; signature: string };
 export interface HarnessToolResultMetadataBlockDelta {
-  metadata: string | redacted.Redacted<string>;
+  metadata: redacted.Redacted<string>;
 }
 export type HarnessContentBlockDelta =
   | {
-      text: string | redacted.Redacted<string>;
+      text: redacted.Redacted<string>;
       toolUse?: undefined;
       toolResult?: undefined;
       reasoningContent?: undefined;
@@ -3402,8 +3394,8 @@ export interface ListAgentInsightsRequest {
 }
 export interface AgentInsightSummary {
   type: InsightType;
-  name: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   createdAt: Date;
   affectedSessionCount?: number | undefined;
   agentInsightId: string;
@@ -3744,16 +3736,16 @@ export interface CryptoX402PaymentOutput {
   version: string;
   payload: any;
 }
-export type MppPaymentCredential = string | redacted.Redacted<string>;
+export type MppPaymentCredential = redacted.Redacted<string>;
 export interface MppPaymentOutput {
   version: string;
   selectedPaymentId: string;
-  paymentCredential: string | redacted.Redacted<string>;
+  paymentCredential: redacted.Redacted<string>;
 }
-export type AwsBillingPaymentToken = string | redacted.Redacted<string>;
+export type AwsBillingPaymentToken = redacted.Redacted<string>;
 export interface AwsBillingX402PaymentOutput {
   version: string;
-  paymentToken: string | redacted.Redacted<string>;
+  paymentToken: redacted.Redacted<string>;
 }
 export type PaymentOutput =
   | { cryptoX402: CryptoX402PaymentOutput; mpp?: undefined; awsBillingX402?: undefined }
@@ -3771,7 +3763,7 @@ export interface ProcessPaymentResponse {
   updatedAt: Date;
 }
 export interface SearchCriteria {
-  searchQuery: string | redacted.Redacted<string>;
+  searchQuery: redacted.Redacted<string>;
   memoryStrategyId?: string | undefined;
   topK?: number | undefined;
   metadataFilters?: MemoryMetadataFilterExpression[] | undefined;
@@ -3815,7 +3807,7 @@ export type RegistryArn = string;
 export type RegistryRecordArn = string;
 export type RegistryRecordId = string;
 export type RegistryRecordName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type DescriptorType = "MCP" | "A2A" | "CUSTOM" | "AGENT_SKILLS" | (string & {});
 export type SchemaVersion = string;
 export type InlineContent = string;
@@ -3871,7 +3863,7 @@ export interface RegistryRecordSummary {
   recordArn: string;
   recordId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   descriptorType: DescriptorType;
   descriptors: Descriptors;
   version: string;

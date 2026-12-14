@@ -169,12 +169,12 @@ export type AwsAccountId = string;
 export type AwsRegion = string;
 export type AcceptanceStatus = "ACCEPTED" | "WITHDRAWN" | "REVOKED" | (string & {});
 export type AgreementVersion = string;
-export type AgreementUrl = string | redacted.Redacted<string>;
+export type AgreementUrl = redacted.Redacted<string>;
 export type AgreementStatus = "ACTIVE" | "INACTIVE" | "ARCHIVED" | (string & {});
 export interface Agreement {
   agreementName: string;
   agreementVersion: string;
-  agreementUrl?: string | redacted.Redacted<string> | undefined;
+  agreementUrl?: redacted.Redacted<string> | undefined;
   agreementStatus: AgreementStatus;
   archivedAt?: Date | undefined;
   effectiveAt?: Date | undefined;
@@ -197,10 +197,10 @@ export interface CreateAgreementAcceptanceOutput {
   agreementAcceptance: AgreementAcceptance;
 }
 export type BrandProfileName = string;
-export type ClientToken = string | redacted.Redacted<string>;
+export type ClientToken = redacted.Redacted<string>;
 export interface CreateBrandProfileInput {
   brandProfileName: string;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
   deletionProtectionEnabled?: boolean | undefined;
   tags?: Tag[] | undefined;
 }
@@ -216,31 +216,31 @@ export interface CreateBrandProfileOutput {
   updatedAt: Date;
   attributesCreated: number;
 }
-export type BrandProfileAttributeName = string | redacted.Redacted<string>;
+export type BrandProfileAttributeName = redacted.Redacted<string>;
 export type BrandProfileAttributeType = "TEXT" | "IMAGE" | "DOCUMENT" | (string & {});
-export type BrandProfileAttributeValue = string | redacted.Redacted<string>;
-export type AttachmentBody = Uint8Array | redacted.Redacted<Uint8Array>;
-export type BrandProfileAttributeDescription = string | redacted.Redacted<string>;
+export type BrandProfileAttributeValue = redacted.Redacted<string>;
+export type AttachmentBody = redacted.Redacted<Uint8Array>;
+export type BrandProfileAttributeDescription = redacted.Redacted<string>;
 export type BrandProfileAttributeCategory = string;
 export interface BrandProfileAttributeInput {
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
   attributeType: BrandProfileAttributeType;
-  attributeValue?: string | redacted.Redacted<string> | undefined;
-  attachmentBody?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  attributeValue?: redacted.Redacted<string> | undefined;
+  attachmentBody?: redacted.Redacted<Uint8Array> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
 }
 export type BrandProfileAttributeInputList = BrandProfileAttributeInput[];
 export interface CreateBrandProfileAttributesInput {
   brandProfileId: string;
   attributes: BrandProfileAttributeInput[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
-export type MediaDownloadUrl = string | redacted.Redacted<string>;
+export type MediaDownloadUrl = redacted.Redacted<string>;
 export interface BrandProfileAttributeOutput {
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
   attributeType: BrandProfileAttributeType;
-  mediaDownloadUrl?: string | redacted.Redacted<string> | undefined;
+  mediaDownloadUrl?: redacted.Redacted<string> | undefined;
 }
 export type BrandProfileAttributeOutputList = BrandProfileAttributeOutput[];
 export interface CreateBrandProfileAttributesOutput {
@@ -252,7 +252,7 @@ export interface CreateBrandProfileFromRegistrationInput {
   brandProfileName: string;
   smartMatch?: boolean | undefined;
   tags?: Tag[] | undefined;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export type JobId = string;
 export type JobResourceIdentifier = string;
@@ -275,23 +275,21 @@ export interface CodeConfigurationParameters {
   validityPeriodMinutes?: number | undefined;
   maxAttempts?: number | undefined;
 }
-export type InlineTemplateBody = string | redacted.Redacted<string>;
+export type InlineTemplateBody = redacted.Redacted<string>;
 export type DestinationCountryParameterKey = string;
-export type DestinationCountryParameterValue = string | redacted.Redacted<string>;
-export type DestinationCountryParameters = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type DestinationCountryParameterValue = redacted.Redacted<string>;
+export type DestinationCountryParameters = { [key: string]: redacted.Redacted<string> | undefined };
 export interface TextParameters {
-  inlineTemplateBody?: string | redacted.Redacted<string> | undefined;
+  inlineTemplateBody?: redacted.Redacted<string> | undefined;
   destinationCountryParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
 }
 export type LanguageCode = string;
 export type VoiceId = string;
 export type VoiceMessageBodyTextType = "TEXT" | "SSML" | (string & {});
 export interface VoiceParameters {
-  inlineTemplateBody?: string | redacted.Redacted<string> | undefined;
+  inlineTemplateBody?: redacted.Redacted<string> | undefined;
   languageCode?: string | undefined;
   voiceId?: string | undefined;
   voiceMessageBodyTextType?: VoiceMessageBodyTextType | undefined;
@@ -317,7 +315,7 @@ export interface CreateNotifyCodeConfigurationInput {
   codeConfigurationParameters?: CodeConfigurationParameters | undefined;
   channelParameters?: ChannelParameters | undefined;
   deletionProtectionEnabled?: boolean | undefined;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
   tags?: Tag[] | undefined;
 }
 export type NotifyCodeConfigurationId = string;
@@ -340,7 +338,7 @@ export interface CreateRegistrationsFromBrandProfileInput {
   brandProfileId: string;
   registrationTypes: string[];
   smartMatch?: boolean | undefined;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateRegistrationsFromBrandProfileOutput {
   results: JobResult[];
@@ -358,11 +356,11 @@ export interface DeleteBrandProfileOutput {
 }
 export interface DeleteBrandProfileAttributeInput {
   brandProfileId: string;
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
 }
 export interface DeleteBrandProfileAttributeOutput {
   brandProfileId: string;
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
 }
 export type NotifyCodeConfigurationIdOrArn = string;
 export interface DeleteNotifyCodeConfigurationInput {
@@ -397,17 +395,17 @@ export interface GetBrandProfileOutput {
 }
 export interface GetBrandProfileAttributeInput {
   brandProfileId: string;
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
 }
 export interface GetBrandProfileAttributeOutput {
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
   attributeType: BrandProfileAttributeType;
-  attributeValue?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  attributeValue?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
   mediaContentType?: string | undefined;
   mediaSizeBytes?: number | undefined;
-  mediaDownloadUrl?: string | redacted.Redacted<string> | undefined;
+  mediaDownloadUrl?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -479,9 +477,9 @@ export interface ListBrandProfileAttributesInput {
   maxResults?: number | undefined;
 }
 export interface BrandProfileAttributeSummary {
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
   attributeType: BrandProfileAttributeType;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
   createdAt: Date;
   updatedAt: Date;
@@ -565,22 +563,22 @@ export interface ListTagsForResourceOutput {
   tags?: Tag[] | undefined;
 }
 export type NotifyChannel = "TEXT" | "VOICE" | "WHATSAPP" | (string & {});
-export type DestinationIdentity = string | redacted.Redacted<string>;
+export type DestinationIdentity = redacted.Redacted<string>;
 export type OriginationIdentity = string;
 export type ConfigurationSetName = string;
-export type ContextKey = string | redacted.Redacted<string>;
-export type ContextValue = string | redacted.Redacted<string>;
-export type ContextMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type ContextKey = redacted.Redacted<string>;
+export type ContextValue = redacted.Redacted<string>;
+export type ContextMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ReferenceId = string;
 export interface SendNotifyCodeVerificationInput {
   channel: NotifyChannel;
-  destinationIdentity: string | redacted.Redacted<string>;
+  destinationIdentity: redacted.Redacted<string>;
   originationIdentity: string;
   notifyCodeConfiguration?: string | undefined;
   overrideChannelParameters?: ChannelParameters | undefined;
   overrideCodeConfigurationParameters?: CodeConfigurationParameters | undefined;
   configurationSetName?: string | undefined;
-  context?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  context?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   referenceId?: string | undefined;
 }
 export type VerificationId = string;
@@ -624,17 +622,17 @@ export interface UpdateBrandProfileOutput {
 }
 export interface UpdateBrandProfileAttributeInput {
   brandProfileId: string;
-  attributeName: string | redacted.Redacted<string>;
-  attributeValue?: string | redacted.Redacted<string> | undefined;
+  attributeName: redacted.Redacted<string>;
+  attributeValue?: redacted.Redacted<string> | undefined;
   attachmentBody?: Uint8Array | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
 }
 export interface UpdateBrandProfileAttributeOutput {
-  attributeName: string | redacted.Redacted<string>;
+  attributeName: redacted.Redacted<string>;
   attributeType: BrandProfileAttributeType;
-  attributeValue?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  attributeValue?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
   mediaContentType?: string | undefined;
   mediaSizeBytes?: number | undefined;
@@ -647,7 +645,7 @@ export interface UpdateBrandProfileFromRegistrationInput {
   registrationId: string;
   smartMatch?: boolean | undefined;
   onAttributeConflict?: OnAttributeConflict | undefined;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateBrandProfileFromRegistrationOutput {
   results: JobResult[];
@@ -658,20 +656,20 @@ export interface UpdateCodeConfigurationParameters {
   validityPeriodMinutes?: number | undefined;
   maxAttempts?: number | undefined;
 }
-export type UpdateInlineTemplateBody = string | redacted.Redacted<string>;
+export type UpdateInlineTemplateBody = redacted.Redacted<string>;
 export type UpdateDestinationCountryParameters = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
+  [key: string]: redacted.Redacted<string> | undefined;
 };
 export interface UpdateTextParameters {
-  inlineTemplateBody?: string | redacted.Redacted<string> | undefined;
+  inlineTemplateBody?: redacted.Redacted<string> | undefined;
   destinationCountryParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
 }
 export type UpdateLanguageCode = string;
 export type UpdateVoiceId = string;
 export interface UpdateVoiceParameters {
-  inlineTemplateBody?: string | redacted.Redacted<string> | undefined;
+  inlineTemplateBody?: redacted.Redacted<string> | undefined;
   languageCode?: string | undefined;
   voiceId?: string | undefined;
   voiceMessageBodyTextType?: VoiceMessageBodyTextType | undefined;
@@ -708,16 +706,16 @@ export interface UpdateRegistrationsFromBrandProfileInput {
   registrationIds: string[];
   smartMatch?: boolean | undefined;
   onAttributeConflict?: OnAttributeConflict | undefined;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateRegistrationsFromBrandProfileOutput {
   results: JobResult[];
 }
-export type VerificationCode = string | redacted.Redacted<string>;
+export type VerificationCode = redacted.Redacted<string>;
 export interface ValidateNotifyCodeVerificationInput {
-  destinationIdentity: string | redacted.Redacted<string>;
+  destinationIdentity: redacted.Redacted<string>;
   referenceId?: string | undefined;
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
 }
 export type VerificationStatus = "VALID" | "INVALID" | (string & {});
 export interface ValidateNotifyCodeVerificationOutput {

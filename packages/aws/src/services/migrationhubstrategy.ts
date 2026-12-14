@@ -742,13 +742,13 @@ export interface SourceCode {
   projectName?: string | undefined;
 }
 export type SourceCodeList = SourceCode[];
-export type SecretsManagerKey = string | redacted.Redacted<string>;
+export type SecretsManagerKey = redacted.Redacted<string>;
 export interface UpdateApplicationComponentConfigRequest {
   applicationComponentId: string;
   inclusionStatus?: string | undefined;
   strategyOption?: StrategyOption | undefined;
   sourceCodeList?: SourceCode[] | undefined;
-  secretsManagerKey?: string | redacted.Redacted<string> | undefined;
+  secretsManagerKey?: redacted.Redacted<string> | undefined;
   configureOnly?: boolean | undefined;
   appType?: string | undefined;
 }

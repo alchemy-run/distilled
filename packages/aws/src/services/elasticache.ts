@@ -1347,7 +1347,7 @@ export interface CreateCacheClusterMessage {
   AutoMinorVersionUpgrade?: boolean | undefined;
   SnapshotRetentionLimit?: number | undefined;
   SnapshotWindow?: string | undefined;
-  AuthToken?: string | redacted.Redacted<string> | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   OutpostMode?: OutpostMode | undefined;
   PreferredOutpostArn?: string | undefined;
   PreferredOutpostArns?: string[] | undefined;
@@ -1563,7 +1563,7 @@ export interface CreateReplicationGroupMessage {
   AutoMinorVersionUpgrade?: boolean | undefined;
   SnapshotRetentionLimit?: number | undefined;
   SnapshotWindow?: string | undefined;
-  AuthToken?: string | redacted.Redacted<string> | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   TransitEncryptionEnabled?: boolean | undefined;
   AtRestEncryptionEnabled?: boolean | undefined;
   KmsKeyId?: string | undefined;
@@ -1638,13 +1638,13 @@ export type AccessString = string;
 export type InputAuthenticationType = "password" | "no-password-required" | "iam" | (string & {});
 export interface AuthenticationMode {
   Type?: InputAuthenticationType | undefined;
-  Passwords?: Array<string | redacted.Redacted<string>> | undefined;
+  Passwords?: Array<redacted.Redacted<string>> | undefined;
 }
 export interface CreateUserMessage {
   UserId?: string | undefined;
   UserName?: string | undefined;
   Engine?: string | undefined;
-  Passwords?: Array<string | redacted.Redacted<string>> | undefined;
+  Passwords?: Array<redacted.Redacted<string>> | undefined;
   AccessString?: string | undefined;
   NoPasswordRequired?: boolean | undefined;
   Tags?: Tag[] | undefined;
@@ -2277,7 +2277,7 @@ export interface ModifyCacheClusterMessage {
   SnapshotRetentionLimit?: number | undefined;
   SnapshotWindow?: string | undefined;
   CacheNodeType?: string | undefined;
-  AuthToken?: string | redacted.Redacted<string> | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   AuthTokenUpdateStrategy?: AuthTokenUpdateStrategyType | undefined;
   LogDeliveryConfigurations?: LogDeliveryConfigurationRequest[] | undefined;
   IpDiscovery?: IpDiscovery | undefined;
@@ -2340,7 +2340,7 @@ export interface ModifyReplicationGroupMessage {
   SnapshotRetentionLimit?: number | undefined;
   SnapshotWindow?: string | undefined;
   CacheNodeType?: string | undefined;
-  AuthToken?: string | redacted.Redacted<string> | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   AuthTokenUpdateStrategy?: AuthTokenUpdateStrategyType | undefined;
   UserGroupIdsToAdd?: string[] | undefined;
   UserGroupIdsToRemove?: string[] | undefined;
@@ -2393,7 +2393,7 @@ export interface ModifyUserMessage {
   UserId?: string | undefined;
   AccessString?: string | undefined;
   AppendAccessString?: string | undefined;
-  Passwords?: Array<string | redacted.Redacted<string>> | undefined;
+  Passwords?: Array<redacted.Redacted<string>> | undefined;
   NoPasswordRequired?: boolean | undefined;
   AuthenticationMode?: AuthenticationMode | undefined;
   Engine?: string | undefined;

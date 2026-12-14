@@ -196,9 +196,9 @@ export interface DataIntegrationFlowSource {
 }
 export type DataIntegrationFlowSourceList = DataIntegrationFlowSource[];
 export type DataIntegrationFlowTransformationType = "SQL" | "NONE" | (string & {});
-export type DataIntegrationFlowSQLQuery = string | redacted.Redacted<string>;
+export type DataIntegrationFlowSQLQuery = redacted.Redacted<string>;
 export interface DataIntegrationFlowSQLTransformationConfiguration {
-  query: string | redacted.Redacted<string>;
+  query: redacted.Redacted<string>;
 }
 export interface DataIntegrationFlowTransformation {
   transformationType: DataIntegrationFlowTransformationType;
@@ -627,7 +627,7 @@ export interface ListTagsForResourceRequest {
 export interface ListTagsForResourceResponse {
   tags: { [key: string]: string | undefined };
 }
-export type DataIntegrationEventData = string | redacted.Redacted<string>;
+export type DataIntegrationEventData = redacted.Redacted<string>;
 export interface DataIntegrationEventDatasetTargetConfiguration {
   datasetIdentifier: string;
   operationType: DataIntegrationEventDatasetOperationType;
@@ -635,7 +635,7 @@ export interface DataIntegrationEventDatasetTargetConfiguration {
 export interface SendDataIntegrationEventRequest {
   instanceId: string;
   eventType: DataIntegrationEventType;
-  data: string | redacted.Redacted<string>;
+  data: redacted.Redacted<string>;
   eventGroupId: string;
   eventTimestamp?: Date | undefined;
   clientToken?: string | undefined;

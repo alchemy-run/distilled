@@ -276,13 +276,13 @@ export interface AssumeFleetRoleForReadRequest {
   farmId: string;
   fleetId: string;
 }
-export type AccessKeyId = string | redacted.Redacted<string>;
-export type SecretAccessKey = string | redacted.Redacted<string>;
-export type SessionToken = string | redacted.Redacted<string>;
+export type AccessKeyId = redacted.Redacted<string>;
+export type SecretAccessKey = redacted.Redacted<string>;
+export type SessionToken = redacted.Redacted<string>;
 export interface AwsCredentials {
-  accessKeyId: string | redacted.Redacted<string>;
-  secretAccessKey: string | redacted.Redacted<string>;
-  sessionToken: string | redacted.Redacted<string>;
+  accessKeyId: redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
   expiration: Date;
 }
 export interface AssumeFleetRoleForReadResponse {
@@ -575,7 +575,7 @@ export interface Attachments {
   manifests: ManifestProperties[];
   fileSystem?: JobAttachmentsFileSystem | undefined;
 }
-export type JobDescription = string | redacted.Redacted<string>;
+export type JobDescription = redacted.Redacted<string>;
 export type MaxWorkerCount = number;
 export interface BatchGetJobItem {
   farmId: string;
@@ -600,7 +600,7 @@ export interface BatchGetJobItem {
   maxRetriesPerTask?: number | undefined;
   parameters?: { [key: string]: JobParameter | undefined } | undefined;
   attachments?: Attachments | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   maxWorkerCount?: number | undefined;
   sourceJobId?: string | undefined;
 }
@@ -934,7 +934,7 @@ export interface TaskRunManifestPropertiesResponse {
 }
 export type TaskRunManifestPropertiesListResponse = TaskRunManifestPropertiesResponse[];
 export type ProcessExitCode = number;
-export type SessionActionProgressMessage = string | redacted.Redacted<string>;
+export type SessionActionProgressMessage = redacted.Redacted<string>;
 export type LimitId = string;
 export type MinOneMaxInteger = number;
 export interface AcquiredLimit {
@@ -1002,7 +1002,7 @@ export interface BatchGetSessionActionItem {
   manifests?: TaskRunManifestPropertiesResponse[] | undefined;
   sessionId: string;
   processExitCode?: number | undefined;
-  progressMessage?: string | redacted.Redacted<string> | undefined;
+  progressMessage?: redacted.Redacted<string> | undefined;
   acquiredLimits?: AcquiredLimit[] | undefined;
   definition: SessionActionDefinition;
 }
@@ -1098,7 +1098,7 @@ export interface ParameterSpace {
   parameters: StepParameter[];
   combination?: string | undefined;
 }
-export type StepDescription = string | redacted.Redacted<string>;
+export type StepDescription = redacted.Redacted<string>;
 export interface BatchGetStepItem {
   farmId: string;
   queueId: string;
@@ -1120,7 +1120,7 @@ export interface BatchGetStepItem {
   dependencyCounts?: DependencyCounts | undefined;
   requiredCapabilities?: StepRequiredCapabilities | undefined;
   parameterSpace?: ParameterSpace | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type BatchGetStepItems = BatchGetStepItem[];
 export type BatchGetStepErrorCode =
@@ -1254,7 +1254,7 @@ export interface BatchGetWorkerResponse {
 }
 export type ClientToken = string;
 export type UpdateJobLifecycleStatus = "ARCHIVED" | (string & {});
-export type JobDescriptionOverride = string | redacted.Redacted<string>;
+export type JobDescriptionOverride = redacted.Redacted<string>;
 export interface BatchUpdateJobItem {
   farmId: string;
   queueId: string;
@@ -1266,7 +1266,7 @@ export interface BatchUpdateJobItem {
   lifecycleStatus?: UpdateJobLifecycleStatus | undefined;
   maxWorkerCount?: number | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type BatchUpdateJobItems = BatchUpdateJobItem[];
 export interface BatchUpdateJobRequest {
@@ -1342,7 +1342,7 @@ export interface CopyJobTemplateResponse {
   templateType: JobTemplateType;
 }
 export type ResourceName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type UsageTrackingResource = { queueId: string };
 export type ConsumedUsageLimit = number;
 export type BudgetActionType =
@@ -1353,7 +1353,7 @@ export type ThresholdPercentage = number;
 export interface BudgetActionToAdd {
   type: BudgetActionType;
   thresholdPercentage: number;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type BudgetActionsToAdd = BudgetActionToAdd[];
 export type StartsAt = Date;
@@ -1367,7 +1367,7 @@ export type Tags = { [key: string]: string | undefined };
 export interface CreateBudgetRequest {
   farmId: string;
   displayName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   usageTrackingResource: UsageTrackingResource;
   approximateDollarLimit: number;
@@ -1384,7 +1384,7 @@ export type CostScaleFactor = number;
 export interface CreateFarmRequest {
   clientToken?: string | undefined;
   displayName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   kmsKeyArn?: string | undefined;
   costScaleFactor?: number | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -1542,17 +1542,17 @@ export interface ServiceManagedEc2FleetConfiguration {
 export type FleetConfiguration =
   | { customerManaged: CustomerManagedFleetConfiguration; serviceManagedEc2?: undefined }
   | { customerManaged?: undefined; serviceManagedEc2: ServiceManagedEc2FleetConfiguration };
-export type HostConfigurationScript = string | redacted.Redacted<string>;
+export type HostConfigurationScript = redacted.Redacted<string>;
 export type HostConfigurationScriptTimeoutSeconds = number;
 export interface HostConfiguration {
-  scriptBody: string | redacted.Redacted<string>;
+  scriptBody: redacted.Redacted<string>;
   scriptTimeoutSeconds?: number | undefined;
 }
 export interface CreateFleetRequest {
   farmId: string;
   clientToken?: string | undefined;
   displayName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   roleArn: string;
   minWorkerCount?: number | undefined;
   maxWorkerCount: number;
@@ -1563,13 +1563,13 @@ export interface CreateFleetRequest {
 export interface CreateFleetResponse {
   fleetId: string;
 }
-export type JobTemplate = string | redacted.Redacted<string>;
+export type JobTemplate = redacted.Redacted<string>;
 export type CreateJobTargetTaskRunStatus = "READY" | "SUSPENDED" | (string & {});
 export interface CreateJobRequest {
   farmId: string;
   queueId: string;
   clientToken?: string | undefined;
-  template?: string | redacted.Redacted<string> | undefined;
+  template?: redacted.Redacted<string> | undefined;
   templateType?: JobTemplateType | undefined;
   priority: number;
   parameters?: { [key: string]: JobParameter | undefined } | undefined;
@@ -1581,7 +1581,7 @@ export interface CreateJobRequest {
   maxWorkerCount?: number | undefined;
   sourceJobId?: string | undefined;
   nameOverride?: string | undefined;
-  descriptionOverride?: string | redacted.Redacted<string> | undefined;
+  descriptionOverride?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateJobResponse {
@@ -1611,7 +1611,7 @@ export interface CreateLimitRequest {
   displayName: string;
   amountRequirementName: string;
   maxCount: number;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface CreateLimitResponse {
   limitId: string;
@@ -1690,7 +1690,7 @@ export interface CreateQueueRequest {
   farmId: string;
   clientToken?: string | undefined;
   displayName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   defaultBudgetAction?: DefaultQueueBudgetAction | undefined;
   jobAttachmentSettings?: JobAttachmentSettings | undefined;
   roleArn?: string | undefined;
@@ -1705,14 +1705,14 @@ export interface CreateQueueResponse {
 }
 export type Priority = number;
 export type EnvironmentTemplateType = "JSON" | "YAML" | (string & {});
-export type EnvironmentTemplate = string | redacted.Redacted<string>;
+export type EnvironmentTemplate = redacted.Redacted<string>;
 export interface CreateQueueEnvironmentRequest {
   farmId: string;
   queueId: string;
   clientToken?: string | undefined;
   priority: number;
   templateType: EnvironmentTemplateType;
-  template: string | redacted.Redacted<string>;
+  template: redacted.Redacted<string>;
 }
 export type QueueEnvironmentId = string;
 export interface CreateQueueEnvironmentResponse {
@@ -1872,7 +1872,7 @@ export interface ConsumedUsages {
 export interface ResponseBudgetAction {
   type: BudgetActionType;
   thresholdPercentage: number;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type ResponseBudgetActionList = ResponseBudgetAction[];
 export interface GetBudgetResponse {
@@ -1886,7 +1886,7 @@ export interface GetBudgetResponse {
   createdAt: Date;
   updatedBy?: string | undefined;
   updatedAt?: Date | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   actions: ResponseBudgetAction[];
   schedule: BudgetSchedule;
   queueStoppedAt?: Date | undefined;
@@ -1902,7 +1902,7 @@ export interface GetFarmResponse {
   createdBy: string;
   updatedAt?: Date | undefined;
   updatedBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   costScaleFactor: number;
 }
 export interface GetFleetRequest {
@@ -1940,7 +1940,7 @@ export interface GetFleetResponse {
   createdBy: string;
   updatedAt?: Date | undefined;
   updatedBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   hostConfiguration?: HostConfiguration | undefined;
   capabilities?: FleetCapabilities | undefined;
   roleArn: string;
@@ -1971,7 +1971,7 @@ export interface GetJobResponse {
   maxRetriesPerTask?: number | undefined;
   parameters?: { [key: string]: JobParameter | undefined } | undefined;
   attachments?: Attachments | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   maxWorkerCount?: number | undefined;
   sourceJobId?: string | undefined;
 }
@@ -2010,7 +2010,7 @@ export interface GetLimitResponse {
   displayName: string;
   amountRequirementName: string;
   maxCount: number;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface GetMonitorRequest {
   monitorId: string;
@@ -2059,7 +2059,7 @@ export interface GetQueueResponse {
   createdBy: string;
   updatedAt?: Date | undefined;
   updatedBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   jobAttachmentSettings?: JobAttachmentSettings | undefined;
   roleArn?: string | undefined;
   requiredFileSystemLocationNames?: string[] | undefined;
@@ -2078,7 +2078,7 @@ export interface GetQueueEnvironmentResponse {
   name: string;
   priority: number;
   templateType: EnvironmentTemplateType;
-  template: string | redacted.Redacted<string>;
+  template: redacted.Redacted<string>;
   createdAt: Date;
   createdBy: string;
   updatedAt?: Date | undefined;
@@ -2160,7 +2160,7 @@ export interface GetSessionActionResponse {
   manifests?: TaskRunManifestPropertiesResponse[] | undefined;
   sessionId: string;
   processExitCode?: number | undefined;
-  progressMessage?: string | redacted.Redacted<string> | undefined;
+  progressMessage?: redacted.Redacted<string> | undefined;
   acquiredLimits?: AcquiredLimit[] | undefined;
   definition: SessionActionDefinition;
 }
@@ -2234,7 +2234,7 @@ export interface GetStepResponse {
   dependencyCounts?: DependencyCounts | undefined;
   requiredCapabilities?: StepRequiredCapabilities | undefined;
   parameterSpace?: ParameterSpace | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface GetStorageProfileRequest {
   farmId: string;
@@ -2362,7 +2362,7 @@ export interface BudgetSummary {
   createdAt: Date;
   updatedBy?: string | undefined;
   updatedAt?: Date | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type BudgetSummaries = BudgetSummary[];
 export interface ListBudgetsResponse {
@@ -3279,7 +3279,7 @@ export interface UpdateBudgetRequest {
   budgetId: string;
   clientToken?: string | undefined;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: BudgetStatus | undefined;
   approximateDollarLimit?: number | undefined;
   actionsToAdd?: BudgetActionToAdd[] | undefined;
@@ -3290,7 +3290,7 @@ export interface UpdateBudgetResponse {}
 export interface UpdateFarmRequest {
   farmId: string;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   costScaleFactor?: number | undefined;
 }
 export interface UpdateFarmResponse {}
@@ -3299,7 +3299,7 @@ export interface UpdateFleetRequest {
   fleetId: string;
   clientToken?: string | undefined;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   roleArn?: string | undefined;
   minWorkerCount?: number | undefined;
   maxWorkerCount?: number | undefined;
@@ -3319,14 +3319,14 @@ export interface UpdateJobRequest {
   lifecycleStatus?: UpdateJobLifecycleStatus | undefined;
   maxWorkerCount?: number | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobResponse {}
 export interface UpdateLimitRequest {
   farmId: string;
   limitId: string;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   maxCount?: number | undefined;
 }
 export interface UpdateLimitResponse {}
@@ -3347,7 +3347,7 @@ export interface UpdateQueueRequest {
   queueId: string;
   clientToken?: string | undefined;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   defaultBudgetAction?: DefaultQueueBudgetAction | undefined;
   jobAttachmentSettings?: JobAttachmentSettings | undefined;
   roleArn?: string | undefined;
@@ -3366,7 +3366,7 @@ export interface UpdateQueueEnvironmentRequest {
   clientToken?: string | undefined;
   priority?: number | undefined;
   templateType?: EnvironmentTemplateType | undefined;
-  template?: string | redacted.Redacted<string> | undefined;
+  template?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateQueueEnvironmentResponse {}
 export type UpdateQueueFleetAssociationStatus =
@@ -3473,7 +3473,7 @@ export type TaskRunManifestPropertiesListRequest = TaskRunManifestPropertiesRequ
 export interface UpdatedSessionActionInfo {
   completedStatus?: CompletedStatus | undefined;
   processExitCode?: number | undefined;
-  progressMessage?: string | redacted.Redacted<string> | undefined;
+  progressMessage?: redacted.Redacted<string> | undefined;
   startedAt?: Date | undefined;
   endedAt?: Date | undefined;
   updatedAt?: Date | undefined;

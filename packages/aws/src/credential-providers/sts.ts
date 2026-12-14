@@ -8,7 +8,6 @@
  * first use so an application that never assumes a role never pays for it.
  */
 
-import { reveal } from "@distilled.cloud/core/redacted";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -48,8 +47,8 @@ export const stsRegion = <E = never>(
 interface StsResponse {
   Credentials?: {
     AccessKeyId: string;
-    SecretAccessKey: string | Redacted.Redacted<string>;
-    SessionToken: string | Redacted.Redacted<string>;
+    SecretAccessKey: Redacted.Redacted<string>;
+    SessionToken: Redacted.Redacted<string>;
     Expiration: Date;
   };
   AssumedRoleUser?: { Arn?: string };
@@ -72,8 +71,8 @@ const stsCredentials = (
   const accountId = arn && arn.length > 4 && arn[4] !== "" ? arn[4] : undefined;
   return Effect.succeed({
     accessKeyId: credentials.AccessKeyId,
-    secretAccessKey: reveal(credentials.SecretAccessKey),
-    sessionToken: reveal(credentials.SessionToken),
+    secretAccessKey: credentials.SecretAccessKey,
+    sessionToken: credentials.SessionToken,
     expiration: credentials.Expiration,
     ...(accountId && { accountId }),
   });
@@ -143,7 +142,12 @@ export const assumeRoleWithWebIdentity = (
     const response = yield* STS.assumeRoleWithWebIdentity(params).pipe(
       Effect.provideService(
         Credentials,
-        Effect.succeed(fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, region)),
+        Effect.succeed(
+          fromAwsCredentialIdentity(
+            { accessKeyId: "", secretAccessKey: Redacted.make("") },
+            region,
+          ),
+        ),
       ),
       withHttpClient,
       Effect.mapError(stsFailure),

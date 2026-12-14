@@ -588,18 +588,18 @@ export interface CertificateDetail {
 export interface DescribeCertificateResponse {
   Certificate?: CertificateDetail | undefined;
 }
-export type PassphraseBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PassphraseBlob = redacted.Redacted<Uint8Array>;
 export interface ExportCertificateRequest {
   CertificateArn: string;
-  Passphrase: Uint8Array | redacted.Redacted<Uint8Array>;
+  Passphrase: redacted.Redacted<Uint8Array>;
 }
 export type CertificateBody = string;
 export type CertificateChain = string;
-export type PrivateKey = string | redacted.Redacted<string>;
+export type PrivateKey = redacted.Redacted<string>;
 export interface ExportCertificateResponse {
   Certificate?: string | undefined;
   CertificateChain?: string | undefined;
-  PrivateKey?: string | redacted.Redacted<string> | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
 }
 export interface GetAccountConfigurationRequest {}
 export type PositiveInteger = number;
@@ -612,10 +612,10 @@ export interface GetAccountConfigurationResponse {
 export interface GetAcmeExternalAccountBindingCredentialsRequest {
   AcmeExternalAccountBindingArn: string;
 }
-export type MacKey = string | redacted.Redacted<string>;
+export type MacKey = redacted.Redacted<string>;
 export interface GetAcmeExternalAccountBindingCredentialsResponse {
   KeyId?: string | undefined;
-  MacKey?: string | redacted.Redacted<string> | undefined;
+  MacKey?: redacted.Redacted<string> | undefined;
 }
 export interface GetCertificateRequest {
   CertificateArn: string;
@@ -820,12 +820,12 @@ export interface GetInventoryInsightsOutput {
   Aggregates: InventoryAggregateResult[];
 }
 export type CertificateBodyBlob = Uint8Array;
-export type PrivateKeyBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PrivateKeyBlob = redacted.Redacted<Uint8Array>;
 export type CertificateChainBlob = Uint8Array;
 export interface ImportCertificateRequest {
   CertificateArn?: string | undefined;
   Certificate: Uint8Array;
-  PrivateKey: Uint8Array | redacted.Redacted<Uint8Array>;
+  PrivateKey: redacted.Redacted<Uint8Array>;
   CertificateChain?: Uint8Array | undefined;
   Tags?: Tag[] | undefined;
 }

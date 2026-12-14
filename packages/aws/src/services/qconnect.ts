@@ -229,8 +229,8 @@ export interface ManualSearchAIAgentConfiguration {
   associationConfigurations?: AssociationConfiguration[] | undefined;
   locale?: string | undefined;
 }
-export type NonEmptySensitiveString = string | redacted.Redacted<string>;
-export type SuggestedMessagesList = (string | redacted.Redacted<string>)[];
+export type NonEmptySensitiveString = redacted.Redacted<string>;
+export type SuggestedMessagesList = redacted.Redacted<string>[];
 export interface AnswerRecommendationAIAgentConfiguration {
   intentLabelingGenerationAIPromptId?: string | undefined;
   queryReformulationAIPromptId?: string | undefined;
@@ -238,7 +238,7 @@ export interface AnswerRecommendationAIAgentConfiguration {
   answerGenerationAIGuardrailId?: string | undefined;
   associationConfigurations?: AssociationConfiguration[] | undefined;
   locale?: string | undefined;
-  suggestedMessages?: (string | redacted.Redacted<string>)[] | undefined;
+  suggestedMessages?: redacted.Redacted<string>[] | undefined;
 }
 export interface SelfServiceAIAgentConfiguration {
   selfServicePreProcessingAIPromptId?: string | undefined;
@@ -271,7 +271,7 @@ export interface ToolInstruction {
 export type ToolOverrideInputValueType = string;
 export interface ToolOverrideConstantInputValue {
   type: string;
-  value: string | redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export type ToolOverrideInputValueConfiguration = { constant: ToolOverrideConstantInputValue };
 export interface ToolOverrideInputValue {
@@ -299,9 +299,9 @@ export interface UserInteractionConfiguration {
 export interface ToolConfiguration {
   toolName: string;
   toolType: string;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   toolId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   instruction?: ToolInstruction | undefined;
   overrideInputValues?: ToolOverrideInputValue[] | undefined;
   outputFilters?: ToolOutputFilter[] | undefined;
@@ -312,9 +312,9 @@ export interface ToolConfiguration {
 }
 export type ToolConfigurationList = ToolConfiguration[];
 export type DestinationType = string;
-export type ContextDataDestinationKey = string | redacted.Redacted<string>;
+export type ContextDataDestinationKey = redacted.Redacted<string>;
 export interface ContextDataDestinationConfiguration {
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
 }
 export type DestinationTypeConfiguration = { contextData: ContextDataDestinationConfiguration };
 export interface DestinationConfiguration {
@@ -543,73 +543,73 @@ export interface CreateAIAgentVersionResponse {
   aiAgent?: AIAgentData | undefined;
   versionNumber?: number | undefined;
 }
-export type AIGuardrailBlockedMessaging = string | redacted.Redacted<string>;
-export type AIGuardrailDescription = string | redacted.Redacted<string>;
-export type GuardrailTopicName = string | redacted.Redacted<string>;
-export type GuardrailTopicDefinition = string | redacted.Redacted<string>;
-export type GuardrailTopicExample = string | redacted.Redacted<string>;
-export type GuardrailTopicExamples = (string | redacted.Redacted<string>)[];
-export type GuardrailTopicType = string | redacted.Redacted<string>;
+export type AIGuardrailBlockedMessaging = redacted.Redacted<string>;
+export type AIGuardrailDescription = redacted.Redacted<string>;
+export type GuardrailTopicName = redacted.Redacted<string>;
+export type GuardrailTopicDefinition = redacted.Redacted<string>;
+export type GuardrailTopicExample = redacted.Redacted<string>;
+export type GuardrailTopicExamples = redacted.Redacted<string>[];
+export type GuardrailTopicType = redacted.Redacted<string>;
 export interface GuardrailTopicConfig {
-  name: string | redacted.Redacted<string>;
-  definition: string | redacted.Redacted<string>;
-  examples?: (string | redacted.Redacted<string>)[] | undefined;
-  type: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
+  examples?: redacted.Redacted<string>[] | undefined;
+  type: redacted.Redacted<string>;
 }
 export type GuardrailTopicsConfig = GuardrailTopicConfig[];
 export interface AIGuardrailTopicPolicyConfig {
   topicsConfig: GuardrailTopicConfig[];
 }
-export type GuardrailContentFilterType = string | redacted.Redacted<string>;
-export type GuardrailFilterStrength = string | redacted.Redacted<string>;
+export type GuardrailContentFilterType = redacted.Redacted<string>;
+export type GuardrailFilterStrength = redacted.Redacted<string>;
 export interface GuardrailContentFilterConfig {
-  type: string | redacted.Redacted<string>;
-  inputStrength: string | redacted.Redacted<string>;
-  outputStrength: string | redacted.Redacted<string>;
+  type: redacted.Redacted<string>;
+  inputStrength: redacted.Redacted<string>;
+  outputStrength: redacted.Redacted<string>;
 }
 export type GuardrailContentFiltersConfig = GuardrailContentFilterConfig[];
 export interface AIGuardrailContentPolicyConfig {
   filtersConfig: GuardrailContentFilterConfig[];
 }
-export type GuardrailWordText = string | redacted.Redacted<string>;
+export type GuardrailWordText = redacted.Redacted<string>;
 export interface GuardrailWordConfig {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
 }
 export type GuardrailWordsConfig = GuardrailWordConfig[];
-export type GuardrailManagedWordsType = string | redacted.Redacted<string>;
+export type GuardrailManagedWordsType = redacted.Redacted<string>;
 export interface GuardrailManagedWordsConfig {
-  type: string | redacted.Redacted<string>;
+  type: redacted.Redacted<string>;
 }
 export type GuardrailManagedWordListsConfig = GuardrailManagedWordsConfig[];
 export interface AIGuardrailWordPolicyConfig {
   wordsConfig?: GuardrailWordConfig[] | undefined;
   managedWordListsConfig?: GuardrailManagedWordsConfig[] | undefined;
 }
-export type GuardrailPiiEntityType = string | redacted.Redacted<string>;
-export type GuardrailSensitiveInformationAction = string | redacted.Redacted<string>;
+export type GuardrailPiiEntityType = redacted.Redacted<string>;
+export type GuardrailSensitiveInformationAction = redacted.Redacted<string>;
 export interface GuardrailPiiEntityConfig {
-  type: string | redacted.Redacted<string>;
-  action: string | redacted.Redacted<string>;
+  type: redacted.Redacted<string>;
+  action: redacted.Redacted<string>;
 }
 export type GuardrailPiiEntitiesConfig = GuardrailPiiEntityConfig[];
-export type GuardrailRegexName = string | redacted.Redacted<string>;
-export type GuardrailRegexDescription = string | redacted.Redacted<string>;
-export type GuardrailRegexPattern = string | redacted.Redacted<string>;
+export type GuardrailRegexName = redacted.Redacted<string>;
+export type GuardrailRegexDescription = redacted.Redacted<string>;
+export type GuardrailRegexPattern = redacted.Redacted<string>;
 export interface GuardrailRegexConfig {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
-  pattern: string | redacted.Redacted<string>;
-  action: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  pattern: redacted.Redacted<string>;
+  action: redacted.Redacted<string>;
 }
 export type GuardrailRegexesConfig = GuardrailRegexConfig[];
 export interface AIGuardrailSensitiveInformationPolicyConfig {
   piiEntitiesConfig?: GuardrailPiiEntityConfig[] | undefined;
   regexesConfig?: GuardrailRegexConfig[] | undefined;
 }
-export type GuardrailContextualGroundingFilterType = string | redacted.Redacted<string>;
+export type GuardrailContextualGroundingFilterType = redacted.Redacted<string>;
 export type GuardrailContextualGroundingFilterThreshold = number;
 export interface GuardrailContextualGroundingFilterConfig {
-  type: string | redacted.Redacted<string>;
+  type: redacted.Redacted<string>;
   threshold: number;
 }
 export type GuardrailContextualGroundingFiltersConfig = GuardrailContextualGroundingFilterConfig[];
@@ -620,10 +620,10 @@ export interface CreateAIGuardrailRequest {
   clientToken?: string | undefined;
   assistantId: string;
   name: string;
-  blockedInputMessaging: string | redacted.Redacted<string>;
-  blockedOutputsMessaging: string | redacted.Redacted<string>;
+  blockedInputMessaging: redacted.Redacted<string>;
+  blockedOutputsMessaging: redacted.Redacted<string>;
   visibilityStatus: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: AIGuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: AIGuardrailContentPolicyConfig | undefined;
   wordPolicyConfig?: AIGuardrailWordPolicyConfig | undefined;
@@ -638,9 +638,9 @@ export interface AIGuardrailData {
   aiGuardrailId: string;
   name: string;
   visibilityStatus: string;
-  blockedInputMessaging: string | redacted.Redacted<string>;
-  blockedOutputsMessaging: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  blockedInputMessaging: redacted.Redacted<string>;
+  blockedOutputsMessaging: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: AIGuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: AIGuardrailContentPolicyConfig | undefined;
   wordPolicyConfig?: AIGuardrailWordPolicyConfig | undefined;
@@ -666,9 +666,9 @@ export interface CreateAIGuardrailVersionResponse {
   versionNumber?: number | undefined;
 }
 export type AIPromptType = string;
-export type TextAIPrompt = string | redacted.Redacted<string>;
+export type TextAIPrompt = redacted.Redacted<string>;
 export interface TextFullAIPromptEditTemplateConfiguration {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
 }
 export type AIPromptTemplateConfiguration = {
   textFullAIPromptEditTemplateConfiguration: TextFullAIPromptEditTemplateConfiguration;
@@ -852,7 +852,7 @@ export interface CreateContentRequest {
 }
 export type ContentType = string;
 export type ContentStatus = string;
-export type Url = string | redacted.Redacted<string>;
+export type Url = redacted.Redacted<string>;
 export interface ContentData {
   contentArn: string;
   contentId: string;
@@ -866,7 +866,7 @@ export interface ContentData {
   metadata: { [key: string]: string | undefined };
   tags?: { [key: string]: string | undefined } | undefined;
   linkOutUri?: string | undefined;
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   urlExpiry: Date;
   lastModifiedTime?: Date | undefined;
   lastModifiedRegion?: string | undefined;
@@ -921,14 +921,14 @@ export interface UrlConfiguration {
 export interface WebCrawlerLimits {
   rateLimit?: number | undefined;
 }
-export type UrlFilterPattern = string | redacted.Redacted<string>;
-export type UrlFilterList = (string | redacted.Redacted<string>)[];
+export type UrlFilterPattern = redacted.Redacted<string>;
+export type UrlFilterList = redacted.Redacted<string>[];
 export type WebScopeType = string;
 export interface WebCrawlerConfiguration {
   urlConfiguration: UrlConfiguration;
   crawlerLimits?: WebCrawlerLimits | undefined;
-  inclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
-  exclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
+  inclusionFilters?: redacted.Redacted<string>[] | undefined;
+  exclusionFilters?: redacted.Redacted<string>[] | undefined;
   scope?: string | undefined;
 }
 export type ManagedSourceConfiguration = { webCrawlerConfiguration: WebCrawlerConfiguration };
@@ -1015,21 +1015,21 @@ export interface KnowledgeBaseData {
 export interface CreateKnowledgeBaseResponse {
   knowledgeBase?: KnowledgeBaseData | undefined;
 }
-export type NonEmptyUnlimitedString = string | redacted.Redacted<string>;
-export type MessageTemplateBodyContentProvider = { content: string | redacted.Redacted<string> };
+export type NonEmptyUnlimitedString = redacted.Redacted<string>;
+export type MessageTemplateBodyContentProvider = { content: redacted.Redacted<string> };
 export interface EmailMessageTemplateContentBody {
   plainText?: MessageTemplateBodyContentProvider | undefined;
   html?: MessageTemplateBodyContentProvider | undefined;
 }
 export type EmailHeaderKey = string;
-export type EmailHeaderValue = string | redacted.Redacted<string>;
+export type EmailHeaderValue = redacted.Redacted<string>;
 export interface EmailHeader {
   name?: string | undefined;
-  value?: string | redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
 }
 export type EmailHeaders = EmailHeader[];
 export interface EmailMessageTemplateContent {
-  subject?: string | redacted.Redacted<string> | undefined;
+  subject?: redacted.Redacted<string> | undefined;
   body?: EmailMessageTemplateContentBody | undefined;
   headers?: EmailHeader[] | undefined;
 }
@@ -1045,45 +1045,45 @@ export interface WhatsAppMessageTemplateContent {
 }
 export type PushMessageAction = string;
 export interface PushADMMessageTemplateContent {
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   body?: MessageTemplateBodyContentProvider | undefined;
   action?: string | undefined;
-  sound?: string | redacted.Redacted<string> | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
-  imageUrl?: string | redacted.Redacted<string> | undefined;
-  imageIconUrl?: string | redacted.Redacted<string> | undefined;
-  smallImageIconUrl?: string | redacted.Redacted<string> | undefined;
+  sound?: redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
+  imageUrl?: redacted.Redacted<string> | undefined;
+  imageIconUrl?: redacted.Redacted<string> | undefined;
+  smallImageIconUrl?: redacted.Redacted<string> | undefined;
   rawContent?: MessageTemplateBodyContentProvider | undefined;
 }
 export interface PushAPNSMessageTemplateContent {
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   body?: MessageTemplateBodyContentProvider | undefined;
   action?: string | undefined;
-  sound?: string | redacted.Redacted<string> | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
-  mediaUrl?: string | redacted.Redacted<string> | undefined;
+  sound?: redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
+  mediaUrl?: redacted.Redacted<string> | undefined;
   rawContent?: MessageTemplateBodyContentProvider | undefined;
 }
 export interface PushFCMMessageTemplateContent {
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   body?: MessageTemplateBodyContentProvider | undefined;
   action?: string | undefined;
-  sound?: string | redacted.Redacted<string> | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
-  imageUrl?: string | redacted.Redacted<string> | undefined;
-  imageIconUrl?: string | redacted.Redacted<string> | undefined;
-  smallImageIconUrl?: string | redacted.Redacted<string> | undefined;
+  sound?: redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
+  imageUrl?: redacted.Redacted<string> | undefined;
+  imageIconUrl?: redacted.Redacted<string> | undefined;
+  smallImageIconUrl?: redacted.Redacted<string> | undefined;
   rawContent?: MessageTemplateBodyContentProvider | undefined;
 }
 export interface PushBaiduMessageTemplateContent {
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   body?: MessageTemplateBodyContentProvider | undefined;
   action?: string | undefined;
-  sound?: string | redacted.Redacted<string> | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
-  imageUrl?: string | redacted.Redacted<string> | undefined;
-  imageIconUrl?: string | redacted.Redacted<string> | undefined;
-  smallImageIconUrl?: string | redacted.Redacted<string> | undefined;
+  sound?: redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
+  imageUrl?: redacted.Redacted<string> | undefined;
+  imageIconUrl?: redacted.Redacted<string> | undefined;
+  smallImageIconUrl?: redacted.Redacted<string> | undefined;
   rawContent?: MessageTemplateBodyContentProvider | undefined;
 }
 export interface PushMessageTemplateContent {
@@ -1116,126 +1116,120 @@ export interface WhatsAppMessageTemplateSourceConfiguration {
 export type MessageTemplateSourceConfiguration = {
   whatsApp: WhatsAppMessageTemplateSourceConfiguration;
 };
-export type MessageTemplateAttributeValue = string | redacted.Redacted<string>;
+export type MessageTemplateAttributeValue = redacted.Redacted<string>;
 export interface SystemEndpointAttributes {
-  address?: string | redacted.Redacted<string> | undefined;
+  address?: redacted.Redacted<string> | undefined;
 }
 export interface SystemAttributes {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   customerEndpoint?: SystemEndpointAttributes | undefined;
   systemEndpoint?: SystemEndpointAttributes | undefined;
 }
 export interface AgentAttributes {
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
 }
 export type MessageTemplateAttributeKey = string;
-export type CustomAttributes = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type CustomAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export type ProfileRecommendationScore = number;
-export type ProfileCatalogItemAttributes = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type ProfileCatalogItemAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface ProfileCatalogItem {
-  id?: string | redacted.Redacted<string> | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  code?: string | redacted.Redacted<string> | undefined;
-  type?: string | redacted.Redacted<string> | undefined;
-  category?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  additionalInformation?: string | redacted.Redacted<string> | undefined;
-  imageLink?: string | redacted.Redacted<string> | undefined;
-  link?: string | redacted.Redacted<string> | undefined;
-  createdAt?: string | redacted.Redacted<string> | undefined;
-  updatedAt?: string | redacted.Redacted<string> | undefined;
-  price?: string | redacted.Redacted<string> | undefined;
-  attributes?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  id?: redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  code?: redacted.Redacted<string> | undefined;
+  type?: redacted.Redacted<string> | undefined;
+  category?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  additionalInformation?: redacted.Redacted<string> | undefined;
+  imageLink?: redacted.Redacted<string> | undefined;
+  link?: redacted.Redacted<string> | undefined;
+  createdAt?: redacted.Redacted<string> | undefined;
+  updatedAt?: redacted.Redacted<string> | undefined;
+  price?: redacted.Redacted<string> | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ProfileRecommendation {
   score?: number | undefined;
   catalogItem?: ProfileCatalogItem | undefined;
 }
 export type ProfileRecommendations = ProfileRecommendation[];
-export type CalculatedAttributes = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type CalculatedAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CustomerProfileAttributes {
-  profileId?: string | redacted.Redacted<string> | undefined;
-  profileARN?: string | redacted.Redacted<string> | undefined;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  middleName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
-  accountNumber?: string | redacted.Redacted<string> | undefined;
-  emailAddress?: string | redacted.Redacted<string> | undefined;
-  phoneNumber?: string | redacted.Redacted<string> | undefined;
-  additionalInformation?: string | redacted.Redacted<string> | undefined;
-  partyType?: string | redacted.Redacted<string> | undefined;
-  businessName?: string | redacted.Redacted<string> | undefined;
-  birthDate?: string | redacted.Redacted<string> | undefined;
-  gender?: string | redacted.Redacted<string> | undefined;
-  mobilePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  homePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  businessPhoneNumber?: string | redacted.Redacted<string> | undefined;
-  businessEmailAddress?: string | redacted.Redacted<string> | undefined;
-  address1?: string | redacted.Redacted<string> | undefined;
-  address2?: string | redacted.Redacted<string> | undefined;
-  address3?: string | redacted.Redacted<string> | undefined;
-  address4?: string | redacted.Redacted<string> | undefined;
-  city?: string | redacted.Redacted<string> | undefined;
-  county?: string | redacted.Redacted<string> | undefined;
-  country?: string | redacted.Redacted<string> | undefined;
-  postalCode?: string | redacted.Redacted<string> | undefined;
-  province?: string | redacted.Redacted<string> | undefined;
-  state?: string | redacted.Redacted<string> | undefined;
-  shippingAddress1?: string | redacted.Redacted<string> | undefined;
-  shippingAddress2?: string | redacted.Redacted<string> | undefined;
-  shippingAddress3?: string | redacted.Redacted<string> | undefined;
-  shippingAddress4?: string | redacted.Redacted<string> | undefined;
-  shippingCity?: string | redacted.Redacted<string> | undefined;
-  shippingCounty?: string | redacted.Redacted<string> | undefined;
-  shippingCountry?: string | redacted.Redacted<string> | undefined;
-  shippingPostalCode?: string | redacted.Redacted<string> | undefined;
-  shippingProvince?: string | redacted.Redacted<string> | undefined;
-  shippingState?: string | redacted.Redacted<string> | undefined;
-  mailingAddress1?: string | redacted.Redacted<string> | undefined;
-  mailingAddress2?: string | redacted.Redacted<string> | undefined;
-  mailingAddress3?: string | redacted.Redacted<string> | undefined;
-  mailingAddress4?: string | redacted.Redacted<string> | undefined;
-  mailingCity?: string | redacted.Redacted<string> | undefined;
-  mailingCounty?: string | redacted.Redacted<string> | undefined;
-  mailingCountry?: string | redacted.Redacted<string> | undefined;
-  mailingPostalCode?: string | redacted.Redacted<string> | undefined;
-  mailingProvince?: string | redacted.Redacted<string> | undefined;
-  mailingState?: string | redacted.Redacted<string> | undefined;
-  billingAddress1?: string | redacted.Redacted<string> | undefined;
-  billingAddress2?: string | redacted.Redacted<string> | undefined;
-  billingAddress3?: string | redacted.Redacted<string> | undefined;
-  billingAddress4?: string | redacted.Redacted<string> | undefined;
-  billingCity?: string | redacted.Redacted<string> | undefined;
-  billingCounty?: string | redacted.Redacted<string> | undefined;
-  billingCountry?: string | redacted.Redacted<string> | undefined;
-  billingPostalCode?: string | redacted.Redacted<string> | undefined;
-  billingProvince?: string | redacted.Redacted<string> | undefined;
-  billingState?: string | redacted.Redacted<string> | undefined;
-  custom?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  profileId?: redacted.Redacted<string> | undefined;
+  profileARN?: redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  middleName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
+  accountNumber?: redacted.Redacted<string> | undefined;
+  emailAddress?: redacted.Redacted<string> | undefined;
+  phoneNumber?: redacted.Redacted<string> | undefined;
+  additionalInformation?: redacted.Redacted<string> | undefined;
+  partyType?: redacted.Redacted<string> | undefined;
+  businessName?: redacted.Redacted<string> | undefined;
+  birthDate?: redacted.Redacted<string> | undefined;
+  gender?: redacted.Redacted<string> | undefined;
+  mobilePhoneNumber?: redacted.Redacted<string> | undefined;
+  homePhoneNumber?: redacted.Redacted<string> | undefined;
+  businessPhoneNumber?: redacted.Redacted<string> | undefined;
+  businessEmailAddress?: redacted.Redacted<string> | undefined;
+  address1?: redacted.Redacted<string> | undefined;
+  address2?: redacted.Redacted<string> | undefined;
+  address3?: redacted.Redacted<string> | undefined;
+  address4?: redacted.Redacted<string> | undefined;
+  city?: redacted.Redacted<string> | undefined;
+  county?: redacted.Redacted<string> | undefined;
+  country?: redacted.Redacted<string> | undefined;
+  postalCode?: redacted.Redacted<string> | undefined;
+  province?: redacted.Redacted<string> | undefined;
+  state?: redacted.Redacted<string> | undefined;
+  shippingAddress1?: redacted.Redacted<string> | undefined;
+  shippingAddress2?: redacted.Redacted<string> | undefined;
+  shippingAddress3?: redacted.Redacted<string> | undefined;
+  shippingAddress4?: redacted.Redacted<string> | undefined;
+  shippingCity?: redacted.Redacted<string> | undefined;
+  shippingCounty?: redacted.Redacted<string> | undefined;
+  shippingCountry?: redacted.Redacted<string> | undefined;
+  shippingPostalCode?: redacted.Redacted<string> | undefined;
+  shippingProvince?: redacted.Redacted<string> | undefined;
+  shippingState?: redacted.Redacted<string> | undefined;
+  mailingAddress1?: redacted.Redacted<string> | undefined;
+  mailingAddress2?: redacted.Redacted<string> | undefined;
+  mailingAddress3?: redacted.Redacted<string> | undefined;
+  mailingAddress4?: redacted.Redacted<string> | undefined;
+  mailingCity?: redacted.Redacted<string> | undefined;
+  mailingCounty?: redacted.Redacted<string> | undefined;
+  mailingCountry?: redacted.Redacted<string> | undefined;
+  mailingPostalCode?: redacted.Redacted<string> | undefined;
+  mailingProvince?: redacted.Redacted<string> | undefined;
+  mailingState?: redacted.Redacted<string> | undefined;
+  billingAddress1?: redacted.Redacted<string> | undefined;
+  billingAddress2?: redacted.Redacted<string> | undefined;
+  billingAddress3?: redacted.Redacted<string> | undefined;
+  billingAddress4?: redacted.Redacted<string> | undefined;
+  billingCity?: redacted.Redacted<string> | undefined;
+  billingCounty?: redacted.Redacted<string> | undefined;
+  billingCountry?: redacted.Redacted<string> | undefined;
+  billingPostalCode?: redacted.Redacted<string> | undefined;
+  billingProvince?: redacted.Redacted<string> | undefined;
+  billingState?: redacted.Redacted<string> | undefined;
+  custom?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   recommendations?: ProfileRecommendation[] | undefined;
-  calculatedAttributes?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  calculatedAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
-export type CaseAttributes = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type CaseAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface MessageTemplateAttributes {
   systemAttributes?: SystemAttributes | undefined;
   agentAttributes?: AgentAttributes | undefined;
   customerProfileAttributes?: CustomerProfileAttributes | undefined;
-  customAttributes?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  caseAttributes?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  customAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  caseAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
-export type GroupingCriteria = string | redacted.Redacted<string>;
-export type GroupingValue = string | redacted.Redacted<string>;
-export type GroupingValues = (string | redacted.Redacted<string>)[];
+export type GroupingCriteria = redacted.Redacted<string>;
+export type GroupingValue = redacted.Redacted<string>;
+export type GroupingValues = redacted.Redacted<string>[];
 export interface GroupingConfiguration {
-  criteria?: string | redacted.Redacted<string> | undefined;
-  values?: (string | redacted.Redacted<string>)[] | undefined;
+  criteria?: redacted.Redacted<string> | undefined;
+  values?: redacted.Redacted<string>[] | undefined;
 }
 export interface CreateMessageTemplateRequest {
   knowledgeBaseId: string;
@@ -1250,7 +1244,7 @@ export interface CreateMessageTemplateRequest {
   clientToken?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
-export type Channel = string | redacted.Redacted<string>;
+export type Channel = redacted.Redacted<string>;
 export type WhatsAppMessageTemplateName = string;
 export type WhatsAppMessageTemplateLanguage = string;
 export type WhatsAppSourceConfigurationStatus = string;
@@ -1261,7 +1255,7 @@ export interface WhatsAppMessageTemplateSourceConfigurationSummary {
   language?: string | undefined;
   components?: string[] | undefined;
   status?: string | undefined;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
 }
 export type MessageTemplateSourceConfigurationSummary = {
   whatsApp: WhatsAppMessageTemplateSourceConfigurationSummary;
@@ -1275,7 +1269,7 @@ export interface MessageTemplateData {
   knowledgeBaseArn: string;
   knowledgeBaseId: string;
   name: string;
-  channel?: string | redacted.Redacted<string> | undefined;
+  channel?: redacted.Redacted<string> | undefined;
   channelSubtype: string;
   createdTime: Date;
   lastModifiedTime: Date;
@@ -1294,20 +1288,20 @@ export interface CreateMessageTemplateResponse {
   messageTemplate?: MessageTemplateData | undefined;
 }
 export type ContentDisposition = string;
-export type AttachmentFileName = string | redacted.Redacted<string>;
+export type AttachmentFileName = redacted.Redacted<string>;
 export interface CreateMessageTemplateAttachmentRequest {
   knowledgeBaseId: string;
   messageTemplateId: string;
   contentDisposition: string;
-  name: string | redacted.Redacted<string>;
-  body: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  body: redacted.Redacted<string>;
   clientToken?: string | undefined;
 }
 export interface MessageTemplateAttachment {
   contentDisposition: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   uploadedTime: Date;
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   urlExpiry: Date;
   attachmentId: string;
 }
@@ -1326,7 +1320,7 @@ export interface ExtendedMessageTemplateData {
   knowledgeBaseArn: string;
   knowledgeBaseId: string;
   name: string;
-  channel?: string | redacted.Redacted<string> | undefined;
+  channel?: redacted.Redacted<string> | undefined;
   channelSubtype: string;
   createdTime: Date;
   lastModifiedTime: Date;
@@ -1348,12 +1342,12 @@ export interface CreateMessageTemplateVersionResponse {
   messageTemplate?: ExtendedMessageTemplateData | undefined;
 }
 export type QuickResponseName = string;
-export type QuickResponseContent = string | redacted.Redacted<string>;
-export type QuickResponseDataProvider = { content: string | redacted.Redacted<string> };
+export type QuickResponseContent = redacted.Redacted<string>;
+export type QuickResponseDataProvider = { content: redacted.Redacted<string> };
 export type QuickResponseType = string;
 export type QuickResponseDescription = string;
 export type ShortCutKey = string;
-export type Channels = (string | redacted.Redacted<string>)[];
+export type Channels = redacted.Redacted<string>[];
 export interface CreateQuickResponseRequest {
   knowledgeBaseId: string;
   name: string;
@@ -1363,13 +1357,13 @@ export interface CreateQuickResponseRequest {
   description?: string | undefined;
   shortcutKey?: string | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
   clientToken?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type QuickResponseStatus = string;
-export type QuickResponseContentProvider = { content: string | redacted.Redacted<string> };
+export type QuickResponseContentProvider = { content: redacted.Redacted<string> };
 export interface QuickResponseContents {
   plainText?: QuickResponseContentProvider | undefined;
   markdown?: QuickResponseContentProvider | undefined;
@@ -1391,7 +1385,7 @@ export interface QuickResponseData {
   shortcutKey?: string | undefined;
   lastModifiedBy?: string | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -1613,8 +1607,8 @@ export interface ImportJobData {
   knowledgeBaseArn: string;
   importJobType: string;
   status: string;
-  url: string | redacted.Redacted<string>;
-  failedRecordReport?: string | redacted.Redacted<string> | undefined;
+  url: redacted.Redacted<string>;
+  failedRecordReport?: redacted.Redacted<string> | undefined;
   urlExpiry: Date;
   createdTime: Date;
   lastModifiedTime: Date;
@@ -1644,7 +1638,7 @@ export interface GetNextMessageRequest {
   nextMessageToken: string;
 }
 export type MessageType = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type CitationSpanOffset = number;
 export interface CitationSpan {
   beginOffsetInclusive?: number | undefined;
@@ -1653,10 +1647,10 @@ export interface CitationSpan {
 export type ReferenceType = string;
 export interface Citation {
   contentId?: string | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   knowledgeBaseId?: string | undefined;
   citationSpan: CitationSpan;
-  sourceURL?: string | redacted.Redacted<string> | undefined;
+  sourceURL?: redacted.Redacted<string> | undefined;
   referenceType: string;
 }
 export type Citations = Citation[];
@@ -1664,7 +1658,7 @@ export interface AIGuardrailAssessment {
   blocked: boolean;
 }
 export interface TextMessage {
-  value?: string | redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
   citations?: Citation[] | undefined;
   aiGuardrailAssessment?: AIGuardrailAssessment | undefined;
 }
@@ -1691,9 +1685,9 @@ export interface ConversationState {
   status: string;
   reason?: string | undefined;
 }
-export type RuntimeSessionDataValue = { stringValue: string | redacted.Redacted<string> };
+export type RuntimeSessionDataValue = { stringValue: redacted.Redacted<string> };
 export interface RuntimeSessionData {
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
   value: RuntimeSessionDataValue;
 }
 export type RuntimeSessionDataList = RuntimeSessionData[];
@@ -1739,7 +1733,7 @@ export interface Highlight {
 }
 export type Highlights = Highlight[];
 export interface DocumentText {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   highlights?: Highlight[] | undefined;
 }
 export interface Document {
@@ -1788,12 +1782,12 @@ export interface ContentDataDetails {
 }
 export type DataSummaryList = DataSummary[];
 export interface GenerativeDataDetails {
-  completion: string | redacted.Redacted<string>;
+  completion: redacted.Redacted<string>;
   references: DataSummary[];
   rankingData: RankingData;
 }
 export interface IntentDetectedDataDetails {
-  intent: string | redacted.Redacted<string>;
+  intent: redacted.Redacted<string>;
   intentId: string;
   relevanceLevel?: string | undefined;
 }
@@ -1806,35 +1800,35 @@ export interface SourceContentDataDetails {
   citationSpan?: CitationSpan | undefined;
 }
 export interface GenerativeChunkDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
   references?: DataSummary[] | undefined;
   nextChunkToken?: string | undefined;
 }
 export interface EmailResponseChunkDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
   nextChunkToken?: string | undefined;
 }
 export interface EmailOverviewChunkDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
   nextChunkToken?: string | undefined;
 }
 export interface EmailGenerativeAnswerChunkDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
   references?: DataSummary[] | undefined;
   nextChunkToken?: string | undefined;
 }
 export interface CaseSummarizationChunkDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
   nextChunkToken?: string | undefined;
 }
 export interface SuggestedMessageDataDetails {
-  messageText: string | redacted.Redacted<string>;
+  messageText: redacted.Redacted<string>;
 }
 export interface NotesDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
 }
 export interface NotesChunkDataDetails {
-  completion?: string | redacted.Redacted<string> | undefined;
+  completion?: redacted.Redacted<string> | undefined;
   nextChunkToken?: string | undefined;
 }
 export interface ProactiveRecommendationDataDetails {
@@ -2051,9 +2045,9 @@ export interface RecommendationData {
 export type RecommendationList = RecommendationData[];
 export type RecommendationTriggerType = string;
 export type RecommendationSourceType = string;
-export type QueryText = string | redacted.Redacted<string>;
+export type QueryText = redacted.Redacted<string>;
 export interface QueryRecommendationTriggerData {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export type RecommendationTriggerData = { query: QueryRecommendationTriggerData };
 export type RecommendationIdList = string[];
@@ -2135,7 +2129,7 @@ export interface AIGuardrailSummary {
   lastModifiedTime?: Date | undefined;
   lastModifiedRegion?: string | undefined;
   visibilityStatus: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -2353,7 +2347,7 @@ export interface MessageTemplateSummary {
   knowledgeBaseArn: string;
   knowledgeBaseId: string;
   name: string;
-  channel?: string | redacted.Redacted<string> | undefined;
+  channel?: redacted.Redacted<string> | undefined;
   channelSubtype: string;
   createdTime: Date;
   lastModifiedTime: Date;
@@ -2380,7 +2374,7 @@ export interface MessageTemplateVersionSummary {
   knowledgeBaseArn: string;
   knowledgeBaseId: string;
   name: string;
-  channel?: string | redacted.Redacted<string> | undefined;
+  channel?: redacted.Redacted<string> | undefined;
   channelSubtype: string;
   isActive: boolean;
   versionNumber: number;
@@ -2438,7 +2432,7 @@ export interface QuickResponseSummary {
   description?: string | undefined;
   lastModifiedBy?: string | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type QuickResponseSummaryList = QuickResponseSummary[];
@@ -2459,13 +2453,13 @@ export type ReturnReason = string;
 export type SpanFinishReasonList = string[];
 export interface SpanCitation {
   contentId?: string | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   knowledgeBaseId?: string | undefined;
   knowledgeBaseArn?: string | undefined;
 }
 export type SpanCitationList = SpanCitation[];
 export interface SpanTextValue {
-  value: string | redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
   citations?: SpanCitation[] | undefined;
   aiGuardrailAssessment?: AIGuardrailAssessment | undefined;
 }
@@ -2480,7 +2474,7 @@ export interface SpanToolResultValue {
   error?: string | undefined;
 }
 export interface SpanReasoningValue {
-  value: string | redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export type SpanMessageValue =
   | { text: SpanTextValue; toolUse?: undefined; toolResult?: undefined; reasoning?: undefined }
@@ -2633,7 +2627,7 @@ export interface QueryConditionItem {
 export type QueryCondition = { single: QueryConditionItem };
 export type QueryConditionExpression = QueryCondition[];
 export interface QueryTextInputData {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
 }
 export interface IntentInputData {
   intentId: string;
@@ -2660,7 +2654,7 @@ export type QueryInputData =
     };
 export interface QueryAssistantRequest {
   assistantId: string;
-  queryText?: string | redacted.Redacted<string> | undefined;
+  queryText?: redacted.Redacted<string> | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
   sessionId?: string | undefined;
@@ -2932,13 +2926,13 @@ export interface RetrievalConfiguration {
 export interface RetrieveRequest {
   assistantId: string;
   retrievalConfiguration: RetrievalConfiguration;
-  retrievalQuery: string | redacted.Redacted<string>;
+  retrievalQuery: redacted.Redacted<string>;
 }
 export interface RetrieveResult {
   associationId: string;
-  sourceId: string | redacted.Redacted<string>;
+  sourceId: redacted.Redacted<string>;
   referenceType: string;
-  contentText: string | redacted.Redacted<string>;
+  contentText: redacted.Redacted<string>;
 }
 export type RetrieveResultList = RetrieveResult[];
 export type RetrieveErrorCode = string;
@@ -3017,7 +3011,7 @@ export interface MessageTemplateSearchResultData {
   knowledgeBaseArn: string;
   knowledgeBaseId: string;
   name: string;
-  channel?: string | redacted.Redacted<string> | undefined;
+  channel?: redacted.Redacted<string> | undefined;
   channelSubtype: string;
   createdTime: Date;
   lastModifiedTime: Date;
@@ -3093,7 +3087,7 @@ export interface QuickResponseSearchResultData {
   groupingConfiguration?: GroupingConfiguration | undefined;
   shortcutKey?: string | undefined;
   lastModifiedBy?: string | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
   attributesNotInterpolated?: string[] | undefined;
   attributesInterpolated?: string[] | undefined;
@@ -3126,8 +3120,8 @@ export interface MessageInput {
 }
 export interface SelfServiceConversationHistory {
   turnNumber?: number | undefined;
-  inputTranscript?: string | redacted.Redacted<string> | undefined;
-  botResponse?: string | redacted.Redacted<string> | undefined;
+  inputTranscript?: redacted.Redacted<string> | undefined;
+  botResponse?: redacted.Redacted<string> | undefined;
   timestamp?: Date | undefined;
 }
 export type SelfServiceConversationHistoryList = SelfServiceConversationHistory[];
@@ -3166,7 +3160,7 @@ export interface StartContentUploadRequest {
 export type Headers = { [key: string]: string | undefined };
 export interface StartContentUploadResponse {
   uploadId: string;
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   urlExpiry: Date;
   headersToInclude: { [key: string]: string | undefined };
 }
@@ -3208,9 +3202,9 @@ export interface UpdateAIGuardrailRequest {
   assistantId: string;
   aiGuardrailId: string;
   visibilityStatus: string;
-  blockedInputMessaging: string | redacted.Redacted<string>;
-  blockedOutputsMessaging: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  blockedInputMessaging: redacted.Redacted<string>;
+  blockedOutputsMessaging: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: AIGuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: AIGuardrailContentPolicyConfig | undefined;
   wordPolicyConfig?: AIGuardrailWordPolicyConfig | undefined;
@@ -3296,7 +3290,7 @@ export interface UpdateQuickResponseRequest {
   shortcutKey?: string | undefined;
   removeShortcutKey?: boolean | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
 }
 export interface UpdateQuickResponseResponse {

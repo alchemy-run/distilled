@@ -113,14 +113,14 @@ export type Arn = string;
 export type UserID = string;
 export type NumResults = number;
 export type FilterAttributeName = string;
-export type FilterAttributeValue = string | redacted.Redacted<string>;
-export type FilterValues = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type FilterAttributeValue = redacted.Redacted<string>;
+export type FilterValues = { [key: string]: redacted.Redacted<string> | undefined };
 export interface GetActionRecommendationsRequest {
   campaignArn?: string | undefined;
   userId?: string | undefined;
   numResults?: number | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ActionID = string;
 export type Score = number;
@@ -137,8 +137,8 @@ export interface GetActionRecommendationsResponse {
 export type ItemID = string;
 export type InputList = string[];
 export type AttributeName = string;
-export type AttributeValue = string | redacted.Redacted<string>;
-export type Context = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type AttributeValue = redacted.Redacted<string>;
+export type Context = { [key: string]: redacted.Redacted<string> | undefined };
 export type DatasetType = string;
 export type ColumnName = string;
 export type ColumnNamesList = string[];
@@ -147,9 +147,9 @@ export interface GetPersonalizedRankingRequest {
   campaignArn: string;
   inputList: string[];
   userId: string;
-  context?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  context?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   metadataColumns?: { [key: string]: string[] | undefined } | undefined;
 }
 export type Name = string;
@@ -174,7 +174,7 @@ export interface Promotion {
   name?: string | undefined;
   percentPromotedItems?: number | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type PromotionList = Promotion[];
 export interface GetRecommendationsRequest {
@@ -182,9 +182,9 @@ export interface GetRecommendationsRequest {
   itemId?: string | undefined;
   userId?: string | undefined;
   numResults?: number | undefined;
-  context?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  context?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   recommenderArn?: string | undefined;
   promotions?: Promotion[] | undefined;
   metadataColumns?: { [key: string]: string[] | undefined } | undefined;

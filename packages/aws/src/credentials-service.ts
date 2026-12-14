@@ -23,14 +23,14 @@ import type { RegionName } from "./region.ts";
 export * from "@distilled.cloud/s3/Credentials";
 
 /**
- * AWS credentials as a credential source returns them -- the same shape as
- * `AwsCredentialIdentity` in `@smithy/types`, so identities from the AWS SDK
- * are accepted as they are.
+ * AWS credentials as a credential source returns them. The field names match
+ * `AwsCredentialIdentity` in `@smithy/types`; the secret key and the session
+ * token are `Redacted` from where a source reads them to the signing step.
  */
 export interface AwsCredentialIdentity {
   readonly accessKeyId: string;
-  readonly secretAccessKey: string;
-  readonly sessionToken?: string;
+  readonly secretAccessKey: Redacted.Redacted<string>;
+  readonly sessionToken?: Redacted.Redacted<string>;
   readonly credentialScope?: string;
   readonly accountId?: string;
   /** When the credentials stop being accepted. */
@@ -39,8 +39,8 @@ export interface AwsCredentialIdentity {
 
 export interface AwsCredentials {
   readonly accessKeyId: string;
-  readonly secretAccessKey: string;
-  readonly sessionToken?: string;
+  readonly secretAccessKey: Redacted.Redacted<string>;
+  readonly sessionToken?: Redacted.Redacted<string>;
 }
 
 /**
@@ -90,8 +90,8 @@ export const fromAwsCredentialIdentity = (
   region: RegionName,
 ): ResolvedCredentials => ({
   accessKeyId: Redacted.make(identity.accessKeyId),
-  secretAccessKey: Redacted.make(identity.secretAccessKey),
-  sessionToken: identity.sessionToken ? Redacted.make(identity.sessionToken) : undefined,
+  secretAccessKey: identity.secretAccessKey,
+  sessionToken: identity.sessionToken,
   region,
   expiration: identity.expiration?.getTime(),
 });

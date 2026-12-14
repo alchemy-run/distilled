@@ -186,11 +186,11 @@ export class ServiceUnavailableException
   ).pipe(C.withServerError) {}
 export type BackupVaultName = string;
 export type ARN = string;
-export type RequesterComment = string | redacted.Redacted<string>;
+export type RequesterComment = redacted.Redacted<string>;
 export interface AssociateBackupVaultMpaApprovalTeamInput {
   BackupVaultName: string;
   MpaApprovalTeamArn: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface AssociateBackupVaultMpaApprovalTeamResponse {}
 export interface CancelLegalHoldInput {
@@ -496,7 +496,7 @@ export interface CreateRestoreAccessBackupVaultInput {
   BackupVaultName?: string | undefined;
   BackupVaultTags?: { [key: string]: string | undefined } | undefined;
   CreatorRequestId?: string | undefined;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface CreateRestoreAccessBackupVaultOutput {
   RestoreAccessBackupVaultArn?: string | undefined;
@@ -1054,7 +1054,7 @@ export interface DescribeScanJobOutput {
 }
 export interface DisassociateBackupVaultMpaApprovalTeamInput {
   BackupVaultName: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface DisassociateBackupVaultMpaApprovalTeamResponse {}
 export interface DisassociateRecoveryPointInput {
@@ -2121,7 +2121,7 @@ export interface PutRestoreValidationResultResponse {}
 export interface RevokeRestoreAccessBackupVaultInput {
   BackupVaultName: string;
   RestoreAccessBackupVaultArn: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface RevokeRestoreAccessBackupVaultResponse {}
 export type Index = "ENABLED" | "DISABLED" | (string & {});

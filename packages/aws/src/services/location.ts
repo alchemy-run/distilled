@@ -233,12 +233,12 @@ export interface Circle {
   Center: number[];
   Radius: number;
 }
-export type Base64EncodedGeobuf = Uint8Array | redacted.Redacted<Uint8Array>;
+export type Base64EncodedGeobuf = redacted.Redacted<Uint8Array>;
 export type MultiLinearRings = number[][][][];
 export interface GeofenceGeometry {
   Polygon?: number[][][] | undefined;
   Circle?: Circle | undefined;
-  Geobuf?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Geobuf?: redacted.Redacted<Uint8Array> | undefined;
   MultiPolygon?: number[][][][] | undefined;
 }
 export type PropertyMap = { [key: string]: string | undefined };
@@ -307,7 +307,7 @@ export interface CalculateRouteTruckModeOptions {
   Weight?: TruckWeight | undefined;
 }
 export type OptimizationMode = string;
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export interface CalculateRouteRequest {
   CalculatorName: string;
   DeparturePosition: number[];
@@ -322,7 +322,7 @@ export interface CalculateRouteRequest {
   TruckModeOptions?: CalculateRouteTruckModeOptions | undefined;
   ArrivalTime?: Date | undefined;
   OptimizeFor?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export type LineString = number[][];
 export interface LegGeometry {
@@ -368,7 +368,7 @@ export interface CalculateRouteMatrixRequest {
   DistanceUnit?: string | undefined;
   CarModeOptions?: CalculateRouteCarModeOptions | undefined;
   TruckModeOptions?: CalculateRouteTruckModeOptions | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export type RouteMatrixErrorCode = string;
 export interface RouteMatrixEntryError {
@@ -428,8 +428,8 @@ export type ApiKeyAction = string;
 export type ApiKeyActionList = string[];
 export type GeoArnV2 = string;
 export type GeoArnList = string[];
-export type RefererPattern = string | redacted.Redacted<string>;
-export type RefererPatternList = (string | redacted.Redacted<string>)[];
+export type RefererPattern = redacted.Redacted<string>;
+export type RefererPatternList = redacted.Redacted<string>[];
 export type AndroidPackageName = string;
 export type Sha1CertificateFingerprint = string;
 export interface AndroidApp {
@@ -445,7 +445,7 @@ export type AppleAppList = AppleApp[];
 export interface ApiKeyRestrictions {
   AllowActions: string[];
   AllowResources: string[];
-  AllowReferers?: (string | redacted.Redacted<string>)[] | undefined;
+  AllowReferers?: redacted.Redacted<string>[] | undefined;
   AllowAndroidApps?: AndroidApp[] | undefined;
   AllowAppleApps?: AppleApp[] | undefined;
 }
@@ -458,18 +458,18 @@ export interface CreateKeyRequest {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateKeyResponse {
-  Key: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
   KeyArn: string;
   KeyName: string;
   CreateTime: Date;
 }
 export type MapStyle = string;
-export type CountryCode3 = string | redacted.Redacted<string>;
+export type CountryCode3 = redacted.Redacted<string>;
 export type CustomLayer = string;
 export type CustomLayerList = string[];
 export interface MapConfiguration {
   Style: string;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   CustomLayers?: string[] | undefined;
 }
 export interface CreateMapRequest {
@@ -574,7 +574,7 @@ export interface DescribeKeyRequest {
   KeyName: string;
 }
 export interface DescribeKeyResponse {
-  Key: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
   KeyArn: string;
   KeyName: string;
   Restrictions: ApiKeyRestrictions;
@@ -770,7 +770,7 @@ export interface GetMapGlyphsRequest {
   MapName: string;
   FontStack: string;
   FontUnicodeRange: string;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapGlyphsResponse {
   Blob?: Uint8Array | undefined;
@@ -780,7 +780,7 @@ export interface GetMapGlyphsResponse {
 export interface GetMapSpritesRequest {
   MapName: string;
   FileName: string;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapSpritesResponse {
   Blob?: Uint8Array | undefined;
@@ -789,64 +789,64 @@ export interface GetMapSpritesResponse {
 }
 export interface GetMapStyleDescriptorRequest {
   MapName: string;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapStyleDescriptorResponse {
   Blob?: Uint8Array | undefined;
   ContentType?: string | undefined;
   CacheControl?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface GetMapTileRequest {
   MapName: string;
-  Z: string | redacted.Redacted<string>;
-  X: string | redacted.Redacted<string>;
-  Y: string | redacted.Redacted<string>;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Z: redacted.Redacted<string>;
+  X: redacted.Redacted<string>;
+  Y: redacted.Redacted<string>;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapTileResponse {
   Blob?: Uint8Array | undefined;
   ContentType?: string | undefined;
   CacheControl?: string | undefined;
 }
-export type PlaceId = string | redacted.Redacted<string>;
+export type PlaceId = redacted.Redacted<string>;
 export type LanguageTag = string;
 export interface GetPlaceRequest {
   IndexName: string;
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   Language?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface PlaceGeometry {
   Point?: number[] | undefined;
 }
 export type SensitiveInteger = number;
 export interface TimeZone {
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Offset?: number | undefined;
 }
-export type PlaceCategory = string | redacted.Redacted<string>;
-export type PlaceCategoryList = (string | redacted.Redacted<string>)[];
-export type PlaceSupplementalCategory = string | redacted.Redacted<string>;
-export type PlaceSupplementalCategoryList = (string | redacted.Redacted<string>)[];
+export type PlaceCategory = redacted.Redacted<string>;
+export type PlaceCategoryList = redacted.Redacted<string>[];
+export type PlaceSupplementalCategory = redacted.Redacted<string>;
+export type PlaceSupplementalCategoryList = redacted.Redacted<string>[];
 export interface Place {
-  Label?: string | redacted.Redacted<string> | undefined;
+  Label?: redacted.Redacted<string> | undefined;
   Geometry: PlaceGeometry;
-  AddressNumber?: string | redacted.Redacted<string> | undefined;
-  Street?: string | redacted.Redacted<string> | undefined;
-  Neighborhood?: string | redacted.Redacted<string> | undefined;
-  Municipality?: string | redacted.Redacted<string> | undefined;
-  SubRegion?: string | redacted.Redacted<string> | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
+  AddressNumber?: redacted.Redacted<string> | undefined;
+  Street?: redacted.Redacted<string> | undefined;
+  Neighborhood?: redacted.Redacted<string> | undefined;
+  Municipality?: redacted.Redacted<string> | undefined;
+  SubRegion?: redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
   Interpolated?: boolean | undefined;
   TimeZone?: TimeZone | undefined;
-  UnitType?: string | redacted.Redacted<string> | undefined;
-  UnitNumber?: string | redacted.Redacted<string> | undefined;
-  Categories?: (string | redacted.Redacted<string>)[] | undefined;
-  SupplementalCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  SubMunicipality?: string | redacted.Redacted<string> | undefined;
+  UnitType?: redacted.Redacted<string> | undefined;
+  UnitNumber?: redacted.Redacted<string> | undefined;
+  Categories?: redacted.Redacted<string>[] | undefined;
+  SupplementalCategories?: redacted.Redacted<string>[] | undefined;
+  SubMunicipality?: redacted.Redacted<string> | undefined;
 }
 export interface GetPlaceResponse {
   Place: Place;
@@ -1058,7 +1058,7 @@ export interface SearchPlaceIndexForPositionRequest {
   Position: number[];
   MaxResults?: number | undefined;
   Language?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchPlaceIndexForPositionSummary {
   Position: number[];
@@ -1069,41 +1069,41 @@ export interface SearchPlaceIndexForPositionSummary {
 export interface SearchForPositionResult {
   Place: Place;
   Distance: number;
-  PlaceId?: string | redacted.Redacted<string> | undefined;
+  PlaceId?: redacted.Redacted<string> | undefined;
 }
 export type SearchForPositionResultList = SearchForPositionResult[];
 export interface SearchPlaceIndexForPositionResponse {
   Summary: SearchPlaceIndexForPositionSummary;
   Results: SearchForPositionResult[];
 }
-export type CountryCodeList = (string | redacted.Redacted<string>)[];
-export type FilterPlaceCategoryList = (string | redacted.Redacted<string>)[];
+export type CountryCodeList = redacted.Redacted<string>[];
+export type FilterPlaceCategoryList = redacted.Redacted<string>[];
 export interface SearchPlaceIndexForSuggestionsRequest {
   IndexName: string;
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchPlaceIndexForSuggestionsSummary {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   DataSource: string;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
 }
 export interface SearchForSuggestionsResult {
-  Text: string | redacted.Redacted<string>;
-  PlaceId?: string | redacted.Redacted<string> | undefined;
-  Categories?: (string | redacted.Redacted<string>)[] | undefined;
-  SupplementalCategories?: (string | redacted.Redacted<string>)[] | undefined;
+  Text: redacted.Redacted<string>;
+  PlaceId?: redacted.Redacted<string> | undefined;
+  Categories?: redacted.Redacted<string>[] | undefined;
+  SupplementalCategories?: redacted.Redacted<string>[] | undefined;
 }
 export type SearchForSuggestionsResultList = SearchForSuggestionsResult[];
 export interface SearchPlaceIndexForSuggestionsResponse {
@@ -1112,31 +1112,31 @@ export interface SearchPlaceIndexForSuggestionsResponse {
 }
 export interface SearchPlaceIndexForTextRequest {
   IndexName: string;
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchPlaceIndexForTextSummary {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   ResultBBox?: number[] | undefined;
   DataSource: string;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
 }
 export interface SearchForTextResult {
   Place: Place;
   Distance?: number | undefined;
   Relevance?: number | undefined;
-  PlaceId?: string | redacted.Redacted<string> | undefined;
+  PlaceId?: redacted.Redacted<string> | undefined;
 }
 export type SearchForTextResultList = SearchForTextResult[];
 export interface SearchPlaceIndexForTextResponse {
@@ -1195,9 +1195,9 @@ export interface UpdateKeyResponse {
   KeyName: string;
   UpdateTime: Date;
 }
-export type CountryCode3OrEmpty = string | redacted.Redacted<string>;
+export type CountryCode3OrEmpty = redacted.Redacted<string>;
 export interface MapConfigurationUpdate {
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   CustomLayers?: string[] | undefined;
 }
 export interface UpdateMapRequest {

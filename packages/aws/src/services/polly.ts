@@ -316,10 +316,10 @@ export type CustomVoiceLanguageCode =
 export type TermsAccepted = boolean;
 export type AudioFormat = "wav" | "flac" | "ogg_vorbis" | "mp3" | (string & {});
 export type S3Url = string;
-export type RecordingBytes = Uint8Array | redacted.Redacted<Uint8Array>;
+export type RecordingBytes = redacted.Redacted<Uint8Array>;
 export interface RecordingData {
   S3Url?: string | undefined;
-  Bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface Recording {
   Format: AudioFormat;
@@ -567,9 +567,9 @@ export interface DescribeVoicesOutput {
 export interface GetLexiconInput {
   Name: string;
 }
-export type LexiconContent = string | redacted.Redacted<string>;
+export type LexiconContent = redacted.Redacted<string>;
 export interface Lexicon {
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
 }
 export type Alphabet = string;
@@ -670,7 +670,7 @@ export interface ListTagsForResourceOutput {
 }
 export interface PutLexiconInput {
   Name: string;
-  Content: string | redacted.Redacted<string>;
+  Content: redacted.Redacted<string>;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface PutLexiconOutput {}

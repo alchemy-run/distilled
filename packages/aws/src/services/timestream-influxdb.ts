@@ -292,8 +292,8 @@ export interface CreateDbBackupOutput {
   maintenanceSchedule?: MaintenanceSchedule | undefined;
 }
 export type DbClusterName = string;
-export type Username = string | redacted.Redacted<string>;
-export type Password = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export type Organization = string;
 export type Bucket = string;
 export type Port = number;
@@ -318,8 +318,8 @@ export interface DbBackupConfiguration {
 export type DbBackupConfigurationInputList = DbBackupConfiguration[];
 export interface CreateDbClusterInput {
   name: string;
-  username?: string | redacted.Redacted<string> | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  username?: redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
   organization?: string | undefined;
   bucket?: string | undefined;
   port?: number | undefined;
@@ -364,8 +364,8 @@ export type DbInstanceName = string;
 export type DeploymentType = "SINGLE_AZ" | "WITH_MULTIAZ_STANDBY" | (string & {});
 export interface CreateDbInstanceInput {
   name: string;
-  username?: string | redacted.Redacted<string> | undefined;
-  password: string | redacted.Redacted<string>;
+  username?: redacted.Redacted<string> | undefined;
+  password: redacted.Redacted<string>;
   organization?: string | undefined;
   bucket?: string | undefined;
   dbInstanceType: DbInstanceType;

@@ -1305,7 +1305,7 @@ export interface GetSensitiveDataOccurrencesRequest {
 }
 export type __stringMin1Max128 = string;
 export interface DetectedDataDetails {
-  value?: string | redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
 }
 export type __listOfDetectedDataDetails = DetectedDataDetails[];
 const __listOfDetectedDataDetails = /*@__PURE__*/ __L.at(__c68, 2);

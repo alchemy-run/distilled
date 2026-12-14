@@ -589,7 +589,7 @@ export interface CreateDeliverabilityTestReportResponse {
   DeliverabilityTestStatus: DeliverabilityTestStatus;
 }
 export type Selector = string;
-export type PrivateKey = string | redacted.Redacted<string>;
+export type PrivateKey = redacted.Redacted<string>;
 export type DkimSigningKeyLength = "RSA_1024_BIT" | "RSA_2048_BIT" | (string & {});
 export type DkimSigningAttributesOrigin =
   | "AWS_SES"
@@ -626,7 +626,7 @@ export type DkimSigningAttributesOrigin =
   | (string & {});
 export interface DkimSigningAttributes {
   DomainSigningSelector?: string | undefined;
-  DomainSigningPrivateKey?: string | redacted.Redacted<string> | undefined;
+  DomainSigningPrivateKey?: redacted.Redacted<string> | undefined;
   NextSigningKeyLength?: DkimSigningKeyLength | undefined;
   DomainSigningAttributesOrigin?: DkimSigningAttributesOrigin | undefined;
 }
@@ -691,10 +691,10 @@ export interface MetricsDataSource {
   StartDate: Date;
   EndDate: Date;
 }
-export type InsightsEmailAddress = string | redacted.Redacted<string>;
-export type EmailAddressFilterList = (string | redacted.Redacted<string>)[];
-export type EmailSubject = string | redacted.Redacted<string>;
-export type EmailSubjectFilterList = (string | redacted.Redacted<string>)[];
+export type InsightsEmailAddress = redacted.Redacted<string>;
+export type EmailAddressFilterList = redacted.Redacted<string>[];
+export type EmailSubject = redacted.Redacted<string>;
+export type EmailSubjectFilterList = redacted.Redacted<string>[];
 export type Isp = string;
 export type IspFilterList = string[];
 export type TenantName = string;
@@ -711,9 +711,9 @@ export type LastDeliveryEventList = DeliveryEventType[];
 export type EngagementEventType = "OPEN" | "CLICK" | (string & {});
 export type LastEngagementEventList = EngagementEventType[];
 export interface MessageInsightsFilters {
-  FromEmailAddress?: (string | redacted.Redacted<string>)[] | undefined;
-  Destination?: (string | redacted.Redacted<string>)[] | undefined;
-  Subject?: (string | redacted.Redacted<string>)[] | undefined;
+  FromEmailAddress?: redacted.Redacted<string>[] | undefined;
+  Destination?: redacted.Redacted<string>[] | undefined;
+  Subject?: redacted.Redacted<string>[] | undefined;
   Isp?: string[] | undefined;
   TenantName?: string[] | undefined;
   LastDeliveryEvent?: DeliveryEventType[] | undefined;
@@ -895,11 +895,11 @@ export interface SuppressionAttributes {
   ValidationAttributes?: SuppressionValidationAttributes | undefined;
 }
 export type MailType = "MARKETING" | "TRANSACTIONAL" | (string & {});
-export type WebsiteURL = string | redacted.Redacted<string>;
+export type WebsiteURL = redacted.Redacted<string>;
 export type ContactLanguage = "EN" | "JA" | (string & {});
-export type UseCaseDescription = string | redacted.Redacted<string>;
-export type AdditionalContactEmailAddress = string | redacted.Redacted<string>;
-export type AdditionalContactEmailAddresses = (string | redacted.Redacted<string>)[];
+export type UseCaseDescription = redacted.Redacted<string>;
+export type AdditionalContactEmailAddress = redacted.Redacted<string>;
+export type AdditionalContactEmailAddresses = redacted.Redacted<string>[];
 export type ReviewStatus = "PENDING" | "FAILED" | "GRANTED" | "DENIED" | (string & {});
 export type CaseId = string;
 export interface ReviewDetails {
@@ -908,10 +908,10 @@ export interface ReviewDetails {
 }
 export interface AccountDetails {
   MailType?: MailType | undefined;
-  WebsiteURL?: string | redacted.Redacted<string> | undefined;
+  WebsiteURL?: redacted.Redacted<string> | undefined;
   ContactLanguage?: ContactLanguage | undefined;
-  UseCaseDescription?: string | redacted.Redacted<string> | undefined;
-  AdditionalContactEmailAddresses?: (string | redacted.Redacted<string>)[] | undefined;
+  UseCaseDescription?: redacted.Redacted<string> | undefined;
+  AdditionalContactEmailAddresses?: redacted.Redacted<string>[] | undefined;
   ReviewDetails?: ReviewDetails | undefined;
 }
 export interface DashboardAttributes {
@@ -1374,15 +1374,15 @@ export interface InsightsEvent {
 }
 export type InsightsEvents = InsightsEvent[];
 export interface EmailInsights {
-  Destination?: string | redacted.Redacted<string> | undefined;
+  Destination?: redacted.Redacted<string> | undefined;
   Isp?: string | undefined;
   Events?: InsightsEvent[] | undefined;
 }
 export type EmailInsightsList = EmailInsights[];
 export interface GetMessageInsightsResponse {
   MessageId?: string | undefined;
-  FromEmailAddress?: string | redacted.Redacted<string> | undefined;
-  Subject?: string | redacted.Redacted<string> | undefined;
+  FromEmailAddress?: redacted.Redacted<string> | undefined;
+  Subject?: redacted.Redacted<string> | undefined;
   EmailTags?: MessageTag[] | undefined;
   Insights?: EmailInsights[] | undefined;
 }
@@ -1830,10 +1830,10 @@ export interface PutAccountDeliveryAttributesResponse {}
 export type EnabledWrapper = boolean;
 export interface PutAccountDetailsRequest {
   MailType: MailType;
-  WebsiteURL: string | redacted.Redacted<string>;
+  WebsiteURL: redacted.Redacted<string>;
   ContactLanguage?: ContactLanguage | undefined;
-  UseCaseDescription?: string | redacted.Redacted<string> | undefined;
-  AdditionalContactEmailAddresses?: (string | redacted.Redacted<string>)[] | undefined;
+  UseCaseDescription?: redacted.Redacted<string> | undefined;
+  AdditionalContactEmailAddresses?: redacted.Redacted<string>[] | undefined;
   ProductionAccessEnabled?: boolean | undefined;
 }
 export interface PutAccountDetailsResponse {}

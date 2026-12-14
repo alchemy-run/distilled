@@ -180,7 +180,7 @@ export class ValidationException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type CustomAttributesHeader = string | redacted.Redacted<string>;
+export type CustomAttributesHeader = redacted.Redacted<string>;
 export interface InvokeInferenceRouterInput {
   InferenceRouterName: string;
   RoutingTargetName: string;
@@ -188,7 +188,7 @@ export interface InvokeInferenceRouterInput {
   Accept?: string | undefined;
   InferenceId?: string | undefined;
   PrefixAwareId?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
   Body: T.StreamingInputBody;
 }
 export interface InvokeInferenceRouterOutput {
@@ -197,14 +197,14 @@ export interface InvokeInferenceRouterOutput {
   InvokedRoutedResourceArn?: string | undefined;
   RoutingReason?: string | undefined;
   InvokedProductionVariant?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
 }
 export interface InvokeInferenceRouterAsyncInput {
   InferenceRouterName: string;
   RoutingTargetName: string;
   ContentType?: string | undefined;
   Accept?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
   InferenceId?: string | undefined;
   InputLocation: string;
   S3OutputPathExtension?: string | undefined;

@@ -486,9 +486,9 @@ export interface ListViewsOutput {
   Views?: string[] | undefined;
   NextToken?: string | undefined;
 }
-export type QueryString = string | redacted.Redacted<string>;
+export type QueryString = redacted.Redacted<string>;
 export interface SearchInput {
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   MaxResults?: number | undefined;
   ViewArn?: string | undefined;
   NextToken?: string | undefined;

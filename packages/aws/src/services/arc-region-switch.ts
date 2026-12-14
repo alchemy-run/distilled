@@ -230,12 +230,12 @@ export interface CancelPlanExecutionRequest {
 export interface CancelPlanExecutionResponse {}
 export type IamRoleArn = string;
 export type LambdaArn = string;
-export type LambdaPayload = string | redacted.Redacted<string>;
+export type LambdaPayload = redacted.Redacted<string>;
 export interface Lambdas {
   crossAccountRole?: string | undefined;
   externalId?: string | undefined;
   arn?: string | undefined;
-  payload?: string | redacted.Redacted<string> | undefined;
+  payload?: redacted.Redacted<string> | undefined;
 }
 export type LambdaList = Lambdas[];
 export type RegionToRunIn =

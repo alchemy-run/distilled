@@ -641,10 +641,10 @@ export interface RegisterComputeNodeGroupInstanceRequest {
   clusterIdentifier: string;
   bootstrapId: string;
 }
-export type SharedSecret = string | redacted.Redacted<string>;
+export type SharedSecret = redacted.Redacted<string>;
 export interface RegisterComputeNodeGroupInstanceResponse {
   nodeID: string;
-  sharedSecret: string | redacted.Redacted<string>;
+  sharedSecret: redacted.Redacted<string>;
   endpoints: Endpoint[];
   clusterName?: string | undefined;
   computeNodeGroupId?: string | undefined;

@@ -272,26 +272,26 @@ export interface App {
 export interface CreateAppResponse {
   app: App;
 }
-export type LegalName = string | redacted.Redacted<string>;
-export type AddressLine = string | redacted.Redacted<string>;
-export type AddressCity = string | redacted.Redacted<string>;
-export type AddressState = string | redacted.Redacted<string>;
-export type PostalCode = string | redacted.Redacted<string>;
+export type LegalName = redacted.Redacted<string>;
+export type AddressLine = redacted.Redacted<string>;
+export type AddressCity = redacted.Redacted<string>;
+export type AddressState = redacted.Redacted<string>;
+export type PostalCode = redacted.Redacted<string>;
 export type CountryCode = string;
 export interface DeveloperAddress {
-  street1: string | redacted.Redacted<string>;
-  street2?: string | redacted.Redacted<string> | undefined;
-  city: string | redacted.Redacted<string>;
-  state: string | redacted.Redacted<string>;
-  postalCode: string | redacted.Redacted<string>;
+  street1: redacted.Redacted<string>;
+  street2?: redacted.Redacted<string> | undefined;
+  city: redacted.Redacted<string>;
+  state: redacted.Redacted<string>;
+  postalCode: redacted.Redacted<string>;
   country: string;
 }
-export type TaxRegistrationNumber = string | redacted.Redacted<string>;
+export type TaxRegistrationNumber = redacted.Redacted<string>;
 export type BusinessType = "INDIVIDUAL" | "REGISTERED_BUSINESS" | (string & {});
-export type Email = string | redacted.Redacted<string>;
-export type SellerDisplayName = string | redacted.Redacted<string>;
-export type SupportPhone = string | redacted.Redacted<string>;
-export type InvoiceLogo = Uint8Array | redacted.Redacted<Uint8Array>;
+export type Email = redacted.Redacted<string>;
+export type SellerDisplayName = redacted.Redacted<string>;
+export type SupportPhone = redacted.Redacted<string>;
+export type InvoiceLogo = redacted.Redacted<Uint8Array>;
 export type TaxCollectionType = string;
 export type TaxRegistrationType =
   | "SALES_USE"
@@ -309,29 +309,29 @@ export type TaxRegistrationType =
   | "NPWP"
   | "NCID"
   | (string & {});
-export type TaxRegistrationId = string | redacted.Redacted<string>;
+export type TaxRegistrationId = redacted.Redacted<string>;
 export type TaxLocalityCode = string;
 export interface TaxRegistration {
   countryCode: string;
-  state?: string | redacted.Redacted<string> | undefined;
+  state?: redacted.Redacted<string> | undefined;
   collectionType: string;
   registrationType?: TaxRegistrationType | undefined;
-  registrationId?: string | redacted.Redacted<string> | undefined;
+  registrationId?: redacted.Redacted<string> | undefined;
   locality?: string | undefined;
 }
 export type TaxRegistrationList = TaxRegistration[];
 export type Url = string;
 export interface CreateAppPaymentRegistrationRequest {
   appId: string;
-  legalName?: string | redacted.Redacted<string> | undefined;
+  legalName?: redacted.Redacted<string> | undefined;
   developerAddress?: DeveloperAddress | undefined;
-  taxRegistrationNumber?: string | redacted.Redacted<string> | undefined;
+  taxRegistrationNumber?: redacted.Redacted<string> | undefined;
   businessType?: BusinessType | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  supportEmail?: string | redacted.Redacted<string> | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  supportPhone?: string | redacted.Redacted<string> | undefined;
-  invoiceLogo?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  supportEmail?: redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  supportPhone?: redacted.Redacted<string> | undefined;
+  invoiceLogo?: redacted.Redacted<Uint8Array> | undefined;
   taxRegistrations?: TaxRegistration[] | undefined;
   returnUrl: string;
   refreshUrl: string;
@@ -352,13 +352,13 @@ export interface CreateBillingPortalSessionRequest {
   clientToken?: string | undefined;
   scope: RequestScope;
 }
-export type EndUserPricingUrl = string | redacted.Redacted<string>;
-export type SessionToken = string | redacted.Redacted<string>;
+export type EndUserPricingUrl = redacted.Redacted<string>;
+export type SessionToken = redacted.Redacted<string>;
 export interface CreateBillingPortalSessionResponse {
-  billingPortalUrl: string | redacted.Redacted<string>;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  billingPortalUrl: redacted.Redacted<string>;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiresAt: Date;
-  manageToken?: string | redacted.Redacted<string> | undefined;
+  manageToken?: redacted.Redacted<string> | undefined;
 }
 export type MetricDisplayName = string;
 export type MetricDescription = string;
@@ -548,8 +548,8 @@ export interface SubscriptionChange {
   effectiveAt: Date;
 }
 export interface PlanSelectionRedirect {
-  pricingUrl: string | redacted.Redacted<string>;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  pricingUrl: redacted.Redacted<string>;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiresAt?: Date | undefined;
 }
 export type CheckoutOutcome =
@@ -654,14 +654,14 @@ export interface AppPaymentRegistration {
   paymentRegistrationId?: string | undefined;
   paymentRegistrationStatus?: PaymentRegistrationStatus | undefined;
   additionalAppEligibility?: AdditionalAppEligibility | undefined;
-  legalName?: string | redacted.Redacted<string> | undefined;
+  legalName?: redacted.Redacted<string> | undefined;
   developerAddress?: DeveloperAddress | undefined;
-  taxRegistrationNumber?: string | redacted.Redacted<string> | undefined;
+  taxRegistrationNumber?: redacted.Redacted<string> | undefined;
   businessType?: BusinessType | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  supportEmail?: string | redacted.Redacted<string> | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  supportPhone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  supportEmail?: redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  supportPhone?: redacted.Redacted<string> | undefined;
   taxRegistrations?: TaxRegistration[] | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
@@ -877,13 +877,13 @@ export interface FeatureScores {
   weights?: { [key: string]: number | undefined } | undefined;
 }
 export type CostSource = "ACTUALS" | "LIVE" | "ESTIMATE" | "NONE" | (string & {});
-export type UnknownCostName = string | redacted.Redacted<string>;
-export type UnknownCostList = (string | redacted.Redacted<string>)[];
+export type UnknownCostName = redacted.Redacted<string>;
+export type UnknownCostList = redacted.Redacted<string>[];
 export type MarginFraction = number;
 export type MarginList = number[];
 export interface CostInputs {
   source?: CostSource | undefined;
-  unknown?: (string | redacted.Redacted<string>)[] | undefined;
+  unknown?: redacted.Redacted<string>[] | undefined;
   fixedMonthlyCost?: number | undefined;
   margins?: number[] | undefined;
 }
@@ -977,21 +977,17 @@ export interface PlanOptions {
   planPrices?: PlanPrice[] | undefined;
   publishedPrice?: PublishedPrice | undefined;
 }
-export type SensitiveAssumptionText = string | redacted.Redacted<string>;
+export type SensitiveAssumptionText = redacted.Redacted<string>;
 export type BillableActionName = string;
 export type UsageSource = "ESTIMATE" | "MEASURED" | (string & {});
 export type UsageSourceMap = { [key: string]: UsageSource | undefined };
-export type CustomerTypeDescriptionMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type CustomerTypeDescriptionMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface RequestContext {
-  nonAwsCostsNote?: string | redacted.Redacted<string> | undefined;
-  valueBasis?: string | redacted.Redacted<string> | undefined;
-  expectedUsersBasis?: string | redacted.Redacted<string> | undefined;
+  nonAwsCostsNote?: redacted.Redacted<string> | undefined;
+  valueBasis?: redacted.Redacted<string> | undefined;
+  expectedUsersBasis?: redacted.Redacted<string> | undefined;
   usageSources?: { [key: string]: UsageSource | undefined } | undefined;
-  customerTypeDescriptions?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  customerTypeDescriptions?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetPlanRecommendationRequest {
   appName?: string | undefined;
@@ -1051,7 +1047,7 @@ export type RecommendationVerdict =
   | "COST_NOT_CHECKED"
   | (string & {});
 export type RecommendationConfidence = "HIGH" | "MEDIUM" | "LOW" | (string & {});
-export type RecommendationText = string | redacted.Redacted<string>;
+export type RecommendationText = redacted.Redacted<string>;
 export type PlanRecommendationCostStatus =
   | "COMPLETE"
   | "INCOMPLETE"
@@ -1084,7 +1080,7 @@ export type ComparableNameList = string[];
 export interface DroppedComparable {
   name: string;
   price: Price;
-  reason: string | redacted.Redacted<string>;
+  reason: redacted.Redacted<string>;
 }
 export type DroppedComparableList = DroppedComparable[];
 export interface AlternativesOutcome {
@@ -1142,7 +1138,7 @@ export interface PricingAnalysis {
   frictionAlternative?: PricingModel | undefined;
 }
 export type RecommendationVersion = string;
-export type RenderedText = string | redacted.Redacted<string>;
+export type RenderedText = redacted.Redacted<string>;
 export interface GetPlanRecommendationResponse {
   pricingModel: PricingModel;
   recommendedPrice?: Price | undefined;
@@ -1152,15 +1148,15 @@ export interface GetPlanRecommendationResponse {
   creditPacks: RecommendedCreditPack[];
   verdict: RecommendationVerdict;
   confidence: RecommendationConfidence;
-  confidenceReason: string | redacted.Redacted<string>;
-  basis: string | redacted.Redacted<string>;
+  confidenceReason: redacted.Redacted<string>;
+  basis: redacted.Redacted<string>;
   costs: CostOutcome;
   alternatives: AlternativesOutcome;
   planOptions: PlanOptionsOutcome;
   analysis: PricingAnalysis;
   recommendationVersion: string;
-  summary: string | redacted.Redacted<string>;
-  details: string | redacted.Redacted<string>;
+  summary: redacted.Redacted<string>;
+  details: redacted.Redacted<string>;
 }
 export interface GetSubscriptionRequest {
   appId: string;
@@ -1399,14 +1395,14 @@ export interface UpdateAppResponse {
 export interface UpdateAppPaymentRegistrationRequest {
   appId: string;
   paymentRegistrationId?: string | undefined;
-  legalName?: string | redacted.Redacted<string> | undefined;
+  legalName?: redacted.Redacted<string> | undefined;
   developerAddress?: DeveloperAddress | undefined;
-  taxRegistrationNumber?: string | redacted.Redacted<string> | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  supportEmail?: string | redacted.Redacted<string> | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  supportPhone?: string | redacted.Redacted<string> | undefined;
-  invoiceLogo?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  taxRegistrationNumber?: redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  supportEmail?: redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  supportPhone?: redacted.Redacted<string> | undefined;
+  invoiceLogo?: redacted.Redacted<Uint8Array> | undefined;
   taxRegistrations?: TaxRegistration[] | undefined;
   scope: RequestScope;
 }

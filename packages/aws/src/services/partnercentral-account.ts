@@ -177,7 +177,7 @@ export type ConnectionArn = string;
 export type AwsAccountId = string;
 export type ConnectionType = "OPPORTUNITY_COLLABORATION" | "SUBSIDIARY" | (string & {});
 export type Email = string;
-export type SensitiveUnicodeString = string | redacted.Redacted<string>;
+export type SensitiveUnicodeString = redacted.Redacted<string>;
 export type ConnectionTypeStatus = "ACTIVE" | "CANCELED" | (string & {});
 export type PartnerProfileId = string;
 export type UnicodeString = string;
@@ -200,7 +200,7 @@ export type Participant =
 export interface ConnectionTypeDetail {
   CreatedAt: Date;
   InviterEmail: string;
-  InviterName: string | redacted.Redacted<string>;
+  InviterName: redacted.Redacted<string>;
   Status: ConnectionTypeStatus;
   CanceledAt?: Date | undefined;
   CanceledBy?: string | undefined;
@@ -221,13 +221,13 @@ export interface AcceptConnectionInvitationResponse {
   Connection: Connection;
 }
 export type PartnerIdentifier = string;
-export type EmailVerificationCode = string | redacted.Redacted<string>;
+export type EmailVerificationCode = redacted.Redacted<string>;
 export interface AssociateAwsTrainingCertificationEmailDomainRequest {
   Catalog: string;
   Identifier: string;
   ClientToken?: string | undefined;
   Email: string;
-  EmailVerificationCode: string | redacted.Redacted<string>;
+  EmailVerificationCode: redacted.Redacted<string>;
 }
 export interface AssociateAwsTrainingCertificationEmailDomainResponse {}
 export type BusinessPlanIdentifier = string;
@@ -521,7 +521,7 @@ export type BusinessPlanLocation =
   | "ZM"
   | "ZW"
   | (string & {});
-export type AnalysisDocument = string | redacted.Redacted<string>;
+export type AnalysisDocument = redacted.Redacted<string>;
 export type BusinessPlanStatus =
   | "DRAFT"
   | "ACTIVE"
@@ -536,7 +536,7 @@ export interface CancelBusinessPlanResponse {
   Name: string;
   EndedAt: Date;
   Location: BusinessPlanLocation;
-  AnalysisDocument: string | redacted.Redacted<string>;
+  AnalysisDocument: redacted.Redacted<string>;
   Status: BusinessPlanStatus;
   CreatedAt: Date;
   UpdatedAt: Date;
@@ -644,7 +644,7 @@ export interface CancelConnectionInvitationResponse {
   Status: InvitationStatus;
   InvitationMessage: string;
   InviterEmail: string;
-  InviterName: string | redacted.Redacted<string>;
+  InviterName: redacted.Redacted<string>;
 }
 export type ProfileTaskId = string;
 export interface CancelProfileUpdateTaskRequest {
@@ -772,7 +772,7 @@ export interface CreateBusinessPlanRequest {
   Name: string;
   EndedAt?: Date | undefined;
   Location: BusinessPlanLocation;
-  AnalysisDocument?: string | redacted.Redacted<string> | undefined;
+  AnalysisDocument?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface CreateBusinessPlanResponse {
@@ -782,7 +782,7 @@ export interface CreateBusinessPlanResponse {
   Name: string;
   EndedAt: Date;
   Location: BusinessPlanLocation;
-  AnalysisDocument: string | redacted.Redacted<string>;
+  AnalysisDocument: redacted.Redacted<string>;
   Status: BusinessPlanStatus;
   CreatedAt: Date;
   UpdatedAt: Date;
@@ -805,7 +805,7 @@ export type BusinessPlanItemStatus =
   | "MISSED"
   | "NOT_COMPLETE"
   | (string & {});
-export type BusinessPlanItemOwner = string | redacted.Redacted<string>;
+export type BusinessPlanItemOwner = redacted.Redacted<string>;
 export type BusinessPlanItemStage = "BUILD" | "MARKET" | "SELL" | "ONBOARD" | (string & {});
 export type BusinessPlanItemIdList = string[];
 export type BusinessPlanItemKeyword = string;
@@ -817,7 +817,7 @@ export interface CreateBusinessPlanItemRequest {
   Type: BusinessPlanItemType;
   Name: string;
   Status?: BusinessPlanItemStatus | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   Location?: BusinessPlanLocation | undefined;
   Stage?: BusinessPlanItemStage | undefined;
   DueAt?: Date | undefined;
@@ -835,7 +835,7 @@ export interface CreateBusinessPlanItemResponse {
   Catalog: string;
   Type: BusinessPlanItemType;
   Name?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   Status: BusinessPlanItemStatus;
   CompletionStatus?: CompletionStatus | undefined;
   Stage?: BusinessPlanItemStage | undefined;
@@ -854,7 +854,7 @@ export interface CreateConnectionInvitationRequest {
   ConnectionType: ConnectionType;
   Email: string;
   Message: string;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   ReceiverIdentifier: string;
 }
 export interface CreateConnectionInvitationResponse {
@@ -871,21 +871,21 @@ export interface CreateConnectionInvitationResponse {
   Status: InvitationStatus;
   InvitationMessage: string;
   InviterEmail: string;
-  InviterName: string | redacted.Redacted<string>;
+  InviterName: redacted.Redacted<string>;
 }
 export interface AllianceLeadContact {
-  FirstName: string | redacted.Redacted<string>;
-  LastName: string | redacted.Redacted<string>;
+  FirstName: redacted.Redacted<string>;
+  LastName: redacted.Redacted<string>;
   Email: string;
-  BusinessTitle: string | redacted.Redacted<string>;
+  BusinessTitle: redacted.Redacted<string>;
 }
 export interface CreatePartnerRequest {
   Catalog: string;
   ClientToken?: string | undefined;
-  LegalName: string | redacted.Redacted<string>;
+  LegalName: redacted.Redacted<string>;
   PrimarySolutionType: PrimarySolutionType;
   AllianceLeadContact: AllianceLeadContact;
-  EmailVerificationCode: string | redacted.Redacted<string>;
+  EmailVerificationCode: redacted.Redacted<string>;
   Tags?: Tag[] | undefined;
 }
 export interface PartnerProfile {
@@ -910,7 +910,7 @@ export interface CreatePartnerResponse {
   Catalog: string;
   Arn: string;
   Id: string;
-  LegalName: string | redacted.Redacted<string>;
+  LegalName: redacted.Redacted<string>;
   CreatedAt: Date;
   Profile: PartnerProfile;
   AwsTrainingCertificationEmailDomains?: PartnerDomain[] | undefined;
@@ -984,7 +984,7 @@ export interface GetBusinessPlanResponse {
   Name: string;
   EndedAt: Date;
   Location: BusinessPlanLocation;
-  AnalysisDocument: string | redacted.Redacted<string>;
+  AnalysisDocument: redacted.Redacted<string>;
   Status: BusinessPlanStatus;
   CreatedAt: Date;
   UpdatedAt: Date;
@@ -1002,13 +1002,13 @@ export interface AttachmentDetail {
   ContentType?: string | undefined;
   CreatedAt: Date;
 }
-export type AttachmentDownloadUrl = string | redacted.Redacted<string>;
+export type AttachmentDownloadUrl = redacted.Redacted<string>;
 export interface GetBusinessPlanAttachmentResponse {
   Id: string;
   Arn: string;
   Catalog: string;
   Attachment: AttachmentDetail;
-  DownloadUrl: string | redacted.Redacted<string>;
+  DownloadUrl: redacted.Redacted<string>;
 }
 export type BusinessPlanAttachmentImportTaskId = string;
 export interface GetBusinessPlanAttachmentImportTaskRequest {
@@ -1046,7 +1046,7 @@ export interface GetBusinessPlanItemResponse {
   Catalog: string;
   Type: BusinessPlanItemType;
   Name?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   Status: BusinessPlanItemStatus;
   CompletionStatus?: CompletionStatus | undefined;
   Stage?: BusinessPlanItemStage | undefined;
@@ -1123,7 +1123,7 @@ export interface GetConnectionInvitationResponse {
   Status: InvitationStatus;
   InvitationMessage: string;
   InviterEmail: string;
-  InviterName: string | redacted.Redacted<string>;
+  InviterName: redacted.Redacted<string>;
 }
 export interface GetConnectionPreferencesRequest {
   Catalog: string;
@@ -1148,7 +1148,7 @@ export interface GetPartnerResponse {
   Catalog: string;
   Arn: string;
   Id: string;
-  LegalName: string | redacted.Redacted<string>;
+  LegalName: redacted.Redacted<string>;
   CreatedAt: Date;
   Profile: PartnerProfile;
   AwsTrainingCertificationEmailDomains?: PartnerDomain[] | undefined;
@@ -1243,12 +1243,12 @@ export type VerificationStatus =
   | "REJECTED"
   | (string & {});
 export type VerificationStatusReason = string;
-export type LegalName = string | redacted.Redacted<string>;
-export type RegistrationId = string | redacted.Redacted<string>;
+export type LegalName = redacted.Redacted<string>;
+export type RegistrationId = redacted.Redacted<string>;
 export type JurisdictionCode = string;
 export interface BusinessVerificationDetails {
-  LegalName: string | redacted.Redacted<string>;
-  RegistrationId: string | redacted.Redacted<string>;
+  LegalName: redacted.Redacted<string>;
+  RegistrationId: redacted.Redacted<string>;
   CountryCode: string;
   JurisdictionOfIncorporation?: string | undefined;
 }
@@ -1395,7 +1395,7 @@ export interface BusinessPlanItemSummary {
   Type: BusinessPlanItemType;
   Name?: string | undefined;
   DisplayName?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   Status: BusinessPlanItemStatus;
   Stage?: BusinessPlanItemStage | undefined;
   Location?: BusinessPlanLocation | undefined;
@@ -1517,7 +1517,7 @@ export interface PartnerSummary {
   Catalog: string;
   Arn: string;
   Id: string;
-  LegalName: string | redacted.Redacted<string>;
+  LegalName: redacted.Redacted<string>;
   CreatedAt: Date;
 }
 export type PartnerSummaryList = PartnerSummary[];
@@ -1537,7 +1537,7 @@ export interface PutAllianceLeadContactRequest {
   Catalog: string;
   Identifier: string;
   AllianceLeadContact: AllianceLeadContact;
-  EmailVerificationCode?: string | redacted.Redacted<string> | undefined;
+  EmailVerificationCode?: redacted.Redacted<string> | undefined;
 }
 export interface PutAllianceLeadContactResponse {
   Catalog: string;
@@ -1586,18 +1586,18 @@ export interface RejectConnectionInvitationResponse {
   Status: InvitationStatus;
   InvitationMessage: string;
   InviterEmail: string;
-  InviterName: string | redacted.Redacted<string>;
+  InviterName: redacted.Redacted<string>;
 }
 export interface SendEmailVerificationCodeRequest {
   Catalog: string;
   Email: string;
 }
 export interface SendEmailVerificationCodeResponse {}
-export type FileUrl = string | redacted.Redacted<string>;
+export type FileUrl = redacted.Redacted<string>;
 export interface StartBusinessPlanAttachmentImportTaskRequest {
   Catalog: string;
   PlanIdentifier: string;
-  FileUrl: string | redacted.Redacted<string>;
+  FileUrl: redacted.Redacted<string>;
   PlanItemId?: string | undefined;
   ClientToken?: string | undefined;
 }
@@ -1714,7 +1714,7 @@ export interface UpdateBusinessPlanRequest {
   Name?: string | undefined;
   EndedAt?: Date | undefined;
   Location?: BusinessPlanLocation | undefined;
-  AnalysisDocument?: string | redacted.Redacted<string> | undefined;
+  AnalysisDocument?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateBusinessPlanResponse {
   Id: string;
@@ -1723,7 +1723,7 @@ export interface UpdateBusinessPlanResponse {
   Name: string;
   EndedAt: Date;
   Location: BusinessPlanLocation;
-  AnalysisDocument: string | redacted.Redacted<string>;
+  AnalysisDocument: redacted.Redacted<string>;
   Status: BusinessPlanStatus;
   CreatedAt: Date;
   UpdatedAt: Date;
@@ -1734,7 +1734,7 @@ export interface UpdateBusinessPlanItemRequest {
   Type?: BusinessPlanItemType | undefined;
   Name: string;
   Status?: BusinessPlanItemStatus | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   Location?: BusinessPlanLocation | undefined;
   Stage?: BusinessPlanItemStage | undefined;
   DueAt?: Date | undefined;
@@ -1751,7 +1751,7 @@ export interface UpdateBusinessPlanItemResponse {
   Catalog: string;
   Type: BusinessPlanItemType;
   Name?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   Status: BusinessPlanItemStatus;
   CompletionStatus?: CompletionStatus | undefined;
   Stage?: BusinessPlanItemStage | undefined;

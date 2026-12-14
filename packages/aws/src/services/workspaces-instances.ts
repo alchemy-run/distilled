@@ -189,9 +189,9 @@ export interface AssociateVolumeRequest {
 }
 export interface AssociateVolumeResponse {}
 export type String64 = string;
-export type ClientToken = string | redacted.Redacted<string>;
+export type ClientToken = redacted.Redacted<string>;
 export type NonNegativeInteger = number;
-export type KmsKeyId = string | redacted.Redacted<string>;
+export type KmsKeyId = redacted.Redacted<string>;
 export type VolumeSizeInGB = number;
 export type SnapshotId = string;
 export type ResourceTypeEnum =
@@ -223,10 +223,10 @@ export type VolumeTypeEnum =
   | (string & {});
 export interface CreateVolumeRequest {
   AvailabilityZone: string;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   Encrypted?: boolean | undefined;
   Iops?: number | undefined;
-  KmsKeyId?: string | redacted.Redacted<string> | undefined;
+  KmsKeyId?: redacted.Redacted<string> | undefined;
   SizeInGB?: number | undefined;
   SnapshotId?: string | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
@@ -239,7 +239,7 @@ export interface CreateVolumeResponse {
 export interface EbsBlockDevice {
   VolumeType?: VolumeTypeEnum | undefined;
   Encrypted?: boolean | undefined;
-  KmsKeyId?: string | redacted.Redacted<string> | undefined;
+  KmsKeyId?: redacted.Redacted<string> | undefined;
   Iops?: number | undefined;
   Throughput?: number | undefined;
   VolumeSize?: number | undefined;
@@ -305,9 +305,9 @@ export interface InstanceMarketOptionsRequest {
   SpotOptions?: SpotMarketOptions | undefined;
 }
 export type InstanceType = string;
-export type Ipv6Address = string | redacted.Redacted<string>;
+export type Ipv6Address = redacted.Redacted<string>;
 export interface InstanceIpv6Address {
-  Ipv6Address?: string | redacted.Redacted<string> | undefined;
+  Ipv6Address?: redacted.Redacted<string> | undefined;
   IsPrimaryIpv6?: boolean | undefined;
 }
 export type Ipv6Addresses = InstanceIpv6Address[];
@@ -359,10 +359,10 @@ export interface Ipv6PrefixSpecificationRequest {
 }
 export type Ipv6Prefixes = Ipv6PrefixSpecificationRequest[];
 export type NetworkInterfaceId = string;
-export type Ipv4Address = string | redacted.Redacted<string>;
+export type Ipv4Address = redacted.Redacted<string>;
 export interface PrivateIpAddressSpecification {
   Primary?: boolean | undefined;
-  PrivateIpAddress?: string | redacted.Redacted<string> | undefined;
+  PrivateIpAddress?: redacted.Redacted<string> | undefined;
 }
 export type PrivateIpAddresses = PrivateIpAddressSpecification[];
 export type SecurityGroupId = string;
@@ -385,7 +385,7 @@ export interface InstanceNetworkInterfaceSpecification {
   NetworkCardIndex?: number | undefined;
   NetworkInterfaceId?: string | undefined;
   PrimaryIpv6?: boolean | undefined;
-  PrivateIpAddress?: string | redacted.Redacted<string> | undefined;
+  PrivateIpAddress?: redacted.Redacted<string> | undefined;
   PrivateIpAddresses?: PrivateIpAddressSpecification[] | undefined;
   SecondaryPrivateIpAddressCount?: number | undefined;
   Groups?: string[] | undefined;
@@ -418,7 +418,7 @@ export interface PrivateDnsNameOptionsRequest {
 }
 export type SecurityGroupName = string;
 export type SecurityGroupNames = string[];
-export type UserData = string | redacted.Redacted<string>;
+export type UserData = redacted.Redacted<string>;
 export interface ManagedInstanceRequest {
   BlockDeviceMappings?: BlockDeviceMappingRequest[] | undefined;
   CapacityReservationSpecification?: CapacityReservationSpecification | undefined;
@@ -445,20 +445,20 @@ export interface ManagedInstanceRequest {
   NetworkPerformanceOptions?: InstanceNetworkPerformanceOptionsRequest | undefined;
   Placement?: Placement | undefined;
   PrivateDnsNameOptions?: PrivateDnsNameOptionsRequest | undefined;
-  PrivateIpAddress?: string | redacted.Redacted<string> | undefined;
+  PrivateIpAddress?: redacted.Redacted<string> | undefined;
   RamdiskId?: string | undefined;
   SecurityGroupIds?: string[] | undefined;
   SecurityGroups?: string[] | undefined;
   SubnetId?: string | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
 }
 export type BillingMode = "MONTHLY" | "HOURLY" | (string & {});
 export interface BillingConfiguration {
   BillingMode: BillingMode;
 }
 export interface CreateWorkspaceInstanceRequest {
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
   ManagedInstance: ManagedInstanceRequest;
   BillingConfiguration?: BillingConfiguration | undefined;
@@ -516,7 +516,7 @@ export interface GetWorkspaceInstanceResponse {
   BillingConfiguration?: BillingConfiguration | undefined;
 }
 export type ListInstanceTypesMaxResults = number;
-export type NextToken = string | redacted.Redacted<string>;
+export type NextToken = redacted.Redacted<string>;
 export type PlatformTypeEnum =
   | "Windows"
   | "Windows BYOL"
@@ -534,7 +534,7 @@ export interface InstanceConfigurationFilter {
 }
 export interface ListInstanceTypesRequest {
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   InstanceConfigurationFilter?: InstanceConfigurationFilter | undefined;
 }
 export interface SupportedInstanceConfiguration {
@@ -550,12 +550,12 @@ export interface InstanceTypeInfo {
 export type InstanceTypes = InstanceTypeInfo[];
 export interface ListInstanceTypesResponse {
   InstanceTypes: InstanceTypeInfo[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type MaxResults = number;
 export interface ListRegionsRequest {
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type RegionName = string;
 export interface Region {
@@ -565,7 +565,7 @@ const Region = /*@__PURE__*/ __L.at(__c19, 0) as any as S.Schema<Region>;
 export type RegionList = Region[];
 export interface ListRegionsResponse {
   Regions: Region[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListTagsForResourceRequest {
   WorkspaceInstanceId: string;
@@ -577,7 +577,7 @@ export type ProvisionStates = ProvisionStateEnum[];
 export interface ListWorkspaceInstancesRequest {
   ProvisionStates?: ProvisionStateEnum[] | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface WorkspaceInstance {
   ProvisionState?: ProvisionStateEnum | undefined;
@@ -587,7 +587,7 @@ export interface WorkspaceInstance {
 export type WorkspaceInstances = WorkspaceInstance[];
 export interface ListWorkspaceInstancesResponse {
   WorkspaceInstances: WorkspaceInstance[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ModifyVolumeRequest {
   VolumeId: string;
@@ -595,7 +595,7 @@ export interface ModifyVolumeRequest {
   VolumeType?: VolumeTypeEnum | undefined;
   Iops?: number | undefined;
   Throughput?: number | undefined;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
 }
 export interface ModifyVolumeResponse {
   VolumeId?: string | undefined;

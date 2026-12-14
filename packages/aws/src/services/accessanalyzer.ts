@@ -198,7 +198,7 @@ export interface CancelPolicyGenerationRequest {
   jobId: string;
 }
 export interface CancelPolicyGenerationResponse {}
-export type AccessCheckPolicyDocument = string | redacted.Redacted<string>;
+export type AccessCheckPolicyDocument = redacted.Redacted<string>;
 export type Action = string;
 export type ActionsList = string[];
 export type Resource = string;
@@ -210,7 +210,7 @@ export interface Access {
 export type AccessList = Access[];
 export type AccessCheckPolicyType = string;
 export interface CheckAccessNotGrantedRequest {
-  policyDocument: string | redacted.Redacted<string>;
+  policyDocument: redacted.Redacted<string>;
   access: Access[];
   policyType: string;
 }
@@ -227,8 +227,8 @@ export interface CheckAccessNotGrantedResponse {
   reasons?: ReasonSummary[] | undefined;
 }
 export interface CheckNoNewAccessRequest {
-  newPolicyDocument: string | redacted.Redacted<string>;
-  existingPolicyDocument: string | redacted.Redacted<string>;
+  newPolicyDocument: redacted.Redacted<string>;
+  existingPolicyDocument: redacted.Redacted<string>;
   policyType: string;
 }
 export type CheckNoNewAccessResult = string;
@@ -239,7 +239,7 @@ export interface CheckNoNewAccessResponse {
 }
 export type AccessCheckResourceType = string;
 export interface CheckNoPublicAccessRequest {
-  policyDocument: string | redacted.Redacted<string>;
+  policyDocument: redacted.Redacted<string>;
   resourceType: string;
 }
 export type CheckNoPublicAccessResult = string;

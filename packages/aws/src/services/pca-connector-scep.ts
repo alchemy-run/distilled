@@ -175,13 +175,13 @@ export interface CreateChallengeRequest {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type ChallengeArn = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface Challenge {
   Arn?: string | undefined;
   ConnectorArn?: string | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface CreateChallengeResponse {
   Challenge?: Challenge | undefined;
@@ -229,7 +229,7 @@ export interface GetChallengePasswordRequest {
   ChallengeArn: string;
 }
 export interface GetChallengePasswordResponse {
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface GetConnectorRequest {
   ConnectorArn: string;

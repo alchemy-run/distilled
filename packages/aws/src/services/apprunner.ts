@@ -300,29 +300,23 @@ export type Runtime =
   | "NODEJS_18"
   | "NODEJS_22"
   | (string & {});
-export type BuildCommand = string | redacted.Redacted<string>;
-export type StartCommand = string | redacted.Redacted<string>;
-export type RuntimeEnvironmentVariablesKey = string | redacted.Redacted<string>;
-export type RuntimeEnvironmentVariablesValue = string | redacted.Redacted<string>;
-export type RuntimeEnvironmentVariables = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
-export type RuntimeEnvironmentSecretsName = string | redacted.Redacted<string>;
-export type RuntimeEnvironmentSecretsValue = string | redacted.Redacted<string>;
-export type RuntimeEnvironmentSecrets = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type BuildCommand = redacted.Redacted<string>;
+export type StartCommand = redacted.Redacted<string>;
+export type RuntimeEnvironmentVariablesKey = redacted.Redacted<string>;
+export type RuntimeEnvironmentVariablesValue = redacted.Redacted<string>;
+export type RuntimeEnvironmentVariables = { [key: string]: redacted.Redacted<string> | undefined };
+export type RuntimeEnvironmentSecretsName = redacted.Redacted<string>;
+export type RuntimeEnvironmentSecretsValue = redacted.Redacted<string>;
+export type RuntimeEnvironmentSecrets = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CodeConfigurationValues {
   Runtime: Runtime;
-  BuildCommand?: string | redacted.Redacted<string> | undefined;
-  StartCommand?: string | redacted.Redacted<string> | undefined;
+  BuildCommand?: redacted.Redacted<string> | undefined;
+  StartCommand?: redacted.Redacted<string> | undefined;
   Port?: string | undefined;
   RuntimeEnvironmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
-  RuntimeEnvironmentSecrets?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  RuntimeEnvironmentSecrets?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CodeConfiguration {
   ConfigurationSource: ConfigurationSource;
@@ -338,13 +332,11 @@ export interface CodeRepository {
 export type ImageIdentifier = string;
 export interface ImageConfiguration {
   RuntimeEnvironmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
-  StartCommand?: string | redacted.Redacted<string> | undefined;
+  StartCommand?: redacted.Redacted<string> | undefined;
   Port?: string | undefined;
-  RuntimeEnvironmentSecrets?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  RuntimeEnvironmentSecrets?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ImageRepositoryType = "ECR" | "ECR_PUBLIC" | (string & {});
 export interface ImageRepository {

@@ -701,7 +701,7 @@ export type TokenString = string;
 export interface CreateTokenResponse {
   TokenId?: string | undefined;
   TokenType?: TokenType | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteGrantRequest {
   GrantArn: string;
@@ -754,11 +754,11 @@ export interface ExtendLicenseConsumptionResponse {
   Expiration?: string | undefined;
 }
 export interface GetAccessTokenRequest {
-  Token: string | redacted.Redacted<string>;
+  Token: redacted.Redacted<string>;
   TokenProperties?: string[] | undefined;
 }
 export interface GetAccessTokenResponse {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
 }
 export interface GetGrantRequest {
   GrantArn: string;

@@ -374,12 +374,12 @@ export interface BatchGetAgentEnforcedPolicyRequest {
   PolicyIds: string[];
 }
 export type EnforcedPolicyName = string;
-export type EnforcedPolicyBody = string | redacted.Redacted<string>;
+export type EnforcedPolicyBody = redacted.Redacted<string>;
 export type ResourceOwnerType = "SELF" | "AMAZON" | (string & {});
 export interface AgentEnforcedPolicy {
   Id: string;
   Name: string;
-  PolicyBody: string | redacted.Redacted<string>;
+  PolicyBody: redacted.Redacted<string>;
   CreatedAt: Date;
   Owner: ResourceOwnerType;
 }
@@ -575,7 +575,7 @@ export interface BatchGetWorkspaceEnforcedPolicyRequest {
 export interface WorkspaceEnforcedPolicy {
   Id: string;
   Name: string;
-  PolicyBody: string | redacted.Redacted<string>;
+  PolicyBody: redacted.Redacted<string>;
   CreatedAt: Date;
   Owner: ResourceOwnerType;
 }
@@ -623,7 +623,7 @@ export type IdempotencyToken = string;
 export interface CreateAgentEnforcedPolicyRequest {
   ClientToken?: string | undefined;
   Name: string;
-  PolicyBody: string | redacted.Redacted<string>;
+  PolicyBody: redacted.Redacted<string>;
   Tags?: Tag[] | undefined;
 }
 export interface AgentEnforcedPolicySummary {
@@ -635,14 +635,14 @@ export interface AgentEnforcedPolicySummary {
 export interface CreateAgentEnforcedPolicyResult {
   PolicySummary: AgentEnforcedPolicySummary;
 }
-export type AgenticContextBody = string | redacted.Redacted<string>;
+export type AgenticContextBody = redacted.Redacted<string>;
 export interface CreateAgenticContextRequest {
   ClientToken?: string | undefined;
   Name: string;
   Description?: string | undefined;
   ContextType: AgenticContextType;
   TargetFilePath: string;
-  ContextBody?: string | redacted.Redacted<string> | undefined;
+  ContextBody?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface CreateAgenticContextResult {
@@ -833,7 +833,7 @@ export interface CreateWorkspaceBundleResult {
 export interface CreateWorkspaceEnforcedPolicyRequest {
   ClientToken?: string | undefined;
   Name: string;
-  PolicyBody: string | redacted.Redacted<string>;
+  PolicyBody: redacted.Redacted<string>;
   Tags?: Tag[] | undefined;
 }
 export interface WorkspaceEnforcedPolicySummary {
@@ -2024,7 +2024,7 @@ export interface AgenticContext {
   Description?: string | undefined;
   ContextType: AgenticContextType;
   TargetFilePath: string;
-  ContextBody?: string | redacted.Redacted<string> | undefined;
+  ContextBody?: redacted.Redacted<string> | undefined;
   ContextBodySizeBytes?: number | undefined;
   CreatedAt: Date;
   UpdatedAt: Date;

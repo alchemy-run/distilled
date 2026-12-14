@@ -181,7 +181,7 @@ export class ValidationException
     { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export type StringValue256 = string;
 export type TimeUnit = "MILLISECONDS" | "SECONDS" | "MICROSECONDS" | "NANOSECONDS" | (string & {});
 export type SchemaName = string;
@@ -274,7 +274,7 @@ export interface ReportConfiguration {
 export type ResourceCreateAPIName = string;
 export type RecordVersion = number;
 export interface CreateBatchLoadTaskRequest {
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   DataModelConfiguration?: DataModelConfiguration | undefined;
   DataSourceConfiguration: DataSourceConfiguration;
   ReportConfiguration: ReportConfiguration;

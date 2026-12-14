@@ -677,10 +677,10 @@ export type ScaleDownBehavior =
 export type RepoUpgradeOnBoot = "SECURITY" | "NONE" | (string & {});
 export interface KerberosAttributes {
   Realm?: string | undefined;
-  KdcAdminPassword?: string | redacted.Redacted<string> | undefined;
-  CrossRealmTrustPrincipalPassword?: string | redacted.Redacted<string> | undefined;
+  KdcAdminPassword?: redacted.Redacted<string> | undefined;
+  CrossRealmTrustPrincipalPassword?: redacted.Redacted<string> | undefined;
   ADDomainJoinUser?: string | undefined;
-  ADDomainJoinPassword?: string | redacted.Redacted<string> | undefined;
+  ADDomainJoinPassword?: redacted.Redacted<string> | undefined;
 }
 export type OptionalArnType = string;
 export type PlacementGroupStrategy = "SPREAD" | "PARTITION" | "CLUSTER" | "NONE" | (string & {});
@@ -1169,7 +1169,7 @@ export interface GetClusterSessionCredentialsInput {
 }
 export interface UsernamePassword {
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export type Credentials = { UsernamePassword: UsernamePassword };
 export interface GetClusterSessionCredentialsOutput {
@@ -1300,10 +1300,10 @@ export interface GetSessionEndpointInput {
   ClusterId?: string | undefined;
   SessionId?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface GetSessionEndpointOutput {
   Endpoint: string;
-  AuthToken?: string | redacted.Redacted<string> | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   AuthTokenExpirationTime?: Date | undefined;
   Credentials?: Credentials | undefined;
 }

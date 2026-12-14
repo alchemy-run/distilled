@@ -186,9 +186,9 @@ export interface CreateAgentResponse {
 }
 export type AzureBlobContainerUrl = string;
 export type AzureBlobAuthenticationType = "SAS" | "NONE" | "OIDC" | (string & {});
-export type AzureBlobSasToken = string | redacted.Redacted<string>;
+export type AzureBlobSasToken = redacted.Redacted<string>;
 export interface AzureBlobSasConfiguration {
-  Token: string | redacted.Redacted<string>;
+  Token: redacted.Redacted<string>;
 }
 export type IamRoleArn = string;
 export type AzureGuidString = string;
@@ -276,7 +276,7 @@ export type SmbVersion = "AUTOMATIC" | "SMB2" | "SMB3" | "SMB1" | "SMB2_0" | (st
 export interface SmbMountOptions {
   Version?: SmbVersion | undefined;
 }
-export type SmbPassword = string | redacted.Redacted<string>;
+export type SmbPassword = redacted.Redacted<string>;
 export type SmbUser = string;
 export interface ManagedSecretConfig {
   SecretArn?: string | undefined;
@@ -284,7 +284,7 @@ export interface ManagedSecretConfig {
 export interface FsxProtocolSmb {
   Domain?: string | undefined;
   MountOptions?: SmbMountOptions | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   User: string;
   ManagedSecretConfig?: ManagedSecretConfig | undefined;
   CmkSecretConfig?: CmkSecretConfig | undefined;
@@ -325,7 +325,7 @@ export interface CreateLocationFsxWindowsRequest {
   Tags?: TagListEntry[] | undefined;
   User: string;
   Domain?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   CmkSecretConfig?: CmkSecretConfig | undefined;
   CustomSecretConfig?: CustomSecretConfig | undefined;
 }
@@ -404,7 +404,7 @@ export type ObjectStorageServerProtocol = "HTTPS" | "HTTP" | (string & {});
 export type S3Subdirectory = string;
 export type ObjectStorageBucketName = string;
 export type ObjectStorageAccessKey = string;
-export type ObjectStorageSecretKey = string | redacted.Redacted<string>;
+export type ObjectStorageSecretKey = redacted.Redacted<string>;
 export type ProjectNameString = string;
 export type ProjectNumberString = string;
 export type GoogleIdentityFederationResourceString = string;
@@ -429,7 +429,7 @@ export interface CreateLocationObjectStorageRequest {
   Subdirectory?: string | undefined;
   BucketName: string;
   AccessKey?: string | undefined;
-  SecretKey?: string | redacted.Redacted<string> | undefined;
+  SecretKey?: redacted.Redacted<string> | undefined;
   FederatedIdentity?: ObjectStorageFederatedIdentityConfig | undefined;
   AgentArns?: string[] | undefined;
   Tags?: TagListEntry[] | undefined;
@@ -474,7 +474,7 @@ export interface CreateLocationSmbRequest {
   ServerHostname: string;
   User?: string | undefined;
   Domain?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   CmkSecretConfig?: CmkSecretConfig | undefined;
   CustomSecretConfig?: CustomSecretConfig | undefined;
   AgentArns: string[];
@@ -1089,7 +1089,7 @@ export type UpdateSmbDomain = string;
 export interface FsxUpdateProtocolSmb {
   Domain?: string | undefined;
   MountOptions?: SmbMountOptions | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   User?: string | undefined;
   CmkSecretConfig?: CmkSecretConfig | undefined;
   CustomSecretConfig?: CustomSecretConfig | undefined;
@@ -1115,7 +1115,7 @@ export interface UpdateLocationFsxWindowsRequest {
   Subdirectory?: string | undefined;
   Domain?: string | undefined;
   User?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   CmkSecretConfig?: CmkSecretConfig | undefined;
   CustomSecretConfig?: CustomSecretConfig | undefined;
 }
@@ -1153,7 +1153,7 @@ export interface UpdateLocationObjectStorageRequest {
   Subdirectory?: string | undefined;
   ServerHostname?: string | undefined;
   AccessKey?: string | undefined;
-  SecretKey?: string | redacted.Redacted<string> | undefined;
+  SecretKey?: redacted.Redacted<string> | undefined;
   FederatedIdentity?: ObjectStorageFederatedIdentityConfig | undefined;
   AgentArns?: string[] | undefined;
   ServerCertificate?: Uint8Array | undefined;
@@ -1174,7 +1174,7 @@ export interface UpdateLocationSmbRequest {
   ServerHostname?: string | undefined;
   User?: string | undefined;
   Domain?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   CmkSecretConfig?: CmkSecretConfig | undefined;
   CustomSecretConfig?: CustomSecretConfig | undefined;
   AgentArns?: string[] | undefined;

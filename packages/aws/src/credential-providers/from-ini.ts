@@ -78,8 +78,8 @@ const isCredentialSourceWithoutRoleArn = (profile: Profile) =>
 
 const staticCredentials = (profile: Profile): AwsCredentialIdentity => ({
   accessKeyId: profile.aws_access_key_id!,
-  secretAccessKey: profile.aws_secret_access_key!,
-  sessionToken: profile.aws_session_token,
+  secretAccessKey: Redacted.make(profile.aws_secret_access_key!),
+  ...(profile.aws_session_token && { sessionToken: Redacted.make(profile.aws_session_token) }),
   ...(profile.aws_credential_scope && {
     credentialScope: profile.aws_credential_scope,
   }),
@@ -123,8 +123,8 @@ const ssoCredentials = (profileName: string): CredentialSource =>
   Auth.loadProfileCredentials(profileName).pipe(
     Effect.map((resolved): AwsCredentialIdentity => ({
       accessKeyId: Redacted.value(resolved.accessKeyId),
-      secretAccessKey: Redacted.value(resolved.secretAccessKey),
-      sessionToken: resolved.sessionToken ? Redacted.value(resolved.sessionToken) : undefined,
+      secretAccessKey: resolved.secretAccessKey,
+      sessionToken: resolved.sessionToken,
       expiration: resolved.expiration === undefined ? undefined : new Date(resolved.expiration),
     })),
     Effect.mapError(

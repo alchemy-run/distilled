@@ -180,11 +180,11 @@ export interface AssociateLicenseRequest {
 export type AccountAccessType = string;
 export type DataSourceType = string;
 export type DataSourceTypesList = string[];
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type Endpoint = string;
 export type GrafanaVersion = string;
-export type WorkspaceName = string | redacted.Redacted<string>;
-export type OrganizationRoleName = string | redacted.Redacted<string>;
+export type WorkspaceName = redacted.Redacted<string>;
+export type OrganizationRoleName = redacted.Redacted<string>;
 export type NotificationDestinationType = string;
 export type NotificationDestinationsList = string[];
 export type OrganizationalUnit = string;
@@ -192,7 +192,7 @@ export type OrganizationalUnitList = string[];
 export type PermissionType = string;
 export type StackSetName = string;
 export type WorkspaceStatus = string;
-export type IamRoleArn = string | redacted.Redacted<string>;
+export type IamRoleArn = redacted.Redacted<string>;
 export type AuthenticationProviderTypes = string;
 export type AuthenticationProviders = string[];
 export type SamlConfigurationStatus = string;
@@ -226,19 +226,19 @@ export interface WorkspaceDescription {
   accountAccessType?: string | undefined;
   created: Date;
   dataSources: string[];
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   endpoint: string;
   grafanaVersion: string;
   id: string;
   modified: Date;
-  name?: string | redacted.Redacted<string> | undefined;
-  organizationRoleName?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  organizationRoleName?: redacted.Redacted<string> | undefined;
   notificationDestinations?: string[] | undefined;
   organizationalUnits?: string[] | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   status: string;
-  workspaceRoleArn?: string | redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: redacted.Redacted<string> | undefined;
   licenseType?: string | undefined;
   freeTrialConsumed?: boolean | undefined;
   licenseExpiration?: Date | undefined;
@@ -260,15 +260,15 @@ export type OverridableConfigurationJson = string;
 export interface CreateWorkspaceRequest {
   accountAccessType: string;
   clientToken?: string | undefined;
-  organizationRoleName?: string | redacted.Redacted<string> | undefined;
+  organizationRoleName?: redacted.Redacted<string> | undefined;
   permissionType: string;
   stackSetName?: string | undefined;
   workspaceDataSources?: string[] | undefined;
-  workspaceDescription?: string | redacted.Redacted<string> | undefined;
-  workspaceName?: string | redacted.Redacted<string> | undefined;
+  workspaceDescription?: redacted.Redacted<string> | undefined;
+  workspaceName?: redacted.Redacted<string> | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
   workspaceOrganizationalUnits?: string[] | undefined;
-  workspaceRoleArn?: string | redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: redacted.Redacted<string> | undefined;
   authenticationProviders: string[];
   tags?: { [key: string]: string | undefined } | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
@@ -288,10 +288,10 @@ export interface CreateWorkspaceApiKeyRequest {
   secondsToLive: number;
   workspaceId: string;
 }
-export type ApiKeyToken = string | redacted.Redacted<string>;
+export type ApiKeyToken = redacted.Redacted<string>;
 export interface CreateWorkspaceApiKeyResponse {
   keyName: string;
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
   workspaceId: string;
 }
 export type ServiceAccountName = string;
@@ -314,11 +314,11 @@ export interface CreateWorkspaceServiceAccountTokenRequest {
   serviceAccountId: string;
   workspaceId: string;
 }
-export type ServiceAccountTokenKey = string | redacted.Redacted<string>;
+export type ServiceAccountTokenKey = redacted.Redacted<string>;
 export interface ServiceAccountTokenSummaryWithKey {
   id: string;
   name: string;
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
 }
 export interface CreateWorkspaceServiceAccountTokenResponse {
   serviceAccountToken: ServiceAccountTokenSummaryWithKey;
@@ -469,12 +469,12 @@ export interface ListWorkspacesRequest {
 }
 export interface WorkspaceSummary {
   created: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   endpoint: string;
   grafanaVersion: string;
   id: string;
   modified: Date;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   notificationDestinations?: string[] | undefined;
   status: string;
   authentication: AuthenticationSummary;
@@ -558,16 +558,16 @@ export interface UpdatePermissionsResponse {
 }
 export interface UpdateWorkspaceRequest {
   accountAccessType?: string | undefined;
-  organizationRoleName?: string | redacted.Redacted<string> | undefined;
+  organizationRoleName?: redacted.Redacted<string> | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   workspaceDataSources?: string[] | undefined;
-  workspaceDescription?: string | redacted.Redacted<string> | undefined;
+  workspaceDescription?: redacted.Redacted<string> | undefined;
   workspaceId: string;
-  workspaceName?: string | redacted.Redacted<string> | undefined;
+  workspaceName?: redacted.Redacted<string> | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
   workspaceOrganizationalUnits?: string[] | undefined;
-  workspaceRoleArn?: string | redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: redacted.Redacted<string> | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
   removeVpcConfiguration?: boolean | undefined;
   networkAccessControl?: NetworkAccessConfiguration | undefined;

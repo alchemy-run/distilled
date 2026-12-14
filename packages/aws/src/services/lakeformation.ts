@@ -448,8 +448,8 @@ export type SessionTokenString = string;
 export type ExpirationTimestamp = Date;
 export interface AssumeDecoratedRoleWithSAMLResponse {
   AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export interface AttachRLSPolicyRequest {
@@ -913,8 +913,8 @@ export interface GetTemporaryDataLocationCredentialsRequest {
 }
 export interface TemporaryCredentials {
   AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export interface GetTemporaryDataLocationCredentialsResponse {
@@ -953,8 +953,8 @@ export interface GetTemporaryGluePartitionCredentialsRequest {
 }
 export interface GetTemporaryGluePartitionCredentialsResponse {
   AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export type HashString = string;
@@ -980,20 +980,18 @@ export interface GetTemporaryGlueTableCredentialsRequest {
 }
 export interface GetTemporaryGlueTableCredentialsResponse {
   AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
   VendedS3Path?: string[] | undefined;
 }
 export type GetWorkUnitResultsRequestQueryIdString = string;
 export type GetWorkUnitResultsRequestWorkUnitIdLong = number;
-export type SyntheticGetWorkUnitResultsRequestWorkUnitTokenString =
-  | string
-  | redacted.Redacted<string>;
+export type SyntheticGetWorkUnitResultsRequestWorkUnitTokenString = redacted.Redacted<string>;
 export interface GetWorkUnitResultsRequest {
   QueryId: string;
   WorkUnitId: number;
-  WorkUnitToken: string | redacted.Redacted<string>;
+  WorkUnitToken: redacted.Redacted<string>;
 }
 export interface GetWorkUnitResultsResponse {
   ResultStream?: T.StreamingOutputBody | undefined;
@@ -1287,10 +1285,10 @@ export interface QueryPlanningContext {
   QueryParameters?: { [key: string]: string | undefined } | undefined;
   TransactionId?: string | undefined;
 }
-export type SyntheticStartQueryPlanningRequestQueryString = string | redacted.Redacted<string>;
+export type SyntheticStartQueryPlanningRequestQueryString = redacted.Redacted<string>;
 export interface StartQueryPlanningRequest {
   QueryPlanningContext: QueryPlanningContext;
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
 }
 export interface StartQueryPlanningResponse {
   QueryId: string;

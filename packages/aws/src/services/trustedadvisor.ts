@@ -206,7 +206,7 @@ export interface RecommendationPillarSpecificAggregates {
   costOptimizing?: RecommendationCostOptimizingAggregates | undefined;
 }
 export type OrganizationRecommendationArn = string;
-export type RecommendationUpdateReason = string | redacted.Redacted<string>;
+export type RecommendationUpdateReason = redacted.Redacted<string>;
 export type UpdateRecommendationLifecycleStageReasonCode =
   | "non_critical_account"
   | "temporary_account"
@@ -235,7 +235,7 @@ export interface OrganizationRecommendation {
   createdBy?: string | undefined;
   updatedOnBehalfOf?: string | undefined;
   updatedOnBehalfOfJobTitle?: string | undefined;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   updateReasonCode?: UpdateRecommendationLifecycleStageReasonCode | undefined;
   resolvedAt?: Date | undefined;
 }
@@ -282,7 +282,7 @@ export interface Recommendation {
   createdBy?: string | undefined;
   updatedOnBehalfOf?: string | undefined;
   updatedOnBehalfOfJobTitle?: string | undefined;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   updateReasonCode?: UpdateRecommendationLifecycleStageReasonCode | undefined;
   resolvedAt?: Date | undefined;
 }
@@ -332,7 +332,7 @@ export interface AccountRecommendationLifecycleSummary {
   lifecycleStage?: RecommendationLifecycleStage | undefined;
   updatedOnBehalfOf?: string | undefined;
   updatedOnBehalfOfJobTitle?: string | undefined;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   updateReasonCode?: UpdateRecommendationLifecycleStageReasonCode | undefined;
   lastUpdatedAt?: Date | undefined;
 }
@@ -498,14 +498,14 @@ export type UpdateRecommendationLifecycleStage =
   | (string & {});
 export interface UpdateOrganizationRecommendationLifecycleRequest {
   lifecycleStage: UpdateRecommendationLifecycleStage;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   updateReasonCode?: UpdateRecommendationLifecycleStageReasonCode | undefined;
   organizationRecommendationIdentifier: string;
 }
 export interface UpdateOrganizationRecommendationLifecycleResponse {}
 export interface UpdateRecommendationLifecycleRequest {
   lifecycleStage: UpdateRecommendationLifecycleStage;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   updateReasonCode?: UpdateRecommendationLifecycleStageReasonCode | undefined;
   recommendationIdentifier: string;
 }

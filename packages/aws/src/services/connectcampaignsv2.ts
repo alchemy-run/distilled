@@ -286,11 +286,11 @@ export interface SmsChannelSubtypeConfig {
   defaultOutboundConfig: SmsOutboundConfig;
 }
 export type EmailOutboundMode = { agentless: AgentlessConfig };
-export type EmailAddress = string | redacted.Redacted<string>;
-export type EmailDisplayName = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type EmailDisplayName = redacted.Redacted<string>;
 export interface EmailOutboundConfig {
-  connectSourceEmailAddress: string | redacted.Redacted<string>;
-  sourceEmailAddressDisplayName?: string | redacted.Redacted<string> | undefined;
+  connectSourceEmailAddress: redacted.Redacted<string>;
+  sourceEmailAddressDisplayName?: redacted.Redacted<string> | undefined;
   wisdomTemplateArn: string;
 }
 export interface EmailChannelSubtypeConfig {
@@ -657,31 +657,31 @@ export interface PutInstanceCommunicationLimitsRequest {
 }
 export interface PutInstanceCommunicationLimitsResponse {}
 export type ClientToken = string;
-export type DestinationPhoneNumber = string | redacted.Redacted<string>;
+export type DestinationPhoneNumber = redacted.Redacted<string>;
 export type AttributeName = string;
 export type AttributeValue = string;
 export type Attributes = { [key: string]: string | undefined };
 export interface TelephonyChannelSubtypeParameters {
-  destinationPhoneNumber: string | redacted.Redacted<string>;
+  destinationPhoneNumber: redacted.Redacted<string>;
   attributes: { [key: string]: string | undefined };
   connectSourcePhoneNumber?: string | undefined;
   answerMachineDetectionConfig?: AnswerMachineDetectionConfig | undefined;
   ringTimeout?: number | undefined;
 }
 export interface SmsChannelSubtypeParameters {
-  destinationPhoneNumber: string | redacted.Redacted<string>;
+  destinationPhoneNumber: redacted.Redacted<string>;
   connectSourcePhoneNumberArn?: string | undefined;
   templateArn?: string | undefined;
   templateParameters: { [key: string]: string | undefined };
 }
 export interface EmailChannelSubtypeParameters {
-  destinationEmailAddress: string | redacted.Redacted<string>;
-  connectSourceEmailAddress?: string | redacted.Redacted<string> | undefined;
+  destinationEmailAddress: redacted.Redacted<string>;
+  connectSourceEmailAddress?: redacted.Redacted<string> | undefined;
   templateArn?: string | undefined;
   templateParameters: { [key: string]: string | undefined };
 }
 export interface WhatsAppChannelSubtypeParameters {
-  destinationPhoneNumber: string | redacted.Redacted<string>;
+  destinationPhoneNumber: redacted.Redacted<string>;
   connectSourcePhoneNumberArn?: string | undefined;
   templateArn?: string | undefined;
   templateParameters: { [key: string]: string | undefined };

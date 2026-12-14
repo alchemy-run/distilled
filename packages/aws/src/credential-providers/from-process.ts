@@ -4,6 +4,7 @@
 
 import { exec } from "node:child_process";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { createLazyProvider } from "../credentials-service.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
@@ -85,8 +86,8 @@ export const resolveProcessCredentials = (
       const accountId = data.AccountId ?? profile.aws_account_id;
       return Effect.succeed<AwsCredentialIdentity>({
         accessKeyId: data.AccessKeyId,
-        secretAccessKey: data.SecretAccessKey,
-        ...(data.SessionToken && { sessionToken: data.SessionToken }),
+        secretAccessKey: Redacted.make(data.SecretAccessKey),
+        ...(data.SessionToken && { sessionToken: Redacted.make(data.SessionToken) }),
         ...(data.Expiration && { expiration: new Date(data.Expiration) }),
         ...(data.CredentialScope && { credentialScope: data.CredentialScope }),
         ...(accountId && { accountId }),

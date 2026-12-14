@@ -1148,10 +1148,10 @@ export interface Aliases {
   Quantity: number;
   Items?: string[] | undefined;
 }
-export type SensitiveStringType = string | redacted.Redacted<string>;
+export type SensitiveStringType = redacted.Redacted<string>;
 export interface OriginCustomHeader {
   HeaderName: string;
-  HeaderValue: string | redacted.Redacted<string>;
+  HeaderValue: redacted.Redacted<string>;
 }
 export type OriginCustomHeadersList = OriginCustomHeader[];
 export interface CustomHeaders {
@@ -1391,7 +1391,7 @@ export interface CustomErrorResponses {
   Quantity: number;
   Items?: CustomErrorResponse[] | undefined;
 }
-export type CommentType = string | redacted.Redacted<string>;
+export type CommentType = redacted.Redacted<string>;
 export interface LoggingConfig {
   Enabled?: boolean | undefined;
   IncludeCookies?: boolean | undefined;
@@ -1450,7 +1450,7 @@ export type HttpVersion =
 export type ParameterName = string;
 export type ParameterValue = string;
 export interface StringSchemaConfig {
-  Comment?: string | redacted.Redacted<string> | undefined;
+  Comment?: redacted.Redacted<string> | undefined;
   DefaultValue?: string | undefined;
   Required: boolean;
 }
@@ -1492,7 +1492,7 @@ export interface DistributionConfig {
   DefaultCacheBehavior: DefaultCacheBehavior;
   CacheBehaviors?: CacheBehaviors | undefined;
   CustomErrorResponses?: CustomErrorResponses | undefined;
-  Comment: string | redacted.Redacted<string>;
+  Comment: redacted.Redacted<string>;
   Logging?: LoggingConfig | undefined;
   PriceClass?: PriceClass | undefined;
   Enabled: boolean;
@@ -1678,11 +1678,11 @@ export interface FunctionConfig {
   Runtime: FunctionRuntime;
   KeyValueStoreAssociations?: KeyValueStoreAssociations | undefined;
 }
-export type FunctionBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type FunctionBlob = redacted.Redacted<Uint8Array>;
 export interface CreateConnectionFunctionRequest {
   Name: string;
   ConnectionFunctionConfig: FunctionConfig;
-  ConnectionFunctionCode: Uint8Array | redacted.Redacted<Uint8Array>;
+  ConnectionFunctionCode: redacted.Redacted<Uint8Array>;
   Tags?: Tags | undefined;
 }
 export type FunctionStage = "DEVELOPMENT" | "LIVE" | (string & {});
@@ -1950,7 +1950,7 @@ export interface CreateFieldLevelEncryptionProfileResult {
 export interface CreateFunctionRequest {
   Name: string;
   FunctionConfig: FunctionConfig;
-  FunctionCode: Uint8Array | redacted.Redacted<Uint8Array>;
+  FunctionCode: redacted.Redacted<Uint8Array>;
   Tags?: Tags | undefined;
 }
 export interface FunctionMetadata {
@@ -3038,7 +3038,7 @@ export interface DistributionSummary {
   DefaultCacheBehavior: DefaultCacheBehavior;
   CacheBehaviors: CacheBehaviors;
   CustomErrorResponses: CustomErrorResponses;
-  Comment: string | redacted.Redacted<string>;
+  Comment: redacted.Redacted<string>;
   PriceClass: PriceClass;
   Enabled: boolean;
   ViewerCertificate: ViewerCertificate;
@@ -3571,20 +3571,20 @@ export interface TagResourceRequest {
   Tags: Tags;
 }
 export interface TagResourceResponse {}
-export type FunctionEventObject = Uint8Array | redacted.Redacted<Uint8Array>;
+export type FunctionEventObject = redacted.Redacted<Uint8Array>;
 export interface TestConnectionFunctionRequest {
   Id: string;
   IfMatch: string;
   Stage?: FunctionStage | undefined;
-  ConnectionObject: Uint8Array | redacted.Redacted<Uint8Array>;
+  ConnectionObject: redacted.Redacted<Uint8Array>;
 }
 export type FunctionExecutionLogList = string[];
 export interface ConnectionFunctionTestResult {
   ConnectionFunctionSummary?: ConnectionFunctionSummary | undefined;
   ComputeUtilization?: string | undefined;
   ConnectionFunctionExecutionLogs?: string[] | undefined;
-  ConnectionFunctionErrorMessage?: string | redacted.Redacted<string> | undefined;
-  ConnectionFunctionOutput?: string | redacted.Redacted<string> | undefined;
+  ConnectionFunctionErrorMessage?: redacted.Redacted<string> | undefined;
+  ConnectionFunctionOutput?: redacted.Redacted<string> | undefined;
 }
 export interface TestConnectionFunctionResult {
   ConnectionFunctionTestResult?: ConnectionFunctionTestResult | undefined;
@@ -3593,14 +3593,14 @@ export interface TestFunctionRequest {
   Name: string;
   IfMatch: string;
   Stage?: FunctionStage | undefined;
-  EventObject: Uint8Array | redacted.Redacted<Uint8Array>;
+  EventObject: redacted.Redacted<Uint8Array>;
 }
 export interface TestResult {
   FunctionSummary?: FunctionSummary | undefined;
   ComputeUtilization?: string | undefined;
   FunctionExecutionLogs?: string[] | undefined;
-  FunctionErrorMessage?: string | redacted.Redacted<string> | undefined;
-  FunctionOutput?: string | redacted.Redacted<string> | undefined;
+  FunctionErrorMessage?: redacted.Redacted<string> | undefined;
+  FunctionOutput?: redacted.Redacted<string> | undefined;
 }
 export interface TestFunctionResult {
   TestResult?: TestResult | undefined;
@@ -3646,7 +3646,7 @@ export interface UpdateConnectionFunctionRequest {
   Id: string;
   IfMatch: string;
   ConnectionFunctionConfig: FunctionConfig;
-  ConnectionFunctionCode: Uint8Array | redacted.Redacted<Uint8Array>;
+  ConnectionFunctionCode: redacted.Redacted<Uint8Array>;
 }
 export interface UpdateConnectionFunctionResult {
   ConnectionFunctionSummary?: ConnectionFunctionSummary | undefined;
@@ -3739,7 +3739,7 @@ export interface UpdateFunctionRequest {
   Name: string;
   IfMatch: string;
   FunctionConfig: FunctionConfig;
-  FunctionCode: Uint8Array | redacted.Redacted<Uint8Array>;
+  FunctionCode: redacted.Redacted<Uint8Array>;
 }
 export interface UpdateFunctionResult {
   FunctionSummary?: FunctionSummary | undefined;

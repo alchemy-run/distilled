@@ -818,17 +818,17 @@ export type OperationType =
   | (string & {});
 export type OperationSubType = string;
 export type OperationAction = "START" | "SUCCEED" | "FAIL" | "RETRY" | "CANCEL" | (string & {});
-export type OperationPayload = string | redacted.Redacted<string>;
-export type ErrorMessage = string | redacted.Redacted<string>;
-export type ErrorType = string | redacted.Redacted<string>;
-export type ErrorData = string | redacted.Redacted<string>;
-export type StackTraceEntry = string | redacted.Redacted<string>;
-export type StackTraceEntries = (string | redacted.Redacted<string>)[];
+export type OperationPayload = redacted.Redacted<string>;
+export type ErrorMessage = redacted.Redacted<string>;
+export type ErrorType = redacted.Redacted<string>;
+export type ErrorData = redacted.Redacted<string>;
+export type StackTraceEntry = redacted.Redacted<string>;
+export type StackTraceEntries = redacted.Redacted<string>[];
 export interface ErrorObject {
-  ErrorMessage?: string | redacted.Redacted<string> | undefined;
-  ErrorType?: string | redacted.Redacted<string> | undefined;
-  ErrorData?: string | redacted.Redacted<string> | undefined;
-  StackTrace?: (string | redacted.Redacted<string>)[] | undefined;
+  ErrorMessage?: redacted.Redacted<string> | undefined;
+  ErrorType?: redacted.Redacted<string> | undefined;
+  ErrorData?: redacted.Redacted<string> | undefined;
+  StackTrace?: redacted.Redacted<string>[] | undefined;
 }
 export type ReplayChildren = boolean;
 export interface ContextOptions {
@@ -859,7 +859,7 @@ export interface OperationUpdate {
   Type: OperationType;
   SubType?: string | undefined;
   Action: OperationAction;
-  Payload?: string | redacted.Redacted<string> | undefined;
+  Payload?: redacted.Redacted<string> | undefined;
   Error?: ErrorObject | undefined;
   ContextOptions?: ContextOptions | undefined;
   StepOptions?: StepOptions | undefined;
@@ -886,20 +886,20 @@ export type OperationStatus =
   | "TIMED_OUT"
   | "STOPPED"
   | (string & {});
-export type InputPayload = string | redacted.Redacted<string>;
+export type InputPayload = redacted.Redacted<string>;
 export interface ExecutionDetails {
-  InputPayload?: string | redacted.Redacted<string> | undefined;
+  InputPayload?: redacted.Redacted<string> | undefined;
 }
 export interface ContextDetails {
   ReplayChildren?: boolean | undefined;
-  Result?: string | redacted.Redacted<string> | undefined;
+  Result?: redacted.Redacted<string> | undefined;
   Error?: ErrorObject | undefined;
 }
 export type AttemptCount = number;
 export interface StepDetails {
   Attempt?: number | undefined;
   NextAttemptTimestamp?: Date | undefined;
-  Result?: string | redacted.Redacted<string> | undefined;
+  Result?: redacted.Redacted<string> | undefined;
   Error?: ErrorObject | undefined;
 }
 export interface WaitDetails {
@@ -908,11 +908,11 @@ export interface WaitDetails {
 export type CallbackId = string;
 export interface CallbackDetails {
   CallbackId?: string | undefined;
-  Result?: string | redacted.Redacted<string> | undefined;
+  Result?: redacted.Redacted<string> | undefined;
   Error?: ErrorObject | undefined;
 }
 export interface ChainedInvokeDetails {
-  Result?: string | redacted.Redacted<string> | undefined;
+  Result?: redacted.Redacted<string> | undefined;
   Error?: ErrorObject | undefined;
 }
 export interface Operation {
@@ -1340,7 +1340,7 @@ export type S3Key = string;
 export type S3ObjectVersion = string;
 export type S3ObjectStorageMode = "COPY" | "REFERENCE" | (string & {});
 export interface FunctionCode {
-  ZipFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  ZipFile?: redacted.Redacted<Uint8Array> | undefined;
   S3Bucket?: string | undefined;
   S3Key?: string | undefined;
   S3ObjectVersion?: string | undefined;
@@ -1363,13 +1363,11 @@ export type ResourceArn = string;
 export interface DeadLetterConfig {
   TargetArn?: string | undefined;
 }
-export type EnvironmentVariableName = string | redacted.Redacted<string>;
-export type EnvironmentVariableValue = string | redacted.Redacted<string>;
-export type EnvironmentVariables = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type EnvironmentVariableName = redacted.Redacted<string>;
+export type EnvironmentVariableValue = redacted.Redacted<string>;
+export type EnvironmentVariables = { [key: string]: redacted.Redacted<string> | undefined };
 export interface Environment {
-  Variables?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Variables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type TracingMode = "Active" | "PassThrough" | (string & {});
 export interface TracingConfig {
@@ -1490,13 +1488,13 @@ export interface VpcConfigResponse {
   VpcId?: string | undefined;
   Ipv6AllowedForDualStack?: boolean | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface EnvironmentError {
   ErrorCode?: string | undefined;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
 }
 export interface EnvironmentResponse {
-  Variables?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Variables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: EnvironmentError | undefined;
 }
 export interface TracingConfigResponse {
@@ -1607,7 +1605,7 @@ export type LastUpdateStatusReasonCode =
   | (string & {});
 export interface ImageConfigError {
   ErrorCode?: string | undefined;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
 }
 export interface ImageConfigResponse {
   ImageConfig?: ImageConfig | undefined;
@@ -1621,7 +1619,7 @@ export interface SnapStartResponse {
 export type RuntimeVersionArn = string;
 export interface RuntimeVersionError {
   ErrorCode?: string | undefined;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
 }
 export interface RuntimeVersionConfig {
   RuntimeVersionArn?: string | undefined;
@@ -1844,7 +1842,7 @@ export interface GetDurableExecutionRequest {
   IncludeExecutionData?: boolean | undefined;
 }
 export type DurableExecutionName = string;
-export type OutputPayload = string | redacted.Redacted<string>;
+export type OutputPayload = redacted.Redacted<string>;
 export type ExecutionStatus =
   | "RUNNING"
   | "SUCCEEDED"
@@ -1859,19 +1857,19 @@ export interface TraceHeader {
   XAmznTraceId?: string | undefined;
 }
 export type ExecutionDataIncluded = boolean;
-export type PauseReason = string | redacted.Redacted<string>;
+export type PauseReason = redacted.Redacted<string>;
 export type ExecutionTimeoutPaused = boolean;
 export interface PauseDetails {
   PauseRequestTimestamp: Date;
-  Reason?: string | redacted.Redacted<string> | undefined;
+  Reason?: redacted.Redacted<string> | undefined;
   ExecutionTimeoutPaused: boolean;
 }
 export interface GetDurableExecutionResponse {
   DurableExecutionArn: string;
   DurableExecutionName: string;
   FunctionArn: string;
-  InputPayload?: string | redacted.Redacted<string> | undefined;
-  Result?: string | redacted.Redacted<string> | undefined;
+  InputPayload?: redacted.Redacted<string> | undefined;
+  Result?: redacted.Redacted<string> | undefined;
   Error?: ErrorObject | undefined;
   StartTimestamp: Date;
   Status: ExecutionStatus;
@@ -1923,7 +1921,7 @@ export type EventType =
 export type EventId = number;
 export type Truncated = boolean;
 export interface EventInput {
-  Payload?: string | redacted.Redacted<string> | undefined;
+  Payload?: redacted.Redacted<string> | undefined;
   Truncated?: boolean | undefined;
 }
 export interface ExecutionStartedDetails {
@@ -1931,7 +1929,7 @@ export interface ExecutionStartedDetails {
   ExecutionTimeout: number;
 }
 export interface EventResult {
-  Payload?: string | redacted.Redacted<string> | undefined;
+  Payload?: redacted.Redacted<string> | undefined;
   Truncated?: boolean | undefined;
 }
 export interface ExecutionSucceededDetails {
@@ -2020,7 +2018,7 @@ export interface InvocationCompletedDetails {
   Error?: EventError | undefined;
 }
 export interface EventPauseReason {
-  Payload?: string | redacted.Redacted<string> | undefined;
+  Payload?: redacted.Redacted<string> | undefined;
   Truncated?: boolean | undefined;
 }
 export interface ExecutionPausedDetails {
@@ -2028,9 +2026,9 @@ export interface ExecutionPausedDetails {
   Reason?: EventPauseReason | undefined;
   ExecutionTimeoutPaused: boolean;
 }
-export type ResumeReason = string | redacted.Redacted<string>;
+export type ResumeReason = redacted.Redacted<string>;
 export interface EventResumeReason {
-  Payload?: string | redacted.Redacted<string> | undefined;
+  Payload?: redacted.Redacted<string> | undefined;
   Truncated?: boolean | undefined;
 }
 export interface ExecutionResumedDetails {
@@ -2102,7 +2100,7 @@ export interface ResolvedS3Object {
 }
 export interface FunctionCodeLocationError {
   ErrorCode?: string | undefined;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
 }
 export interface FunctionCodeLocation {
   RepositoryType?: string | undefined;
@@ -2328,7 +2326,7 @@ export interface InvokeWithResponseStreamRequest {
   InvocationType?: ResponseStreamingInvocationType | undefined;
 }
 export interface InvokeResponseStreamUpdate {
-  Payload?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Payload?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface InvokeWithResponseStreamCompleteEvent {
   ErrorCode?: string | undefined;
@@ -2570,7 +2568,7 @@ export interface ListVersionsByFunctionResponse {
 export interface PauseDurableExecutionRequest {
   DurableExecutionArn: string;
   ClientToken?: string | undefined;
-  Reason?: string | redacted.Redacted<string> | undefined;
+  Reason?: redacted.Redacted<string> | undefined;
   ExecutionTimeoutPaused?: boolean | undefined;
 }
 export interface PauseDurableExecutionResponse {}
@@ -2579,7 +2577,7 @@ export interface LayerVersionContentInput {
   S3Key?: string | undefined;
   S3ObjectVersion?: string | undefined;
   S3ObjectStorageMode?: S3ObjectStorageMode | undefined;
-  ZipFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  ZipFile?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface PublishLayerVersionRequest {
   LayerName: string;
@@ -2692,7 +2690,7 @@ export interface RemovePermissionResponse {}
 export interface ResumeDurableExecutionRequest {
   DurableExecutionArn: string;
   ClientToken?: string | undefined;
-  Reason?: string | redacted.Redacted<string> | undefined;
+  Reason?: redacted.Redacted<string> | undefined;
 }
 export interface ResumeDurableExecutionResponse {}
 export interface SendDurableExecutionCallbackFailureRequest {
@@ -2779,7 +2777,7 @@ export interface UpdateEventSourceMappingRequest {
 }
 export interface UpdateFunctionCodeRequest {
   FunctionName: string;
-  ZipFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  ZipFile?: redacted.Redacted<Uint8Array> | undefined;
   S3Bucket?: string | undefined;
   S3Key?: string | undefined;
   S3ObjectVersion?: string | undefined;

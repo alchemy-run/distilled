@@ -2521,14 +2521,14 @@ export interface AttachVerifiedAccessTrustProviderRequest {
 export type TrustProviderType = "user" | "device" | (string & {});
 export type UserTrustProviderType = "iam-identity-center" | "oidc" | (string & {});
 export type DeviceTrustProviderType = "jamf" | "crowdstrike" | "jumpcloud" | (string & {});
-export type ClientSecretType = string | redacted.Redacted<string>;
+export type ClientSecretType = redacted.Redacted<string>;
 export interface OidcOptions {
   Issuer?: string | undefined;
   AuthorizationEndpoint?: string | undefined;
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Scope?: string | undefined;
 }
 export interface DeviceOptions {
@@ -2781,14 +2781,14 @@ export interface IpamRoutingPolicyRegistrationDelta {
 export interface BatchModifyIpamRoutingPolicyRegistrationsResult {
   IpamRoutingPolicyRegistrationDelta?: IpamRoutingPolicyRegistrationDelta | undefined;
 }
-export type SecureBlob = Uint8Array | redacted.Redacted<Uint8Array>;
-export type S3StorageUploadPolicySignature = string | redacted.Redacted<string>;
+export type SecureBlob = redacted.Redacted<Uint8Array>;
+export type S3StorageUploadPolicySignature = redacted.Redacted<string>;
 export interface S3Storage {
   AWSAccessKeyId?: string | undefined;
   Bucket?: string | undefined;
   Prefix?: string | undefined;
-  UploadPolicy?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  UploadPolicySignature?: string | redacted.Redacted<string> | undefined;
+  UploadPolicy?: redacted.Redacted<Uint8Array> | undefined;
+  UploadPolicySignature?: redacted.Redacted<string> | undefined;
 }
 export interface Storage {
   S3?: S3Storage | undefined;
@@ -3060,7 +3060,7 @@ export interface CopyImageRequest {
 export interface CopyImageResult {
   ImageId?: string | undefined;
 }
-export type CopySnapshotRequestPSU = string | redacted.Redacted<string>;
+export type CopySnapshotRequestPSU = redacted.Redacted<string>;
 export type SnapshotCompletionDurationMinutesRequest = number;
 export interface CopySnapshotRequest {
   Description?: string | undefined;
@@ -3068,7 +3068,7 @@ export interface CopySnapshotRequest {
   DestinationRegion?: string | undefined;
   Encrypted?: boolean | undefined;
   KmsKeyId?: string | undefined;
-  PresignedUrl?: string | redacted.Redacted<string> | undefined;
+  PresignedUrl?: redacted.Redacted<string> | undefined;
   SourceRegion?: string | undefined;
   SourceSnapshotId?: string | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
@@ -5461,12 +5461,12 @@ export interface Vpc {
 export interface CreateDefaultVpcResult {
   Vpc?: Vpc | undefined;
 }
-export type SensitiveMacCredentials = string | redacted.Redacted<string>;
+export type SensitiveMacCredentials = redacted.Redacted<string>;
 export interface CreateDelegateMacVolumeOwnershipTaskRequest {
   ClientToken?: string | undefined;
   DryRun?: boolean | undefined;
   InstanceId?: string | undefined;
-  MacCredentials?: string | redacted.Redacted<string> | undefined;
+  MacCredentials?: redacted.Redacted<string> | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
 }
 export type MacModificationTaskId = string;
@@ -5621,12 +5621,12 @@ export interface ReservedCapacityOptionsRequest {
 export type FleetExcessCapacityTerminationPolicy = "no-termination" | "termination" | (string & {});
 export type LaunchTemplateId = string;
 export type LaunchTemplateName = string;
-export type SensitiveUserData = string | redacted.Redacted<string>;
+export type SensitiveUserData = redacted.Redacted<string>;
 export interface FleetLaunchTemplateSpecificationRequest {
   LaunchTemplateId?: string | undefined;
   LaunchTemplateName?: string | undefined;
   Version?: string | undefined;
-  LaunchTemplateSpecificationUserData?: string | redacted.Redacted<string> | undefined;
+  LaunchTemplateSpecificationUserData?: redacted.Redacted<string> | undefined;
 }
 export type PlacementGroupName = string;
 export interface Placement {
@@ -6670,7 +6670,7 @@ export interface KeyPair {
   Tags?: Tag[] | undefined;
   KeyName?: string | undefined;
   KeyFingerprint?: string | undefined;
-  KeyMaterial?: string | redacted.Redacted<string> | undefined;
+  KeyMaterial?: redacted.Redacted<string> | undefined;
 }
 export type VersionDescription = string;
 export type KernelId = string;
@@ -6916,7 +6916,7 @@ export interface RequestLaunchTemplateData {
   RamDiskId?: string | undefined;
   DisableApiTermination?: boolean | undefined;
   InstanceInitiatedShutdownBehavior?: ShutdownBehavior | undefined;
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
   TagSpecifications?: LaunchTemplateTagSpecificationRequest[] | undefined;
   ElasticGpuSpecifications?: ElasticGpuSpecification[] | undefined;
   ElasticInferenceAccelerators?: LaunchTemplateElasticInferenceAccelerator[] | undefined;
@@ -7185,7 +7185,7 @@ export interface ResponseLaunchTemplateData {
   RamDiskId?: string | undefined;
   DisableApiTermination?: boolean | undefined;
   InstanceInitiatedShutdownBehavior?: ShutdownBehavior | undefined;
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
   TagSpecifications?: LaunchTemplateTagSpecification[] | undefined;
   ElasticGpuSpecifications?: ElasticGpuSpecificationResponse[] | undefined;
   ElasticInferenceAccelerators?: LaunchTemplateElasticInferenceAcceleratorResponse[] | undefined;
@@ -7405,7 +7405,7 @@ export interface CreateMacSystemIntegrityProtectionModificationTaskRequest {
   ClientToken?: string | undefined;
   DryRun?: boolean | undefined;
   InstanceId?: string | undefined;
-  MacCredentials?: string | redacted.Redacted<string> | undefined;
+  MacCredentials?: redacted.Redacted<string> | undefined;
   MacSystemIntegrityProtectionConfiguration?:
     | MacSystemIntegrityProtectionConfigurationRequest
     | undefined;
@@ -9510,7 +9510,7 @@ export interface CreateVerifiedAccessTrustProviderOidcOptions {
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Scope?: string | undefined;
 }
 export interface CreateVerifiedAccessTrustProviderDeviceOptions {
@@ -9524,7 +9524,7 @@ export interface CreateVerifiedAccessNativeApplicationOidcOptions {
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Scope?: string | undefined;
 }
 export interface CreateVerifiedAccessTrustProviderRequest {
@@ -10175,7 +10175,7 @@ export interface CreateVpnConcentratorResult {
 export type CustomerGatewayId = string;
 export type VpnConcentratorId = string;
 export type TunnelInsideIpVersion = "ipv4" | "ipv6" | (string & {});
-export type PreSharedKey = string | redacted.Redacted<string>;
+export type PreSharedKey = redacted.Redacted<string>;
 export interface Phase1EncryptionAlgorithmsRequestListValue {
   Value?: string | undefined;
 }
@@ -10232,7 +10232,7 @@ export type AdditionalKeyExchangesRequestSpecification = VpnAdditionalKeyExchang
 export interface VpnTunnelOptionsSpecification {
   TunnelInsideCidr?: string | undefined;
   TunnelInsideIpv6Cidr?: string | undefined;
-  PreSharedKey?: string | redacted.Redacted<string> | undefined;
+  PreSharedKey?: redacted.Redacted<string> | undefined;
   Phase1LifetimeSeconds?: number | undefined;
   Phase2LifetimeSeconds?: number | undefined;
   RekeyMarginTimeSeconds?: number | undefined;
@@ -10338,7 +10338,7 @@ export interface TunnelOption {
   OutsideIpAddress?: string | undefined;
   TunnelInsideCidr?: string | undefined;
   TunnelInsideIpv6Cidr?: string | undefined;
-  PreSharedKey?: string | redacted.Redacted<string> | undefined;
+  PreSharedKey?: redacted.Redacted<string> | undefined;
   Phase1LifetimeSeconds?: number | undefined;
   Phase2LifetimeSeconds?: number | undefined;
   RekeyMarginTimeSeconds?: number | undefined;
@@ -10391,7 +10391,7 @@ export interface VgwTelemetry {
   CertificateArn?: string | undefined;
 }
 export type VgwTelemetryList = VgwTelemetry[];
-export type CustomerGatewayConfiguration = string | redacted.Redacted<string>;
+export type CustomerGatewayConfiguration = redacted.Redacted<string>;
 export interface VpnConnection {
   Category?: string | undefined;
   TransitGatewayId?: string | undefined;
@@ -10406,7 +10406,7 @@ export interface VpnConnection {
   PreSharedKeyArn?: string | undefined;
   VpnConnectionId?: string | undefined;
   State?: VpnState | undefined;
-  CustomerGatewayConfiguration?: string | redacted.Redacted<string> | undefined;
+  CustomerGatewayConfiguration?: redacted.Redacted<string> | undefined;
   Type?: GatewayType | undefined;
   CustomerGatewayId?: string | undefined;
   VpnGatewayId?: string | undefined;
@@ -12471,11 +12471,11 @@ export interface DescribeConversionTasksRequest {
   DryRun?: boolean | undefined;
   ConversionTaskIds?: string[] | undefined;
 }
-export type ImportManifestUrl = string | redacted.Redacted<string>;
+export type ImportManifestUrl = redacted.Redacted<string>;
 export interface DiskImageDescription {
   Checksum?: string | undefined;
   Format?: DiskImageFormat | undefined;
-  ImportManifestUrl?: string | redacted.Redacted<string> | undefined;
+  ImportManifestUrl?: redacted.Redacted<string> | undefined;
   Size?: number | undefined;
 }
 export interface DiskImageVolumeDescription {
@@ -13448,7 +13448,7 @@ export interface DescribeImportImageTasksRequest {
   MaxResults?: number | undefined;
   NextToken?: string | undefined;
 }
-export type SensitiveUrl = string | redacted.Redacted<string>;
+export type SensitiveUrl = redacted.Redacted<string>;
 export interface UserBucketDetails {
   S3Bucket?: string | undefined;
   S3Key?: string | undefined;
@@ -13462,7 +13462,7 @@ export interface SnapshotDetail {
   SnapshotId?: string | undefined;
   Status?: string | undefined;
   StatusMessage?: string | undefined;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   UserBucket?: UserBucketDetails | undefined;
 }
 export type SnapshotDetailList = SnapshotDetail[];
@@ -13513,7 +13513,7 @@ export interface SnapshotTaskDetail {
   SnapshotId?: string | undefined;
   Status?: string | undefined;
   StatusMessage?: string | undefined;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   UserBucket?: UserBucketDetails | undefined;
 }
 export interface ImportSnapshotTask {
@@ -16243,7 +16243,7 @@ export interface SpotFleetLaunchSpecification {
   RamdiskId?: string | undefined;
   SpotPrice?: string | undefined;
   SubnetId?: string | undefined;
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
   WeightedCapacity?: number | undefined;
   TagSpecifications?: SpotFleetTagSpecification[] | undefined;
   InstanceRequirements?: InstanceRequirements | undefined;
@@ -16344,7 +16344,7 @@ export interface RunInstancesMonitoringEnabled {
   Enabled?: boolean | undefined;
 }
 export interface LaunchSpecification {
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
   AddressingType?: string | undefined;
   BlockDeviceMappings?: BlockDeviceMapping[] | undefined;
   EbsOptimized?: boolean | undefined;
@@ -18309,7 +18309,7 @@ export interface VerifiedAccessInstanceUserTrustProviderClientConfiguration {
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   PkceEnabled?: boolean | undefined;
 }
 export interface VerifiedAccessInstanceOpenVpnClientConfigurationRoute {
@@ -19041,12 +19041,12 @@ export interface GetInstanceTpmEkPubRequest {
   KeyFormat?: EkPubKeyFormat | undefined;
   DryRun?: boolean | undefined;
 }
-export type EkPubKeyValue = string | redacted.Redacted<string>;
+export type EkPubKeyValue = redacted.Redacted<string>;
 export interface GetInstanceTpmEkPubResult {
   InstanceId?: string | undefined;
   KeyType?: EkPubKeyType | undefined;
   KeyFormat?: EkPubKeyFormat | undefined;
-  KeyValue?: string | redacted.Redacted<string> | undefined;
+  KeyValue?: redacted.Redacted<string> | undefined;
 }
 export interface GetInstanceTypesFromInstanceRequirementsRequest {
   DryRun?: boolean | undefined;
@@ -19070,10 +19070,10 @@ export interface GetInstanceUefiDataRequest {
   InstanceId?: string | undefined;
   DryRun?: boolean | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface GetInstanceUefiDataResult {
   InstanceId?: string | undefined;
-  UefiData?: string | redacted.Redacted<string> | undefined;
+  UefiData?: redacted.Redacted<string> | undefined;
 }
 export type IpamAddressHistoryMaxResults = number;
 export interface GetIpamAddressHistoryRequest {
@@ -19739,11 +19739,11 @@ export interface GetPasswordDataRequest {
   InstanceId?: string | undefined;
   DryRun?: boolean | undefined;
 }
-export type PasswordData = string | redacted.Redacted<string>;
+export type PasswordData = redacted.Redacted<string>;
 export interface GetPasswordDataResult {
   InstanceId?: string | undefined;
   Timestamp?: Date | undefined;
-  PasswordData?: string | redacted.Redacted<string> | undefined;
+  PasswordData?: redacted.Redacted<string> | undefined;
 }
 export interface GetReservedInstancesExchangeQuoteRequest {
   DryRun?: boolean | undefined;
@@ -20111,9 +20111,9 @@ export interface GetVpnConnectionDeviceSampleConfigurationRequest {
   SampleType?: string | undefined;
   DryRun?: boolean | undefined;
 }
-export type VpnConnectionDeviceSampleConfiguration = string | redacted.Redacted<string>;
+export type VpnConnectionDeviceSampleConfiguration = redacted.Redacted<string>;
 export interface GetVpnConnectionDeviceSampleConfigurationResult {
-  VpnConnectionDeviceSampleConfiguration?: string | redacted.Redacted<string> | undefined;
+  VpnConnectionDeviceSampleConfiguration?: redacted.Redacted<string> | undefined;
 }
 export interface GetVpnConnectionDeviceTypesRequest {
   MaxResults?: number | undefined;
@@ -20172,7 +20172,7 @@ export interface ImageDiskContainer {
   DeviceName?: string | undefined;
   Format?: string | undefined;
   SnapshotId?: string | undefined;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   UserBucket?: UserBucket | undefined;
 }
 export type ImageDiskContainerList = ImageDiskContainer[];
@@ -20235,7 +20235,7 @@ export interface ImportInstanceLaunchSpecification {
 export interface DiskImageDetail {
   Format?: DiskImageFormat | undefined;
   Bytes?: number | undefined;
-  ImportManifestUrl?: string | redacted.Redacted<string> | undefined;
+  ImportManifestUrl?: redacted.Redacted<string> | undefined;
 }
 export interface VolumeDetail {
   Size?: number | undefined;
@@ -20271,7 +20271,7 @@ export interface ImportKeyPairResult {
 export interface SnapshotDiskContainer {
   Description?: string | undefined;
   Format?: string | undefined;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   UserBucket?: UserBucket | undefined;
 }
 export interface ImportSnapshotRequest {
@@ -20615,7 +20615,7 @@ export interface ModifyImageAttributeResponse {}
 export interface EnclaveOptionsRequest {
   Enabled?: boolean | undefined;
 }
-export type ModifyInstanceAttributeValue = string | redacted.Redacted<string>;
+export type ModifyInstanceAttributeValue = redacted.Redacted<string>;
 export interface EbsInstanceBlockDeviceSpecification {
   VolumeId?: string | undefined;
   DeleteOnTermination?: boolean | undefined;
@@ -20628,7 +20628,7 @@ export interface InstanceBlockDeviceMappingSpecification {
 }
 export type InstanceBlockDeviceMappingSpecificationList = InstanceBlockDeviceMappingSpecification[];
 export interface SecureBlobAttributeValue {
-  Value?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Value?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface ModifyInstanceAttributeRequest {
   SourceDestCheck?: AttributeBooleanValue | undefined;
@@ -20637,7 +20637,7 @@ export interface ModifyInstanceAttributeRequest {
   DryRun?: boolean | undefined;
   InstanceId?: string | undefined;
   Attribute?: InstanceAttributeName | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   BlockDeviceMappings?: InstanceBlockDeviceMappingSpecification[] | undefined;
   DisableApiTermination?: AttributeBooleanValue | undefined;
   InstanceType?: AttributeValue | undefined;
@@ -21440,7 +21440,7 @@ export interface ModifyVerifiedAccessTrustProviderOidcOptions {
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Scope?: string | undefined;
 }
 export interface ModifyVerifiedAccessTrustProviderDeviceOptions {
@@ -21453,7 +21453,7 @@ export interface ModifyVerifiedAccessNativeApplicationOidcOptions {
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Scope?: string | undefined;
 }
 export interface ModifyVerifiedAccessTrustProviderRequest {
@@ -21686,7 +21686,7 @@ export interface ModifyVpnTunnelCertificateResult {
 export interface ModifyVpnTunnelOptionsSpecification {
   TunnelInsideCidr?: string | undefined;
   TunnelInsideIpv6Cidr?: string | undefined;
-  PreSharedKey?: string | redacted.Redacted<string> | undefined;
+  PreSharedKey?: redacted.Redacted<string> | undefined;
   Phase1LifetimeSeconds?: number | undefined;
   Phase2LifetimeSeconds?: number | undefined;
   RekeyMarginTimeSeconds?: number | undefined;
@@ -21888,13 +21888,13 @@ export interface RebootInstancesRequest {
 }
 export interface RebootInstancesResponse {}
 export type BillingProductList = string[];
-export type ImageUefiDataRequest = string | redacted.Redacted<string>;
+export type ImageUefiDataRequest = redacted.Redacted<string>;
 export interface RegisterImageRequest {
   ImageLocation?: string | undefined;
   BillingProducts?: string[] | undefined;
   BootMode?: BootModeValues | undefined;
   TpmSupport?: TpmSupportValues | undefined;
-  UefiData?: string | redacted.Redacted<string> | undefined;
+  UefiData?: redacted.Redacted<string> | undefined;
   ImdsSupport?: ImdsSupportValues | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
   DryRun?: boolean | undefined;
@@ -22185,7 +22185,7 @@ export type ReportInstanceReasonCodes =
   | "other"
   | (string & {});
 export type ReasonCodesList = ReportInstanceReasonCodes[];
-export type ReportInstanceStatusRequestDescription = string | redacted.Redacted<string>;
+export type ReportInstanceStatusRequestDescription = redacted.Redacted<string>;
 export interface ReportInstanceStatusRequest {
   DryRun?: boolean | undefined;
   Instances?: string[] | undefined;
@@ -22193,7 +22193,7 @@ export interface ReportInstanceStatusRequest {
   StartTime?: Date | undefined;
   EndTime?: Date | undefined;
   ReasonCodes?: ReportInstanceReasonCodes[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface ReportInstanceStatusResponse {}
 export interface RequestSpotFleetRequest {
@@ -22221,7 +22221,7 @@ export interface RequestSpotLaunchSpecification {
   Placement?: SpotPlacement | undefined;
   RamdiskId?: string | undefined;
   SubnetId?: string | undefined;
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
 }
 export interface RequestSpotInstancesRequest {
   LaunchSpecification?: RequestSpotLaunchSpecification | undefined;
@@ -22415,7 +22415,7 @@ export interface RevokeSecurityGroupIngressResult {
   UnknownIpPermissions?: IpPermission[] | undefined;
   RevokedSecurityGroupRules?: RevokedSecurityGroupRule[] | undefined;
 }
-export type RunInstancesUserData = string | redacted.Redacted<string>;
+export type RunInstancesUserData = redacted.Redacted<string>;
 export type ElasticGpuSpecifications = ElasticGpuSpecification[];
 export type ElasticInferenceAcceleratorCount = number;
 export interface ElasticInferenceAccelerator {
@@ -22511,7 +22511,7 @@ export interface RunInstancesRequest {
   SecurityGroupIds?: string[] | undefined;
   SecurityGroups?: string[] | undefined;
   SubnetId?: string | undefined;
-  UserData?: string | redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
   ElasticGpuSpecification?: ElasticGpuSpecification[] | undefined;
   ElasticInferenceAccelerators?: ElasticInferenceAccelerator[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;

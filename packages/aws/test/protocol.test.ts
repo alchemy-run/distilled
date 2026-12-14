@@ -319,9 +319,9 @@ describe("operations whose model lists no auth scheme (smithy.api#auth: [])", ()
       () =>
         SSOOIDC.createToken({
           clientId: "client",
-          clientSecret: "secret",
+          clientSecret: Redacted.make("secret"),
           grantType: "refresh_token",
-          refreshToken: "refresh",
+          refreshToken: Redacted.make("refresh"),
         }),
       "application/json",
     ],
@@ -336,7 +336,7 @@ describe("operations whose model lists no auth scheme (smithy.api#auth: [])", ()
         STS.assumeRoleWithWebIdentity({
           RoleArn: "arn:aws:iam::123456789012:role/r",
           RoleSessionName: "s",
-          WebIdentityToken: "a.b.c",
+          WebIdentityToken: Redacted.make("a.b.c"),
         }),
       "application/x-www-form-urlencoded",
     ],

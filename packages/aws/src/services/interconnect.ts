@@ -141,14 +141,14 @@ export type AmazonResourceName = string;
 export type AttachPoint =
   | { directConnectGateway: string; arn?: undefined }
   | { directConnectGateway?: undefined; arn: string };
-export type ActivationKey = string | redacted.Redacted<string>;
+export type ActivationKey = redacted.Redacted<string>;
 export type ConnectionDescription = string;
 export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface AcceptConnectionProposalRequest {
   attachPoint: AttachPoint;
-  activationKey: string | redacted.Redacted<string>;
+  activationKey: redacted.Redacted<string>;
   description?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
@@ -190,7 +190,7 @@ export interface Connection {
   sharedId: string;
   billingTier?: number | undefined;
   ownerAccount: string;
-  activationKey: string | redacted.Redacted<string>;
+  activationKey: redacted.Redacted<string>;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface AcceptConnectionProposalResponse {
@@ -218,7 +218,7 @@ export interface DeleteConnectionResponse {
   connection: Connection;
 }
 export interface DescribeConnectionProposalRequest {
-  activationKey: string | redacted.Redacted<string>;
+  activationKey: redacted.Redacted<string>;
 }
 export interface DescribeConnectionProposalResponse {
   bandwidth: string;

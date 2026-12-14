@@ -260,16 +260,16 @@ export interface CreateGraphRequest {
 export interface CreateGraphResponse {
   GraphArn?: string | undefined;
 }
-export type EmailMessage = string | redacted.Redacted<string>;
-export type EmailAddress = string | redacted.Redacted<string>;
+export type EmailMessage = redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
 export interface Account {
   AccountId: string;
-  EmailAddress: string | redacted.Redacted<string>;
+  EmailAddress: redacted.Redacted<string>;
 }
 export type AccountList = Account[];
 export interface CreateMembersRequest {
   GraphArn: string;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
   DisableEmailNotification?: boolean | undefined;
   Accounts: Account[];
 }
@@ -296,7 +296,7 @@ export type DatasourcePackageIngestStates = {
 };
 export interface MemberDetail {
   AccountId?: string | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
   GraphArn?: string | undefined;
   MasterId?: string | undefined;
   AdministratorId?: string | undefined;

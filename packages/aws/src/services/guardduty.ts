@@ -390,10 +390,10 @@ export interface CreateMalwareProtectionPlanRequest {
 export interface CreateMalwareProtectionPlanResponse {
   MalwareProtectionPlanId?: string | undefined;
 }
-export type Email = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export interface AccountDetail {
   AccountId?: string | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
 }
 export type AccountDetails = AccountDetail[];
 export interface CreateMembersRequest {
@@ -1108,10 +1108,10 @@ export interface IamInstanceProfile {
   Id?: string | undefined;
 }
 export type Ipv6Addresses = string[];
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface PrivateIpAddressDetails {
   PrivateDnsName?: string | undefined;
-  PrivateIpAddress?: string | redacted.Redacted<string> | undefined;
+  PrivateIpAddress?: redacted.Redacted<string> | undefined;
 }
 export type PrivateIpAddresses = PrivateIpAddressDetails[];
 export interface SecurityGroup {
@@ -1123,7 +1123,7 @@ export interface NetworkInterface {
   Ipv6Addresses?: string[] | undefined;
   NetworkInterfaceId?: string | undefined;
   PrivateDnsName?: string | undefined;
-  PrivateIpAddress?: string | redacted.Redacted<string> | undefined;
+  PrivateIpAddress?: redacted.Redacted<string> | undefined;
   PrivateIpAddresses?: PrivateIpAddressDetails[] | undefined;
   PublicDnsName?: string | undefined;
   PublicIp?: string | undefined;
@@ -1380,8 +1380,8 @@ export interface RemoteIpDetails {
   City?: City | undefined;
   Country?: Country | undefined;
   GeoLocation?: GeoLocation | undefined;
-  IpAddressV4?: string | redacted.Redacted<string> | undefined;
-  IpAddressV6?: string | redacted.Redacted<string> | undefined;
+  IpAddressV4?: redacted.Redacted<string> | undefined;
+  IpAddressV6?: redacted.Redacted<string> | undefined;
   Organization?: Organization | undefined;
 }
 export interface RemoteAccountDetails {
@@ -1413,8 +1413,8 @@ export interface LocalPortDetails {
   PortName?: string | undefined;
 }
 export interface LocalIpDetails {
-  IpAddressV4?: string | redacted.Redacted<string> | undefined;
-  IpAddressV6?: string | redacted.Redacted<string> | undefined;
+  IpAddressV4?: redacted.Redacted<string> | undefined;
+  IpAddressV6?: redacted.Redacted<string> | undefined;
 }
 export interface RemotePortDetails {
   Port?: number | undefined;
@@ -2719,7 +2719,7 @@ export interface Member {
   AccountId?: string | undefined;
   DetectorId?: string | undefined;
   MasterId?: string | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
   RelationshipStatus?: string | undefined;
   InvitedAt?: string | undefined;
   UpdatedAt?: string | undefined;
@@ -3258,14 +3258,14 @@ export interface FetchTimeWindow {
   DurationInMinutes?: number | undefined;
 }
 export type FetchRowLimit = number;
-export type IndicatorValue = string | redacted.Redacted<string>;
+export type IndicatorValue = redacted.Redacted<string>;
 export type InvestigationIndicatorType = "IP" | "DOMAIN" | "FILE" | (string & {});
 export interface FetchQuery {
   Criteria?: FetchCriterion[] | undefined;
   TimeWindow?: FetchTimeWindow | undefined;
   RowLimit?: number | undefined;
   AccountId?: string | undefined;
-  Indicator?: string | redacted.Redacted<string> | undefined;
+  Indicator?: redacted.Redacted<string> | undefined;
   IndicatorType?: InvestigationIndicatorType | undefined;
   FindingType?: string | undefined;
   FindingId?: string | undefined;
@@ -3403,7 +3403,7 @@ export interface InvestigationAccountAnalysis {
   Baseline?: Baseline | undefined;
 }
 export interface InvestigationIndicator {
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Type?: InvestigationIndicatorType | undefined;
 }
 export type InvestigationIndicators = InvestigationIndicator[];
@@ -3449,7 +3449,7 @@ export interface InvestigationEc2Instance {
   InstanceType?: string | undefined;
   InstanceState?: string | undefined;
   AvailabilityZone?: string | undefined;
-  PrivateIpAddress?: string | redacted.Redacted<string> | undefined;
+  PrivateIpAddress?: redacted.Redacted<string> | undefined;
   PublicIp?: string | undefined;
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
@@ -4135,7 +4135,7 @@ export interface UpdateFindingsFeedbackRequest {
   DetectorId: string;
   FindingIds?: string[] | undefined;
   Feedback?: Feedback | undefined;
-  Comments?: string | redacted.Redacted<string> | undefined;
+  Comments?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateFindingsFeedbackResponse {}
 export interface UpdateIPSetRequest {

@@ -168,21 +168,21 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type RoomIdentifier = string;
-export type UserID = string | redacted.Redacted<string>;
+export type UserID = redacted.Redacted<string>;
 export type ChatTokenCapability = string;
 export type ChatTokenCapabilities = string[];
 export type SessionDurationInMinutes = number;
 export type ChatTokenAttributes = { [key: string]: string | undefined };
 export interface CreateChatTokenRequest {
   roomIdentifier: string;
-  userId: string | redacted.Redacted<string>;
+  userId: redacted.Redacted<string>;
   capabilities?: string[] | undefined;
   sessionDurationInMinutes?: number | undefined;
   attributes?: { [key: string]: string | undefined } | undefined;
 }
-export type ChatToken = string | redacted.Redacted<string>;
+export type ChatToken = redacted.Redacted<string>;
 export interface CreateChatTokenResponse {
-  token?: string | redacted.Redacted<string> | undefined;
+  token?: redacted.Redacted<string> | undefined;
   tokenExpirationTime?: Date | undefined;
   sessionExpirationTime?: Date | undefined;
 }
@@ -278,7 +278,7 @@ export interface DeleteRoomRequest {
 export interface DeleteRoomResponse {}
 export interface DisconnectUserRequest {
   roomIdentifier: string;
-  userId: string | redacted.Redacted<string>;
+  userId: redacted.Redacted<string>;
   reason?: string | undefined;
 }
 export interface DisconnectUserResponse {}

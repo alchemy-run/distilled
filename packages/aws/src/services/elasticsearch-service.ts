@@ -463,12 +463,12 @@ export interface DomainEndpointOptions {
   CustomEndpoint?: string | undefined;
   CustomEndpointCertificateArn?: string | undefined;
 }
-export type Username = string | redacted.Redacted<string>;
-export type Password = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface MasterUserOptions {
   MasterUserARN?: string | undefined;
-  MasterUserName?: string | redacted.Redacted<string> | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserName?: redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
 }
 export type SAMLMetadata = string;
 export type SAMLEntityId = string;
@@ -480,7 +480,7 @@ export type BackendRole = string;
 export interface SAMLOptionsInput {
   Enabled?: boolean | undefined;
   Idp?: SAMLIdp | undefined;
-  MasterUserName?: string | redacted.Redacted<string> | undefined;
+  MasterUserName?: redacted.Redacted<string> | undefined;
   MasterBackendRole?: string | undefined;
   SubjectKey?: string | undefined;
   RolesKey?: string | undefined;

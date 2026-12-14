@@ -63,6 +63,13 @@ const run = <A, E>(effect: Effect.Effect<A, E>) =>
   Effect.runPromise(
     Effect.provideService(effect, ConfigProvider.ConfigProvider, ConfigProvider.fromEnv()),
   );
+
+/** A source's credentials with the secrets revealed, to compare them as text. */
+const plain = (identity: Credentials.AwsCredentialIdentity) => ({
+  ...identity,
+  secretAccessKey: Redacted.value(identity.secretAccessKey),
+  sessionToken: identity.sessionToken && Redacted.value(identity.sessionToken),
+});
 /** Run an effect that is expected to fail and return its typed error. */
 const runFail = <A, E>(effect: Effect.Effect<A, E>) => run(Effect.flip(effect));
 
@@ -216,7 +223,7 @@ describe("fromEnv", () => {
     process.env.AWS_SESSION_TOKEN = "session";
     process.env.AWS_CREDENTIAL_EXPIRATION = "2030-01-01T00:00:00Z";
     process.env.AWS_ACCOUNT_ID = "123456789012";
-    const creds = await run(envSource);
+    const creds = plain(await run(envSource));
     expect(creds).toEqual({
       accessKeyId: "AKIA",
       secretAccessKey: "secret",
@@ -255,12 +262,13 @@ describe("fromEnv", () => {
 describe("chain", () => {
   const fail = (message: string, tryNextLink?: boolean) =>
     Effect.fail(new CredentialSourceError({ message, tryNextLink }));
-  const ok = Effect.succeed({ accessKeyId: "a", secretAccessKey: "b" });
+  const secretAccessKey = Redacted.make("b");
+  const ok = Effect.succeed({ accessKeyId: "a", secretAccessKey });
 
   test("returns the first source that succeeds", async () => {
     expect(await run(chain([fail("one"), ok]))).toEqual({
       accessKeyId: "a",
-      secretAccessKey: "b",
+      secretAccessKey,
     });
   });
 
@@ -296,13 +304,13 @@ aws_secret_access_key = secret-other
 aws_session_token = session-other
 aws_account_id = 999999999999
 `);
-    expect(await run(iniSource())).toEqual({
+    expect(plain(await run(iniSource()))).toEqual({
       accessKeyId: "AKIA-default",
       secretAccessKey: "secret-default",
       sessionToken: undefined,
     });
     process.env.AWS_PROFILE = "other";
-    expect(await run(iniSource())).toEqual({
+    expect(plain(await run(iniSource()))).toEqual({
       accessKeyId: "AKIA-other",
       secretAccessKey: "secret-other",
       sessionToken: "session-other",
@@ -364,7 +372,7 @@ duration_seconds = 900
         }),
       ),
     );
-    const creds = await run(iniSource({ profile: "admin" }).pipe(Effect.provide(http)));
+    const creds = plain(await run(iniSource({ profile: "admin" }).pipe(Effect.provide(http))));
     expect(creds.accessKeyId).toBe("ASIA-admin");
     expect(creds.secretAccessKey).toBe("secret-admin");
     expect(creds.sessionToken).toBe("session-admin");
@@ -431,7 +439,7 @@ credential_source = Environment
 [profile proc]
 credential_process = echo '{"Version":1,"AccessKeyId":"AKIA-proc","SecretAccessKey":"secret-proc","SessionToken":"session-proc","AccountId":"111111111111"}'
 `);
-    expect(await run(iniSource({ profile: "proc" }))).toEqual({
+    expect(plain(await run(iniSource({ profile: "proc" })))).toEqual({
       accessKeyId: "AKIA-proc",
       secretAccessKey: "secret-proc",
       sessionToken: "session-proc",
@@ -521,7 +529,7 @@ describe("fromHttp / fromContainerMetadata", () => {
       seen.push(`${method} ${url} ${headers.authorization}`);
       return imdsCreds("AKIA-ecs");
     });
-    const viaHttp = await run(httpSource().pipe(Effect.provide(http)));
+    const viaHttp = plain(await run(httpSource().pipe(Effect.provide(http))));
     const viaContainer = await run(containerMetadataSource().pipe(Effect.provide(http)));
     expect(viaHttp.accessKeyId).toBe("AKIA-ecs");
     expect(viaHttp.sessionToken).toBe("token-AKIA-ecs");
@@ -877,14 +885,16 @@ describe("fromCognitoIdentity", () => {
 
   test("calls GetCredentialsForIdentity in the identity's own region", async () => {
     const { layer, calls } = recordingHttp(() => cognitoCredentials("ASIA-cog"));
-    const creds = await run(
-      cognitoIdentitySource({
-        identityId,
-        logins: {
-          "accounts.google.com": Redacted.make("static-token"),
-          "graph.facebook.com": Effect.succeed(Redacted.make("effect-token")),
-        },
-      }).pipe(Effect.provide(layer)),
+    const creds = plain(
+      await run(
+        cognitoIdentitySource({
+          identityId,
+          logins: {
+            "accounts.google.com": Redacted.make("static-token"),
+            "graph.facebook.com": Effect.succeed(Redacted.make("effect-token")),
+          },
+        }).pipe(Effect.provide(layer)),
+      ),
     );
     expect(creds.accessKeyId).toBe("ASIA-cog");
     expect(creds.secretAccessKey).toBe("secret-ASIA-cog");
@@ -1067,7 +1077,7 @@ login_session = ${loginSession}
 
   test("returns the cached credentials while they are not near expiry", async () => {
     writeToken(inOneHour());
-    expect(await run(loginCredentialsSource())).toEqual({
+    expect(plain(await run(loginCredentialsSource()))).toEqual({
       accessKeyId: "ASIA-cached",
       secretAccessKey: "secret-cached",
       sessionToken: "session-cached",
@@ -1211,7 +1221,7 @@ region = eu-west-1
 login_session = ${loginSession}
 region = us-west-2
 `);
-    expect(await run(iniSource({ profile: "console" }))).toEqual({
+    expect(plain(await run(iniSource({ profile: "console" })))).toEqual({
       accessKeyId: "ASIA-cached",
       secretAccessKey: "secret-cached",
       sessionToken: "session-cached",
@@ -1222,7 +1232,7 @@ region = us-west-2
 
   test("a login_session profile resolves through the default chain", async () => {
     writeToken(inOneHour());
-    expect(await run(nodeProviderChainSource())).toEqual({
+    expect(plain(await run(nodeProviderChainSource()))).toEqual({
       accessKeyId: "ASIA-cached",
       secretAccessKey: "secret-cached",
       sessionToken: "session-cached",
@@ -1303,7 +1313,7 @@ describe("Credentials layers", () => {
               Credentials.fromAwsCredentialIdentity(
                 {
                   accessKeyId: `ASIA-sso-${++ssoMints}`,
-                  secretAccessKey: "secret",
+                  secretAccessKey: Redacted.make("secret"),
                   expiration: inOneHour(),
                 },
                 "us-east-1",
