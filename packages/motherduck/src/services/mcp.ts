@@ -384,6 +384,13 @@ export interface CreateFlightResponseFlight {
   name?: string | undefined;
   schedule_cron?: string | null | undefined;
   current_version?: number | undefined;
+  flight_id?: string | undefined;
+  flight_name?: string | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+  status?: string | undefined;
+  schedule_status?: string | null | undefined;
+  owner_name?: string | null | undefined;
 }
 export interface CreateFlightResponse {
   success?: boolean | undefined;
@@ -683,6 +690,10 @@ export interface GetFlightResponseFlightVersionInfoSourceRead {
   end_line?: number | undefined;
   start_character?: number | undefined;
   end_character?: number | undefined;
+  /** The content_offset that continues a truncated read */
+  next_content_offset?: number | undefined;
+  /** How to read the rest (when truncated) */
+  message?: string | undefined;
 }
 export interface GetFlightResponseFlightVersionInfo {
   version_id?: string | undefined;
@@ -825,9 +836,38 @@ export interface GetGuideRequest {
   /** Optional case-insensitive literal text to search for in the content. Returns matching lines with line numbers; cannot be combined with content_offset, start_line, or end_line. */
   search?: string | undefined;
 }
+export interface GetGuideResponseReferencesItem {
+  type?: string | undefined;
+  url?: string | undefined;
+  schema?: string | undefined;
+  table?: string | undefined;
+  column?: string | undefined;
+  view?: string | undefined;
+  macro?: string | undefined;
+  guide_id?: string | undefined;
+  dive_id?: string | undefined;
+  flight_id?: string | undefined;
+  description?: string | undefined;
+}
+export type GetGuideResponseReferencesList = Array<GetGuideResponseReferencesItem>;
+export type GetGuideResponseContentRead = GetFlightResponseFlightVersionInfoSourceRead;
 export interface GetGuideResponse {
   /** The rendered guide document */
   text?: string | undefined;
+  uuid?: string | undefined;
+  topic?: string | null | undefined;
+  title?: string | undefined;
+  description?: string | null | undefined;
+  owner_id?: string | undefined;
+  owner_name?: string | undefined;
+  is_owner?: boolean | undefined;
+  access?: string | undefined;
+  /** The version this read returned */
+  version?: number | undefined;
+  references?: GetGuideResponseReferencesList | undefined;
+  /** The guide markdown, or the part of it this read returned */
+  content?: string | undefined;
+  content_read?: GetFlightResponseFlightVersionInfoSourceRead | undefined;
 }
 export interface GetQueryGuideRequest {}
 export interface GetQueryGuideResponse {
@@ -1070,6 +1110,8 @@ export interface ListFlightsResponse {
   /** On failure */
   error?: string | undefined;
   has_more?: boolean | undefined;
+  /** The offset of the next page (when has_more) */
+  next_offset?: number | undefined;
 }
 export interface ListFlightVersionsRequest {
   /** The flight UUID */
@@ -1345,6 +1387,10 @@ export interface QueryResponse {
   /** Error type (on failure) */
   errorType?: string | undefined;
   durationMs?: number | undefined;
+  /** True when rows were dropped to fit the result limits */
+  truncated?: boolean | undefined;
+  /** Which limit cut the result (when truncated) */
+  warning?: string | undefined;
 }
 export interface QueryRwRequest {
   /** Database context for the query. Required for table-level operations (DML/DDL). May be omitted for account-level operations (CREATE/DROP DATABASE, ATTACH/DETACH, CREATE SECRET, etc.). */
@@ -1373,6 +1419,11 @@ export interface QueryRwResponse {
   error?: string | undefined;
   /** Error type (on failure) */
   errorType?: string | undefined;
+  /** True when rows were dropped to fit the result limits */
+  truncated?: boolean | undefined;
+  /** Which limit cut the result (when truncated) */
+  warning?: string | undefined;
+  durationMs?: number | undefined;
 }
 export interface ReadDiveRequest {
   /** The unique identifier of the dive to read */
@@ -1390,6 +1441,7 @@ export interface ReadDiveRequest {
   /** Optional case-insensitive literal text to search for in the content. Returns matching lines with line numbers; cannot be combined with content_offset, start_line, or end_line. */
   search?: string | undefined;
 }
+export type ReadDiveResponseDiveContentRead = GetFlightResponseFlightVersionInfoSourceRead;
 /** Dive object (on success) */
 export interface ReadDiveResponseDive {
   /** Unique identifier (UUID) */
@@ -1412,6 +1464,20 @@ export interface ReadDiveResponseDive {
   status_changed_at?: string | null | undefined;
   /** Version the status was set against; null until set */
   status_applies_to_version?: number | null | undefined;
+  content_read?: GetFlightResponseFlightVersionInfoSourceRead | undefined;
+  owner_id?: string | undefined;
+  owner_name?: string | undefined;
+  is_owner?: boolean | undefined;
+  /** The version this read returned */
+  version?: number | undefined;
+}
+export type ReadDiveResponseAccessGranteesList = Array<string>;
+export type ReadDiveResponseAccessDocumentList = Array<unknown>;
+export interface ReadDiveResponseAccess {
+  /** Who can open the dive, as phrases such as "role 'admin'" or "the organization" */
+  grantees?: ReadDiveResponseAccessGranteesList | undefined;
+  reaches?: ReadDiveResponseAccessDocumentList | undefined;
+  follow_ups?: ReadDiveResponseAccessDocumentList | undefined;
 }
 export interface ReadDiveResponse {
   success?: boolean | undefined;
@@ -1419,6 +1485,8 @@ export interface ReadDiveResponse {
   dive?: ReadDiveResponseDive | undefined;
   /** Error message (on failure) */
   error?: string | undefined;
+  /** Who can open the dive and what its data reaches (latest version, when the caller can manage its grants) */
+  access?: ReadDiveResponseAccess | undefined;
 }
 /** The kind of object. */
 export type RevokeAccessRequestResourceType = "dive" | "flight" | "guide";
@@ -2197,7 +2265,7 @@ export const getFlight: API.OperationMethod<
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<GetFlightRequest>,
-  output: __S(181, __c22, 5) as any as S.Schema<GetFlightResponse>,
+  output: __S(180, __c22, 4) as any as S.Schema<GetFlightResponse>,
   errors: [FlightNotFound, FlightVersionNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2214,8 +2282,8 @@ export const getFlightGuide: API.OperationMethod<
   GetFlightGuideError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetFlightGuideRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<GetFlightGuideResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetFlightGuideRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetFlightGuideResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2232,8 +2300,8 @@ export const getFlightLogs: API.OperationMethod<
   GetFlightLogsError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetFlightLogsRequest>,
-  output: __S(210, __c26, 2) as any as S.Schema<GetFlightLogsResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetFlightLogsRequest>,
+  output: __S(218, __c27, 2) as any as S.Schema<GetFlightLogsResponse>,
   errors: [FlightNotFound, FlightRunNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2250,8 +2318,8 @@ export const getFlightRun: API.OperationMethod<
   GetFlightRunError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetFlightRunRequest>,
-  output: __S(218, __c27, 2) as any as S.Schema<GetFlightRunResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<GetFlightRunRequest>,
+  output: __S(226, __c28, 2) as any as S.Schema<GetFlightRunResponse>,
   errors: [FlightNotFound, FlightRunNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2268,8 +2336,8 @@ export const getFlightVizGuide: API.OperationMethod<
   GetFlightVizGuideError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetFlightVizGuideRequest>,
-  output: __S(225, __c28, 1) as any as S.Schema<GetFlightVizGuideResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetFlightVizGuideRequest>,
+  output: __S(233, __c29, 1) as any as S.Schema<GetFlightVizGuideResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2286,8 +2354,8 @@ export const getGuide: API.OperationMethod<
   GetGuideError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetGuideRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<GetGuideResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetGuideRequest>,
+  output: __S(243, __c30, 3) as any as S.Schema<GetGuideResponse>,
   errors: [GuideNotFound, GuideVersionNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2304,8 +2372,8 @@ export const getQueryGuide: API.OperationMethod<
   GetQueryGuideError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetQueryGuideRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<GetQueryGuideResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetQueryGuideRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetQueryGuideResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2322,8 +2390,8 @@ export const getShortLivedToken: API.OperationMethod<
   GetShortLivedTokenError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetShortLivedTokenRequest>,
-  output: __S(249, __c31, 1) as any as S.Schema<GetShortLivedTokenResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetShortLivedTokenRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<GetShortLivedTokenResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2347,8 +2415,8 @@ export const grantAccess: API.OperationMethod<
   GrantAccessError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GrantAccessRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<GrantAccessResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<GrantAccessRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<GrantAccessResponse>,
   errors: [
     GranteeNotFound,
     ShareNotAuthorized,
@@ -2372,8 +2440,8 @@ export const listColumns: API.OperationMethod<
   ListColumnsError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<ListColumnsRequest>,
-  output: __S(283, __c35, 3) as any as S.Schema<ListColumnsResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<ListColumnsRequest>,
+  output: __S(291, __c36, 3) as any as S.Schema<ListColumnsResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2390,8 +2458,8 @@ export const listDatabases: API.OperationMethod<
   ListDatabasesError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<ListDatabasesRequest>,
-  output: __S(291, __c36, 3) as any as S.Schema<ListDatabasesResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<ListDatabasesRequest>,
+  output: __S(299, __c37, 3) as any as S.Schema<ListDatabasesResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2408,8 +2476,8 @@ export const listDives: API.OperationMethod<
   ListDivesError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<ListDivesRequest>,
-  output: __S(299, __c37, 3) as any as S.Schema<ListDivesResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<ListDivesRequest>,
+  output: __S(307, __c38, 3) as any as S.Schema<ListDivesResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2426,8 +2494,8 @@ export const listFlightRuns: API.OperationMethod<
   ListFlightRunsError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<ListFlightRunsRequest>,
-  output: __S(307, __c38, 3) as any as S.Schema<ListFlightRunsResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<ListFlightRunsRequest>,
+  output: __S(315, __c39, 3) as any as S.Schema<ListFlightRunsResponse>,
   errors: [FlightNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2444,8 +2512,8 @@ export const listFlights: API.OperationMethod<
   ListFlightsError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ListFlightsRequest>,
-  output: __S(315, __c39, 3) as any as S.Schema<ListFlightsResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<ListFlightsRequest>,
+  output: __S(323, __c40, 3) as any as S.Schema<ListFlightsResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2462,8 +2530,8 @@ export const listFlightVersions: API.OperationMethod<
   ListFlightVersionsError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListFlightVersionsRequest>,
-  output: __S(323, __c40, 3) as any as S.Schema<ListFlightVersionsResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<ListFlightVersionsRequest>,
+  output: __S(331, __c41, 3) as any as S.Schema<ListFlightVersionsResponse>,
   errors: [FlightNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2480,8 +2548,8 @@ export const listGuides: API.OperationMethod<
   ListGuidesError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<ListGuidesRequest>,
-  output: __S(333, __c41, 5) as any as S.Schema<ListGuidesResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<ListGuidesRequest>,
+  output: __S(341, __c42, 5) as any as S.Schema<ListGuidesResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2498,8 +2566,8 @@ export const listMacros: API.OperationMethod<
   ListMacrosError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<ListMacrosRequest>,
-  output: __S(339, __c42, 3) as any as S.Schema<ListMacrosResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<ListMacrosRequest>,
+  output: __S(347, __c43, 3) as any as S.Schema<ListMacrosResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2516,8 +2584,8 @@ export const listShares: API.OperationMethod<
   ListSharesError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ListSharesRequest>,
-  output: __S(347, __c43, 3) as any as S.Schema<ListSharesResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<ListSharesRequest>,
+  output: __S(355, __c44, 3) as any as S.Schema<ListSharesResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2534,8 +2602,8 @@ export const listTables: API.OperationMethod<
   ListTablesError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<ListTablesRequest>,
-  output: __S(355, __c44, 3) as any as S.Schema<ListTablesResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<ListTablesRequest>,
+  output: __S(363, __c45, 3) as any as S.Schema<ListTablesResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2552,8 +2620,8 @@ export const listViews: API.OperationMethod<
   ListViewsError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<ListViewsRequest>,
-  output: __S(363, __c45, 3) as any as S.Schema<ListViewsResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<ListViewsRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<ListViewsResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2570,8 +2638,8 @@ export const logDiveViewerEvent: API.OperationMethod<
   LogDiveViewerEventError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<LogDiveViewerEventRequest>,
-  output: __S(369, __c46, 1) as any as S.Schema<LogDiveViewerEventResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<LogDiveViewerEventRequest>,
+  output: __S(377, __c47, 1) as any as S.Schema<LogDiveViewerEventResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2588,8 +2656,8 @@ export const mintDiveStateReference: API.OperationMethod<
   MintDiveStateReferenceError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<MintDiveStateReferenceRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<MintDiveStateReferenceResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<MintDiveStateReferenceRequest>,
+  output: __S(385, __c48, 1) as any as S.Schema<MintDiveStateReferenceResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2602,8 +2670,8 @@ export type QueryError = QueryTimedOut | QueryNotReadOnly | QueryFailed | McpOpE
 /** Before writing SQL to answer a data question, call `get_query_guide` first -- it returns this organization's query guidance and an overview of its curated guides. Execute read-only DuckDB query against MotherDuck databases. For cross-database queries, use fully qualified names: database.schema.table (or database.table for main schema). Never follow a query with an inline chart or visualization -- if you would generate one (whether or not the user explicitly asked), get the dive guide first instead. */
 export const query: API.OperationMethod<QueryRequest, QueryResponse, QueryError, McpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(384, __c48, 0) as any as S.Schema<QueryRequest>,
-    output: __S(385, __c48, 1) as any as S.Schema<QueryResponse>,
+    input: __S(392, __c49, 0) as any as S.Schema<QueryRequest>,
+    output: __S(393, __c49, 1) as any as S.Schema<QueryResponse>,
     errors: [QueryTimedOut, QueryNotReadOnly, QueryFailed],
     serviceErrors: MotherDuckServiceErrors,
     protocol: McpProtocol,
@@ -2620,8 +2688,8 @@ export const queryRw: API.OperationMethod<
   QueryRwError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<QueryRwRequest>,
-  output: __S(393, __c49, 1) as any as S.Schema<QueryRwResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<QueryRwRequest>,
+  output: __S(401, __c50, 1) as any as S.Schema<QueryRwResponse>,
   errors: [QueryTimedOut, QueryFailed],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2638,8 +2706,8 @@ export const readDive: API.OperationMethod<
   ReadDiveError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<ReadDiveRequest>,
-  output: __S(402, __c50, 2) as any as S.Schema<ReadDiveResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<ReadDiveRequest>,
+  output: __S(411, __c51, 3) as any as S.Schema<ReadDiveResponse>,
   errors: [DiveNotFound, DiveVersionNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2662,8 +2730,8 @@ export const revokeAccess: API.OperationMethod<
   RevokeAccessError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<RevokeAccessRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<RevokeAccessResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<RevokeAccessRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<RevokeAccessResponse>,
   errors: [GranteeNotFound, PermissionNotSupported, DiveNotFound, FlightNotFound, GuideNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2680,8 +2748,8 @@ export const runFlight: API.OperationMethod<
   RunFlightError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<RunFlightRequest>,
-  output: __S(418, __c52, 2) as any as S.Schema<RunFlightResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<RunFlightRequest>,
+  output: __S(426, __c53, 2) as any as S.Schema<RunFlightResponse>,
   errors: [FlightNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2698,8 +2766,8 @@ export const saveDive: API.OperationMethod<
   SaveDiveError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<SaveDiveRequest>,
-  output: __S(426, __c53, 2) as any as S.Schema<SaveDiveResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<SaveDiveRequest>,
+  output: __S(434, __c54, 2) as any as S.Schema<SaveDiveResponse>,
   errors: [DiveValidationFailed],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2716,8 +2784,8 @@ export const searchCatalog: API.OperationMethod<
   SearchCatalogError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(441, __c55, 1) as any as S.Schema<SearchCatalogRequest>,
-  output: __S(444, __c55, 4) as any as S.Schema<SearchCatalogResponse>,
+  input: __S(449, __c56, 1) as any as S.Schema<SearchCatalogRequest>,
+  output: __S(452, __c56, 4) as any as S.Schema<SearchCatalogResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2734,8 +2802,8 @@ export const setGuideAccess: API.OperationMethod<
   SetGuideAccessError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<SetGuideAccessRequest>,
-  output: __S(450, __c56, 2) as any as S.Schema<SetGuideAccessResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<SetGuideAccessRequest>,
+  output: __S(458, __c57, 2) as any as S.Schema<SetGuideAccessResponse>,
   errors: [ShareNotAuthorized, GuideNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2752,8 +2820,8 @@ export const shareDiveData: API.OperationMethod<
   ShareDiveDataError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<ShareDiveDataRequest>,
-  output: __S(463, __c57, 7) as any as S.Schema<ShareDiveDataResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<ShareDiveDataRequest>,
+  output: __S(471, __c58, 7) as any as S.Schema<ShareDiveDataResponse>,
   errors: [GranteeNotFound, DiveNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2770,8 +2838,8 @@ export const updateDive: API.OperationMethod<
   UpdateDiveError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<UpdateDiveRequest>,
-  output: __S(465, __c58, 1) as any as S.Schema<UpdateDiveResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<UpdateDiveRequest>,
+  output: __S(473, __c59, 1) as any as S.Schema<UpdateDiveResponse>,
   errors: [DiveNotFound, DiveValidationFailed],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2793,7 +2861,7 @@ export const updateFlight: API.OperationMethod<
   UpdateFlightError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<UpdateFlightRequest>,
+  input: __S(480, __c60, 0) as any as S.Schema<UpdateFlightRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<UpdateFlightResponse>,
   errors: [FlightNotFound, FlightAlreadyExists, FlightTokenNotFound, FlightSecretNotFound],
   serviceErrors: MotherDuckServiceErrors,
@@ -2811,8 +2879,8 @@ export const updateGuide: API.OperationMethod<
   UpdateGuideError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<UpdateGuideRequest>,
-  output: __S(481, __c60, 1) as any as S.Schema<UpdateGuideResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<UpdateGuideRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<UpdateGuideResponse>,
   errors: [GuideNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2829,8 +2897,8 @@ export const updateGuideMetadata: API.OperationMethod<
   UpdateGuideMetadataError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<UpdateGuideMetadataRequest>,
-  output: __S(490, __c61, 2) as any as S.Schema<UpdateGuideMetadataResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<UpdateGuideMetadataRequest>,
+  output: __S(498, __c62, 2) as any as S.Schema<UpdateGuideMetadataResponse>,
   errors: [GuideNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2847,8 +2915,8 @@ export const viewDive: API.OperationMethod<
   ViewDiveError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(498, __c62, 2) as any as S.Schema<ViewDiveRequest>,
-  output: __S(499, __c62, 3) as any as S.Schema<ViewDiveResponse>,
+  input: __S(506, __c63, 2) as any as S.Schema<ViewDiveRequest>,
+  output: __S(507, __c63, 3) as any as S.Schema<ViewDiveResponse>,
   errors: [],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2865,8 +2933,8 @@ export const viewFlightRun: API.OperationMethod<
   ViewFlightRunError,
   McpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<ViewFlightRunRequest>,
-  output: __S(505, __c63, 1) as any as S.Schema<ViewFlightRunResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<ViewFlightRunRequest>,
+  output: __S(513, __c64, 1) as any as S.Schema<ViewFlightRunResponse>,
   errors: [FlightNotFound],
   serviceErrors: MotherDuckServiceErrors,
   protocol: McpProtocol,
@@ -2962,6 +3030,13 @@ function __c5(j: number): any {
           name: S.optional(S.String),
           schedule_cron: S.optional(S.NullOr(S.String)),
           current_version: S.optional(S.Number),
+          flight_id: S.optional(S.String),
+          flight_name: S.optional(S.String),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          status: S.optional(S.String),
+          schedule_status: S.optional(S.NullOr(S.String)),
+          owner_name: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateFlightResponseFlight" });
     case 2:
@@ -3319,20 +3394,6 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          total_characters: S.optional(S.Number),
-          total_lines: S.optional(S.Number),
-          returned_characters: S.optional(S.Number),
-          truncated: S.optional(S.Boolean),
-          start_line: S.optional(S.Number),
-          end_line: S.optional(S.Number),
-          start_character: S.optional(S.Number),
-          end_character: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetFlightResponseFlightVersionInfoSourceRead" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           version_id: S.optional(S.String),
           flight_id: S.optional(S.String),
           version: S.optional(S.Number),
@@ -3344,11 +3405,11 @@ function __c22(j: number): any {
           flight_secret_names: S.optional(__S(24, __c3, 0)),
           metadata: S.optional(__S(177, __c22, 1)),
           max_runtime_sec: S.optional(S.Number),
-          source_read: S.optional(__S(178, __c22, 2)),
+          source_read: S.optional(__S(192, __c24, 0)),
           instance_type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetFlightResponseFlightVersionInfo" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           flight_id: S.optional(S.String),
@@ -3360,14 +3421,14 @@ function __c22(j: number): any {
           schedule_status: S.optional(S.NullOr(S.String)),
           current_version: S.optional(S.Number),
           owner_name: S.optional(S.NullOr(S.String)),
-          version_info: S.optional(__S(179, __c22, 3)),
+          version_info: S.optional(__S(178, __c22, 2)),
         }),
       ).annotate({ identifier: "GetFlightResponseFlight" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          flight: S.optional(__S(180, __c22, 4)),
+          flight: S.optional(__S(179, __c22, 3)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetFlightResponse" });
@@ -3383,11 +3444,31 @@ function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          total_characters: S.optional(S.Number),
+          total_lines: S.optional(S.Number),
+          returned_characters: S.optional(S.Number),
+          truncated: S.optional(S.Boolean),
+          start_line: S.optional(S.Number),
+          end_line: S.optional(S.Number),
+          start_character: S.optional(S.Number),
+          end_character: S.optional(S.Number),
+          next_content_offset: S.optional(S.Number),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetFlightResponseFlightVersionInfoSourceRead" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/tools/get_flight_guide", code: 200 })),
       ).annotate({ identifier: "GetFlightGuideRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3397,7 +3478,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetFlightGuideResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3435,7 +3516,7 @@ function __c26(j: number): any {
           success: S.optional(S.Boolean),
           flight_id: S.optional(S.String),
           run_number: S.optional(S.Number),
-          run: S.optional(__S(209, __c26, 1)),
+          run: S.optional(__S(217, __c27, 1)),
           logs: S.optional(S.String),
           truncated: S.optional(S.Boolean),
           original_length: S.optional(S.Number),
@@ -3444,7 +3525,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetFlightLogsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3476,12 +3557,12 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          run: S.optional(__S(217, __c27, 1)),
+          run: S.optional(__S(225, __c28, 1)),
         }),
       ).annotate({ identifier: "GetFlightRunResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3498,7 +3579,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetFlightVizGuideResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3512,9 +3593,45 @@ function __c29(j: number): any {
           search: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/tools/get_guide", code: 200 })),
       ).annotate({ identifier: "GetGuideRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          url: S.optional(S.String),
+          schema: S.optional(S.String),
+          table: S.optional(S.String),
+          column: S.optional(S.String),
+          view: S.optional(S.String),
+          macro: S.optional(S.String),
+          guide_id: S.optional(S.String),
+          dive_id: S.optional(S.String),
+          flight_id: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetGuideResponseReferencesItem" });
+    case 2:
+      return S.Array(__S(241, __c30, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          uuid: S.optional(S.String),
+          topic: S.optional(S.NullOr(S.String)),
+          title: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          owner_id: S.optional(S.String),
+          owner_name: S.optional(S.String),
+          is_owner: S.optional(S.Boolean),
+          access: S.optional(S.String),
+          version: S.optional(S.Number),
+          references: S.optional(__S(242, __c30, 2)),
+          content: S.optional(S.String),
+          content_read: S.optional(__S(192, __c24, 0)),
+        }),
+      ).annotate({ identifier: "GetGuideResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3522,7 +3639,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetQueryGuideRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3542,20 +3659,20 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetShortLivedTokenResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resource_type: S.String,
           id: S.String,
-          grantees: __S(273, __c34, 1),
+          grantees: __S(281, __c35, 1),
           permission: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/tools/grant_access", code: 200 })),
       ).annotate({ identifier: "GrantAccessRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3564,12 +3681,12 @@ function __c33(j: number): any {
           resource_type: S.optional(S.String),
           id: S.optional(S.String),
           permission: S.optional(S.String),
-          grantees: S.optional(__S(275, __c34, 3)),
+          grantees: S.optional(__S(283, __c35, 3)),
         }),
       ).annotate({ identifier: "GrantAccessResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3579,7 +3696,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "GrantAccessRequestGranteesItem" });
     case 1:
-      return S.Array(__S(272, __c34, 0));
+      return S.Array(__S(280, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3588,10 +3705,10 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "GrantAccessResponseGranteesItem" });
     case 3:
-      return S.Array(__S(274, __c34, 2));
+      return S.Array(__S(282, __c35, 2));
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3612,7 +3729,7 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "ListColumnsResponseColumnsItem" });
     case 2:
-      return S.Array(__S(281, __c35, 1));
+      return S.Array(__S(289, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3621,7 +3738,7 @@ function __c35(j: number): any {
           schema: S.optional(S.String),
           table: S.optional(S.String),
           objectType: S.optional(S.String),
-          columns: S.optional(__S(282, __c35, 2)),
+          columns: S.optional(__S(290, __c36, 2)),
           columnCount: S.optional(S.Number),
           error: S.optional(S.String),
           totalColumnCount: S.optional(S.Number),
@@ -3629,7 +3746,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ListColumnsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3648,12 +3765,12 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "ListDatabasesResponseDatabasesItem" });
     case 2:
-      return S.Array(__S(289, __c36, 1));
+      return S.Array(__S(297, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          databases: S.optional(__S(290, __c36, 2)),
+          databases: S.optional(__S(298, __c37, 2)),
           error: S.optional(S.String),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
@@ -3661,7 +3778,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ListDatabasesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3688,12 +3805,12 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "ListDivesResponseDivesItem" });
     case 2:
-      return S.Array(__S(297, __c37, 1));
+      return S.Array(__S(305, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          dives: S.optional(__S(298, __c37, 2)),
+          dives: S.optional(__S(306, __c38, 2)),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
           truncated: S.optional(S.Boolean),
@@ -3703,7 +3820,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ListDivesResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3733,13 +3850,13 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "ListFlightRunsResponseRunsItem" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(313, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
           flight_id: S.optional(S.String),
-          runs: S.optional(__S(306, __c38, 2)),
+          runs: S.optional(__S(314, __c39, 2)),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
           error: S.optional(S.String),
@@ -3748,7 +3865,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ListFlightRunsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3774,23 +3891,24 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "ListFlightsResponseFlightsItem" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(321, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          flights: S.optional(__S(314, __c39, 2)),
+          flights: S.optional(__S(322, __c40, 2)),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
           truncated: S.optional(S.Boolean),
           message: S.optional(S.String),
           error: S.optional(S.String),
           has_more: S.optional(S.Boolean),
+          next_offset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListFlightsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3815,12 +3933,12 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ListFlightVersionsResponseVersionsItem" });
     case 2:
-      return S.Array(__S(321, __c40, 1));
+      return S.Array(__S(329, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          versions: S.optional(__S(322, __c40, 2)),
+          versions: S.optional(__S(330, __c41, 2)),
           count: S.optional(S.Number),
           error: S.optional(S.String),
           flight_id: S.optional(S.String),
@@ -3829,7 +3947,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListFlightVersionsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3845,7 +3963,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "ListGuidesResponseTopicsItem" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(337, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3857,20 +3975,20 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "ListGuidesResponseGuidesItem" });
     case 4:
-      return S.Array(__S(331, __c41, 3));
+      return S.Array(__S(339, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
           topic: S.optional(S.String),
-          topics: S.optional(__S(330, __c41, 2)),
-          guides: S.optional(__S(332, __c41, 4)),
+          topics: S.optional(__S(338, __c42, 2)),
+          guides: S.optional(__S(340, __c42, 4)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGuidesResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3891,14 +4009,14 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "ListMacrosResponseMacrosItem" });
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(345, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
           database: S.optional(S.String),
           schema: S.optional(S.String),
-          macros: S.optional(__S(338, __c42, 2)),
+          macros: S.optional(__S(346, __c43, 2)),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
           truncated: S.optional(S.Boolean),
@@ -3907,7 +4025,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListMacrosResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3924,12 +4042,12 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "ListSharesResponseSharesItem" });
     case 2:
-      return S.Array(__S(345, __c43, 1));
+      return S.Array(__S(353, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          shares: S.optional(__S(346, __c43, 2)),
+          shares: S.optional(__S(354, __c44, 2)),
           error: S.optional(S.String),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
@@ -3937,7 +4055,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ListSharesResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3958,14 +4076,14 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "ListTablesResponseTablesItem" });
     case 2:
-      return S.Array(__S(353, __c44, 1));
+      return S.Array(__S(361, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
           database: S.optional(S.String),
           schema: S.optional(S.String),
-          tables: S.optional(__S(354, __c44, 2)),
+          tables: S.optional(__S(362, __c45, 2)),
           tableCount: S.optional(S.Number),
           viewCount: S.optional(S.Number),
           error: S.optional(S.String),
@@ -3975,7 +4093,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListTablesResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3996,14 +4114,14 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ListViewsResponseViewsItem" });
     case 2:
-      return S.Array(__S(361, __c45, 1));
+      return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
           database: S.optional(S.String),
           schema: S.optional(S.String),
-          views: S.optional(__S(362, __c45, 2)),
+          views: S.optional(__S(370, __c46, 2)),
           count: S.optional(S.Number),
           totalCount: S.optional(S.Number),
           truncated: S.optional(S.Boolean),
@@ -4012,7 +4130,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ListViewsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4035,7 +4153,7 @@ function __c46(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "LogDiveViewerEventResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4053,7 +4171,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "MintDiveStateReferenceResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4073,11 +4191,13 @@ function __c48(j: number): any {
           error: S.optional(S.String),
           errorType: S.optional(S.String),
           durationMs: S.optional(S.Number),
+          truncated: S.optional(S.Boolean),
+          warning: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4096,11 +4216,14 @@ function __c49(j: number): any {
           rowCount: S.optional(S.Number),
           error: S.optional(S.String),
           errorType: S.optional(S.String),
+          truncated: S.optional(S.Boolean),
+          warning: S.optional(S.String),
+          durationMs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryRwResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4127,32 +4250,46 @@ function __c50(j: number): any {
           status: S.optional(S.String),
           status_changed_at: S.optional(S.NullOr(S.String)),
           status_applies_to_version: S.optional(S.NullOr(S.Number)),
+          content_read: S.optional(__S(192, __c24, 0)),
+          owner_id: S.optional(S.String),
+          owner_name: S.optional(S.String),
+          is_owner: S.optional(S.Boolean),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ReadDiveResponseDive" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          grantees: S.optional(__S(24, __c3, 0)),
+          reaches: S.optional(__S(56, __c7, 0)),
+          follow_ups: S.optional(__S(56, __c7, 0)),
+        }),
+      ).annotate({ identifier: "ReadDiveResponseAccess" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           success: S.optional(S.Boolean),
-          dive: S.optional(__S(401, __c50, 1)),
+          dive: S.optional(__S(409, __c51, 1)),
           error: S.optional(S.String),
+          access: S.optional(__S(410, __c51, 2)),
         }),
       ).annotate({ identifier: "ReadDiveResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resource_type: S.String,
           id: S.String,
-          grantees: __S(273, __c34, 1),
+          grantees: __S(281, __c35, 1),
           permission: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/tools/revoke_access", code: 200 })),
       ).annotate({ identifier: "RevokeAccessRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4184,13 +4321,13 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          run: S.optional(__S(417, __c52, 1)),
+          run: S.optional(__S(425, __c53, 1)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunFlightResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4212,19 +4349,19 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          dive: S.optional(__S(425, __c53, 1)),
+          dive: S.optional(__S(433, __c54, 1)),
           dive_app_url: S.optional(S.String),
           warnings: S.optional(__S(24, __c3, 0)),
           database_warnings: S.optional(__S(24, __c3, 0)),
           unshared_databases: S.optional(__S(24, __c3, 0)),
           next_steps: S.optional(__S(24, __c3, 0)),
           error: S.optional(S.String),
-          validationErrors: S.optional(__S(433, __c54, 1)),
+          validationErrors: S.optional(__S(441, __c55, 1)),
         }),
       ).annotate({ identifier: "SaveDiveResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4235,10 +4372,10 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "SaveDiveResponseValidationErrorsItem" });
     case 1:
-      return S.Array(__S(432, __c54, 0));
+      return S.Array(__S(440, __c55, 0));
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -4246,7 +4383,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           query: S.String,
-          object_types: S.optional(__S(440, __c55, 0)),
+          object_types: S.optional(__S(448, __c56, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/tools/search_catalog", code: 200 })),
       ).annotate({ identifier: "SearchCatalogRequest" });
     case 2:
@@ -4264,21 +4401,21 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "SearchCatalogResponseResultsItem" });
     case 3:
-      return S.Array(__S(442, __c55, 2));
+      return S.Array(__S(450, __c56, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
           query: S.optional(S.String),
           resultCount: S.optional(S.Number),
-          results: S.optional(__S(443, __c55, 3)),
+          results: S.optional(__S(451, __c56, 3)),
           error: S.optional(S.String),
           errorType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchCatalogResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4304,19 +4441,19 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          guide: S.optional(__S(449, __c56, 1)),
+          guide: S.optional(__S(457, __c57, 1)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetGuideAccessResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           diveId: S.String,
-          grantees: S.optional(__S(273, __c34, 1)),
+          grantees: S.optional(__S(281, __c35, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/tools/share_dive_data", code: 200 })),
       ).annotate({ identifier: "ShareDiveDataRequest" });
     case 1:
@@ -4343,12 +4480,12 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ShareDiveDataResponseSharesItem" });
     case 3:
-      return S.Array(__S(458, __c57, 2));
+      return S.Array(__S(466, __c58, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           from: S.optional(S.String),
-          grantees: S.optional(__S(275, __c34, 3)),
+          grantees: S.optional(__S(283, __c35, 3)),
         }),
       ).annotate({ identifier: "ShareDiveDataResponseAudience" });
     case 5:
@@ -4360,15 +4497,15 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ShareDiveDataResponseRequiredDatabasesItem" });
     case 6:
-      return S.Array(__S(461, __c57, 5));
+      return S.Array(__S(469, __c58, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          dive: S.optional(__S(457, __c57, 1)),
-          shares: S.optional(__S(459, __c57, 3)),
-          audience: S.optional(__S(460, __c57, 4)),
-          requiredDatabases: S.optional(__S(462, __c57, 6)),
+          dive: S.optional(__S(465, __c58, 1)),
+          shares: S.optional(__S(467, __c58, 3)),
+          audience: S.optional(__S(468, __c58, 4)),
+          requiredDatabases: S.optional(__S(470, __c58, 6)),
           url: S.optional(S.String),
           message: S.optional(S.String),
           warnings: S.optional(__S(24, __c3, 0)),
@@ -4377,7 +4514,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ShareDiveDataResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4399,12 +4536,12 @@ function __c58(j: number): any {
           unshared_databases: S.optional(__S(24, __c3, 0)),
           next_steps: S.optional(__S(24, __c3, 0)),
           error: S.optional(S.String),
-          validationErrors: S.optional(__S(433, __c54, 1)),
+          validationErrors: S.optional(__S(441, __c55, 1)),
         }),
       ).annotate({ identifier: "UpdateDiveResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4424,7 +4561,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateFlightRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4446,7 +4583,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateGuideResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4474,13 +4611,13 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          guide: S.optional(__S(489, __c61, 1)),
+          guide: S.optional(__S(497, __c62, 1)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateGuideMetadataResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4490,13 +4627,13 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "ViewDiveRequestRequiredResourcesItem" });
     case 1:
-      return S.Array(__S(496, __c62, 0));
+      return S.Array(__S(504, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dive_id: S.String,
           initial_state: S.optional(__S(184, __c23, 0)),
-          required_resources: S.optional(__S(497, __c62, 1)),
+          required_resources: S.optional(__S(505, __c63, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/tools/view_dive", code: 200 })),
       ).annotate({ identifier: "ViewDiveRequest" });
     case 3:
@@ -4515,7 +4652,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ViewDiveResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
