@@ -773,6 +773,7 @@ export interface APIKeyInfo {
   Status?: string | undefined;
   MaskedKey?: string | undefined;
   CreatedAt?: string | undefined;
+  LastUsedAt?: string | undefined;
 }
 export type APIKeyInfoList = Array<APIKeyInfo>;
 export interface DescribeAPIKeyListResponse {
@@ -969,6 +970,8 @@ export interface DescribePreCacheImageListRequest {
   MaxResults?: number | undefined;
   NextToken?: string | undefined;
   NeedTotalCount?: boolean | undefined;
+  Limit?: number | undefined;
+  Offset?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3988,6 +3991,7 @@ function __c43(j: number): any {
           Status: S.optional(S.String),
           MaskedKey: S.optional(S.String),
           CreatedAt: S.optional(S.String),
+          LastUsedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIKeyInfo" });
     case 2:
@@ -4312,6 +4316,8 @@ function __c53(j: number): any {
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
           NeedTotalCount: S.optional(S.Boolean),
+          Limit: S.optional(S.Number),
+          Offset: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ags", version: "2025-09-20", action: "DescribePreCacheImageList" }),

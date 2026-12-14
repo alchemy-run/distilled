@@ -64,11 +64,11 @@ export interface CreateCloneInstanceRequest {
   Disk: number;
   StorageNodeNum: number;
   InstanceId: string;
+  StorageNodeCpu?: number | undefined;
+  StorageNodeMem?: number | undefined;
   InstanceName?: string | undefined;
   ResourceTags?: ResourceTagList | undefined;
   BackupName?: string | undefined;
-  StorageNodeCpu?: number | undefined;
-  StorageNodeMem?: number | undefined;
   CreateVersion?: string | undefined;
   Vport?: number | undefined;
   RecoverTime?: string | undefined;
@@ -3036,11 +3036,11 @@ function __c16(j: number): any {
           Disk: S.Number,
           StorageNodeNum: S.Number,
           InstanceId: S.String,
+          StorageNodeCpu: S.optional(S.Number),
+          StorageNodeMem: S.optional(S.Number),
           InstanceName: S.optional(S.String),
           ResourceTags: S.optional(__S(273, __c17, 1)),
           BackupName: S.optional(S.String),
-          StorageNodeCpu: S.optional(S.Number),
-          StorageNodeMem: S.optional(S.Number),
           CreateVersion: S.optional(S.String),
           Vport: S.optional(S.Number),
           RecoverTime: S.optional(S.String),

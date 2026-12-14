@@ -151,6 +151,8 @@ export interface SendRecord {
   Content?: string | undefined;
   SendTime?: number | undefined;
   UserReceiveTime?: number | undefined;
+  SubError?: string | undefined;
+  SubErrorDesc?: string | undefined;
 }
 export type SendRecordList = Array<SendRecord>;
 export interface DescribeSendRecordListResponse {
@@ -290,6 +292,8 @@ export interface PullSmsSendStatus {
   ReportStatus?: string | undefined;
   Description?: string | undefined;
   SessionContext?: string | undefined;
+  SubError?: string | undefined;
+  SubErrorDesc?: string | undefined;
 }
 export type PullSmsSendStatusList = Array<PullSmsSendStatus>;
 export interface PullSmsSendStatusResponse {
@@ -930,6 +934,8 @@ function __c8(j: number): any {
           ReportStatus: S.optional(S.String),
           Description: S.optional(S.String),
           SessionContext: S.optional(S.String),
+          SubError: S.optional(S.String),
+          SubErrorDesc: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullSmsSendStatus" });
     case 1:
@@ -1289,6 +1295,8 @@ function __c22(j: number): any {
           Content: S.optional(S.String),
           SendTime: S.optional(S.Number),
           UserReceiveTime: S.optional(S.Number),
+          SubError: S.optional(S.String),
+          SubErrorDesc: S.optional(S.String),
         }),
       ).annotate({ identifier: "SendRecord" });
     case 2:
