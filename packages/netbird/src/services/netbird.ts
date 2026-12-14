@@ -162,7 +162,7 @@ export interface User {
   /** User's email address */
   email: string;
   /** User's password. Only present when user is created (create user endpoint is called) and only when IdP supports user creation with password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** User's name from idp provider */
   name: string;
   /** User's NetBird account role */
@@ -1311,7 +1311,7 @@ export interface CreateOktaScimIntegrationResponse {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -1751,7 +1751,7 @@ export interface CreateReverseProxyProxyTokenResponse {
   last_used?: string | undefined;
   revoked: boolean;
   /** The plain text token (shown only once) */
-  plain_token: string | Redacted.Redacted<string>;
+  plain_token: Redacted.Redacted<string>;
 }
 /** Service mode. "http" for L7 reverse proxy, "tcp"/"udp"/"tls" for L4 passthrough. */
 export type CreateReverseProxyServiceRequestMode = "http" | "tcp" | "udp" | "tls";
@@ -1895,7 +1895,7 @@ export interface CreateSCIMIntegrationResponse {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -1984,7 +1984,7 @@ export interface SetupResponse {
   /** Email address of the created user */
   email: string;
   /** Plain text Personal Access Token created during setup. Present only when create_pat was requested and the NB_SETUP_PAT_ENABLED feature was enabled on the server. */
-  personal_access_token?: string | Redacted.Redacted<string> | undefined;
+  personal_access_token?: Redacted.Redacted<string> | undefined;
 }
 /** List of group IDs to auto-assign to peers registered with this key */
 export type CreateSetupKeyRequestAutoGroupsList = Array<string>;
@@ -2036,7 +2036,7 @@ export interface CreateSetupKeyResponse {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as plain text */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 /** Group IDs to auto-assign to peers registered by this user */
 export type CreateUserRequestAutoGroupsList = Array<string>;
@@ -2087,7 +2087,7 @@ export interface UserInvite {
   /** Whether the invite has expired */
   expired: boolean;
   /** The invite link to be shared with the user. Only returned when the invite is created or regenerated. */
-  invite_token?: string | Redacted.Redacted<string> | undefined;
+  invite_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateUserTokenRequest {
   /** The unique identifier of a user */
@@ -2113,7 +2113,7 @@ export interface PersonalAccessToken {
 }
 export interface PersonalAccessTokenGenerated {
   /** Plain text representation of the generated token */
-  plain_token: string | Redacted.Redacted<string>;
+  plain_token: Redacted.Redacted<string>;
   personal_access_token: PersonalAccessToken;
 }
 export interface DeleteAccountRequest {
@@ -2626,7 +2626,7 @@ export interface OktaScimIntegration {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -2653,7 +2653,7 @@ export interface ScimIntegration {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -3139,7 +3139,7 @@ export interface GetOktaScimIntegrationResponse {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -3353,7 +3353,7 @@ export interface GetSCIMIntegrationResponse {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -3399,7 +3399,7 @@ export interface GetSetupKeyResponse {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as secret */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface GetUserCurrentRequest {}
 export interface GetUserInviteRequest {
@@ -4348,7 +4348,7 @@ export interface SetupKey {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as secret */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export type ListSetupKeysResponseBodyList = Array<SetupKey>;
 export type ListSetupKeysResponse = ListSetupKeysResponseBodyList;
@@ -5094,7 +5094,7 @@ export interface PutSetupKeyResponse {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as secret */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 /** Group IDs to auto-assign to peers registered by this user */
 export type PutUserRequestAutoGroupsList = Array<string>;
@@ -5124,7 +5124,7 @@ export interface RegenerateOktaScimTokenRequest {
 /** Response containing the regenerated SCIM token */
 export interface ScimTokenResponse {
   /** The newly generated SCIM API token */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
 }
 export interface RegenerateSCIMTokenRequest {
   /** The unique identifier of the SCIM IDP integration. */
@@ -5139,7 +5139,7 @@ export interface RegenerateUsersInviteRequest {
 /** Response after regenerating an invite */
 export interface UserInviteRegenerateResponse {
   /** The new invite token */
-  invite_token: string | Redacted.Redacted<string>;
+  invite_token: Redacted.Redacted<string>;
   /** New invite expiration time */
   invite_expires_at: string;
 }
@@ -5392,7 +5392,7 @@ export interface UpdateOktaScimIntegrationResponse {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -5434,7 +5434,7 @@ export interface UpdateSCIMIntegrationResponse {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }

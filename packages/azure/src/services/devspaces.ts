@@ -89,7 +89,7 @@ export interface ControllerProperties {
   /** Resource ID of the target container host */
   targetContainerHostResourceId: string;
   /** Credentials of the target container host (base64). */
-  targetContainerHostCredentialsBase64: string | Redacted.Redacted<string>;
+  targetContainerHostCredentialsBase64: Redacted.Redacted<string>;
 }
 export interface CreateControllerResponse {
   /** Fully qualified resource Id for the resource. */

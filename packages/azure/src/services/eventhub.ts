@@ -1622,13 +1622,13 @@ export interface ListDisasterRecoveryConfigKeysRequest {
 /** Namespace/EventHub Connection String */
 export interface AccessKeys {
   /** Primary connection string of the created namespace AuthorizationRule. */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Secondary connection string of the created namespace AuthorizationRule. */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Primary connection string of the alias if GEO DR is enabled */
-  aliasPrimaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  aliasPrimaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Secondary connection string of the alias if GEO DR is enabled */
-  aliasSecondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  aliasSecondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** A base64-encoded 256-bit primary key for signing and validating the SAS token. */
   primaryKey?: string | undefined;
   /** A base64-encoded 256-bit primary key for signing and validating the SAS token. */

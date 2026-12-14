@@ -417,7 +417,7 @@ export interface CreateConnectorResponse {
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
   lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  licenseKey?: Redacted.Redacted<string> | null | undefined;
   notes: string;
   timezone: string;
 }
@@ -442,7 +442,7 @@ export interface DeleteConnectorResponse {
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
   lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  licenseKey?: Redacted.Redacted<string> | null | undefined;
   notes: string;
   timezone: string;
 }
@@ -482,7 +482,7 @@ export interface EditConnectorResponse {
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
   lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  licenseKey?: Redacted.Redacted<string> | null | undefined;
   notes: string;
   timezone: string;
 }
@@ -507,7 +507,7 @@ export interface GetConnectorResponse {
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
   lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  licenseKey?: Redacted.Redacted<string> | null | undefined;
   notes: string;
   timezone: string;
 }
@@ -534,7 +534,7 @@ export interface CustomerConnector {
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
   lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  licenseKey?: Redacted.Redacted<string> | null | undefined;
   notes: string;
   timezone: string;
 }
@@ -580,7 +580,7 @@ export interface UpdateConnectorResponse {
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
   lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  licenseKey?: Redacted.Redacted<string> | null | undefined;
   notes: string;
   timezone: string;
 }

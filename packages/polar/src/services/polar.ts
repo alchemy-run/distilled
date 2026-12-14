@@ -2176,7 +2176,7 @@ export interface CheckoutLink {
   /** Whether customers must provide a payment method to start a trial. If `false`, customers can start a trial without entering payment details. If `null`, the product's setting is used. */
   trial_payment_setup_required: boolean | null;
   /** Client secret used to access the checkout link. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer will be redirected after a successful payment. */
   success_url: string | null;
   /** When set, a back button will be shown in the checkout to return to this URL. */
@@ -3228,7 +3228,7 @@ export interface Checkout {
   /** Status of the checkout session. - Open: the checkout session was opened. - Expired: the checkout session was expired and is no more accessible. - Confirmed: the user on the checkout session clicked Pay. This is not indicative of the payment's success status. - Failed: the checkout definitely failed for technical reasons and cannot be retried. In most cases, this state is never reached. - Succeeded: the payment on the checkout was performed successfully. */
   status: CheckoutStatus;
   /** Client secret used to update and complete the checkout session from the client. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
   url: string;
   /** Expiration date and time of the checkout session. */
@@ -3658,7 +3658,7 @@ export interface CheckoutPublicConfirmed {
   payment_processor: PaymentProcessor;
   status: string;
   /** Client secret used to update and complete the checkout session from the client. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
   url: string;
   /** Expiration date and time of the checkout session. */
@@ -3754,7 +3754,7 @@ export interface CheckoutPublicConfirmed {
   /** Payment method types to offer in the payment form. */
   payment_method_types: CheckoutPublicConfirmedPaymentMethodTypesList;
   ucp: UCP;
-  customer_session_token: string | Redacted.Redacted<string> | null;
+  customer_session_token: Redacted.Redacted<string> | null;
 }
 /** Schema to manually grant credits on a customer meter using Polar IDs. */
 export interface CustomerMeterCreditsIDCreate {
@@ -4676,7 +4676,7 @@ export interface CustomerPaymentMethodCreateSucceededResponse {
 }
 export interface CustomerPaymentMethodCreateRequiresActionResponse {
   status: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type CustomerPaymentMethodCreateResponse =
   | CustomerPaymentMethodCreateSucceededResponse
@@ -6073,7 +6073,7 @@ export interface CustomerSeatClaimResponse {
   /** The claimed seat */
   seat: CustomerSeat;
   /** Session token for immediate customer portal access */
-  customer_session_token: string | Redacted.Redacted<string>;
+  customer_session_token: Redacted.Redacted<string>;
 }
 export interface CustomerSeatsListSeatsRequest {
   subscription_id?: string | undefined;
@@ -6121,7 +6121,7 @@ export interface CustomerSession {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expires_at: string;
   return_url: string | null;
   customer_portal_url: string;
@@ -8999,7 +8999,7 @@ export interface CheckoutPublic {
   /** Status of the checkout session. - Open: the checkout session was opened. - Expired: the checkout session was expired and is no more accessible. - Confirmed: the user on the checkout session clicked Pay. This is not indicative of the payment's success status. - Failed: the checkout definitely failed for technical reasons and cannot be retried. In most cases, this state is never reached. - Succeeded: the payment on the checkout was performed successfully. */
   status: CheckoutStatus;
   /** Client secret used to update and complete the checkout session from the client. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
   url: string;
   /** Expiration date and time of the checkout session. */
@@ -11229,12 +11229,12 @@ export interface Oauth2RequestTokenRequest {
   body: Oauth2RequestTokenRequestBody;
 }
 export interface TokenResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type: string;
   expires_in: number;
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   scope: string;
-  id_token?: string | Redacted.Redacted<string> | null | undefined;
+  id_token?: Redacted.Redacted<string> | null | undefined;
 }
 export type Oauth2RevokeTokenRequestTokenTypeHint = "access_token" | "refresh_token";
 export interface Oauth2RevokeTokenRequest {
@@ -13947,7 +13947,7 @@ export interface UpdateCustomerPortalCustomersVerifyEmailRequest {
   token: string | Redacted.Redacted<string>;
 }
 export interface CustomerEmailUpdateVerifyResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The API version that'll be used in event payloads. */
 export type WebhooksCreateWebhookEndpointRequestApiVersion = "2026-04" | "2026-10" | "2027-01";
@@ -14038,7 +14038,7 @@ export interface WebhookEndpoint {
   /** The format of the webhook payload. */
   format: WebhookFormat;
   /** The secret used to sign the webhook events. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The organization ID associated with the webhook endpoint. */
   organization_id: string;
   /** The events that will trigger the webhook. */

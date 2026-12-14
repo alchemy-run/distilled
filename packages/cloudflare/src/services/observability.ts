@@ -326,7 +326,7 @@ export interface CreateDestinationResponseConfiguration {
   type: CreateDestinationResponseConfigurationType;
   url: string;
   /** The underlying Logpush destination string: the URL with the configured headers encoded as query parameters, so it can carry credentials. Optional: the 2026-10-21 spec omits it. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
 }
 export type CreateDestinationResponseScripts = Array<string>;
 export interface CreateDestinationResponse {
@@ -1200,7 +1200,7 @@ export interface DeleteDestinationResponseConfiguration {
   type: DeleteDestinationResponseConfigurationType;
   url: string;
   /** The underlying Logpush destination string: the URL with the configured headers encoded as query parameters, so it can carry credentials. Optional: the 2026-10-21 spec omits it. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
 }
 export type DeleteDestinationResponseScripts = Array<string>;
 export interface DeleteDestinationResponse {
@@ -2463,7 +2463,7 @@ export interface ListDestinationsResponseBodyItemConfiguration {
   type: ListDestinationsResponseBodyItemConfigurationType;
   url: string;
   /** The underlying Logpush destination string: the URL with the configured headers encoded as query parameters, so it can carry credentials. Optional: the 2026-10-21 spec omits it. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
 }
 export type ListDestinationsResponseBodyItemScriptsList = Array<string>;
 export interface ObservabilityDestination {
@@ -3179,7 +3179,7 @@ export interface UpdateDestinationResponseConfiguration {
   type: UpdateDestinationResponseConfigurationType;
   url: string;
   /** The underlying Logpush destination string: the URL with the configured headers encoded as query parameters, so it can carry credentials. Optional: the 2026-10-21 spec omits it. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpdateDestinationResponseScripts = Array<string>;
 export interface UpdateDestinationResponse {

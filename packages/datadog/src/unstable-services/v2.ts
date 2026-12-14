@@ -4422,7 +4422,7 @@ export interface SecureEmbedCreateResponseAttributes {
   /** Creation timestamp. */
   created_at?: string | undefined;
   /** The secret credential used for HMAC signing. Returned only on creation. Store securely -- it cannot be retrieved again. */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
   /** The source dashboard ID. */
   dashboard_id?: string | undefined;
   global_time?: SecureEmbedGlobalTime | undefined;
@@ -4439,7 +4439,7 @@ export interface SecureEmbedCreateResponseAttributes {
   /** Display title. */
   title?: string | undefined;
   /** Public share token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** CDN URL for the shared dashboard. */
   url?: string | undefined;
   viewing_preferences?: SecureEmbedViewingPreferences | undefined;
@@ -7604,7 +7604,7 @@ export interface NebiusCloudIntegrationAccountServiceAccountAuthResponse {
 /** Settings of the Cloud Cost Management dataflow. */
 export interface NebiusCloudCostCollectionIntegrationDataflowSettingsResponse {
   /** ID of the Nebius Object Storage access key used to read the cost export bucket. */
-  access_key_id?: string | Redacted.Redacted<string> | undefined;
+  access_key_id?: Redacted.Redacted<string> | undefined;
   /** Name of the Nebius Object Storage bucket holding the cost export. */
   bucket_name?: string | undefined;
   /** Prefix path within the bucket that locates the cost export. */
@@ -14822,7 +14822,7 @@ export interface SecureEmbedGetResponseAttributes {
   /** Display title. */
   title?: string | undefined;
   /** Public share token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** CDN URL for the shared dashboard. */
   url?: string | undefined;
   viewing_preferences?: SecureEmbedViewingPreferences | undefined;
@@ -22548,7 +22548,7 @@ export interface Metadata {
   /** Number of entities included in the response. */
   count: number;
   /** The token that identifies the request. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Total number of entities across all pages. */
   total: number;
 }
@@ -23015,7 +23015,7 @@ export interface SharedDashboardResponseAttributes {
   /** Display title for the shared dashboard. */
   title: string;
   /** Token assigned to the shared dashboard. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** URL for the shared dashboard. */
   url: string;
   viewing_preferences: SharedDashboardViewingPreferences;
@@ -27697,7 +27697,7 @@ export interface SecureEmbedUpdateResponseAttributes {
   /** Display title. */
   title?: string | undefined;
   /** Public share token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** CDN URL for the shared dashboard. */
   url?: string | undefined;
   viewing_preferences?: SecureEmbedViewingPreferences | undefined;

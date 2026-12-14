@@ -216,7 +216,7 @@ export interface RevokableToken {
 }
 export interface CreateRevokableTokenResponse {
   /** The bearer token that can be used for authentication. This value is only returned once at creation time and cannot be retrieved later. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
   /** The token metadata, including the token_id (prefixed with "tok_") which can be used to revoke or list the token. */
   token?: RevokableToken | undefined;
 }
@@ -226,7 +226,7 @@ export interface IssueIdTokenRequest {
 }
 export interface IssueIdTokenResponse {
   /** The signed OIDC ID token. Use this token to authenticate with external services that trust the Namespace federation issuer (`https://federation.namespaceapis.com`). */
-  idToken: string | Redacted.Redacted<string>;
+  idToken: Redacted.Redacted<string>;
 }
 export interface IssueTenantTokenRequest {
   /** Which tenant credentials should be produced for. */
@@ -242,7 +242,7 @@ export interface IssueTenantTokenRequest {
 }
 export interface IssueTenantTokenResponse {
   /** The tenant Bearer token. Pass this in the `Authorization: Bearer {token}` header when calling Namespace APIs. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
 }
 export interface IssueTenantTokenWithOIDCRequest {
   /** Which tenant credentials should be produced for. */
@@ -256,7 +256,7 @@ export interface IssueTenantTokenWithOIDCRequest {
 }
 export interface IssueTenantTokenWithOIDCResponse {
   /** The tenant Bearer token. Pass this in the `Authorization: Bearer {token}` header when calling Namespace APIs. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
 }
 export interface ListRevokableTokensRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */

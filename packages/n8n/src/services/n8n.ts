@@ -5620,7 +5620,7 @@ export interface LdapConfigurationPublicDtoGenerated {
   /** Label shown on the LDAP login button. */
   loginLabel: string;
   /** LDAP server URL. */
-  connectionUrl: string | Redacted.Redacted<string>;
+  connectionUrl: Redacted.Redacted<string>;
   /** Whether to allow unauthorized (self-signed) certificates. */
   allowUnauthorizedCerts: boolean;
   /** TLS/SSL security mode for the LDAP connection. */
@@ -5632,7 +5632,7 @@ export interface LdapConfigurationPublicDtoGenerated {
   /** DN of the LDAP admin user for binding. */
   bindingAdminDn: string;
   /** Password for the LDAP admin user. Redacted on GET; returns the blanking placeholder when a password is stored, empty string when unset. Send the blanking placeholder from a prior GET to keep the stored password unchanged. */
-  bindingAdminPassword: string | Redacted.Redacted<string>;
+  bindingAdminPassword: Redacted.Redacted<string>;
   /** LDAP attribute mapped to the user's first name. */
   firstNameAttribute: string;
   /** LDAP attribute mapped to the user's last name. */
@@ -6036,7 +6036,7 @@ export interface OidcConfigurationPublicDtoGenerated {
   /** The client ID issued when registering n8n with the OIDC provider. */
   clientId: string;
   /** The client secret issued when registering n8n with the OIDC provider. Redacted on read when set; never echoed back in plaintext. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The OIDC provider's well-known discovery endpoint. */
   discoveryEndpoint: string;
   /** Whether OIDC single sign-on is enabled. */
@@ -7209,7 +7209,7 @@ export interface SamlConfigurationPublicDtoGenerated {
   /** Whether the identity provider must assert that the user's email address is verified before a login is linked to an existing user by email. When disabled, only an explicit negative assertion is rejected. */
   emailVerifiedRequired: boolean;
   /** PEM-encoded private key for signing SAML AuthnRequests. Redacted on read when set; never echoed back in plaintext. Use an empty string when unset. */
-  signingPrivateKey: string | Redacted.Redacted<string>;
+  signingPrivateKey: Redacted.Redacted<string>;
   /** PEM-encoded certificate containing the public key matching the signing private key. Redacted on read when set; never echoed back in plaintext. Use an empty string when unset. */
   signingCertificate: string;
   /** Assertion Consumer Service binding. */

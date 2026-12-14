@@ -529,7 +529,7 @@ export interface SnapshotUpload {
 export type SnapshotUploadList = Array<SnapshotUpload>;
 export interface PrepareUploadResultResponse {
   /** An opaque token containing all state needed to finalize the upload. Pass this to FinalizeUploadResult after uploading all files. */
-  finalizeToken: string | Redacted.Redacted<string>;
+  finalizeToken: Redacted.Redacted<string>;
   /** Upload target for the command output, if requested. */
   commandOutput?: CommandOutputUpload | undefined;
   /** Upload targets for each snapshot, in the same order as the request. */

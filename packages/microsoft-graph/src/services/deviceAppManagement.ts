@@ -4902,7 +4902,7 @@ export interface CreateVppTokensResponse {
   organizationName?: string | null | undefined;
   state?: VppTokenState | undefined;
   /** The Apple Volume Purchase Program Token string downloaded from the Apple Volume Purchase Program. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   vppTokenAccountType?: VppTokenAccountType | undefined;
 }
 /** This is the comma-separated list of internal proxy servers. For example, '157.54.14.28, 157.54.11.118, 10.202.14.167, 157.53.14.163, 157.69.210.59'. These proxies have been configured by the admin to connect to specific resources on the Internet. They are considered to be enterprise network locations. The proxies are only leveraged in configuring the EnterpriseProxiedDomains policy to force traffic to the matched domains through these proxies */
@@ -11555,7 +11555,7 @@ export interface GetVppTokensResponse {
   organizationName?: string | null | undefined;
   state?: VppTokenState | undefined;
   /** The Apple Volume Purchase Program Token string downloaded from the Apple Volume Purchase Program. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   vppTokenAccountType?: VppTokenAccountType | undefined;
 }
 export type GetWindowsInformationProtectionPoliciesRequestSelectList = Array<string>;
@@ -16096,7 +16096,7 @@ export interface VppToken {
   organizationName?: string | null | undefined;
   state?: VppTokenState | undefined;
   /** The Apple Volume Purchase Program Token string downloaded from the Apple Volume Purchase Program. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   vppTokenAccountType?: VppTokenAccountType | undefined;
 }
 export type ListVppTokensResponseValueList = Array<VppToken>;
@@ -19882,7 +19882,7 @@ export interface UpdateVppTokensResponse {
   organizationName?: string | null | undefined;
   state?: VppTokenState | undefined;
   /** The Apple Volume Purchase Program Token string downloaded from the Apple Volume Purchase Program. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   vppTokenAccountType?: VppTokenAccountType | undefined;
 }
 /** This is the comma-separated list of internal proxy servers. For example, '157.54.14.28, 157.54.11.118, 10.202.14.167, 157.53.14.163, 157.69.210.59'. These proxies have been configured by the admin to connect to specific resources on the Internet. They are considered to be enterprise network locations. The proxies are only leveraged in configuring the EnterpriseProxiedDomains policy to force traffic to the matched domains through these proxies */

@@ -6684,7 +6684,7 @@ export interface SharedDashboard {
   /** Title of the shared dashboard. */
   title?: string | undefined;
   /** A unique token assigned to the shared dashboard. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   viewing_preferences?: ViewingPreferences | undefined;
 }
 /** Configuration options for what is shown in an alert event message. */
@@ -9698,7 +9698,7 @@ export interface SharedDashboardInvitesDataObjectAttributes {
   /** When the invited user's session expires. null if the invitation has no associated session. */
   session_expiry?: string | null | undefined;
   /** The unique token of the shared dashboard that was (or is to be) shared. */
-  share_token?: string | Redacted.Redacted<string> | undefined;
+  share_token?: Redacted.Redacted<string> | undefined;
 }
 /** Object containing the information for an invitation to a shared dashboard. */
 export interface SharedDashboardInvitesDataObject {
@@ -10198,7 +10198,7 @@ export interface AzureAccount {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */

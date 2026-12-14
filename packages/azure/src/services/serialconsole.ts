@@ -50,7 +50,7 @@ export interface ConnectSerialPortRequest {
 /** Returns a connection string to the serial port of the resource. */
 export interface SerialPortConnectResult {
   /** Connection string to the serial port of the resource. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 /** Specifies whether the port is enabled for a serial console connection. */
 export type SerialPortState = "enabled" | "disabled";

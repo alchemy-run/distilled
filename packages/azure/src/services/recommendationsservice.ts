@@ -111,7 +111,7 @@ export interface AccountsCreateOrUpdateResponseProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }
@@ -228,7 +228,7 @@ export interface GetAccountResponseProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }
@@ -551,7 +551,7 @@ export interface AccountResourceProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }
@@ -1012,7 +1012,7 @@ export interface UpdateAccountResponseProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }

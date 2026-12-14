@@ -1203,7 +1203,7 @@ export interface IpLoadbalancingIpWithIAM {
   /** The IPV6 associated to your IP load balancing */
   ipv6?: string | null | undefined;
   /** The metrics token associated with your IP load balancing */
-  metricsToken?: string | Redacted.Redacted<string> | null | undefined;
+  metricsToken?: Redacted.Redacted<string> | null | undefined;
   /** The offer of your IP load balancing */
   offer?: string | undefined;
   /** Available additional zone for your Load Balancer */
@@ -1326,7 +1326,7 @@ export interface IpLoadbalancingMetricsToken {
   /** The metrics endpoint */
   endpoint?: string | undefined;
   /** The metrics token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetIpLoadbalancingQuotaRequest {
   /** The internal name of your IP load balancing */

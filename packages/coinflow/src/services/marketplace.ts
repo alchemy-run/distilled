@@ -260,9 +260,9 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
 }
 export interface AdditionalVerification {
@@ -270,7 +270,7 @@ export interface AdditionalVerification {
   link: string;
   reference: string;
   vendor: VerificationVendor;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
 }
 /** Additional links which can be hosted in an iframe or redirect the user to complete verification. */
 export type VerificationRequiredResponseAdditionalVerificationLinksList =

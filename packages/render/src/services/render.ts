@@ -178,7 +178,7 @@ export interface AddOrUpdateBuildSourceSecretFileRequest {
 }
 export interface SecretFile {
   name: string;
-  content: string | Redacted.Redacted<string>;
+  content: Redacted.Redacted<string>;
 }
 export interface AddOrUpdateSecretFileRequest {
   /** The ID of the service */
@@ -287,7 +287,7 @@ export interface DeployImage {
   /** SHA that the image reference was resolved to when creating the deploy */
   sha?: string | undefined;
   /** Name of credential used to pull the image, if provided */
-  registryCredential?: string | Redacted.Redacted<string> | undefined;
+  registryCredential?: Redacted.Redacted<string> | undefined;
 }
 export type DeployStatus =
   | "created"
@@ -369,7 +369,7 @@ export interface Schema26 {
   /** The ID of the sandbox execution. */
   executionId: string;
   /** A short-lived bearer token that authorizes only the requested operation on this sandbox. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL to send the authorized command run or file transfer request to. */
   uri: string;
   /** The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`. */
@@ -390,7 +390,7 @@ export interface ConnectSandboxRunResponse {
   /** The ID of the sandbox execution. */
   executionId: string;
   /** A short-lived bearer token that authorizes only the requested operation on this sandbox. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL to send the authorized command run or file transfer request to. */
   uri: string;
   /** The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`. */
@@ -626,7 +626,7 @@ export interface EnvGroupLink {
 export type CreateEnvGroupResponseServiceLinksList = Array<EnvGroupLink>;
 export interface EnvVar {
   key: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type CreateEnvGroupResponseEnvVarsList = Array<EnvVar>;
@@ -927,7 +927,7 @@ export interface PostgresDetail {
   databaseName: string;
   databaseUser: string;
   /** Configured default for future password changes. Existing role passwords may use a different format. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<string> | undefined;
   environmentId?: string | undefined;
   highAvailabilityEnabled: boolean;
   maintenance?: Maintenance | undefined;
@@ -1863,7 +1863,7 @@ export interface CreateWebhookResponse {
   id: string;
   url: string;
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   enabled: boolean;
   eventFilter: EventFilter;
 }
@@ -3404,11 +3404,11 @@ export interface GetKeyValueConnectionInfoRequest {
 /** A Key Value instance */
 export interface KeyValueConnectionInfo {
   /** The connection string to use from within Render */
-  internalConnectionString: string | Redacted.Redacted<string>;
+  internalConnectionString: Redacted.Redacted<string>;
   /** The connection string to use from outside Render */
-  externalConnectionString: string | Redacted.Redacted<string>;
+  externalConnectionString: Redacted.Redacted<string>;
   /** The CLI (redis-cli or valkey-cli) command to connect to the Key Value instance */
-  cliCommand: string | Redacted.Redacted<string>;
+  cliCommand: Redacted.Redacted<string>;
 }
 export interface GetMaintenanceRequest {
   maintenanceRunID: string;
@@ -3629,12 +3629,12 @@ export interface GetPostgresConnectionInfoRequest {
   postgresId: string;
 }
 export interface PostgresConnectionInfo {
-  password: string | Redacted.Redacted<string>;
-  internalConnectionString: string | Redacted.Redacted<string>;
-  externalConnectionString: string | Redacted.Redacted<string>;
-  internalConnectionPoolString?: string | Redacted.Redacted<string> | undefined;
-  externalConnectionPoolString?: string | Redacted.Redacted<string> | undefined;
-  psqlCommand: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  internalConnectionString: Redacted.Redacted<string>;
+  externalConnectionString: Redacted.Redacted<string>;
+  internalConnectionPoolString?: Redacted.Redacted<string> | undefined;
+  externalConnectionPoolString?: Redacted.Redacted<string> | undefined;
+  psqlCommand: Redacted.Redacted<string>;
 }
 export interface GetPostgresDatabaseSizeRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
@@ -4327,7 +4327,7 @@ export interface Schema14 {
   id: string;
   url: string;
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   enabled: boolean;
   eventFilter: EventFilter;
 }
@@ -5767,7 +5767,7 @@ export interface Postgres {
   databaseName: string;
   databaseUser: string;
   /** Configured default for future password changes. Existing role passwords may use a different format. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<string> | undefined;
   environmentId?: string | undefined;
   highAvailabilityEnabled: boolean;
   name: string;

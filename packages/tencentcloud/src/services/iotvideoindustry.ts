@@ -616,7 +616,7 @@ export interface DescribeDevicePassWordRequest {
   region?: string | undefined;
 }
 export interface DescribeDevicePassWordResponse {
-  PassWord?: string | Redacted.Redacted<string> | undefined;
+  PassWord?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeDeviceStreamsRequest {

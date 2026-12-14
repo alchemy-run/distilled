@@ -63,7 +63,7 @@ export interface Account {
   /** Email used for the account request. */
   email?: string | undefined;
   /** Token used to validate the account without email validation. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** The SRN of the account. */
   srn?: string | undefined;
 }
@@ -159,9 +159,9 @@ export interface OrganizationLogin {
   /** Data of the JWT created by the login request. */
   jwt?: JWT | undefined;
   /** Encoded JWT token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Encoded JWT renew token. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 /** List of organizations and their associated login information. */
 export type LogInOrganizationsResponseOrganizationsLoginInformationList = Array<OrganizationLogin>;
@@ -188,7 +188,7 @@ export interface InitiateOIDCSignupResponse {
   /** URL to redirect the user to. */
   url?: string | undefined;
   /** Security token to check when receiving a code from the identity provider. */
-  security_token?: string | Redacted.Redacted<string> | undefined;
+  security_token?: Redacted.Redacted<string> | undefined;
 }
 export interface FinishWebAuthnAuthenticationRequest2 {
   /** ID of the authentication ceremony to finish. */
@@ -212,9 +212,9 @@ export interface LogInResponse {
   /** Data of the JWT created by the login request. */
   jwt?: JWT | undefined;
   /** Encoded JWT token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Encoded JWT renew token. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LoginInitiateAuthenticationCodeRequest {
   /** Email of the user to login. */
@@ -233,7 +233,7 @@ export interface InitiateOIDCLoginResponse {
   /** URL to redirect the user to. */
   url?: string | undefined;
   /** Security token to check when receiving a code from the identity provider. */
-  security_token?: string | Redacted.Redacted<string> | undefined;
+  security_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LoginInitiatePasswordlessRequest {
   /** Email of the user. */
@@ -442,7 +442,7 @@ export interface ValidateAuthenticationCodeSignUpRequest {
 }
 export interface ValidateAuthenticationCodeSignUpResponse {
   /** Secret authenticating the user. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** First name of the user. */
   first_name?: string | undefined;
   /** Last name of the user. */
@@ -467,7 +467,7 @@ export interface ValidateOIDCSignupResponse {
   /** Email to sign-up. */
   email?: string | undefined;
   /** Access token to get user's protected resources. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User first name as reported by the OIDC provider. */
   first_name?: string | null | undefined;
   /** User last name as reported by the OIDC provider. */

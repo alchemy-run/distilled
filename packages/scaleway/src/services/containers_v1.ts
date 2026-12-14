@@ -421,7 +421,7 @@ export interface TriggerSQSConfig {
   /** Endpoint URL to use to access SQS (e.g., "https://sqs.mnq.fr-par.scaleway.com"). */
   endpoint?: string | undefined;
   /** The access key for accessing the SQS queue. */
-  access_key_id?: string | Redacted.Redacted<string> | undefined;
+  access_key_id?: Redacted.Redacted<string> | undefined;
   /** The URL of the SQS queue to monitor for messages. */
   queue_url?: string | undefined;
 }

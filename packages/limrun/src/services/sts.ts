@@ -89,7 +89,7 @@ export interface ExchangeTokenRequest {
 }
 export interface TokenExchangeResponse {
   /** The Limrun access token, sent as `Authorization: Bearer` on Limrun API requests. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Always `Bearer`. */
   token_type: string;
   /** The type of `access_token`. */

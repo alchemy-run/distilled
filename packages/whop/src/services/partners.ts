@@ -161,7 +161,7 @@ export interface PartnerAdvance {
   /** When the CPA payment was funded. */
   funded_at: string | null;
   /** Signed offer valid for 15 minutes. Submit unchanged when accepting. Null unless the caller may accept this offer. */
-  offer_token: string | Redacted.Redacted<string> | null;
+  offer_token: Redacted.Redacted<string> | null;
   /** Processing required in a rolling 30-day period to qualify, in USD. */
   processing_target: Money;
   /** Projected payment volume (cards and BNPL) over 60 days, in USD. */

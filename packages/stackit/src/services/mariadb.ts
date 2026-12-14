@@ -109,7 +109,7 @@ export interface Credentials {
   host: string;
   hosts?: CredentialsHostsList | undefined;
   name?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   uri?: string | undefined;
   username: string;

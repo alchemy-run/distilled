@@ -837,7 +837,7 @@ export interface GetQueryGuideResponse {
 export interface GetShortLivedTokenRequest {}
 export interface GetShortLivedTokenResponse {
   success?: boolean | undefined;
-  shortLivedToken?: string | Redacted.Redacted<string> | undefined;
+  shortLivedToken?: Redacted.Redacted<string> | undefined;
   region?: string | undefined;
   regionalApiEndpoint?: string | undefined;
   pgEndpoint?: string | undefined;

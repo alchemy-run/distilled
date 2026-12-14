@@ -209,7 +209,7 @@ export interface BuilderCredentials {
   /** The PEM-encoded client certificate that has been issued. The PEM container will contain one or more PEM "CERTIFICATE" blocks. If multiple certificates are returned, they can be used to build a certificate chain to a server-requested Certification Authority. */
   clientCertificatePem: string;
   /** This field will be a PEM container with exactly one "PRIVATE KEY" block. */
-  privateKeyPem: string | Redacted.Redacted<string>;
+  privateKeyPem: Redacted.Redacted<string>;
   /** Timestamp at which these credentials expire (in UTC). */
   expiresAt?: string | undefined;
 }

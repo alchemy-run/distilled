@@ -430,7 +430,7 @@ export interface BuildContextUploadPart {
   /** The part's 1-based number. Part `n` holds the archive bytes from `(n - 1) * part_size` on. */
   part_number: number;
   /** A presigned URL that accepts one `PUT` of exactly `bytes` bytes until `urls_expire_at`. It is a credential: do not log or share it. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 /** The parts to upload. Empty once the upload is `ready`. */
 export type BuildContextUploadPartsList = Array<BuildContextUploadPart>;

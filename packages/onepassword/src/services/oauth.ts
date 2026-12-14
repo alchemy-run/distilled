@@ -84,7 +84,7 @@ export interface RequestAccessTokenRequest {
 }
 export interface TokenResponse {
   /** The opaque access token. Include it in the `Authorization` header of Users API requests as `Bearer <access_token>`. Access tokens begin with `op_o_c_`. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The token type. Always `Bearer`. */
   token_type: string;
   /** The lifetime of the access token in seconds. Access tokens expire after 15 minutes (900 seconds). */

@@ -35,7 +35,7 @@ export interface AcquireDeploymentTokenRequest {
   region?: string | undefined;
 }
 export interface AcquireDeploymentTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiresAt?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -45,9 +45,9 @@ export interface AcquireSandboxInstanceTokenRequest {
   region?: string | undefined;
 }
 export interface AcquireSandboxInstanceTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiresAt?: string | undefined;
-  TrafficToken?: string | Redacted.Redacted<string> | undefined;
+  TrafficToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface InlineDataInfo {
@@ -175,7 +175,7 @@ export interface CreateAPIKeyRequest {
 }
 export interface CreateAPIKeyResponse {
   Name?: string | undefined;
-  APIKey?: string | Redacted.Redacted<string> | undefined;
+  APIKey?: Redacted.Redacted<string> | undefined;
   KeyId?: string | undefined;
   RequestId?: string | undefined;
 }

@@ -505,9 +505,9 @@ export interface SharedAccessAuthorizationRuleProperties {
   /** Gets or sets the rights associated with the rule. */
   rights: SharedAccessAuthorizationRulePropertiesRightsList;
   /** Gets a base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets a base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets a string that describes the authorization rule. */
   keyName?: string | undefined;
   /** Gets the last modified time for this rule */
@@ -814,13 +814,13 @@ export interface ListNamespaceKeysRequest {
 /** Response for the POST request that returns Namespace or NotificationHub access keys (connection strings). */
 export interface ResourceListKeys {
   /** Gets or sets primaryConnectionString of the AuthorizationRule. */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Gets or sets secondaryConnectionString of the created AuthorizationRule */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Gets or sets primaryKey of the created AuthorizationRule. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets secondaryKey of the created AuthorizationRule */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets keyName of the created AuthorizationRule */
   keyName?: string | undefined;
 }

@@ -27,7 +27,7 @@ const TELEMETRY = {
 export interface GetConfigControllerConfigRequest {}
 export interface PosthogConfig {
   /** PostHog API key */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** PostHog host URL */
   host: string;
 }

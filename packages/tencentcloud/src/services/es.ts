@@ -1429,7 +1429,7 @@ export interface ServerlessIndexNetworkField {
   VpcUid?: string | null | undefined;
   SubnetUid?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ServerlessIndexMetaField {
   AppId?: number | null | undefined;
@@ -1583,7 +1583,7 @@ export interface DescribeServerlessSpaceUserRequest {
 }
 export interface ServerlessSpaceUser {
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   CreateTime?: string | null | undefined;
   Status?: number | null | undefined;
   IndicesScope?: StringList | null | undefined;
@@ -1614,7 +1614,7 @@ export interface DescribeSpaceKibanaToolsRequest {
   region?: string | undefined;
 }
 export interface DescribeSpaceKibanaToolsResponse {
-  KibanaToken?: string | Redacted.Redacted<string> | undefined;
+  KibanaToken?: Redacted.Redacted<string> | undefined;
   ExpireTime?: number | undefined;
   RequestId?: string | undefined;
 }

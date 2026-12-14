@@ -555,7 +555,7 @@ export interface GenerateAccessTokenResponse {
   /** Type of the returned access token (e.g. "Bearer"). It specifies how the token must be used. Bearer tokens may be used by any entity without proof of identity. */
   token_type?: string | undefined;
   /** Short-lived access token string which may be used to access Google APIs. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetConfigProjectsLocationsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */

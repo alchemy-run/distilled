@@ -2098,7 +2098,7 @@ export type KeyVaultSecretStatus =
 /** Certificate resource specific properties */
 export interface CertificateProperties {
   /** Certificate password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Friendly name of the certificate. */
   friendlyName?: string | undefined;
   /** Subject name of the certificate. */
@@ -4256,9 +4256,9 @@ export interface GetAppServicePlanServerFarmRdpPasswordRequest {
 /** Server Farm RDP connection details. */
 export interface ServerFarmRdpDetails {
   /** The RDP password for the server farm. */
-  rdpPassword?: string | Redacted.Redacted<string> | undefined;
+  rdpPassword?: Redacted.Redacted<string> | undefined;
   /** The RDP password expiry date. */
-  rdpPasswordExpiry?: string | Redacted.Redacted<string> | undefined;
+  rdpPasswordExpiry?: Redacted.Redacted<string> | undefined;
 }
 export interface GetAppServicePlanServerFarmSkusRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -6142,7 +6142,7 @@ export type StaticSiteBasicAuthPropertiesARMResourcePropertiesEnvironmentsList =
 /** StaticSiteBasicAuthPropertiesARMResource resource specific properties */
 export interface StaticSiteBasicAuthPropertiesARMResourceProperties {
   /** The password for basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Url to the secret in Key Vault. */
   secretUrl?: string | undefined;
   /** State indicating if basic auth is enabled and for what environments it is active. */
@@ -6197,7 +6197,7 @@ export interface DatabaseConnectionProperties {
   /** If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. */
   connectionIdentity?: string | undefined;
   /** The connection string to use to connect to the database. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** The region of the database resource. */
   region: string;
   /** A list of configuration files associated with this database connection. */
@@ -6697,7 +6697,7 @@ export interface StaticSite {
   /** The custom domains associated with this static site. */
   customDomains?: StaticSiteCustomDomainsList | undefined;
   /** A user's github repository token. This is used to setup the Github Actions workflow file and API secrets. */
-  repositoryToken?: string | Redacted.Redacted<string> | undefined;
+  repositoryToken?: Redacted.Redacted<string> | undefined;
   /** Build properties to configure on the repository. */
   buildProperties?: StaticSiteBuildProperties | undefined;
   /** Private endpoint connections */
@@ -6922,7 +6922,7 @@ export interface StaticSiteCustomDomainOverviewARMResourceProperties {
   /** The status of the custom domain */
   status?: CustomDomainStatus | undefined;
   /** The TXT record validation token */
-  validationToken?: string | Redacted.Redacted<string> | undefined;
+  validationToken?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
 }
 export interface GetStaticSiteStaticSiteCustomDomainResponse {
@@ -10068,7 +10068,7 @@ export interface SiteContainerProperties {
   /** User Name */
   userName?: string | undefined;
   /** Password Secret */
-  passwordSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordSecret?: Redacted.Redacted<string> | undefined;
   /** UserManagedIdentity ClientId */
   userManagedIdentityClientId?: string | undefined;
   /** Created Time */
@@ -14654,7 +14654,7 @@ export interface ListWebAppFunctionKeysRequest {
 }
 /** Settings. */
 export type ListWebAppFunctionKeysResponsePropertiesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ListWebAppFunctionKeysResponse = ListWebAppFunctionKeysResponsePropertiesMap;
 export interface ListWebAppFunctionKeysSlotRequest {
@@ -14668,7 +14668,7 @@ export interface ListWebAppFunctionKeysSlotRequest {
 }
 /** Settings. */
 export type ListWebAppFunctionKeysSlotResponsePropertiesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ListWebAppFunctionKeysSlotResponse = ListWebAppFunctionKeysSlotResponsePropertiesMap;
 export interface ListWebAppFunctionsRequest {
@@ -14749,7 +14749,7 @@ export type HostKeysSystemKeysMap = { [key: string]: string | undefined };
 /** Functions host level keys. */
 export interface HostKeys {
   /** Secret key. */
-  masterKey?: string | Redacted.Redacted<string> | undefined;
+  masterKey?: Redacted.Redacted<string> | undefined;
   /** Host level function keys. */
   functionKeys?: HostKeysFunctionKeysMap | undefined;
   /** System keys. */

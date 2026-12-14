@@ -535,7 +535,7 @@ export type SecretVariableType = "secret";
 export interface SecretVariable {
   name: string;
   type: SecretVariableType;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type WorkerVariableType = "worker";
 export type WorkerVariableValue = GetConfigResponseSettingsContextEnricher;

@@ -617,7 +617,7 @@ export interface CreateTasksRunsSubscriptionTokenRequest {
 }
 export interface TaskRunSubscriptionTokenResponse {
   /** ChatGPT access token for the Codex app-server. It can stay valid for several days. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** ChatGPT account the access token belongs to */
   account_id: string;
   /** ChatGPT plan of the account, when known */
@@ -684,7 +684,7 @@ export interface GetTasksRunsConnectionTokenRequest {
 /** Response containing a JWT token for direct sandbox connection */
 export interface ConnectionTokenResponse {
   /** JWT token for authenticating with the sandbox */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type GetTasksRunsLogEntryRequestOutput = "jsonl" | "json";
 export type GetTasksRunsLogEntryRequestScope = "chain" | "run";
@@ -753,7 +753,7 @@ export interface GetTasksRunsStreamTokenRequest {
 /** Response containing a JWT token (and resolved base URL) for reading a task run's live event stream */
 export interface StreamReadTokenResponse {
   /** Run-scoped JWT the browser presents to the agent-proxy to read this run's live event stream */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Base URL of the agent-proxy to read the stream from when routing via the proxy is enabled for this user. Null means read from the Django endpoint directly (same-origin). The client appends the run's stream path and sends the token as a Bearer header when this is set. */
   stream_base_url: string | null;
 }
@@ -1115,7 +1115,7 @@ export interface TaskRunErrorResponse {
   /** Machine-readable error code */
   code?: string | undefined;
   /** After confirmed warm startup nondelivery, echo this token in X-PostHog-Warm-Retry to retry the same run and message within 60 seconds. */
-  retry_token?: string | Redacted.Redacted<string> | undefined;
+  retry_token?: Redacted.Redacted<string> | undefined;
   /** Why PostHog Desktop access was denied, when applicable. * `startup_plan` - startup_plan * `prepaid_credits` - prepaid_credits */
   reason?: DesktopAccessReasonEnum | undefined;
   /** Request field associated with the error */

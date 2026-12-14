@@ -289,7 +289,7 @@ export type SharingConfigurationSharePasswordsList = Array<SharePassword>;
 export interface SharingConfiguration {
   created_at?: string | undefined;
   enabled?: boolean | undefined;
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
   share_passwords?: SharingConfigurationSharePasswordsList | undefined;

@@ -53,7 +53,7 @@ export interface CreateTokenFlowResponse {
   tokenFlowId: string;
   webUrl: string;
   code: string;
-  waitSecret: string | Redacted.Redacted<string>;
+  waitSecret: Redacted.Redacted<string>;
 }
 export type StringList = Array<string>;
 export interface DeleteTokenRequest {
@@ -100,7 +100,7 @@ export interface WaitTokenFlowRequest {
 }
 export interface WaitTokenFlowResponse {
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   timeout: boolean;
   workspaceUsername: string;
 }

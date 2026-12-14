@@ -607,7 +607,7 @@ export type ChatCompletionTokenLogprobBytesList = Array<number>;
 export type ChatCompletionTokenLogprobTopLogprobsItemBytesList = Array<number>;
 export interface ChatCompletionTokenLogprobTopLogprobsItem {
   /** The token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The log probability of this token. */
   logprob: number;
   /** A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token. */
@@ -618,7 +618,7 @@ export type ChatCompletionTokenLogprobTopLogprobsList =
   Array<ChatCompletionTokenLogprobTopLogprobsItem>;
 export interface ChatCompletionTokenLogprob {
   /** The token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The log probability of this token. */
   logprob: number;
   /** A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token. */

@@ -455,7 +455,7 @@ export interface DescribeServicesCallInfoRequest {
 export interface CallInfo {
   ServiceId?: string | undefined;
   PublicEndpoint?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   VpcEndpoint?: string | undefined;
 }
 export type CallInfoList = Array<CallInfo>;

@@ -511,7 +511,7 @@ export interface CreateSDKLoginTokenRequest {
   region?: string | undefined;
 }
 export interface CreateSDKLoginTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   SdkURL?: string | undefined;
   RequestId?: string | undefined;
@@ -1036,7 +1036,7 @@ export interface DescribeExtensionRequest {
 export interface DescribeExtensionResponse {
   ExtensionId?: string | undefined;
   ExtensionDomain?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   OutboundProxy?: string | undefined;
   Transport?: string | undefined;
   RequestId?: string | undefined;
@@ -1763,7 +1763,7 @@ export interface ResetExtensionPasswordRequest {
   region?: string | undefined;
 }
 export interface ResetExtensionPasswordResponse {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface RestoreMemberOnlineRequest {

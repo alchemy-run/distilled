@@ -2643,7 +2643,7 @@ export interface DescribeLivePlayAuthKeyRequest {
 export interface PlayAuthKeyInfo {
   DomainName?: string | undefined;
   Enable?: number | undefined;
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
   AuthBackKey?: string | undefined;
 }
@@ -2733,8 +2733,8 @@ export interface DescribeLivePushAuthKeyRequest {
 export interface PushAuthKeyInfo {
   DomainName?: string | undefined;
   Enable?: number | undefined;
-  MasterAuthKey?: string | Redacted.Redacted<string> | undefined;
-  BackupAuthKey?: string | Redacted.Redacted<string> | undefined;
+  MasterAuthKey?: Redacted.Redacted<string> | undefined;
+  BackupAuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
 }
 export interface DescribeLivePushAuthKeyResponse {
@@ -2852,7 +2852,7 @@ export interface SnapshotTemplateInfo {
   CosPrefix?: string | null | undefined;
   CosFileName?: string | null | undefined;
   CosSecretId?: string | undefined;
-  CosSecretKey?: string | Redacted.Redacted<string> | undefined;
+  CosSecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface DescribeLiveSnapshotTemplateResponse {
   Template?: SnapshotTemplateInfo | undefined;

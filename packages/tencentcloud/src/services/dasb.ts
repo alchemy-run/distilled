@@ -541,7 +541,7 @@ export interface ChangePwdTaskInfo {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   AccountSet?: StringList | undefined;
   DeviceSet?: DeviceList | undefined;
   Type?: number | undefined;

@@ -2470,7 +2470,7 @@ export interface CreateClientResponseContent {
   /** Whether this is your global 'All Applications' client representing legacy tenant settings (true) or a regular client (false). */
   global?: boolean | undefined;
   /** Client secret (which you must not make public). */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   app_type?: ClientAppTypeEnum | undefined;
   /** URL of the logo to display for this client. Recommended size is 150x150 pixels. */
   logo_uri?: string | undefined;
@@ -7043,7 +7043,7 @@ export interface CreateResourceServerResponseContent {
   scopes?: CreateResourceServerResponseContentScopesList | undefined;
   signing_alg?: SigningAlgorithmEnum | undefined;
   /** Secret used to sign tokens when using symmetric algorithms (HS256). */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether refresh tokens can be issued for this API (true) or not (false). */
   allow_offline_access?: boolean | undefined;
   /** Whether Online Refresh Tokens can be issued for this API (true) or not (false). */
@@ -7370,11 +7370,11 @@ export interface UserIdentitySchema {
   /** Whether this identity is from a social provider (true) or not (false). */
   isSocial?: boolean | undefined;
   /** IDP access token returned only if scope read:user_idp_tokens is defined. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** IDP access token secret returned only if scope read:user_idp_tokens is defined. */
-  access_token_secret?: string | Redacted.Redacted<string> | undefined;
+  access_token_secret?: Redacted.Redacted<string> | undefined;
   /** IDP refresh token returned only if scope read:user_idp_tokens is defined. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   profileData?: UserProfileData | undefined;
 }
 /** Array of user identity objects when accounts are linked. */
@@ -7421,7 +7421,7 @@ export interface CreateUserResponseContent {
   /** Last date and time this user logged in. */
   last_login?: string | undefined;
   /** Last date and time this user had their password reset. */
-  last_password_reset?: string | Redacted.Redacted<string> | undefined;
+  last_password_reset?: Redacted.Redacted<string> | undefined;
   /** Total number of logins this user has performed. */
   logins_count?: number | undefined;
   /** Whether this user was blocked by an administrator (true) or is not (false). */
@@ -7886,11 +7886,11 @@ export interface DeleteUserIdentityResponseContentItem {
   /** <code>true</code> if the identity provider is a social provider, <code>false</code>s otherwise */
   isSocial?: boolean | undefined;
   /** IDP access token returned only if scope read:user_idp_tokens is defined */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** IDP access token secret returned only if scope read:user_idp_tokens is defined. */
-  access_token_secret?: string | Redacted.Redacted<string> | undefined;
+  access_token_secret?: Redacted.Redacted<string> | undefined;
   /** IDP refresh token returned only if scope read:user_idp_tokens is defined. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   profileData?: UserProfileData | undefined;
 }
 /** An array of objects with information about the user's identities. */
@@ -8974,7 +8974,7 @@ export interface GetClientResponseContent {
   /** Whether this is your global 'All Applications' client representing legacy tenant settings (true) or a regular client (false). */
   global?: boolean | undefined;
   /** Client secret (which you must not make public). */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   app_type?: ClientAppTypeEnum | undefined;
   /** URL of the logo to display for this client. Recommended size is 150x150 pixels. */
   logo_uri?: string | undefined;
@@ -9404,7 +9404,7 @@ export interface Client {
   /** Whether this is your global 'All Applications' client representing legacy tenant settings (true) or a regular client (false). */
   global?: boolean | undefined;
   /** Client secret (which you must not make public). */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   app_type?: ClientAppTypeEnum | undefined;
   /** URL of the logo to display for this client. Recommended size is 150x150 pixels. */
   logo_uri?: string | undefined;
@@ -10790,7 +10790,7 @@ export interface GetActionExecutionResponseContent {
 export interface GetFactorDuoSettingsRequest {}
 export interface GetGuardianFactorDuoSettingsResponseContent {
   ikey?: string | undefined;
-  skey?: string | Redacted.Redacted<string> | undefined;
+  skey?: Redacted.Redacted<string> | undefined;
   host?: string | undefined;
 }
 export interface GetFactorPhoneTemplatesRequest {}
@@ -12223,7 +12223,7 @@ export interface GetGuardianFactorsProviderPhoneTwilioResponseContent {
   /** Copilot SID */
   messaging_service_sid?: string | null | undefined;
   /** Twilio Authentication token */
-  auth_token?: string | Redacted.Redacted<string> | null | undefined;
+  auth_token?: Redacted.Redacted<string> | null | undefined;
   /** Twilio SID */
   sid?: string | null | undefined;
 }
@@ -12555,7 +12555,7 @@ export interface GetResourceServerResponseContent {
   scopes?: GetResourceServerResponseContentScopesList | undefined;
   signing_alg?: SigningAlgorithmEnum | undefined;
   /** Secret used to sign tokens when using symmetric algorithms (HS256). */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether refresh tokens can be issued for this API (true) or not (false). */
   allow_offline_access?: boolean | undefined;
   /** Whether Online Refresh Tokens can be issued for this API (true) or not (false). */
@@ -12620,7 +12620,7 @@ export interface ResourceServer {
   scopes?: ResourceServerScopesList | undefined;
   signing_alg?: SigningAlgorithmEnum | undefined;
   /** Secret used to sign tokens when using symmetric algorithms (HS256). */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether refresh tokens can be issued for this API (true) or not (false). */
   allow_offline_access?: boolean | undefined;
   /** Whether Online Refresh Tokens can be issued for this API (true) or not (false). */
@@ -13217,14 +13217,14 @@ export interface GetGuardianFactorsProviderSmsTwilioResponseContent {
   /** Copilot SID */
   messaging_service_sid?: string | null | undefined;
   /** Twilio Authentication token */
-  auth_token?: string | Redacted.Redacted<string> | null | undefined;
+  auth_token?: Redacted.Redacted<string> | null | undefined;
   /** Twilio SID */
   sid?: string | null | undefined;
 }
 export interface GetSnsRequest {}
 export interface GetGuardianFactorsProviderSnsResponseContent {
   aws_access_key_id?: string | null | undefined;
-  aws_secret_access_key?: string | Redacted.Redacted<string> | null | undefined;
+  aws_secret_access_key?: Redacted.Redacted<string> | null | undefined;
   aws_region?: string | null | undefined;
   sns_apns_platform_application_arn?: string | null | undefined;
   sns_gcm_platform_application_arn?: string | null | undefined;
@@ -13409,7 +13409,7 @@ export interface GetUserResponseContent {
   /** Last date and time this user logged in. */
   last_login?: string | undefined;
   /** Last date and time this user had their password reset. */
-  last_password_reset?: string | Redacted.Redacted<string> | undefined;
+  last_password_reset?: Redacted.Redacted<string> | undefined;
   /** Total number of logins this user has performed. */
   logins_count?: number | undefined;
   /** Whether this user was blocked by an administrator (true) or is not (false). */
@@ -13741,7 +13741,7 @@ export interface UserResponseSchema {
   /** Last date and time this user logged in. */
   last_login?: string | undefined;
   /** Last date and time this user had their password reset. */
-  last_password_reset?: string | Redacted.Redacted<string> | undefined;
+  last_password_reset?: Redacted.Redacted<string> | undefined;
   /** Total number of logins this user has performed. */
   logins_count?: number | undefined;
   /** Whether this user was blocked by an administrator (true) or is not (false). */
@@ -13879,7 +13879,7 @@ export interface UpdateUserAuthenticationMethodResponseContent {
   /** A human-readable label to identify the authentication method. */
   name?: string | undefined;
   /** Base32 encoded secret for TOTP generation */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
   /** Applies to phone authentication methods only. The destination phone number used to send verification codes via text and voice. */
   phone_number?: string | undefined;
   /** Applies to email authentication methods only. The email address used to send verification messages. */
@@ -14418,7 +14418,7 @@ export interface PatchFactorDuoSettingsRequest {
 }
 export interface UpdateGuardianFactorDuoSettingsResponseContent {
   ikey?: string | undefined;
-  skey?: string | Redacted.Redacted<string> | undefined;
+  skey?: Redacted.Redacted<string> | undefined;
   host?: string | undefined;
 }
 export interface PatchFcmRequest {
@@ -15335,7 +15335,7 @@ export interface PatchSnsRequest {
 }
 export interface UpdateGuardianFactorsProviderPushNotificationSnsResponseContent {
   aws_access_key_id?: string | null | undefined;
-  aws_secret_access_key?: string | Redacted.Redacted<string> | null | undefined;
+  aws_secret_access_key?: Redacted.Redacted<string> | null | undefined;
   aws_region?: string | null | undefined;
   sns_apns_platform_application_arn?: string | null | undefined;
   sns_gcm_platform_application_arn?: string | null | undefined;
@@ -15485,7 +15485,7 @@ export interface CreateUserAuthenticationMethodResponseContent {
   /** A human-readable label to identify the authentication method. */
   name?: string | undefined;
   /** Base32 encoded secret for TOTP generation */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
   /** Applies to phone authentication methods only. The destination phone number used to send verification codes via text and voice. */
   phone_number?: string | undefined;
   /** Applies to email authentication methods only. The email address used to send verification messages. */
@@ -15910,11 +15910,11 @@ export interface UserIdentity {
   /** Whether the identity provider is a social provider (true) or not (false). */
   isSocial?: boolean | undefined;
   /** IDP access token returned if scope `read:user_idp_tokens` is defined. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** IDP access token secret returned only if `scope read:user_idp_tokens` is defined. */
-  access_token_secret?: string | Redacted.Redacted<string> | undefined;
+  access_token_secret?: Redacted.Redacted<string> | undefined;
   /** IDP refresh token returned only if scope `read:user_idp_tokens` is defined. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** An array of objects with information about the user's identities. */
 export type PostIdentitiesResponseBodyList = Array<UserIdentity>;
@@ -16258,7 +16258,7 @@ export interface RotateClientSecretResponseContent {
   /** Whether this is your global 'All Applications' client representing legacy tenant settings (true) or a regular client (false). */
   global?: boolean | undefined;
   /** Client secret (which you must not make public). */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   app_type?: ClientAppTypeEnum | undefined;
   /** URL of the logo to display for this client. Recommended size is 150x150 pixels. */
   logo_uri?: string | undefined;
@@ -16408,7 +16408,7 @@ export interface CreateScimTokenResponseContent {
   /** The token's identifier */
   token_id?: string | undefined;
   /** The scim client's token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The scopes of the scim token */
   scopes?: CreateScimTokenResponseContentScopesList | undefined;
   /** The token's created at timestamp */
@@ -16795,7 +16795,7 @@ export interface VerifyCustomDomainResponseContent {
   status: CustomDomainStatusFilterEnum;
   type: CustomDomainTypeEnum;
   /** CNAME API key header. */
-  cname_api_key?: string | Redacted.Redacted<string> | undefined;
+  cname_api_key?: Redacted.Redacted<string> | undefined;
   /** Intermediate address. */
   origin_domain_name?: string | undefined;
   verification?: DomainVerification | undefined;
@@ -16844,7 +16844,7 @@ export interface SetUserAuthenticationMethodResponseContent {
   /** A human-readable label to identify the authentication method. */
   name?: string | undefined;
   /** Base32 encoded secret for TOTP generation */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
   /** Applies to phone authentication methods only. The destination phone number used to send verification codes via text and voice. */
   phone_number?: string | undefined;
   /** Applies to email authentication methods only. The email address used to send verification messages. */
@@ -17077,7 +17077,7 @@ export interface PutFactorDuoSettingsRequest {
 }
 export interface SetGuardianFactorDuoSettingsResponseContent {
   ikey?: string | undefined;
-  skey?: string | Redacted.Redacted<string> | undefined;
+  skey?: Redacted.Redacted<string> | undefined;
   host?: string | undefined;
 }
 export interface PutFactorPhoneTemplatesRequest {
@@ -17279,7 +17279,7 @@ export interface SetGuardianFactorsProviderSmsTwilioResponseContent {
   /** Copilot SID */
   messaging_service_sid?: string | null | undefined;
   /** Twilio Authentication token */
-  auth_token?: string | Redacted.Redacted<string> | null | undefined;
+  auth_token?: Redacted.Redacted<string> | null | undefined;
   /** Twilio SID */
   sid?: string | null | undefined;
 }
@@ -17292,7 +17292,7 @@ export interface PutSnsRequest {
 }
 export interface SetGuardianFactorsProviderPushNotificationSnsResponseContent {
   aws_access_key_id?: string | null | undefined;
-  aws_secret_access_key?: string | Redacted.Redacted<string> | null | undefined;
+  aws_secret_access_key?: Redacted.Redacted<string> | null | undefined;
   aws_region?: string | null | undefined;
   sns_apns_platform_application_arn?: string | null | undefined;
   sns_gcm_platform_application_arn?: string | null | undefined;
@@ -17322,7 +17322,7 @@ export interface SetGuardianFactorsProviderPhoneTwilioResponseContent {
   /** Copilot SID */
   messaging_service_sid?: string | null | undefined;
   /** Twilio Authentication token */
-  auth_token?: string | Redacted.Redacted<string> | null | undefined;
+  auth_token?: Redacted.Redacted<string> | null | undefined;
   /** Twilio SID */
   sid?: string | null | undefined;
 }
@@ -17913,7 +17913,7 @@ export interface UpdateClientResponseContent {
   /** Whether this is your global 'All Applications' client representing legacy tenant settings (true) or a regular client (false). */
   global?: boolean | undefined;
   /** Client secret (which you must not make public). */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   app_type?: ClientAppTypeEnum | undefined;
   /** URL of the logo to display for this client. Recommended size is 150x150 pixels. */
   logo_uri?: string | undefined;
@@ -18684,7 +18684,7 @@ export interface UpdateResourceServerResponseContent {
   scopes?: UpdateResourceServerResponseContentScopesList | undefined;
   signing_alg?: SigningAlgorithmEnum | undefined;
   /** Secret used to sign tokens when using symmetric algorithms (HS256). */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether refresh tokens can be issued for this API (true) or not (false). */
   allow_offline_access?: boolean | undefined;
   /** Whether Online Refresh Tokens can be issued for this API (true) or not (false). */
@@ -18933,7 +18933,7 @@ export interface UpdateUserResponseContent {
   /** Last date and time this user logged in. */
   last_login?: string | undefined;
   /** Last date and time this user had their password reset. */
-  last_password_reset?: string | Redacted.Redacted<string> | undefined;
+  last_password_reset?: Redacted.Redacted<string> | undefined;
   /** Total number of logins this user has performed. */
   logins_count?: number | undefined;
   /** Whether this user was blocked by an administrator (true) or is not (false). */

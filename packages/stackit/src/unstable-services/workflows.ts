@@ -210,9 +210,9 @@ export type S3AccessKeyAuthResponseType = "accessKey";
 /** S3 access key credentials as returned in API responses. The secret access key is always masked ("**********") and never contains the real value. */
 export interface S3AccessKeyAuthResponse {
   /** The S3 access key ID. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Always returned as "**********". The actual secret access key is never exposed in API responses. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** Type of authentication */
   type: S3AccessKeyAuthResponseType;
 }

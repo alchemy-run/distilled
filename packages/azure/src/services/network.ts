@@ -4390,7 +4390,7 @@ export interface ApplicationGatewaySslCertificatePropertiesFormat {
   /** Base-64 encoded pfx certificate. Only applicable in PUT Request. */
   data?: string | undefined;
   /** Password for the pfx file specified in data. Only applicable in PUT request. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base-64 encoded Public cert data corresponding to pfx specified in data. Only applicable in GET request. */
   publicCertData?: string | undefined;
   /** Secret Id of (base-64 encoded unencrypted pfx) 'Secret' or 'Certificate' object stored in KeyVault. */
@@ -6877,7 +6877,7 @@ export interface MigrateExpressRouteCircuitHealthCheckResponse {
   /** The expiry time for the prepare phase. */
   prepareExpiryTime?: string | undefined;
   /** The URL of the new cross connection after migration. */
-  newCrossConnectionUrl?: string | Redacted.Redacted<string> | undefined;
+  newCrossConnectionUrl?: Redacted.Redacted<string> | undefined;
   /** Indicates whether rollback should be performed. */
   shouldRollback?: boolean | undefined;
   /** Detailed health check information for migration. */
@@ -13443,7 +13443,7 @@ export interface ExpressRouteCircuitPeeringPropertiesFormat {
   /** The secondary port. */
   secondaryAzurePort?: string | undefined;
   /** The shared key. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** The VLAN ID. */
   vlanId?: number | undefined;
   /** The Microsoft peering configuration. */
@@ -13942,7 +13942,7 @@ export interface ExpressRouteCrossConnectionPeeringProperties {
   /** The secondary port. */
   secondaryAzurePort?: string | undefined;
   /** The shared key. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** The VLAN ID. */
   vlanId?: number | undefined;
   /** The Microsoft peering configuration. */
@@ -34447,7 +34447,7 @@ export interface VpnClientConfiguration {
   /** The radius server address property of the VirtualNetworkGateway resource for vpn client connection. */
   radiusServerAddress?: string | undefined;
   /** The radius secret property of the VirtualNetworkGateway resource for vpn client connection. We will no longer return radiusServerSecret in VirtualNetworkGateway Create/Update/Get/List/UpdateTags APIs response. Please use VirtualNetworkGateway ListRadiusSecrets API to fetch radius server secrets. */
-  radiusServerSecret?: string | Redacted.Redacted<string> | undefined;
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
   /** The radiusServers property for multiple radius server configuration. */
   radiusServers?: VpnClientConfigurationRadiusServersList | undefined;
   /** The AADTenant property of the VirtualNetworkGateway resource for vpn client connection used for AAD authentication. */
@@ -35016,7 +35016,7 @@ export interface VirtualNetworkGatewayConnectionPropertiesFormat {
     | VirtualNetworkGatewayConnectionPropertiesFormatTunnelPropertiesList
     | undefined;
   /** The IPSec shared key. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** Virtual Network Gateway connection status. */
   connectionStatus?: VirtualNetworkGatewayConnectionPropertiesFormatConnectionStatus | undefined;
   /** Collection of all tunnels' connection health status. */
@@ -35099,7 +35099,7 @@ export interface GetVirtualNetworkGatewayConnectionSharedKeyResponse {
   /** Resource ID. */
   id?: string | undefined;
   /** The virtual network connection shared key value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface GetVirtualNetworkGatewayEffectiveRoutesRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -37189,7 +37189,7 @@ export interface VpnSiteLinkConnectionProperties {
   /** Expected bandwidth in MBPS. */
   connectionBandwidth?: number | undefined;
   /** SharedKey for the vpn link connection. We will no longer return sharedKey in any Create/Update/Get/List/UpdateTags VpnGateway/VpnConnection/VpnLinkConnection APIs response. Please use 'Vpn Link Connections - List Default Shared Key' API to fetch Vpn link connection sharedKey. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** EnableBgp flag. */
   enableBgp?: boolean | undefined;
   /** vpnGatewayCustomBgpAddresses used by this connection. */
@@ -37247,7 +37247,7 @@ export interface VpnConnectionProperties {
   /** Expected bandwidth in MBPS. */
   connectionBandwidth?: number | undefined;
   /** Deprecated: SharedKey for the vpn connection. This is no more used. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** EnableBgp flag. */
   enableBgp?: boolean | undefined;
   /** Enable policy-based traffic selectors. */
@@ -37614,9 +37614,17 @@ export interface VpnServerConfigurationPropertiesVpnClientIpsecPoliciesItem {
 export type VpnServerConfigurationPropertiesVpnClientIpsecPoliciesList =
   Array<VpnServerConfigurationPropertiesVpnClientIpsecPoliciesItem>;
 /** Radius Server Settings. */
-export type VpnServerConfigurationPropertiesRadiusServersItem = RadiusServer;
+export interface VpnServerConfigurationPropertiesRadiusServersItem {
+  /** The address of this radius server. */
+  radiusServerAddress: string;
+  /** The initial score assigned to this radius server. */
+  radiusServerScore?: number | undefined;
+  /** The secret used for this radius server. We will no longer return radiusServerSecret in VirtualNetworkGateway Create/Update/Get/List/UpdateTags APIs response. Please use VirtualNetworkGateway ListRadiusSecrets API to fetch radius server secrets. */
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
+}
 /** Multiple Radius Server configuration for VpnServerConfiguration. */
-export type VpnServerConfigurationPropertiesRadiusServersList = Array<RadiusServer>;
+export type VpnServerConfigurationPropertiesRadiusServersList =
+  Array<VpnServerConfigurationPropertiesRadiusServersItem>;
 /** AAD Vpn authentication type related parameters. */
 export interface AadAuthenticationParameters {
   /** AAD Vpn authentication parameter AAD tenant. */
@@ -37679,7 +37687,7 @@ export interface VpnServerConfigurationProperties {
   /** The radius server address property of the VpnServerConfiguration resource for point to site client connection. */
   radiusServerAddress?: string | undefined;
   /** The radius secret property of the VpnServerConfiguration resource for point to site client connection. We will no longer return radiusServerSecret in VpnServerConfiguration Create/Update/Get/List/UpdateTags APIs response. Please use VpnServerConfiguration ListRadiusSecrets API to fetch radius server secrets. */
-  radiusServerSecret?: string | Redacted.Redacted<string> | undefined;
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
   /** Multiple Radius Server configuration for VpnServerConfiguration. */
   radiusServers?: VpnServerConfigurationPropertiesRadiusServersList | undefined;
   /** The set of aad vpn authentication parameters. */
@@ -41339,7 +41347,7 @@ export interface ListExpressRouteCircuitAuthorizationKeysRequest {
 }
 export interface ListExpressRouteCircuitAuthorizationKeysResponse {
   /** The authorization key used to establish connection between resources in different subscriptions. */
-  authorizationKey?: string | Redacted.Redacted<string> | undefined;
+  authorizationKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListExpressRouteCircuitAuthorizationsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -41674,7 +41682,7 @@ export interface ListExpressRouteLagAuthorizationKeysRequest {
 }
 export interface ListExpressRouteLagAuthorizationKeysResponse {
   /** The authorization key used to establish connection between resources in different subscriptions. */
-  authorizationKey?: string | Redacted.Redacted<string> | undefined;
+  authorizationKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListExpressRouteLagAuthorizationsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -41825,7 +41833,7 @@ export interface ListExpressRoutePortAuthorizationKeysRequest {
 }
 export interface ListExpressRoutePortAuthorizationKeysResponse {
   /** The authorization key used to establish connection between resources in different subscriptions. */
-  authorizationKey?: string | Redacted.Redacted<string> | undefined;
+  authorizationKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListExpressRoutePortAuthorizationsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -46964,7 +46972,7 @@ export interface VirtualNetworkGatewayConnectionListEntityPropertiesFormat {
     | VirtualNetworkGatewayConnectionListEntityPropertiesFormatConnectionMode
     | undefined;
   /** The IPSec shared key. We will no longer return sharedKey in VirtualNetworkGatewayConnection Create/Update/Get/List/UpdateTags APIs response. Please use VirtualNetworkGatewayConnection GetSharedKey API to fetch connection sharedKey. */
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
   /** Virtual Network Gateway connection status. */
   connectionStatus?:
     | VirtualNetworkGatewayConnectionListEntityPropertiesFormatConnectionStatus
@@ -47067,7 +47075,7 @@ export interface RadiusAuthServer {
   /** Radius server IPAddress */
   radiusServerAddress?: string | undefined;
   /** Radius server secret */
-  radiusServerSecret?: string | Redacted.Redacted<string> | undefined;
+  radiusServerSecret?: Redacted.Redacted<string> | undefined;
 }
 /** The RadiusAuthServer items on this page */
 export type RadiusAuthServerListResultValueList = Array<RadiusAuthServer>;
@@ -52628,7 +52636,7 @@ export interface SetVirtualNetworkGatewayConnectionSharedKeyResponse {
   /** Resource ID. */
   id?: string | undefined;
   /** The virtual network connection shared key value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** A link to the status monitor */
   azureAsyncOperation?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */

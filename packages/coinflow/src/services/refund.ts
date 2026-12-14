@@ -284,9 +284,9 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
 }
 export type UboEntryRejectionReasonsList = Array<string>;
@@ -296,9 +296,9 @@ export interface UboEntry {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: UboEntryRejectionReasonsList | undefined;
   ownershipPct?: number | undefined;
   isControllingPerson?: boolean | undefined;
@@ -590,9 +590,9 @@ export type IMerchantUserPasskeysList = Array<IMerchantUserPasskey>;
 export type SsoProvider = "google";
 export interface IMerchantUser {
   email: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   scope: MerchantScope;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   passkeys?: IMerchantUserPasskeysList | undefined;
   resetNonce?: string | undefined;
   resetNonceUsed?: boolean | undefined;
@@ -822,7 +822,7 @@ export interface PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAccepto
   amexEnabled?: boolean | undefined;
 }
 export interface PayarcMerchantArgs {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   merchantId?: string | undefined;
 }
 export type Country =
@@ -1301,7 +1301,7 @@ export interface ACHSettings {
 export type CitconSettingsFundPurpose = "goods" | "services" | "prizes" | "rebates" | "others";
 export interface CitconSettings {
   fundPurpose: CitconSettingsFundPurpose;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   apiKeyPreview?: string | undefined;
 }
 export interface AptpayCanadaMerchantSettings {
@@ -2052,7 +2052,7 @@ export interface VendorSettingsKoard {
   enabled?: boolean | undefined;
   apiKeyPreview?: string | undefined;
   apiKeyId?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   accountId: string;
 }
 export interface VendorSettingsTurnkey {
@@ -2090,7 +2090,7 @@ export interface VendorSettings {
   verisoul?: VerisoulVendorSettings | undefined;
 }
 export interface MerchantBankSettlementOptions {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }
@@ -2136,7 +2136,7 @@ export interface InterchangeFees {
 }
 export interface IMerchantStringCheckbookSettings {
   merchantName: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   key: string;
   walletId: string;
   id: string;
@@ -2201,7 +2201,7 @@ export interface LinkedBankAccount {
   accountNumber: string;
   accountType: LinkedBankAccountAccountType;
   institutionName?: string | undefined;
-  plaidAccessToken: string | Redacted.Redacted<string>;
+  plaidAccessToken: Redacted.Redacted<string>;
   plaidAccountId: string;
 }
 export interface IMerchantStringProcessing {
@@ -2224,10 +2224,10 @@ export interface IMerchantString {
   customPayInFees?: CustomPayInFeesConfig | undefined;
   customPayInFeesBundling?: CustomPayInFeesBundling | undefined;
   wallets: IMerchantStringWallets;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
+  nmiApiKey?: Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantStringApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -2632,7 +2632,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -3213,7 +3213,7 @@ export interface IPaymentStringCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   nmiProcessor?: PaymentProcessor | undefined;
   processor: PaymentProcessor;
@@ -3242,7 +3242,7 @@ export interface IPaymentStringBankTransferInfo {
   /** The founding `AchAuthorization.paymentId` this debit belongs to, if this is a subsequent charge. */
   achAuthorizationId?: string | undefined;
   reason?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   batchedAt?: string | undefined;
   refundTransferId?: string | undefined;
   refundReview: boolean;
@@ -3289,7 +3289,7 @@ export interface IPaymentStringIbanInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   processor: IbanProcessor;
   status: IbanPaymentStatus;
 }
@@ -3303,7 +3303,7 @@ export type WirePaymentStatus =
 export interface IWirePaymentInfo {
   status: WirePaymentStatus;
   processor: WireProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   memo: string;
   transaction?: string | undefined;
   tokenSubtotal?: TokenSubtotal | undefined;
@@ -3358,7 +3358,7 @@ export interface IPayPalPaymentInfo {
   merchantId: string;
   status: PayPalPaymentStatus;
   processor: PayPalProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   authOnly?: boolean | undefined;
   transaction?: string | undefined;
   authorizationId?: string | undefined;
@@ -3400,7 +3400,7 @@ export interface IVenmoPaymentInfo {
   merchantId: string;
   status: VenmoPaymentStatus;
   processor: VenmoProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   authOnly?: boolean | undefined;
   transaction?: string | undefined;
   authorizationId?: string | undefined;
@@ -3429,7 +3429,7 @@ export interface IApaPaymentInfo {
   processor: ApaProcessor;
   apaTransactionId: string;
   credentialType: ApaCredentialType;
-  credentialValue: string | Redacted.Redacted<string>;
+  credentialValue: Redacted.Redacted<string>;
   transaction?: string | undefined;
   transactionHash?: string | undefined;
   rail?: string | undefined;
@@ -3759,7 +3759,7 @@ export interface IPaymentString {
   wallet?: string | undefined;
   marketplaceInfo?: MarketplaceInfo | undefined;
   destination?: IPaymentStringDestination | undefined;
-  destinationSettlementToken?: string | Redacted.Redacted<string> | undefined;
+  destinationSettlementToken?: Redacted.Redacted<string> | undefined;
   overrideAuditLog?: OverrideAuditLog | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
@@ -3991,10 +3991,10 @@ export interface IMerchantMongooseTypesObjectId {
   customPayInFees?: CustomPayInFeesConfig | undefined;
   customPayInFeesBundling?: CustomPayInFeesBundling | undefined;
   wallets: IMerchantStringWallets;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
+  nmiApiKey?: Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantMongooseTypesObjectIdApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -4259,7 +4259,7 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   nmiProcessor?: PaymentProcessor | undefined;
   processor: PaymentProcessor;
@@ -4281,7 +4281,7 @@ export interface IPaymentMongooseTypesObjectIdIbanInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   processor: IbanProcessor;
   status: IbanPaymentStatus;
 }
@@ -4395,7 +4395,7 @@ export interface IPaymentMongooseTypesObjectId {
   wallet?: string | undefined;
   marketplaceInfo?: MarketplaceInfo | undefined;
   destination?: IPaymentMongooseTypesObjectIdDestination | undefined;
-  destinationSettlementToken?: string | Redacted.Redacted<string> | undefined;
+  destinationSettlementToken?: Redacted.Redacted<string> | undefined;
   overrideAuditLog?: OverrideAuditLog | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;

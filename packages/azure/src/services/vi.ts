@@ -329,7 +329,7 @@ export interface GenerateAccessTokenRequest {
 /** Azure Video Indexer access token. */
 export interface AccessToken {
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The requested permission */
 export type GenerateExtensionAccessTokenRequestPermissionType = "Contributor" | "Reader";

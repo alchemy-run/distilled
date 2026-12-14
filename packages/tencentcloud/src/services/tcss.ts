@@ -2195,7 +2195,7 @@ export type RegistryConnDetectResultList = Array<RegistryConnDetectResult>;
 export interface DescribeAssetImageRegistryRegistryDetailResponse {
   Name?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   RegistryType?: string | undefined;
   RegistryVersion?: string | undefined;
@@ -2208,7 +2208,7 @@ export interface DescribeAssetImageRegistryRegistryDetailResponse {
   SyncMode?: number | undefined;
   NeedScan?: boolean | undefined;
   WebhookUrl?: string | undefined;
-  WebhookToken?: string | Redacted.Redacted<string> | undefined;
+  WebhookToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeAssetImageRegistryRegistryListRequest {

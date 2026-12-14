@@ -1527,7 +1527,7 @@ export interface CreateRunnerTokenRequest {
 export interface CreateRunnerTokenResponseDataAttributes {
   created_at: string;
   nickname: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CreateRunnerTokenResponseDataReferencesResourceClass =
   AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory;
@@ -1721,14 +1721,17 @@ export interface CreateTriggerResponseDataAttributesEventSchedule {
 }
 export type CreateTriggerResponseDataAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
-export type CreateTriggerResponseDataAttributesEventWebhook =
-  CreateTriggerRequestDataAttributesEventWebhook;
+export interface CreateTriggerResponseDataAttributesEventWebhook {
+  name?: string | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
+  source?: string | null | undefined;
+}
 export interface CreateTriggerResponseDataAttributesEvent {
   filter?: CreateTriggerResponseDataAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
 }
 export type CreateTriggerResponseDataAttributesParametersMap = {
   [key: string]: unknown | undefined;
@@ -3479,13 +3482,13 @@ export type GetTriggerResponseDataAttributesEventSchedule =
 export type GetTriggerResponseDataAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
 export type GetTriggerResponseDataAttributesEventWebhook =
-  CreateTriggerRequestDataAttributesEventWebhook;
+  CreateTriggerResponseDataAttributesEventWebhook;
 export interface GetTriggerResponseDataAttributesEvent {
   filter?: GetTriggerResponseDataAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
 }
 export type GetTriggerResponseDataAttributesParametersMap = { [key: string]: unknown | undefined };
 export interface GetTriggerResponseDataAttributes {
@@ -4973,13 +4976,13 @@ export type ListTriggersResponseDataItemAttributesEventSchedule =
 export type ListTriggersResponseDataItemAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
 export type ListTriggersResponseDataItemAttributesEventWebhook =
-  CreateTriggerRequestDataAttributesEventWebhook;
+  CreateTriggerResponseDataAttributesEventWebhook;
 export interface ListTriggersResponseDataItemAttributesEvent {
   filter?: ListTriggersResponseDataItemAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
 }
 export type ListTriggersResponseDataItemAttributesParametersMap = {
   [key: string]: unknown | undefined;
@@ -5148,7 +5151,7 @@ export interface ReceiveFactoryWorkerTaskResponseDataAttributes {
   detail: string;
   outcomes: ReceiveFactoryWorkerTaskResponseDataAttributesOutcomesMap;
   text?: string | null | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   unit: string;
   upkeep: ReceiveFactoryWorkerTaskResponseDataAttributesUpkeepList;
 }
@@ -6077,7 +6080,7 @@ export interface RotateProviderConnectionWebhookSecretRequest {
   id: string;
 }
 export interface RotateProviderConnectionWebhookSecretResponseDataAttributesWebhook {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface RotateProviderConnectionWebhookSecretResponseDataAttributes {
   webhook: RotateProviderConnectionWebhookSecretResponseDataAttributesWebhook;
@@ -6434,7 +6437,7 @@ export interface SetupProviderConnectionResponseDataAttributesOwner {
 export type SetupProviderConnectionResponseDataAttributesWebhookEventsList = Array<string>;
 export interface SetupProviderConnectionResponseDataAttributesWebhook {
   events: SetupProviderConnectionResponseDataAttributesWebhookEventsList;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
 }
 export interface SetupProviderConnectionResponseDataAttributes {
@@ -6750,13 +6753,13 @@ export type UpdateTriggerResponseDataAttributesEventSchedule =
 export type UpdateTriggerResponseDataAttributesEventVcs =
   CreatePipelineResponseDataAttributesCheckoutVcs;
 export type UpdateTriggerResponseDataAttributesEventWebhook =
-  CreateTriggerRequestDataAttributesEventWebhook;
+  CreateTriggerResponseDataAttributesEventWebhook;
 export interface UpdateTriggerResponseDataAttributesEvent {
   filter?: UpdateTriggerResponseDataAttributesEventFilter | null | undefined;
   schedule?: CreateTriggerResponseDataAttributesEventSchedule | null | undefined;
   type: string;
   vcs?: CreatePipelineResponseDataAttributesCheckoutVcs | null | undefined;
-  webhook?: CreateTriggerRequestDataAttributesEventWebhook | null | undefined;
+  webhook?: CreateTriggerResponseDataAttributesEventWebhook | null | undefined;
 }
 export type UpdateTriggerResponseDataAttributesParametersMap = {
   [key: string]: unknown | undefined;

@@ -916,7 +916,7 @@ export interface GetOCRTokenRequest {
   region?: string | undefined;
 }
 export interface GetOCRTokenResponse {
-  OCRToken?: string | Redacted.Redacted<string> | undefined;
+  OCRToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface HandwritingEssayOCRRequest {

@@ -34,9 +34,9 @@ export interface StorageAccessDto {
   /** Access key for storage authentication */
   accessKey: string;
   /** Secret key for storage authentication */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Session token for storage authentication */
-  sessionToken: string | Redacted.Redacted<string>;
+  sessionToken: Redacted.Redacted<string>;
   /** Storage URL */
   storageUrl: string;
   /** Organization ID */

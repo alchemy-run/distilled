@@ -123,7 +123,7 @@ export interface DescribeLibrarySecretRequest {
 }
 export interface DescribeLibrarySecretResponse {
   LibraryId?: string | undefined;
-  LibrarySecret?: string | Redacted.Redacted<string> | undefined;
+  LibrarySecret?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeOfficialInstancesRequest {

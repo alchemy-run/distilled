@@ -112,7 +112,7 @@ export interface RegistryPushAccessDto {
   /** Temporary username for registry authentication */
   username: string;
   /** Temporary secret for registry authentication */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Registry URL */
   registryUrl: string;
   /** Registry ID */

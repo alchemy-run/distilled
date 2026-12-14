@@ -756,7 +756,7 @@ export interface HostingWebLocalSeoSearchData {
   /** Street numero of the location */
   streetNo?: string | undefined;
   /** Token to use to get the results of the search */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Zipcode of the location */
   zip?: string | undefined;
 }
@@ -1369,7 +1369,7 @@ export interface HostingWebServiceWithIAM {
   /** State of your hosting */
   state?: HostingWebStateEnum | undefined;
   /** Use to link an external domain. ( This token has to be insert into a TXT field on your dns zone with ovhcontrol subdomain ) */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** Traffic quota allowed ( null = unlimited ) */
   trafficQuotaSize?: ComplexTypeUnitAndValueDouble | null | undefined;
   /** Traffic quota used */
@@ -1961,7 +1961,7 @@ export interface HostingWebEnvVar {
   /** Type of variable set */
   type?: HostingWebEnvVarTypeEnum | undefined;
   /** Value of the variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface GetHostingWebExtraSqlPersoRequest {
   /** The internal name of your hosting */
@@ -2113,7 +2113,7 @@ export interface HostingWebMetricsToken {
   /** Token expiration date */
   expiry?: string | undefined;
   /** Generated token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetHostingWebModuleRequest {
   /** The internal name of your hosting */

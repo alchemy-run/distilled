@@ -49,7 +49,7 @@ export interface GetSessionKeyRequest {
   authUserId: string;
 }
 export interface GetSessionKeyResponse {
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface VerifyTokenRequest {
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */

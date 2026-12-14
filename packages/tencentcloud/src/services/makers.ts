@@ -162,7 +162,7 @@ export interface CreateTenantTokenRequest {
 }
 export interface TenantTokenData {
   TokenId?: string | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   Name?: string | null | undefined;
   Type?: string | null | undefined;
   Active?: number | null | undefined;
@@ -432,8 +432,8 @@ export interface DescribeCosTempTokenRequest {
 }
 export interface CosCredentials {
   TmpSecretId?: string | null | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DescribeCosTempTokenResponse {
   Bucket?: string | null | undefined;
@@ -998,7 +998,7 @@ export interface RevealDatabaseCredentialResponse {
   DatabaseId?: string | null | undefined;
   Scope?: string | null | undefined;
   PublishableKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   DataApiHost?: string | null | undefined;
   DataApiUrl?: string | null | undefined;
   RequestId?: string | undefined;

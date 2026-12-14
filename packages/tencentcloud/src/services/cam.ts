@@ -45,9 +45,9 @@ export interface AddUserRequest {
 export interface AddUserResponse {
   Uin?: number | undefined;
   Name?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   Uid?: number | undefined;
   PhoneNumVerifyLink?: string | undefined;
   RequestId?: string | undefined;
@@ -103,7 +103,7 @@ export interface BuildDataFlowAuthTokenRequest {
   region?: string | undefined;
 }
 export interface AuthToken {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   CurrentTime?: number | null | undefined;
   NextRotationTime?: number | null | undefined;
   LastRotationTimeCost?: number | null | undefined;
@@ -129,8 +129,8 @@ export interface CreateAccessKeyRequest {
   region?: string | undefined;
 }
 export interface AccessKeyDetail {
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
-  SecretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
+  SecretAccessKey?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   CreateTime?: string | undefined;
   Description?: string | null | undefined;
@@ -780,7 +780,7 @@ export interface ListAccessKeysRequest {
   region?: string | undefined;
 }
 export interface AccessKey {
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   CreateTime?: string | undefined;
   Description?: string | null | undefined;

@@ -196,7 +196,7 @@ export interface APIKey {
 }
 export interface CreateApiKeysResponse {
   /** The API key's actual value. This value is only provided in this response, and can never be retrieved again in the future. Be sure to save it somewhere safe! */
-  apiKeyString: string | Redacted.Redacted<string>;
+  apiKeyString: Redacted.Redacted<string>;
   apiKey: APIKey;
 }
 export interface CreateAuthTokenRequest {
@@ -318,7 +318,7 @@ export interface AuthToken {
 }
 export interface CreateAuthTokenResponse {
   /** The authentication token's actual value. This token is only provided in this response, and can never be retrieved again in the future. Be sure to save it somewhere safe! */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
   token: AuthToken;
 }
 /** Identifies an explicit logout for the deletion event. Only applies when tokenId is current. */
@@ -372,17 +372,17 @@ export interface ExchangeSsoTokenRequest {
   body: ExchangeSsoTokenRequestBody;
 }
 export interface ExchangeSsoTokenResponseBodyCase0 {
-  access_token: string | Redacted.Redacted<string> | null;
+  access_token: Redacted.Redacted<string> | null;
   expires_in?: number | undefined;
-  id_token: string | Redacted.Redacted<string>;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  id_token: Redacted.Redacted<string>;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   token_type: string | null;
 }
 export interface ExchangeSsoTokenResponseBodyCase1 {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
-  id_token: string | Redacted.Redacted<string>;
-  refresh_token: string | Redacted.Redacted<string>;
+  id_token: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   token_type: string;
 }
 export type ExchangeSsoTokenResponseBody =

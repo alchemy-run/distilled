@@ -221,7 +221,7 @@ export interface CreateAuthOauth2TokenRequest {
 }
 export interface AuthorizationCodeResponse {
   /** A JWT token. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds until token is expired. */
   expires_in?: number | undefined;
   /** The type of the token. For now, always `Bearer`. */
@@ -229,13 +229,13 @@ export interface AuthorizationCodeResponse {
   /** The ID of the connected company. */
   company_id?: string | undefined;
   /** The refresh token. This token must be stored and used for issuing new access tokens for managing the company's resources. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the user who connected the company. */
   user_id?: string | undefined;
 }
 export interface BaseTokenResponse {
   /** A JWT token. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds until token is expired. */
   expires_in?: number | undefined;
   /** The type of the token. For now, always `Bearer`. */
@@ -243,13 +243,13 @@ export interface BaseTokenResponse {
 }
 export interface RefreshTokenResponse {
   /** A JWT token. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds until token is expired. */
   expires_in?: number | undefined;
   /** The type of the token. For now, always `Bearer`. */
   token_type?: string | undefined;
   /** The refresh token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export type OAuth2Tokens = AuthorizationCodeResponse | BaseTokenResponse | RefreshTokenResponse;
 export type CreateAuthOauth2TokenResponse = OAuth2Tokens;
@@ -408,11 +408,11 @@ export interface CreateCompanyCreateTokenRequest {
 /** OAuth2 tokens returned after a company authorizes access. Use the access token in the Authorization header for subsequent API calls. Use the refresh token to obtain a new access token when the current one expires. */
 export interface CompanyTokenResponse {
   /** The OAuth2 access token (JWT). Include this in the `Authorization: Bearer <token>` header for API requests. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The number of seconds until the access token expires. */
   expires_in: number;
   /** The refresh token used to obtain a new access token when the current one expires. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export interface CreateCompanyDepartmentRequest {
   /** The Company ID. Required in all cases, whether the API credentials have access to multiple companies or just one. */
@@ -4286,7 +4286,7 @@ export interface WebhookCallback {
   /** The unique identifier (UUID) of the webhook callback. */
   id: string;
   /** This key will be used to sign the signature provided with webhook requests we send to the `url` you provided for this webhook callback. The webhook signature will be included in a custom header, `X-Remote-Signature`. You can use this signature to verify that requests are coming from Remote and not some unauthorized third-party. */
-  signing_key?: string | Redacted.Redacted<string> | undefined;
+  signing_key?: Redacted.Redacted<string> | undefined;
   /** When true, this callback is subscribed to all current and future event types. `subscribed_events` then lists every currently supported event. */
   subscribe_to_all_events?: boolean | undefined;
   subscribed_events?: WebhookCallbackSubscribedEventsList | undefined;

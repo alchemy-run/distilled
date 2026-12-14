@@ -201,7 +201,7 @@ export interface CreateNetworkResponse {
   /** Information related to the created network. */
   network?: Network | undefined;
   /** Endpoint Key to keep secret. This cannot be retrieved later. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type CreateRouteRequestRegion = "fr-par";
 export type RouteS3ConfigS3Strategy = "unknown" | "per_topic" | "per_message";
@@ -267,7 +267,7 @@ export interface RouteDatabaseConfig {
   /** Database username. Make sure this account can execute the provided query. */
   username: string;
   /** Database password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SQL query to be executed ($TOPIC and $PAYLOAD variables are available, see documentation). */
   query?: string | undefined;
 }

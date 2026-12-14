@@ -291,7 +291,7 @@ export interface GetSecretValueResponse {
   SecretName?: string | undefined;
   VersionId?: string | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetServiceStatusRequest {
@@ -322,7 +322,7 @@ export interface GetSSHKeyPairValueRequest {
 export interface GetSSHKeyPairValueResponse {
   SSHKeyID?: string | undefined;
   PublicKey?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   ProjectID?: number | undefined;
   SSHKeyDescription?: string | undefined;
   SSHKeyName?: string | undefined;

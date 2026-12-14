@@ -663,7 +663,7 @@ export interface CreatePayoutQuoteResponse {
   /** The payout method the quote is for: the one you passed, or the account's default when you omit it. */
   payout_method_id: string;
   /** Server-signed quote token to submit to POST /payouts. */
-  quote_token: string | Redacted.Redacted<string>;
+  quote_token: Redacted.Redacted<string>;
   /** An optional payout method to connect for estimated savings. The quote still uses the requested saved method. */
   recommended_method: CreatePayoutQuoteResponseRecommendedMethod | null;
   /** Server time when the response was prepared, as an ISO 8601 timestamp. Subtract it from `expires_at` to get the remaining quote lifetime without relying on your own clock. */

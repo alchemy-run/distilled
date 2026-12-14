@@ -391,7 +391,7 @@ export interface ConnectServerRequest {
   code: string;
 }
 export interface PairingSession {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CredentialOAuthType = "oauth";
 export interface CredentialOAuth {
@@ -874,7 +874,7 @@ export interface ProviderTls {
   cert: string;
   /** PEM private key, usually `{file:/path/to/client.key}` */
   key: string;
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
 }
 export interface ProviderSettings {
   timeout?: ProviderSettingsTimeout | undefined;
@@ -1050,7 +1050,7 @@ export type McpRemoteConfigEncodedType = "remote";
 export type McpRemoteConfigEncodedHeadersMap = { [key: string]: string | undefined };
 export interface McpOAuthConfigEncoded {
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   callback_port?: number | undefined;
   redirect_uri?: string | undefined;
@@ -1312,7 +1312,7 @@ export interface ConfigIdentityOidcEncoded {
   issuer: string;
   /** Client ID registered with the identity provider. */
   client_id: string;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   token?: ConfigIdentityToken | undefined;
   callback_port?: number | undefined;

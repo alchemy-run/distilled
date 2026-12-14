@@ -188,7 +188,7 @@ export interface CreateProfilePaymentIntentRequest {
 }
 export interface CreateProfilePaymentIntentResponse {
   /** The Stripe client secret for frontend payment method collection. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** The type of Stripe intent created. */
   intentType?: string | null | undefined;
 }

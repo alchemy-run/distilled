@@ -232,7 +232,7 @@ export interface OverTheBoxGraphEndpoint {
   /** The OpenTSDB host */
   host?: string | undefined;
   /** A read-only token */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** The read-only token ID */
   readTokenID?: string | undefined;
 }

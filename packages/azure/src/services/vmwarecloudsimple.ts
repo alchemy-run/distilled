@@ -714,7 +714,7 @@ export interface VirtualMachineProperties {
   /** The number of CPU cores */
   numberOfCores: number;
   /** Password for login. Deprecated - use customization property */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private Cloud Id */
   privateCloudId: string;
   /** The provisioning status of the resource */

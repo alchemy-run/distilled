@@ -341,7 +341,7 @@ export interface CreateAPITokenResponse {
   orgCapabilities: OrgCapabilities;
   samlAuthenticated?: boolean | undefined;
   viewCapabilities?: ViewCapabilities | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCorrelationRequest {
   /** Name of the logs dataset. Omit this field when the correlation group has no logs dataset. */
@@ -1932,7 +1932,7 @@ export interface ProvisionOrgResponse {
   id: string;
   name: string;
   /** Full-permission API token the agent uses to create datasets, ingest, and query. Returned once and never retrievable again. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateAPIToken2 {
   datasetCapabilities?: DatasetCapabilities | undefined;
@@ -1972,7 +1972,7 @@ export interface RegenerateAPITokenResponse {
   orgCapabilities: OrgCapabilities;
   samlAuthenticated?: boolean | undefined;
   viewCapabilities?: ViewCapabilities | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type ReplaceLabelAssignmentsRequestLabelIdsList = Array<string>;
 export interface ReplaceLabelAssignmentsRequest {

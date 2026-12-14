@@ -383,7 +383,7 @@ export interface CreateRocketMQRoleRequest {
 }
 export interface CreateRocketMQRoleResponse {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Remark?: string | null | undefined;
   RequestId?: string | undefined;
 }
@@ -560,7 +560,7 @@ export interface EnvironmentRoleSet {
 export type EnvironmentRoleSetList = Array<EnvironmentRoleSet>;
 export interface CreateRoleResponse {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Remark?: string | null | undefined;
   EnvironmentRoleSets?: EnvironmentRoleSetList | null | undefined;
   RequestId?: string | undefined;
@@ -1742,7 +1742,7 @@ export interface DescribeRabbitMQUserRequest {
 export interface RabbitMQUser {
   InstanceId?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   CreateTime?: string | undefined;
@@ -1831,7 +1831,7 @@ export interface RabbitMQClusterAccessInfo {
   PublicAccessEndpoint?: string | null | undefined;
   WebConsoleEndpoint?: string | undefined;
   WebConsoleUsername?: string | undefined;
-  WebConsolePassword?: string | Redacted.Redacted<string> | undefined;
+  WebConsolePassword?: Redacted.Redacted<string> | undefined;
   PublicAccessEndpointStatus?: boolean | undefined;
   PublicControlConsoleSwitchStatus?: boolean | undefined;
   VpcControlConsoleSwitchStatus?: boolean | undefined;
@@ -2014,7 +2014,7 @@ export interface RocketMQClusterInfo {
   AutoCreateTopicEnabled?: boolean | undefined;
   AdminFeatureEnabled?: boolean | undefined;
   AdminAccessKey?: string | null | undefined;
-  AdminSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  AdminSecretKey?: Redacted.Redacted<string> | null | undefined;
   EnableDeletionProtection?: boolean | undefined;
   AutoCreateConsumeGroupEnabled?: boolean | null | undefined;
 }
@@ -2393,7 +2393,7 @@ export interface DescribeRocketMQRolesRequest {
 }
 export interface Role {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
@@ -2428,7 +2428,7 @@ export interface DescribeRocketMQSmoothMigrationTaskResponse {
   SubnetId?: string | null | undefined;
   EnableACL?: boolean | undefined;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   TaskError?: string | null | undefined;
   TaskStatus?: string | undefined;
   TaskId?: string | undefined;

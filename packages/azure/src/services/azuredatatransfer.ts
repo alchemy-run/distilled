@@ -511,7 +511,7 @@ export interface FlowProperties {
   /** The latency of the stream in milliseconds */
   streamLatency?: number | undefined;
   /** The passphrase used for SRT streams (non-secret) */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** The source IP address and CIDR ranges of the stream */
   sourceAddresses?: StreamSourceAddresses | undefined;
   /** The destination endpoints of the stream */
@@ -1084,7 +1084,7 @@ export interface GetFlowStreamConnectionStringRequest {
 /** The connection string for the specified streaming flow */
 export interface GetStreamConnectionStringResult {
   /** The connection string for the specified streaming flow */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface GetPipelineRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1462,7 +1462,7 @@ export interface PendingFlow {
   /** The latency of the stream in milliseconds */
   streamLatency?: number | undefined;
   /** The passphrase used for SRT streams (non-secret) */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   /** The source IP address and CIDR ranges of the stream */
   sourceAddresses?: StreamSourceAddresses | undefined;
   /** The destination endpoints of the stream */

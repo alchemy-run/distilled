@@ -1161,7 +1161,7 @@ export interface CreateDeploymentVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -1653,7 +1653,7 @@ export interface CreatePipelineVariableForWorkspaceResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -2583,7 +2583,7 @@ export interface WebhookSubscription {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
   [key: string]: unknown;
 }
@@ -2716,7 +2716,7 @@ export interface DeploymentVariable {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
   [key: string]: unknown;
@@ -2850,7 +2850,7 @@ export type PipelineSshKeyPairType = "pipeline_ssh_key_pair";
 export interface PipelineSshKeyPair {
   type: PipelineSshKeyPairType;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
   [key: string]: unknown;
@@ -3056,7 +3056,7 @@ export interface PipelineImage {
   /** The username needed to authenticate with the Docker registry. Only required when using a private Docker image. */
   username?: string | undefined;
   /** The password needed to authenticate with the Docker registry. Only required when using a private Docker image. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The email needed to authenticate with the Docker registry. Only required when using a private Docker image. */
   email?: string | undefined;
 }
@@ -3129,7 +3129,7 @@ export interface PipelineRunnerOauthClient {
   /** The OAuth client ID. */
   id?: string | undefined;
   /** The OAuth client secret. This is an optional element that is only provided once. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The OAuth token endpoint URL. */
   token_endpoint?: string | undefined;
   /** The intended audience for the OAuth token. */
@@ -3641,7 +3641,7 @@ export interface CreateRepositoryHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export type CreateRepositoryPipelineKnownHostRequestType = "pipeline_known_host";
@@ -3729,7 +3729,7 @@ export interface CreateRepositoryPipelineVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -3924,7 +3924,7 @@ export interface CreateWorkspaceHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface CreateWorkspaceRunnerRequest {
@@ -5623,7 +5623,7 @@ export interface GetPipelineVariableForWorkspaceResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -6459,7 +6459,7 @@ export interface GetRepositoryHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface GetRepositoryOverrideSettingsRequest {
@@ -6663,7 +6663,7 @@ export type GetRepositoryPipelineSshKeyPairResponseType = "pipeline_ssh_key_pair
 export interface GetRepositoryPipelineSshKeyPairResponse {
   type: GetRepositoryPipelineSshKeyPairResponseType;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
 }
@@ -6683,7 +6683,7 @@ export interface GetRepositoryPipelineVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -7105,7 +7105,7 @@ export interface GetWorkspaceHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface GetWorkspaceMemberRequest {
@@ -9027,7 +9027,7 @@ export interface UpdateDeploymentVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9064,7 +9064,7 @@ export interface UpdatePipelineVariableForWorkspaceResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9872,7 +9872,7 @@ export interface UpdateRepositoryHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export type UpdateRepositoryPipelineConfigRequestType = "pipelines_config";
@@ -9909,7 +9909,7 @@ export type UpdateRepositoryPipelineKeyPairResponseType = "pipeline_ssh_key_pair
 export interface UpdateRepositoryPipelineKeyPairResponse {
   type: UpdateRepositoryPipelineKeyPairResponseType;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
 }
@@ -9990,7 +9990,7 @@ export interface UpdateRepositoryPipelineVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -10221,7 +10221,7 @@ export interface UpdateWorkspaceHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface UpdateWorkspaceRunnerRequest {

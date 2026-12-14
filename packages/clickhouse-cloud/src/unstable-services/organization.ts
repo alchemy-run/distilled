@@ -58,7 +58,7 @@ export interface CreateOrganizationByocInfrastructureEnrollmentTokenRequest {
 }
 export interface ByocInfrastructureEnrollmentToken {
   /** One-time token the connector enrolls with. It cannot be read again after this response */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** When the token expires. ISO-8601 */
   expiresAt: string;
   /** URL the connector redeems the token at */

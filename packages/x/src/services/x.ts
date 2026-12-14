@@ -2180,7 +2180,7 @@ export interface CreateBotResponseData {
   /** Scopes granted to the bot's bearer token. */
   scopes?: CreateBotResponseDataScopesList | undefined;
   /** The bot's bearer token. Returned exactly once; store it securely. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Expiry of the bot's bearer token, in epoch milliseconds. */
   token_expires_at_ms?: number | undefined;
   /** The bot's X handle (screen name). */
@@ -3070,7 +3070,7 @@ export interface CreateSourceResponseData {
   /** RTMPS ingest URL (port 443). Configure your encoder with this URL and the source's stream key. */
   rtmps_url?: string | undefined;
   /** Stream key. A credential: anyone with it can stream to the source. */
-  stream_key: string | Redacted.Redacted<string>;
+  stream_key: Redacted.Redacted<string>;
 }
 export type CreateSourceResponseErrorsList = Array<Problem>;
 export interface CreateSourceResponse {
@@ -4030,7 +4030,7 @@ export interface EnableChatGroupInviteResponseData {
   /** Shareable invite link. */
   invite_url?: string | undefined;
   /** Invite token. Together with the conversation ID it identifies the link. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Message shown to people who open the link. */
   welcome_message?: string | undefined;
 }
@@ -4703,7 +4703,7 @@ export interface ChatConversationInvite {
   /** The shareable invite link. */
   invite_url: string;
   /** Token identifying this invite link. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** Message shown to Users who join through the invite link. */
   welcome_message?: string | null | undefined;
 }
@@ -4778,7 +4778,7 @@ export interface ChatMessageEvent {
   /** The version of the conversation key that encrypts the event's contents. Absent when the event is not encrypted, such as a message sent before the conversation was encrypted. */
   conversation_key_version?: string | undefined;
   /** Usually present on encrypted events; unencrypted events have none. */
-  conversation_token?: string | Redacted.Redacted<string> | undefined;
+  conversation_token?: Redacted.Redacted<string> | undefined;
   created_at?: string | undefined;
   encoded_event?: string | undefined;
   id?: string | undefined;
@@ -5092,7 +5092,7 @@ export interface ChatGroupInvite {
   /** Number of members in the group. */
   member_count?: number | undefined;
   /** Invite token. Together with the conversation ID it identifies the link. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Message shown to people who open the link. */
   welcome_message?: string | undefined;
 }
@@ -8231,7 +8231,7 @@ export interface GetSourceStreamKeyResponseData {
   /** Source id. */
   id: string;
   /** Stream key. A credential: anyone with it can stream to the source. */
-  stream_key: string | Redacted.Redacted<string>;
+  stream_key: Redacted.Redacted<string>;
 }
 export type GetSourceStreamKeyResponseErrorsList = Array<Problem>;
 export interface GetSourceStreamKeyResponse {
@@ -11731,7 +11731,7 @@ export interface JoinCallResponseData {
   /** When media_token expires (RFC 3339). */
   expires_at?: string | undefined;
   /** Bearer token for media_url; single use, short-lived. */
-  media_token?: string | Redacted.Redacted<string> | undefined;
+  media_token?: Redacted.Redacted<string> | undefined;
   /** websocket. */
   media_type?: string | undefined;
   /** Where to open the media WebSocket. */
@@ -12506,7 +12506,7 @@ export interface RotateBotTokenResponseData {
   /** Scopes granted to the new bearer token. */
   scopes?: RotateBotTokenResponseDataScopesList | undefined;
   /** The bot's new bearer token. Returned exactly once; store it securely. Every previously issued token for this bot is invalidated. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Expiry of the new bearer token, in epoch milliseconds. */
   token_expires_at_ms?: number | undefined;
   /** The bot's X handle (screen name). May be absent for an org-only bot. */

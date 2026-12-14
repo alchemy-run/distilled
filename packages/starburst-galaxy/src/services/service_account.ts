@@ -112,9 +112,9 @@ export interface ServiceAccountPassword {
   /** Service account password ID (read only) */
   serviceAccountPasswordId: string;
   /** Service account password prefix (read only) */
-  passwordPrefix: string | Redacted.Redacted<string>;
+  passwordPrefix: Redacted.Redacted<string>;
   /** Service account password (read only) */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Description (read only) */
   description?: string | undefined;
   /** Creation time (read only) */

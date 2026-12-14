@@ -2992,7 +2992,7 @@ export interface InsertSslCertsRequest extends SslCertsInsertRequest {
 /** SslCertDetail. */
 export interface SslCertDetail {
   /** The private key for the client cert, in pem format. Keep private in order to protect your security. */
-  certPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  certPrivateKey?: Redacted.Redacted<string> | undefined;
   /** The public information about the cert. */
   certInfo?: SslCert | undefined;
 }

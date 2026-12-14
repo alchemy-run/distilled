@@ -444,7 +444,7 @@ export interface ResetPasswordRequest {
   region?: string | undefined;
 }
 export interface ResetPasswordResponse {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface SetPasswordRequest {

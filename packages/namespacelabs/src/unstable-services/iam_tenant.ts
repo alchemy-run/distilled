@@ -340,7 +340,7 @@ export interface IssueTenantClientCertificateResponse {
   /** The PEM-encoded client certificate that has been issued. The PEM container will contain one or more PEM "CERTIFICATE" blocks. If multiple certificates are returned, they can be used to build a certificate chain to a server-requested Certification Authority. */
   clientCertificatePem: string;
   /** This field is only filled if the request did not contain `public_key_pem`. In that case the API will generate a private key. This field will be a PEM container with exactly one "PRIVATE KEY" block. */
-  privateKeyPem: string | Redacted.Redacted<string>;
+  privateKeyPem: Redacted.Redacted<string>;
 }
 export interface IssueTenantTokenRequest {
   /** Which tenant credentials should be produced for. */
@@ -356,7 +356,7 @@ export interface IssueTenantTokenRequest {
 }
 export interface IssueTenantTokenResponse {
   /** The tenant Bearer token. Pass this in the `Authorization: Bearer {token}` header when calling Namespace APIs. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
 }
 export interface ListTenantGroupsRequest {}
 export interface ListTenantGroupsResponseTenantGroup {

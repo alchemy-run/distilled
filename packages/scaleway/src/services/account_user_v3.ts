@@ -60,7 +60,7 @@ export interface MFAOTP {
   /** ID of the MFA OTP. */
   id?: string | undefined;
   /** Secret of the MFA OTP. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** The SRN of the MFA OTP. */
   srn?: string | undefined;
 }

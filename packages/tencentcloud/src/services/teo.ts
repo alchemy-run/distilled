@@ -3615,7 +3615,7 @@ export interface DescribeMultiPathGatewaySecretKeyRequest {
   region?: string | undefined;
 }
 export interface DescribeMultiPathGatewaySecretKeyResponse {
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeOriginACLRequest {
@@ -5722,7 +5722,7 @@ export interface RefreshMultiPathGatewaySecretKeyRequest {
   region?: string | undefined;
 }
 export interface RefreshMultiPathGatewaySecretKeyResponse {
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface RenewPlanRequest {

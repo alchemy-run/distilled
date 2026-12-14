@@ -387,7 +387,7 @@ export interface PaymentNextActionAwaitConfirmation {
 }
 export interface PaymentNextActionCollectCardPresentData {
   /** The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
 export type PaymentNextActionCollectCardPresentType = "collect_card_present";
@@ -1230,7 +1230,7 @@ export interface PaymentInstrumentCrypto {
   /** Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it. */
   sender_address: string | null;
   /** Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it. */
-  token: string | Redacted.Redacted<string> | null;
+  token: Redacted.Redacted<string> | null;
   /** Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it. */
   token_amount: string | null;
   /** The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction. */
@@ -1579,7 +1579,7 @@ export interface Payment {
   /** The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded. */
   checkout_surface: PaymentCheckoutSurface | null;
   /** The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, null when you read the payment as its buyer, and always null in list responses -- retrieve the payment for it. */
-  client_secret: string | Redacted.Redacted<string> | null;
+  client_secret: Redacted.Redacted<string> | null;
   /** When the payment was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** The currency the payment settles in, lowercase ISO 4217. Every money field below is stated in it unless it says otherwise. */

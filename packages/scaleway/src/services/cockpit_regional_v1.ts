@@ -211,7 +211,7 @@ export interface Token {
   /** Token permission scopes. */
   scopes?: TokenScopesList | undefined;
   /** Token secret key. */
-  secret_key?: string | Redacted.Redacted<string> | null | undefined;
+  secret_key?: Redacted.Redacted<string> | null | undefined;
   /** Regions where the token is located. */
   region?: string | undefined;
 }

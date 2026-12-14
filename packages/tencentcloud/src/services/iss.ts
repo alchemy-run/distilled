@@ -194,10 +194,10 @@ export interface AddStreamAuthRequest {
 export interface AddStreamAuthData {
   Id?: string | undefined;
   PullState?: number | undefined;
-  PullSecret?: string | Redacted.Redacted<string> | undefined;
+  PullSecret?: Redacted.Redacted<string> | undefined;
   PullExpired?: number | undefined;
   PushState?: number | undefined;
-  PushSecret?: string | Redacted.Redacted<string> | undefined;
+  PushSecret?: Redacted.Redacted<string> | undefined;
   PushExpired?: number | undefined;
   AppId?: number | undefined;
   ExcludePushDomainIds?: StringList | undefined;
@@ -235,7 +235,7 @@ export interface AddDeviceData {
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Status?: number | undefined;
   OrganizationId?: number | undefined;
@@ -996,7 +996,7 @@ export interface DescribeDeviceData {
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   SipId?: string | undefined;
   SipDomain?: string | undefined;
@@ -1168,7 +1168,7 @@ export interface ListDeviceInfo {
   TransportProtocol?: number | undefined;
   Name?: string | undefined;
   Type?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;

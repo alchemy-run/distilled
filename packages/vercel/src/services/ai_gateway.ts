@@ -835,7 +835,7 @@ export type ListAiGatewayByokCredentialsResponseCredentialsItemModelMappingsList
 export interface ListAiGatewayByokCredentialsResponseCredentialsItem {
   active: boolean;
   createdAt: number;
-  credential: string | Redacted.Redacted<string> | null;
+  credential: Redacted.Redacted<string> | null;
   credentialId: string;
   deleted: boolean;
   lastFourChars: string;

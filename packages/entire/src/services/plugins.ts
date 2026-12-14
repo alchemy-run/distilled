@@ -141,7 +141,7 @@ export interface PluginAccessTokenOutputBody {
   _schema?: string | undefined;
   expires_at: string;
   permissions: PluginAccessTokenOutputBodyPermissionsMap;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   username: string;
   [key: string]: unknown;
 }

@@ -12478,7 +12478,7 @@ export interface AccessPolicyResponse {
   /** The user access policy. */
   policy?: UserAccessPolicy | undefined;
   /** Data Plane read only access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** Data Plane service base URL. */
   dataPlaneUrl?: string | undefined;
 }
@@ -12501,7 +12501,7 @@ export interface GetFactoryGitHubAccessTokenRequest {
 /** Get GitHub access token response definition. */
 export interface GitHubAccessTokenResponse {
   /** GitHub access token. */
-  gitHubAccessToken?: string | Redacted.Redacted<string> | undefined;
+  gitHubAccessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetGlobalParameterRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -12568,7 +12568,7 @@ export interface GetIntegrationRuntimeConnectionInfoRequest {
 /** Connection information for encrypting the on-premises data source credentials. */
 export interface IntegrationRuntimeConnectionInfo {
   /** The token generated in service. Callers use this token to authenticate to integration runtime. */
-  serviceToken?: string | Redacted.Redacted<string> | undefined;
+  serviceToken?: Redacted.Redacted<string> | undefined;
   /** The integration runtime SSL certificate thumbprint. Click-Once application uses it to do server validation. */
   identityCertThumbprint?: string | undefined;
   /** The on-premises integration runtime host URL. */

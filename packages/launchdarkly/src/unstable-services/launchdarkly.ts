@@ -610,7 +610,7 @@ export interface Environment {
   /** A human-friendly name for the new environment */
   name: string;
   /** The SDK key for the environment. Use this for authorization in server-side SDKs. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** The mobile key for the environment. Use this for authorization in mobile SDKs. */
   mobileKey: string;
   /** The color used to indicate this environment in the UI */

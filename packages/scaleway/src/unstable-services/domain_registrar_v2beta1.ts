@@ -512,7 +512,7 @@ export interface DNSZone {
 export type DomainDnsZonesList = Array<DNSZone>;
 export interface DomainRegistrationStatusExternalDomain {
   /** Validation token for the external domain registration. */
-  validation_token?: string | Redacted.Redacted<string> | undefined;
+  validation_token?: Redacted.Redacted<string> | undefined;
 }
 export type DomainRegistrationStatusTransferStatus =
   | "status_unknown"
@@ -1017,7 +1017,7 @@ export interface RegisterExternalDomainResponse {
   /** The project ID associated with the external domain. */
   project_id?: string | undefined;
   /** The validation token to set as a DNS TXT record at _scaleway-challenge.<domain> to validate the external domain. */
-  validation_token?: string | Redacted.Redacted<string> | undefined;
+  validation_token?: Redacted.Redacted<string> | undefined;
   /** The creation date of the external domain registration. (RFC 3339 format) */
   created_at?: string | null | undefined;
 }

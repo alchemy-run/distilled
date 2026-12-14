@@ -478,9 +478,9 @@ export interface ApiKey {
   /** Human-readable name identifying the API key, or `null` when none was set. */
   name: string | null;
   /** Masked version of the secret key, so the key can be recognized without revealing the full secret. */
-  obfuscated_secret_key: string | Redacted.Redacted<string>;
+  obfuscated_secret_key: Redacted.Redacted<string>;
   /** The full secret used to authenticate requests. Returned only once, on create and rotate responses -- store it immediately. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** System role the key inherits its permissions from, or `null` when it uses an explicit permissions policy. Only account API keys can use a system role. */
   system_role: ApiKeySystemRole | null;
   /** When the API key was last updated, as an ISO 8601 timestamp. */

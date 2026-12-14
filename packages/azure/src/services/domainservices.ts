@@ -85,7 +85,7 @@ export interface ContainerAccount {
   /** The account spn */
   spn?: string | undefined;
   /** The account password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The list of container accounts */
 export type OuContainerPropertiesAccountsList = Array<ContainerAccount>;
@@ -430,7 +430,7 @@ export interface LdapsSettings {
   /** The certificate required to configure Secure LDAP. The parameter passed here should be a base64encoded representation of the certificate pfx file. */
   pfxCertificate?: string | undefined;
   /** The password to decrypt the provided Secure LDAP certificate pfx file. */
-  pfxCertificatePassword?: string | Redacted.Redacted<string> | undefined;
+  pfxCertificatePassword?: Redacted.Redacted<string> | undefined;
   /** Public certificate used to configure secure ldap. */
   publicCertificate?: string | undefined;
   /** Thumbprint of configure ldaps certificate. */

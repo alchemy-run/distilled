@@ -45,7 +45,7 @@ export interface GetCertificateContentResponse {
   /** PEM-encoded certificate chain content of the certificate. */
   certificateChain: StringList;
   /** PEM-encoded private key content of the certificate. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export interface FolderAndName {
   folderId?: string | undefined;
@@ -61,7 +61,7 @@ export interface GetExResponse {
   certificateId: string;
   versionId: string;
   certificateChain: StringList;
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export type GetCertificateContentError = YandexCloudOpError;
 /** Returns chain and private key of the specified certificate. */

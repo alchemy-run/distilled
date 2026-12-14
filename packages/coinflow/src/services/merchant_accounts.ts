@@ -239,9 +239,9 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
 }
 export type PortalBrand =
@@ -496,9 +496,9 @@ export type IMerchantUserPasskeysList = Array<IMerchantUserPasskey>;
 export type SsoProvider = "google";
 export interface IMerchantUser {
   email: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   scope: MerchantScope;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   passkeys?: IMerchantUserPasskeysList | undefined;
   resetNonce?: string | undefined;
   resetNonceUsed?: boolean | undefined;
@@ -514,9 +514,9 @@ export interface UboEntry {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: UboEntryRejectionReasonsList | undefined;
   ownershipPct?: number | undefined;
   isControllingPerson?: boolean | undefined;
@@ -742,7 +742,7 @@ export interface PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAccepto
   amexEnabled?: boolean | undefined;
 }
 export interface PayarcMerchantArgs {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   merchantId?: string | undefined;
 }
 export type Country =
@@ -1221,7 +1221,7 @@ export interface ACHSettings {
 export type CitconSettingsFundPurpose = "goods" | "services" | "prizes" | "rebates" | "others";
 export interface CitconSettings {
   fundPurpose: CitconSettingsFundPurpose;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   apiKeyPreview?: string | undefined;
 }
 export interface AptpayCanadaMerchantSettings {
@@ -1972,7 +1972,7 @@ export interface VendorSettingsKoard {
   enabled?: boolean | undefined;
   apiKeyPreview?: string | undefined;
   apiKeyId?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   accountId: string;
 }
 export interface VendorSettingsTurnkey {
@@ -2010,7 +2010,7 @@ export interface VendorSettings {
   verisoul?: VerisoulVendorSettings | undefined;
 }
 export interface MerchantBankSettlementOptions {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }
@@ -2056,7 +2056,7 @@ export interface InterchangeFees {
 }
 export interface IMerchantStringCheckbookSettings {
   merchantName: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   key: string;
   walletId: string;
   id: string;
@@ -2121,7 +2121,7 @@ export interface LinkedBankAccount {
   accountNumber: string;
   accountType: LinkedBankAccountAccountType;
   institutionName?: string | undefined;
-  plaidAccessToken: string | Redacted.Redacted<string>;
+  plaidAccessToken: Redacted.Redacted<string>;
   plaidAccountId: string;
 }
 export interface IMerchantStringProcessing {
@@ -2144,10 +2144,10 @@ export interface IMerchantString {
   customPayInFees?: CustomPayInFeesConfig | undefined;
   customPayInFeesBundling?: CustomPayInFeesBundling | undefined;
   wallets: IMerchantStringWallets;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
+  nmiApiKey?: Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantStringApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -2429,7 +2429,7 @@ export type EmbeddedWithdrawalOptionSpeedsList = Array<WithdrawSpeed>;
 export interface EmbeddedWithdrawalOption {
   alias: string;
   speeds: EmbeddedWithdrawalOptionSpeedsList;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetWithdrawalOptionsResponseBodyList = Array<EmbeddedWithdrawalOption>;
 export type GetWithdrawalOptionsResponse = GetWithdrawalOptionsResponseBodyList;

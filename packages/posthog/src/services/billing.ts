@@ -31,7 +31,7 @@ export interface BillingActivateAuthorizeCreateRequest {
 }
 export interface BillingAuthorizationResponse {
   /** Stripe client secret for the authorization intent. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Whether authorization completed without a payment form. */
   success?: boolean | undefined;
 }

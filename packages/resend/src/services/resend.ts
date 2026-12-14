@@ -1052,7 +1052,7 @@ export interface CreateApiKeyResponse {
   /** The ID of the API key. */
   id: string;
   /** The token of the API key. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The initial status of the automation. Defaults to `disabled`. */
 export type CreateAutomationRequestStatus = "enabled" | "disabled";
@@ -1953,7 +1953,7 @@ export interface CreateWebhookResponse {
   /** The ID of the webhook. */
   id: string;
   /** The secret key used to verify webhook payloads. */
-  signing_secret: string | Redacted.Redacted<string>;
+  signing_secret: Redacted.Redacted<string>;
 }
 export interface DeleteApiKeyRequest {
   /** The API key ID. */
@@ -3374,7 +3374,7 @@ export interface GetWebhookResponse {
   /** Timestamp indicating when the webhook was created. */
   created_at: string;
   /** The secret key used to verify webhook payloads. */
-  signing_secret: string | Redacted.Redacted<string>;
+  signing_secret: Redacted.Redacted<string>;
 }
 export interface GetWebhookEventRequest {
   /** The Webhook ID. */
@@ -4671,7 +4671,7 @@ export interface RotateWebhookSigningSecretResponse {
   /** The ID of the webhook. */
   id: string;
   /** The new secret key used to verify webhook payloads. */
-  signing_secret: string | Redacted.Redacted<string>;
+  signing_secret: Redacted.Redacted<string>;
 }
 export type SearchInboxThreadsRequestFromList = Array<string>;
 export type SearchInboxThreadsRequestToList = Array<string>;

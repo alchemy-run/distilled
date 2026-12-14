@@ -407,13 +407,17 @@ export interface CreateActiveDirectoryConnectorRequest {
   properties: ActiveDirectoryConnectorPropertiesInput;
 }
 /** Username and password for basic login authentication. */
-export type ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation =
-  ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation;
+export interface ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation {
+  /** Login username. */
+  username?: string | undefined;
+  /** Login password. */
+  password?: Redacted.Redacted<string> | undefined;
+}
 /** The properties of an Active Directory connector resource */
 export interface ActiveDirectoryConnectorProperties {
   /** Username and password for basic login authentication. */
   domainServiceAccountLoginInformation?:
-    | ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation
+    | ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation
     | undefined;
   /** The provisioning state of the Active Directory connector resource. */
   provisioningState?: string | undefined;
@@ -587,7 +591,7 @@ export interface CreatePostgresInstanceResponseExtendedLocation {
 }
 /** Username and password for basic login authentication. */
 export type PostgresInstancePropertiesBasicLoginInformation =
-  ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation;
+  ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation;
 /** Postgres Instance properties. */
 export interface PostgresInstanceProperties {
   /** The data controller id */
@@ -596,7 +600,7 @@ export interface PostgresInstanceProperties {
   admin?: string | undefined;
   /** Username and password for basic login authentication. */
   basicLoginInformation?:
-    | ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation
+    | ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation
     | undefined;
   /** The raw kubernetes information */
   k8sRaw?: unknown | undefined;
@@ -801,7 +805,7 @@ export interface CreateSqlManagedInstanceRequest {
 export type CreateSqlManagedInstanceResponseTagsMap = { [key: string]: string | undefined };
 /** Username and password for basic login authentication. */
 export type SqlManagedInstancePropertiesBasicLoginInformation =
-  ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation;
+  ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation;
 /** The license type to apply for this managed instance. */
 export type SqlManagedInstancePropertiesLicenseType =
   | "BasePrice"
@@ -821,7 +825,7 @@ export interface SqlManagedInstanceProperties {
   k8sRaw?: SqlManagedInstanceK8sRaw | undefined;
   /** Username and password for basic login authentication. */
   basicLoginInformation?:
-    | ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation
+    | ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation
     | undefined;
   /** Last uploaded date from Kubernetes cluster. Defaults to current date time */
   lastUploadedDate?: string | undefined;
@@ -2744,13 +2748,13 @@ export interface UploadWatermark {
 }
 /** Username and password for basic login authentication. */
 export type DataControllerPropertiesBasicLoginInformation =
-  ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation;
+  ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation;
 /** Username and password for basic login authentication. */
 export type DataControllerPropertiesMetricsDashboardCredential =
-  ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation;
+  ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation;
 /** Username and password for basic login authentication. */
 export type DataControllerPropertiesLogsDashboardCredential =
-  ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation;
+  ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation;
 /** Log analytics workspace id and primary key */
 export interface LogAnalyticsWorkspaceConfig {
   /** Azure Log Analytics workspace ID */
@@ -2781,15 +2785,15 @@ export interface DataControllerProperties {
   lastUploadedDate?: string | undefined;
   /** Username and password for basic login authentication. */
   basicLoginInformation?:
-    | ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation
+    | ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation
     | undefined;
   /** Username and password for basic login authentication. */
   metricsDashboardCredential?:
-    | ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation
+    | ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation
     | undefined;
   /** Username and password for basic login authentication. */
   logsDashboardCredential?:
-    | ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLoginInformation
+    | ActiveDirectoryConnectorPropertiesDomainServiceAccountLoginInformation
     | undefined;
   logAnalyticsWorkspaceConfig?: LogAnalyticsWorkspaceConfig | undefined;
   /** Deprecated. Service principal is deprecated in favor of Arc Kubernetes service extension managed identity. */

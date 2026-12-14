@@ -664,13 +664,13 @@ export interface GoogleCloudIdentitytoolkitV2FinalizeMfaTotpEnrollmentResponseIn
 /** FinalizeMfaEnrollment response. */
 export interface GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentResponse {
   /** ID token updated to reflect MFA enrollment. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Auxiliary auth info specific to phone auth. */
   phoneAuthInfo?: GoogleCloudIdentitytoolkitV2FinalizeMfaPhoneResponseInfo | undefined;
   /** Auxiliary auth info specific to TOTP auth. */
   totpAuthInfo?: GoogleCloudIdentitytoolkitV2FinalizeMfaTotpEnrollmentResponseInfo | undefined;
   /** Refresh token updated to reflect MFA enrollment. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
 }
 /** TOTP verification info for FinalizeMfaSignInRequest. */
 export interface GoogleCloudIdentitytoolkitV2MfaTotpSignInRequestInfo {
@@ -697,9 +697,9 @@ export interface FinalizeAccountsMfaSignInRequest extends GoogleCloudIdentitytoo
 /** FinalizeMfaSignIn response. */
 export interface GoogleCloudIdentitytoolkitV2FinalizeMfaSignInResponse {
   /** Refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Extra phone auth info, including android verification proof. */
   phoneAuthInfo?: GoogleCloudIdentitytoolkitV2FinalizeMfaPhoneResponseInfo | undefined;
 }
@@ -1487,7 +1487,7 @@ export interface GoogleCloudIdentitytoolkitV2StartMfaTotpEnrollmentResponseInfo 
   /** An encoded string that represents the enrollment session. */
   sessionInfo?: string | undefined;
   /** A base 32 encoded string that represents the shared TOTP secret. The base 32 encoding is the one specified by [RFC4648#section-6](https://datatracker.ietf.org/doc/html/rfc4648#section-6). (This is the same as the base 32 encoding from [RFC3548#section-5](https://datatracker.ietf.org/doc/html/rfc3548#section-5).) */
-  sharedSecretKey?: string | Redacted.Redacted<string> | undefined;
+  sharedSecretKey?: Redacted.Redacted<string> | undefined;
   /** The length of the verification code that needs to be generated. */
   verificationCodeLength?: number | undefined;
   /** The time by which the enrollment must finish. */
@@ -1570,9 +1570,9 @@ export interface WithdrawAccountsMfaEnrollmentRequest extends GoogleCloudIdentit
 /** Withdraws MultiFactorAuth response. */
 export interface GoogleCloudIdentitytoolkitV2WithdrawMfaResponse {
   /** Refresh token updated to reflect removal of the second factor. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** ID token updated to reflect removal of the second factor. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 export type CreateProjectsDefaultSupportedIdpConfigsError =
   | NotFound

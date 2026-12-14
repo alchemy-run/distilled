@@ -185,11 +185,11 @@ export interface HostingUser {
   /** Main Web Hosting control panel username. */
   username?: string | undefined;
   /** One-time-password used for the first login to the control panel, cleared after first use (deprecated, use password_b64 instead). */
-  one_time_password?: string | Redacted.Redacted<string> | null | undefined;
+  one_time_password?: Redacted.Redacted<string> | null | undefined;
   /** Contact email used for the hosting. */
   contact_email?: string | undefined;
   /** One-time-password used for the first login to the control panel, cleared after first use, encoded in base64. */
-  one_time_password_b64?: string | Redacted.Redacted<string> | null | undefined;
+  one_time_password_b64?: Redacted.Redacted<string> | null | undefined;
 }
 export type DomainStatus = "unknown_status" | "valid" | "invalid" | "validating" | "error";
 export interface AutoConfigDomainDns {

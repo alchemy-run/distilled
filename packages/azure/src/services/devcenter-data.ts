@@ -1173,9 +1173,9 @@ export interface RemoteConnection {
   /** URL to open a browser based RDP session. */
   webUrl?: string | undefined;
   /** Link to open a Remote Desktop session. */
-  rdpConnectionUrl?: string | Redacted.Redacted<string> | undefined;
+  rdpConnectionUrl?: Redacted.Redacted<string> | undefined;
   /** Link to open a remote desktop session via a dev box's underlying Cloud PC (This will default to Windows App). */
-  cloudPcConnectionUrl?: string | Redacted.Redacted<string> | undefined;
+  cloudPcConnectionUrl?: Redacted.Redacted<string> | undefined;
 }
 export interface GetDevBoxScheduleByPoolRequest {
   /** The DevCenter-specific URI to operate on. */

@@ -33,7 +33,7 @@ export interface OIDCTokenExchangeRequest {
 }
 export interface OIDCTokenExchangeResponse {
   /** Modal access token that acts as the trust's service user. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresInSeconds: number;
   /** Workspace of the trust's service user. */
   workspaceId: string;

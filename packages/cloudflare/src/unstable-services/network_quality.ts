@@ -40,7 +40,7 @@ export interface CreateTokenRequest {
   sourceIps?: CreateTokenRequestSourceIps | undefined;
 }
 export interface CreateTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetSettingsRequest {
   /** Cloudflare account identifier. */

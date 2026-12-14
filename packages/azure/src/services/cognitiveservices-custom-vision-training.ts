@@ -519,7 +519,7 @@ export interface ProjectExport {
   /** Estimated time this project will take to import, can change based on network connectivity and load between source and destination regions. */
   estimatedImportTimeInMS?: number | undefined;
   /** Opaque token that should be passed to ImportProject to perform the import. This token grants access to import this project to all that have the token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetDomainRequest {
   /** Supported Cognitive Services endpoints. */

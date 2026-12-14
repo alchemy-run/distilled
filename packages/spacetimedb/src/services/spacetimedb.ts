@@ -109,11 +109,11 @@ export type CallReducerResponse = unknown;
 export interface CreateIdentityRequest {}
 export interface CreateIdentityResponse {
   identity: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateWebsocketTokenRequest {}
 export interface CreateWebsocketTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteDatabaseRequest {
   /** Database name or Spacetime identity. */

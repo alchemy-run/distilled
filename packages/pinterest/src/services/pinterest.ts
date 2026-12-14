@@ -6984,7 +6984,7 @@ export interface CreateConversionTagResponse {
 export interface CreateConversionTokenRequest {}
 /** A successful conversion access token response. */
 export interface ConversionAccessToken {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type?: string | undefined;
 }
 /** User list type */
@@ -8412,9 +8412,9 @@ export interface MediaUploadParameters {
   key?: string | undefined;
   policy?: string | undefined;
   x_amz_algorithm?: string | undefined;
-  x_amz_credential?: string | Redacted.Redacted<string> | undefined;
+  x_amz_credential?: Redacted.Redacted<string> | undefined;
   x_amz_date?: string | undefined;
-  x_amz_security_token?: string | Redacted.Redacted<string> | undefined;
+  x_amz_security_token?: Redacted.Redacted<string> | undefined;
   x_amz_signature?: string | undefined;
 }
 /** Media upload that has been registered but not uploaded/processed yet. */
@@ -13101,11 +13101,11 @@ export interface IntegrationRecord {
   external_business_id?: string | null | undefined;
   /** Integration record ID. */
   id: string;
-  partner_access_token?: string | Redacted.Redacted<string> | null | undefined;
+  partner_access_token?: Redacted.Redacted<string> | null | undefined;
   partner_access_token_expiry?: number | null | undefined;
   partner_metadata?: string | null | undefined;
   partner_primary_email?: string | null | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | null | undefined;
   partner_refresh_token_expiry?: number | null | undefined;
   scopes?: string | null | undefined;
   updated_time?: number | undefined;

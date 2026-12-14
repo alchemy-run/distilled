@@ -138,7 +138,7 @@ export interface ApiKeyResponse {
   /** The name of the API key */
   name: string;
   /** The API key value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** When the API key was created */
   createdAt: string;
   /** The list of organization resource permissions assigned to the API key */
@@ -192,7 +192,7 @@ export interface ApiKeyList {
   /** The name of the API key */
   name: string;
   /** The masked API key value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** When the API key was created */
   createdAt: string;
   /** The list of organization resource permissions assigned to the API key */

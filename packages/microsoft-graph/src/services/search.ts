@@ -822,7 +822,7 @@ export interface QueryRequest {
 }
 export interface SearchBucket {
   /** A token containing the encoded filter to aggregate search matches by the specific key value. To use the filter, pass the token as part of the aggregationFilter property in a searchRequest object, in the format '{field}:/'{aggregationFilterToken}/''. See an example. */
-  aggregationFilterToken?: string | Redacted.Redacted<string> | null | undefined;
+  aggregationFilterToken?: Redacted.Redacted<string> | null | undefined;
   /** The approximate number of search matches that share the same value specified in the key property. Note that this number is not the exact number of matches. */
   count?: number | null | undefined;
   /** The discrete value of the field that an aggregation was computed on. */

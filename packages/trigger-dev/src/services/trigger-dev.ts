@@ -2664,7 +2664,7 @@ export interface RotateWebhookEndpointSecretResponse {
   id: string;
   secretSet: boolean;
   /** The new signing secret. It is returned only in this response and can't be read again. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** When the replaced secret stops verifying deliveries. Absent when it was replaced immediately. */
   previousSecretExpiresAt?: string | undefined;
 }

@@ -1777,7 +1777,7 @@ export interface GenerateProviderAccessTokenProjectsLocationsNetworkMonitoringPr
 /** Message for response for generating an access token for a NetworkMonitoringProvider resource. */
 export interface GenerateProviderAccessTokenResponse {
   /** Provider access token for the NetworkMonitoringProvider resource. */
-  providerAccessToken?: string | Redacted.Redacted<string> | undefined;
+  providerAccessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetEffectiveFlowLogsConfigsProjectsLocationsVpcFlowLogsConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */

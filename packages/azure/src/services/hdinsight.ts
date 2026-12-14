@@ -1419,7 +1419,7 @@ export interface GatewaySettings {
   /** The gateway settings user name. */
   restAuthCredential_username?: string | undefined;
   /** The gateway settings user password. */
-  restAuthCredential_password?: string | Redacted.Redacted<string> | undefined;
+  restAuthCredential_password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetConfigurationRequest {
   /** The subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call. */

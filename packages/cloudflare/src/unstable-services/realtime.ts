@@ -347,7 +347,7 @@ export type StorageConfigOutputAwsType = "aws";
 export interface StorageConfigOutputAws {
   accessKey?: string | null | undefined;
   region: string;
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   type?: StorageConfigOutputAwsType | null | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
@@ -847,7 +847,7 @@ export interface RecordingConfigOutput {
 /** SIP dial-in details. `null` if SIP is not enabled for the meeting. */
 export interface MeetingSip {
   /** Password for SIP digest authentication. Keep it secret. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SIP URI to dial. Configure it in your SIP provider or PBX. */
   sipUri: string;
   /** Username for SIP digest authentication. */
@@ -988,7 +988,7 @@ export interface CreateKitMeetingParticipantResponseData {
   /** Time from which the token is valid, in UTC. Returned when adding a participant. */
   notBefore?: string | null | undefined;
   /** The participant's auth token that can be used for joining a meeting from the client side. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateKitMeetingParticipantResponse {
   /** Represents a participant. */
@@ -1568,7 +1568,7 @@ export interface CloudflareJwtToken {
   /** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change. */
   operations: CloudflareJwtTokenOperations;
   /** The signed JWT. Present ONLY in create / auto-create responses (shown once); never returned by list, never stored. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Always present ([] when empty). */
 export type CloudflareJwtIssuerCloudflareTokens = Array<CloudflareJwtToken>;
@@ -2727,7 +2727,7 @@ export interface RealtimekitLivestream {
   /** Status of the livestream. */
   status: RealtimekitLivestreamStatus;
   /** Unique key for accessing each livestream. Empty if the livestream is disabled. */
-  streamKey: string | Redacted.Redacted<string>;
+  streamKey: Redacted.Redacted<string>;
   /** Timestamp the livestream was last updated at, in ISO format. */
   updatedAt: string;
 }
@@ -4294,7 +4294,7 @@ export interface RefreshKitMeetingParticipantTokenResponseData {
   /** Time from which the token is valid, in UTC. */
   notBefore: string;
   /** Regenerated participant's authentication token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RefreshKitMeetingParticipantTokenResponse {
   /** Data returned by the operation */
@@ -4868,7 +4868,7 @@ export interface RevokeKitMeetingParticipantTokenRequest {
 /** Data returned by the operation */
 export interface RevokeKitMeetingParticipantTokenResponseData {
   /** The revoked participant authentication token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeKitMeetingParticipantTokenResponse {
   /** Data returned by the operation */
@@ -4913,7 +4913,7 @@ export interface StartKitLivestreamResponseData {
   /** Status of the livestream. */
   status: StartKitLivestreamResponseDataStatus;
   /** Unique key for accessing each livestream. Empty if the livestream is disabled. */
-  streamKey: string | Redacted.Redacted<string>;
+  streamKey: Redacted.Redacted<string>;
 }
 export interface StartKitLivestreamResponse {
   data: StartKitLivestreamResponseData;

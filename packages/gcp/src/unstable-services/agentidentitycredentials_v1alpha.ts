@@ -151,7 +151,7 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsR
   /** Optional. The time when the token was acquired. */
   acquireTime?: string | undefined;
   /** The user-consented workforce access token resulting from the exchange. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Optional. The expiration time of the exchanged access token. */
   expireTime?: string | undefined;
   /** The scopes actually associated with the retrieved token. */
@@ -208,7 +208,7 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_UriConsentRequired {
 /** Message indicating successful retrieval of credentials. */
 export interface GoogleCloudAgentidentitycredentialsV1alpha_Success {
   /** The retrieved access token or credential for the end user. On an MCP tool call, for an invalid token the OAuth spec states that this should return `401` or `403`, but MCP servers may implement this differently. If you get any flavor of `PERMISSION_DENIED`, retry your original request to `RetrieveCredentials` with force_refresh_token set to the expired/invalid token string, which will fetch a new token or initiate a new consent flow. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The scopes actually associated with the retrieved token. End users may have rejected some requested scopes, or the third-party authorization servers can return a different set of scopes than what was asked for. Callers should verify that all required scopes for their intended use are included in this list. */
   scopes?: StringList | undefined;
   /** The HTTP header name where the token should be placed. */

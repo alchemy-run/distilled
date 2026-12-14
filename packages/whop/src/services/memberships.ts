@@ -296,7 +296,7 @@ export interface Membership {
   /** The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one. */
   latest_variant_change: LatestMembershipVariantChange | null;
   /** The software license key for this membership. Only present when the product includes a software licensing experience. */
-  license_key: string | Redacted.Redacted<string> | null;
+  license_key: Redacted.Redacted<string> | null;
   /** URL where the buyer can sign in to manage billing. `null` without a member record or unless the caller is the buyer or has `member:manage` on the account. */
   manage_url: string | null;
   /** The caller's member row on the account. Present only when the membership belongs to the caller; `null` on seller-side reads. */

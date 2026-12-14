@@ -231,7 +231,7 @@ export interface DescribeApplicationResponse {
   CreatedDate?: string | null | undefined;
   ApplicationId?: string | null | undefined;
   TokenExpired?: number | null | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  ClientSecret?: Redacted.Redacted<string> | null | undefined;
   PublicKey?: string | null | undefined;
   AuthorizeUrl?: string | null | undefined;
   IconUrl?: string | null | undefined;

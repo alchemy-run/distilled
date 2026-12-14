@@ -62,6 +62,7 @@ import {
 } from "./telemetry.ts";
 
 const PAGINATED_TRAIT = "smithy.api#paginated";
+const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /**
  * Error categories, derived from the STANDARD Smithy error traits.
@@ -427,6 +428,11 @@ export interface EmittedMember {
   readonly traits: Record<string, any>;
   /** A binary upload's body: see {@link rawUploadBody}. */
   readonly rawUpload?: boolean;
+  /**
+   * The member's shape is reachable from a request. `false` only for shapes
+   * that responses and errors alone reach.
+   */
+  readonly requestSide?: boolean;
 }
 
 /**
@@ -1080,6 +1086,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             )) ||
           (DEFAULT_TRAIT in traits && ownerId !== undefined && !requestReachable.has(ownerId)),
         binding,
+        requestSide: ownerId === undefined || requestReachable.has(ownerId),
         rawUpload:
           binding === "rawBody" &&
           base.target === "smithy.api#Blob" &&
@@ -1194,9 +1201,24 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     tsRefFn: (target: string) => string,
   ): string | undefined =>
     (binaryBody(info) ? "BinaryStream" : rawUploadBody(info) ? "RawBody" : undefined) ??
+    responseSecretTsType(info, tsRefFn) ??
     spec.memberTsType?.(info, tsRefFn) ??
     (spec.extraBindings ?? []).find((b) => b.binding === info.binding && b.tsType !== undefined)
       ?.tsType;
+
+  /**
+   * A secret only a response carries is always `Redacted`: the protocol wraps
+   * it while decoding (core `sensitive.ts`), so it never arrives as a plain
+   * string. A request may still pass a plain string; the SDK's own
+   * `memberTsType` types those.
+   */
+  const responseSecretTsType = (
+    info: EmittedMember,
+    tsRefFn: (target: string) => string,
+  ): string | undefined =>
+    SENSITIVE_TRAIT in info.traits && info.requestSide === false
+      ? `Redacted.Redacted<${tsRefFn(info.target)}>${info.nullable ? " | null" : ""}`
+      : undefined;
 
   const memberExpr = (info: EmittedMember, selfIdx: number): string => {
     const binary = binaryBody(info);
@@ -1561,6 +1583,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         nullable: spec.nullableTrait !== undefined && spec.nullableTrait in traits,
         doc: undefined,
         traits,
+        requestSide: requestReachable.has(id),
       };
       const elemType =
         memberTsTypeOf(member, tsRef) ??
@@ -2228,9 +2251,23 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   };
   const code = withImport(header + telemetryConst + out.join("\n") + "\n");
   return {
-    code: spec.postProcess?.(code) ?? code,
+    code: withRedactedImport(spec.postProcess?.(code) ?? code),
     operations: selected.length,
   };
+};
+
+/**
+ * A module that names `Redacted` (a response secret, see
+ * `responseSecretTsType`) imports it, whether or not the SDK's own
+ * `postProcess` adds the import.
+ */
+const withRedactedImport = (code: string): string => {
+  if (!code.includes("Redacted.Redacted<") || /from "effect\/Redacted";/.test(code)) return code;
+  const last = [...code.matchAll(/^import [^;]*;\n/gm)].pop();
+  const line = `import type * as Redacted from "effect/Redacted";\n`;
+  if (last === undefined) return line + code;
+  const at = last.index! + last[0].length;
+  return code.slice(0, at) + line + code.slice(at);
 };
 
 // Re-exported so provider specs can be written against the same helpers the

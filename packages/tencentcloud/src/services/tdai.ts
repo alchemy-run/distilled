@@ -466,7 +466,7 @@ export interface DescribeServiceAccessKeyRequest {
   region?: string | undefined;
 }
 export interface DescribeServiceAccessKeyResponse {
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DestroyMemoryPlusSpaceRequest {

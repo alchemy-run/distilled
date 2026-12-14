@@ -447,7 +447,7 @@ export interface CreateAppDeployTokenRequest {
   expiry?: string | undefined;
 }
 export interface CreateAppDeployTokenResponse {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Type of IP address to allocate. "egress_pair" allocates both v4 and v6 egress IP addresses (recommended when using egress IPs). */
 export type IPAssignmentType =
@@ -1428,7 +1428,7 @@ export interface SetAppSecretResponse {
   name?: string | undefined;
   /** When the secret's value last changed. Only returned when reading secrets. */
   updated_at?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The app's secrets version after this change. Pass it as `min_secrets_version` when creating or updating Machines so that they are guaranteed to see the change. */
   version?: number | undefined;
 }
@@ -1547,7 +1547,7 @@ export interface DecryptSecretKeyRequest {
 }
 export interface DecryptSecretkeyResponse {
   /** Decrypted data, base64-encoded. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteAppRequest {
   /** Fly App Name */
@@ -2039,7 +2039,7 @@ export interface AppSecret {
   name?: string | undefined;
   /** When the secret's value last changed. Only returned when reading secrets. */
   updated_at?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface GetSecretKeyRequest {
   /** Fly App Name */
@@ -2735,7 +2735,7 @@ export interface PostgresUsersCredentialsRequest {
 }
 export interface PostgresUserCredentials {
   /** User password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** User name. */
   username?: string | undefined;
 }

@@ -373,7 +373,7 @@ export interface CertificateExtra {
   ServiceOriginCertificateId?: string | undefined;
 }
 export interface DvAuths {
-  DvAuthKey?: string | Redacted.Redacted<string> | undefined;
+  DvAuthKey?: Redacted.Redacted<string> | undefined;
   DvAuthValue?: string | undefined;
   DvAuthDomain?: string | undefined;
   DvAuthPath?: string | undefined;
@@ -382,7 +382,7 @@ export interface DvAuths {
 }
 export type DvAuthsList = Array<DvAuths>;
 export interface DvAuthDetail {
-  DvAuthKey?: string | Redacted.Redacted<string> | null | undefined;
+  DvAuthKey?: Redacted.Redacted<string> | null | undefined;
   DvAuthValue?: string | null | undefined;
   DvAuthDomain?: string | null | undefined;
   DvAuthPath?: string | null | undefined;
@@ -394,7 +394,7 @@ export interface SubmittedData {
   CsrContent?: string | null | undefined;
   CertificateDomain?: string | null | undefined;
   DomainList?: StringList | null | undefined;
-  KeyPassword?: string | Redacted.Redacted<string> | null | undefined;
+  KeyPassword?: Redacted.Redacted<string> | null | undefined;
   OrganizationName?: string | null | undefined;
   OrganizationDivision?: string | null | undefined;
   OrganizationAddress?: string | null | undefined;
@@ -864,7 +864,7 @@ export interface DescribeCertificateDetailResponse {
   InsertTime?: string | undefined;
   OrderId?: string | null | undefined;
   CertificateExtra?: CertificateExtra | undefined;
-  CertificatePrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  CertificatePrivateKey?: Redacted.Redacted<string> | null | undefined;
   CertificatePublicKey?: string | null | undefined;
   DvAuthDetail?: DvAuthDetail | null | undefined;
   VulnerabilityReport?: string | null | undefined;
@@ -882,7 +882,7 @@ export interface DescribeCertificateDetailResponse {
   Tags?: TagsList | undefined;
   RootCert?: RootCertificates | undefined;
   EncryptCert?: string | null | undefined;
-  EncryptPrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  EncryptPrivateKey?: Redacted.Redacted<string> | null | undefined;
   CertFingerprint?: string | null | undefined;
   EncryptCertFingerprint?: string | null | undefined;
   EncryptAlgorithm?: string | undefined;
@@ -1084,10 +1084,10 @@ export interface DescribeCSRResponse {
   KeyParameter?: string | undefined;
   Remarks?: string | undefined;
   Status?: number | undefined;
-  KeyPassword?: string | Redacted.Redacted<string> | null | undefined;
+  KeyPassword?: Redacted.Redacted<string> | null | undefined;
   CreateTime?: string | undefined;
   CSR?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   SubjectAltName?: StringList | undefined;
   RequestId?: string | undefined;
 }
@@ -1794,7 +1794,7 @@ export interface RevokeCertificateRequest {
 }
 export interface RevokeDomainValidateAuths {
   DomainValidateAuthPath?: string | undefined;
-  DomainValidateAuthKey?: string | Redacted.Redacted<string> | undefined;
+  DomainValidateAuthKey?: Redacted.Redacted<string> | undefined;
   DomainValidateAuthValue?: string | undefined;
   DomainValidateAuthDomain?: string | undefined;
 }

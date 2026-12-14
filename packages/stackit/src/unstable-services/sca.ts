@@ -519,7 +519,7 @@ export interface EnvironmentRegistry {
   /** Creation timestamp of this registry entry. */
   createdAt?: string | undefined;
   /** Registry password. Omit or set to null to keep the existing value unchanged. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Registry region. */
   region?: string | undefined;
   /** Registry server. */
@@ -586,7 +586,7 @@ export interface EnvironmentSecret {
   /** Last update timestamp of this registry entry. */
   updatedAt?: string | undefined;
   /** Secret value. Omit or set to null to keep the existing value unchanged. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** The collection of configured secrets. */
 export type EnvironmentSecretsVaultSecretsList = Array<EnvironmentSecret>;

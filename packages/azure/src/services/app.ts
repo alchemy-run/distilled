@@ -106,7 +106,7 @@ export interface AgentConnectorProperties {
   /** Endpoint of the connector */
   endpoint?: string | undefined;
   /** Data source connection string or endpoint supplied when creating or updating a connector. */
-  dataSource?: string | Redacted.Redacted<string> | undefined;
+  dataSource?: Redacted.Redacted<string> | undefined;
   /** Identity used to access the data source */
   identity?: string | undefined;
   /** Provisioning state of the connector */
@@ -464,13 +464,13 @@ export interface CertificateProperties {
   /** Properties for a certificate stored in a Key Vault. */
   certificateKeyVaultProperties?: CertificateKeyVaultProperties | undefined;
   /** Certificate password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Subject name of the certificate. */
   subjectName?: string | undefined;
   /** Subject alternative names the certificate applies to. */
   subjectAlternativeNames?: CertificatePropertiesSubjectAlternativeNamesList | undefined;
   /** PFX or PEM blob */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Certificate issuer. */
   issuer?: string | undefined;
   /** Certificate issue Date. */
@@ -693,9 +693,9 @@ export interface CustomDomainConfiguration {
   /** Certificate stored in Azure Key Vault. */
   certificateKeyVaultProperties?: CertificateKeyVaultProperties | undefined;
   /** PFX or PEM blob */
-  certificateValue?: string | Redacted.Redacted<string> | undefined;
+  certificateValue?: Redacted.Redacted<string> | undefined;
   /** Certificate password */
-  certificatePassword?: string | Redacted.Redacted<string> | undefined;
+  certificatePassword?: Redacted.Redacted<string> | undefined;
   /** Certificate expiration date. */
   expirationDate?: string | undefined;
   /** Certificate thumbprint. */
@@ -714,7 +714,7 @@ export interface ConnectedEnvironmentProperties {
   /** Static IP of the connectedEnvironment */
   staticIp?: string | undefined;
   /** Application Insights connection string used by Dapr to export Service to Service communication telemetry */
-  daprAIConnectionString?: string | Redacted.Redacted<string> | undefined;
+  daprAIConnectionString?: Redacted.Redacted<string> | undefined;
   /** Custom domain configuration for the environment */
   customDomainConfiguration?: CustomDomainConfiguration | undefined;
 }
@@ -3421,7 +3421,7 @@ export type GetContainerAppAuthTokenResponseTagsMap = { [key: string]: string | 
 /** Container App auth token resource specific properties */
 export interface ContainerAppAuthTokenProperties {
   /** Auth token value. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Token expiration date. */
   expires?: string | undefined;
 }
@@ -4666,7 +4666,7 @@ export interface ManagedCertificateProperties {
   /** Selected type of domain control validation for managed certificates. */
   domainControlValidation?: ManagedCertificateDomainControlValidation | undefined;
   /** A TXT token used for DNS TXT domain control validation when issuing this type of managed certificates. */
-  validationToken?: string | Redacted.Redacted<string> | undefined;
+  validationToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetManagedCertificateResponse {
   /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
@@ -4893,9 +4893,9 @@ export interface ManagedEnvironmentProperties {
   /** Provisioning state of the Environment. */
   provisioningState?: EnvironmentProvisioningState | undefined;
   /** Azure Monitor instrumentation key used by Dapr to export Service to Service communication telemetry */
-  daprAIInstrumentationKey?: string | Redacted.Redacted<string> | undefined;
+  daprAIInstrumentationKey?: Redacted.Redacted<string> | undefined;
   /** Application Insights connection string used by Dapr to export Service to Service communication telemetry */
-  daprAIConnectionString?: string | Redacted.Redacted<string> | undefined;
+  daprAIConnectionString?: Redacted.Redacted<string> | undefined;
   /** Vnet configuration for the environment */
   vnetConfiguration?: VnetConfiguration | undefined;
   /** Any errors that occurred during deployment or deployment validation */
@@ -5635,7 +5635,7 @@ export interface AgentConnectorPropertiesWithSecrets {
   /** Additional properties for the data connector which can be used to store custom key-value pairs */
   extendedProperties?: AgentConnectorPropertiesWithSecretsExtendedPropertiesMap | undefined;
   /** Data source connection string or endpoint. */
-  dataSource?: string | Redacted.Redacted<string> | undefined;
+  dataSource?: Redacted.Redacted<string> | undefined;
   /** The type of the data connector. */
   dataConnectorType?: string | undefined;
 }
@@ -5855,9 +5855,14 @@ export interface ListConnectedEnvironmentsDaprComponentSecretsRequest {
   componentName: string;
 }
 /** Dapr component Secret for ListSecrets Action */
-export type DaprSecret = SessionPoolSecret;
+export interface DaprSecret {
+  /** Secret Name. */
+  name?: string | undefined;
+  /** Secret Value. */
+  value?: Redacted.Redacted<string> | undefined;
+}
 /** Collection of secrets used by a Dapr component */
-export type DaprSecretsCollectionValueList = Array<SessionPoolSecret>;
+export type DaprSecretsCollectionValueList = Array<DaprSecret>;
 /** Dapr component Secrets Collection for ListSecrets Action. */
 export interface DaprSecretsCollection {
   /** Collection of secrets used by a Dapr component */
@@ -6175,9 +6180,18 @@ export interface ListContainerAppSecretsRequest {
   containerAppName: string;
 }
 /** Container App Secret. */
-export type ContainerAppSecret = Secret;
+export interface ContainerAppSecret {
+  /** Secret Name. */
+  name?: string | undefined;
+  /** Secret Value. */
+  value?: Redacted.Redacted<string> | undefined;
+  /** Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity. */
+  identity?: string | undefined;
+  /** Azure Key Vault URL pointing to the secret referenced by the container app. */
+  keyVaultUrl?: string | undefined;
+}
 /** Collection of resources. */
-export type SecretsCollectionValueList = Array<Secret>;
+export type SecretsCollectionValueList = Array<ContainerAppSecret>;
 /** Container App Secrets Collection ARM resource. */
 export interface SecretsCollection {
   /** Collection of resources. */

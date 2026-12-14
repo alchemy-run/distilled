@@ -108,7 +108,7 @@ export interface HoglakeCredentialIssued {
   /** The OAuth client_id, hlc_... */
   client_id: string;
   /** The client secret -- returned only here, never again */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   name: string;
   scope: string;
   expires_at: string;
@@ -180,7 +180,7 @@ export interface DataWarehouseResetPasswordCreateRequest {
 }
 export interface ResetPasswordResponse {
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface DeleteDataWarehouseOrgDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

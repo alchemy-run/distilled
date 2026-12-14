@@ -263,7 +263,7 @@ export interface TelephonyConferenceRoom {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -1155,7 +1155,7 @@ export interface CreateTelephonyLineSoftphoneTokenRequest {
 /** Softphone provisioning token */
 export interface TelephonySoftphoneToken {
   /** Provisioning token used to register device */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Tones type */
 export type TelephonyTonesTypeEnum = "callWaiting" | "endCall" | "onHold" | "ringback";
@@ -2956,7 +2956,7 @@ export interface TelephonyConferenceProperties {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -3095,7 +3095,7 @@ export interface GetTelephonyEasyHuntingHuntingAgentEventTokenRequest {
 }
 /** Token associated to the service for live event */
 export interface TelephonyEventToken {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetTelephonyEasyHuntingHuntingAgentLiveStatusRequest {
   /** The name of your billingAccount */
@@ -3732,7 +3732,7 @@ export interface TelephonyLineOptions {
   /** Disallow outgoing calls */
   lockOutCall?: boolean | undefined;
   /** Disallow outgoing calls password */
-  lockOutCallPassword?: string | Redacted.Redacted<string> | null | undefined;
+  lockOutCallPassword?: Redacted.Redacted<string> | null | undefined;
   /** The outbound proxy to configure in your SIP client. */
   proxy?: string | undefined;
   /** Enable or disable record of outgoing calls */
@@ -3816,7 +3816,7 @@ export interface TelephonyPhone {
   /** Phone protocol */
   protocol?: TelephonyProtocolEnum | undefined;
   /** The phone user password */
-  userPassword?: string | Redacted.Redacted<string> | null | undefined;
+  userPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface GetTelephonyLinePhoneAdminCredentialsRequest {
   /** The name of your billingAccount */
@@ -3828,7 +3828,7 @@ export interface TelephonyPhoneCredentials {
   /** Username to access the web interface of the phone */
   login?: string | null | undefined;
   /** Password to access the web interface of the phone */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetTelephonyLinePhoneFunctionKeyRequest {
   /** The name of your billingAccount */

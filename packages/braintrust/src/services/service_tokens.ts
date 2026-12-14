@@ -97,7 +97,7 @@ export interface CreateServiceTokenOutput {
   /** Date and time at which the service token expires. If null, the token never expires. */
   expires_at?: string | null | undefined;
   /** The raw service token. It will only be exposed this one time */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface DeleteServiceTokenRequest {
   /** Unique identifier for the service token. */

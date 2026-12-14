@@ -1113,7 +1113,7 @@ export interface BetaNewOrganizationWebhookEndpoint {
   /** A short label for the endpoint. An empty string when none was given. */
   name: string;
   /** The secret Anthropic signs deliveries to the endpoint with (prefix `whsec_`). No other response returns it, so store it now. To replace it, regenerate the signing secret. */
-  signing_secret: string | Redacted.Redacted<string>;
+  signing_secret: Redacted.Redacted<string>;
   /** Whether deliveries are sent to the endpoint. */
   state: BetaOrganizationWebhookEndpointState;
   /** When the endpoint was last changed, in RFC 3339 format. */
@@ -6544,7 +6544,7 @@ export interface RegenerateOrganizationWebhookEndpointSigningSecretRequest {
 /** An organization webhook endpoint's new signing secret. */
 export interface BetaOrganizationWebhookEndpointSigningSecret {
   /** The new signing secret. Deliveries are signed with it from now on, and no other response returns it. */
-  signing_secret: string | Redacted.Redacted<string>;
+  signing_secret: Redacted.Redacted<string>;
 }
 /** Optional header to specify the beta version(s) you want to use. */
 export type RemoveFederationRuleWorkspaceRequestAnthropicBetaList = Array<AnthropicBeta>;

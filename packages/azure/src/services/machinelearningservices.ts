@@ -726,7 +726,7 @@ export interface SASCredentialDto {
   /** [Required] Credential type used to authentication with storage. */
   credentialType: SASCredentialDtoCredentialType;
   /** Full SAS Uri, including the storage, container/blob path and SAS token */
-  sasUri?: string | Redacted.Redacted<string> | null | undefined;
+  sasUri?: Redacted.Redacted<string> | null | undefined;
 }
 export interface BlobReferenceForConsumptionDto {
   /** Blob URI path for client to upload data. Example: https://blob.windows.core.net/Container/Path */
@@ -8440,7 +8440,7 @@ export interface GetOnlineEndpointTokenRequest {
 /** Service Token */
 export interface EndpointAuthToken {
   /** Access token for endpoint authentication. */
-  accessToken?: string | Redacted.Redacted<string> | null | undefined;
+  accessToken?: Redacted.Redacted<string> | null | undefined;
   /** Access token expiry time (UTC). */
   expiryTimeUtc?: number | undefined;
   /** Refresh access token after time (UTC). */
@@ -8829,7 +8829,7 @@ export interface DockerCredential {
   /** [Required] Credential type used to authentication with storage. */
   credentialType: DockerCredentialCredentialType;
   /** DockerCredential user password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** DockerCredential user name */
   userName?: string | null | undefined;
 }
@@ -10652,7 +10652,7 @@ export interface DatabricksComputeSecrets {
   /** The type of compute */
   computeType: DatabricksComputeSecretsComputeType;
   /** access token for databricks account. */
-  databricksAccessToken?: string | Redacted.Redacted<string> | undefined;
+  databricksAccessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The type of compute */
 export type VirtualMachineSecretsComputeType = "VirtualMachine";
@@ -12336,8 +12336,8 @@ export interface ListWorkspaceKeysRequest {
   workspaceName: string;
 }
 export interface Password {
-  name?: string | Redacted.Redacted<string> | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  name?: Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type RegistryListCredentialsResultPasswordsList = Array<Password>;
 export interface RegistryListCredentialsResult {
@@ -12349,19 +12349,19 @@ export interface RegistryListCredentialsResult {
 }
 export interface ListNotebookKeysResult {
   /** The primary access key of the Notebook */
-  primaryAccessKey?: string | Redacted.Redacted<string> | undefined;
+  primaryAccessKey?: Redacted.Redacted<string> | undefined;
   /** The secondary access key of the Notebook */
-  secondaryAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListWorkspaceKeysResult {
   /** The access key of the workspace app insights */
-  appInsightsInstrumentationKey?: string | Redacted.Redacted<string> | undefined;
+  appInsightsInstrumentationKey?: Redacted.Redacted<string> | undefined;
   containerRegistryCredentials?: RegistryListCredentialsResult | undefined;
   notebookAccessKeys?: ListNotebookKeysResult | undefined;
   /** The arm Id key of the workspace storage */
   userStorageArmId?: string | undefined;
   /** The access key of the workspace storage */
-  userStorageKey?: string | Redacted.Redacted<string> | undefined;
+  userStorageKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListWorkspaceNotebookAccessTokenRequest {
   /** The ID of the target subscription. */
@@ -12372,12 +12372,12 @@ export interface ListWorkspaceNotebookAccessTokenRequest {
   workspaceName: string;
 }
 export interface NotebookAccessTokenResult {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   expiresIn?: number | undefined;
   hostName?: string | undefined;
   notebookResourceId?: string | undefined;
   publicDns?: string | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   tokenType?: string | undefined;
 }
@@ -12428,7 +12428,7 @@ export interface ListWorkspaceStorageAccountKeysRequest {
 }
 export interface ListStorageAccountKeysResult {
   /** The access key of the storage */
-  userStorageKey?: string | Redacted.Redacted<string> | undefined;
+  userStorageKey?: Redacted.Redacted<string> | undefined;
 }
 /** Type of a managed network Outbound Rule of a machine learning workspace. */
 export type FqdnOutboundRuleInputType = "FQDN";
@@ -13133,9 +13133,9 @@ export interface RegenerateServerlessEndpointKeysRequest {
 /** Keys for endpoint authentication. */
 export interface RegenerateServerlessEndpointKeysResponse {
   /** The primary key. */
-  primaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  primaryKey?: Redacted.Redacted<string> | null | undefined;
   /** The secondary key. */
-  secondaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  secondaryKey?: Redacted.Redacted<string> | null | undefined;
   /** The Location header contains the URL where the status of the long running operation can be checked. */
   location?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */

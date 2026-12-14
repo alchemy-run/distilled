@@ -176,7 +176,7 @@ export interface AsymmetricDecryptResponse {
   /** The ProtectionLevel of the CryptoKeyVersion used in decryption. */
   protectionLevel?: AsymmetricDecryptResponseProtectionLevelEnum | undefined;
   /** The decrypted data originally encrypted with the matching public key. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** Integrity verification field. A flag indicating whether AsymmetricDecryptRequest.ciphertext_crc32c was received by KeyManagementService and used for the integrity verification of the ciphertext. A false value of this field indicates either that AsymmetricDecryptRequest.ciphertext_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set AsymmetricDecryptRequest.ciphertext_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedCiphertextCrc32c?: boolean | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned AsymmetricDecryptResponse.plaintext. An integrity check of AsymmetricDecryptResponse.plaintext can be performed by computing the CRC32C checksum of AsymmetricDecryptResponse.plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
@@ -894,7 +894,7 @@ export interface DecapsulateResponse {
   /** Integrity verification field. A flag indicating whether DecapsulateRequest.ciphertext_crc32c was received by KeyManagementService and used for the integrity verification of the ciphertext. A false value of this field indicates either that DecapsulateRequest.ciphertext_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set DecapsulateRequest.ciphertext_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedCiphertextCrc32c?: boolean | undefined;
   /** The decapsulated shared_secret originally encapsulated with the matching public key. */
-  sharedSecret?: string | Redacted.Redacted<string> | undefined;
+  sharedSecret?: Redacted.Redacted<string> | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned DecapsulateResponse.shared_secret. An integrity check of DecapsulateResponse.shared_secret can be performed by computing the CRC32C checksum of DecapsulateResponse.shared_secret and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
   sharedSecretCrc32c?: string | undefined;
 }
@@ -925,7 +925,7 @@ export type DecryptResponseProtectionLevelEnum =
 /** Response message for KeyManagementService.Decrypt. */
 export interface DecryptResponse {
   /** The decrypted data originally supplied in EncryptRequest.plaintext. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** The ProtectionLevel of the CryptoKeyVersion used in decryption. */
   protectionLevel?: DecryptResponseProtectionLevelEnum | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned DecryptResponse.plaintext. An integrity check of DecryptResponse.plaintext can be performed by computing the CRC32C checksum of DecryptResponse.plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
@@ -2027,7 +2027,7 @@ export interface RawDecryptResponse {
   /** The ProtectionLevel of the CryptoKeyVersion used in decryption. */
   protectionLevel?: RawDecryptResponseProtectionLevelEnum | undefined;
   /** The decrypted data. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned RawDecryptResponse.plaintext. An integrity check of plaintext can be performed by computing the CRC32C checksum of plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
   plaintextCrc32c?: string | undefined;
   /** Integrity verification field. A flag indicating whether RawDecryptRequest.ciphertext_crc32c was received by KeyManagementService and used for the integrity verification of the ciphertext. A false value of this field indicates either that RawDecryptRequest.ciphertext_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set RawDecryptRequest.ciphertext_crc32c but this field is still false, discard the response and perform a limited number of retries. */

@@ -1052,7 +1052,7 @@ export interface GetLegacySecretKeyProjectsKeysRequest {
 /** Secret key is used only in legacy reCAPTCHA. It must be used in a 3rd party integration with legacy reCAPTCHA. */
 export interface GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse {
   /** The secret key (also known as shared secret) authorizes communication between your application backend and the reCAPTCHA Enterprise server to create an assessment. The secret key needs to be kept safe for security purposes. */
-  legacySecretKey?: string | Redacted.Redacted<string> | undefined;
+  legacySecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface GetMetricsProjectsKeysRequest {
   /** Selector specifying which fields to include in a partial response. */

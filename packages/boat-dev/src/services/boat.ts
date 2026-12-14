@@ -1711,7 +1711,7 @@ export interface CreateScopedApiKeyResponse {
   type: string;
   apiKey: ApiKey;
   /** Raw secret returned once. Store it before closing the response. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   apiKeys: CreateScopedApiKeyResponseApiKeysList;
 }
 export interface CreateSnapshotShareRequest {
@@ -1794,7 +1794,7 @@ export interface CreateWebhookResponse {
   type: string;
   webhook: Webhook;
   /** Signing secret returned only when created or rotated. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface CustomerKeyChallengeRequest {
   /** age X25519 public key (age1...) */
@@ -1803,7 +1803,7 @@ export interface CustomerKeyChallengeRequest {
 export interface CustomerKeyChallengeResponse {
   /** base64 age file */
   challenge: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expiresAt: string;
 }
 /** One AI credential in a credential profile. The `*-api-key` ids are API keys you can set with `PUT /credential-profiles/{profile}/keys/{credential}`. The sign-ins (`*-subscription`) and Bedrock (`*-bedrock`) are connected on the dashboard Agents & Proxying page, with the profile picked at the top; you can remove them here. */
@@ -2406,7 +2406,7 @@ export interface AiUsageRow {
   /** UTC day. */
   day: string;
   /** The credential used: a `CredentialId`, or `custom:<NAME>` for a custom API. */
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
   /** The model the request names. Empty when boat finds none in it, for example in a quota check or a model list; the tokens of such a request count under the model the provider reports. */
   model: string;
   requests: number;
@@ -4169,7 +4169,7 @@ export interface RotateApiKeyResponse {
   type: string;
   apiKey: ApiKey;
   /** Raw secret returned once. Store it before closing the response. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   apiKeys: RotateApiKeyResponseApiKeysList;
 }
 export interface RotateWebhookSigningSecretRequest {
@@ -4181,7 +4181,7 @@ export interface RotateWebhookSigningSecretResponse {
   type: string;
   webhook: Webhook;
   /** Signing secret returned only when created or rotated. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface SaveSavedSnapshotRequest {
   /** The sandbox whose current state to freeze. */

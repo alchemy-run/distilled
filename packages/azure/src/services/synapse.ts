@@ -1399,7 +1399,7 @@ export interface WorkspaceProperties {
   /** Workspace default data lake storage account details */
   defaultDataLakeStorage?: DataLakeStorageAccountDetails | undefined;
   /** SQL administrator login password */
-  sqlAdministratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  sqlAdministratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Workspace managed resource group. The resource group name uniquely identifies the resource group within the user subscriptionId. The resource group name must be no longer than 90 characters long, and must be alphanumeric characters (Char.IsLetterOrDigit()) and '-', '_', '(', ')' and'.'. Note that the name cannot end with '.' */
   managedResourceGroupName?: string | undefined;
   /** Resource provisioning state */
@@ -1836,7 +1836,7 @@ export interface GetIntegrationRuntimeConnectionInfosRequest {
 /** Connection information for encrypting the on-premises data source credentials. */
 export interface IntegrationRuntimeConnectionInfo {
   /** The token generated in service. Callers use this token to authenticate to integration runtime. */
-  serviceToken?: string | Redacted.Redacted<string> | undefined;
+  serviceToken?: Redacted.Redacted<string> | undefined;
   /** The integration runtime SSL certificate thumbprint. Click-Once application uses it to do server validation. */
   identityCertThumbprint?: string | undefined;
   /** The on-premises integration runtime host URL. */
@@ -2925,7 +2925,7 @@ export interface SecurityAlertPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -3623,7 +3623,7 @@ export interface ServerSecurityAlertPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */

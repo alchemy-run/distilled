@@ -102,7 +102,7 @@ export interface GetOAuthClientSecretResponse {
   /** Description of the oauth client secret. */
   description: string;
   /** Masked value of the oauth client secret: `yccs__[a-f0-9]{10}\*{4}` */
-  maskedSecret: string | Redacted.Redacted<string>;
+  maskedSecret: Redacted.Redacted<string>;
   /** Creation timestamp. */
   createdAt?: string | undefined;
 }
@@ -123,7 +123,7 @@ export interface OAuthClientSecret {
   /** Description of the oauth client secret. */
   description: string;
   /** Masked value of the oauth client secret: `yccs__[a-f0-9]{10}\*{4}` */
-  maskedSecret: string | Redacted.Redacted<string>;
+  maskedSecret: Redacted.Redacted<string>;
   /** Creation timestamp. */
   createdAt?: string | undefined;
 }

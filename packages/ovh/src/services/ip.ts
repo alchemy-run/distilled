@@ -274,7 +274,7 @@ export interface IpIpMigrationToken {
   /** destination customer ID */
   customerId?: string | undefined;
   /** migration token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateIpMitigationRequest {
   ip: string;

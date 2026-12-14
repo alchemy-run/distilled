@@ -7010,7 +7010,7 @@ export interface GetAllCampaignReportsResponseReportsItemShareReport {
   /** The URL for the VIP report. */
   share_url?: string | null | undefined;
   /** If password protected, the password for the VIP report. */
-  share_password?: string | Redacted.Redacted<string> | null | undefined;
+  share_password?: Redacted.Redacted<string> | null | undefined;
 }
 /** E-Commerce stats for a campaign. */
 export interface GetAllCampaignReportsResponseReportsItemEcommerce {

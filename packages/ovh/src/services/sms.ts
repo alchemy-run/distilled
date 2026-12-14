@@ -1431,7 +1431,7 @@ export interface SmsUser {
   ipRestrictions?: SmsUserIpRestrictionsList | undefined;
   /** The sms user login */
   login?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   quotaInformations?: SmsQuota | undefined;
   /** URL called when a STOP is received after a receiver replied stop to a SMS */
   stopCallBack?: string | null | undefined;

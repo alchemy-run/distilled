@@ -206,7 +206,7 @@ export interface DestinationConnectLink {
   /** Full URL to share with the user. It opens the connection form for this integration kind in PostHog, so credentials never pass through the agent or the chat. */
   connect_url: string;
   /** Secret token in the link. Pass it to the connect link status endpoint to learn which integration the user saved. Only the user who asked for the link can read its status. */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
   /** When the link stops accepting a new connection. Ask for a new link after this time. */
   expires_at: string;
   /** Next steps for the agent to relay to the user. */

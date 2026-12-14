@@ -382,7 +382,7 @@ export interface IotHubDefinitionDescription {
   /** The selected user-assigned identity resource Id associated with IoT hub. This is required when authenticationType is UserAssigned. */
   selectedUserAssignedIdentityResourceId?: string | undefined;
   /** Connection string of the IoT hub. This is required when authenticationType is KeyBased. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** ARM region of the IoT hub. */
   location: string;
 }

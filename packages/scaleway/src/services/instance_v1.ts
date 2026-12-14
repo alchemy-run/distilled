@@ -367,7 +367,7 @@ export interface Server {
   /** UUID of the SSH RSA key that will be used to encrypt the initial admin password for OS requiring it. Mandatory for Windows OS. The public_key value of this key is used to encrypt the admin password. When set to an empty string, reset this value and admin_password_encrypted_value to an empty string so a new password may be generated. */
   admin_password_encryption_ssh_key_id?: string | null | undefined;
   /** A base64 encoded string containing the admin password encrypted with the public key pointed to by admin_password_encryption_ssh_key_id. This value is reset when admin_password_encryption_ssh_key_id is set to an empty string. */
-  admin_password_encrypted_value?: string | Redacted.Redacted<string> | null | undefined;
+  admin_password_encrypted_value?: Redacted.Redacted<string> | null | undefined;
   /** List of attached filesystems. */
   filesystems?: ServerFilesystemsList | undefined;
   /** True if the Instance type has reached end of service. */

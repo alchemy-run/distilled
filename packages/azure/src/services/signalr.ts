@@ -840,13 +840,13 @@ export interface ListSignalRKeysRequest {
 /** A class represents the access keys of the resource. */
 export interface SignalRKeys {
   /** The primary access key. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary access key. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Connection string constructed via the primaryKey */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Connection string constructed via the secondaryKey */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface ListSignalRPrivateEndpointConnectionsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1101,13 +1101,13 @@ export interface RegenerateSignalRKeyRequest {
 /** A class represents the access keys of the resource. */
 export interface RegenerateSignalRKeyResponse {
   /** The primary access key. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary access key. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Connection string constructed via the primaryKey */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Connection string constructed via the secondaryKey */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
   location?: string | undefined;
 }
 export interface RestartSignalRRequest {

@@ -543,13 +543,13 @@ export interface CreateRegionResponse {
   /** ID of the created region */
   id: string;
   /** Proxy API key for the region */
-  proxyApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  proxyApiKey?: Redacted.Redacted<string> | null | undefined;
   /** SSH Gateway API key for the region */
-  sshGatewayApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  sshGatewayApiKey?: Redacted.Redacted<string> | null | undefined;
   /** Snapshot Manager username for the region */
   snapshotManagerUsername?: string | null | undefined;
   /** Snapshot Manager password for the region */
-  snapshotManagerPassword?: string | Redacted.Redacted<string> | null | undefined;
+  snapshotManagerPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeclineOrganizationInvitationRequest {
   /** Invitation ID */
@@ -866,7 +866,7 @@ export interface RegenerateProxyApiKeyRequest {
 }
 export interface RegenerateApiKeyResponse {
   /** The newly generated API key */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface RegenerateSnapshotManagerCredentialsRequest {
   /** Region ID */
@@ -878,7 +878,7 @@ export interface SnapshotManagerCredentials {
   /** Snapshot Manager username for the region */
   username: string;
   /** Snapshot Manager password for the region */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface RegenerateSshGatewayApiKeyRequest {
   /** Region ID */

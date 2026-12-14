@@ -106,7 +106,7 @@ export interface CreateCredentialsRequest {
 }
 export interface Credentials {
   host: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   syslog_drain_url?: string | undefined;
   uri?: string | undefined;

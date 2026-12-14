@@ -143,7 +143,7 @@ export interface ConnectManagerResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The connected app's signing secret. Returned only to manager apps approved to read it, and only in their own org; absent for every other caller. */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateManifestRequest {
   /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/app-manifests/configuring-apps-with-app-manifests#fields). */
@@ -155,9 +155,9 @@ export interface CreateManifestRequest {
 }
 export interface CreateManifestResponseCredentials {
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
-  verification_token?: string | Redacted.Redacted<string> | undefined;
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateManifestResponse {
   /** Always `true` (a failed call raises a typed error instead). */
@@ -170,7 +170,7 @@ export interface CreateManifestResponse {
   /** The team domain where the app was created on */
   team_domain?: string | undefined;
   /** An app-level token (`xapp-`) with the `connections:write` and `authorizations:read` scopes. Returned only when `generate_app_token` is `true`. */
-  app_token?: string | Redacted.Redacted<string> | undefined;
+  app_token?: Redacted.Redacted<string> | undefined;
 }
 /** A map of attributes referenced in expression */
 export type DatastoreCountRequestExpressionAttributesMap = { [key: string]: unknown | undefined };
@@ -291,7 +291,7 @@ export interface GetAuthExternalRequest {
 export interface GetAuthExternalResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
-  external_token: string | Redacted.Redacted<string>;
+  external_token: Redacted.Redacted<string>;
   token_response_extras: unknown;
 }
 export interface GetDatastoreRequest {
@@ -337,17 +337,17 @@ export interface InstallManagedRequest {
 /** Set of corresponding tokens for the managed app. */
 export interface InstallManagedResponseApiAccessTokens {
   /** App level token with connections:write if socket mode is enabled. */
-  app_level_token?: string | Redacted.Redacted<string> | undefined;
+  app_level_token?: Redacted.Redacted<string> | undefined;
   /** Bot API access token if bot scopes are requested. */
-  bot_access_token?: string | Redacted.Redacted<string> | undefined;
+  bot_access_token?: Redacted.Redacted<string> | undefined;
   /** Bot refresh token if token rotation is enabled. */
-  bot_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  bot_refresh_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds when the bot token expires. */
   bot_token_expires_in?: number | undefined;
   /** User API access token for the calling user, if user scopes are requested. Never returned on a bot-token call. */
-  user_access_token?: string | Redacted.Redacted<string> | undefined;
+  user_access_token?: Redacted.Redacted<string> | undefined;
   /** User refresh token if token rotation is enabled. */
-  user_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  user_refresh_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds when the user token expires. */
   user_token_expires_in?: number | undefined;
 }
@@ -360,7 +360,7 @@ export interface InstallManagedResponse {
   api_access_tokens?: InstallManagedResponseApiAccessTokens | undefined;
   app_id: string;
   /** The managed app's signing secret. Returned only to manager apps approved to read it, and only in their own org; absent for every other caller. */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   team_id: string;
   /** The workspaces this call granted the app on, resolved from the `team_ids` argument or from a `team_id` naming a single workspace. Every workspace listed has a grant, because a refused grant returns `installation_failed` instead. Absent when the call named no workspace, including the org-wide install, whose grant covers every workspace in the org and is described by `team_id`. A workspace that already had a grant is still listed, and its existing grant is left untouched. */
   team_ids?: InstallManagedResponseTeamIdsList | undefined;

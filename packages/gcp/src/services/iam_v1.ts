@@ -916,7 +916,7 @@ export interface ServiceAccountKey {
   /** The resource name of the service account key in the following format `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}`. */
   name?: string | undefined;
   /** The private key data. Only provided in `CreateServiceAccountKey` responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. */
-  privateKeyData?: string | Redacted.Redacted<string> | undefined;
+  privateKeyData?: Redacted.Redacted<string> | undefined;
   /** The key origin. */
   keyOrigin?: ServiceAccountKeyKeyOriginEnum | undefined;
   /** The output format for the private key. Only provided in `CreateServiceAccountKey` responses, not in `GetServiceAccountKey` or `ListServiceAccountKey` responses. Google never exposes system-managed private keys, and never retains user-managed private keys. */

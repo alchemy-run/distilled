@@ -60,9 +60,9 @@ export interface CommitLoginResponse {
   /** A JWT authenticating the user. */
   jwt?: JWT | undefined;
   /** The plain text content of the JWT. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A token that can be used to renew the JWT. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMagicCodeLoginRequest {
   /** The UUID of the organization on which to login. */
@@ -166,7 +166,7 @@ export interface InitiateOAuth2LoginResponse {
   /** URL to redirect the user to. */
   url?: string | undefined;
   /** Security token to check when receiving a code from the identity provider. */
-  security_token?: string | Redacted.Redacted<string> | undefined;
+  security_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LoginInitiateSamlRequest {
   /** The UUID of the organization on which to login. */
@@ -192,9 +192,9 @@ export interface EncodedJWT {
   /** The renewed JWT. */
   jwt?: JWT | undefined;
   /** The encoded token of the renewed JWT. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The encoded renew token. This token is necessary to renew the JWT. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface SearchOrganizationRequest {
   /** Search for an organization using its ID. One of organization_id, organization_alias is required. */

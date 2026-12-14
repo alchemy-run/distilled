@@ -326,8 +326,8 @@ export interface CreateAccountRequest {
   plcOp?: unknown | undefined;
 }
 export interface CreateAccountResponse {
-  accessJwt: string | Redacted.Redacted<string>;
-  refreshJwt: string | Redacted.Redacted<string>;
+  accessJwt: Redacted.Redacted<string>;
+  refreshJwt: Redacted.Redacted<string>;
   handle: string;
   /** The DID of the new account. */
   did: string;
@@ -344,7 +344,7 @@ export interface CreateAppPasswordRequest {
 }
 export interface CreateAppPasswordAppPassword {
   name: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   createdAt: string;
   privileged?: boolean | undefined;
 }
@@ -385,8 +385,8 @@ export interface CreateSessionRequest {
   allowTakendown?: boolean | undefined;
 }
 export interface CreateSessionResponse {
-  accessJwt: string | Redacted.Redacted<string>;
-  refreshJwt: string | Redacted.Redacted<string>;
+  accessJwt: Redacted.Redacted<string>;
+  refreshJwt: Redacted.Redacted<string>;
   handle: string;
   did: string;
   didDoc?: unknown | undefined;
@@ -479,7 +479,7 @@ export interface GetServiceAuthRequest {
   atprotoProxy?: string | undefined;
 }
 export interface GetServiceAuthResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetSessionRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
@@ -514,8 +514,8 @@ export interface RefreshSessionRequest {
   atprotoProxy?: string | undefined;
 }
 export interface RefreshSessionResponse {
-  accessJwt: string | Redacted.Redacted<string>;
-  refreshJwt: string | Redacted.Redacted<string>;
+  accessJwt: Redacted.Redacted<string>;
+  refreshJwt: Redacted.Redacted<string>;
   handle: string;
   did: string;
   didDoc?: unknown | undefined;
@@ -567,7 +567,7 @@ export interface ReserveSigningKeyRequest {
 }
 export interface ReserveSigningKeyResponse {
   /** The public key for the reserved signing key, in did:key serialization. */
-  signingKey: string | Redacted.Redacted<string>;
+  signingKey: Redacted.Redacted<string>;
 }
 export interface ResetPasswordRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */

@@ -124,7 +124,7 @@ export interface AccessSharedSecretResponse {
   identityId?: string | null | undefined;
   allowExternalEmails?: boolean | null | undefined;
   orgName?: string | undefined;
-  secretValue?: string | Redacted.Redacted<string> | undefined;
+  secretValue?: Redacted.Redacted<string> | undefined;
 }
 /** The IDs of the users to grant the access bundle to. */
 export type AddAgentVaultAccessBundleMembersRequestUserIdsList = Array<string>;
@@ -1776,7 +1776,7 @@ export interface AdminBootstrapResponseOrganization {
   slug: string;
 }
 export interface AdminBootstrapResponseIdentityCredentials {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface AdminBootstrapResponseIdentity {
   id: string;
@@ -2671,7 +2671,7 @@ export interface BulkExportKmsKeyPrivateKeysResponseKeysItem {
   name: string;
   keyUsage: string;
   algorithm: string;
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   publicKey?: string | undefined;
 }
 export type BulkExportKmsKeyPrivateKeysResponseKeysList =
@@ -3796,7 +3796,7 @@ export interface CreateAgentVaultProxyResponseProxy {
 export interface CreateAgentVaultProxyResponse {
   proxy: CreateAgentVaultProxyResponseProxy;
   /** The token the proxy starts with, on as many machines as you need. Shown once, and works until it is rotated or the proxy's access is revoked. */
-  proxyToken: string | Redacted.Redacted<string>;
+  proxyToken: Redacted.Redacted<string>;
 }
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceRequestType = "http";
@@ -6090,7 +6090,7 @@ export interface CreateAgentVaultSessionResponseSession {
   /** The session's metadata, as key/value pairs. Empty when it has none. */
   metadata: CreateAgentVaultSessionResponseSessionMetadataMap;
   /** The session token. Returned once, at mint, and never again. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** When the session expires, or null when it never does. */
   expiresAt: string | null;
   createdAt: string;
@@ -6776,8 +6776,12 @@ export type CreateAuth0ClientSecretRotationResponseSecretRotationRotateAtUtc =
 export type CreateAuth0ClientSecretRotationResponseSecretRotationType = "auth0-client-secret";
 export type CreateAuth0ClientSecretRotationResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
-export type CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+export interface CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the client ID will be mapped to. */
+  clientId: string;
+  /** The name of the secret that the rotated client secret will be mapped to. */
+  clientSecret: Redacted.Redacted<string>;
+}
 export interface CreateAuth0ClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -6803,7 +6807,7 @@ export interface CreateAuth0ClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateAuth0ClientSecretRotationResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateAuth0ClientSecretRotationResponse {
   secretRotation: CreateAuth0ClientSecretRotationResponseSecretRotation;
@@ -7041,7 +7045,7 @@ export type CreateAwsAppConnectionResponseAppConnectionCase1Project =
 export type CreateAwsAppConnectionResponseAppConnectionCase1App = "aws";
 export type CreateAwsAppConnectionResponseAppConnectionCase1Method = "access-key";
 export interface CreateAwsAppConnectionResponseAppConnectionCase1Credentials {
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
 }
 export interface CreateAwsAppConnectionResponseAppConnectionCase1 {
   id: string;
@@ -7521,8 +7525,12 @@ export interface CreateAWSIAMUserSecretRotationResponseSecretRotationParameters 
   /** The AWS region the client is present in. */
   region?: CreateAWSIAMUserSecretRotationResponseSecretRotationParametersRegion | undefined;
 }
-export type CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+export interface CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the access key ID will be mapped to. */
+  accessKeyId: Redacted.Redacted<string>;
+  /** The name of the secret that the rotated secret access key will be mapped to. */
+  secretAccessKey: Redacted.Redacted<string>;
+}
 export interface CreateAWSIAMUserSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -7548,7 +7556,7 @@ export interface CreateAWSIAMUserSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateAWSIAMUserSecretRotationResponseSecretRotationType;
   parameters: CreateAWSIAMUserSecretRotationResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateAWSIAMUserSecretRotationResponse {
   secretRotation: CreateAWSIAMUserSecretRotationResponseSecretRotation;
@@ -7979,10 +7987,23 @@ export interface CreateAwsSecretsManagerPkiSyncResponseDestinationConfig {
   region: CreateAwsSecretsManagerPkiSyncResponseDestinationConfigRegion;
   keyId?: string | undefined;
 }
-export type CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type CreateAwsSecretsManagerPkiSyncResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+export interface CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings {
+  certificate?: string | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
+  certificateChain?: string | undefined;
+  caCertificate?: string | undefined;
+}
+export interface CreateAwsSecretsManagerPkiSyncResponseSyncOptions {
+  canImportCertificates?: boolean | undefined;
+  canRemoveCertificates?: boolean | undefined;
+  includeRootCa?: boolean | undefined;
+  preserveSecretOnRenewal?: boolean | undefined;
+  updateExistingCertificates?: boolean | undefined;
+  healthCheckCommand?: string | null | undefined;
+  postSyncCommand?: string | null | undefined;
+  certificateNameSchema: string;
+  fieldMappings?: CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings | undefined;
+}
 export type CreateAwsSecretsManagerPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -8009,7 +8030,7 @@ export interface CreateAwsSecretsManagerPkiSyncResponse {
   destination: CreateAwsSecretsManagerPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateAwsSecretsManagerPkiSyncResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -8924,7 +8945,7 @@ export type CreateAzureClientSecretRotationResponseSecretRotationType = "azure-c
 export type CreateAzureClientSecretRotationResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type CreateAzureClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface CreateAzureClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -8950,7 +8971,7 @@ export interface CreateAzureClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateAzureClientSecretRotationResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateAzureClientSecretRotationResponse {
   secretRotation: CreateAzureClientSecretRotationResponseSecretRotation;
@@ -11320,7 +11341,7 @@ export interface CreateCertificateResponseCertificate {
   certificate: string;
   issuingCaCertificate: string;
   certificateChain: string;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   serialNumber: string;
   certificateId: string;
 }
@@ -12653,8 +12674,18 @@ export interface CreateChefPkiSyncRequest {
 export type CreateChefPkiSyncResponseDestination = "chef";
 export type CreateChefPkiSyncResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type CreateChefPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type CreateChefPkiSyncResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export interface CreateChefPkiSyncResponseSyncOptions {
+  canRemoveCertificates?: boolean | undefined;
+  includeRootCa?: boolean | undefined;
+  preserveItemOnRenewal?: boolean | undefined;
+  healthCheckCommand?: string | null | undefined;
+  postSyncCommand?: string | null | undefined;
+  canImportCertificates?: boolean | undefined;
+  updateExistingCertificates?: boolean | undefined;
+  certificateNameSchema: string;
+  fieldMappings?: CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings | undefined;
+}
 export type CreateChefPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -12679,7 +12710,7 @@ export interface CreateChefPkiSyncResponse {
   destination: CreateChefPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -13164,8 +13195,12 @@ export type CreateClickHouseCredentialsRotationResponseSecretRotationType =
   "clickhouse-credentials";
 export type CreateClickHouseCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
-export type CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+export interface CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the active username will be mapped to. */
+  username: string;
+  /** The name of the secret that the generated password will be mapped to. */
+  password: Redacted.Redacted<string>;
+}
 export interface CreateClickHouseCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -13191,7 +13226,7 @@ export interface CreateClickHouseCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateClickHouseCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateClickHouseCredentialsRotationResponse {
   secretRotation: CreateClickHouseCredentialsRotationResponseSecretRotation;
@@ -13510,8 +13545,12 @@ export interface CreateCloudflareAPITokenRotationResponseSecretRotationParameter
     | CreateCloudflareAPITokenRotationResponseSecretRotationParametersDisallowedIpsList
     | undefined;
 }
-export type CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+export interface CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated Cloudflare API token ID will be mapped to. */
+  tokenId: string;
+  /** The name of the secret that the rotated Cloudflare API token value will be mapped to. */
+  apiToken: Redacted.Redacted<string>;
+}
 export interface CreateCloudflareAPITokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -13537,7 +13576,7 @@ export interface CreateCloudflareAPITokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateCloudflareAPITokenRotationResponseSecretRotationType;
   parameters: CreateCloudflareAPITokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateCloudflareAPITokenRotationResponse {
   secretRotation: CreateCloudflareAPITokenRotationResponseSecretRotation;
@@ -13999,8 +14038,12 @@ export interface CreateCloudflareR2AccessKeyRotationResponseSecretRotationParame
     | CreateCloudflareR2AccessKeyRotationResponseSecretRotationParametersDisallowedIpsList
     | undefined;
 }
-export type CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+export interface CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated R2 access key ID will be mapped to. */
+  accessKeyId: Redacted.Redacted<string>;
+  /** The name of the secret that the rotated R2 secret access key will be mapped to. */
+  secretAccessKey: Redacted.Redacted<string>;
+}
 export interface CreateCloudflareR2AccessKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -14026,7 +14069,7 @@ export interface CreateCloudflareR2AccessKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateCloudflareR2AccessKeyRotationResponseSecretRotationType;
   parameters: CreateCloudflareR2AccessKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateCloudflareR2AccessKeyRotationResponse {
   secretRotation: CreateCloudflareR2AccessKeyRotationResponseSecretRotation;
@@ -15048,8 +15091,12 @@ export type CreateDatabricksServicePrincipalSecretRotationResponseSecretRotation
   "databricks-service-principal-secret";
 export type CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-export type CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+export interface CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the client ID will be mapped to. */
+  clientId: string;
+  /** The name of the secret that the rotated OAuth client secret will be mapped to. */
+  clientSecret: Redacted.Redacted<string>;
+}
 export interface CreateDatabricksServicePrincipalSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -15075,7 +15122,7 @@ export interface CreateDatabricksServicePrincipalSecretRotationResponseSecretRot
   lastRotationMessage?: string | null | undefined;
   type: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateDatabricksServicePrincipalSecretRotationResponse {
   secretRotation: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotation;
@@ -15130,8 +15177,12 @@ export type CreateDatadogAPIKeyRotationResponseSecretRotationRotateAtUtc =
 export type CreateDatadogAPIKeyRotationResponseSecretRotationType = "datadog-api-key";
 export type CreateDatadogAPIKeyRotationResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
-export type CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+export interface CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated Datadog API key ID will be mapped to. */
+  apiKeyId: string;
+  /** The name of the secret that the rotated Datadog API key value will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateDatadogAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -15157,7 +15208,7 @@ export interface CreateDatadogAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateDatadogAPIKeyRotationResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateDatadogAPIKeyRotationResponse {
   secretRotation: CreateDatadogAPIKeyRotationResponseSecretRotation;
@@ -15816,8 +15867,10 @@ export interface CreateDBTServiceTokenRotationResponseSecretRotationParameters {
   /** The permission grants to apply to the service token. */
   permissionGrants: CreateDBTServiceTokenRotationResponseSecretRotationParametersPermissionGrantsList;
 }
-export type CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+export interface CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the service token will be mapped to. */
+  serviceToken: Redacted.Redacted<string>;
+}
 export interface CreateDBTServiceTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -15843,7 +15896,7 @@ export interface CreateDBTServiceTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateDBTServiceTokenRotationResponseSecretRotationType;
   parameters: CreateDBTServiceTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateDBTServiceTokenRotationResponse {
   secretRotation: CreateDBTServiceTokenRotationResponseSecretRotation;
@@ -16539,7 +16592,7 @@ export type CreateDnsMadeEasyAppConnectionResponseAppConnectionProject =
 export type CreateDnsMadeEasyAppConnectionResponseAppConnectionApp = "dns-made-easy";
 export type CreateDnsMadeEasyAppConnectionResponseAppConnectionMethod = "api-key-secret";
 export interface CreateDnsMadeEasyAppConnectionResponseAppConnectionCredentials {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface CreateDnsMadeEasyAppConnectionResponseAppConnection {
   id: string;
@@ -18501,8 +18554,10 @@ export type CreateFireworksSecretRotationResponseSecretRotationRotateAtUtc =
 export type CreateFireworksSecretRotationResponseSecretRotationType = "fireworks-api-key";
 export type CreateFireworksSecretRotationResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
-export type CreateFireworksSecretRotationResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+export interface CreateFireworksSecretRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated Fireworks API key will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateFireworksSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -18528,7 +18583,7 @@ export interface CreateFireworksSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateFireworksSecretRotationResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateFireworksSecretRotationResponse {
   secretRotation: CreateFireworksSecretRotationResponseSecretRotation;
@@ -19694,8 +19749,10 @@ export type CreateGCPServiceAccountKeyRotationResponseSecretRotationType =
   "gcp-service-account-key";
 export type CreateGCPServiceAccountKeyRotationResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
-export type CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+export interface CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated service account key (the JSON key file) will be mapped to. */
+  serviceAccountKey: Redacted.Redacted<string>;
+}
 export interface CreateGCPServiceAccountKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -19721,7 +19778,7 @@ export interface CreateGCPServiceAccountKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateGCPServiceAccountKeyRotationResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateGCPServiceAccountKeyRotationResponse {
   secretRotation: CreateGCPServiceAccountKeyRotationResponseSecretRotation;
@@ -20576,8 +20633,12 @@ export interface CreateGitLabGroupAccessTokenRotationResponseSecretRotationParam
     | CreateGitLabGroupAccessTokenRotationResponseSecretRotationParametersAccessLevel
     | undefined;
 }
-export type CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+export interface CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated group access token ID will be mapped to. */
+  tokenId: string;
+  /** The name of the secret that the rotated group access token value will be mapped to. */
+  token: Redacted.Redacted<string>;
+}
 export interface CreateGitLabGroupAccessTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -20603,7 +20664,7 @@ export interface CreateGitLabGroupAccessTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateGitLabGroupAccessTokenRotationResponseSecretRotationType;
   parameters: CreateGitLabGroupAccessTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateGitLabGroupAccessTokenRotationResponse {
   secretRotation: CreateGitLabGroupAccessTokenRotationResponseSecretRotation;
@@ -20883,8 +20944,12 @@ export interface CreateGitLabServiceAccountTokenRotationResponseSecretRotationPa
   /** The scopes to grant the generated GitLab token, for example 'api', 'read_api', or 'read_repository'. */
   scopes: CreateGitLabServiceAccountTokenRotationResponseSecretRotationParametersScopesList;
 }
-export type CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+export interface CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated GitLab token ID will be mapped to. */
+  tokenId: string;
+  /** The name of the secret that the rotated GitLab token value will be mapped to. */
+  token: Redacted.Redacted<string>;
+}
 export interface CreateGitLabServiceAccountTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -20910,7 +20975,7 @@ export interface CreateGitLabServiceAccountTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateGitLabServiceAccountTokenRotationResponseSecretRotationType;
   parameters: CreateGitLabServiceAccountTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateGitLabServiceAccountTokenRotationResponse {
   secretRotation: CreateGitLabServiceAccountTokenRotationResponseSecretRotation;
@@ -21875,8 +21940,12 @@ export interface CreateHPiLOLocalAccountRotationResponseSecretRotationParameters
     | CreateHPiLOLocalAccountRotationResponseSecretRotationParametersRotationMethod
     | undefined;
 }
-export type CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+export interface CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the username will be mapped to. */
+  username: string;
+  /** The name of the secret that the rotated password will be mapped to. */
+  password: Redacted.Redacted<string>;
+}
 export interface CreateHPiLOLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -21902,7 +21971,7 @@ export interface CreateHPiLOLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateHPiLOLocalAccountRotationResponseSecretRotationType;
   parameters: CreateHPiLOLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateHPiLOLocalAccountRotationResponse {
   secretRotation: CreateHPiLOLocalAccountRotationResponseSecretRotation;
@@ -27892,8 +27961,12 @@ export interface CreateLDAPPasswordRotationResponseSecretRotationParameters {
     | CreateLDAPPasswordRotationResponseSecretRotationParametersRotationMethod
     | undefined;
 }
-export type CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+export interface CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the Distinguished Name (DN) or User Principal Name (UPN) of the principal will be mapped to. */
+  dn: string;
+  /** The name of the secret that the rotated password will be mapped to. */
+  password: Redacted.Redacted<string>;
+}
 export interface CreateLDAPPasswordRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -27919,7 +27992,7 @@ export interface CreateLDAPPasswordRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateLDAPPasswordRotationResponseSecretRotationType;
   parameters: CreateLDAPPasswordRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateLDAPPasswordRotationResponse {
   secretRotation: CreateLDAPPasswordRotationResponseSecretRotation;
@@ -28217,8 +28290,10 @@ export interface CreateLiteLLMAPIKeyRotationResponseSecretRotationParameters {
   /** The list of model names the generated key is allowed to access. An empty list allows all models. */
   models?: CreateLiteLLMAPIKeyRotationResponseSecretRotationParametersModelsList | undefined;
 }
-export type CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+export interface CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated LiteLLM API key will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateLiteLLMAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -28244,7 +28319,7 @@ export interface CreateLiteLLMAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateLiteLLMAPIKeyRotationResponseSecretRotationType;
   parameters: CreateLiteLLMAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateLiteLLMAPIKeyRotationResponse {
   secretRotation: CreateLiteLLMAPIKeyRotationResponseSecretRotation;
@@ -28435,8 +28510,8 @@ export interface CreateManySecretsV4ResponseBodyCase0SecretsItem {
   environment: string;
   version: number;
   type: string;
-  secretKey: string | Redacted.Redacted<string>;
-  secretValue: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
+  secretValue: Redacted.Redacted<string>;
   secretComment: string;
   secretReminderNote?: string | null | undefined;
   secretReminderRepeatDays?: number | null | undefined;
@@ -28639,7 +28714,7 @@ export type CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotationPar
 export type CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -28665,7 +28740,7 @@ export interface CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotati
   lastRotationMessage?: string | null | undefined;
   type: CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateMicrosoftSQLServerCredentialsRotationResponse {
   secretRotation: CreateMicrosoftSQLServerCredentialsRotationResponseSecretRotation;
@@ -28822,7 +28897,7 @@ export type CreateMongoDBCredentialsRotationResponseSecretRotationType = "mongod
 export type CreateMongoDBCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type CreateMongoDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface CreateMongoDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -28848,7 +28923,7 @@ export interface CreateMongoDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateMongoDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateMongoDBCredentialsRotationResponse {
   secretRotation: CreateMongoDBCredentialsRotationResponseSecretRotation;
@@ -29072,7 +29147,7 @@ export type CreateMySQLCredentialsRotationResponseSecretRotationParametersPasswo
 export type CreateMySQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type CreateMySQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface CreateMySQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -29098,7 +29173,7 @@ export interface CreateMySQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateMySQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateMySQLCredentialsRotationResponse {
   secretRotation: CreateMySQLCredentialsRotationResponseSecretRotation;
@@ -30633,7 +30708,7 @@ export type CreateOktaClientSecretRotationResponseSecretRotationType = "okta-cli
 export type CreateOktaClientSecretRotationResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type CreateOktaClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface CreateOktaClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -30659,7 +30734,7 @@ export interface CreateOktaClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateOktaClientSecretRotationResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateOktaClientSecretRotationResponse {
   secretRotation: CreateOktaClientSecretRotationResponseSecretRotation;
@@ -31201,8 +31276,10 @@ export type CreateOpenAIServiceAccountRotationResponseSecretRotationRotateAtUtc 
 export type CreateOpenAIServiceAccountRotationResponseSecretRotationType = "openai-service-account";
 export type CreateOpenAIServiceAccountRotationResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
-export type CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+export interface CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated OpenAI service account API key will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateOpenAIServiceAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -31228,7 +31305,7 @@ export interface CreateOpenAIServiceAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateOpenAIServiceAccountRotationResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateOpenAIServiceAccountRotationResponse {
   secretRotation: CreateOpenAIServiceAccountRotationResponseSecretRotation;
@@ -31316,8 +31393,10 @@ export interface CreateOpenRouterAPIKeyRotationResponseSecretRotationParameters 
   /** Whether to include BYOK (Bring Your Own Key) usage in the spending limit. When enabled, usage from your own provider keys counts toward this key's limit. See OpenRouter BYOK docs for details. */
   includeByokInLimit?: boolean | null | undefined;
 }
-export type CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+export interface CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated OpenRouter API key will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateOpenRouterAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -31343,7 +31422,7 @@ export interface CreateOpenRouterAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateOpenRouterAPIKeyRotationResponseSecretRotationType;
   parameters: CreateOpenRouterAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateOpenRouterAPIKeyRotationResponse {
   secretRotation: CreateOpenRouterAPIKeyRotationResponseSecretRotation;
@@ -31577,7 +31656,7 @@ export type CreateOracleDBCredentialsRotationResponseSecretRotationParametersPas
 export type CreateOracleDBCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type CreateOracleDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface CreateOracleDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -31603,7 +31682,7 @@ export interface CreateOracleDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateOracleDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateOracleDBCredentialsRotationResponse {
   secretRotation: CreateOracleDBCredentialsRotationResponseSecretRotation;
@@ -33592,7 +33671,7 @@ export interface CreatePkiCertificateIssueCertificateResponse {
   /** The certificate chain of the issued certificate. */
   certificateChain: string;
   /** The private key of the issued certificate. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** The serial number of the issued certificate. */
   serialNumber: string;
 }
@@ -34446,9 +34525,9 @@ export interface CreatePkiSyncAwsSecretsManagerResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type CreatePkiSyncAwsSecretsManagerResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type CreatePkiSyncAwsSecretsManagerResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type CreatePkiSyncAwsSecretsManagerResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -34475,7 +34554,7 @@ export interface CreatePkiSyncAwsSecretsManagerResponse {
   destination: CreatePkiSyncAwsSecretsManagerResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreatePkiSyncAwsSecretsManagerResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -34627,8 +34706,8 @@ export interface CreatePkiSyncChefRequest {
 export type CreatePkiSyncChefResponseDestination = "chef";
 export type CreatePkiSyncChefResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type CreatePkiSyncChefResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type CreatePkiSyncChefResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type CreatePkiSyncChefResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type CreatePkiSyncChefResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -34653,7 +34732,7 @@ export interface CreatePkiSyncChefResponse {
   destination: CreatePkiSyncChefResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -36128,7 +36207,7 @@ export type CreatePostgreSQLCredentialsRotationResponseSecretRotationParametersP
 export type CreatePostgreSQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type CreatePostgreSQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface CreatePostgreSQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -36154,7 +36233,7 @@ export interface CreatePostgreSQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreatePostgreSQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreatePostgreSQLCredentialsRotationResponse {
   secretRotation: CreatePostgreSQLCredentialsRotationResponseSecretRotation;
@@ -45518,7 +45597,7 @@ export type CreateRedisCredentialsRotationResponseSecretRotationParametersPasswo
 export type CreateRedisCredentialsRotationResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type CreateRedisCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface CreateRedisCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -45544,7 +45623,7 @@ export interface CreateRedisCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateRedisCredentialsRotationResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateRedisCredentialsRotationResponse {
   secretRotation: CreateRedisCredentialsRotationResponseSecretRotation;
@@ -45552,8 +45631,9 @@ export interface CreateRedisCredentialsRotationResponse {
 /** The method used to authenticate with Render. */
 export type CreateRenderAppConnectionRequestMethod = "api-key";
 /** The credentials used to connect with Render. */
-export type CreateRenderAppConnectionRequestCredentials =
-  CreateDnsMadeEasyAppConnectionResponseAppConnectionCredentials;
+export interface CreateRenderAppConnectionRequestCredentials {
+  apiKey: string | Redacted.Redacted<string>;
+}
 export type CreateRenderAppConnectionRequestGatewayIdCase1 = "null";
 /** Not supported for Render Connections. */
 export type CreateRenderAppConnectionRequestGatewayId =
@@ -45573,7 +45653,7 @@ export interface CreateRenderAppConnectionRequest {
   /** The method used to authenticate with Render. */
   method?: CreateRenderAppConnectionRequestMethod | (string & {}) | undefined;
   /** The credentials used to connect with Render. */
-  credentials?: CreateDnsMadeEasyAppConnectionResponseAppConnectionCredentials | undefined;
+  credentials?: CreateRenderAppConnectionRequestCredentials | undefined;
   /** The name of the Render Connection to create. Must be slug-friendly. */
   name: string;
   /** An optional description for the Render Connection. */
@@ -46181,7 +46261,7 @@ export interface CreateS3CompatibleAppConnectionResponseAppConnectionCredentials
   /** The S3 API endpoint of the storage provider, without a bucket name: 'https://s3.<region>.amazonaws.com' (AWS S3), 'https://<account-id>.r2.cloudflarestorage.com' (Cloudflare R2), 'https://storage.googleapis.com' (Google Cloud Storage), 'https://<namespace>.compat.objectstorage.<region>.oraclecloud.com' (OCI Object Storage), or a hostname allowed in the Server Console. */
   endpoint: string;
   /** The Access Key ID used to authenticate with the storage provider. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** The region to sign requests for when the endpoint is a hostname allowed in the Server Console. Defaults to 'us-east-1'. The built-in providers take the region from the endpoint. */
   region?: string | undefined;
 }
@@ -46363,8 +46443,12 @@ export type CreateSalesforceOAuthCredentialsRotationResponseSecretRotationType =
   "salesforce-oauth-credentials";
 export type CreateSalesforceOAuthCredentialsRotationResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
-export type CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+export interface CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated Salesforce consumer key will be mapped to. */
+  consumerKey: string;
+  /** The name of the secret that the rotated Salesforce consumer secret will be mapped to. */
+  consumerSecret: Redacted.Redacted<string>;
+}
 export interface CreateSalesforceOAuthCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -46390,7 +46474,7 @@ export interface CreateSalesforceOAuthCredentialsRotationResponseSecretRotation 
   lastRotationMessage?: string | null | undefined;
   type: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateSalesforceOAuthCredentialsRotationResponse {
   secretRotation: CreateSalesforceOAuthCredentialsRotationResponseSecretRotation;
@@ -46585,7 +46669,7 @@ export interface CreateSecretRotationHpIloLocalAccountReconcileResponseSecretRot
     | undefined;
 }
 export type CreateSecretRotationHpIloLocalAccountReconcileResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface CreateSecretRotationHpIloLocalAccountReconcileResponseSecretRotation {
   id: string;
   name: string;
@@ -46611,7 +46695,7 @@ export interface CreateSecretRotationHpIloLocalAccountReconcileResponseSecretRot
   lastRotationMessage?: string | null | undefined;
   type: CreateSecretRotationHpIloLocalAccountReconcileResponseSecretRotationType;
   parameters: CreateSecretRotationHpIloLocalAccountReconcileResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateSecretRotationHpIloLocalAccountReconcileResponse {
   message: string;
@@ -46729,7 +46813,7 @@ export interface CreateSecretRotationUnixLinuxLocalAccountReconcileResponseSecre
   useSudo?: boolean | undefined;
 }
 export type CreateSecretRotationUnixLinuxLocalAccountReconcileResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface CreateSecretRotationUnixLinuxLocalAccountReconcileResponseSecretRotation {
   id: string;
   name: string;
@@ -46755,7 +46839,7 @@ export interface CreateSecretRotationUnixLinuxLocalAccountReconcileResponseSecre
   lastRotationMessage?: string | null | undefined;
   type: CreateSecretRotationUnixLinuxLocalAccountReconcileResponseSecretRotationType;
   parameters: CreateSecretRotationUnixLinuxLocalAccountReconcileResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateSecretRotationUnixLinuxLocalAccountReconcileResponse {
   message: string;
@@ -46803,7 +46887,7 @@ export interface CreateSecretRotationWindowsLocalAccountReconcileResponseSecretR
     | undefined;
 }
 export type CreateSecretRotationWindowsLocalAccountReconcileResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface CreateSecretRotationWindowsLocalAccountReconcileResponseSecretRotation {
   id: string;
   name: string;
@@ -46829,7 +46913,7 @@ export interface CreateSecretRotationWindowsLocalAccountReconcileResponseSecretR
   lastRotationMessage?: string | null | undefined;
   type: CreateSecretRotationWindowsLocalAccountReconcileResponseSecretRotationType;
   parameters: CreateSecretRotationWindowsLocalAccountReconcileResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateSecretRotationWindowsLocalAccountReconcileResponse {
   message: string;
@@ -47603,8 +47687,12 @@ export interface CreateSnowflakeUserKeyPairRotationResponseSecretRotationParamet
     | CreateSnowflakeUserKeyPairRotationResponseSecretRotationParametersModulusLength
     | undefined;
 }
-export type CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+export interface CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the generated RSA private key (PKCS#8 PEM) will be mapped to. */
+  privateKey: Redacted.Redacted<string>;
+  /** The name of the secret that the generated RSA public key (SPKI PEM) will be mapped to. */
+  publicKey: string;
+}
 export interface CreateSnowflakeUserKeyPairRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -47630,7 +47718,7 @@ export interface CreateSnowflakeUserKeyPairRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateSnowflakeUserKeyPairRotationResponseSecretRotationType;
   parameters: CreateSnowflakeUserKeyPairRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateSnowflakeUserKeyPairRotationResponse {
   secretRotation: CreateSnowflakeUserKeyPairRotationResponseSecretRotation;
@@ -48536,8 +48624,10 @@ export interface CreateStripeAPIKeyRotationResponseSecretRotationParameters {
   /** The permissions granted to the generated Stripe API key. Stripe has no wildcard permission, so this is the full list of what the key may do. */
   permissions: CreateStripeAPIKeyRotationResponseSecretRotationParametersPermissionsList;
 }
-export type CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+export interface CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated Stripe API key will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateStripeAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -48563,7 +48653,7 @@ export interface CreateStripeAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateStripeAPIKeyRotationResponseSecretRotationType;
   parameters: CreateStripeAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateStripeAPIKeyRotationResponse {
   secretRotation: CreateStripeAPIKeyRotationResponseSecretRotation;
@@ -48747,8 +48837,10 @@ export interface CreateSupabaseAPIKeyRotationResponseSecretRotationParameters {
   /** The type of the API key to rotate (e.g. publishable, secret). */
   keyType: CreateSupabaseAPIKeyRotationResponseSecretRotationParametersKeyType;
 }
-export type CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+export interface CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping {
+  /** The name of the secret that the rotated Supabase API key will be mapped to. */
+  apiKey: Redacted.Redacted<string>;
+}
 export interface CreateSupabaseAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -48774,7 +48866,7 @@ export interface CreateSupabaseAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateSupabaseAPIKeyRotationResponseSecretRotationType;
   parameters: CreateSupabaseAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateSupabaseAPIKeyRotationResponse {
   secretRotation: CreateSupabaseAPIKeyRotationResponseSecretRotation;
@@ -49476,7 +49568,7 @@ export interface CreateTokenAuthTokenResponseTokenData {
   subOrganizationId?: string | null | undefined;
 }
 export interface CreateTokenAuthTokenResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: CreateTokenAuthTokenResponseTokenType;
@@ -50012,7 +50104,7 @@ export interface CreateUniversalAuthClientSecretResponseClientSecretData {
   isClientSecretRevoked?: boolean | undefined;
 }
 export interface CreateUniversalAuthClientSecretResponse {
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   clientSecretData: CreateUniversalAuthClientSecretResponseClientSecretData;
 }
 /** The hours and minutes rotation should occur at in UTC. Defaults to Midnight (00:00) UTC. */
@@ -50107,7 +50199,7 @@ export interface CreateUnixLinuxLocalAccountRotationResponseSecretRotationParame
   useSudo?: boolean | undefined;
 }
 export type CreateUnixLinuxLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface CreateUnixLinuxLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -50133,7 +50225,7 @@ export interface CreateUnixLinuxLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateUnixLinuxLocalAccountRotationResponseSecretRotationType;
   parameters: CreateUnixLinuxLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateUnixLinuxLocalAccountRotationResponse {
   secretRotation: CreateUnixLinuxLocalAccountRotationResponseSecretRotation;
@@ -50978,7 +51070,7 @@ export interface CreateWindowsLocalAccountRotationResponseSecretRotationParamete
     | undefined;
 }
 export type CreateWindowsLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface CreateWindowsLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -51004,7 +51096,7 @@ export interface CreateWindowsLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: CreateWindowsLocalAccountRotationResponseSecretRotationType;
   parameters: CreateWindowsLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface CreateWindowsLocalAccountRotationResponse {
   secretRotation: CreateWindowsLocalAccountRotationResponseSecretRotation;
@@ -51856,7 +51948,7 @@ export interface DecryptWithKmsKeyRequest {
   ciphertext: string;
 }
 export interface DecryptWithKmsKeyResponse {
-  plaintext: string | Redacted.Redacted<string>;
+  plaintext: Redacted.Redacted<string>;
 }
 export interface DeleteAcmeCertificateAuthorityV1Request {
   /** The ID of the certificate authority. */
@@ -53537,7 +53629,7 @@ export type DeleteAuth0ClientSecretRotationResponseSecretRotationType = "auth0-c
 export type DeleteAuth0ClientSecretRotationResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type DeleteAuth0ClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface DeleteAuth0ClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -53563,7 +53655,7 @@ export interface DeleteAuth0ClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteAuth0ClientSecretRotationResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteAuth0ClientSecretRotationResponse {
   secretRotation: DeleteAuth0ClientSecretRotationResponseSecretRotation;
@@ -53968,7 +54060,7 @@ export interface DeleteAWSIAMUserSecretRotationResponseSecretRotationParameters 
   region?: DeleteAWSIAMUserSecretRotationResponseSecretRotationParametersRegion | undefined;
 }
 export type DeleteAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface DeleteAWSIAMUserSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -53994,7 +54086,7 @@ export interface DeleteAWSIAMUserSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteAWSIAMUserSecretRotationResponseSecretRotationType;
   parameters: DeleteAWSIAMUserSecretRotationResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteAWSIAMUserSecretRotationResponse {
   secretRotation: DeleteAWSIAMUserSecretRotationResponseSecretRotation;
@@ -54212,9 +54304,9 @@ export interface DeleteAwsSecretsManagerPkiSyncResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type DeleteAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type DeleteAwsSecretsManagerPkiSyncResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type DeleteAwsSecretsManagerPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -54241,7 +54333,7 @@ export interface DeleteAwsSecretsManagerPkiSyncResponse {
   destination: DeleteAwsSecretsManagerPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: DeleteAwsSecretsManagerPkiSyncResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -54823,7 +54915,7 @@ export type DeleteAzureClientSecretRotationResponseSecretRotationType = "azure-c
 export type DeleteAzureClientSecretRotationResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type DeleteAzureClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface DeleteAzureClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -54849,7 +54941,7 @@ export interface DeleteAzureClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteAzureClientSecretRotationResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteAzureClientSecretRotationResponse {
   secretRotation: DeleteAzureClientSecretRotationResponseSecretRotation;
@@ -57021,8 +57113,8 @@ export interface DeleteChefPkiSyncRequest {
 export type DeleteChefPkiSyncResponseDestination = "chef";
 export type DeleteChefPkiSyncResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type DeleteChefPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type DeleteChefPkiSyncResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type DeleteChefPkiSyncResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type DeleteChefPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -57047,7 +57139,7 @@ export interface DeleteChefPkiSyncResponse {
   destination: DeleteChefPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -57329,7 +57421,7 @@ export type DeleteClickHouseCredentialsRotationResponseSecretRotationType =
 export type DeleteClickHouseCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type DeleteClickHouseCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeleteClickHouseCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -57355,7 +57447,7 @@ export interface DeleteClickHouseCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteClickHouseCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteClickHouseCredentialsRotationResponse {
   secretRotation: DeleteClickHouseCredentialsRotationResponseSecretRotation;
@@ -57545,7 +57637,7 @@ export interface DeleteCloudflareAPITokenRotationResponseSecretRotationParameter
     | undefined;
 }
 export type DeleteCloudflareAPITokenRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface DeleteCloudflareAPITokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -57571,7 +57663,7 @@ export interface DeleteCloudflareAPITokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteCloudflareAPITokenRotationResponseSecretRotationType;
   parameters: DeleteCloudflareAPITokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteCloudflareAPITokenRotationResponse {
   secretRotation: DeleteCloudflareAPITokenRotationResponseSecretRotation;
@@ -57838,7 +57930,7 @@ export interface DeleteCloudflareR2AccessKeyRotationResponseSecretRotationParame
     | undefined;
 }
 export type DeleteCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteCloudflareR2AccessKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -57864,7 +57956,7 @@ export interface DeleteCloudflareR2AccessKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteCloudflareR2AccessKeyRotationResponseSecretRotationType;
   parameters: DeleteCloudflareR2AccessKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteCloudflareR2AccessKeyRotationResponse {
   secretRotation: DeleteCloudflareR2AccessKeyRotationResponseSecretRotation;
@@ -58508,7 +58600,7 @@ export type DeleteDatabricksServicePrincipalSecretRotationResponseSecretRotation
 export type DeleteDatabricksServicePrincipalSecretRotationResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type DeleteDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface DeleteDatabricksServicePrincipalSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -58534,7 +58626,7 @@ export interface DeleteDatabricksServicePrincipalSecretRotationResponseSecretRot
   lastRotationMessage?: string | null | undefined;
   type: DeleteDatabricksServicePrincipalSecretRotationResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteDatabricksServicePrincipalSecretRotationResponse {
   secretRotation: DeleteDatabricksServicePrincipalSecretRotationResponseSecretRotation;
@@ -58563,7 +58655,7 @@ export type DeleteDatadogAPIKeyRotationResponseSecretRotationType = "datadog-api
 export type DeleteDatadogAPIKeyRotationResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type DeleteDatadogAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteDatadogAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -58589,7 +58681,7 @@ export interface DeleteDatadogAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteDatadogAPIKeyRotationResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteDatadogAPIKeyRotationResponse {
   secretRotation: DeleteDatadogAPIKeyRotationResponseSecretRotation;
@@ -58993,7 +59085,7 @@ export interface DeleteDBTServiceTokenRotationResponseSecretRotationParameters {
   permissionGrants: DeleteDBTServiceTokenRotationResponseSecretRotationParametersPermissionGrantsList;
 }
 export type DeleteDBTServiceTokenRotationResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface DeleteDBTServiceTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -59019,7 +59111,7 @@ export interface DeleteDBTServiceTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteDBTServiceTokenRotationResponseSecretRotationType;
   parameters: DeleteDBTServiceTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteDBTServiceTokenRotationResponse {
   secretRotation: DeleteDBTServiceTokenRotationResponseSecretRotation;
@@ -59915,7 +60007,7 @@ export type DeleteFireworksSecretRotationResponseSecretRotationType = "fireworks
 export type DeleteFireworksSecretRotationResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type DeleteFireworksSecretRotationResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface DeleteFireworksSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -59941,7 +60033,7 @@ export interface DeleteFireworksSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteFireworksSecretRotationResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteFireworksSecretRotationResponse {
   secretRotation: DeleteFireworksSecretRotationResponseSecretRotation;
@@ -60549,7 +60641,7 @@ export type DeleteGCPServiceAccountKeyRotationResponseSecretRotationType =
 export type DeleteGCPServiceAccountKeyRotationResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type DeleteGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteGCPServiceAccountKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -60575,7 +60667,7 @@ export interface DeleteGCPServiceAccountKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteGCPServiceAccountKeyRotationResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteGCPServiceAccountKeyRotationResponse {
   secretRotation: DeleteGCPServiceAccountKeyRotationResponseSecretRotation;
@@ -61126,7 +61218,7 @@ export interface DeleteGitLabGroupAccessTokenRotationResponseSecretRotationParam
     | undefined;
 }
 export type DeleteGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface DeleteGitLabGroupAccessTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -61152,7 +61244,7 @@ export interface DeleteGitLabGroupAccessTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteGitLabGroupAccessTokenRotationResponseSecretRotationType;
   parameters: DeleteGitLabGroupAccessTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteGitLabGroupAccessTokenRotationResponse {
   secretRotation: DeleteGitLabGroupAccessTokenRotationResponseSecretRotation;
@@ -61314,7 +61406,7 @@ export interface DeleteGitLabServiceAccountTokenRotationResponseSecretRotationPa
   scopes: DeleteGitLabServiceAccountTokenRotationResponseSecretRotationParametersScopesList;
 }
 export type DeleteGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface DeleteGitLabServiceAccountTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -61340,7 +61432,7 @@ export interface DeleteGitLabServiceAccountTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteGitLabServiceAccountTokenRotationResponseSecretRotationType;
   parameters: DeleteGitLabServiceAccountTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteGitLabServiceAccountTokenRotationResponse {
   secretRotation: DeleteGitLabServiceAccountTokenRotationResponseSecretRotation;
@@ -61941,7 +62033,7 @@ export interface DeleteHPiLOLocalAccountRotationResponseSecretRotationParameters
     | undefined;
 }
 export type DeleteHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface DeleteHPiLOLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -61967,7 +62059,7 @@ export interface DeleteHPiLOLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteHPiLOLocalAccountRotationResponseSecretRotationType;
   parameters: DeleteHPiLOLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteHPiLOLocalAccountRotationResponse {
   secretRotation: DeleteHPiLOLocalAccountRotationResponseSecretRotation;
@@ -63479,7 +63571,7 @@ export interface DeleteLDAPPasswordRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type DeleteLDAPPasswordRotationResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface DeleteLDAPPasswordRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -63505,7 +63597,7 @@ export interface DeleteLDAPPasswordRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteLDAPPasswordRotationResponseSecretRotationType;
   parameters: DeleteLDAPPasswordRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteLDAPPasswordRotationResponse {
   secretRotation: DeleteLDAPPasswordRotationResponseSecretRotation;
@@ -63664,7 +63756,7 @@ export interface DeleteLiteLLMAPIKeyRotationResponseSecretRotationParameters {
   models?: DeleteLiteLLMAPIKeyRotationResponseSecretRotationParametersModelsList | undefined;
 }
 export type DeleteLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteLiteLLMAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -63690,7 +63782,7 @@ export interface DeleteLiteLLMAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteLiteLLMAPIKeyRotationResponseSecretRotationType;
   parameters: DeleteLiteLLMAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteLiteLLMAPIKeyRotationResponse {
   secretRotation: DeleteLiteLLMAPIKeyRotationResponseSecretRotation;
@@ -63791,8 +63883,8 @@ export interface DeleteManySecretsV4ResponseBodyCase0SecretsItem {
   environment: string;
   version: number;
   type: string;
-  secretKey: string | Redacted.Redacted<string>;
-  secretValue: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
+  secretValue: Redacted.Redacted<string>;
   secretComment: string;
   secretReminderNote?: string | null | undefined;
   secretReminderRepeatDays?: number | null | undefined;
@@ -63902,7 +63994,7 @@ export type DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotationPar
 export type DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -63928,7 +64020,7 @@ export interface DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotati
   lastRotationMessage?: string | null | undefined;
   type: DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteMicrosoftSQLServerCredentialsRotationResponse {
   secretRotation: DeleteMicrosoftSQLServerCredentialsRotationResponseSecretRotation;
@@ -64011,7 +64103,7 @@ export type DeleteMongoDBCredentialsRotationResponseSecretRotationType = "mongod
 export type DeleteMongoDBCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type DeleteMongoDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeleteMongoDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -64037,7 +64129,7 @@ export interface DeleteMongoDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteMongoDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteMongoDBCredentialsRotationResponse {
   secretRotation: DeleteMongoDBCredentialsRotationResponseSecretRotation;
@@ -64179,7 +64271,7 @@ export type DeleteMySQLCredentialsRotationResponseSecretRotationParametersPasswo
 export type DeleteMySQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type DeleteMySQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeleteMySQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -64205,7 +64297,7 @@ export interface DeleteMySQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteMySQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteMySQLCredentialsRotationResponse {
   secretRotation: DeleteMySQLCredentialsRotationResponseSecretRotation;
@@ -65146,7 +65238,7 @@ export type DeleteOktaClientSecretRotationResponseSecretRotationType = "okta-cli
 export type DeleteOktaClientSecretRotationResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type DeleteOktaClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface DeleteOktaClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -65172,7 +65264,7 @@ export interface DeleteOktaClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteOktaClientSecretRotationResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteOktaClientSecretRotationResponse {
   secretRotation: DeleteOktaClientSecretRotationResponseSecretRotation;
@@ -65495,7 +65587,7 @@ export type DeleteOpenAIServiceAccountRotationResponseSecretRotationType = "open
 export type DeleteOpenAIServiceAccountRotationResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type DeleteOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface DeleteOpenAIServiceAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -65521,7 +65613,7 @@ export interface DeleteOpenAIServiceAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteOpenAIServiceAccountRotationResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteOpenAIServiceAccountRotationResponse {
   secretRotation: DeleteOpenAIServiceAccountRotationResponseSecretRotation;
@@ -65568,7 +65660,7 @@ export interface DeleteOpenRouterAPIKeyRotationResponseSecretRotationParameters 
   includeByokInLimit?: boolean | null | undefined;
 }
 export type DeleteOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteOpenRouterAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -65594,7 +65686,7 @@ export interface DeleteOpenRouterAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteOpenRouterAPIKeyRotationResponseSecretRotationType;
   parameters: DeleteOpenRouterAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteOpenRouterAPIKeyRotationResponse {
   secretRotation: DeleteOpenRouterAPIKeyRotationResponseSecretRotation;
@@ -65734,7 +65826,7 @@ export type DeleteOracleDBCredentialsRotationResponseSecretRotationParametersPas
 export type DeleteOracleDBCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type DeleteOracleDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeleteOracleDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -65760,7 +65852,7 @@ export interface DeleteOracleDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteOracleDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteOracleDBCredentialsRotationResponse {
   secretRotation: DeleteOracleDBCredentialsRotationResponseSecretRotation;
@@ -66866,9 +66958,9 @@ export interface DeletePkiSyncAwsSecretsManagerResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type DeletePkiSyncAwsSecretsManagerResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type DeletePkiSyncAwsSecretsManagerResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type DeletePkiSyncAwsSecretsManagerResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -66895,7 +66987,7 @@ export interface DeletePkiSyncAwsSecretsManagerResponse {
   destination: DeletePkiSyncAwsSecretsManagerResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: DeletePkiSyncAwsSecretsManagerResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -66977,8 +67069,8 @@ export interface DeletePkiSyncChefRequest {
 export type DeletePkiSyncChefResponseDestination = "chef";
 export type DeletePkiSyncChefResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type DeletePkiSyncChefResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type DeletePkiSyncChefResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type DeletePkiSyncChefResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type DeletePkiSyncChefResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -67003,7 +67095,7 @@ export interface DeletePkiSyncChefResponse {
   destination: DeletePkiSyncChefResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -67861,7 +67953,7 @@ export type DeletePostgreSQLCredentialsRotationResponseSecretRotationParametersP
 export type DeletePostgreSQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type DeletePostgreSQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeletePostgreSQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -67887,7 +67979,7 @@ export interface DeletePostgreSQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeletePostgreSQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeletePostgreSQLCredentialsRotationResponse {
   secretRotation: DeletePostgreSQLCredentialsRotationResponseSecretRotation;
@@ -68605,7 +68697,7 @@ export type DeleteRedisCredentialsRotationResponseSecretRotationParametersPasswo
 export type DeleteRedisCredentialsRotationResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type DeleteRedisCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface DeleteRedisCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -68631,7 +68723,7 @@ export interface DeleteRedisCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteRedisCredentialsRotationResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteRedisCredentialsRotationResponse {
   secretRotation: DeleteRedisCredentialsRotationResponseSecretRotation;
@@ -69109,7 +69201,7 @@ export type DeleteSalesforceOAuthCredentialsRotationResponseSecretRotationType =
 export type DeleteSalesforceOAuthCredentialsRotationResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type DeleteSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface DeleteSalesforceOAuthCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -69135,7 +69227,7 @@ export interface DeleteSalesforceOAuthCredentialsRotationResponseSecretRotation 
   lastRotationMessage?: string | null | undefined;
   type: DeleteSalesforceOAuthCredentialsRotationResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteSalesforceOAuthCredentialsRotationResponse {
   secretRotation: DeleteSalesforceOAuthCredentialsRotationResponseSecretRotation;
@@ -69647,7 +69739,7 @@ export interface DeleteSnowflakeUserKeyPairRotationResponseSecretRotationParamet
     | undefined;
 }
 export type DeleteSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface DeleteSnowflakeUserKeyPairRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -69673,7 +69765,7 @@ export interface DeleteSnowflakeUserKeyPairRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteSnowflakeUserKeyPairRotationResponseSecretRotationType;
   parameters: DeleteSnowflakeUserKeyPairRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteSnowflakeUserKeyPairRotationResponse {
   secretRotation: DeleteSnowflakeUserKeyPairRotationResponseSecretRotation;
@@ -70193,7 +70285,7 @@ export interface DeleteStripeAPIKeyRotationResponseSecretRotationParameters {
   permissions: DeleteStripeAPIKeyRotationResponseSecretRotationParametersPermissionsList;
 }
 export type DeleteStripeAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteStripeAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -70219,7 +70311,7 @@ export interface DeleteStripeAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteStripeAPIKeyRotationResponseSecretRotationType;
   parameters: DeleteStripeAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteStripeAPIKeyRotationResponse {
   secretRotation: DeleteStripeAPIKeyRotationResponseSecretRotation;
@@ -70318,7 +70410,7 @@ export interface DeleteSupabaseAPIKeyRotationResponseSecretRotationParameters {
   keyType: DeleteSupabaseAPIKeyRotationResponseSecretRotationParametersKeyType;
 }
 export type DeleteSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface DeleteSupabaseAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -70344,7 +70436,7 @@ export interface DeleteSupabaseAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteSupabaseAPIKeyRotationResponseSecretRotationType;
   parameters: DeleteSupabaseAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteSupabaseAPIKeyRotationResponse {
   secretRotation: DeleteSupabaseAPIKeyRotationResponseSecretRotation;
@@ -71143,7 +71235,7 @@ export interface DeleteUnixLinuxLocalAccountRotationResponseSecretRotationParame
   useSudo?: boolean | undefined;
 }
 export type DeleteUnixLinuxLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface DeleteUnixLinuxLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -71169,7 +71261,7 @@ export interface DeleteUnixLinuxLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteUnixLinuxLocalAccountRotationResponseSecretRotationType;
   parameters: DeleteUnixLinuxLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteUnixLinuxLocalAccountRotationResponse {
   secretRotation: DeleteUnixLinuxLocalAccountRotationResponseSecretRotation;
@@ -71654,7 +71746,7 @@ export interface DeleteWindowsLocalAccountRotationResponseSecretRotationParamete
     | undefined;
 }
 export type DeleteWindowsLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface DeleteWindowsLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -71680,7 +71772,7 @@ export interface DeleteWindowsLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: DeleteWindowsLocalAccountRotationResponseSecretRotationType;
   parameters: DeleteWindowsLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface DeleteWindowsLocalAccountRotationResponse {
   secretRotation: DeleteWindowsLocalAccountRotationResponseSecretRotation;
@@ -72245,7 +72337,7 @@ export interface DuplicateSecretV4Request {
 }
 export interface DuplicateSecretV4ResponseResultsItemCase0 {
   sourceSecretId: string;
-  sourceSecretKey: string | Redacted.Redacted<string>;
+  sourceSecretKey: Redacted.Redacted<string>;
   destinationSecretId: string;
 }
 export type DuplicateSecretV4ResponseResultsItemCase1Approval =
@@ -72253,7 +72345,7 @@ export type DuplicateSecretV4ResponseResultsItemCase1Approval =
 /** Returned when the destination has an active secret-approval policy. */
 export interface DuplicateSecretV4ResponseResultsItemCase1 {
   sourceSecretId: string;
-  sourceSecretKey: string | Redacted.Redacted<string>;
+  sourceSecretKey: Redacted.Redacted<string>;
   approval: CreateManySecretsV4ResponseBodyCase1Approval;
 }
 export type DuplicateSecretV4ResponseResultsItem =
@@ -72393,7 +72485,7 @@ export interface GetAcmeAuthorizationResponseChallengesItem {
   type: GetAcmeAuthorizationResponseChallengesItemType;
   url: string;
   status: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   validated?: string | undefined;
 }
 export type GetAcmeAuthorizationResponseChallengesList =
@@ -76052,7 +76144,7 @@ export type GetAuth0ClientSecretRotationResponseSecretRotationType = "auth0-clie
 export type GetAuth0ClientSecretRotationResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type GetAuth0ClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetAuth0ClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -76078,7 +76170,7 @@ export interface GetAuth0ClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetAuth0ClientSecretRotationResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetAuth0ClientSecretRotationResponse {
   secretRotation: GetAuth0ClientSecretRotationResponseSecretRotation;
@@ -76109,7 +76201,7 @@ export type GetAuth0ClientSecretRotationByNameResponseSecretRotationType = "auth
 export type GetAuth0ClientSecretRotationByNameResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type GetAuth0ClientSecretRotationByNameResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetAuth0ClientSecretRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -76135,7 +76227,7 @@ export interface GetAuth0ClientSecretRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetAuth0ClientSecretRotationByNameResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetAuth0ClientSecretRotationByNameResponse {
   secretRotation: GetAuth0ClientSecretRotationByNameResponseSecretRotation;
@@ -76146,7 +76238,7 @@ export interface GetAuth0ClientSecretRotationGeneratedCredentialsRequest {
 }
 export interface GetAuth0ClientSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 export type GetAuth0ClientSecretRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetAuth0ClientSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -76657,7 +76749,7 @@ export interface GetAWSIAMUserSecretRotationResponseSecretRotationParameters {
   region?: GetAWSIAMUserSecretRotationResponseSecretRotationParametersRegion | undefined;
 }
 export type GetAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetAWSIAMUserSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -76683,7 +76775,7 @@ export interface GetAWSIAMUserSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetAWSIAMUserSecretRotationResponseSecretRotationType;
   parameters: GetAWSIAMUserSecretRotationResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetAWSIAMUserSecretRotationResponse {
   secretRotation: GetAWSIAMUserSecretRotationResponseSecretRotation;
@@ -76749,7 +76841,7 @@ export interface GetAWSIAMUserSecretRotationByNameResponseSecretRotationParamete
   region?: GetAWSIAMUserSecretRotationByNameResponseSecretRotationParametersRegion | undefined;
 }
 export type GetAWSIAMUserSecretRotationByNameResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetAWSIAMUserSecretRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -76775,7 +76867,7 @@ export interface GetAWSIAMUserSecretRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetAWSIAMUserSecretRotationByNameResponseSecretRotationType;
   parameters: GetAWSIAMUserSecretRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetAWSIAMUserSecretRotationByNameResponse {
   secretRotation: GetAWSIAMUserSecretRotationByNameResponseSecretRotation;
@@ -76785,8 +76877,8 @@ export interface GetAWSIAMUserSecretRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetAWSIAMUserSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export type GetAWSIAMUserSecretRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetAWSIAMUserSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -77126,9 +77218,9 @@ export interface GetAwsSecretsManagerPkiSyncResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type GetAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type GetAwsSecretsManagerPkiSyncResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type GetAwsSecretsManagerPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -77155,7 +77247,7 @@ export interface GetAwsSecretsManagerPkiSyncResponse {
   destination: GetAwsSecretsManagerPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: GetAwsSecretsManagerPkiSyncResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -78274,7 +78366,7 @@ export type GetAzureClientSecretRotationResponseSecretRotationType = "azure-clie
 export type GetAzureClientSecretRotationResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type GetAzureClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetAzureClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -78300,7 +78392,7 @@ export interface GetAzureClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetAzureClientSecretRotationResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetAzureClientSecretRotationResponse {
   secretRotation: GetAzureClientSecretRotationResponseSecretRotation;
@@ -78332,7 +78424,7 @@ export type GetAzureClientSecretRotationByNameResponseSecretRotationType = "azur
 export type GetAzureClientSecretRotationByNameResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type GetAzureClientSecretRotationByNameResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetAzureClientSecretRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -78358,7 +78450,7 @@ export interface GetAzureClientSecretRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetAzureClientSecretRotationByNameResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetAzureClientSecretRotationByNameResponse {
   secretRotation: GetAzureClientSecretRotationByNameResponseSecretRotation;
@@ -78369,7 +78461,7 @@ export interface GetAzureClientSecretRotationGeneratedCredentialsRequest {
 }
 export interface GetAzureClientSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   keyId: string;
 }
 export type GetAzureClientSecretRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -81798,7 +81890,7 @@ export interface GetCertificateBundleResponse {
   /** The certificate chain of the certificate. */
   certificateChain: string | null;
   /** The private key of the certificate. */
-  privateKey: string | Redacted.Redacted<string> | null;
+  privateKey: Redacted.Redacted<string> | null;
   /** The serial number of the certificate. */
   serialNumber: string;
 }
@@ -82417,7 +82509,7 @@ export interface GetCertificateProfileLatestActiveBundleRequest {
 export interface GetCertificateProfileLatestActiveBundleResponse {
   certificate: string | null;
   certificateChain: string | null;
-  privateKey: string | Redacted.Redacted<string> | null;
+  privateKey: Redacted.Redacted<string> | null;
   serialNumber: string | null;
 }
 export interface GetCertificateRequestRequest {
@@ -82450,7 +82542,7 @@ export interface GetCertificateRequestResponse {
   certificate: string | null;
   certificateChain: string | null;
   certificateId: string | null;
-  privateKey: string | Redacted.Redacted<string> | null;
+  privateKey: Redacted.Redacted<string> | null;
   serialNumber: string | null;
   certificateDeletedAt?: string | null | undefined;
   errorMessage: string | null;
@@ -82833,8 +82925,8 @@ export interface GetChefPkiSyncRequest {
 export type GetChefPkiSyncResponseDestination = "chef";
 export type GetChefPkiSyncResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type GetChefPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type GetChefPkiSyncResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type GetChefPkiSyncResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type GetChefPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -82859,7 +82951,7 @@ export interface GetChefPkiSyncResponse {
   destination: GetChefPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -83380,7 +83472,7 @@ export type GetClickHouseCredentialsRotationResponseSecretRotationType = "clickh
 export type GetClickHouseCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type GetClickHouseCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetClickHouseCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -83406,7 +83498,7 @@ export interface GetClickHouseCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetClickHouseCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetClickHouseCredentialsRotationResponse {
   secretRotation: GetClickHouseCredentialsRotationResponseSecretRotation;
@@ -83439,7 +83531,7 @@ export type GetClickHouseCredentialsRotationByNameResponseSecretRotationType =
 export type GetClickHouseCredentialsRotationByNameResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type GetClickHouseCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetClickHouseCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -83465,7 +83557,7 @@ export interface GetClickHouseCredentialsRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetClickHouseCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetClickHouseCredentialsRotationByNameResponse {
   secretRotation: GetClickHouseCredentialsRotationByNameResponseSecretRotation;
@@ -83476,7 +83568,7 @@ export interface GetClickHouseCredentialsRotationGeneratedCredentialsRequest {
 }
 export interface GetClickHouseCredentialsRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type GetClickHouseCredentialsRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetClickHouseCredentialsRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -83790,7 +83882,7 @@ export interface GetCloudflareAPITokenRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type GetCloudflareAPITokenRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface GetCloudflareAPITokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -83816,7 +83908,7 @@ export interface GetCloudflareAPITokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetCloudflareAPITokenRotationResponseSecretRotationType;
   parameters: GetCloudflareAPITokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetCloudflareAPITokenRotationResponse {
   secretRotation: GetCloudflareAPITokenRotationResponseSecretRotation;
@@ -83887,7 +83979,7 @@ export interface GetCloudflareAPITokenRotationByNameResponseSecretRotationParame
     | undefined;
 }
 export type GetCloudflareAPITokenRotationByNameResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface GetCloudflareAPITokenRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -83913,7 +84005,7 @@ export interface GetCloudflareAPITokenRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetCloudflareAPITokenRotationByNameResponseSecretRotationType;
   parameters: GetCloudflareAPITokenRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetCloudflareAPITokenRotationByNameResponse {
   secretRotation: GetCloudflareAPITokenRotationByNameResponseSecretRotation;
@@ -83924,7 +84016,7 @@ export interface GetCloudflareAPITokenRotationGeneratedCredentialsRequest {
 }
 export interface GetCloudflareAPITokenRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   tokenId: string;
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
 }
 export type GetCloudflareAPITokenRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetCloudflareAPITokenRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -84323,7 +84415,7 @@ export interface GetCloudflareR2AccessKeyRotationResponseSecretRotationParameter
     | undefined;
 }
 export type GetCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetCloudflareR2AccessKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -84349,7 +84441,7 @@ export interface GetCloudflareR2AccessKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetCloudflareR2AccessKeyRotationResponseSecretRotationType;
   parameters: GetCloudflareR2AccessKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetCloudflareR2AccessKeyRotationResponse {
   secretRotation: GetCloudflareR2AccessKeyRotationResponseSecretRotation;
@@ -84421,7 +84513,7 @@ export interface GetCloudflareR2AccessKeyRotationByNameResponseSecretRotationPar
     | undefined;
 }
 export type GetCloudflareR2AccessKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetCloudflareR2AccessKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -84447,7 +84539,7 @@ export interface GetCloudflareR2AccessKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetCloudflareR2AccessKeyRotationByNameResponseSecretRotationType;
   parameters: GetCloudflareR2AccessKeyRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetCloudflareR2AccessKeyRotationByNameResponse {
   secretRotation: GetCloudflareR2AccessKeyRotationByNameResponseSecretRotation;
@@ -84904,7 +84996,7 @@ export interface GetConvexAccessKeyRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetConvexAccessKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   accessKey: string;
 }
 export type GetConvexAccessKeyRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -85726,7 +85818,7 @@ export type GetDatabricksServicePrincipalSecretRotationResponseSecretRotationTyp
 export type GetDatabricksServicePrincipalSecretRotationResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type GetDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetDatabricksServicePrincipalSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -85752,7 +85844,7 @@ export interface GetDatabricksServicePrincipalSecretRotationResponseSecretRotati
   lastRotationMessage?: string | null | undefined;
   type: GetDatabricksServicePrincipalSecretRotationResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetDatabricksServicePrincipalSecretRotationResponse {
   secretRotation: GetDatabricksServicePrincipalSecretRotationResponseSecretRotation;
@@ -85785,7 +85877,7 @@ export type GetDatabricksServicePrincipalSecretRotationByNameResponseSecretRotat
 export type GetDatabricksServicePrincipalSecretRotationByNameResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type GetDatabricksServicePrincipalSecretRotationByNameResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetDatabricksServicePrincipalSecretRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -85811,7 +85903,7 @@ export interface GetDatabricksServicePrincipalSecretRotationByNameResponseSecret
   lastRotationMessage?: string | null | undefined;
   type: GetDatabricksServicePrincipalSecretRotationByNameResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetDatabricksServicePrincipalSecretRotationByNameResponse {
   secretRotation: GetDatabricksServicePrincipalSecretRotationByNameResponseSecretRotation;
@@ -85822,7 +85914,7 @@ export interface GetDatabricksServicePrincipalSecretRotationGeneratedCredentials
 }
 export interface GetDatabricksServicePrincipalSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   secretId: string;
 }
 export type GetDatabricksServicePrincipalSecretRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -85855,7 +85947,7 @@ export type GetDatadogAPIKeyRotationResponseSecretRotationType = "datadog-api-ke
 export type GetDatadogAPIKeyRotationResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type GetDatadogAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetDatadogAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -85881,7 +85973,7 @@ export interface GetDatadogAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetDatadogAPIKeyRotationResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetDatadogAPIKeyRotationResponse {
   secretRotation: GetDatadogAPIKeyRotationResponseSecretRotation;
@@ -85912,7 +86004,7 @@ export type GetDatadogAPIKeyRotationByNameResponseSecretRotationType = "datadog-
 export type GetDatadogAPIKeyRotationByNameResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type GetDatadogAPIKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetDatadogAPIKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -85938,7 +86030,7 @@ export interface GetDatadogAPIKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetDatadogAPIKeyRotationByNameResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetDatadogAPIKeyRotationByNameResponse {
   secretRotation: GetDatadogAPIKeyRotationByNameResponseSecretRotation;
@@ -85949,7 +86041,7 @@ export interface GetDatadogAPIKeyRotationGeneratedCredentialsRequest {
 }
 export interface GetDatadogAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   apiKeyId: string;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export type GetDatadogAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetDatadogAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -86708,7 +86800,7 @@ export interface GetDBTServiceTokenRotationResponseSecretRotationParameters {
   permissionGrants: GetDBTServiceTokenRotationResponseSecretRotationParametersPermissionGrantsList;
 }
 export type GetDBTServiceTokenRotationResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface GetDBTServiceTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -86734,7 +86826,7 @@ export interface GetDBTServiceTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetDBTServiceTokenRotationResponseSecretRotationType;
   parameters: GetDBTServiceTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetDBTServiceTokenRotationResponse {
   secretRotation: GetDBTServiceTokenRotationResponseSecretRotation;
@@ -86805,7 +86897,7 @@ export interface GetDBTServiceTokenRotationByNameResponseSecretRotationParameter
   permissionGrants: GetDBTServiceTokenRotationByNameResponseSecretRotationParametersPermissionGrantsList;
 }
 export type GetDBTServiceTokenRotationByNameResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface GetDBTServiceTokenRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -86831,7 +86923,7 @@ export interface GetDBTServiceTokenRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetDBTServiceTokenRotationByNameResponseSecretRotationType;
   parameters: GetDBTServiceTokenRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetDBTServiceTokenRotationByNameResponse {
   secretRotation: GetDBTServiceTokenRotationByNameResponseSecretRotation;
@@ -86841,7 +86933,7 @@ export interface GetDBTServiceTokenRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetDBTServiceTokenRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  serviceToken: string | Redacted.Redacted<string>;
+  serviceToken: Redacted.Redacted<string>;
   tokenId: number;
   tokenName: string;
 }
@@ -88417,7 +88509,7 @@ export type GetFireworksSecretRotationResponseSecretRotationType = "fireworks-ap
 export type GetFireworksSecretRotationResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type GetFireworksSecretRotationResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetFireworksSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -88443,7 +88535,7 @@ export interface GetFireworksSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetFireworksSecretRotationResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetFireworksSecretRotationResponse {
   secretRotation: GetFireworksSecretRotationResponseSecretRotation;
@@ -88474,7 +88566,7 @@ export type GetFireworksSecretRotationByNameResponseSecretRotationType = "firewo
 export type GetFireworksSecretRotationByNameResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type GetFireworksSecretRotationByNameResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetFireworksSecretRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -88500,7 +88592,7 @@ export interface GetFireworksSecretRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetFireworksSecretRotationByNameResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetFireworksSecretRotationByNameResponse {
   secretRotation: GetFireworksSecretRotationByNameResponseSecretRotation;
@@ -88511,7 +88603,7 @@ export interface GetFireworksSecretRotationGeneratedCredentialsRequest {
 }
 export interface GetFireworksSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   keyId: string;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export type GetFireworksSecretRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetFireworksSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -89639,7 +89731,7 @@ export type GetGCPServiceAccountKeyRotationResponseSecretRotationType = "gcp-ser
 export type GetGCPServiceAccountKeyRotationResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type GetGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetGCPServiceAccountKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -89665,7 +89757,7 @@ export interface GetGCPServiceAccountKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetGCPServiceAccountKeyRotationResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetGCPServiceAccountKeyRotationResponse {
   secretRotation: GetGCPServiceAccountKeyRotationResponseSecretRotation;
@@ -89697,7 +89789,7 @@ export type GetGCPServiceAccountKeyRotationByNameResponseSecretRotationType =
 export type GetGCPServiceAccountKeyRotationByNameResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type GetGCPServiceAccountKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetGCPServiceAccountKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -89723,7 +89815,7 @@ export interface GetGCPServiceAccountKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetGCPServiceAccountKeyRotationByNameResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetGCPServiceAccountKeyRotationByNameResponse {
   secretRotation: GetGCPServiceAccountKeyRotationByNameResponseSecretRotation;
@@ -89734,7 +89826,7 @@ export interface GetGCPServiceAccountKeyRotationGeneratedCredentialsRequest {
 }
 export interface GetGCPServiceAccountKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   keyId: string;
-  serviceAccountKey: string | Redacted.Redacted<string>;
+  serviceAccountKey: Redacted.Redacted<string>;
 }
 export type GetGCPServiceAccountKeyRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetGCPServiceAccountKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -90774,7 +90866,7 @@ export interface GetGitLabGroupAccessTokenRotationResponseSecretRotationParamete
     | undefined;
 }
 export type GetGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface GetGitLabGroupAccessTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -90800,7 +90892,7 @@ export interface GetGitLabGroupAccessTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetGitLabGroupAccessTokenRotationResponseSecretRotationType;
   parameters: GetGitLabGroupAccessTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetGitLabGroupAccessTokenRotationResponse {
   secretRotation: GetGitLabGroupAccessTokenRotationResponseSecretRotation;
@@ -90871,7 +90963,7 @@ export interface GetGitLabGroupAccessTokenRotationByNameResponseSecretRotationPa
     | undefined;
 }
 export type GetGitLabGroupAccessTokenRotationByNameResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface GetGitLabGroupAccessTokenRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -90897,7 +90989,7 @@ export interface GetGitLabGroupAccessTokenRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetGitLabGroupAccessTokenRotationByNameResponseSecretRotationType;
   parameters: GetGitLabGroupAccessTokenRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetGitLabGroupAccessTokenRotationByNameResponse {
   secretRotation: GetGitLabGroupAccessTokenRotationByNameResponseSecretRotation;
@@ -90924,7 +91016,7 @@ export interface GetGitLabGroupAccessTokenRotationGeneratedCredentialsResponseGe
   /** The GitLab ID of the generated token. */
   tokenId: string;
   /** The value of the generated token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The settings the token was created with. Infisical rotates the token in place while these match the rotation's parameters, and replaces it with a new token when they don't. Absent for tokens created before Infisical recorded them. */
   settings?:
     | GetGitLabGroupAccessTokenRotationGeneratedCredentialsResponseGeneratedCredentialsItemSettings
@@ -91197,7 +91289,7 @@ export interface GetGitLabServiceAccountTokenRotationResponseSecretRotationParam
   scopes: GetGitLabServiceAccountTokenRotationResponseSecretRotationParametersScopesList;
 }
 export type GetGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface GetGitLabServiceAccountTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -91223,7 +91315,7 @@ export interface GetGitLabServiceAccountTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetGitLabServiceAccountTokenRotationResponseSecretRotationType;
   parameters: GetGitLabServiceAccountTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetGitLabServiceAccountTokenRotationResponse {
   secretRotation: GetGitLabServiceAccountTokenRotationResponseSecretRotation;
@@ -91284,7 +91376,7 @@ export interface GetGitLabServiceAccountTokenRotationByNameResponseSecretRotatio
   scopes: GetGitLabServiceAccountTokenRotationByNameResponseSecretRotationParametersScopesList;
 }
 export type GetGitLabServiceAccountTokenRotationByNameResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface GetGitLabServiceAccountTokenRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -91310,7 +91402,7 @@ export interface GetGitLabServiceAccountTokenRotationByNameResponseSecretRotatio
   lastRotationMessage?: string | null | undefined;
   type: GetGitLabServiceAccountTokenRotationByNameResponseSecretRotationType;
   parameters: GetGitLabServiceAccountTokenRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetGitLabServiceAccountTokenRotationByNameResponse {
   secretRotation: GetGitLabServiceAccountTokenRotationByNameResponseSecretRotation;
@@ -91337,7 +91429,7 @@ export interface GetGitLabServiceAccountTokenRotationGeneratedCredentialsRespons
   /** The GitLab ID of the generated token. */
   tokenId: string;
   /** The value of the generated token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The settings the token was created with. Infisical rotates the token in place while these match the rotation's parameters, and replaces it with a new token when they don't. Absent for tokens created before Infisical recorded them. */
   settings?:
     | GetGitLabServiceAccountTokenRotationGeneratedCredentialsResponseGeneratedCredentialsItemSettings
@@ -92467,7 +92559,7 @@ export interface GetHPiLOLocalAccountRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type GetHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetHPiLOLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -92493,7 +92585,7 @@ export interface GetHPiLOLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetHPiLOLocalAccountRotationResponseSecretRotationType;
   parameters: GetHPiLOLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetHPiLOLocalAccountRotationResponse {
   secretRotation: GetHPiLOLocalAccountRotationResponseSecretRotation;
@@ -92545,7 +92637,7 @@ export interface GetHPiLOLocalAccountRotationByNameResponseSecretRotationParamet
     | undefined;
 }
 export type GetHPiLOLocalAccountRotationByNameResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetHPiLOLocalAccountRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -92571,7 +92663,7 @@ export interface GetHPiLOLocalAccountRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetHPiLOLocalAccountRotationByNameResponseSecretRotationType;
   parameters: GetHPiLOLocalAccountRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetHPiLOLocalAccountRotationByNameResponse {
   secretRotation: GetHPiLOLocalAccountRotationByNameResponseSecretRotation;
@@ -94488,7 +94580,7 @@ export interface GetKmsKeyPrivateKeyRequest {
   keyId: string;
 }
 export interface GetKmsKeyPrivateKeyResponse {
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export interface GetKmsKeyPublicJwksRequest {
   /** The ID of the key whose published public key to return. */
@@ -95222,7 +95314,7 @@ export interface GetLDAPPasswordRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type GetLDAPPasswordRotationResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface GetLDAPPasswordRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -95248,7 +95340,7 @@ export interface GetLDAPPasswordRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetLDAPPasswordRotationResponseSecretRotationType;
   parameters: GetLDAPPasswordRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetLDAPPasswordRotationResponse {
   secretRotation: GetLDAPPasswordRotationResponseSecretRotation;
@@ -95298,7 +95390,7 @@ export interface GetLDAPPasswordRotationByNameResponseSecretRotationParameters {
     | undefined;
 }
 export type GetLDAPPasswordRotationByNameResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface GetLDAPPasswordRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -95324,7 +95416,7 @@ export interface GetLDAPPasswordRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetLDAPPasswordRotationByNameResponseSecretRotationType;
   parameters: GetLDAPPasswordRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetLDAPPasswordRotationByNameResponse {
   secretRotation: GetLDAPPasswordRotationByNameResponseSecretRotation;
@@ -95335,7 +95427,7 @@ export interface GetLDAPPasswordRotationGeneratedCredentialsRequest {
 }
 export interface GetLDAPPasswordRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   dn: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type GetLDAPPasswordRotationGeneratedCredentialsResponseGeneratedCredentialsList =
   Array<GetLDAPPasswordRotationGeneratedCredentialsResponseGeneratedCredentialsItem>;
@@ -95550,7 +95642,7 @@ export interface GetLiteLLMAPIKeyRotationResponseSecretRotationParameters {
   models?: GetLiteLLMAPIKeyRotationResponseSecretRotationParametersModelsList | undefined;
 }
 export type GetLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetLiteLLMAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -95576,7 +95668,7 @@ export interface GetLiteLLMAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetLiteLLMAPIKeyRotationResponseSecretRotationType;
   parameters: GetLiteLLMAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetLiteLLMAPIKeyRotationResponse {
   secretRotation: GetLiteLLMAPIKeyRotationResponseSecretRotation;
@@ -95620,7 +95712,7 @@ export interface GetLiteLLMAPIKeyRotationByNameResponseSecretRotationParameters 
   models?: GetLiteLLMAPIKeyRotationByNameResponseSecretRotationParametersModelsList | undefined;
 }
 export type GetLiteLLMAPIKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetLiteLLMAPIKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -95646,7 +95738,7 @@ export interface GetLiteLLMAPIKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetLiteLLMAPIKeyRotationByNameResponseSecretRotationType;
   parameters: GetLiteLLMAPIKeyRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetLiteLLMAPIKeyRotationByNameResponse {
   secretRotation: GetLiteLLMAPIKeyRotationByNameResponseSecretRotation;
@@ -95964,7 +96056,7 @@ export type GetMicrosoftSQLServerCredentialsRotationResponseSecretRotationParame
 export type GetMicrosoftSQLServerCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetMicrosoftSQLServerCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetMicrosoftSQLServerCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -95990,7 +96082,7 @@ export interface GetMicrosoftSQLServerCredentialsRotationResponseSecretRotation 
   lastRotationMessage?: string | null | undefined;
   type: GetMicrosoftSQLServerCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetMicrosoftSQLServerCredentialsRotationResponse {
   secretRotation: GetMicrosoftSQLServerCredentialsRotationResponseSecretRotation;
@@ -96028,7 +96120,7 @@ export type GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRotation
 export type GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -96054,7 +96146,7 @@ export interface GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRot
   lastRotationMessage?: string | null | undefined;
   type: GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetMicrosoftSQLServerCredentialsRotationByNameResponse {
   secretRotation: GetMicrosoftSQLServerCredentialsRotationByNameResponseSecretRotation;
@@ -96205,7 +96297,7 @@ export type GetMongoDBCredentialsRotationResponseSecretRotationType = "mongodb-c
 export type GetMongoDBCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type GetMongoDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetMongoDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -96231,7 +96323,7 @@ export interface GetMongoDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetMongoDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetMongoDBCredentialsRotationResponse {
   secretRotation: GetMongoDBCredentialsRotationResponseSecretRotation;
@@ -96262,7 +96354,7 @@ export type GetMongoDBCredentialsRotationByNameResponseSecretRotationType = "mon
 export type GetMongoDBCredentialsRotationByNameResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type GetMongoDBCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetMongoDBCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -96288,7 +96380,7 @@ export interface GetMongoDBCredentialsRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetMongoDBCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetMongoDBCredentialsRotationByNameResponse {
   secretRotation: GetMongoDBCredentialsRotationByNameResponseSecretRotation;
@@ -96549,7 +96641,7 @@ export type GetMySQLCredentialsRotationResponseSecretRotationParametersPasswordR
 export type GetMySQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetMySQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetMySQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -96575,7 +96667,7 @@ export interface GetMySQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetMySQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetMySQLCredentialsRotationResponse {
   secretRotation: GetMySQLCredentialsRotationResponseSecretRotation;
@@ -96611,7 +96703,7 @@ export type GetMySQLCredentialsRotationByNameResponseSecretRotationParametersPas
 export type GetMySQLCredentialsRotationByNameResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetMySQLCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetMySQLCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -96637,7 +96729,7 @@ export interface GetMySQLCredentialsRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetMySQLCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetMySQLCredentialsRotationByNameResponse {
   secretRotation: GetMySQLCredentialsRotationByNameResponseSecretRotation;
@@ -98219,7 +98311,7 @@ export interface GetOidcConfigResponse {
   mfaClaimName?: string | undefined;
   mfaAmrValues?: GetOidcConfigResponseMfaAmrValuesList | null | undefined;
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 export interface GetOktaAppConnectionRequest {
   /** The ID of the Okta Connection to retrieve. */
@@ -98349,7 +98441,7 @@ export type GetOktaClientSecretRotationResponseSecretRotationType = "okta-client
 export type GetOktaClientSecretRotationResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type GetOktaClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetOktaClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -98375,7 +98467,7 @@ export interface GetOktaClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOktaClientSecretRotationResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOktaClientSecretRotationResponse {
   secretRotation: GetOktaClientSecretRotationResponseSecretRotation;
@@ -98406,7 +98498,7 @@ export type GetOktaClientSecretRotationByNameResponseSecretRotationType = "okta-
 export type GetOktaClientSecretRotationByNameResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type GetOktaClientSecretRotationByNameResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface GetOktaClientSecretRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -98432,7 +98524,7 @@ export interface GetOktaClientSecretRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOktaClientSecretRotationByNameResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOktaClientSecretRotationByNameResponse {
   secretRotation: GetOktaClientSecretRotationByNameResponseSecretRotation;
@@ -99060,7 +99152,7 @@ export type GetOpenAIServiceAccountRotationResponseSecretRotationType = "openai-
 export type GetOpenAIServiceAccountRotationResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type GetOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetOpenAIServiceAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -99086,7 +99178,7 @@ export interface GetOpenAIServiceAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOpenAIServiceAccountRotationResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOpenAIServiceAccountRotationResponse {
   secretRotation: GetOpenAIServiceAccountRotationResponseSecretRotation;
@@ -99118,7 +99210,7 @@ export type GetOpenAIServiceAccountRotationByNameResponseSecretRotationType =
 export type GetOpenAIServiceAccountRotationByNameResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type GetOpenAIServiceAccountRotationByNameResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetOpenAIServiceAccountRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -99144,7 +99236,7 @@ export interface GetOpenAIServiceAccountRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOpenAIServiceAccountRotationByNameResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOpenAIServiceAccountRotationByNameResponse {
   secretRotation: GetOpenAIServiceAccountRotationByNameResponseSecretRotation;
@@ -99154,7 +99246,7 @@ export interface GetOpenAIServiceAccountRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetOpenAIServiceAccountRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   serviceAccountId: string;
 }
 export type GetOpenAIServiceAccountRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -99205,7 +99297,7 @@ export interface GetOpenRouterAPIKeyRotationResponseSecretRotationParameters {
   includeByokInLimit?: boolean | null | undefined;
 }
 export type GetOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetOpenRouterAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -99231,7 +99323,7 @@ export interface GetOpenRouterAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOpenRouterAPIKeyRotationResponseSecretRotationType;
   parameters: GetOpenRouterAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOpenRouterAPIKeyRotationResponse {
   secretRotation: GetOpenRouterAPIKeyRotationResponseSecretRotation;
@@ -99280,7 +99372,7 @@ export interface GetOpenRouterAPIKeyRotationByNameResponseSecretRotationParamete
   includeByokInLimit?: boolean | null | undefined;
 }
 export type GetOpenRouterAPIKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetOpenRouterAPIKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -99306,7 +99398,7 @@ export interface GetOpenRouterAPIKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOpenRouterAPIKeyRotationByNameResponseSecretRotationType;
   parameters: GetOpenRouterAPIKeyRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOpenRouterAPIKeyRotationByNameResponse {
   secretRotation: GetOpenRouterAPIKeyRotationByNameResponseSecretRotation;
@@ -99316,7 +99408,7 @@ export interface GetOpenRouterAPIKeyRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetOpenRouterAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   keyHash: string;
 }
 export type GetOpenRouterAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -99569,7 +99661,7 @@ export type GetOracleDBCredentialsRotationResponseSecretRotationParametersPasswo
 export type GetOracleDBCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetOracleDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetOracleDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -99595,7 +99687,7 @@ export interface GetOracleDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOracleDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOracleDBCredentialsRotationResponse {
   secretRotation: GetOracleDBCredentialsRotationResponseSecretRotation;
@@ -99631,7 +99723,7 @@ export type GetOracleDBCredentialsRotationByNameResponseSecretRotationParameters
 export type GetOracleDBCredentialsRotationByNameResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetOracleDBCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetOracleDBCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -99657,7 +99749,7 @@ export interface GetOracleDBCredentialsRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetOracleDBCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetOracleDBCredentialsRotationByNameResponse {
   secretRotation: GetOracleDBCredentialsRotationByNameResponseSecretRotation;
@@ -100801,7 +100893,7 @@ export interface GetPkiCertificateBundleResponse {
   /** The certificate chain of the certificate. */
   certificateChain: string | null;
   /** The private key of the certificate. */
-  privateKey: string | Redacted.Redacted<string> | null;
+  privateKey: Redacted.Redacted<string> | null;
   /** The serial number of the certificate. */
   serialNumber: string;
 }
@@ -101017,7 +101109,7 @@ export interface GetPkiCertificateProfileAcmeEabSecretRevealRequest {
 }
 export interface GetPkiCertificateProfileAcmeEabSecretRevealResponse {
   eabKid: string;
-  eabSecret: string | Redacted.Redacted<string>;
+  eabSecret: Redacted.Redacted<string>;
 }
 export interface GetPkiCertificateProfileCertificateLatestActiveBundleRequest {
   id: string;
@@ -101025,7 +101117,7 @@ export interface GetPkiCertificateProfileCertificateLatestActiveBundleRequest {
 export interface GetPkiCertificateProfileCertificateLatestActiveBundleResponse {
   certificate: string | null;
   certificateChain: string | null;
-  privateKey: string | Redacted.Redacted<string> | null;
+  privateKey: Redacted.Redacted<string> | null;
   serialNumber: string | null;
 }
 export interface GetPkiCertificateProfileSlugRequest {
@@ -101707,9 +101799,9 @@ export interface GetPkiSyncAwsSecretsManagerResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type GetPkiSyncAwsSecretsManagerResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type GetPkiSyncAwsSecretsManagerResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type GetPkiSyncAwsSecretsManagerResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -101736,7 +101828,7 @@ export interface GetPkiSyncAwsSecretsManagerResponse {
   destination: GetPkiSyncAwsSecretsManagerResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: GetPkiSyncAwsSecretsManagerResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -101900,8 +101992,8 @@ export interface GetPkiSyncChefRequest {
 export type GetPkiSyncChefResponseDestination = "chef";
 export type GetPkiSyncChefResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type GetPkiSyncChefResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type GetPkiSyncChefResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type GetPkiSyncChefResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type GetPkiSyncChefResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -101926,7 +102018,7 @@ export interface GetPkiSyncChefResponse {
   destination: GetPkiSyncChefResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -102940,7 +103032,7 @@ export type GetPostgreSQLCredentialsRotationResponseSecretRotationParametersPass
 export type GetPostgreSQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetPostgreSQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetPostgreSQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -102966,7 +103058,7 @@ export interface GetPostgreSQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetPostgreSQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetPostgreSQLCredentialsRotationResponse {
   secretRotation: GetPostgreSQLCredentialsRotationResponseSecretRotation;
@@ -103003,7 +103095,7 @@ export type GetPostgreSQLCredentialsRotationByNameResponseSecretRotationParamete
 export type GetPostgreSQLCredentialsRotationByNameResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type GetPostgreSQLCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetPostgreSQLCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -103029,7 +103121,7 @@ export interface GetPostgreSQLCredentialsRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetPostgreSQLCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetPostgreSQLCredentialsRotationByNameResponse {
   secretRotation: GetPostgreSQLCredentialsRotationByNameResponseSecretRotation;
@@ -103713,7 +103805,7 @@ export type GetProxiedServiceResponseServiceCredentialsItemSubstitutionSurfacesL
 export interface GetProxiedServiceResponseServiceCredentialsItem {
   id: string;
   serviceId: string;
-  secretKey?: string | Redacted.Redacted<string> | null | undefined;
+  secretKey?: Redacted.Redacted<string> | null | undefined;
   role: string;
   headerName?: string | null | undefined;
   headerPrefix?: string | null | undefined;
@@ -103760,7 +103852,7 @@ export type GetProxiedServiceSlugResponseServiceCredentialsItemSubstitutionSurfa
 export interface GetProxiedServiceSlugResponseServiceCredentialsItem {
   id: string;
   serviceId: string;
-  secretKey?: string | Redacted.Redacted<string> | null | undefined;
+  secretKey?: Redacted.Redacted<string> | null | undefined;
   role: string;
   headerName?: string | null | undefined;
   headerPrefix?: string | null | undefined;
@@ -104588,7 +104680,7 @@ export type GetRedisCredentialsRotationResponseSecretRotationParametersPasswordR
 export type GetRedisCredentialsRotationResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type GetRedisCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetRedisCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -104614,7 +104706,7 @@ export interface GetRedisCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetRedisCredentialsRotationResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetRedisCredentialsRotationResponse {
   secretRotation: GetRedisCredentialsRotationResponseSecretRotation;
@@ -104650,7 +104742,7 @@ export type GetRedisCredentialsRotationByNameResponseSecretRotationParametersPas
 export type GetRedisCredentialsRotationByNameResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type GetRedisCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetRedisCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -104676,7 +104768,7 @@ export interface GetRedisCredentialsRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetRedisCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetRedisCredentialsRotationByNameResponse {
   secretRotation: GetRedisCredentialsRotationByNameResponseSecretRotation;
@@ -105631,7 +105723,7 @@ export type GetSalesforceOAuthCredentialsRotationResponseSecretRotationType =
 export type GetSalesforceOAuthCredentialsRotationResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type GetSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetSalesforceOAuthCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -105657,7 +105749,7 @@ export interface GetSalesforceOAuthCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetSalesforceOAuthCredentialsRotationResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetSalesforceOAuthCredentialsRotationResponse {
   secretRotation: GetSalesforceOAuthCredentialsRotationResponseSecretRotation;
@@ -105690,7 +105782,7 @@ export type GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotationTyp
 export type GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -105716,7 +105808,7 @@ export interface GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotati
   lastRotationMessage?: string | null | undefined;
   type: GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetSalesforceOAuthCredentialsRotationByNameResponse {
   secretRotation: GetSalesforceOAuthCredentialsRotationByNameResponseSecretRotation;
@@ -105727,7 +105819,7 @@ export interface GetSalesforceOAuthCredentialsRotationGeneratedCredentialsReques
 }
 export interface GetSalesforceOAuthCredentialsRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
   consumerKey: string;
-  consumerSecret: string | Redacted.Redacted<string>;
+  consumerSecret: Redacted.Redacted<string>;
   stagedCredentialUrl: string;
 }
 export type GetSalesforceOAuthCredentialsRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -105787,8 +105879,8 @@ export interface GetSecretByIdV4ResponseSecret {
   environment: string;
   version: number;
   type: string;
-  secretKey: string | Redacted.Redacted<string>;
-  secretValue: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
+  secretValue: Redacted.Redacted<string>;
   secretComment: string;
   secretReminderNote?: string | null | undefined;
   secretReminderRepeatDays?: number | null | undefined;
@@ -105842,8 +105934,8 @@ export interface GetSecretByNameV4ResponseSecret {
   environment: string;
   version: number;
   type: string;
-  secretKey: string | Redacted.Redacted<string>;
-  secretValue: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
+  secretValue: Redacted.Redacted<string>;
   secretComment: string;
   secretReminderNote?: string | null | undefined;
   secretReminderRepeatDays?: number | null | undefined;
@@ -106872,7 +106964,7 @@ export interface GetSnowflakeUserKeyPairRotationResponseSecretRotationParameters
     | undefined;
 }
 export type GetSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface GetSnowflakeUserKeyPairRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -106898,7 +106990,7 @@ export interface GetSnowflakeUserKeyPairRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetSnowflakeUserKeyPairRotationResponseSecretRotationType;
   parameters: GetSnowflakeUserKeyPairRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetSnowflakeUserKeyPairRotationResponse {
   secretRotation: GetSnowflakeUserKeyPairRotationResponseSecretRotation;
@@ -106944,7 +107036,7 @@ export interface GetSnowflakeUserKeyPairRotationByNameResponseSecretRotationPara
     | undefined;
 }
 export type GetSnowflakeUserKeyPairRotationByNameResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface GetSnowflakeUserKeyPairRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -106970,7 +107062,7 @@ export interface GetSnowflakeUserKeyPairRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetSnowflakeUserKeyPairRotationByNameResponseSecretRotationType;
   parameters: GetSnowflakeUserKeyPairRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetSnowflakeUserKeyPairRotationByNameResponse {
   secretRotation: GetSnowflakeUserKeyPairRotationByNameResponseSecretRotation;
@@ -106980,7 +107072,7 @@ export interface GetSnowflakeUserKeyPairRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetSnowflakeUserKeyPairRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   publicKey: string;
 }
 export type GetSnowflakeUserKeyPairRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -107780,7 +107872,7 @@ export interface GetStripeAPIKeyRotationResponseSecretRotationParameters {
   permissions: GetStripeAPIKeyRotationResponseSecretRotationParametersPermissionsList;
 }
 export type GetStripeAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetStripeAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -107806,7 +107898,7 @@ export interface GetStripeAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetStripeAPIKeyRotationResponseSecretRotationType;
   parameters: GetStripeAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetStripeAPIKeyRotationResponse {
   secretRotation: GetStripeAPIKeyRotationResponseSecretRotation;
@@ -108004,7 +108096,7 @@ export interface GetStripeAPIKeyRotationByNameResponseSecretRotationParameters {
   permissions: GetStripeAPIKeyRotationByNameResponseSecretRotationParametersPermissionsList;
 }
 export type GetStripeAPIKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetStripeAPIKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -108030,7 +108122,7 @@ export interface GetStripeAPIKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetStripeAPIKeyRotationByNameResponseSecretRotationType;
   parameters: GetStripeAPIKeyRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetStripeAPIKeyRotationByNameResponse {
   secretRotation: GetStripeAPIKeyRotationByNameResponseSecretRotation;
@@ -108188,7 +108280,7 @@ export interface GetSupabaseAPIKeyRotationResponseSecretRotationParameters {
   keyType: GetSupabaseAPIKeyRotationResponseSecretRotationParametersKeyType;
 }
 export type GetSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetSupabaseAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -108214,7 +108306,7 @@ export interface GetSupabaseAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetSupabaseAPIKeyRotationResponseSecretRotationType;
   parameters: GetSupabaseAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetSupabaseAPIKeyRotationResponse {
   secretRotation: GetSupabaseAPIKeyRotationResponseSecretRotation;
@@ -108253,7 +108345,7 @@ export interface GetSupabaseAPIKeyRotationByNameResponseSecretRotationParameters
   keyType: GetSupabaseAPIKeyRotationByNameResponseSecretRotationParametersKeyType;
 }
 export type GetSupabaseAPIKeyRotationByNameResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface GetSupabaseAPIKeyRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -108279,7 +108371,7 @@ export interface GetSupabaseAPIKeyRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetSupabaseAPIKeyRotationByNameResponseSecretRotationType;
   parameters: GetSupabaseAPIKeyRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetSupabaseAPIKeyRotationByNameResponse {
   secretRotation: GetSupabaseAPIKeyRotationByNameResponseSecretRotation;
@@ -108289,7 +108381,7 @@ export interface GetSupabaseAPIKeyRotationGeneratedCredentialsRequest {
   rotationId: string;
 }
 export interface GetSupabaseAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsItem {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   keyId: string;
 }
 export type GetSupabaseAPIKeyRotationGeneratedCredentialsResponseGeneratedCredentialsList =
@@ -109834,7 +109926,7 @@ export interface GetUnixLinuxLocalAccountRotationResponseSecretRotationParameter
   useSudo?: boolean | undefined;
 }
 export type GetUnixLinuxLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetUnixLinuxLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -109860,7 +109952,7 @@ export interface GetUnixLinuxLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetUnixLinuxLocalAccountRotationResponseSecretRotationType;
   parameters: GetUnixLinuxLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetUnixLinuxLocalAccountRotationResponse {
   secretRotation: GetUnixLinuxLocalAccountRotationResponseSecretRotation;
@@ -109913,7 +110005,7 @@ export interface GetUnixLinuxLocalAccountRotationByNameResponseSecretRotationPar
   useSudo?: boolean | undefined;
 }
 export type GetUnixLinuxLocalAccountRotationByNameResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetUnixLinuxLocalAccountRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -109939,7 +110031,7 @@ export interface GetUnixLinuxLocalAccountRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetUnixLinuxLocalAccountRotationByNameResponseSecretRotationType;
   parameters: GetUnixLinuxLocalAccountRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetUnixLinuxLocalAccountRotationByNameResponse {
   secretRotation: GetUnixLinuxLocalAccountRotationByNameResponseSecretRotation;
@@ -110857,7 +110949,7 @@ export interface GetWindowsLocalAccountRotationResponseSecretRotationParameters 
     | undefined;
 }
 export type GetWindowsLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetWindowsLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -110883,7 +110975,7 @@ export interface GetWindowsLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetWindowsLocalAccountRotationResponseSecretRotationType;
   parameters: GetWindowsLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetWindowsLocalAccountRotationResponse {
   secretRotation: GetWindowsLocalAccountRotationResponseSecretRotation;
@@ -110934,7 +111026,7 @@ export interface GetWindowsLocalAccountRotationByNameResponseSecretRotationParam
     | undefined;
 }
 export type GetWindowsLocalAccountRotationByNameResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface GetWindowsLocalAccountRotationByNameResponseSecretRotation {
   id: string;
   name: string;
@@ -110960,7 +111052,7 @@ export interface GetWindowsLocalAccountRotationByNameResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: GetWindowsLocalAccountRotationByNameResponseSecretRotationType;
   parameters: GetWindowsLocalAccountRotationByNameResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface GetWindowsLocalAccountRotationByNameResponse {
   secretRotation: GetWindowsLocalAccountRotationByNameResponseSecretRotation;
@@ -112639,7 +112731,7 @@ export interface ImportCertificateResponse {
   /** The certificate chain associated with the imported certificate. Returned only when a chain was supplied at import. */
   certificateChain?: string | undefined;
   /** The PEM-encoded private key associated with the imported certificate. Returned only when a private key was supplied at import. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** The serial number of the imported certificate. */
   serialNumber: string;
 }
@@ -115406,7 +115498,7 @@ export interface ImportPkiCertificateCertificateResponse {
   /** The certificate chain associated with the imported certificate. Returned only when a chain was supplied at import. */
   certificateChain?: string | undefined;
   /** The PEM-encoded private key associated with the imported certificate. Returned only when a private key was supplied at import. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** The serial number of the imported certificate. */
   serialNumber: string;
 }
@@ -119670,7 +119762,7 @@ export interface ListAppConnectionOptionsResponseAppConnectionOptionsItemCase0 {
   name: ListAppConnectionOptionsResponseAppConnectionOptionsItemCase0Name;
   app: ListAppConnectionOptionsResponseAppConnectionOptionsItemCase0App;
   methods: ListAppConnectionOptionsResponseAppConnectionOptionsItemCase0MethodsList;
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
 }
 export type ListAppConnectionOptionsResponseAppConnectionOptionsItemCase1Name = "GitHub";
 export type ListAppConnectionOptionsResponseAppConnectionOptionsItemCase1App = "github";
@@ -127577,7 +127669,7 @@ export type ListAuth0ClientSecretRotationsResponseSecretRotationsItemType = "aut
 export type ListAuth0ClientSecretRotationsResponseSecretRotationsItemParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type ListAuth0ClientSecretRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListAuth0ClientSecretRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -127603,7 +127695,7 @@ export interface ListAuth0ClientSecretRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListAuth0ClientSecretRotationsResponseSecretRotationsItemType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListAuth0ClientSecretRotationsResponseSecretRotationsList =
   Array<ListAuth0ClientSecretRotationsResponseSecretRotationsItem>;
@@ -128439,7 +128531,7 @@ export interface ListAWSIAMUserSecretRotationsResponseSecretRotationsItemParamet
   region?: ListAWSIAMUserSecretRotationsResponseSecretRotationsItemParametersRegion | undefined;
 }
 export type ListAWSIAMUserSecretRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListAWSIAMUserSecretRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -128465,7 +128557,7 @@ export interface ListAWSIAMUserSecretRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListAWSIAMUserSecretRotationsResponseSecretRotationsItemType;
   parameters: ListAWSIAMUserSecretRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListAWSIAMUserSecretRotationsResponseSecretRotationsList =
   Array<ListAWSIAMUserSecretRotationsResponseSecretRotationsItem>;
@@ -128685,9 +128777,9 @@ export interface ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItemDestinationCon
   keyId?: string | undefined;
 }
 export type ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItemSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItemSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItemLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -128715,7 +128807,7 @@ export interface ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItem {
   destination: ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItemDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: ListAwsSecretsManagerPkiSyncsResponsePkiSyncsItemDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -129366,7 +129458,7 @@ export type ListAzureClientSecretRotationsResponseSecretRotationsItemType = "azu
 export type ListAzureClientSecretRotationsResponseSecretRotationsItemParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type ListAzureClientSecretRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListAzureClientSecretRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -129392,7 +129484,7 @@ export interface ListAzureClientSecretRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListAzureClientSecretRotationsResponseSecretRotationsItemType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListAzureClientSecretRotationsResponseSecretRotationsList =
   Array<ListAzureClientSecretRotationsResponseSecretRotationsItem>;
@@ -132529,7 +132621,7 @@ export interface ListCertificateProfilesResponseCertificateProfilesItemMetrics {
 export interface ListCertificateProfilesResponseCertificateProfilesItemEstConfig {
   id: string;
   disableBootstrapCaValidation: boolean;
-  passphrase?: string | Redacted.Redacted<string> | undefined;
+  passphrase?: Redacted.Redacted<string> | undefined;
   caChain?: string | undefined;
 }
 export type ListCertificateProfilesResponseCertificateProfilesItemApiConfig =
@@ -132846,8 +132938,8 @@ export type ListChefPkiSyncsResponsePkiSyncsItemDestination = "chef";
 export type ListChefPkiSyncsResponsePkiSyncsItemDestinationConfig =
   CreateChefPkiSyncRequestDestinationConfig;
 export type ListChefPkiSyncsResponsePkiSyncsItemSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type ListChefPkiSyncsResponsePkiSyncsItemSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type ListChefPkiSyncsResponsePkiSyncsItemSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type ListChefPkiSyncsResponsePkiSyncsItemLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -132874,7 +132966,7 @@ export interface ListChefPkiSyncsResponsePkiSyncsItem {
   destination: ListChefPkiSyncsResponsePkiSyncsItemDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -133202,7 +133294,7 @@ export type ListClickHouseCredentialsRotationsResponseSecretRotationsItemType =
 export type ListClickHouseCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type ListClickHouseCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListClickHouseCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -133228,7 +133320,7 @@ export interface ListClickHouseCredentialsRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListClickHouseCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListClickHouseCredentialsRotationsResponseSecretRotationsList =
   Array<ListClickHouseCredentialsRotationsResponseSecretRotationsItem>;
@@ -133437,7 +133529,7 @@ export interface ListCloudflareAPITokenRotationsResponseSecretRotationsItemParam
     | undefined;
 }
 export type ListCloudflareAPITokenRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface ListCloudflareAPITokenRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -133463,7 +133555,7 @@ export interface ListCloudflareAPITokenRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListCloudflareAPITokenRotationsResponseSecretRotationsItemType;
   parameters: ListCloudflareAPITokenRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListCloudflareAPITokenRotationsResponseSecretRotationsList =
   Array<ListCloudflareAPITokenRotationsResponseSecretRotationsItem>;
@@ -133758,7 +133850,7 @@ export interface ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItemPa
     | undefined;
 }
 export type ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -133784,7 +133876,7 @@ export interface ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItemType;
   parameters: ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListCloudflareR2AccessKeyRotationsResponseSecretRotationsList =
   Array<ListCloudflareR2AccessKeyRotationsResponseSecretRotationsItem>;
@@ -134489,7 +134581,7 @@ export type ListDatabricksServicePrincipalSecretRotationsResponseSecretRotations
 export type ListDatabricksServicePrincipalSecretRotationsResponseSecretRotationsItemParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type ListDatabricksServicePrincipalSecretRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListDatabricksServicePrincipalSecretRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -134515,7 +134607,7 @@ export interface ListDatabricksServicePrincipalSecretRotationsResponseSecretRota
   lastRotationMessage?: string | null | undefined;
   type: ListDatabricksServicePrincipalSecretRotationsResponseSecretRotationsItemType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListDatabricksServicePrincipalSecretRotationsResponseSecretRotationsList =
   Array<ListDatabricksServicePrincipalSecretRotationsResponseSecretRotationsItem>;
@@ -134542,7 +134634,7 @@ export type ListDatadogAPIKeyRotationsResponseSecretRotationsItemType = "datadog
 export type ListDatadogAPIKeyRotationsResponseSecretRotationsItemParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type ListDatadogAPIKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListDatadogAPIKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -134568,7 +134660,7 @@ export interface ListDatadogAPIKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListDatadogAPIKeyRotationsResponseSecretRotationsItemType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListDatadogAPIKeyRotationsResponseSecretRotationsList =
   Array<ListDatadogAPIKeyRotationsResponseSecretRotationsItem>;
@@ -135031,7 +135123,7 @@ export interface ListDBTServiceTokenRotationsResponseSecretRotationsItemParamete
   permissionGrants: ListDBTServiceTokenRotationsResponseSecretRotationsItemParametersPermissionGrantsList;
 }
 export type ListDBTServiceTokenRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface ListDBTServiceTokenRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -135057,7 +135149,7 @@ export interface ListDBTServiceTokenRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListDBTServiceTokenRotationsResponseSecretRotationsItemType;
   parameters: ListDBTServiceTokenRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListDBTServiceTokenRotationsResponseSecretRotationsList =
   Array<ListDBTServiceTokenRotationsResponseSecretRotationsItem>;
@@ -136316,7 +136408,7 @@ export type ListFireworksSecretRotationsResponseSecretRotationsItemType = "firew
 export type ListFireworksSecretRotationsResponseSecretRotationsItemParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type ListFireworksSecretRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListFireworksSecretRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -136342,7 +136434,7 @@ export interface ListFireworksSecretRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListFireworksSecretRotationsResponseSecretRotationsItemType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListFireworksSecretRotationsResponseSecretRotationsList =
   Array<ListFireworksSecretRotationsResponseSecretRotationsItem>;
@@ -136996,7 +137088,7 @@ export type ListGCPServiceAccountKeyRotationsResponseSecretRotationsItemType =
 export type ListGCPServiceAccountKeyRotationsResponseSecretRotationsItemParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type ListGCPServiceAccountKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListGCPServiceAccountKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -137022,7 +137114,7 @@ export interface ListGCPServiceAccountKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListGCPServiceAccountKeyRotationsResponseSecretRotationsItemType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListGCPServiceAccountKeyRotationsResponseSecretRotationsList =
   Array<ListGCPServiceAccountKeyRotationsResponseSecretRotationsItem>;
@@ -137641,7 +137733,7 @@ export interface ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItemP
     | undefined;
 }
 export type ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -137667,7 +137759,7 @@ export interface ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItem 
   lastRotationMessage?: string | null | undefined;
   type: ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItemType;
   parameters: ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListGitLabGroupAccessTokenRotationsResponseSecretRotationsList =
   Array<ListGitLabGroupAccessTokenRotationsResponseSecretRotationsItem>;
@@ -137828,7 +137920,7 @@ export interface ListGitLabServiceAccountTokenRotationsResponseSecretRotationsIt
   scopes: ListGitLabServiceAccountTokenRotationsResponseSecretRotationsItemParametersScopesList;
 }
 export type ListGitLabServiceAccountTokenRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface ListGitLabServiceAccountTokenRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -137854,7 +137946,7 @@ export interface ListGitLabServiceAccountTokenRotationsResponseSecretRotationsIt
   lastRotationMessage?: string | null | undefined;
   type: ListGitLabServiceAccountTokenRotationsResponseSecretRotationsItemType;
   parameters: ListGitLabServiceAccountTokenRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListGitLabServiceAccountTokenRotationsResponseSecretRotationsList =
   Array<ListGitLabServiceAccountTokenRotationsResponseSecretRotationsItem>;
@@ -138687,7 +138779,7 @@ export interface ListHPiLOLocalAccountRotationsResponseSecretRotationsItemParame
     | undefined;
 }
 export type ListHPiLOLocalAccountRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListHPiLOLocalAccountRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -138713,7 +138805,7 @@ export interface ListHPiLOLocalAccountRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListHPiLOLocalAccountRotationsResponseSecretRotationsItemType;
   parameters: ListHPiLOLocalAccountRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListHPiLOLocalAccountRotationsResponseSecretRotationsList =
   Array<ListHPiLOLocalAccountRotationsResponseSecretRotationsItem>;
@@ -140515,7 +140607,7 @@ export interface ListLDAPPasswordRotationsResponseSecretRotationsItemParameters 
     | undefined;
 }
 export type ListLDAPPasswordRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface ListLDAPPasswordRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -140541,7 +140633,7 @@ export interface ListLDAPPasswordRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListLDAPPasswordRotationsResponseSecretRotationsItemType;
   parameters: ListLDAPPasswordRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export type ListLDAPPasswordRotationsResponseSecretRotationsList =
   Array<ListLDAPPasswordRotationsResponseSecretRotationsItem>;
@@ -140734,7 +140826,7 @@ export interface ListLiteLLMAPIKeyRotationsResponseSecretRotationsItemParameters
   models?: ListLiteLLMAPIKeyRotationsResponseSecretRotationsItemParametersModelsList | undefined;
 }
 export type ListLiteLLMAPIKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListLiteLLMAPIKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -140760,7 +140852,7 @@ export interface ListLiteLLMAPIKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListLiteLLMAPIKeyRotationsResponseSecretRotationsItemType;
   parameters: ListLiteLLMAPIKeyRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListLiteLLMAPIKeyRotationsResponseSecretRotationsList =
   Array<ListLiteLLMAPIKeyRotationsResponseSecretRotationsItem>;
@@ -140977,7 +141069,7 @@ export type ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsIte
 export type ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -141003,7 +141095,7 @@ export interface ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotatio
   lastRotationMessage?: string | null | undefined;
   type: ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsList =
   Array<ListMicrosoftSQLServerCredentialsRotationsResponseSecretRotationsItem>;
@@ -141105,7 +141197,7 @@ export type ListMongoDBCredentialsRotationsResponseSecretRotationsItemType = "mo
 export type ListMongoDBCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type ListMongoDBCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListMongoDBCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -141131,7 +141223,7 @@ export interface ListMongoDBCredentialsRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListMongoDBCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListMongoDBCredentialsRotationsResponseSecretRotationsList =
   Array<ListMongoDBCredentialsRotationsResponseSecretRotationsItem>;
@@ -141313,7 +141405,7 @@ export type ListMySQLCredentialsRotationsResponseSecretRotationsItemParametersPa
 export type ListMySQLCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListMySQLCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListMySQLCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -141339,7 +141431,7 @@ export interface ListMySQLCredentialsRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListMySQLCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListMySQLCredentialsRotationsResponseSecretRotationsList =
   Array<ListMySQLCredentialsRotationsResponseSecretRotationsItem>;
@@ -142396,7 +142488,7 @@ export type ListOktaClientSecretRotationsResponseSecretRotationsItemType = "okta
 export type ListOktaClientSecretRotationsResponseSecretRotationsItemParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type ListOktaClientSecretRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListOktaClientSecretRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -142422,7 +142514,7 @@ export interface ListOktaClientSecretRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListOktaClientSecretRotationsResponseSecretRotationsItemType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListOktaClientSecretRotationsResponseSecretRotationsList =
   Array<ListOktaClientSecretRotationsResponseSecretRotationsItem>;
@@ -142807,7 +142899,7 @@ export type ListOpenAIServiceAccountRotationsResponseSecretRotationsItemType =
 export type ListOpenAIServiceAccountRotationsResponseSecretRotationsItemParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type ListOpenAIServiceAccountRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListOpenAIServiceAccountRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -142833,7 +142925,7 @@ export interface ListOpenAIServiceAccountRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListOpenAIServiceAccountRotationsResponseSecretRotationsItemType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListOpenAIServiceAccountRotationsResponseSecretRotationsList =
   Array<ListOpenAIServiceAccountRotationsResponseSecretRotationsItem>;
@@ -142878,7 +142970,7 @@ export interface ListOpenRouterAPIKeyRotationsResponseSecretRotationsItemParamet
   includeByokInLimit?: boolean | null | undefined;
 }
 export type ListOpenRouterAPIKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListOpenRouterAPIKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -142904,7 +142996,7 @@ export interface ListOpenRouterAPIKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListOpenRouterAPIKeyRotationsResponseSecretRotationsItemType;
   parameters: ListOpenRouterAPIKeyRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListOpenRouterAPIKeyRotationsResponseSecretRotationsList =
   Array<ListOpenRouterAPIKeyRotationsResponseSecretRotationsItem>;
@@ -143085,7 +143177,7 @@ export type ListOracleDBCredentialsRotationsResponseSecretRotationsItemParameter
 export type ListOracleDBCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListOracleDBCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListOracleDBCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -143111,7 +143203,7 @@ export interface ListOracleDBCredentialsRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListOracleDBCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListOracleDBCredentialsRotationsResponseSecretRotationsList =
   Array<ListOracleDBCredentialsRotationsResponseSecretRotationsItem>;
@@ -144832,9 +144924,9 @@ export interface ListPkiSyncAwsSecretsManagerResponsePkiSyncsItemDestinationConf
   keyId?: string | undefined;
 }
 export type ListPkiSyncAwsSecretsManagerResponsePkiSyncsItemSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type ListPkiSyncAwsSecretsManagerResponsePkiSyncsItemSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type ListPkiSyncAwsSecretsManagerResponsePkiSyncsItemLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -144862,7 +144954,7 @@ export interface ListPkiSyncAwsSecretsManagerResponsePkiSyncsItem {
   destination: ListPkiSyncAwsSecretsManagerResponsePkiSyncsItemDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: ListPkiSyncAwsSecretsManagerResponsePkiSyncsItemDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -145036,8 +145128,8 @@ export type ListPkiSyncChefResponsePkiSyncsItemDestination = "chef";
 export type ListPkiSyncChefResponsePkiSyncsItemDestinationConfig =
   CreateChefPkiSyncRequestDestinationConfig;
 export type ListPkiSyncChefResponsePkiSyncsItemSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type ListPkiSyncChefResponsePkiSyncsItemSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type ListPkiSyncChefResponsePkiSyncsItemSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type ListPkiSyncChefResponsePkiSyncsItemLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -145064,7 +145156,7 @@ export interface ListPkiSyncChefResponsePkiSyncsItem {
   destination: ListPkiSyncChefResponsePkiSyncsItemDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -146780,7 +146872,7 @@ export type ListPostgreSQLCredentialsRotationsResponseSecretRotationsItemParamet
 export type ListPostgreSQLCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListPostgreSQLCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListPostgreSQLCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -146806,7 +146898,7 @@ export interface ListPostgreSQLCredentialsRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListPostgreSQLCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListPostgreSQLCredentialsRotationsResponseSecretRotationsList =
   Array<ListPostgreSQLCredentialsRotationsResponseSecretRotationsItem>;
@@ -147504,7 +147596,7 @@ export type ListProxiedServicesResponseServicesItemCredentialsItemSubstitutionSu
 export interface ListProxiedServicesResponseServicesItemCredentialsItem {
   id: string;
   serviceId: string;
-  secretKey?: string | Redacted.Redacted<string> | null | undefined;
+  secretKey?: Redacted.Redacted<string> | null | undefined;
   role: string;
   headerName?: string | null | undefined;
   headerPrefix?: string | null | undefined;
@@ -148021,7 +148113,7 @@ export type ListRedisCredentialsRotationsResponseSecretRotationsItemParametersPa
 export type ListRedisCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type ListRedisCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListRedisCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -148047,7 +148139,7 @@ export interface ListRedisCredentialsRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListRedisCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListRedisCredentialsRotationsResponseSecretRotationsList =
   Array<ListRedisCredentialsRotationsResponseSecretRotationsItem>;
@@ -148628,7 +148720,7 @@ export type ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsItemTy
 export type ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsItemParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -148654,7 +148746,7 @@ export interface ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsI
   lastRotationMessage?: string | null | undefined;
   type: ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsItemType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsList =
   Array<ListSalesforceOAuthCredentialsRotationsResponseSecretRotationsItem>;
@@ -148964,7 +149056,7 @@ export type ListSecretRotationOptionsResponseSecretRotationOptionsItemCase13Conn
 export type ListSecretRotationOptionsResponseSecretRotationOptionsItemCase13Type =
   "dbt-service-token";
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase13TemplateSecretsMapping {
-  serviceToken: string | Redacted.Redacted<string>;
+  serviceToken: Redacted.Redacted<string>;
 }
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase13Template {
   secretsMapping: ListSecretRotationOptionsResponseSecretRotationOptionsItemCase13TemplateSecretsMapping;
@@ -149187,7 +149279,7 @@ export type ListSecretRotationOptionsResponseSecretRotationOptionsItemCase20Type
   "salesforce-oauth-credentials";
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase20TemplateSecretsMapping {
   consumerKey: string;
-  consumerSecret: string | Redacted.Redacted<string>;
+  consumerSecret: Redacted.Redacted<string>;
 }
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase20Template {
   secretsMapping: ListSecretRotationOptionsResponseSecretRotationOptionsItemCase20TemplateSecretsMapping;
@@ -149355,7 +149447,7 @@ export type ListSecretRotationOptionsResponseSecretRotationOptionsItemCase29Conn
 export type ListSecretRotationOptionsResponseSecretRotationOptionsItemCase29Type =
   "gcp-service-account-key";
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase29TemplateSecretsMapping {
-  serviceAccountKey: string | Redacted.Redacted<string>;
+  serviceAccountKey: Redacted.Redacted<string>;
 }
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase29Template {
   secretsMapping: ListSecretRotationOptionsResponseSecretRotationOptionsItemCase29TemplateSecretsMapping;
@@ -149389,7 +149481,7 @@ export type ListSecretRotationOptionsResponseSecretRotationOptionsItemCase31Type
   "gitlab-service-account-token";
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase31TemplateSecretsMapping {
   tokenId: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ListSecretRotationOptionsResponseSecretRotationOptionsItemCase31Template {
   secretsMapping: ListSecretRotationOptionsResponseSecretRotationOptionsItemCase31TemplateSecretsMapping;
@@ -149479,7 +149571,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase0ParametersPasswor
 export type ListSecretRotationsResponseSecretRotationsItemCase0Parameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase0SecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase0 {
   id: string;
   name: string;
@@ -149505,7 +149597,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase0 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase0Type;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase1ConnectionApp = "mssql";
 export interface ListSecretRotationsResponseSecretRotationsItemCase1Connection {
@@ -149528,7 +149620,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase1ParametersPasswor
 export type ListSecretRotationsResponseSecretRotationsItemCase1Parameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase1SecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase1 {
   id: string;
   name: string;
@@ -149554,7 +149646,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase1 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase1Type;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase2ConnectionApp = "mysql";
 export interface ListSecretRotationsResponseSecretRotationsItemCase2Connection {
@@ -149577,7 +149669,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase2ParametersPasswor
 export type ListSecretRotationsResponseSecretRotationsItemCase2Parameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase2SecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase2 {
   id: string;
   name: string;
@@ -149603,7 +149695,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase2 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase2Type;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase3ConnectionApp = "oracledb";
 export interface ListSecretRotationsResponseSecretRotationsItemCase3Connection {
@@ -149626,7 +149718,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase3ParametersPasswor
 export type ListSecretRotationsResponseSecretRotationsItemCase3Parameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase3SecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase3 {
   id: string;
   name: string;
@@ -149652,7 +149744,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase3 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase3Type;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase4ConnectionApp = "auth0";
 export interface ListSecretRotationsResponseSecretRotationsItemCase4Connection {
@@ -149670,7 +149762,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase4Type = "auth0-cli
 export type ListSecretRotationsResponseSecretRotationsItemCase4Parameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase4SecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase4 {
   id: string;
   name: string;
@@ -149696,7 +149788,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase4 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase4Type;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase5ConnectionApp =
   "azure-client-secrets";
@@ -149715,7 +149807,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase5Type = "azure-cli
 export type ListSecretRotationsResponseSecretRotationsItemCase5Parameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase5SecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase5 {
   id: string;
   name: string;
@@ -149741,7 +149833,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase5 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase5Type;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase6ConnectionApp = "ldap";
 export interface ListSecretRotationsResponseSecretRotationsItemCase6Connection {
@@ -149778,7 +149870,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase6Parameters {
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase6SecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase6 {
   id: string;
   name: string;
@@ -149804,7 +149896,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase6 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase6Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase6Parameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase7ConnectionApp = "aws";
 export interface ListSecretRotationsResponseSecretRotationsItemCase7Connection {
@@ -149857,7 +149949,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase7Parameters {
   region?: ListSecretRotationsResponseSecretRotationsItemCase7ParametersRegion | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase7SecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase7 {
   id: string;
   name: string;
@@ -149883,7 +149975,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase7 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase7Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase7Parameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase8ConnectionApp = "okta";
 export interface ListSecretRotationsResponseSecretRotationsItemCase8Connection {
@@ -149901,7 +149993,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase8Type = "okta-clie
 export type ListSecretRotationsResponseSecretRotationsItemCase8Parameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase8SecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase8 {
   id: string;
   name: string;
@@ -149927,7 +150019,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase8 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase8Type;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase9ConnectionApp = "redis";
 export interface ListSecretRotationsResponseSecretRotationsItemCase9Connection {
@@ -149950,7 +150042,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase9ParametersPasswor
 export type ListSecretRotationsResponseSecretRotationsItemCase9Parameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase9SecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase9 {
   id: string;
   name: string;
@@ -149976,7 +150068,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase9 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase9Type;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase10ConnectionApp = "mongodb";
 export interface ListSecretRotationsResponseSecretRotationsItemCase10Connection {
@@ -149994,7 +150086,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase10Type = "mongodb-
 export type ListSecretRotationsResponseSecretRotationsItemCase10Parameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase10SecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase10 {
   id: string;
   name: string;
@@ -150020,7 +150112,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase10 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase10Type;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase11ConnectionApp = "databricks";
 export interface ListSecretRotationsResponseSecretRotationsItemCase11Connection {
@@ -150039,7 +150131,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase11Type =
 export type ListSecretRotationsResponseSecretRotationsItemCase11Parameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase11SecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase11 {
   id: string;
   name: string;
@@ -150065,7 +150157,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase11 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase11Type;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase12ConnectionApp = "ssh";
 export interface ListSecretRotationsResponseSecretRotationsItemCase12Connection {
@@ -150104,7 +150196,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase12Parameters 
   useSudo?: boolean | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase12SecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase12 {
   id: string;
   name: string;
@@ -150130,7 +150222,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase12 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase12Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase12Parameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase13ConnectionApp = "dbt";
 export interface ListSecretRotationsResponseSecretRotationsItemCase13Connection {
@@ -150188,7 +150280,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase13Parameters 
   permissionGrants: ListSecretRotationsResponseSecretRotationsItemCase13ParametersPermissionGrantsList;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase13SecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase13 {
   id: string;
   name: string;
@@ -150214,7 +150306,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase13 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase13Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase13Parameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase14ConnectionApp = "smb";
 export interface ListSecretRotationsResponseSecretRotationsItemCase14Connection {
@@ -150251,7 +150343,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase14Parameters 
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase14SecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase14 {
   id: string;
   name: string;
@@ -150277,7 +150369,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase14 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase14Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase14Parameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase15ConnectionApp = "open-router";
 export interface ListSecretRotationsResponseSecretRotationsItemCase15Connection {
@@ -150313,7 +150405,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase15Parameters 
   includeByokInLimit?: boolean | null | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase15SecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase15 {
   id: string;
   name: string;
@@ -150339,7 +150431,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase15 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase15Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase15Parameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase16ConnectionApp = "litellm";
 export interface ListSecretRotationsResponseSecretRotationsItemCase16Connection {
@@ -150370,7 +150462,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase16Parameters 
   models?: ListSecretRotationsResponseSecretRotationsItemCase16ParametersModelsList | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase16SecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase16 {
   id: string;
   name: string;
@@ -150396,7 +150488,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase16 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase16Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase16Parameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase17ConnectionApp = "openai";
 export interface ListSecretRotationsResponseSecretRotationsItemCase17Connection {
@@ -150414,7 +150506,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase17Type = "openai-s
 export type ListSecretRotationsResponseSecretRotationsItemCase17Parameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase17SecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase17 {
   id: string;
   name: string;
@@ -150440,7 +150532,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase17 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase17Type;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase18ConnectionApp = "ssh" | "redfish";
 export interface ListSecretRotationsResponseSecretRotationsItemCase18Connection {
@@ -150477,7 +150569,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase18Parameters 
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase18SecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase18 {
   id: string;
   name: string;
@@ -150503,7 +150595,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase18 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase18Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase18Parameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase19ConnectionApp = "supabase";
 export interface ListSecretRotationsResponseSecretRotationsItemCase19Connection {
@@ -150529,7 +150621,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase19Parameters 
   keyType: ListSecretRotationsResponseSecretRotationsItemCase19ParametersKeyType;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase19SecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase19 {
   id: string;
   name: string;
@@ -150555,7 +150647,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase19 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase19Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase19Parameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase20ConnectionApp = "salesforce";
 export interface ListSecretRotationsResponseSecretRotationsItemCase20Connection {
@@ -150574,7 +150666,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase20Type =
 export type ListSecretRotationsResponseSecretRotationsItemCase20Parameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase20SecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase20 {
   id: string;
   name: string;
@@ -150600,7 +150692,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase20 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase20Type;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase21ConnectionApp = "datadog";
 export interface ListSecretRotationsResponseSecretRotationsItemCase21Connection {
@@ -150663,7 +150755,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase22Type = "datadog-
 export type ListSecretRotationsResponseSecretRotationsItemCase22Parameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase22SecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase22 {
   id: string;
   name: string;
@@ -150689,7 +150781,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase22 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase22Type;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase23ConnectionApp = "convex";
 export interface ListSecretRotationsResponseSecretRotationsItemCase23Connection {
@@ -150751,7 +150843,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase24Type = "firework
 export type ListSecretRotationsResponseSecretRotationsItemCase24Parameters =
   CreateFireworksSecretRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase24SecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase24 {
   id: string;
   name: string;
@@ -150777,7 +150869,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase24 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase24Type;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase25ConnectionApp = "snowflake";
 export interface ListSecretRotationsResponseSecretRotationsItemCase25Connection {
@@ -150807,7 +150899,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase25Parameters 
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase25SecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase25 {
   id: string;
   name: string;
@@ -150833,7 +150925,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase25 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase25Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase25Parameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase26ConnectionApp = "cloudflare";
 export interface ListSecretRotationsResponseSecretRotationsItemCase26Connection {
@@ -150891,7 +150983,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase26Parameters 
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase26SecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase26 {
   id: string;
   name: string;
@@ -150917,7 +151009,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase26 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase26Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase26Parameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase27ConnectionApp = "cloudflare";
 export interface ListSecretRotationsResponseSecretRotationsItemCase27Connection {
@@ -150974,7 +151066,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase27Parameters 
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase27SecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase27 {
   id: string;
   name: string;
@@ -151000,7 +151092,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase27 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase27Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase27Parameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase28ConnectionApp = "stripe";
 export interface ListSecretRotationsResponseSecretRotationsItemCase28Connection {
@@ -151185,7 +151277,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase28Parameters 
   permissions: ListSecretRotationsResponseSecretRotationsItemCase28ParametersPermissionsList;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase28SecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase28 {
   id: string;
   name: string;
@@ -151211,7 +151303,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase28 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase28Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase28Parameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase29ConnectionApp = "gcp";
 export interface ListSecretRotationsResponseSecretRotationsItemCase29Connection {
@@ -151229,7 +151321,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase29Type = "gcp-serv
 export type ListSecretRotationsResponseSecretRotationsItemCase29Parameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase29SecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase29 {
   id: string;
   name: string;
@@ -151255,7 +151347,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase29 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase29Type;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase30ConnectionApp = "clickhouse";
 export interface ListSecretRotationsResponseSecretRotationsItemCase30Connection {
@@ -151273,7 +151365,7 @@ export type ListSecretRotationsResponseSecretRotationsItemCase30Type = "clickhou
 export type ListSecretRotationsResponseSecretRotationsItemCase30Parameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type ListSecretRotationsResponseSecretRotationsItemCase30SecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase30 {
   id: string;
   name: string;
@@ -151299,7 +151391,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase30 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase30Type;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase31ConnectionApp = "gitlab";
 export interface ListSecretRotationsResponseSecretRotationsItemCase31Connection {
@@ -151346,7 +151438,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase31Parameters 
   scopes: ListSecretRotationsResponseSecretRotationsItemCase31ParametersScopesList;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase31SecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase31 {
   id: string;
   name: string;
@@ -151372,7 +151464,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase31 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase31Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase31Parameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase32ConnectionApp = "gitlab";
 export interface ListSecretRotationsResponseSecretRotationsItemCase32Connection {
@@ -151429,7 +151521,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase32Parameters 
     | undefined;
 }
 export type ListSecretRotationsResponseSecretRotationsItemCase32SecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface ListSecretRotationsResponseSecretRotationsItemCase32 {
   id: string;
   name: string;
@@ -151455,7 +151547,7 @@ export interface ListSecretRotationsResponseSecretRotationsItemCase32 {
   lastRotationMessage?: string | null | undefined;
   type: ListSecretRotationsResponseSecretRotationsItemCase32Type;
   parameters: ListSecretRotationsResponseSecretRotationsItemCase32Parameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSecretRotationsResponseSecretRotationsItem =
   | ListSecretRotationsResponseSecretRotationsItemCase0
@@ -151575,8 +151667,8 @@ export interface ListSecretsV4ResponseSecretsItem {
   environment: string;
   version: number;
   type: string;
-  secretKey: string | Redacted.Redacted<string>;
-  secretValue: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
+  secretValue: Redacted.Redacted<string>;
   secretComment: string;
   secretReminderNote?: string | null | undefined;
   secretReminderRepeatDays?: number | null | undefined;
@@ -151605,8 +151697,8 @@ export interface ListSecretsV4ResponseImportsItemSecretsItem {
   environment: string;
   version: number;
   type: string;
-  secretKey: string | Redacted.Redacted<string>;
-  secretValue: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
+  secretValue: Redacted.Redacted<string>;
   secretComment: string;
   secretReminderNote?: string | null | undefined;
   secretReminderRepeatDays?: number | null | undefined;
@@ -157077,7 +157169,7 @@ export interface ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItemPar
     | undefined;
 }
 export type ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -157103,7 +157195,7 @@ export interface ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItemType;
   parameters: ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSnowflakeUserKeyPairRotationsResponseSecretRotationsList =
   Array<ListSnowflakeUserKeyPairRotationsResponseSecretRotationsItem>;
@@ -157627,7 +157719,7 @@ export interface ListStripeAPIKeyRotationsResponseSecretRotationsItemParameters 
   permissions: ListStripeAPIKeyRotationsResponseSecretRotationsItemParametersPermissionsList;
 }
 export type ListStripeAPIKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListStripeAPIKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -157653,7 +157745,7 @@ export interface ListStripeAPIKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListStripeAPIKeyRotationsResponseSecretRotationsItemType;
   parameters: ListStripeAPIKeyRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListStripeAPIKeyRotationsResponseSecretRotationsList =
   Array<ListStripeAPIKeyRotationsResponseSecretRotationsItem>;
@@ -157787,7 +157879,7 @@ export interface ListSupabaseAPIKeyRotationsResponseSecretRotationsItemParameter
   keyType: ListSupabaseAPIKeyRotationsResponseSecretRotationsItemParametersKeyType;
 }
 export type ListSupabaseAPIKeyRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface ListSupabaseAPIKeyRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -157813,7 +157905,7 @@ export interface ListSupabaseAPIKeyRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListSupabaseAPIKeyRotationsResponseSecretRotationsItemType;
   parameters: ListSupabaseAPIKeyRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export type ListSupabaseAPIKeyRotationsResponseSecretRotationsList =
   Array<ListSupabaseAPIKeyRotationsResponseSecretRotationsItem>;
@@ -158708,7 +158800,7 @@ export interface ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItemPa
   useSudo?: boolean | undefined;
 }
 export type ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -158734,7 +158826,7 @@ export interface ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItemType;
   parameters: ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListUnixLinuxLocalAccountRotationsResponseSecretRotationsList =
   Array<ListUnixLinuxLocalAccountRotationsResponseSecretRotationsItem>;
@@ -159303,7 +159395,7 @@ export interface ListWindowsLocalAccountRotationsResponseSecretRotationsItemPara
     | undefined;
 }
 export type ListWindowsLocalAccountRotationsResponseSecretRotationsItemSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface ListWindowsLocalAccountRotationsResponseSecretRotationsItem {
   id: string;
   name: string;
@@ -159329,7 +159421,7 @@ export interface ListWindowsLocalAccountRotationsResponseSecretRotationsItem {
   lastRotationMessage?: string | null | undefined;
   type: ListWindowsLocalAccountRotationsResponseSecretRotationsItemType;
   parameters: ListWindowsLocalAccountRotationsResponseSecretRotationsItemParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export type ListWindowsLocalAccountRotationsResponseSecretRotationsList =
   Array<ListWindowsLocalAccountRotationsResponseSecretRotationsItem>;
@@ -160121,7 +160213,7 @@ export interface LoginWithAlicloudAuthRequest {
 }
 export type LoginWithAlicloudAuthResponseTokenType = "Bearer";
 export interface LoginWithAlicloudAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithAlicloudAuthResponseTokenType;
@@ -160140,7 +160232,7 @@ export interface LoginWithAwsAuthRequest {
 }
 export type LoginWithAwsAuthResponseTokenType = "Bearer";
 export interface LoginWithAwsAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithAwsAuthResponseTokenType;
@@ -160154,7 +160246,7 @@ export interface LoginWithAzureAuthRequest {
 }
 export type LoginWithAzureAuthResponseTokenType = "Bearer";
 export interface LoginWithAzureAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithAzureAuthResponseTokenType;
@@ -160168,7 +160260,7 @@ export interface LoginWithGcpAuthRequest {
 }
 export type LoginWithGcpAuthResponseTokenType = "Bearer";
 export interface LoginWithGcpAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithGcpAuthResponseTokenType;
@@ -160182,7 +160274,7 @@ export interface LoginWithJwtAuthRequest {
 }
 export type LoginWithJwtAuthResponseTokenType = "Bearer";
 export interface LoginWithJwtAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithJwtAuthResponseTokenType;
@@ -160196,7 +160288,7 @@ export interface LoginWithKubernetesAuthRequest {
 }
 export type LoginWithKubernetesAuthResponseTokenType = "Bearer";
 export interface LoginWithKubernetesAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithKubernetesAuthResponseTokenType;
@@ -160213,7 +160305,7 @@ export interface LoginWithLdapAuthRequest {
 }
 export type LoginWithLdapAuthResponseTokenType = "Bearer";
 export interface LoginWithLdapAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithLdapAuthResponseTokenType;
@@ -160237,7 +160329,7 @@ export interface LoginWithOciAuthRequest {
 }
 export type LoginWithOciAuthResponseTokenType = "Bearer";
 export interface LoginWithOciAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithOciAuthResponseTokenType;
@@ -160251,7 +160343,7 @@ export interface LoginWithOidcAuthRequest {
 }
 export type LoginWithOidcAuthResponseTokenType = "Bearer";
 export interface LoginWithOidcAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithOidcAuthResponseTokenType;
@@ -160266,7 +160358,7 @@ export interface LoginWithSpiffeAuthRequest {
 }
 export type LoginWithSpiffeAuthResponseTokenType = "Bearer";
 export interface LoginWithSpiffeAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithSpiffeAuthResponseTokenType;
@@ -160279,7 +160371,7 @@ export interface LoginWithTlsCertAuthRequest {
 }
 export type LoginWithTlsCertAuthResponseTokenType = "Bearer";
 export interface LoginWithTlsCertAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithTlsCertAuthResponseTokenType;
@@ -160294,7 +160386,7 @@ export interface LoginWithUniversalAuthRequest {
 }
 export type LoginWithUniversalAuthResponseTokenType = "Bearer";
 export interface LoginWithUniversalAuthResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: LoginWithUniversalAuthResponseTokenType;
@@ -160303,7 +160395,7 @@ export interface MintGatewayEnrollmentTokenRequest {
   gatewayId: string;
 }
 export interface MintGatewayEnrollmentTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expiresAt: string;
 }
 export interface MoveAuth0ClientSecretRotationRequest {
@@ -160329,7 +160421,7 @@ export type MoveAuth0ClientSecretRotationResponseSecretRotationType = "auth0-cli
 export type MoveAuth0ClientSecretRotationResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type MoveAuth0ClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface MoveAuth0ClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160355,7 +160447,7 @@ export interface MoveAuth0ClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveAuth0ClientSecretRotationResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveAuth0ClientSecretRotationResponse {
   secretRotation: MoveAuth0ClientSecretRotationResponseSecretRotation;
@@ -160418,7 +160510,7 @@ export interface MoveAWSIAMUserSecretRotationResponseSecretRotationParameters {
   region?: MoveAWSIAMUserSecretRotationResponseSecretRotationParametersRegion | undefined;
 }
 export type MoveAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface MoveAWSIAMUserSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160444,7 +160536,7 @@ export interface MoveAWSIAMUserSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveAWSIAMUserSecretRotationResponseSecretRotationType;
   parameters: MoveAWSIAMUserSecretRotationResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveAWSIAMUserSecretRotationResponse {
   secretRotation: MoveAWSIAMUserSecretRotationResponseSecretRotation;
@@ -160473,7 +160565,7 @@ export type MoveAzureClientSecretRotationResponseSecretRotationType = "azure-cli
 export type MoveAzureClientSecretRotationResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type MoveAzureClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface MoveAzureClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160499,7 +160591,7 @@ export interface MoveAzureClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveAzureClientSecretRotationResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveAzureClientSecretRotationResponse {
   secretRotation: MoveAzureClientSecretRotationResponseSecretRotation;
@@ -160527,7 +160619,7 @@ export type MoveClickHouseCredentialsRotationResponseSecretRotationType = "click
 export type MoveClickHouseCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type MoveClickHouseCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MoveClickHouseCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160553,7 +160645,7 @@ export interface MoveClickHouseCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveClickHouseCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveClickHouseCredentialsRotationResponse {
   secretRotation: MoveClickHouseCredentialsRotationResponseSecretRotation;
@@ -160621,7 +160713,7 @@ export interface MoveCloudflareAPITokenRotationResponseSecretRotationParameters 
     | undefined;
 }
 export type MoveCloudflareAPITokenRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface MoveCloudflareAPITokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160647,7 +160739,7 @@ export interface MoveCloudflareAPITokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveCloudflareAPITokenRotationResponseSecretRotationType;
   parameters: MoveCloudflareAPITokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveCloudflareAPITokenRotationResponse {
   secretRotation: MoveCloudflareAPITokenRotationResponseSecretRotation;
@@ -160715,7 +160807,7 @@ export interface MoveCloudflareR2AccessKeyRotationResponseSecretRotationParamete
     | undefined;
 }
 export type MoveCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveCloudflareR2AccessKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160741,7 +160833,7 @@ export interface MoveCloudflareR2AccessKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveCloudflareR2AccessKeyRotationResponseSecretRotationType;
   parameters: MoveCloudflareR2AccessKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveCloudflareR2AccessKeyRotationResponse {
   secretRotation: MoveCloudflareR2AccessKeyRotationResponseSecretRotation;
@@ -160825,7 +160917,7 @@ export type MoveDatabricksServicePrincipalSecretRotationResponseSecretRotationTy
 export type MoveDatabricksServicePrincipalSecretRotationResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type MoveDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface MoveDatabricksServicePrincipalSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160851,7 +160943,7 @@ export interface MoveDatabricksServicePrincipalSecretRotationResponseSecretRotat
   lastRotationMessage?: string | null | undefined;
   type: MoveDatabricksServicePrincipalSecretRotationResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveDatabricksServicePrincipalSecretRotationResponse {
   secretRotation: MoveDatabricksServicePrincipalSecretRotationResponseSecretRotation;
@@ -160879,7 +160971,7 @@ export type MoveDatadogAPIKeyRotationResponseSecretRotationType = "datadog-api-k
 export type MoveDatadogAPIKeyRotationResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type MoveDatadogAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveDatadogAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -160905,7 +160997,7 @@ export interface MoveDatadogAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveDatadogAPIKeyRotationResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveDatadogAPIKeyRotationResponse {
   secretRotation: MoveDatadogAPIKeyRotationResponseSecretRotation;
@@ -161028,7 +161120,7 @@ export interface MoveDBTServiceTokenRotationResponseSecretRotationParameters {
   permissionGrants: MoveDBTServiceTokenRotationResponseSecretRotationParametersPermissionGrantsList;
 }
 export type MoveDBTServiceTokenRotationResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface MoveDBTServiceTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161054,7 +161146,7 @@ export interface MoveDBTServiceTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveDBTServiceTokenRotationResponseSecretRotationType;
   parameters: MoveDBTServiceTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveDBTServiceTokenRotationResponse {
   secretRotation: MoveDBTServiceTokenRotationResponseSecretRotation;
@@ -161082,7 +161174,7 @@ export type MoveFireworksSecretRotationResponseSecretRotationType = "fireworks-a
 export type MoveFireworksSecretRotationResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type MoveFireworksSecretRotationResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface MoveFireworksSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161108,7 +161200,7 @@ export interface MoveFireworksSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveFireworksSecretRotationResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveFireworksSecretRotationResponse {
   secretRotation: MoveFireworksSecretRotationResponseSecretRotation;
@@ -161136,7 +161228,7 @@ export type MoveGCPServiceAccountKeyRotationResponseSecretRotationType = "gcp-se
 export type MoveGCPServiceAccountKeyRotationResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type MoveGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveGCPServiceAccountKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161162,7 +161254,7 @@ export interface MoveGCPServiceAccountKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveGCPServiceAccountKeyRotationResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveGCPServiceAccountKeyRotationResponse {
   secretRotation: MoveGCPServiceAccountKeyRotationResponseSecretRotation;
@@ -161230,7 +161322,7 @@ export interface MoveGitLabGroupAccessTokenRotationResponseSecretRotationParamet
     | undefined;
 }
 export type MoveGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface MoveGitLabGroupAccessTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161256,7 +161348,7 @@ export interface MoveGitLabGroupAccessTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveGitLabGroupAccessTokenRotationResponseSecretRotationType;
   parameters: MoveGitLabGroupAccessTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveGitLabGroupAccessTokenRotationResponse {
   secretRotation: MoveGitLabGroupAccessTokenRotationResponseSecretRotation;
@@ -161313,7 +161405,7 @@ export interface MoveGitLabServiceAccountTokenRotationResponseSecretRotationPara
   scopes: MoveGitLabServiceAccountTokenRotationResponseSecretRotationParametersScopesList;
 }
 export type MoveGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface MoveGitLabServiceAccountTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161339,7 +161431,7 @@ export interface MoveGitLabServiceAccountTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveGitLabServiceAccountTokenRotationResponseSecretRotationType;
   parameters: MoveGitLabServiceAccountTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveGitLabServiceAccountTokenRotationResponse {
   secretRotation: MoveGitLabServiceAccountTokenRotationResponseSecretRotation;
@@ -161386,7 +161478,7 @@ export interface MoveHPiLOLocalAccountRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type MoveHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface MoveHPiLOLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161412,7 +161504,7 @@ export interface MoveHPiLOLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveHPiLOLocalAccountRotationResponseSecretRotationType;
   parameters: MoveHPiLOLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveHPiLOLocalAccountRotationResponse {
   secretRotation: MoveHPiLOLocalAccountRotationResponseSecretRotation;
@@ -161459,7 +161551,7 @@ export interface MoveLDAPPasswordRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type MoveLDAPPasswordRotationResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface MoveLDAPPasswordRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161485,7 +161577,7 @@ export interface MoveLDAPPasswordRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveLDAPPasswordRotationResponseSecretRotationType;
   parameters: MoveLDAPPasswordRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveLDAPPasswordRotationResponse {
   secretRotation: MoveLDAPPasswordRotationResponseSecretRotation;
@@ -161525,7 +161617,7 @@ export interface MoveLiteLLMAPIKeyRotationResponseSecretRotationParameters {
   models?: MoveLiteLLMAPIKeyRotationResponseSecretRotationParametersModelsList | undefined;
 }
 export type MoveLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveLiteLLMAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161551,7 +161643,7 @@ export interface MoveLiteLLMAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveLiteLLMAPIKeyRotationResponseSecretRotationType;
   parameters: MoveLiteLLMAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveLiteLLMAPIKeyRotationResponse {
   secretRotation: MoveLiteLLMAPIKeyRotationResponseSecretRotation;
@@ -161585,7 +161677,7 @@ export type MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotationParam
 export type MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161611,7 +161703,7 @@ export interface MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotation
   lastRotationMessage?: string | null | undefined;
   type: MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveMicrosoftSQLServerCredentialsRotationResponse {
   secretRotation: MoveMicrosoftSQLServerCredentialsRotationResponseSecretRotation;
@@ -161639,7 +161731,7 @@ export type MoveMongoDBCredentialsRotationResponseSecretRotationType = "mongodb-
 export type MoveMongoDBCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type MoveMongoDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MoveMongoDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161665,7 +161757,7 @@ export interface MoveMongoDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveMongoDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveMongoDBCredentialsRotationResponse {
   secretRotation: MoveMongoDBCredentialsRotationResponseSecretRotation;
@@ -161698,7 +161790,7 @@ export type MoveMySQLCredentialsRotationResponseSecretRotationParametersPassword
 export type MoveMySQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type MoveMySQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MoveMySQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161724,7 +161816,7 @@ export interface MoveMySQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveMySQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveMySQLCredentialsRotationResponse {
   secretRotation: MoveMySQLCredentialsRotationResponseSecretRotation;
@@ -161752,7 +161844,7 @@ export type MoveOktaClientSecretRotationResponseSecretRotationType = "okta-clien
 export type MoveOktaClientSecretRotationResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type MoveOktaClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface MoveOktaClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161778,7 +161870,7 @@ export interface MoveOktaClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveOktaClientSecretRotationResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveOktaClientSecretRotationResponse {
   secretRotation: MoveOktaClientSecretRotationResponseSecretRotation;
@@ -161806,7 +161898,7 @@ export type MoveOpenAIServiceAccountRotationResponseSecretRotationType = "openai
 export type MoveOpenAIServiceAccountRotationResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type MoveOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface MoveOpenAIServiceAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161832,7 +161924,7 @@ export interface MoveOpenAIServiceAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveOpenAIServiceAccountRotationResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveOpenAIServiceAccountRotationResponse {
   secretRotation: MoveOpenAIServiceAccountRotationResponseSecretRotation;
@@ -161878,7 +161970,7 @@ export interface MoveOpenRouterAPIKeyRotationResponseSecretRotationParameters {
   includeByokInLimit?: boolean | null | undefined;
 }
 export type MoveOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveOpenRouterAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161904,7 +161996,7 @@ export interface MoveOpenRouterAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveOpenRouterAPIKeyRotationResponseSecretRotationType;
   parameters: MoveOpenRouterAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveOpenRouterAPIKeyRotationResponse {
   secretRotation: MoveOpenRouterAPIKeyRotationResponseSecretRotation;
@@ -161937,7 +162029,7 @@ export type MoveOracleDBCredentialsRotationResponseSecretRotationParametersPassw
 export type MoveOracleDBCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type MoveOracleDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MoveOracleDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -161963,7 +162055,7 @@ export interface MoveOracleDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveOracleDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveOracleDBCredentialsRotationResponse {
   secretRotation: MoveOracleDBCredentialsRotationResponseSecretRotation;
@@ -161996,7 +162088,7 @@ export type MovePostgreSQLCredentialsRotationResponseSecretRotationParametersPas
 export type MovePostgreSQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type MovePostgreSQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MovePostgreSQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162022,7 +162114,7 @@ export interface MovePostgreSQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MovePostgreSQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MovePostgreSQLCredentialsRotationResponse {
   secretRotation: MovePostgreSQLCredentialsRotationResponseSecretRotation;
@@ -162055,7 +162147,7 @@ export type MoveRedisCredentialsRotationResponseSecretRotationParametersPassword
 export type MoveRedisCredentialsRotationResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type MoveRedisCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface MoveRedisCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162081,7 +162173,7 @@ export interface MoveRedisCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveRedisCredentialsRotationResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveRedisCredentialsRotationResponse {
   secretRotation: MoveRedisCredentialsRotationResponseSecretRotation;
@@ -162111,7 +162203,7 @@ export type MoveSalesforceOAuthCredentialsRotationResponseSecretRotationType =
 export type MoveSalesforceOAuthCredentialsRotationResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type MoveSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface MoveSalesforceOAuthCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162137,7 +162229,7 @@ export interface MoveSalesforceOAuthCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveSalesforceOAuthCredentialsRotationResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveSalesforceOAuthCredentialsRotationResponse {
   secretRotation: MoveSalesforceOAuthCredentialsRotationResponseSecretRotation;
@@ -162206,7 +162298,7 @@ export interface MoveSnowflakeUserKeyPairRotationResponseSecretRotationParameter
     | undefined;
 }
 export type MoveSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface MoveSnowflakeUserKeyPairRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162232,7 +162324,7 @@ export interface MoveSnowflakeUserKeyPairRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveSnowflakeUserKeyPairRotationResponseSecretRotationType;
   parameters: MoveSnowflakeUserKeyPairRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveSnowflakeUserKeyPairRotationResponse {
   secretRotation: MoveSnowflakeUserKeyPairRotationResponseSecretRotation;
@@ -162427,7 +162519,7 @@ export interface MoveStripeAPIKeyRotationResponseSecretRotationParameters {
   permissions: MoveStripeAPIKeyRotationResponseSecretRotationParametersPermissionsList;
 }
 export type MoveStripeAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveStripeAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162453,7 +162545,7 @@ export interface MoveStripeAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveStripeAPIKeyRotationResponseSecretRotationType;
   parameters: MoveStripeAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveStripeAPIKeyRotationResponse {
   secretRotation: MoveStripeAPIKeyRotationResponseSecretRotation;
@@ -162489,7 +162581,7 @@ export interface MoveSupabaseAPIKeyRotationResponseSecretRotationParameters {
   keyType: MoveSupabaseAPIKeyRotationResponseSecretRotationParametersKeyType;
 }
 export type MoveSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface MoveSupabaseAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162515,7 +162607,7 @@ export interface MoveSupabaseAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveSupabaseAPIKeyRotationResponseSecretRotationType;
   parameters: MoveSupabaseAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveSupabaseAPIKeyRotationResponse {
   secretRotation: MoveSupabaseAPIKeyRotationResponseSecretRotation;
@@ -162565,7 +162657,7 @@ export interface MoveUnixLinuxLocalAccountRotationResponseSecretRotationParamete
   useSudo?: boolean | undefined;
 }
 export type MoveUnixLinuxLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface MoveUnixLinuxLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162591,7 +162683,7 @@ export interface MoveUnixLinuxLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveUnixLinuxLocalAccountRotationResponseSecretRotationType;
   parameters: MoveUnixLinuxLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveUnixLinuxLocalAccountRotationResponse {
   secretRotation: MoveUnixLinuxLocalAccountRotationResponseSecretRotation;
@@ -162638,7 +162730,7 @@ export interface MoveWindowsLocalAccountRotationResponseSecretRotationParameters
     | undefined;
 }
 export type MoveWindowsLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface MoveWindowsLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -162664,7 +162756,7 @@ export interface MoveWindowsLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: MoveWindowsLocalAccountRotationResponseSecretRotationType;
   parameters: MoveWindowsLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface MoveWindowsLocalAccountRotationResponse {
   secretRotation: MoveWindowsLocalAccountRotationResponseSecretRotation;
@@ -169071,7 +169163,7 @@ export interface RenewCertificateResponse {
   certificate: string;
   issuingCaCertificate: string;
   certificateChain: string;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   serialNumber: string;
   certificateId: string;
   certificateRequestId: string;
@@ -169116,7 +169208,7 @@ export interface RenewIdentityAccessTokenRequest {
 }
 export type RenewIdentityAccessTokenResponseTokenType = "Bearer";
 export interface RenewIdentityAccessTokenResponse {
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresIn: number;
   accessTokenMaxTTL: number;
   tokenType: RenewIdentityAccessTokenResponseTokenType;
@@ -169134,7 +169226,7 @@ export interface RenewPkiCertificateResponse {
   certificate: string;
   issuingCaCertificate: string;
   certificateChain: string;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   serialNumber: string;
   certificateId: string;
   certificateRequestId: string;
@@ -169179,7 +169271,7 @@ export interface RespondToAcmeChallengeResponse {
   type: RespondToAcmeChallengeResponseType;
   url: string;
   status: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   validated?: string | undefined;
   error?: RespondToAcmeChallengeResponseError | undefined;
 }
@@ -169251,7 +169343,7 @@ export interface RevealCertificateProfileAcmeEabSecretRequest {
 }
 export interface RevealCertificateProfileAcmeEabSecretResponse {
   eabKid: string;
-  eabSecret: string | Redacted.Redacted<string>;
+  eabSecret: Redacted.Redacted<string>;
 }
 export interface RevealPkiApplicationAcmeEabSecretRequest {
   applicationId: string;
@@ -169261,7 +169353,7 @@ export interface RevealPkiApplicationAcmeEabSecretResponse {
   applicationId: string;
   profileId: string;
   eabKid: string;
-  eabSecret: string | Redacted.Redacted<string>;
+  eabSecret: Redacted.Redacted<string>;
 }
 /** The IDs of the users to revoke the access bundle from. */
 export type RevokeAgentVaultAccessBundleMembersRequestUserIdsList = Array<string>;
@@ -169834,7 +169926,7 @@ export interface RotateAgentVaultProxyTokenResponseProxy {
 export interface RotateAgentVaultProxyTokenResponse {
   proxy: RotateAgentVaultProxyTokenResponseProxy;
   /** The token the proxy starts with, on as many machines as you need. Shown once, and works until it is rotated or the proxy's access is revoked. */
-  proxyToken: string | Redacted.Redacted<string>;
+  proxyToken: Redacted.Redacted<string>;
 }
 export interface RotateAnthropicAppConnectionCredentialsRequest {
   /** The ID of the Anthropic Connection to rotate credentials for. */
@@ -169962,7 +170054,7 @@ export type RotateAuth0ClientSecretRotationResponseSecretRotationType = "auth0-c
 export type RotateAuth0ClientSecretRotationResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type RotateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface RotateAuth0ClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -169988,7 +170080,7 @@ export interface RotateAuth0ClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateAuth0ClientSecretRotationResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateAuth0ClientSecretRotationResponse {
   secretRotation: RotateAuth0ClientSecretRotationResponseSecretRotation;
@@ -170152,7 +170244,7 @@ export interface RotateAWSIAMUserSecretRotationResponseSecretRotationParameters 
   region?: RotateAWSIAMUserSecretRotationResponseSecretRotationParametersRegion | undefined;
 }
 export type RotateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface RotateAWSIAMUserSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -170178,7 +170270,7 @@ export interface RotateAWSIAMUserSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateAWSIAMUserSecretRotationResponseSecretRotationType;
   parameters: RotateAWSIAMUserSecretRotationResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateAWSIAMUserSecretRotationResponse {
   secretRotation: RotateAWSIAMUserSecretRotationResponseSecretRotation;
@@ -170538,7 +170630,7 @@ export type RotateAzureClientSecretRotationResponseSecretRotationType = "azure-c
 export type RotateAzureClientSecretRotationResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type RotateAzureClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface RotateAzureClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -170564,7 +170656,7 @@ export interface RotateAzureClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateAzureClientSecretRotationResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateAzureClientSecretRotationResponse {
   secretRotation: RotateAzureClientSecretRotationResponseSecretRotation;
@@ -171842,7 +171934,7 @@ export type RotateClickHouseCredentialsRotationResponseSecretRotationType =
 export type RotateClickHouseCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type RotateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotateClickHouseCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -171868,7 +171960,7 @@ export interface RotateClickHouseCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateClickHouseCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateClickHouseCredentialsRotationResponse {
   secretRotation: RotateClickHouseCredentialsRotationResponseSecretRotation;
@@ -171985,7 +172077,7 @@ export interface RotateCloudflareAPITokenRotationResponseSecretRotationParameter
     | undefined;
 }
 export type RotateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface RotateCloudflareAPITokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -172011,7 +172103,7 @@ export interface RotateCloudflareAPITokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateCloudflareAPITokenRotationResponseSecretRotationType;
   parameters: RotateCloudflareAPITokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateCloudflareAPITokenRotationResponse {
   secretRotation: RotateCloudflareAPITokenRotationResponseSecretRotation;
@@ -172130,7 +172222,7 @@ export interface RotateCloudflareR2AccessKeyRotationResponseSecretRotationParame
     | undefined;
 }
 export type RotateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateCloudflareR2AccessKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -172156,7 +172248,7 @@ export interface RotateCloudflareR2AccessKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateCloudflareR2AccessKeyRotationResponseSecretRotationType;
   parameters: RotateCloudflareR2AccessKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateCloudflareR2AccessKeyRotationResponse {
   secretRotation: RotateCloudflareR2AccessKeyRotationResponseSecretRotation;
@@ -172411,7 +172503,7 @@ export type RotateDatabricksServicePrincipalSecretRotationResponseSecretRotation
 export type RotateDatabricksServicePrincipalSecretRotationResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type RotateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface RotateDatabricksServicePrincipalSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -172437,7 +172529,7 @@ export interface RotateDatabricksServicePrincipalSecretRotationResponseSecretRot
   lastRotationMessage?: string | null | undefined;
   type: RotateDatabricksServicePrincipalSecretRotationResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateDatabricksServicePrincipalSecretRotationResponse {
   secretRotation: RotateDatabricksServicePrincipalSecretRotationResponseSecretRotation;
@@ -172462,7 +172554,7 @@ export type RotateDatadogAPIKeyRotationResponseSecretRotationType = "datadog-api
 export type RotateDatadogAPIKeyRotationResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type RotateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateDatadogAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -172488,7 +172580,7 @@ export interface RotateDatadogAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateDatadogAPIKeyRotationResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateDatadogAPIKeyRotationResponse {
   secretRotation: RotateDatadogAPIKeyRotationResponseSecretRotation;
@@ -172819,7 +172911,7 @@ export interface RotateDBTServiceTokenRotationResponseSecretRotationParameters {
   permissionGrants: RotateDBTServiceTokenRotationResponseSecretRotationParametersPermissionGrantsList;
 }
 export type RotateDBTServiceTokenRotationResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface RotateDBTServiceTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -172845,7 +172937,7 @@ export interface RotateDBTServiceTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateDBTServiceTokenRotationResponseSecretRotationType;
   parameters: RotateDBTServiceTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateDBTServiceTokenRotationResponse {
   secretRotation: RotateDBTServiceTokenRotationResponseSecretRotation;
@@ -173308,7 +173400,7 @@ export type RotateFireworksSecretRotationResponseSecretRotationType = "fireworks
 export type RotateFireworksSecretRotationResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type RotateFireworksSecretRotationResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface RotateFireworksSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -173334,7 +173426,7 @@ export interface RotateFireworksSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateFireworksSecretRotationResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateFireworksSecretRotationResponse {
   secretRotation: RotateFireworksSecretRotationResponseSecretRotation;
@@ -173519,7 +173611,7 @@ export type RotateGCPServiceAccountKeyRotationResponseSecretRotationType =
 export type RotateGCPServiceAccountKeyRotationResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type RotateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateGCPServiceAccountKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -173545,7 +173637,7 @@ export interface RotateGCPServiceAccountKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateGCPServiceAccountKeyRotationResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateGCPServiceAccountKeyRotationResponse {
   secretRotation: RotateGCPServiceAccountKeyRotationResponseSecretRotation;
@@ -173961,7 +174053,7 @@ export interface RotateGitLabGroupAccessTokenRotationResponseSecretRotationParam
     | undefined;
 }
 export type RotateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface RotateGitLabGroupAccessTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -173987,7 +174079,7 @@ export interface RotateGitLabGroupAccessTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateGitLabGroupAccessTokenRotationResponseSecretRotationType;
   parameters: RotateGitLabGroupAccessTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateGitLabGroupAccessTokenRotationResponse {
   secretRotation: RotateGitLabGroupAccessTokenRotationResponseSecretRotation;
@@ -174041,7 +174133,7 @@ export interface RotateGitLabServiceAccountTokenRotationResponseSecretRotationPa
   scopes: RotateGitLabServiceAccountTokenRotationResponseSecretRotationParametersScopesList;
 }
 export type RotateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface RotateGitLabServiceAccountTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -174067,7 +174159,7 @@ export interface RotateGitLabServiceAccountTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateGitLabServiceAccountTokenRotationResponseSecretRotationType;
   parameters: RotateGitLabServiceAccountTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateGitLabServiceAccountTokenRotationResponse {
   secretRotation: RotateGitLabServiceAccountTokenRotationResponseSecretRotation;
@@ -174427,7 +174519,7 @@ export interface RotateHPiLOLocalAccountRotationResponseSecretRotationParameters
     | undefined;
 }
 export type RotateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface RotateHPiLOLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -174453,7 +174545,7 @@ export interface RotateHPiLOLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateHPiLOLocalAccountRotationResponseSecretRotationType;
   parameters: RotateHPiLOLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateHPiLOLocalAccountRotationResponse {
   secretRotation: RotateHPiLOLocalAccountRotationResponseSecretRotation;
@@ -175154,7 +175246,7 @@ export interface RotateLDAPPasswordRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type RotateLDAPPasswordRotationResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface RotateLDAPPasswordRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -175180,7 +175272,7 @@ export interface RotateLDAPPasswordRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateLDAPPasswordRotationResponseSecretRotationType;
   parameters: RotateLDAPPasswordRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateLDAPPasswordRotationResponse {
   secretRotation: RotateLDAPPasswordRotationResponseSecretRotation;
@@ -175269,7 +175361,7 @@ export interface RotateLiteLLMAPIKeyRotationResponseSecretRotationParameters {
   models?: RotateLiteLLMAPIKeyRotationResponseSecretRotationParametersModelsList | undefined;
 }
 export type RotateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateLiteLLMAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -175295,7 +175387,7 @@ export interface RotateLiteLLMAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateLiteLLMAPIKeyRotationResponseSecretRotationType;
   parameters: RotateLiteLLMAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateLiteLLMAPIKeyRotationResponse {
   secretRotation: RotateLiteLLMAPIKeyRotationResponseSecretRotation;
@@ -175437,7 +175529,7 @@ export type RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotationPar
 export type RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -175463,7 +175555,7 @@ export interface RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotati
   lastRotationMessage?: string | null | undefined;
   type: RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateMicrosoftSQLServerCredentialsRotationResponse {
   secretRotation: RotateMicrosoftSQLServerCredentialsRotationResponseSecretRotation;
@@ -175543,7 +175635,7 @@ export type RotateMongoDBCredentialsRotationResponseSecretRotationType = "mongod
 export type RotateMongoDBCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type RotateMongoDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotateMongoDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -175569,7 +175661,7 @@ export interface RotateMongoDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateMongoDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateMongoDBCredentialsRotationResponse {
   secretRotation: RotateMongoDBCredentialsRotationResponseSecretRotation;
@@ -175709,7 +175801,7 @@ export type RotateMySQLCredentialsRotationResponseSecretRotationParametersPasswo
 export type RotateMySQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type RotateMySQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotateMySQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -175735,7 +175827,7 @@ export interface RotateMySQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateMySQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateMySQLCredentialsRotationResponse {
   secretRotation: RotateMySQLCredentialsRotationResponseSecretRotation;
@@ -176194,7 +176286,7 @@ export type RotateOktaClientSecretRotationResponseSecretRotationType = "okta-cli
 export type RotateOktaClientSecretRotationResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type RotateOktaClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface RotateOktaClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -176220,7 +176312,7 @@ export interface RotateOktaClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateOktaClientSecretRotationResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateOktaClientSecretRotationResponse {
   secretRotation: RotateOktaClientSecretRotationResponseSecretRotation;
@@ -176403,7 +176495,7 @@ export type RotateOpenAIServiceAccountRotationResponseSecretRotationType = "open
 export type RotateOpenAIServiceAccountRotationResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type RotateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface RotateOpenAIServiceAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -176429,7 +176521,7 @@ export interface RotateOpenAIServiceAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateOpenAIServiceAccountRotationResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateOpenAIServiceAccountRotationResponse {
   secretRotation: RotateOpenAIServiceAccountRotationResponseSecretRotation;
@@ -176472,7 +176564,7 @@ export interface RotateOpenRouterAPIKeyRotationResponseSecretRotationParameters 
   includeByokInLimit?: boolean | null | undefined;
 }
 export type RotateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateOpenRouterAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -176498,7 +176590,7 @@ export interface RotateOpenRouterAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateOpenRouterAPIKeyRotationResponseSecretRotationType;
   parameters: RotateOpenRouterAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateOpenRouterAPIKeyRotationResponse {
   secretRotation: RotateOpenRouterAPIKeyRotationResponseSecretRotation;
@@ -176635,7 +176727,7 @@ export type RotateOracleDBCredentialsRotationResponseSecretRotationParametersPas
 export type RotateOracleDBCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type RotateOracleDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotateOracleDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -176661,7 +176753,7 @@ export interface RotateOracleDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateOracleDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateOracleDBCredentialsRotationResponse {
   secretRotation: RotateOracleDBCredentialsRotationResponseSecretRotation;
@@ -176970,7 +177062,7 @@ export type RotatePostgreSQLCredentialsRotationResponseSecretRotationParametersP
 export type RotatePostgreSQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type RotatePostgreSQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotatePostgreSQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -176996,7 +177088,7 @@ export interface RotatePostgreSQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotatePostgreSQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotatePostgreSQLCredentialsRotationResponse {
   secretRotation: RotatePostgreSQLCredentialsRotationResponseSecretRotation;
@@ -177298,7 +177390,7 @@ export type RotateRedisCredentialsRotationResponseSecretRotationParametersPasswo
 export type RotateRedisCredentialsRotationResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type RotateRedisCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface RotateRedisCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -177324,7 +177416,7 @@ export interface RotateRedisCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateRedisCredentialsRotationResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateRedisCredentialsRotationResponse {
   secretRotation: RotateRedisCredentialsRotationResponseSecretRotation;
@@ -177635,7 +177727,7 @@ export type RotateSalesforceOAuthCredentialsRotationResponseSecretRotationType =
 export type RotateSalesforceOAuthCredentialsRotationResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type RotateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface RotateSalesforceOAuthCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -177661,7 +177753,7 @@ export interface RotateSalesforceOAuthCredentialsRotationResponseSecretRotation 
   lastRotationMessage?: string | null | undefined;
   type: RotateSalesforceOAuthCredentialsRotationResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateSalesforceOAuthCredentialsRotationResponse {
   secretRotation: RotateSalesforceOAuthCredentialsRotationResponseSecretRotation;
@@ -177918,7 +178010,7 @@ export interface RotateSnowflakeUserKeyPairRotationResponseSecretRotationParamet
     | undefined;
 }
 export type RotateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface RotateSnowflakeUserKeyPairRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -177944,7 +178036,7 @@ export interface RotateSnowflakeUserKeyPairRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateSnowflakeUserKeyPairRotationResponseSecretRotationType;
   parameters: RotateSnowflakeUserKeyPairRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateSnowflakeUserKeyPairRotationResponse {
   secretRotation: RotateSnowflakeUserKeyPairRotationResponseSecretRotation;
@@ -178300,7 +178392,7 @@ export interface RotateStripeAPIKeyRotationResponseSecretRotationParameters {
   permissions: RotateStripeAPIKeyRotationResponseSecretRotationParametersPermissionsList;
 }
 export type RotateStripeAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateStripeAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -178326,7 +178418,7 @@ export interface RotateStripeAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateStripeAPIKeyRotationResponseSecretRotationType;
   parameters: RotateStripeAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateStripeAPIKeyRotationResponse {
   secretRotation: RotateStripeAPIKeyRotationResponseSecretRotation;
@@ -178413,7 +178505,7 @@ export interface RotateSupabaseAPIKeyRotationResponseSecretRotationParameters {
   keyType: RotateSupabaseAPIKeyRotationResponseSecretRotationParametersKeyType;
 }
 export type RotateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface RotateSupabaseAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -178439,7 +178531,7 @@ export interface RotateSupabaseAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateSupabaseAPIKeyRotationResponseSecretRotationType;
   parameters: RotateSupabaseAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateSupabaseAPIKeyRotationResponse {
   secretRotation: RotateSupabaseAPIKeyRotationResponseSecretRotation;
@@ -178817,7 +178909,7 @@ export interface RotateUnixLinuxLocalAccountRotationResponseSecretRotationParame
   useSudo?: boolean | undefined;
 }
 export type RotateUnixLinuxLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface RotateUnixLinuxLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -178843,7 +178935,7 @@ export interface RotateUnixLinuxLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateUnixLinuxLocalAccountRotationResponseSecretRotationType;
   parameters: RotateUnixLinuxLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateUnixLinuxLocalAccountRotationResponse {
   secretRotation: RotateUnixLinuxLocalAccountRotationResponseSecretRotation;
@@ -179111,7 +179203,7 @@ export interface RotateWindowsLocalAccountRotationResponseSecretRotationParamete
     | undefined;
 }
 export type RotateWindowsLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface RotateWindowsLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -179137,7 +179229,7 @@ export interface RotateWindowsLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: RotateWindowsLocalAccountRotationResponseSecretRotationType;
   parameters: RotateWindowsLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface RotateWindowsLocalAccountRotationResponse {
   secretRotation: RotateWindowsLocalAccountRotationResponseSecretRotation;
@@ -188978,7 +189070,7 @@ export type UpdateAuth0ClientSecretRotationResponseSecretRotationType = "auth0-c
 export type UpdateAuth0ClientSecretRotationResponseSecretRotationParameters =
   CreateAuth0ClientSecretRotationRequestParameters;
 export type UpdateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface UpdateAuth0ClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -189004,7 +189096,7 @@ export interface UpdateAuth0ClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateAuth0ClientSecretRotationResponseSecretRotationType;
   parameters: CreateAuth0ClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateAuth0ClientSecretRotationResponse {
   secretRotation: UpdateAuth0ClientSecretRotationResponseSecretRotation;
@@ -189123,8 +189215,10 @@ export interface UpdateAwsAcmPublicCaCertificateAuthorityV1Response {
   type: UpdateAwsAcmPublicCaCertificateAuthorityV1ResponseType;
   configuration: UpdateAwsAcmPublicCaCertificateAuthorityV1ResponseConfiguration;
 }
-export type UpdateAwsAppConnectionRequestCredentialsCase0 =
-  GetAWSIAMUserSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem;
+export interface UpdateAwsAppConnectionRequestCredentialsCase0 {
+  accessKeyId: string | Redacted.Redacted<string>;
+  secretAccessKey: string | Redacted.Redacted<string>;
+}
 export interface UpdateAwsAppConnectionRequestCredentialsCase1 {
   roleArn: string;
   /** An optional custom endpoint URL for the AWS STS API to use when connecting with AWS. */
@@ -189132,7 +189226,7 @@ export interface UpdateAwsAppConnectionRequestCredentialsCase1 {
 }
 /** The credentials used to connect with AWS. */
 export type UpdateAwsAppConnectionRequestCredentials =
-  | GetAWSIAMUserSecretRotationGeneratedCredentialsResponseGeneratedCredentialsItem
+  | UpdateAwsAppConnectionRequestCredentialsCase0
   | UpdateAwsAppConnectionRequestCredentialsCase1;
 export type UpdateAwsAppConnectionRequestGatewayIdCase1 = "null";
 /** Not supported for AWS Connections. */
@@ -189710,7 +189804,7 @@ export interface UpdateAWSIAMUserSecretRotationResponseSecretRotationParameters 
   region?: UpdateAWSIAMUserSecretRotationResponseSecretRotationParametersRegion | undefined;
 }
 export type UpdateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 export interface UpdateAWSIAMUserSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -189736,7 +189830,7 @@ export interface UpdateAWSIAMUserSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateAWSIAMUserSecretRotationResponseSecretRotationType;
   parameters: UpdateAWSIAMUserSecretRotationResponseSecretRotationParameters;
-  secretsMapping: CreateAWSIAMUserSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAWSIAMUserSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateAWSIAMUserSecretRotationResponse {
   secretRotation: UpdateAWSIAMUserSecretRotationResponseSecretRotation;
@@ -190155,9 +190249,9 @@ export interface UpdateAwsSecretsManagerPkiSyncResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type UpdateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type UpdateAwsSecretsManagerPkiSyncResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type UpdateAwsSecretsManagerPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -190184,7 +190278,7 @@ export interface UpdateAwsSecretsManagerPkiSyncResponse {
   destination: UpdateAwsSecretsManagerPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: UpdateAwsSecretsManagerPkiSyncResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -191074,7 +191168,7 @@ export type UpdateAzureClientSecretRotationResponseSecretRotationType = "azure-c
 export type UpdateAzureClientSecretRotationResponseSecretRotationParameters =
   CreateAzureClientSecretRotationRequestParameters;
 export type UpdateAzureClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface UpdateAzureClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -191100,7 +191194,7 @@ export interface UpdateAzureClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateAzureClientSecretRotationResponseSecretRotationType;
   parameters: CreateAzureClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateAzureClientSecretRotationResponse {
   secretRotation: UpdateAzureClientSecretRotationResponseSecretRotation;
@@ -194464,8 +194558,8 @@ export interface UpdateChefPkiSyncRequest {
 export type UpdateChefPkiSyncResponseDestination = "chef";
 export type UpdateChefPkiSyncResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type UpdateChefPkiSyncResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type UpdateChefPkiSyncResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type UpdateChefPkiSyncResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type UpdateChefPkiSyncResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -194490,7 +194584,7 @@ export interface UpdateChefPkiSyncResponse {
   destination: UpdateChefPkiSyncResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   subscriberId?: string | null | undefined;
   connectionId: string;
   createdAt: string;
@@ -194906,7 +195000,7 @@ export type UpdateClickHouseCredentialsRotationResponseSecretRotationType =
 export type UpdateClickHouseCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type UpdateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdateClickHouseCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -194932,7 +195026,7 @@ export interface UpdateClickHouseCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateClickHouseCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateClickHouseCredentialsRotationResponse {
   secretRotation: UpdateClickHouseCredentialsRotationResponseSecretRotation;
@@ -195232,7 +195326,7 @@ export interface UpdateCloudflareAPITokenRotationResponseSecretRotationParameter
     | undefined;
 }
 export type UpdateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 export interface UpdateCloudflareAPITokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -195258,7 +195352,7 @@ export interface UpdateCloudflareAPITokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateCloudflareAPITokenRotationResponseSecretRotationType;
   parameters: UpdateCloudflareAPITokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareAPITokenRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareAPITokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateCloudflareAPITokenRotationResponse {
   secretRotation: UpdateCloudflareAPITokenRotationResponseSecretRotation;
@@ -195701,7 +195795,7 @@ export interface UpdateCloudflareR2AccessKeyRotationResponseSecretRotationParame
     | undefined;
 }
 export type UpdateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping =
-  CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateCloudflareR2AccessKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -195727,7 +195821,7 @@ export interface UpdateCloudflareR2AccessKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateCloudflareR2AccessKeyRotationResponseSecretRotationType;
   parameters: UpdateCloudflareR2AccessKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateCloudflareR2AccessKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateCloudflareR2AccessKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateCloudflareR2AccessKeyRotationResponse {
   secretRotation: UpdateCloudflareR2AccessKeyRotationResponseSecretRotation;
@@ -196696,7 +196790,7 @@ export type UpdateDatabricksServicePrincipalSecretRotationResponseSecretRotation
 export type UpdateDatabricksServicePrincipalSecretRotationResponseSecretRotationParameters =
   CreateDatabricksServicePrincipalSecretRotationRequestParameters;
 export type UpdateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping =
-  CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 export interface UpdateDatabricksServicePrincipalSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -196722,7 +196816,7 @@ export interface UpdateDatabricksServicePrincipalSecretRotationResponseSecretRot
   lastRotationMessage?: string | null | undefined;
   type: UpdateDatabricksServicePrincipalSecretRotationResponseSecretRotationType;
   parameters: CreateDatabricksServicePrincipalSecretRotationRequestParameters;
-  secretsMapping: CreateDatabricksServicePrincipalSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateDatabricksServicePrincipalSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateDatabricksServicePrincipalSecretRotationResponse {
   secretRotation: UpdateDatabricksServicePrincipalSecretRotationResponseSecretRotation;
@@ -196766,7 +196860,7 @@ export type UpdateDatadogAPIKeyRotationResponseSecretRotationType = "datadog-api
 export type UpdateDatadogAPIKeyRotationResponseSecretRotationParameters =
   CreateDatadogAPIKeyRotationRequestParameters;
 export type UpdateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateDatadogAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -196792,7 +196886,7 @@ export interface UpdateDatadogAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateDatadogAPIKeyRotationResponseSecretRotationType;
   parameters: CreateDatadogAPIKeyRotationRequestParameters;
-  secretsMapping: CreateDatadogAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateDatadogAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateDatadogAPIKeyRotationResponse {
   secretRotation: UpdateDatadogAPIKeyRotationResponseSecretRotation;
@@ -197410,7 +197504,7 @@ export interface UpdateDBTServiceTokenRotationResponseSecretRotationParameters {
   permissionGrants: UpdateDBTServiceTokenRotationResponseSecretRotationParametersPermissionGrantsList;
 }
 export type UpdateDBTServiceTokenRotationResponseSecretRotationSecretsMapping =
-  CreateDBTServiceTokenRotationRequestSecretsMapping;
+  CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 export interface UpdateDBTServiceTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -197436,7 +197530,7 @@ export interface UpdateDBTServiceTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateDBTServiceTokenRotationResponseSecretRotationType;
   parameters: UpdateDBTServiceTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateDBTServiceTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateDBTServiceTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateDBTServiceTokenRotationResponse {
   secretRotation: UpdateDBTServiceTokenRotationResponseSecretRotation;
@@ -198843,7 +198937,7 @@ export type UpdateFireworksSecretRotationResponseSecretRotationType = "fireworks
 export type UpdateFireworksSecretRotationResponseSecretRotationParameters =
   CreateFireworksSecretRotationRequestParameters;
 export type UpdateFireworksSecretRotationResponseSecretRotationSecretsMapping =
-  CreateFireworksSecretRotationRequestSecretsMapping;
+  CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 export interface UpdateFireworksSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -198869,7 +198963,7 @@ export interface UpdateFireworksSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateFireworksSecretRotationResponseSecretRotationType;
   parameters: CreateFireworksSecretRotationRequestParameters;
-  secretsMapping: CreateFireworksSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateFireworksSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateFireworksSecretRotationResponse {
   secretRotation: UpdateFireworksSecretRotationResponseSecretRotation;
@@ -200024,7 +200118,7 @@ export type UpdateGCPServiceAccountKeyRotationResponseSecretRotationType =
 export type UpdateGCPServiceAccountKeyRotationResponseSecretRotationParameters =
   CreateGCPServiceAccountKeyRotationRequestParameters;
 export type UpdateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping =
-  CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateGCPServiceAccountKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -200050,7 +200144,7 @@ export interface UpdateGCPServiceAccountKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateGCPServiceAccountKeyRotationResponseSecretRotationType;
   parameters: CreateGCPServiceAccountKeyRotationRequestParameters;
-  secretsMapping: CreateGCPServiceAccountKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateGCPServiceAccountKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateGCPServiceAccountKeyRotationResponse {
   secretRotation: UpdateGCPServiceAccountKeyRotationResponseSecretRotation;
@@ -200945,7 +201039,7 @@ export interface UpdateGitLabGroupAccessTokenRotationResponseSecretRotationParam
     | undefined;
 }
 export type UpdateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 export interface UpdateGitLabGroupAccessTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -200971,7 +201065,7 @@ export interface UpdateGitLabGroupAccessTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateGitLabGroupAccessTokenRotationResponseSecretRotationType;
   parameters: UpdateGitLabGroupAccessTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabGroupAccessTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabGroupAccessTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateGitLabGroupAccessTokenRotationResponse {
   secretRotation: UpdateGitLabGroupAccessTokenRotationResponseSecretRotation;
@@ -201242,7 +201336,7 @@ export interface UpdateGitLabServiceAccountTokenRotationResponseSecretRotationPa
   scopes: UpdateGitLabServiceAccountTokenRotationResponseSecretRotationParametersScopesList;
 }
 export type UpdateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping =
-  CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 export interface UpdateGitLabServiceAccountTokenRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -201268,7 +201362,7 @@ export interface UpdateGitLabServiceAccountTokenRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateGitLabServiceAccountTokenRotationResponseSecretRotationType;
   parameters: UpdateGitLabServiceAccountTokenRotationResponseSecretRotationParameters;
-  secretsMapping: CreateGitLabServiceAccountTokenRotationRequestSecretsMapping;
+  secretsMapping: CreateGitLabServiceAccountTokenRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateGitLabServiceAccountTokenRotationResponse {
   secretRotation: UpdateGitLabServiceAccountTokenRotationResponseSecretRotation;
@@ -202189,7 +202283,7 @@ export interface UpdateHPiLOLocalAccountRotationResponseSecretRotationParameters
     | undefined;
 }
 export type UpdateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface UpdateHPiLOLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -202215,7 +202309,7 @@ export interface UpdateHPiLOLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateHPiLOLocalAccountRotationResponseSecretRotationType;
   parameters: UpdateHPiLOLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateHPiLOLocalAccountRotationResponse {
   secretRotation: UpdateHPiLOLocalAccountRotationResponseSecretRotation;
@@ -207984,7 +208078,7 @@ export interface UpdateLDAPPasswordRotationResponseSecretRotationParameters {
     | undefined;
 }
 export type UpdateLDAPPasswordRotationResponseSecretRotationSecretsMapping =
-  CreateLDAPPasswordRotationRequestSecretsMapping;
+  CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 export interface UpdateLDAPPasswordRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -208010,7 +208104,7 @@ export interface UpdateLDAPPasswordRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateLDAPPasswordRotationResponseSecretRotationType;
   parameters: UpdateLDAPPasswordRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLDAPPasswordRotationRequestSecretsMapping;
+  secretsMapping: CreateLDAPPasswordRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateLDAPPasswordRotationResponse {
   secretRotation: UpdateLDAPPasswordRotationResponseSecretRotation;
@@ -208285,7 +208379,7 @@ export interface UpdateLiteLLMAPIKeyRotationResponseSecretRotationParameters {
   models?: UpdateLiteLLMAPIKeyRotationResponseSecretRotationParametersModelsList | undefined;
 }
 export type UpdateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateLiteLLMAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -208311,7 +208405,7 @@ export interface UpdateLiteLLMAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateLiteLLMAPIKeyRotationResponseSecretRotationType;
   parameters: UpdateLiteLLMAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateLiteLLMAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateLiteLLMAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateLiteLLMAPIKeyRotationResponse {
   secretRotation: UpdateLiteLLMAPIKeyRotationResponseSecretRotation;
@@ -208634,7 +208728,7 @@ export type UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotationPar
 export type UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -208660,7 +208754,7 @@ export interface UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotati
   lastRotationMessage?: string | null | undefined;
   type: UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateMicrosoftSQLServerCredentialsRotationResponse {
   secretRotation: UpdateMicrosoftSQLServerCredentialsRotationResponseSecretRotation;
@@ -208792,7 +208886,7 @@ export type UpdateMongoDBCredentialsRotationResponseSecretRotationType = "mongod
 export type UpdateMongoDBCredentialsRotationResponseSecretRotationParameters =
   CreateClickHouseCredentialsRotationRequestParameters;
 export type UpdateMongoDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdateMongoDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -208818,7 +208912,7 @@ export interface UpdateMongoDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateMongoDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateClickHouseCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateMongoDBCredentialsRotationResponse {
   secretRotation: UpdateMongoDBCredentialsRotationResponseSecretRotation;
@@ -209028,7 +209122,7 @@ export type UpdateMySQLCredentialsRotationResponseSecretRotationParametersPasswo
 export type UpdateMySQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type UpdateMySQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdateMySQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -209054,7 +209148,7 @@ export interface UpdateMySQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateMySQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateMySQLCredentialsRotationResponse {
   secretRotation: UpdateMySQLCredentialsRotationResponseSecretRotation;
@@ -210563,7 +210657,7 @@ export type UpdateOktaClientSecretRotationResponseSecretRotationType = "okta-cli
 export type UpdateOktaClientSecretRotationResponseSecretRotationParameters =
   CreateOktaClientSecretRotationRequestParameters;
 export type UpdateOktaClientSecretRotationResponseSecretRotationSecretsMapping =
-  CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 export interface UpdateOktaClientSecretRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -210589,7 +210683,7 @@ export interface UpdateOktaClientSecretRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateOktaClientSecretRotationResponseSecretRotationType;
   parameters: CreateOktaClientSecretRotationRequestParameters;
-  secretsMapping: CreateAuth0ClientSecretRotationRequestSecretsMapping;
+  secretsMapping: CreateAuth0ClientSecretRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateOktaClientSecretRotationResponse {
   secretRotation: UpdateOktaClientSecretRotationResponseSecretRotation;
@@ -211089,7 +211183,7 @@ export type UpdateOpenAIServiceAccountRotationResponseSecretRotationType = "open
 export type UpdateOpenAIServiceAccountRotationResponseSecretRotationParameters =
   CreateOpenAIServiceAccountRotationRequestParameters;
 export type UpdateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping =
-  CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 export interface UpdateOpenAIServiceAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -211115,7 +211209,7 @@ export interface UpdateOpenAIServiceAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateOpenAIServiceAccountRotationResponseSecretRotationType;
   parameters: CreateOpenAIServiceAccountRotationRequestParameters;
-  secretsMapping: CreateOpenAIServiceAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenAIServiceAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateOpenAIServiceAccountRotationResponse {
   secretRotation: UpdateOpenAIServiceAccountRotationResponseSecretRotation;
@@ -211196,7 +211290,7 @@ export interface UpdateOpenRouterAPIKeyRotationResponseSecretRotationParameters 
   includeByokInLimit?: boolean | null | undefined;
 }
 export type UpdateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateOpenRouterAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -211222,7 +211316,7 @@ export interface UpdateOpenRouterAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateOpenRouterAPIKeyRotationResponseSecretRotationType;
   parameters: UpdateOpenRouterAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateOpenRouterAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateOpenRouterAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateOpenRouterAPIKeyRotationResponse {
   secretRotation: UpdateOpenRouterAPIKeyRotationResponseSecretRotation;
@@ -211440,7 +211534,7 @@ export type UpdateOracleDBCredentialsRotationResponseSecretRotationParametersPas
 export type UpdateOracleDBCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type UpdateOracleDBCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdateOracleDBCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -211466,7 +211560,7 @@ export interface UpdateOracleDBCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateOracleDBCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateOracleDBCredentialsRotationResponse {
   secretRotation: UpdateOracleDBCredentialsRotationResponseSecretRotation;
@@ -214231,9 +214325,9 @@ export interface UpdatePkiSyncAwsSecretsManagerResponseDestinationConfig {
   keyId?: string | undefined;
 }
 export type UpdatePkiSyncAwsSecretsManagerResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
 export type UpdatePkiSyncAwsSecretsManagerResponseSyncOptions =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
 export type UpdatePkiSyncAwsSecretsManagerResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -214260,7 +214354,7 @@ export interface UpdatePkiSyncAwsSecretsManagerResponse {
   destination: UpdatePkiSyncAwsSecretsManagerResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: UpdatePkiSyncAwsSecretsManagerResponseDestinationConfig;
-  syncOptions: CreateAwsSecretsManagerPkiSyncRequestSyncOptions;
+  syncOptions: CreateAwsSecretsManagerPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -214396,8 +214490,8 @@ export interface UpdatePkiSyncChefRequest {
 export type UpdatePkiSyncChefResponseDestination = "chef";
 export type UpdatePkiSyncChefResponseDestinationConfig = CreateChefPkiSyncRequestDestinationConfig;
 export type UpdatePkiSyncChefResponseSyncOptionsFieldMappings =
-  CreateAwsSecretsManagerPkiSyncRequestSyncOptionsFieldMappings;
-export type UpdatePkiSyncChefResponseSyncOptions = CreateChefPkiSyncRequestSyncOptions;
+  CreateAwsSecretsManagerPkiSyncResponseSyncOptionsFieldMappings;
+export type UpdatePkiSyncChefResponseSyncOptions = CreateChefPkiSyncResponseSyncOptions;
 export type UpdatePkiSyncChefResponseLastHealthCheckStatus =
   | "pending"
   | "running"
@@ -214422,7 +214516,7 @@ export interface UpdatePkiSyncChefResponse {
   destination: UpdatePkiSyncChefResponseDestination;
   isAutoSyncEnabled: boolean;
   destinationConfig: CreateChefPkiSyncRequestDestinationConfig;
-  syncOptions: CreateChefPkiSyncRequestSyncOptions;
+  syncOptions: CreateChefPkiSyncResponseSyncOptions;
   projectId: string;
   subscriberId?: string | null | undefined;
   connectionId: string;
@@ -215849,7 +215943,7 @@ export type UpdatePostgreSQLCredentialsRotationResponseSecretRotationParametersP
 export type UpdatePostgreSQLCredentialsRotationResponseSecretRotationParameters =
   CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
 export type UpdatePostgreSQLCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdatePostgreSQLCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -215875,7 +215969,7 @@ export interface UpdatePostgreSQLCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdatePostgreSQLCredentialsRotationResponseSecretRotationType;
   parameters: CreateMicrosoftSQLServerCredentialsRotationRequestParameters;
-  secretsMapping: CreateClickHouseCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateClickHouseCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdatePostgreSQLCredentialsRotationResponse {
   secretRotation: UpdatePostgreSQLCredentialsRotationResponseSecretRotation;
@@ -224665,7 +224759,7 @@ export type UpdateProxiedServiceResponseServiceCredentialsItemSubstitutionSurfac
 export interface UpdateProxiedServiceResponseServiceCredentialsItem {
   id: string;
   serviceId: string;
-  secretKey?: string | Redacted.Redacted<string> | null | undefined;
+  secretKey?: Redacted.Redacted<string> | null | undefined;
   role: string;
   headerName?: string | null | undefined;
   headerPrefix?: string | null | undefined;
@@ -225318,7 +225412,7 @@ export type UpdateRedisCredentialsRotationResponseSecretRotationParametersPasswo
 export type UpdateRedisCredentialsRotationResponseSecretRotationParameters =
   CreateRedisCredentialsRotationRequestParameters;
 export type UpdateRedisCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface UpdateRedisCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -225344,14 +225438,14 @@ export interface UpdateRedisCredentialsRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateRedisCredentialsRotationResponseSecretRotationType;
   parameters: CreateRedisCredentialsRotationRequestParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateRedisCredentialsRotationResponse {
   secretRotation: UpdateRedisCredentialsRotationResponseSecretRotation;
 }
 /** The credentials used to connect with Render. */
 export type UpdateRenderAppConnectionRequestCredentials =
-  CreateDnsMadeEasyAppConnectionResponseAppConnectionCredentials;
+  CreateRenderAppConnectionRequestCredentials;
 export type UpdateRenderAppConnectionRequestGatewayIdCase1 = "null";
 /** Not supported for Render Connections. */
 export type UpdateRenderAppConnectionRequestGatewayId =
@@ -225371,7 +225465,7 @@ export interface UpdateRenderAppConnectionRequest {
   /** The ID of the Render Connection to be updated. */
   connectionId: string;
   /** The credentials used to connect with Render. */
-  credentials?: CreateDnsMadeEasyAppConnectionResponseAppConnectionCredentials | undefined;
+  credentials?: CreateRenderAppConnectionRequestCredentials | undefined;
   /** The updated name of the Render Connection. Must be slug-friendly. */
   name?: string | undefined;
   /** The updated description of the Render Connection. */
@@ -226100,7 +226194,7 @@ export type UpdateSalesforceOAuthCredentialsRotationResponseSecretRotationType =
 export type UpdateSalesforceOAuthCredentialsRotationResponseSecretRotationParameters =
   CreateSalesforceOAuthCredentialsRotationRequestParameters;
 export type UpdateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping =
-  CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 export interface UpdateSalesforceOAuthCredentialsRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -226126,7 +226220,7 @@ export interface UpdateSalesforceOAuthCredentialsRotationResponseSecretRotation 
   lastRotationMessage?: string | null | undefined;
   type: UpdateSalesforceOAuthCredentialsRotationResponseSecretRotationType;
   parameters: CreateSalesforceOAuthCredentialsRotationRequestParameters;
-  secretsMapping: CreateSalesforceOAuthCredentialsRotationRequestSecretsMapping;
+  secretsMapping: CreateSalesforceOAuthCredentialsRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateSalesforceOAuthCredentialsRotationResponse {
   secretRotation: UpdateSalesforceOAuthCredentialsRotationResponseSecretRotation;
@@ -226994,7 +227088,7 @@ export interface UpdateSnowflakeUserKeyPairRotationResponseSecretRotationParamet
     | undefined;
 }
 export type UpdateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping =
-  CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 export interface UpdateSnowflakeUserKeyPairRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -227020,7 +227114,7 @@ export interface UpdateSnowflakeUserKeyPairRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateSnowflakeUserKeyPairRotationResponseSecretRotationType;
   parameters: UpdateSnowflakeUserKeyPairRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSnowflakeUserKeyPairRotationRequestSecretsMapping;
+  secretsMapping: CreateSnowflakeUserKeyPairRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateSnowflakeUserKeyPairRotationResponse {
   secretRotation: UpdateSnowflakeUserKeyPairRotationResponseSecretRotation;
@@ -227969,7 +228063,7 @@ export interface UpdateStripeAPIKeyRotationResponseSecretRotationParameters {
   permissions: UpdateStripeAPIKeyRotationResponseSecretRotationParametersPermissionsList;
 }
 export type UpdateStripeAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateStripeAPIKeyRotationRequestSecretsMapping;
+  CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateStripeAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -227995,7 +228089,7 @@ export interface UpdateStripeAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateStripeAPIKeyRotationResponseSecretRotationType;
   parameters: UpdateStripeAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateStripeAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateStripeAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateStripeAPIKeyRotationResponse {
   secretRotation: UpdateStripeAPIKeyRotationResponseSecretRotation;
@@ -228153,7 +228247,7 @@ export interface UpdateSupabaseAPIKeyRotationResponseSecretRotationParameters {
   keyType: UpdateSupabaseAPIKeyRotationResponseSecretRotationParametersKeyType;
 }
 export type UpdateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping =
-  CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 export interface UpdateSupabaseAPIKeyRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -228179,7 +228273,7 @@ export interface UpdateSupabaseAPIKeyRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateSupabaseAPIKeyRotationResponseSecretRotationType;
   parameters: UpdateSupabaseAPIKeyRotationResponseSecretRotationParameters;
-  secretsMapping: CreateSupabaseAPIKeyRotationRequestSecretsMapping;
+  secretsMapping: CreateSupabaseAPIKeyRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateSupabaseAPIKeyRotationResponse {
   secretRotation: UpdateSupabaseAPIKeyRotationResponseSecretRotation;
@@ -229499,7 +229593,7 @@ export interface UpdateUnixLinuxLocalAccountRotationResponseSecretRotationParame
   useSudo?: boolean | undefined;
 }
 export type UpdateUnixLinuxLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface UpdateUnixLinuxLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -229525,7 +229619,7 @@ export interface UpdateUnixLinuxLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateUnixLinuxLocalAccountRotationResponseSecretRotationType;
   parameters: UpdateUnixLinuxLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateUnixLinuxLocalAccountRotationResponse {
   secretRotation: UpdateUnixLinuxLocalAccountRotationResponseSecretRotation;
@@ -230317,7 +230411,7 @@ export interface UpdateWindowsLocalAccountRotationResponseSecretRotationParamete
     | undefined;
 }
 export type UpdateWindowsLocalAccountRotationResponseSecretRotationSecretsMapping =
-  CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 export interface UpdateWindowsLocalAccountRotationResponseSecretRotation {
   id: string;
   name: string;
@@ -230343,7 +230437,7 @@ export interface UpdateWindowsLocalAccountRotationResponseSecretRotation {
   lastRotationMessage?: string | null | undefined;
   type: UpdateWindowsLocalAccountRotationResponseSecretRotationType;
   parameters: UpdateWindowsLocalAccountRotationResponseSecretRotationParameters;
-  secretsMapping: CreateHPiLOLocalAccountRotationRequestSecretsMapping;
+  secretsMapping: CreateHPiLOLocalAccountRotationResponseSecretRotationSecretsMapping;
 }
 export interface UpdateWindowsLocalAccountRotationResponse {
   secretRotation: UpdateWindowsLocalAccountRotationResponseSecretRotation;

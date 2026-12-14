@@ -631,7 +631,7 @@ export interface GenerateAccessTokenResponse {
   /** Time at which the generated token will expire. */
   expireTime?: string | undefined;
   /** The generated bearer access token. To use this token, include it in an Authorization header of an HTTP request sent to the associated workstation's hostname--for example, `Authorization: Bearer `. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetIamPolicyProjectsLocationsWorkstationClustersWorkstationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */

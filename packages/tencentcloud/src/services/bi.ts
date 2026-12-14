@@ -80,7 +80,7 @@ export interface CreateAuthApiKeyRequest {
 export interface ApiKeyAuthApplyVO {
   Id?: number | null | undefined;
   CorpId?: string | null | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  ApiKey?: Redacted.Redacted<string> | null | undefined;
   DefaultUser?: string | null | undefined;
   CreatedUser?: string | null | undefined;
   CreatedAt?: string | null | undefined;
@@ -340,7 +340,7 @@ export interface CreateEmbedTokenRequest {
 }
 export interface EmbedTokenInfo {
   Id?: number | null | undefined;
-  BIToken?: string | Redacted.Redacted<string> | null | undefined;
+  BIToken?: Redacted.Redacted<string> | null | undefined;
   ProjectId?: string | null | undefined;
   CreatedUser?: string | null | undefined;
   CreatedAt?: string | null | undefined;
@@ -530,7 +530,7 @@ export interface DeleteAuthApiKeyResponse {
   ErrorInfo?: ErrorInfo | null | undefined;
   Extra?: string | null | undefined;
   Msg?: string | null | undefined;
-  Data?: string | Redacted.Redacted<string> | null | undefined;
+  Data?: Redacted.Redacted<string> | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteDatasourceRequest {

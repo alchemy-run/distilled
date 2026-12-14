@@ -654,7 +654,7 @@ export interface SshAccessDto {
   /** ID of the sandbox this SSH access is for */
   sandboxId: string;
   /** SSH access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** When the SSH access expires */
   expiresAt: string;
   /** When the SSH access was created */
@@ -810,7 +810,7 @@ export interface PortPreviewUrl {
   /** Preview url */
   url: string;
   /** Access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetRegionQuotaBySandboxIdRequest {
   /** ID of the sandbox */
@@ -1067,7 +1067,7 @@ export interface SignedPortPreviewUrl {
   /** Port number of the signed preview URL */
   port: number;
   /** Token of the signed preview URL */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Signed preview url */
   url: string;
 }

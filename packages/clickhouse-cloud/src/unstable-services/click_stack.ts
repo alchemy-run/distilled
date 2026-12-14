@@ -3674,7 +3674,7 @@ export interface ClickStackSlackWebhook {
   /** Webhook service type */
   service: ClickStackSlackWebhookService;
   /** Slack incoming webhook URL */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
@@ -3694,7 +3694,7 @@ export interface ClickStackIncidentIOWebhook {
   /** Webhook service type */
   service: ClickStackIncidentIOWebhookService;
   /** incident.io alert event HTTP source URL */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
@@ -3714,7 +3714,7 @@ export interface ClickStackGenericWebhook {
   /** Webhook service type */
   service: ClickStackGenericWebhookService;
   /** Webhook destination URL */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
@@ -3736,7 +3736,7 @@ export interface ClickStackSlackAPIWebhook {
   /** Webhook service type */
   service: ClickStackSlackAPIWebhookService;
   /** Slack API endpoint URL */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
@@ -3756,7 +3756,7 @@ export interface ClickStackPagerDutyAPIWebhook {
   /** Webhook service type */
   service: ClickStackPagerDutyAPIWebhookService;
   /** PagerDuty Events API endpoint URL */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
   /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */

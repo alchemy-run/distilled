@@ -1816,7 +1816,7 @@ export type RichTextItemResponseMention =
 export type RichTextItemResponseEquation = RichTextItemRequestEquation;
 export interface RichTextItemResponse {
   /** The plain text content of the rich text object, without any styling. */
-  plain_text: string | Redacted.Redacted<string>;
+  plain_text: Redacted.Redacted<string>;
   /** A URL that the rich text object links to or mentions. */
   href: string | null;
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */

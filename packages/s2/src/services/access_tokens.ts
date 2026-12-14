@@ -100,7 +100,7 @@ export interface IssueAccessTokenRequest {
 }
 export interface IssueAccessTokenResponse {
   /** Created access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface ListAccessTokensRequest {
   /** Filter to access tokens whose IDs begin with this prefix. It must not contain NUL bytes. */

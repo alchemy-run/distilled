@@ -72,7 +72,7 @@ export interface IssueChannelTokenRequest {
 /** Issued short-lived channel access token */
 export interface IssueShortLivedChannelAccessTokenResponse {
   /** A short-lived channel access token. Valid for 30 days. Note: Channel access tokens cannot be refreshed. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Time until channel access token expires in seconds from time the token is issued. */
   expires_in: number;
   /** Token type. The value is always `Bearer`. */
@@ -89,7 +89,7 @@ export interface IssueChannelTokenByJWTRequest {
 /** Issued channel access token */
 export interface IssueChannelAccessTokenResponse {
   /** Channel access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Amount of time in seconds from issue to expiration of the channel access token */
   expires_in: number;
   /** A token type. */
@@ -131,7 +131,7 @@ export interface IssueStatelessChannelTokenRequest {
 /** Issued stateless channel access token */
 export interface IssueStatelessChannelAccessTokenResponse {
   /** A stateless channel access token. The token is an opaque string which means its format is an implementation detail and the consumer of this token should never try to use the data parsed from the token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Duration in seconds after which the issued access token expires */
   expires_in: number;
   /** Token type. The value is always `Bearer`. */

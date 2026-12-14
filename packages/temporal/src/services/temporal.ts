@@ -5539,7 +5539,7 @@ export interface PollerGroupInfo {
 export type PollWorkflowTaskQueueResponsePollerGroupInfosList = Array<PollerGroupInfo>;
 export interface PollWorkflowTaskQueueResponse {
   /** A unique identifier for this task */
-  taskToken?: string | Redacted.Redacted<string> | undefined;
+  taskToken?: Redacted.Redacted<string> | undefined;
   workflowExecution?: WorkflowExecution | undefined;
   workflowType?: WorkflowType | undefined;
   /** The last workflow task started event which was processed by some worker for this execution. Will be zero if no task has ever started. */

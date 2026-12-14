@@ -132,7 +132,7 @@ export interface BetaSelfHostedWork {
   /** User-provided metadata key-value pairs associated with this work item */
   metadata: BetaSelfHostedWorkMetadataMap;
   /** Credential payload used by the environment worker to execute this work item. May be populated when polling for work; null on all other retrieval paths. */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** RFC 3339 timestamp when work execution started */
   started_at: string | null;
   /** Current state of the work item */

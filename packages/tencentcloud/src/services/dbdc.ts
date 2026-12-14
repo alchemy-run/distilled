@@ -216,7 +216,7 @@ export interface DescribeDBCustomClusterKubeconfigRequest {
   region?: string | undefined;
 }
 export interface DescribeDBCustomClusterKubeconfigResponse {
-  Kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  Kubeconfig?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeDBCustomClusterNodeConfigRequest {

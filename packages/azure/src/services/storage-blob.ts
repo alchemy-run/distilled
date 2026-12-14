@@ -1651,7 +1651,7 @@ export interface CreateContainerSessionRequest {
 }
 export interface SessionCredentials {
   /** An opaque token used to authorize subsequent requests in the session. Must be treated as a security credential. */
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   /** Only returned when AuthenticationType is HMAC. A symmetric encryption key used to sign requests in the session using the Shared Key protocol. */
   SessionKey?: string | undefined;
 }

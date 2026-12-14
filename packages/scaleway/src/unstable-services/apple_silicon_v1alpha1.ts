@@ -150,7 +150,7 @@ export interface Server {
   /** SSH Username for remote shell. */
   ssh_username?: string | undefined;
   /** Admin password required to execute commands. */
-  sudo_password?: string | Redacted.Redacted<string> | undefined;
+  sudo_password?: Redacted.Redacted<string> | undefined;
   /** VNC port to use for remote desktop connection. */
   vnc_port?: number | undefined;
   /** Initially installed OS. Initially installed OS, this does not necessarily reflect the current OS version. */
@@ -401,7 +401,7 @@ export interface GetUserConfigurationRequest {
 export type UserConfigurationSshKeysList = Array<string>;
 export type UserConfigurationRunnerConfigurationsList = Array<RunnerConfiguration>;
 export interface UserConfiguration {
-  vnc_password?: string | Redacted.Redacted<string> | undefined;
+  vnc_password?: Redacted.Redacted<string> | undefined;
   ssh_keys?: UserConfigurationSshKeysList | undefined;
   runner_configurations?: UserConfigurationRunnerConfigurationsList | undefined;
 }

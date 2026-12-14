@@ -149,7 +149,7 @@ export interface NeonAuthOauthProvider {
   /** Public identifier for the OAuth application, issued by the provider when the application is registered. */
   client_id?: string | undefined;
   /** Masked OAuth client secret for the provider. For `apple`, a masked fingerprint of the Sign in with Apple `.p8` private key; the key itself is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Tenant ID of the Microsoft OAuth provider. Present only for the Microsoft OAuth provider when a tenant is configured. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Present only for the Apple OAuth provider. */
@@ -229,9 +229,9 @@ export interface CreateCredentialResponse {
   /** Customer-supplied label, echoed back from the request. Absent when not provided. */
   name?: string | undefined;
   /** Bearer token; returned exactly once. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY, returned exactly once. */
-  s3_secret_access_key: string | Redacted.Redacted<string>;
+  s3_secret_access_key: Redacted.Redacted<string>;
   scopes: CreateCredentialResponseScopesList;
   branch_id: string;
   created_at: string;
@@ -306,7 +306,7 @@ export interface CreateNeonAuthOAuthClientResponse {
   /** When the client was created. */
   created_at?: string | undefined;
   /** The client secret. Returned only for confidential clients and only in this response. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Access level for the bucket. Defaults to `private`. Set to `public_read` to allow anonymous `GetObject`/`HeadObject` on objects in this bucket. For organizations on the per-project role model, creating a `public_read` bucket requires the project Admin role or an organization API key. */
 export type CreateProjectBranchBucketRequestAccessLevel = "private" | "public_read";
@@ -844,7 +844,7 @@ export interface GetProjectBranchRealtimeSecretRequest {
 }
 export interface RealtimeSecret {
   /** The key the application backend issues Realtime tokens with, `nrt_live_1` followed by the unpadded base64url 32-byte AES-256-GCM key. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Whether a change is still being applied. After a rotation, the secret changes when this becomes false. */
   pending: boolean;
 }
@@ -1138,7 +1138,7 @@ export interface PresignProjectBranchBucketObjectRequest {
 export type PresignResponseHeadersMap = { [key: string]: string | undefined };
 export interface PresignResponse {
   /** The presigned URL. Transfer the object bytes by issuing `method url` with the returned `headers`. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** The HTTP method to use against `url`: `PUT` for an upload, `GET` for a download. */
   method: string;
   /** Headers the caller MUST send verbatim on the request (e.g. `Content-Type` when it was signed on an upload). May be empty. */
@@ -1671,9 +1671,9 @@ export interface CredentialSecret {
   /** Opaque credential id (e.g. nak_live_<32hex>). */
   token_id: string;
   /** Bearer token. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY. */
-  s3_secret_access_key: string | Redacted.Redacted<string>;
+  s3_secret_access_key: Redacted.Redacted<string>;
 }
 export interface RevokeCredentialRequest {
   /** The Neon project ID */
@@ -1704,9 +1704,9 @@ export interface RotateCredentialResponse {
   /** Customer-supplied label carried on the credential. Absent when none was set at issuance. */
   name?: string | undefined;
   /** The new Bearer token; returned exactly once. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The new nsk_live_<64 hex> AWS_SECRET_ACCESS_KEY; returned exactly once. */
-  s3_secret_access_key: string | Redacted.Redacted<string>;
+  s3_secret_access_key: Redacted.Redacted<string>;
   scopes: RotateCredentialResponseScopesList;
   branch_id: string;
   /** Always `user`: only customer-managed credentials are rotatable through this endpoint. */
@@ -1728,7 +1728,7 @@ export interface NeonAuthOAuthClientSecret {
   /** The OAuth client ID. */
   client_id: string;
   /** The new client secret. Shown only once. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface RotateProjectBranchRealtimeSecretRequest {
   /** The project ID */

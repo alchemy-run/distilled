@@ -794,7 +794,7 @@ export interface IpsecTunnelAppliedPsk {
   /** Identifier */
   ipsecTunnelId: string;
   /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk: string | Redacted.Redacted<string>;
+  psk: Redacted.Redacted<string>;
   /** The PSK metadata that includes when the PSK was generated. */
   pskMetadata: PskMetadata;
 }
@@ -2680,7 +2680,7 @@ export interface GenerateIpsecTunnelPskResponse {
   /** Identifier */
   ipsecTunnelId?: string | null | undefined;
   /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk?: string | Redacted.Redacted<string> | null | undefined;
+  psk?: Redacted.Redacted<string> | null | undefined;
   /** The PSK metadata that includes when the PSK was generated. */
   pskMetadata?: PskMetadata | null | undefined;
 }

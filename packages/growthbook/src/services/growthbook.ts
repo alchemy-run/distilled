@@ -3908,7 +3908,7 @@ export interface EventUser {
   /** The member's user ID. Absent for an organization API key */
   id?: string | undefined;
   /** The API key's ID, when the action came through one */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The member's name, or the organization API key's name */
   name?: string | undefined;
   /** The member's email. Absent for an organization API key */
@@ -10893,7 +10893,7 @@ export interface EventWebhook {
   /** Settings for the `datadog` payload type. */
   datadog?: CreateEventWebhookRequestDatadog | undefined;
   /** Used to verify the signature header on each request. Only returned by GET. */
-  signingKey?: string | Redacted.Redacted<string> | undefined;
+  signingKey?: Redacted.Redacted<string> | undefined;
   lastRunAt: string | null;
   lastState: EventWebhookLastState;
   lastResponseBody: string | null;
@@ -14762,7 +14762,7 @@ export interface SdkConnection {
   project: string;
   projects?: SdkConnectionProjectsList | undefined;
   encryptPayload: boolean;
-  encryptionKey: string | Redacted.Redacted<string>;
+  encryptionKey: Redacted.Redacted<string>;
   includeVisualExperiments?: boolean | undefined;
   includeDraftExperiments?: boolean | undefined;
   /** When true, experiment-ref rules linked to draft experiments are included in feature definitions. Off by default. */
@@ -14782,7 +14782,7 @@ export interface SdkConnection {
   key: string;
   proxyEnabled: boolean;
   proxyHost: string;
-  proxySigningKey: string | Redacted.Redacted<string>;
+  proxySigningKey: Redacted.Redacted<string>;
   sseEnabled?: boolean | undefined;
   hashSecureAttributes?: boolean | undefined;
   remoteEvalEnabled?: boolean | undefined;
@@ -15258,7 +15258,7 @@ export interface SdkWebhook {
   /** JSON-encoded object of extra headers. Only returned by GET, to callers who can edit the webhook. */
   headers?: string | undefined;
   /** Used to verify the signature header. Only returned by GET, to callers who can edit the webhook. */
-  signingKey?: string | Redacted.Redacted<string> | undefined;
+  signingKey?: Redacted.Redacted<string> | undefined;
   lastSuccess: string | null;
   error: string;
   consecutiveFailures: number;
@@ -20665,7 +20665,7 @@ export interface AuditUser {
   email?: string | undefined;
   name?: string | undefined;
   /** Id of the API key that made the change */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The member named with `X-GrowthBook-Requested-By` */
   requestedBy?: EventUserRequestedBy | undefined;
   /** Whether the key assumed the named member's role */

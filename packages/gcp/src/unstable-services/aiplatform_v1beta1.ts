@@ -20120,9 +20120,9 @@ export interface GdataBlobstore2Info {
   /** A serialized Object Fragment List Creation Info passed from Bigstore -> Scotty for a GCS upload. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   uploadFragmentListCreationInfo?: string | undefined;
   /** The blob read token. Needed to read blobs that have not been replicated. Might not be available until the final call. */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
+  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
 }
 /** A sequence of media data references representing composite data. Introduced to support Bigstore composite objects. For details, visit http://go/bigstore-composites. */
 export interface GdataCompositeMedia {
@@ -22108,7 +22108,7 @@ export interface FetchEnvironmentIceConfigProjectsLocationsAgentsTasksRequest {
 /** A STUN or TURN server: the W3C `RTCIceServer` dictionary. */
 export interface GoogleCloudAiplatformV1beta1IceServer {
   /** A short-lived TURN credential. Empty for a STUN server. */
-  credential?: string | Redacted.Redacted<string> | undefined;
+  credential?: Redacted.Redacted<string> | undefined;
   /** The server's URIs, e.g. "turn:turn.example.com:3478?transport=udp". The client passes them to its RTCPeerConnection as `urls`. */
   uris?: StringList | undefined;
   /** A short-lived TURN username. Empty for a STUN server. */
@@ -22459,7 +22459,7 @@ export interface GoogleCloudAiplatformV1beta1GenerateAccessTokenResponse {
   /** The time in seconds when the access token expires. Typically that's 3600. */
   expiresIn?: number | undefined;
   /** Short-lived access token string which may be used to access Google APIs. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateAccessTokenProjectsLocationsNotebookRuntimesRequest extends GoogleCloudAiplatformV1beta1GenerateAccessTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -22777,7 +22777,7 @@ export interface GenerateFetchAccessTokenProjectsLocationsFeatureOnlineStoresFea
 /** Response message for FeatureOnlineStoreService.GenerateFetchAccessToken. */
 export interface GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse {
   /** The OAuth 2.0 access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** Token expiration time. This is always set */
   expireTime?: string | undefined;
 }
@@ -23278,7 +23278,7 @@ export interface GoogleCloudAiplatformV1beta1ExpressProject {
   /** Output only. The ID of the project. */
   projectId?: string | undefined;
   /** Output only. The default API key string of the project. */
-  defaultApiKey?: string | Redacted.Redacted<string> | undefined;
+  defaultApiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Response message for ExpressModeService.RetrieveExpressProject. */
 export interface GoogleCloudAiplatformV1beta1RetrieveExpressProjectResponse {

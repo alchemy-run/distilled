@@ -135,7 +135,7 @@ export interface CommunicationIdentity2 {
 /** An access token. */
 export interface CommunicationIdentityAccessToken {
   /** The access token issued for the identity. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The expiry time of the token. */
   expiresOn: string;
 }

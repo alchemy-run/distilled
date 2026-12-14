@@ -248,7 +248,7 @@ export interface CreateVpsOpenConsoleAccessRequest {
 /** A VNC connection informations */
 export interface VpsVnc {
   host?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port?: number | undefined;
 }
 /** Id of the vps.Software type fetched in /template/{id}/software */

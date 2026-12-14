@@ -117,8 +117,8 @@ export interface AssumeRoleForAllocatedEnvRequest {
 }
 export interface AssumeRoleForAllocatedEnvResponse {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   ExpiredTime?: number | null | undefined;
   IsCache?: boolean | undefined;
   RequestId?: string | undefined;
@@ -196,7 +196,7 @@ export interface CreateApiKeyRequest {
 export interface CreateApiKeyResponse {
   KeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  ApiKey?: Redacted.Redacted<string> | null | undefined;
   ExpireAt?: string | null | undefined;
   CreateAt?: string | null | undefined;
   RequestId?: string | undefined;
@@ -472,7 +472,7 @@ export interface CreateCustomLoginKeyRequest {
   region?: string | undefined;
 }
 export interface CreateCustomLoginKeyResponse {
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   KeyID?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -985,7 +985,7 @@ export interface DescribeApiKeyListRequest {
 export interface ApiKeyToken {
   KeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  ApiKey?: Redacted.Redacted<string> | null | undefined;
   ExpireAt?: string | null | undefined;
   CreateAt?: string | null | undefined;
 }

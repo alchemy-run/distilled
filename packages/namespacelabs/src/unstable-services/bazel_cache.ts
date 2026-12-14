@@ -164,7 +164,7 @@ export interface EnsureBazelCacheResponse {
   /** The PEM-encoded client certificate that can be used by Bazel to connect to the cache. */
   clientCertPem: string;
   /** The PEM-encoded client key that can be used by Bazel to connect to the cache. */
-  clientKeyPem: string | Redacted.Redacted<string>;
+  clientKeyPem: Redacted.Redacted<string>;
   /** Until when is the returned cache configuration usable. */
   expiresAt?: string | undefined;
   /** For which domains the credential helper should be enabled. An empty list means that we do not use the credential helper. */

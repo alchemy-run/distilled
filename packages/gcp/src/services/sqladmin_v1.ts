@@ -2839,7 +2839,7 @@ export interface SslCertDetail {
   /** The public information about the cert. */
   certInfo?: SslCert | undefined;
   /** The private key for the client cert, in pem format. Keep private in order to protect your security. */
-  certPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  certPrivateKey?: Redacted.Redacted<string> | undefined;
 }
 /** SslCert insert response. */
 export interface SslCertsInsertResponse {

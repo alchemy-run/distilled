@@ -1540,7 +1540,7 @@ export interface DisplayWeakPassword {
   Url?: string | undefined;
   Type?: string | undefined;
   Account?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   IsHoneypot?: boolean | undefined;
   ScreenshotUrl?: string | undefined;
   Status?: string | undefined;

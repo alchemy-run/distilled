@@ -704,7 +704,7 @@ export interface RotateInstallationCredentialRequest {
 }
 export type RotateInstallationCredentialResponseTokenType = "oauth2-token";
 export interface RotateInstallationCredentialResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope: string;
   token_type: RotateInstallationCredentialResponseTokenType;

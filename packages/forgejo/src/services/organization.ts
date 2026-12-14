@@ -1221,7 +1221,7 @@ export interface RegisterOrgRunnerRequest {
 }
 export interface RegisterRunnerResponse {
   id?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   uuid?: string | undefined;
 }
 export interface RenameOrgRequest {

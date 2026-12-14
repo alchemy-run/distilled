@@ -255,7 +255,7 @@ export interface APIServiceIntegrationSecretLinks {
 }
 export interface APIServiceIntegrationInstanceSecret {
   /** The OAuth 2.0 client secret string. The client secret string is returned in the response of a Secret creation request. In other responses (such as list, activate, or deactivate requests), the client secret is returned as an undisclosed hashed value. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Timestamp when the API Service Integration instance Secret was created */
   created: string;
   /** The ID of the API Service Integration instance Secret */
@@ -385,7 +385,7 @@ export interface AuthenticatorKeyDuoProviderConfiguration {
   /** The Duo Security integration key */
   integrationKey?: string | undefined;
   /** The Duo Security secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   userNameTemplate?: AuthenticatorKeyDuoProviderConfigurationUserNameTemplate | undefined;
 }
 export interface AuthenticatorKeyDuoProvider {
@@ -2657,7 +2657,7 @@ export interface ActivateOAuth2ClientSecretRequest {
 export type OAuth2ClientSecretStatus = "ACTIVE" | "INACTIVE";
 export interface OAuth2ClientSecret {
   /** The OAuth 2.0 client secret string */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Timestamp when the OAuth 2.0 client secret was created */
   created?: string | undefined;
   /** The unique ID of the OAuth 2.0 client secret */
@@ -2861,7 +2861,7 @@ export interface ActivateUserRequest {
 }
 export interface UserActivationToken {
   /** Token received as part of an activation user request. If a password was set before the user was activated, then user must sign in with their password or the `activationToken` and not the activation link. More information about using the `activationToken` to login can be found in the [Authentication API](https://developer.okta.com/docs/reference/api/authn/#primary-authentication-with-activation-token). */
-  activationToken?: string | Redacted.Redacted<string> | undefined;
+  activationToken?: Redacted.Redacted<string> | undefined;
   /** If `sendEmail` is `false`, returns an activation link for the user to set up their account. You can use the activation token to create a custom activation link. > **Note:** The `activationUrl` varies depending on if you are on a Classic or Identity Engine org. > - For Identity Engine orgs, the activation link is in this format: `https://{yourOktaDomain}/tokens/{activationToken}/verify` > - For Classic orgs, the activation link is in this format: `https://{yourOktaDomain}/welcome/{activationToken}` */
   activationUrl?: string | undefined;
 }
@@ -3590,7 +3590,7 @@ export interface AppUserOutput {
   lastSync?: string | undefined;
   lastUpdated?: unknown | undefined;
   /** Timestamp when the application user password was last changed */
-  passwordChanged?: string | Redacted.Redacted<string> | null | undefined;
+  passwordChanged?: Redacted.Redacted<string> | null | undefined;
   profile?: AppUserProfile | undefined;
   /** Indicates if the assignment is direct (`USER`) or by group membership (`GROUP`). If not specified, Okta tries to determine the scope based on the assignment type. */
   scope?: AppUserOutputScope | undefined;
@@ -4473,7 +4473,7 @@ export interface CreateApiServiceIntegrationInstanceResponse {
   type?: string | undefined;
   _links?: APIServiceIntegrationLinks | undefined;
   /** The client secret for the API Service Integration instance. This property is only returned in a POST response. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateApiServiceIntegrationInstanceSecretRequest {
   /** `id` of the API Service Integration instance */
@@ -6854,12 +6854,19 @@ export type AuthenticatorKeyDuoInputKey = "duo";
 export type AuthenticatorKeyDuoInputProviderType = "DUO";
 export type AuthenticatorKeyDuoInputProviderConfigurationUserNameTemplate =
   AuthenticatorKeyDuoProviderConfigurationUserNameTemplate;
-export type AuthenticatorKeyDuoInputProviderConfiguration =
-  AuthenticatorKeyDuoProviderConfiguration;
+export interface AuthenticatorKeyDuoInputProviderConfiguration {
+  /** The Duo Security API hostname */
+  host?: string | undefined;
+  /** The Duo Security integration key */
+  integrationKey?: string | undefined;
+  /** The Duo Security secret key */
+  secretKey?: string | Redacted.Redacted<string> | undefined;
+  userNameTemplate?: AuthenticatorKeyDuoProviderConfigurationUserNameTemplate | undefined;
+}
 export interface AuthenticatorKeyDuoInputProvider {
   /** Provider type */
   type?: AuthenticatorKeyDuoInputProviderType | (string & {}) | undefined;
-  configuration?: AuthenticatorKeyDuoProviderConfiguration | undefined;
+  configuration?: AuthenticatorKeyDuoInputProviderConfiguration | undefined;
 }
 export interface AuthenticatorKeyDuoInput {
   /** The description of the authenticator. This setting is only available for the `webauthn` authenticator type (Passkeys). */
@@ -7562,7 +7569,7 @@ export interface ChildOrgOutput {
   /** Subdomain of the org. Must be unique and include no spaces. */
   subdomain: string;
   /** API token associated with the child org super admin account. Use this API token to provision resources (such as policies, apps, and groups) on the newly created child org. This token is revoked if the super admin account is deactivated. > **Note:** If this API token expires, sign in to the Admin Console as the super admin user and create a new API token. See [Create an API token](https://developer.okta.com/docs/guides/create-an-api-token/). */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Type of returned `token`. See [Okta API tokens](https://developer.okta.com/docs/guides/create-an-api-token/main/#okta-api-tokens). */
   tokenType?: ChildOrgOutputTokenType | undefined;
   /** Default website for the org */
@@ -8467,7 +8474,7 @@ export interface BASICSMTPAUTH {
   /** Username that's used to access your SMTP server */
   username?: string | undefined;
   /** The password of the user account that's used to sign in to your SMTP server */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** <x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle> <x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>The authentication type that's used by your SMTP server */
 export type OAUTH2CLIENTCREDENTIALSAuthType = "OAUTH2_CLIENT_CREDENTIALS";
@@ -8495,7 +8502,7 @@ export interface OAUTH2CLIENTCREDENTIALS {
   /** The client ID that's used to access your SMTP server. This client ID is obtained when you create an OAuth 2.0 app with your email provider. */
   clientId?: string | undefined;
   /** The client secret that's used to access your SMTP server. This client secret is obtained when you create an OAuth 2.0 app with your email provider. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** List of OAuth 2.0 scopes for your SMTP server. You must provide a scope that allows your email server to send emails. */
   scopes?: OAUTH2CLIENTCREDENTIALSScopesList | undefined;
   /** The email provider's specific URL where the OAuth 2.0 app sends its credentials (or signed JWT) to exchange them for an access token */
@@ -8533,7 +8540,7 @@ export interface OAUTH2JWTBEARERGRANT {
   /** The ID of the private key that's used to sign the JWT */
   keyId?: string | undefined;
   /** The secret RSA key that's used to cryptographically sign the JWT */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** List of OAuth 2.0 scopes for your SMTP server. You must provide a scope that allows your email server to send emails. */
   scopes?: OAUTH2JWTBEARERGRANTScopesList | undefined;
   /** The signing algorithm that's used to sign the JWT */
@@ -11730,7 +11737,7 @@ export interface UserOutput {
   /** The timestamp when the user was last updated */
   lastUpdated?: string | undefined;
   /** The timestamp when the user's password was last updated */
-  passwordChanged?: string | Redacted.Redacted<string> | null | undefined;
+  passwordChanged?: Redacted.Redacted<string> | null | undefined;
   profile?: UserProfile | undefined;
   /** The ID of the realm in which the user is residing. See [Realms](/openapi/okta-management/management/tags/realm). */
   realmId?: string | undefined;
@@ -13677,7 +13684,7 @@ export interface ExpirePasswordWithTempPasswordRequest {
 }
 export interface TempPassword {
   /** A temporary password that the user can sign in with. This is only returned when expiring a password with a temporary password. */
-  tempPassword?: string | Redacted.Redacted<string> | undefined;
+  tempPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ForgotPasswordRequest {
   /** ID of an existing Okta user */
@@ -13686,7 +13693,7 @@ export interface ForgotPasswordRequest {
   sendEmail?: boolean | undefined;
 }
 export interface ForgotPasswordResponse {
-  resetPasswordUrl?: string | Redacted.Redacted<string> | undefined;
+  resetPasswordUrl?: Redacted.Redacted<string> | undefined;
 }
 export interface ForgotPasswordSetNewPasswordRequest {
   /** ID of an existing Okta user */
@@ -14869,17 +14876,17 @@ export interface GetCustomizedSignInPageResponseWidgetCustomizations {
   /** The label for the username information tip */
   usernameInfoTip?: string | undefined;
   /** The label for the password field */
-  passwordLabel?: string | Redacted.Redacted<string> | undefined;
+  passwordLabel?: Redacted.Redacted<string> | undefined;
   /** The label for the password information tip */
-  passwordInfoTip?: string | Redacted.Redacted<string> | undefined;
+  passwordInfoTip?: Redacted.Redacted<string> | undefined;
   /** Allows users to see their passwords as they type */
   showPasswordVisibilityToggle?: boolean | undefined;
   /** Allows the user's identifier to appear on authentication and enrollment pages */
   showUserIdentifier?: boolean | undefined;
   /** The label for the forgot password page */
-  forgotPasswordLabel?: string | Redacted.Redacted<string> | undefined;
+  forgotPasswordLabel?: Redacted.Redacted<string> | undefined;
   /** The forgot password URL */
-  forgotPasswordUrl?: string | Redacted.Redacted<string> | undefined;
+  forgotPasswordUrl?: Redacted.Redacted<string> | undefined;
   /** The label for the unlock account link */
   unlockAccountLabel?: string | undefined;
   /** The unlock account URL */
@@ -16564,7 +16571,7 @@ export interface Session {
   /** A timestamp when the user last performed multifactor authentication */
   lastFactorVerification?: string | undefined;
   /** A timestamp when the user last performed the primary or step-up authentication with a password */
-  lastPasswordVerification?: string | Redacted.Redacted<string> | undefined;
+  lastPasswordVerification?: Redacted.Redacted<string> | undefined;
   /** A unique identifier for the user (username) */
   login?: string | undefined;
   /** Current session status */
@@ -16745,7 +16752,7 @@ export interface GetUserResponse {
   /** The timestamp when the user was last updated */
   lastUpdated?: string | undefined;
   /** The timestamp when the user's password was last updated */
-  passwordChanged?: string | Redacted.Redacted<string> | null | undefined;
+  passwordChanged?: Redacted.Redacted<string> | null | undefined;
   profile?: UserProfile | undefined;
   /** The ID of the realm in which the user is residing. See [Realms](/openapi/okta-management/management/tags/realm). */
   realmId?: string | undefined;
@@ -18753,7 +18760,7 @@ export interface SocialAuthToken {
   /** The scopes that the token is good for */
   scopes?: SocialAuthTokenScopesList | undefined;
   /** The raw token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The token authentication scheme as defined by the social provider */
   tokenAuthScheme?: string | undefined;
   /** The type of token defined by the [OAuth Token Exchange Spec](https://tools.ietf.org/html/draft-ietf-oauth-token-exchange-07#section-3) */
@@ -20130,7 +20137,7 @@ export interface ResetPasswordRequest {
   revokeSessions?: boolean | undefined;
 }
 export interface ResetPasswordToken {
-  resetPasswordUrl?: string | Redacted.Redacted<string> | undefined;
+  resetPasswordUrl?: Redacted.Redacted<string> | undefined;
 }
 export interface ResumeAgentPoolsUpdateRequest {
   /** ID of the agent pool for which the settings apply to */

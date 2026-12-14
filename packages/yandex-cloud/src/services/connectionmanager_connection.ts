@@ -478,7 +478,7 @@ export interface LockboxSecret {
 }
 export interface GetConnectionResponse {
   /** Reference to the Lockbox secret containing connection credentials. */
-  lockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  lockboxSecret?: Redacted.Redacted<LockboxSecret> | undefined;
   /** Specification for creating a new Lockbox secret. */
   lockboxSecretSpec?: LockboxSecretSpec | undefined;
   /** ID of the connection. Generated at creation time. */
@@ -543,7 +543,7 @@ export interface ListConnectionRequest {
 /** A Connection resource represents a configured connection to a database or service. */
 export interface Connection {
   /** Reference to the Lockbox secret containing connection credentials. */
-  lockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  lockboxSecret?: Redacted.Redacted<LockboxSecret> | undefined;
   /** Specification for creating a new Lockbox secret. */
   lockboxSecretSpec?: LockboxSecretSpec | undefined;
   /** ID of the connection. Generated at creation time. */
@@ -618,7 +618,7 @@ export interface ResolveClusterRequest {
 }
 export interface ResolveClusterResponse {
   /** Reference to the Lockbox secret containing connection credentials. */
-  lockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  lockboxSecret?: Redacted.Redacted<LockboxSecret> | undefined;
   /** Specification for creating a new Lockbox secret. */
   lockboxSecretSpec?: LockboxSecretSpec | undefined;
   /** ID of the connection. Generated at creation time. */

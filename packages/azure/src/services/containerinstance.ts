@@ -48,7 +48,7 @@ export interface ContainerAttachResponse {
   /** The uri for the output stream from the attach. */
   webSocketUri?: string | undefined;
   /** The password to the output stream from the attach. Send as an Authorization header value when connecting to the websocketUri. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The container group SKU. */
 export type ContainerGroupSku = "NotSpecified" | "Standard" | "Dedicated" | "Confidential";
@@ -742,7 +742,7 @@ export interface SandboxGroupAccessToken {
   /** The endpoint URL to use with the access token. */
   endpoint: string;
   /** The access token used to authenticate against the endpoint. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** The UTC date and time at which the access token expires. */
   notAfter: string;
 }
@@ -1144,7 +1144,7 @@ export interface ContainerExecResponse {
   /** The uri for the exec websocket. */
   webSocketUri?: string | undefined;
   /** The password to start the exec command. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCGProfileRequest {
   /** The ID of the target subscription. The value must be an UUID. */

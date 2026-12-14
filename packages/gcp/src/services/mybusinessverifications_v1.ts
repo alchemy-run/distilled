@@ -268,7 +268,7 @@ export type GenerateInstantVerificationTokenResponseResultEnum =
 /** Response message for Verifications.GenerateInstantVerificationToken. */
 export interface GenerateInstantVerificationTokenResponse {
   /** The generated instant verification token. */
-  instantVerificationToken?: string | Redacted.Redacted<string> | undefined;
+  instantVerificationToken?: Redacted.Redacted<string> | undefined;
   /** Output only. The result of the instant verification token generation. */
   result?: GenerateInstantVerificationTokenResponseResultEnum | undefined;
 }

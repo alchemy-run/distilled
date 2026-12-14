@@ -1227,7 +1227,7 @@ export interface UserAccount {
   /** KMS CryptoKey Version used to encrypt the password. */
   kmsKeyVersion?: string | undefined;
   /** Encrypted initial password value. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
 }
 export type UserAccountMap = { [key: string]: UserAccount | undefined };
 /** Response for LoadInstanceAuthInfo. */

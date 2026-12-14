@@ -179,7 +179,7 @@ export interface CreateInstanceTokenRequest {
 }
 export interface CreateInstanceTokenResponse {
   Username?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpTime?: number | undefined;
   TokenId?: string | undefined;
   RequestId?: string | undefined;
@@ -304,7 +304,7 @@ export interface CreateServiceAccountRequest {
 }
 export interface CreateServiceAccountResponse {
   Name?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ExpiresAt?: number | undefined;
   CreateTime?: string | undefined;
   RequestId?: string | undefined;
@@ -1641,9 +1641,9 @@ export interface DownloadHelmChartRequest {
   region?: string | undefined;
 }
 export interface DownloadHelmChartResponse {
-  TmpToken?: string | Redacted.Redacted<string> | undefined;
+  TmpToken?: Redacted.Redacted<string> | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
   Bucket?: string | undefined;
   Region?: string | undefined;
   Path?: string | undefined;
@@ -1994,7 +1994,7 @@ export interface ModifyServiceAccountPasswordRequest {
   region?: string | undefined;
 }
 export interface ModifyServiceAccountPasswordResponse {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyTagRetentionRuleRequest {

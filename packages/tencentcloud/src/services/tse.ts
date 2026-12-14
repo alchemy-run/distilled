@@ -2189,7 +2189,7 @@ export interface CloudNativeAPIGatewayConfig {
   HttpsUrl?: string | undefined;
   NetType?: string | undefined;
   AdminUser?: string | undefined;
-  AdminPassword?: string | Redacted.Redacted<string> | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   AccessControl?: NetworkAccessControl | null | undefined;
   SubnetId?: string | undefined;
@@ -2699,7 +2699,7 @@ export interface DescribeCloudNativeAPIGatewaySecretKeyRequest {
   region?: string | undefined;
 }
 export interface AIGWSimpleSecretKey {
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Status?: string | undefined;
   SecretType?: string | undefined;
@@ -2721,9 +2721,9 @@ export interface CNAPIGwSecretKey {
   OIDCCredentialConfig?: AIGWOIDCCredentialConfig | undefined;
   Provider?: string | undefined;
   ResourceType?: string | undefined;
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   SecretType?: string | undefined;
-  SecretValue?: string | Redacted.Redacted<string> | undefined;
+  SecretValue?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   SyncStatus?: string | undefined;
   SourceType?: string | undefined;
@@ -3572,11 +3572,11 @@ export interface ServiceGovernanceInfo {
   VpcInfos?: VpcInfoList | undefined;
   AuthOpen?: boolean | undefined;
   Features?: StringList | undefined;
-  MainPassword?: string | Redacted.Redacted<string> | undefined;
+  MainPassword?: Redacted.Redacted<string> | undefined;
   PgwVpcInfos?: VpcInfoList | undefined;
   LimiterVpcInfos?: VpcInfoList | undefined;
   CLSTopics?: PolarisCLSTopicInfoList | undefined;
-  SubPassword?: string | Redacted.Redacted<string> | undefined;
+  SubPassword?: Redacted.Redacted<string> | undefined;
   DisableMutation?: boolean | undefined;
   MaxCapacityLimitEnabled?: boolean | undefined;
 }

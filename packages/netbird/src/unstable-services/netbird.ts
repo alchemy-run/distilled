@@ -88,7 +88,7 @@ export interface CreatePeerJobRequest {
 }
 export type JobResponseStatus = "pending" | "succeeded" | "failed";
 export interface BundleResult {
-  upload_key?: string | Redacted.Redacted<string> | null | undefined;
+  upload_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface BundleWorkloadResponse {
   type: WorkloadType;

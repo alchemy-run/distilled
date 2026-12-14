@@ -794,7 +794,7 @@ export interface OrganizationTeamBasic {
   uuid: string;
   organization: string;
   project_id: number;
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   name: string;
   completed_snippet_onboarding: boolean;
   has_completed_onboarding_for: unknown;
@@ -1335,7 +1335,7 @@ export interface IdentityProviderConfigOutput {
   /** SCIM base URL for this identity provider configuration. */
   scim_base_url: string;
   /** Plaintext SCIM bearer token. Only returned once, immediately after SCIM is enabled or the token is regenerated; null otherwise. */
-  scim_bearer_token: string | Redacted.Redacted<string> | null;
+  scim_bearer_token: Redacted.Redacted<string> | null;
   /** Whether ID-JAG (XAA) is configured on this config. */
   has_id_jag: boolean;
   /** Trusted IdP issuer URL for ID-JAG (XAA). Required to enable ID-JAG. */
@@ -1357,7 +1357,7 @@ export interface SCIMTokenResponse {
   /** Whether SCIM is enabled for this config. */
   scim_enabled: boolean;
   /** Newly generated plaintext SCIM bearer token. Only returned once. */
-  scim_bearer_token: string | Redacted.Redacted<string>;
+  scim_bearer_token: Redacted.Redacted<string>;
 }
 export interface CreateInviteRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -2658,10 +2658,10 @@ export interface ProjectBackwardCompat {
   effective_membership_level?: OrganizationMembershipLevelEnum | undefined;
   has_group_types?: boolean | undefined;
   group_types?: ProjectBackwardCompatGroupTypesList | undefined;
-  live_events_token?: string | Redacted.Redacted<string> | null | undefined;
+  live_events_token?: Redacted.Redacted<string> | null | undefined;
   updated_at?: string | null | undefined;
   uuid?: string | undefined;
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   app_urls?: ProjectBackwardCompatAppUrlsList | undefined;
   /** When true, PostHog drops the IP address from every ingested event. */
   anonymize_ips?: boolean | undefined;
@@ -2747,7 +2747,7 @@ export interface ProjectBackwardCompat {
   /** Default value for the `persist` option on newly created feature flags. */
   flags_persistence_default?: boolean | null | undefined;
   /** Value this project's heatmap screenshots send as a cookie scoped to your domain, so bot protection can allow them. Only project admins can read it; null for everyone else and when none has been generated. */
-  heatmaps_screenshot_secret?: string | Redacted.Redacted<string> | null | undefined;
+  heatmaps_screenshot_secret?: Redacted.Redacted<string> | null | undefined;
   receive_org_level_activity_logs?: boolean | null | undefined;
   /** Whether this project serves B2B or B2C customers. Used to optimize default UI layouts. * `b2b` - B2B * `b2c` - B2C * `other` - Other */
   business_model?: ProjectBackwardCompatBusinessModel | null | undefined;
@@ -5032,7 +5032,7 @@ export interface ProjectBackwardCompatBasic {
   organization?: string | undefined;
   /** ID of the project this environment belongs to. */
   project_id?: number | undefined;
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   completed_snippet_onboarding?: boolean | undefined;
   has_completed_onboarding_for?: unknown | undefined;

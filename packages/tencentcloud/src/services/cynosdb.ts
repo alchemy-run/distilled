@@ -1799,7 +1799,7 @@ export interface CynosdbClusterDetail {
   LogBin?: string | undefined;
   IsSkipTrade?: string | undefined;
   PitrType?: string | undefined;
-  IsOpenPasswordComplexity?: string | Redacted.Redacted<string> | undefined;
+  IsOpenPasswordComplexity?: Redacted.Redacted<string> | undefined;
   NetworkStatus?: string | undefined;
   ResourcePackages?: ResourcePackageList | undefined;
   RenewFlag?: number | undefined;

@@ -810,7 +810,7 @@ export interface APIKeySpecEntity {
   /** The name of the API Key */
   name?: string | undefined;
   /** API Key Secret */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Specification of the cluster */
   resource?: APIKeyResourceEntity | undefined;
   /** Specification of the cluster */

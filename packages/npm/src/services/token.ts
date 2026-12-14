@@ -165,7 +165,7 @@ export interface CreateTokenResponse {
   /** Detailed description of token purpose. */
   description?: string | null | undefined;
   /** The full token value. IMPORTANT: This is the only time you will see the complete token - store it securely. Format: npm_<40 characters> */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The expiration date of the token in ISO 8601 format. */
   expiry?: string | null | undefined;
   /** List of CIDR ranges that can use this token. */
@@ -234,7 +234,7 @@ export interface ListTokensResponseObjectsItem {
   /** The token ID. */
   key?: string | undefined;
   /** Redacted token in format: npm_aBcD...7890 (first 8 chars + ... + last 4 chars) */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Indicates if the token has readonly permissions */
   readonly?: boolean | undefined;
   /** Indicates if the token can bypass 2FA requirements for automation flows. When `true`, the token is rejected (`403 Forbidden`) by account, token, and org/team/package governance write endpoints. */

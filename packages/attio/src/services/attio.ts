@@ -7726,7 +7726,7 @@ export interface CreateWebhookResponseData {
   /** When the webhook was created. */
   created_at: string;
   /** The key which is used to sign the webhook events. This is only shown when setting up the webhook initially. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface CreateWebhookResponse {
   data: CreateWebhookResponseData;

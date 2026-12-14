@@ -1510,7 +1510,7 @@ export type VoiceWebSocketTransportExpiresAt = number | VoiceWebSocketTransportE
 export interface VoiceWebSocketTransport {
   type: VoiceWebSocketTransportType;
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expiresAt: VoiceWebSocketTransportExpiresAt;
 }
 export type VoiceTransport = VoiceWebRTCTransport | VoiceWebSocketTransport;

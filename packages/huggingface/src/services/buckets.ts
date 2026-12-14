@@ -447,7 +447,7 @@ export interface XetReadTokenRequest {
 export interface XetReadTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface XetWriteTokenRequest {
   namespace: string;
@@ -456,7 +456,7 @@ export interface XetWriteTokenRequest {
 export interface XetWriteTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface Error400Body {
   error: string;

@@ -197,7 +197,7 @@ export interface User {
   /** A auto generated unique id which identifies the users. */
   id: string;
   /** A auto generated password for logging in with the user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** A auto generated username for logging in with the user. */
   username: string;
   /** Is true if the user has write access to the secrets engine. Is false for a read-only user. */

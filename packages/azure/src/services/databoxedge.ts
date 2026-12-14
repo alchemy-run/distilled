@@ -999,7 +999,7 @@ export interface GenerateCertResponse {
   /** Gets or sets base64 encoded certificate raw data, this is the public part needed to be uploaded to cert vault */
   publicKey?: string | undefined;
   /** Gets or sets base64 encoded private part of the certificate, needed to form the activation key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets expiry time in UTC */
   expiryTimeInUTC?: string | undefined;
 }
@@ -1320,7 +1320,7 @@ export interface DataBoxEdgeDeviceExtendedInfoProperties {
   /** The digital signature of encrypted certificate. */
   encryptionKeyThumbprint?: string | undefined;
   /** The public part of the encryption certificate. Client uses this to encrypt any secret. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** The Resource ID of the Resource. */
   resourceKey?: string | undefined;
   /** The Key Vault ARM Id for client secrets */

@@ -381,9 +381,9 @@ export interface CreateOrganizationWebhookPortalAccessRequest {
 /** A short-lived webhook portal session. */
 export interface WebhookPortalAccess {
   /** The portal session token, a short-lived bearer credential scoped to the organization's webhook application. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The portal URL to embed, carrying the token. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface CreateOrganizationWebhooksRequest {
   /** The organization ID */

@@ -142,7 +142,7 @@ export interface GoogleCloudDiscoveryengineV1alphaAcquireAccessTokenResponse {
   /** Info about the stored refresh token used to create the access token. */
   refreshTokenInfo?: GoogleCloudDiscoveryengineV1alphaRefreshTokenInfo | undefined;
   /** The created access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 /** Request message for AlphaEvolveService.AcquirePrograms. */
 export interface GoogleCloudDiscoveryengineV1alphaAcquireProgramsRequest {

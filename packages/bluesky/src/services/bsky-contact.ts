@@ -669,7 +669,7 @@ export interface VerifyPhoneRequest {
 }
 export interface VerifyPhoneResponse {
   /** JWT to be used in a call to `app.bsky.contact.importContacts`. It is only valid for a single call. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type DismissMatchError = InvalidDid | InternalError | BlueskyOpError;
 /** Removes a match that was found via contact import. It shouldn't appear again if the same contact is re-imported. Requires authentication. */

@@ -55,7 +55,7 @@ export interface AssetReportAuditCopyCreateRequest {
 /** AssetReportAuditCopyCreateResponse defines the response schema for `/asset_report/audit_copy/create` */
 export interface AssetReportAuditCopyCreateResponse {
   /** A token that can be shared with a third party auditor to allow them to obtain access to the Asset Report. This token should be stored securely. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -1004,7 +1004,7 @@ export interface AssetReportFilterRequest {
 }
 /** AssetReportFilterResponse defines the response schema for `/asset_report/filter` */
 export interface AssetReportFilterResponse {
-  asset_report_token: string | Redacted.Redacted<string>;
+  asset_report_token: Redacted.Redacted<string>;
   asset_report_id: string;
   request_id: string;
   [key: string]: unknown;
@@ -1104,7 +1104,7 @@ export interface CreateAssetReportRequest {
 }
 /** AssetReportCreateResponse defines the response schema for `/asset_report/create` */
 export interface AssetReportCreateResponse {
-  asset_report_token: string | Redacted.Redacted<string>;
+  asset_report_token: Redacted.Redacted<string>;
   asset_report_id: string;
   request_id: string;
   [key: string]: unknown;
@@ -2162,7 +2162,7 @@ export interface CreateCreditRelayRequest {
 /** CreditRelayCreateResponse defines the response schema for `/credit/relay/create` */
 export interface CreditRelayCreateResponse {
   /** A token that can be shared with a third party to allow them to access the Asset Report. This token should be stored securely. */
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -3634,7 +3634,7 @@ export interface CreateLinkTokenRequest {
 /** LinkTokenCreateResponse defines the response schema for `/link/token/create` */
 export interface LinkTokenCreateResponse {
   /** A `link_token`, which can be supplied to Link in order to initialize it and receive a `public_token`, which can be exchanged for an `access_token`. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   /** The expiration date and time for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. By default, a `link_token` created to generate a `public_token` that will be exchanged for a new `access_token` expires after 4 hours, and a `link_token` created for an existing Item (such as when updating an existing `access_token` by launching Link in update mode) expires after 30 minutes. If using [Hosted Link](https://plaid.com/docs/link/hosted-link/), the `link_token` will expire at the same time as the Hosted Link URL, and you can customize the duration using the `hosted_link.url_lifetime_seconds` option in the request. If using Link Delivery (beta), the `link_token` will expire by default after 24 hours if sent via SMS and after 7 days if sent via email. If using Identity Verification, Link token expiration will not be enforced; an Identity Verification Link session can be created with an expired Link token. */
   expiration: string;
   request_id: string;
@@ -3955,7 +3955,7 @@ export interface CreateProcessorApexProcessorTokenRequest {
 /** ProcessorTokenCreateResponse defines the response schema for `/processor/token/create` and `/processor/apex/processor_token/create` */
 export interface ProcessorTokenCreateResponse {
   /** The `processor_token` that can then be used by the Plaid partner to make API requests */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -3969,7 +3969,7 @@ export interface CreateProcessorStripeBankAccountTokenRequest {
 /** ProcessorStripeBankAccountTokenCreateResponse defines the response schema for `/processor/stripe/bank_account_token/create` */
 export interface ProcessorStripeBankAccountTokenCreateResponse {
   /** A token that can be sent to Stripe for use in making API calls to Plaid */
-  stripe_bank_account_token: string | Redacted.Redacted<string>;
+  stripe_bank_account_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -4264,7 +4264,7 @@ export interface CreateSandboxProcessorTokenRequest {
 /** SandboxProcessorTokenCreateResponse defines the response schema for `/sandbox/processor_token/create` */
 export interface SandboxProcessorTokenCreateResponse {
   /** A processor token that can be used to call the `/processor/` endpoints. */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -4401,7 +4401,7 @@ export interface CreateSessionTokenRequest {
 /** Response data for `/session/token/create` intended for use with the Link SDK. */
 export interface SessionTokenCreateResponseLink {
   /** A Link token, which can be supplied to Link in order to initialize it and receive a `public_token`. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   /** The expiration date for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. A `link_token` created to generate a `public_token` that will be exchanged for a new `access_token` expires after 4 hours. A `link_token` created for an existing Item (such as when updating an existing `access_token` by launching Link in update mode) expires after 30 minutes. */
   expiration: string;
   user_id?: string | undefined;
@@ -5239,7 +5239,7 @@ export interface CreateUserRequest {
 }
 /** UserCreateResponse defines the response schema for `/user/create` */
 export interface UserCreateResponse {
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id: string;
   request_id: string;
   [key: string]: unknown;
@@ -5257,7 +5257,7 @@ export interface CreateUserThirdPartyTokenRequest {
 /** UserThirdPartyTokenCreateResponse defines the response schema for `/user/third_party_token/create` */
 export interface UserThirdPartyTokenCreateResponse {
   request_id: string;
-  third_party_user_token: string | Redacted.Redacted<string>;
+  third_party_user_token: Redacted.Redacted<string>;
   [key: string]: unknown;
 }
 /** An ISO-4217 currency code, used with e-wallets and transactions. */
@@ -5470,7 +5470,7 @@ export interface CreditAuditCopyTokenCreateRequest {
 /** CreditAuditCopyTokenCreateResponse defines the response schema for `/credit/audit_copy_token/create` */
 export interface CreditAuditCopyTokenCreateResponse {
   /** A token that can be shared with a third party auditor, which allows them to fetch the Asset Reports attached to the token. This token should be stored securely. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -5533,7 +5533,7 @@ export interface EnablePartnerCustomerRequest {
 /** Response schema for `/partner/customer/enable`. */
 export interface PartnerCustomerEnableResponse {
   /** The end customer's secret key for the Production environment. */
-  production_secret?: string | Redacted.Redacted<string> | undefined;
+  production_secret?: Redacted.Redacted<string> | undefined;
   request_id?: string | undefined;
   [key: string]: unknown;
 }
@@ -10806,7 +10806,7 @@ export interface CreditEmploymentItem {
   item_id: string;
   employments: CreditEmploymentItemEmploymentsList;
   /** Token to represent the underlying Employment data */
-  employment_report_token?: string | Redacted.Redacted<string> | undefined;
+  employment_report_token?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** Array of employment items. */
@@ -13529,7 +13529,7 @@ export interface LinkTokenGetMetadataResponse {
 /** LinkTokenGetResponse defines the response schema for `/link/token/get` */
 export interface LinkTokenGetResponse {
   /** A `link_token`, which can be supplied to Link in order to initialize it and receive a `public_token`, which can be exchanged for an `access_token`. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   /** The creation timestamp for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. */
   created_at: string | null;
   /** The expiration timestamp for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. */
@@ -14769,7 +14769,7 @@ export interface UserAccountIdentity {
 export interface UserAccountItem {
   /** The Plaid Item ID. The `item_id` is always unique; linking the same account at the same institution twice will result in two Items with different `item_id` values. Like all Plaid identifiers, the `item_id` is case-sensitive. */
   item_id?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 export type UserAccountSessionGetResponseItemsList = Array<UserAccountItem>;
@@ -15241,7 +15241,7 @@ export interface ImportItemRequest {
 }
 /** ItemImportResponse defines the response schema for `/item/import` */
 export interface ItemImportResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -15280,7 +15280,7 @@ export interface InvalidateItemAccessTokenRequest {
 }
 /** ItemAccessTokenInvalidateResponse defines the response schema for `/item/access_token/invalidate` */
 export interface ItemAccessTokenInvalidateResponse {
-  new_access_token: string | Redacted.Redacted<string>;
+  new_access_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -15292,7 +15292,7 @@ export interface ItemPublicTokenExchangeRequest {
 }
 /** ItemPublicTokenExchangeResponse defines the response schema for `/item/public_token/exchange` */
 export interface ItemPublicTokenExchangeResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The `item_id` value of the Item associated with the returned `access_token` */
   item_id: string;
   request_id: string;
@@ -15307,7 +15307,7 @@ export interface LinkOauthCorrelationIdExchangeRequest {
 /** LinkOAuthCorrelationIdExchangeResponse defines the response schema for `/link/oauth/correlation_id/exchange` */
 export interface LinkOAuthCorrelationIdExchangeResponse {
   /** The `link_token` associated to the given `link_correlation_id`, which can be used to re-initialize Link. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -16852,8 +16852,8 @@ export interface OauthTokenRequest {
 }
 /** OAuth token grant success response */
 export interface OAuthTokenResponse {
-  access_token: string | Redacted.Redacted<string>;
-  refresh_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The type of the returned token. `Bearer` for OAuth access tokens. */
   token_type: string;
   /** Time remaining in seconds before expiration. */
@@ -17309,7 +17309,7 @@ export interface RefreshAssetReportRequest {
 /** AssetReportRefreshResponse defines the response schema for `/asset_report/refresh` */
 export interface AssetReportRefreshResponse {
   asset_report_id: string;
-  asset_report_token: string | Redacted.Redacted<string>;
+  asset_report_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -17358,7 +17358,7 @@ export interface RefreshCreditRelayRequest {
 }
 /** CreditRelayRefreshResponse defines the response schema for `/credit/relay/refresh` */
 export interface CreditRelayRefreshResponse {
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   asset_report_id?: string | undefined;
   request_id: string;
   [key: string]: unknown;
@@ -18888,7 +18888,7 @@ export interface TransferMigrateAccountRequest {
 /** Defines the response schema for `/transfer/migrate_account` */
 export interface TransferMigrateAccountResponse {
   /** The Plaid `access_token` for the newly created Item. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The Plaid `account_id` for the newly created Item. */
   account_id: string;
   request_id: string;

@@ -304,7 +304,7 @@ export interface XdslTemplateModemWLAN {
   /** Indicate if it is normal access wifi or guest wifi */
   guest?: boolean | undefined;
   /** Encrypted WLAN passphrase */
-  securityKey?: string | Redacted.Redacted<string> | undefined;
+  securityKey?: Redacted.Redacted<string> | undefined;
   /** Type of WLAN security protection */
   securityType?: XdslTemplateModemSecurityTypeEnum | undefined;
   /** Wifi Name */
@@ -809,7 +809,7 @@ export interface XdslXdslEmailProWithIAM {
   /** Account login */
   login?: string | undefined;
   /** Time of account's password last update */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Default email for this mailbox */
   primaryEmailAddress?: string | undefined;
   /** Account maximum size */

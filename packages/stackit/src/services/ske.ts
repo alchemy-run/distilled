@@ -74,7 +74,7 @@ export interface CreateKubeconfigRequest {
 }
 export interface Kubeconfig {
   expirationTimestamp?: string | undefined;
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface IDP {
   /** Enable IDP integration for the cluster. */
@@ -383,7 +383,7 @@ export interface GetIDPKubeconfigRequest {
   clusterName: string;
 }
 export interface IDPKubeconfig {
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface GetLoginKubeconfigRequest {
   projectId: string;
@@ -391,7 +391,7 @@ export interface GetLoginKubeconfigRequest {
   clusterName: string;
 }
 export interface LoginKubeconfig {
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface ListClustersRequest {
   projectId: string;

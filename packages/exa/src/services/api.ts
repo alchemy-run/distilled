@@ -1274,7 +1274,7 @@ export interface CreateSearchMonitorResponse {
   /** When the monitor was last updated */
   updatedAt: string;
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
-  webhookSecret: string | Redacted.Redacted<string>;
+  webhookSecret: Redacted.Redacted<string>;
 }
 export type EventType =
   | "webset.created"
@@ -1326,7 +1326,7 @@ export interface Webhook {
   /** The URL to send the webhook to */
   url: string;
   /** The secret to verify the webhook signature. Only returned on Webhook creation. */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** The metadata of the webhook */
   metadata?: WebhookMetadataMap | undefined;
   /** The date and time the webhook was created */

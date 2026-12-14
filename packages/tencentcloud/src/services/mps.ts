@@ -2013,7 +2013,7 @@ export interface DescribeInputSRTSettings {
   RecvLatency?: number | undefined;
   PeerLatency?: number | undefined;
   PeerIdleTimeout?: number | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | undefined;
+  Passphrase?: Redacted.Redacted<string> | undefined;
   PbKeyLen?: number | undefined;
   SourceAddresses?: SRTSourceAddressRespList | null | undefined;
   FEC?: SRTFECSimpleOptions | undefined;
@@ -2087,7 +2087,7 @@ export interface DescribeOutputSRTSettings {
   RecvLatency?: number | null | undefined;
   PeerLatency?: number | null | undefined;
   PeerIdleTimeout?: number | null | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | null | undefined;
+  Passphrase?: Redacted.Redacted<string> | null | undefined;
   PbKeyLen?: number | null | undefined;
   Mode?: string | null | undefined;
   SourceAddresses?: OutputSRTSourceAddressRespList | null | undefined;

@@ -1941,7 +1941,7 @@ export interface AiModelApiKeyResponse {
   /** Arbitrary string identifier assigned to this API key for convenient identification. */
   name?: string | undefined;
   /** The full API key secret used for interacting with the embedding / reranking service. Note: this will only be fully populated in the response to a create API key request. Responses to get, list, and update requests will not include the secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A string describing the current status of the API key. */
   status?: string | undefined;
 }
@@ -7360,7 +7360,7 @@ export interface ApiKeyUserDetails {
   /** List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. */
   links?: ApiKeyUserDetailsLinksList | undefined;
   /** Redacted private key returned for this organization API key. This key displays unredacted when first created. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Public API key value set for the specified organization API key. */
   publicKey?: string | undefined;
   /** List that contains the roles that the API key needs to have. All roles you provide must be valid for the specified project or organization. Each request must include a minimum of one valid role. The resource returns all project and organization roles assigned to the API key. */
@@ -8987,13 +8987,13 @@ export type ClusterDescriptionConnectionStringsPrivateEndpointType = "MONGOD" | 
 /** Private endpoint-aware connection string that you can use to connect to this cluster through a private endpoint. */
 export interface ClusterDescriptionConnectionStringsPrivateEndpoint {
   /** Private endpoint-aware connection string that uses the `mongodb://` protocol to connect to MongoDB Cloud through a private endpoint. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** List that contains the private endpoints through which you connect to MongoDB Cloud when you use `connectionStrings.privateEndpoint[n].connectionString` or `connectionStrings.privateEndpoint[n].srvConnectionString`. */
   endpoints?: ClusterDescriptionConnectionStringsPrivateEndpointEndpointsList | undefined;
   /** Private endpoint-aware connection string that uses the `mongodb+srv://` protocol to connect to MongoDB Cloud through a private endpoint. The `mongodb+srv` protocol tells the driver to look up the seed list of hosts in the Domain Name System (DNS). This list synchronizes with the nodes in a cluster. If the connection string uses this Uniform Resource Identifier (URI) format, you don't need to append the seed list or change the Uniform Resource Identifier (URI) if the nodes change. Use this Uniform Resource Identifier (URI) format if your application supports it. If it doesn't, use `connectionStrings.privateEndpoint[n].connectionString`. */
-  srvConnectionString?: string | Redacted.Redacted<string> | undefined;
+  srvConnectionString?: Redacted.Redacted<string> | undefined;
   /** Private endpoint-aware connection string optimized for sharded clusters that uses the `mongodb+srv://` protocol to connect to MongoDB Cloud through a private endpoint. If the connection string uses this Uniform Resource Identifier (URI) format, you don't need to change the Uniform Resource Identifier (URI) if the nodes change. Use this Uniform Resource Identifier (URI) format if your application and Atlas cluster supports it. If it doesn't, use and consult the documentation for `connectionStrings.privateEndpoint[n].srvConnectionString`. */
-  srvShardOptimizedConnectionString?: string | Redacted.Redacted<string> | undefined;
+  srvShardOptimizedConnectionString?: Redacted.Redacted<string> | undefined;
   /** MongoDB process type to which your application connects. Use `MONGOD` for replica sets and `MONGOS` for sharded clusters. */
   type?: ClusterDescriptionConnectionStringsPrivateEndpointType | undefined;
 }
@@ -15726,7 +15726,7 @@ export type SlackType = "SLACK";
 /** Details to integrate one Slack account with one MongoDB Cloud project. */
 export interface Slack {
   /** Key that allows MongoDB Cloud to access your Slack account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. **IMPORTANT**: Slack integrations now use the OAuth2 verification method and must be initially configured, or updated from a legacy integration, through the Atlas third-party service integrations page. Legacy tokens will soon no longer be supported. */
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   /** Name of the Slack channel to which MongoDB Cloud sends alert notifications. */
   channelName: string | null;
   /** Integration id. */
@@ -15743,7 +15743,7 @@ export type DatadogType = "DATADOG";
 /** Details to integrate one Datadog account with one MongoDB Cloud project. */
 export interface Datadog {
   /** Key that allows MongoDB Cloud to access your Datadog account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** Integration id. */
   id?: string | null | undefined;
   /** Two-letter code that indicates which regional URL MongoDB uses to access the Datadog API. */
@@ -15770,13 +15770,13 @@ export interface NewRelic {
   /** Integration id. */
   id?: string | null | undefined;
   /** Unique 40-hexadecimal digit string that identifies your New Relic license. **IMPORTANT**: Effective Wednesday, June 16th, 2021, New Relic no longer supports the plugin-based integration with MongoDB. We do not recommend that you sign up for the plugin-based integration. Consider configuring an alternative monitoring integration before June 16th to maintain visibility into your MongoDB deployments. */
-  licenseKey: string | Redacted.Redacted<string>;
+  licenseKey: Redacted.Redacted<string>;
   /** Query key used to access your New Relic account. */
-  readToken: string | Redacted.Redacted<string>;
+  readToken: Redacted.Redacted<string>;
   /** Human-readable label that identifies the service to which you want to integrate with MongoDB Cloud. The value must match the third-party service integration type. */
   type?: NewRelicType | undefined;
   /** Insert key associated with your New Relic account. */
-  writeToken: string | Redacted.Redacted<string>;
+  writeToken: Redacted.Redacted<string>;
 }
 /** Two-letter code that indicates which regional URL MongoDB uses to access the OpsGenie API. */
 export type OpsGenieRegion = "US" | "EU";
@@ -15785,7 +15785,7 @@ export type OpsGenieType = "OPS_GENIE";
 /** Details to integrate one OpsGenie account with one MongoDB Cloud project. */
 export interface OpsGenie {
   /** Key that allows MongoDB Cloud to access your OpsGenie account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** Integration id. */
   id?: string | null | undefined;
   /** Two-letter code that indicates which regional URL MongoDB uses to access the OpsGenie API. */
@@ -15798,7 +15798,7 @@ export type VictorOpsType = "VICTOR_OPS";
 /** Details to integrate one Splunk On-Call account with one MongoDB Cloud project. */
 export interface VictorOps {
   /** Key that allows MongoDB Cloud to access your VictorOps account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** Integration id. */
   id?: string | null | undefined;
   /** Routing key associated with your Splunk On-Call account. */
@@ -15811,13 +15811,13 @@ export type WebhookType = "WEBHOOK";
 /** Details to integrate one webhook with one MongoDB Cloud project. */
 export interface Webhook {
   /** HTTP body template for a webhook-based alert. The rendered output MUST be valid JSON -- MongoDB Cloud sends the rendered body with `Content-Type: application/json`. If the template fails to render, exceeds the 16 KB limit, or renders non-JSON output, MongoDB Cloud sends the webhook with its default JSON payload instead. */
-  bodyTemplate?: string | Redacted.Redacted<string> | undefined;
+  bodyTemplate?: Redacted.Redacted<string> | undefined;
   /** HTTP headers template for a webhook-based alert. The rendered output MUST be a JSON object mapping header name to header value (e.g. `{"X-Custom-Header": "static-value", "X-Alert-Id": "${id}"}`). Placeholders may reference any alert-view field plus `${eventType}`; the webhook secret and the signature header are NOT exposed to templates. If the template fails to render, exceeds the 4 KB limit, or renders output that is not a valid JSON name->value object, MongoDB Cloud sends the webhook with its default set of headers instead. */
-  headersTemplate?: string | Redacted.Redacted<string> | undefined;
+  headersTemplate?: Redacted.Redacted<string> | undefined;
   /** Integration id. */
   id?: string | null | undefined;
   /** An optional field returned if your webhook is configured with a secret. **NOTE**: When you view or edit the alert for a webhook notification, the secret appears completely redacted. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Human-readable label that identifies the service to which you want to integrate with MongoDB Cloud. The value must match the third-party service integration type. */
   type?: WebhookType | undefined;
   /** Endpoint web address to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a webhook notification, the URL appears partially redacted. */
@@ -16075,7 +16075,7 @@ export type S3LogIntegrationResponseOutputLogTypesList =
 /** Details to integrate S3 log export with one Atlas project. */
 export interface S3LogIntegrationResponseOutput {
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
   region?: S3LogIntegrationResponseOutputRegion | undefined;
   /** Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. */
@@ -16091,7 +16091,7 @@ export interface S3LogIntegrationResponseOutput {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: S3LogIntegrationResponseOutputOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -16134,7 +16134,7 @@ export type DatadogLogIntegrationResponseOutputLogTypesList =
 /** Details to integrate Datadog log export with one Atlas project. */
 export interface DatadogLogIntegrationResponseOutput {
   /** API key for authentication. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
   region: DatadogLogIntegrationResponseOutputRegion;
   /** Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. */
@@ -16150,7 +16150,7 @@ export interface DatadogLogIntegrationResponseOutput {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: DatadogLogIntegrationResponseOutputOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -16193,7 +16193,7 @@ export type GcsLogIntegrationResponseOutputLogTypesList =
 /** Details to integrate Google Cloud Storage log export with one Atlas project. */
 export interface GcsLogIntegrationResponseOutput {
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
   region?: GcsLogIntegrationResponseOutputRegion | undefined;
   /** Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. */
@@ -16209,7 +16209,7 @@ export interface GcsLogIntegrationResponseOutput {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: GcsLogIntegrationResponseOutputOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -16252,7 +16252,7 @@ export type OtelLogIntegrationResponseOutputLogTypesList =
 /** Details to integrate OpenTelemetry log export with one Atlas project. */
 export interface OtelLogIntegrationResponseOutput {
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
   region?: OtelLogIntegrationResponseOutputRegion | undefined;
   /** Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. */
@@ -16268,7 +16268,7 @@ export interface OtelLogIntegrationResponseOutput {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders: OtelLogIntegrationResponseOutputOtelSuppliedHeadersList;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -16311,7 +16311,7 @@ export type SplunkLogIntegrationResponseOutputLogTypesList =
 /** Details to integrate Splunk log export with one Atlas project. */
 export interface SplunkLogIntegrationResponseOutput {
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
   region?: SplunkLogIntegrationResponseOutputRegion | undefined;
   /** Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. */
@@ -16327,7 +16327,7 @@ export interface SplunkLogIntegrationResponseOutput {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: SplunkLogIntegrationResponseOutputOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken: string | Redacted.Redacted<string>;
+  hecToken: Redacted.Redacted<string>;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl: string;
   /** Storage account name where logs will be stored. */
@@ -16370,7 +16370,7 @@ export type AzureLogIntegrationResponseOutputLogTypesList =
 /** Details to integrate Azure Blob Storage log export with one Atlas project. */
 export interface AzureLogIntegrationResponseOutput {
   /** API key for authentication. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
   region?: AzureLogIntegrationResponseOutputRegion | undefined;
   /** Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. */
@@ -16386,7 +16386,7 @@ export interface AzureLogIntegrationResponseOutput {
   /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
   otelSuppliedHeaders?: AzureLogIntegrationResponseOutputOtelSuppliedHeadersList | undefined;
   /** HTTP Event Collector (HEC) token for authentication. */
-  hecToken?: string | Redacted.Redacted<string> | undefined;
+  hecToken?: Redacted.Redacted<string> | undefined;
   /** HTTP Event Collector (HEC) endpoint URL. */
   hecUrl?: string | undefined;
   /** Storage account name where logs will be stored. */
@@ -16485,7 +16485,7 @@ export interface ServiceAccountSecret {
   /** The masked Service Account secret. */
   maskedSecretValue?: string | undefined;
   /** The secret for the Service Account. It will be returned only the first time after creation. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** The temporality to send to the metric integration. */
 export type CreateGroupMetricIntegrationRequestAggregationTemporality = "DELTA" | "CUMULATIVE";
@@ -19216,7 +19216,7 @@ export interface CreateOrgLiveMigrationLinkTokenRequest {
 }
 export interface TargetOrg {
   /** Link token that contains all the information required to complete the link. */
-  linkToken: string | Redacted.Redacted<string>;
+  linkToken: Redacted.Redacted<string>;
 }
 export type CreateOrgLogIntegrationRequestLogTypesItem = "EVENTS";
 /** Array of log types exported by this integration. */
@@ -23467,7 +23467,7 @@ export type AWSKMSConfigurationOutputRegion =
 /** Amazon Web Services (AWS) KMS configuration details and encryption at rest configuration set for the specified project. */
 export interface AWSKMSConfigurationOutput {
   /** Unique alphanumeric string that identifies an Identity and Access Management (IAM) access key with permissions required to access your Amazon Web Services (AWS) Customer Master Key (CMK). */
-  accessKeyID?: string | Redacted.Redacted<string> | undefined;
+  accessKeyID?: Redacted.Redacted<string> | undefined;
   /** Unique alphanumeric string that identifies the Amazon Web Services (AWS) Customer Master Key (CMK) you used to encrypt and decrypt the MongoDB master keys. */
   customerMasterKeyID?: string | undefined;
   /** Flag that indicates whether someone enabled encryption at rest for the specified project through Amazon Web Services (AWS) Key Management Service (KMS). To disable encryption at rest using customer key management and remove the configuration details, pass only this parameter with a value of `false`. */

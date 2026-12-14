@@ -94,7 +94,7 @@ export interface CreateRunnerResponse {
   /** The ID of the runner */
   id: string;
   /** The API key for the runner */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface DeleteRunnerRequest {
   /** Runner ID */
@@ -185,7 +185,7 @@ export interface RunnerFull {
   /** Deprecated runner class property */
   class?: string | undefined;
   /** The API key for the runner */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** The region type of the runner */
   regionType?: RegionType | undefined;
 }
@@ -321,7 +321,7 @@ export interface RotateRunnerApiKeyResponse {
   /** The ID of the runner */
   id: string;
   /** The staged API key for the runner. It is accepted for authentication immediately, but only sent to the runner once the rotation is committed. This is the only time it is exposed. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface RotateRunnerApiKeyRequest {
   /** Runner ID */

@@ -1530,7 +1530,7 @@ export interface CreateMemoryStoreApiKeyRequest {
 /** New memory store API key */
 export interface MemoryStoreApiKeyCreateResponse {
   /** Generated API key. Returned only once. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Type of the principal */
 export type CreatePrivateLinkRequestType =
@@ -2393,7 +2393,7 @@ export interface CloudAccount {
   id?: number | undefined;
   name?: string | undefined;
   status?: string | undefined;
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   signInLoginUrl?: string | undefined;
   awsUserArn?: string | undefined;
   awsConsoleRoleArn?: string | undefined;

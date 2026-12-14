@@ -542,7 +542,7 @@ export interface AccountInfo {
   Status?: number | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
-  PasswordUpdateTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordUpdateTime?: Redacted.Redacted<string> | undefined;
   UserType?: string | undefined;
   OpenCam?: boolean | undefined;
   PGRoles?: StringList | undefined;
@@ -1462,7 +1462,7 @@ export interface DescribePostgRESTServiceResponse {
   Status?: string | undefined;
   CreateTime?: string | undefined;
   NetworkAccessList?: DBInstanceNetInfoList | null | undefined;
-  JWTSecret?: string | Redacted.Redacted<string> | null | undefined;
+  JWTSecret?: Redacted.Redacted<string> | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeProductConfigRequest {

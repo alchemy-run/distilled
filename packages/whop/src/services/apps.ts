@@ -165,7 +165,7 @@ export interface AppApiKey {
   /** When the key was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** The key's secret token, sent as a bearer token to authenticate requests on the app's behalf. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The type of end-user the app is built for. */
 export type AppAppType = "b2b_app" | "b2c_app" | "company_app" | "component" | "website";
@@ -196,9 +196,9 @@ export interface AppDefaultApiKey {
   /** Human-readable name identifying the API key, or `null` when none was set. */
   name: string | null;
   /** Masked version of the secret key, so the key can be recognized without revealing the full secret. */
-  obfuscated_secret_key: string | Redacted.Redacted<string>;
+  obfuscated_secret_key: Redacted.Redacted<string>;
   /** The full secret used to authenticate requests. `null` unless the caller could have created the key themselves. */
-  secret_key: string | Redacted.Redacted<string> | null;
+  secret_key: Redacted.Redacted<string> | null;
 }
 /** The stage a running deployment has reached, or `null` when none is running. Later phases dominate the wall clock: `process_archive` waits on the upload pipeline and `promote` waits for the build to go live. */
 export type AppDeploymentPhase =
@@ -418,7 +418,7 @@ export interface App {
   /** Five-field cron expression, read in UTC, on which Whop runs the production web build's `scheduled()` export once for every installation, with the installation in `ctx.props.app_installation`, no more often than every 15 minutes. Slots are skipped while the app has no production web build with a server entry. `null` when the app has no per-install schedule, or if the caller lacks the `developer:basic:read` permission on the app's account. */
   per_install_schedule: string | null;
   /** A short-lived signed pass scoping the caller to this app's gated preview hosts -- every build preview and the live dev-server sandbox. Add it to a preview host as the `__whop_preview` query param (or `x-whop-preview-token` header). `null` unless the caller is a team member who can read the app's developer settings. */
-  preview_token: string | Redacted.Redacted<string> | null;
+  preview_token: Redacted.Redacted<string> | null;
   /** Product category a business built from this app as a template sells, such as `pressure_washing`, or `null` when none has been set. */
   product_category: string | null;
   /** ID of the app's product listing on the Whop app store, or `null` when the app has no associated product. */

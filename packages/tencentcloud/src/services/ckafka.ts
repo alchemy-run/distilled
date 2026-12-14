@@ -1412,7 +1412,7 @@ export interface CtsdbConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Resource?: string | undefined;
 }
 export interface IcebergDatabaseInfo {
@@ -1688,7 +1688,7 @@ export interface DescribeDatahubTopicResp {
   RetentionMs?: number | undefined;
   Note?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Status?: number | undefined;
   Address?: string | undefined;
 }
@@ -2653,7 +2653,14 @@ export interface MariaDBModifyConnectParam {
   IsUpdate?: boolean | undefined;
 }
 export type SQLServerModifyConnectParam = MariaDBModifyConnectParam;
-export type CtsdbModifyConnectParam = CtsdbConnectParam;
+export interface CtsdbModifyConnectParam {
+  Port?: number | undefined;
+  ServiceVip?: string | undefined;
+  UniqVpcId?: string | undefined;
+  UserName?: string | undefined;
+  Password?: string | Redacted.Redacted<string> | undefined;
+  Resource?: string | undefined;
+}
 export interface DorisModifyConnectParam {
   Resource: string;
   Port?: number | undefined;
@@ -2678,7 +2685,7 @@ export interface ModifyConnectResourceRequest {
   PostgreSQLConnectParam?: PostgreSQLModifyConnectParam | undefined;
   MariaDBConnectParam?: MariaDBModifyConnectParam | undefined;
   SQLServerConnectParam?: MariaDBModifyConnectParam | undefined;
-  CtsdbConnectParam?: CtsdbConnectParam | undefined;
+  CtsdbConnectParam?: CtsdbModifyConnectParam | undefined;
   DorisConnectParam?: DorisModifyConnectParam | undefined;
   KafkaConnectParam?: KafkaConnectParam | undefined;
   MqttConnectParam?: MqttConnectParam | undefined;

@@ -140,7 +140,7 @@ export interface CreateAndroidInstanceAcceleratorTokenRequest {
   region?: string | undefined;
 }
 export interface CreateAndroidInstanceAcceleratorTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AcceleratorInfo?: string | undefined;
   AndroidInstanceErrors?: AndroidInstanceErrorList | undefined;
   RequestId?: string | undefined;
@@ -152,7 +152,7 @@ export interface CreateAndroidInstanceADBRequest {
   region?: string | undefined;
 }
 export interface CreateAndroidInstanceADBResponse {
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   UserName?: string | undefined;
   HostName?: string | undefined;
   Port?: number | undefined;
@@ -190,7 +190,7 @@ export interface CreateAndroidInstanceMCPTokenRequest {
 }
 export interface CreateAndroidInstanceMCPTokenResponse {
   TokenId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AndroidInstanceLabel {
@@ -222,7 +222,7 @@ export interface CreateAndroidInstancesAccessTokenRequest {
   region?: string | undefined;
 }
 export interface CreateAndroidInstancesAccessTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AccessInfo?: string | undefined;
   AndroidInstanceErrors?: AndroidInstanceErrorList | undefined;
   RequestId?: string | undefined;
@@ -248,7 +248,7 @@ export interface CreateAndroidInstanceSSHRequest {
   region?: string | undefined;
 }
 export interface CreateAndroidInstanceSSHResponse {
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   UserName?: string | undefined;
   HostName?: string | undefined;
   Port?: number | undefined;
@@ -283,8 +283,8 @@ export interface CreateCosCredentialRequest {
 }
 export interface CreateCosCredentialResponse {
   SecretID?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   CosBucket?: string | undefined;
   CosRegion?: string | undefined;
   Path?: string | undefined;

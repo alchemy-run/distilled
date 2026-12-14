@@ -65,7 +65,7 @@ export interface CreateKeyResponse {
   /** Key resource. */
   key?: Key | undefined;
   /** A private key of the Key resource. This key must be stored securely. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export interface DeleteKeyRequest {
   /** ID of the key to delete. To get key ID use a [KeyService.List] request. */

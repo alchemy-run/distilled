@@ -628,7 +628,7 @@ export interface OpenAIIntegrationProperties {
   /** The connector id of Open AI resource */
   openAIConnectorId?: string | undefined;
   /** Value of API key for Open AI resource */
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Last Update Timestamp for key updation */
   lastRefreshAt?: string | undefined;
 }
@@ -672,7 +672,7 @@ export interface GetOrganizationApiKeyRequest {
 }
 export interface UserApiKeyResponseProperties {
   /** The User Api Key Generated based on GenerateApiKey flag. This is applicable for non-Portal clients only. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** The User Api Key created for the Organization associated with the User Email Id that was passed in the request */
 export interface UserApiKeyResponse {
@@ -1380,7 +1380,7 @@ export interface VMIngestionDetailsResponse {
   /** The cloudId of given Elastic monitor resource. */
   cloudId?: string | undefined;
   /** Ingestion details to install agent on given VM. */
-  ingestionKey?: string | Redacted.Redacted<string> | undefined;
+  ingestionKey?: Redacted.Redacted<string> | undefined;
 }
 export type AssociateTrafficFilterAssociateError = AzureOpError;
 /** Associate a traffic filter with your Elastic monitor resource to control and manage network traffic. */

@@ -47,14 +47,14 @@ export type ConnectTokenResponseTokenType = "Bearer";
 export interface ConnectTokenResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type: ConnectTokenResponseTokenType;
-  id_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
   state?: string | undefined;
   /** Time until this credential expires, if it expires at all */
   expires_in?: number | undefined;
   /** Refresh token for this credential */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface UserInfoRequest {}
 export interface UserInfoResponse {

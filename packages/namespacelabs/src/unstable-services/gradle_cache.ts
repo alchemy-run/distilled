@@ -147,7 +147,7 @@ export interface EnsureGradleCacheResponse {
   /** The URL endpoint for the Gradle build cache. */
   cacheEndpointUrl: string;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Until when is the returned cache configuration usable. */
   expiresAt?: string | undefined;
   /** The site where the cache is located (e.g., "iad", "ord"). */

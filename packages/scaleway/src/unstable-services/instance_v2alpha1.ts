@@ -215,7 +215,7 @@ export interface ServerPrivateNetworkInterface {
 /** List of private network interfaces attached to the server. */
 export type ServerPrivateNetworkInterfacesList = Array<ServerPrivateNetworkInterface>;
 export interface ServerRDPPassword {
-  encrypted_password?: string | Redacted.Redacted<string> | undefined;
+  encrypted_password?: Redacted.Redacted<string> | undefined;
   rdp_ssh_key_id?: string | undefined;
 }
 export type ServerPublicNetworkInterfaceStatus = "unknown_status" | "available" | "syncing";

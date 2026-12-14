@@ -204,7 +204,7 @@ export interface CreateConnectionResponse {
   /** This connection. */
   connection?: Connection | undefined;
   /** New PSK generated for this connection. Deprecated, use secret_id & secret_revision fields. */
-  pre_shared_key?: string | Redacted.Redacted<string> | undefined;
+  pre_shared_key?: Redacted.Redacted<string> | undefined;
 }
 export type CreateCustomerGatewayRequestRegion = "fr-par" | "it-mil" | "nl-ams" | "pl-waw";
 /** List of tags to apply to the customer gateway. */
@@ -696,7 +696,7 @@ export interface RenewConnectionPskResponse {
   /** This connection. */
   connection?: Connection | undefined;
   /** New PSK generated for this connection. Deprecated, use secret_id & secret_revision fields. */
-  pre_shared_key?: string | Redacted.Redacted<string> | undefined;
+  pre_shared_key?: Redacted.Redacted<string> | undefined;
 }
 export type SetRoutingPolicyRequestRegion = "fr-par" | "it-mil" | "nl-ams" | "pl-waw";
 export interface SetRoutingPolicyRequest {

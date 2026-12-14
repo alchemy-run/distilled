@@ -1251,7 +1251,7 @@ export interface DockerBuildStep {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The fully qualified image names including the repository and tag. */
   imageNames?: DockerBuildStepImageNamesList | undefined;
   /** The value of this property indicates whether the image built should be pushed to the registry or not. */
@@ -1280,7 +1280,7 @@ export interface FileTaskStep {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The task template/definition file path relative to the source context. */
   taskFilePath: string;
   /** The task values/parameters file path relative to the source context. */
@@ -1303,7 +1303,7 @@ export interface EncodedTaskStep {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded value of the template/definition file content. */
   encodedTaskContent: string;
   /** Base64 encoded value of the parameters/values file content. */
@@ -1412,7 +1412,7 @@ export interface TokenPassword {
   /** The password name "password1" or "password2" */
   name?: TokenPasswordName | undefined;
   /** The password value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type TokenCredentialsPropertiesPasswordsList = Array<TokenPassword>;
 /** The properties of the credentials that can be used for authenticating the token. */
@@ -2500,7 +2500,7 @@ export interface RegistryPassword {
   /** The password name. */
   name?: PasswordName | undefined;
   /** The password value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** The list of passwords for a container registry. */
 export type RegistryListCredentialsResultPasswordsList = Array<RegistryPassword>;

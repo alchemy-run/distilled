@@ -718,7 +718,7 @@ export interface OsProfileForVmInstance {
   /** Gets or sets the admin username. */
   adminUsername?: string | undefined;
   /** Admin password of the virtual machine. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets computer name. */
   computerName?: string | undefined;
   /** Gets the type of the os. */
@@ -732,11 +732,11 @@ export interface OsProfileForVmInstance {
   /** Gets or sets the domain username. */
   domainUsername?: string | undefined;
   /** Password of the domain the VM has to join. */
-  domainPassword?: string | Redacted.Redacted<string> | undefined;
+  domainPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the workgroup. */
   workgroup?: string | undefined;
   /** Gets or sets the product key.Input format xxxxx-xxxxx-xxxxx-xxxxx-xxxxx */
-  productKey?: string | Redacted.Redacted<string> | undefined;
+  productKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the index value of the timezone. */
   timezone?: number | undefined;
   /** Get or sets the commands to be run once at the time of creation separated by semicolons. */

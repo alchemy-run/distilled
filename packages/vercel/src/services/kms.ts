@@ -893,7 +893,7 @@ export interface SignKmsTokenResponse {
   /** Key id of the signing key. Matches the JWKS `kid` so verifiers can select the key after rotation without trial-verifying every published key. */
   keyId: string;
   /** Compact JWT signed by the issuer's active signing key. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A JSON Schema used to validate the resolved token claims when signing tokens for this issuer. Pass null to remove it. */
 export type UpdateKmsIssuerRequestClaimsSchemaMap = { [key: string]: unknown | undefined };

@@ -735,7 +735,7 @@ export interface GetJwtAppsRequest {
 /** A JWT token. */
 export interface GoogleFirebaseAppdistroV1alphaJwt {
   /** The JWT token (three Base64URL-encoded strings joined by dots). */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetProjectsAppsReleasesTestsRequest {
   /** Selector specifying which fields to include in a partial response. */

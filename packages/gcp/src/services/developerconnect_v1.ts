@@ -820,7 +820,7 @@ export interface FetchAccessTokenResponse {
   /** The error resulted from exchanging OAuth tokens from the service provider. */
   exchangeError?: ExchangeError | undefined;
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type FetchCommitListProjectsLocationsConnectionsGitRepositoryLinksViewEnum =
   | "COMMIT_VIEW_UNSPECIFIED"
@@ -1080,7 +1080,7 @@ export interface FetchReadTokenResponse {
   /** The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" */
   gitUsername?: string | undefined;
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
 }
@@ -1097,7 +1097,7 @@ export interface FetchReadWriteTokenProjectsLocationsConnectionsGitRepositoryLin
 /** Message for responding to get read/write token. */
 export interface FetchReadWriteTokenResponse {
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" */
   gitUsername?: string | undefined;
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */

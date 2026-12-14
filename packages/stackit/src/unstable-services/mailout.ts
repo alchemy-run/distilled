@@ -105,7 +105,7 @@ export interface CreateAuthorizedSenderResponse {
   state: AuthorizedSenderState;
   /** Auto-generated username for SMTP authentication */
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateSendingDomainRequestRegionId = "eu01" | "eu02";
 export interface CreateSendingDomainRequest {

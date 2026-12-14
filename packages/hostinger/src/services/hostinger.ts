@@ -280,9 +280,9 @@ export interface AgencyHostingV1FilesUploadUrlResource {
   /** The TUS upload endpoint URL to send upload requests to */
   url: string;
   /** Authentication token to pass as the `X-Auth` header in TUS upload requests */
-  auth_key: string | Redacted.Redacted<string>;
+  auth_key: Redacted.Redacted<string>;
   /** Authentication token to pass as the `X-Auth-Rest` header in TUS upload requests */
-  rest_auth_key: string | Redacted.Redacted<string>;
+  rest_auth_key: Redacted.Redacted<string>;
 }
 export interface AgencyHostingImportWebsiteFromArchiveV1Request {
   /** Agency Plan website UID */
@@ -936,7 +936,7 @@ export interface AIRouterV1KeyKeySecretResource {
   masked_api_key?: string | null | undefined;
   created_at?: string | undefined;
   /** Plaintext API key. Store it securely and pass it as a Bearer token to the AI Router */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateBillingPurchaseOrderV1RequestItemsItem {
   /** Catalog price item ID */
@@ -1198,7 +1198,7 @@ export interface EcommerceV1WebhookWebhookEndpointResource {
 export interface CreateEcommerceAnEcommerceWebhookV1Response {
   endpoint: EcommerceV1WebhookWebhookEndpointResource;
   /** New whsec_ signing secret, returned only on create or rotation. Save securely. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface CreateEcommerceAProductVariantV1RequestOptionsItem {
   /** Option name, e.g. Size. */
@@ -1574,7 +1574,7 @@ export interface HostingV1PocketBaseBackendCreatedResource {
   /** Email of the superuser set up when the backend was created */
   superuser_email: string | null;
   /** Password of that superuser, generated when the request had none. Returned only here: Hostinger does not store it, so save it right away. */
-  superuser_password: string | Redacted.Redacted<string> | null;
+  superuser_password: Redacted.Redacted<string> | null;
   /** Live process state. The instance sleeps when idle and wakes on the first request. Usually null right after creation. */
   state: HostingV1PocketBaseBackendCreatedResourceState | null;
   /** PocketBase version */
@@ -1672,7 +1672,7 @@ export interface MailV1ApiTokensApiTokenCreatedResource {
   /** Unique API token identifier */
   id?: string | undefined;
   /** Plaintext API token, returned only in this response. Grants access to the mailboxes it is scoped to through the [Hostinger Mail API](https://api.mail.hostinger.com/). */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Human-readable label for this token */
   name?: string | null | undefined;
   scope?: MailV1ApiTokensApiTokenScopeResource | undefined;
@@ -1851,7 +1851,7 @@ export interface MailV1WebhooksWebhookCreatedResource {
   /** URL that receives webhook POST requests */
   url?: string | undefined;
   /** One-time webhook secret, returned only on creation. Sent as `Authorization: Bearer <secret>` with every delivery. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
@@ -3447,15 +3447,15 @@ export interface GetAiRouterAIRouterModelsV1Request {}
 export type AIRouterV1ModelModelResourceLabelsList = Array<string>;
 export interface AIRouterV1ModelModelPricingResource {
   /** Credits (1 credit = $0.01) per input token, 10 decimal places */
-  input_cost_per_token?: string | Redacted.Redacted<string> | undefined;
+  input_cost_per_token?: Redacted.Redacted<string> | undefined;
   /** Credits (1 credit = $0.01) per output token, 10 decimal places */
-  output_cost_per_token?: string | Redacted.Redacted<string> | undefined;
+  output_cost_per_token?: Redacted.Redacted<string> | undefined;
   /** Credits (1 credit = $0.01) per input token read from the cache, 10 decimal places, `null` when not priced */
-  cache_read_cost_per_token?: string | Redacted.Redacted<string> | null | undefined;
+  cache_read_cost_per_token?: Redacted.Redacted<string> | null | undefined;
   /** Credits (1 credit = $0.01) per input token written to the cache, 10 decimal places, `null` when not priced */
-  cache_write_cost_per_token?: string | Redacted.Redacted<string> | null | undefined;
+  cache_write_cost_per_token?: Redacted.Redacted<string> | null | undefined;
   /** Credits (1 credit = $0.01) per input token written to the one-hour cache, 10 decimal places, `null` when not priced */
-  cache_write_1h_cost_per_token?: string | Redacted.Redacted<string> | null | undefined;
+  cache_write_1h_cost_per_token?: Redacted.Redacted<string> | null | undefined;
 }
 /** Request parameters the model accepts, `null` when not declared */
 export type AIRouterV1ModelModelResourceSupportedParametersList = Array<string>;
@@ -3943,7 +3943,7 @@ export interface GPUV1InstanceCredentialsResource {
   /** SSH username */
   username?: string | undefined;
   /** SSH password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetGPUInstanceDetailsV1Request {
   /** GPU instance ID */
@@ -4270,7 +4270,7 @@ export interface GetHostingInstallationJWTTokenV1Request {
 }
 export interface WordPressV1InstallationsJwtTokenResource {
   /** Signed JWT used to authenticate requests against the WordPress installation */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Token lifetime in seconds from the moment it was issued */
   expires_in?: number | undefined;
   /** Date-time at which the token expires, or null when not provided */
@@ -5759,9 +5759,9 @@ export interface HostingV1FilesUploadUrlResource {
   /** The TUS upload endpoint URL to send upload requests to */
   url: string;
   /** Authentication token to pass as the `X-Auth` header in TUS upload requests */
-  auth_key: string | Redacted.Redacted<string>;
+  auth_key: Redacted.Redacted<string>;
   /** Authentication token to pass as the `X-Auth-Rest` header in TUS upload requests */
-  rest_auth_key: string | Redacted.Redacted<string>;
+  rest_auth_key: Redacted.Redacted<string>;
 }
 export interface HostingGetNodeJsBuildSettingsFromArchiveV1Request {
   /** Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. */
@@ -8970,7 +8970,7 @@ export interface MailV1WebhooksWebhookSecretResource {
   /** URL that receives webhook POST requests */
   url?: string | undefined;
   /** New webhook secret, sent as `Authorization: Bearer <secret>` with every delivery. The previous secret is immediately invalidated and the new one is not returned again. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
@@ -9198,7 +9198,7 @@ export interface RotateEcommerceAnEcommerceWebhookSecretV1Request {
 export interface EcommerceV1WebhookWebhookSecretResource {
   endpoint: EcommerceV1WebhookWebhookEndpointResource;
   /** New whsec_ signing secret, returned only on create or rotation. Save securely. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface RunAgentReadinessAgentReadinessScanV1Request {
   /** Domain name or full URL of the website to scan. Only the host is used. */
@@ -9311,7 +9311,7 @@ export interface HostingV1PocketBaseSuperuserResource {
   /** Email of the superuser that was created or got the new password */
   superuser_email: string;
   /** The new password of that superuser, generated when the request had none. Hostinger does not store it and will not show it again, so save it right away. */
-  superuser_password: string | Redacted.Redacted<string>;
+  superuser_password: Redacted.Redacted<string>;
 }
 export interface SetVPSHostnameV1Request {
   /** Virtual Machine ID */

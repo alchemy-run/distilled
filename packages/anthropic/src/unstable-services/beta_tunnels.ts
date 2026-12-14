@@ -271,7 +271,7 @@ export interface BetaTunnelToken {
   /** Stable identifier for the current token value. Changes when the token is rotated. */
   id: string;
   /** The connector token used to run the tunnel. Treat as a credential. */
-  tunnel_token: string | Redacted.Redacted<string>;
+  tunnel_token: Redacted.Redacted<string>;
 }
 /** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type RotateTunnelTokenRequestAnthropicBetaList = Array<AnthropicBeta>;

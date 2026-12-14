@@ -2723,7 +2723,7 @@ export interface TerminalServerConfiguration {
   /** Username for the terminal server connection. */
   username: string;
   /** Password for the terminal server connection. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Serial Number of Terminal server. */
   serialNumber?: string | undefined;
   /** IPv4 Address Prefix. */

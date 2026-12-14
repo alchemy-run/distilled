@@ -1443,7 +1443,7 @@ export interface SubscribeInstanceTokenRequest {
   instanceId: string;
 }
 export interface SubscribeInstanceTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   websocketUrl: string;
 }
 export type TerminateInstanceBatchRequestBody = Array<string>;

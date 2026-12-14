@@ -72,7 +72,7 @@ export interface CreateWebhookTokenRequest {
 }
 export interface CreateWebhookTokenResponse {
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
 }
 export type StringList = Array<string>;
 export interface DeleteWebhookTokenRequest {

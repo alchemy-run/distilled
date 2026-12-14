@@ -1055,7 +1055,7 @@ export interface FetchAccessTokenProjectsLocationsBackupVaultsDataSourcesRequest
 /** Response message for FetchAccessToken. */
 export interface FetchAccessTokenResponse {
   /** Input only. The downscoped token that was created. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The token is valid until this time. */
   expireTime?: string | undefined;
   /** The location in bucket that can be used for reading. */

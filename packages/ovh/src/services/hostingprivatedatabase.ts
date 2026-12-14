@@ -415,7 +415,7 @@ export interface HostingPrivateDatabaseGraphEndpoint {
   /** The OpenTSDB host */
   host?: string | null | undefined;
   /** A read-only token */
-  readToken?: string | Redacted.Redacted<string> | null | undefined;
+  readToken?: Redacted.Redacted<string> | null | undefined;
   /** A read-only token ID */
   readTokenId?: string | null | undefined;
 }
@@ -691,7 +691,7 @@ export interface HostingPrivateDatabaseMetricsToken {
   /** Backend url */
   endpoint?: string | undefined;
   /** Generated token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetHostingPrivateDatabaseServiceInfosRequest {
   /** Service name */

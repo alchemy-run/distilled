@@ -145,7 +145,7 @@ export interface GoogleIdentityStsV1betaExchangeTokenResponse {
   /** The type of access token. Always has the value `Bearer`. */
   token_type?: string | undefined;
   /** An OAuth 2.0 security token, issued by Google, in response to the token exchange request. Tokens can vary in size, depending in part on the size of mapped claims, up to a maximum of 12288 bytes (12 KB). Google reserves the right to change the token size and the maximum length at any time. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export type TokenV1betaError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Exchanges a credential for a Google OAuth 2.0 access token. The token asserts an external identity within a workload identity pool, or it applies a Credential Access Boundary to a Google access token. When you call this method, do not send the `Authorization` HTTP header in the request. This method does not require the `Authorization` header, and using the header can cause the request to fail. */

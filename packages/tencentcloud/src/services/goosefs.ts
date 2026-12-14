@@ -382,7 +382,7 @@ export interface ClientToken {
   NodeIp?: string | null | undefined;
   LocalDirectory?: string | null | undefined;
   GooseFSDirectory?: string | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
 }
 export type ClientTokenList = Array<ClientToken>;
 export interface DescribeClusterClientTokenResponse {
@@ -397,7 +397,7 @@ export interface DescribeClusterRoleTokenRequest {
 }
 export interface RoleToken {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export type RoleTokenList = Array<RoleToken>;
 export interface DescribeClusterRoleTokenResponse {
@@ -412,7 +412,7 @@ export interface DescribeCustomerClusterRequest {
 export interface ClientClusterManagerNodeInfo {
   NodeIp?: string | undefined;
   NodeInstanceId?: string | undefined;
-  InitialPassword?: string | Redacted.Redacted<string> | undefined;
+  InitialPassword?: Redacted.Redacted<string> | undefined;
   ClusterId?: string | undefined;
 }
 export type ClientClusterManagerNodeInfoList = Array<ClientClusterManagerNodeInfo>;

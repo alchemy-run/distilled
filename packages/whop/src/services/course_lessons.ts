@@ -214,11 +214,11 @@ export interface CourseLessonVideoAsset {
   /** The signed playback ID of the Mux asset */
   signed_playback_id: string | null;
   /** The signed storyboard playback token of the Mux asset */
-  signed_storyboard_playback_token: string | Redacted.Redacted<string> | null;
+  signed_storyboard_playback_token: Redacted.Redacted<string> | null;
   /** The signed thumbnail playback token of the Mux asset */
-  signed_thumbnail_playback_token: string | Redacted.Redacted<string> | null;
+  signed_thumbnail_playback_token: Redacted.Redacted<string> | null;
   /** The signed video playback token of the Mux asset */
-  signed_video_playback_token: string | Redacted.Redacted<string> | null;
+  signed_video_playback_token: Redacted.Redacted<string> | null;
   /** The status of the Mux asset */
   status: MuxAssetStatuses;
   /** The datetime the mux asset was last updated. */

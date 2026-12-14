@@ -151,7 +151,7 @@ export type SasCredentialType = "SAS";
 /** SAS Credential definition */
 export interface SasCredential {
   /** SAS uri */
-  sasUri: string | Redacted.Redacted<string>;
+  sasUri: Redacted.Redacted<string>;
   /** Type of credential */
   type: SasCredentialType;
 }
@@ -221,7 +221,7 @@ export interface ApiKeyCredentials {
   /** The type of credential used by the connection */
   type: ApiKeyCredentialsType;
   /** API Key */
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 /** The type of credential used by the connection */
 export type CustomCredentialType = "CustomKeys";
@@ -251,7 +251,7 @@ export interface SASCredentials {
   /** The type of credential used by the connection */
   type: SASCredentialsType;
   /** SAS token */
-  SAS?: string | Redacted.Redacted<string> | undefined;
+  SAS?: Redacted.Redacted<string> | undefined;
 }
 /** A base class for connection credentials */
 export type BaseCredentials =

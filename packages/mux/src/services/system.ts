@@ -135,7 +135,7 @@ export interface SigningKey {
   /** Time at which the object was created. Measured in seconds since the Unix epoch. */
   created_at: string;
   /** A Base64 encoded private key that can be used with the RS256 algorithm when creating a [JWT](https://jwt.io/). **Note that this value is only returned once when creating a URL signing key.** */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 export interface SigningKeyResponse {
   data: SigningKey;
@@ -154,7 +154,7 @@ export interface Webhook {
   /** Time at which the webhook was created, as an ISO 8601 UTC datetime. */
   created_at: string;
   /** Secret used to verify that webhook payloads were sent by Mux. **Note that this value is only returned once when creating a webhook.** */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface WebhookResponse {
   data: Webhook;

@@ -528,7 +528,7 @@ export interface LLMSkillMarketplaceCommand {
   /** Codex install command with a YOUR_PHS_TOKEN placeholder instead of a live token; always present. */
   codex_command_template: string;
   /** The raw read-only `phx_` credential. Returned once, only when minted or rotated; it cannot be retrieved again afterwards. */
-  token: string | Redacted.Redacted<string> | null;
+  token: Redacted.Redacted<string> | null;
   /** Masked preview of the existing credential (e.g. phx_...abcd). */
   mask_value: string | null;
   /** When the credential was created. */

@@ -51,7 +51,7 @@ export interface AsymmetricRsaDecryptRequest {
 }
 export interface AsymmetricRsaDecryptResponse {
   KeyId?: string | undefined;
-  Plaintext?: string | Redacted.Redacted<string> | undefined;
+  Plaintext?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AsymmetricSm2DecryptRequest {
@@ -62,7 +62,7 @@ export interface AsymmetricSm2DecryptRequest {
 }
 export interface AsymmetricSm2DecryptResponse {
   KeyId?: string | undefined;
-  Plaintext?: string | Redacted.Redacted<string> | undefined;
+  Plaintext?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface BindCloudResourceRequest {
@@ -176,7 +176,7 @@ export interface DecryptRequest {
 }
 export interface DecryptResponse {
   KeyId?: string | undefined;
-  Plaintext?: string | Redacted.Redacted<string> | undefined;
+  Plaintext?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteImportedKeyMaterialRequest {
@@ -533,7 +533,7 @@ export interface GenerateDataKeyRequest {
 }
 export interface GenerateDataKeyResponse {
   KeyId?: string | undefined;
-  Plaintext?: string | Redacted.Redacted<string> | undefined;
+  Plaintext?: Redacted.Redacted<string> | undefined;
   CiphertextBlob?: string | undefined;
   DataKeyId?: string | undefined;
   TagCode?: number | undefined;
@@ -546,7 +546,7 @@ export interface GenerateRandomRequest {
   region?: string | undefined;
 }
 export interface GenerateRandomResponse {
-  Plaintext?: string | Redacted.Redacted<string> | undefined;
+  Plaintext?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetDataKeyCiphertextBlobRequest {
@@ -567,7 +567,7 @@ export interface GetDataKeyPlaintextRequest {
   region?: string | undefined;
 }
 export interface GetDataKeyPlaintextResponse {
-  Plaintext?: string | Redacted.Redacted<string> | undefined;
+  Plaintext?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetKeyRotationStatusRequest {
@@ -589,7 +589,7 @@ export interface GetParametersForImportRequest {
 }
 export interface GetParametersForImportResponse {
   KeyId?: string | undefined;
-  ImportToken?: string | Redacted.Redacted<string> | undefined;
+  ImportToken?: Redacted.Redacted<string> | undefined;
   PublicKey?: string | undefined;
   ParametersValidTo?: number | undefined;
   RequestId?: string | undefined;
@@ -801,7 +801,7 @@ export interface PostQuantumCryptoDecryptRequest {
 }
 export interface PostQuantumCryptoDecryptResponse {
   KeyId?: string | undefined;
-  PlainText?: string | Redacted.Redacted<string> | undefined;
+  PlainText?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface PostQuantumCryptoEncryptRequest {

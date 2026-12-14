@@ -82,7 +82,7 @@ export interface ProxyCredentialsRequest {
   logging?: ProxyCredentialsRequestLogging | null | undefined;
 }
 export interface ProxyCredentialsResponse {
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface ProxyEmbeddingsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */

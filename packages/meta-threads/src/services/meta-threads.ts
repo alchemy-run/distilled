@@ -50,7 +50,7 @@ export interface CreateOauthAccessTokenRequest {
   redirect_uri: string;
 }
 export interface CreateOauthAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
 }
 export interface CreateReplyManagePendingReplyRequest {
@@ -166,7 +166,7 @@ export interface GetAccessTokenRequest {
   grant_type: string;
 }
 export interface GetAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -481,7 +481,7 @@ export interface GetRefreshAccessTokenRequest {
   grant_type: string;
 }
 export interface GetRefreshAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }

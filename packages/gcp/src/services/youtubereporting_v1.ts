@@ -195,11 +195,11 @@ export type GdataCompositeMediaReferenceTypeEnum =
 /** gdata */
 export interface GdataBlobstore2Info {
   /** gdata */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** gdata */
   blobGeneration?: string | undefined;
   /** gdata */
-  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
+  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
   /** gdata */
   uploadMetadataContainer?: string | undefined;
   /** gdata */

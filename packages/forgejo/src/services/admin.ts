@@ -548,7 +548,7 @@ export interface AccessToken {
   /** Indicates that an access token only has access to the specified repositories. Will be null if the access token is not limited to a set of specified repositories. */
   repositories?: AccessTokenRepositoriesList | undefined;
   scopes?: AccessTokenScopesList | undefined;
-  sha1?: string | Redacted.Redacted<string> | undefined;
+  sha1?: Redacted.Redacted<string> | undefined;
   token_last_eight: string;
 }
 export interface AdminDeleteHookRequest {
@@ -951,7 +951,7 @@ export interface RegisterAdminRunnerRequest {
 }
 export interface RegisterRunnerResponse {
   id?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   uuid?: string | undefined;
 }
 export interface RunAdminCronRequest {

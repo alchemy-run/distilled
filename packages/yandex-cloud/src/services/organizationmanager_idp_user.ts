@@ -225,7 +225,7 @@ export interface DeleteUserResponse {
 export interface GeneratePasswordRequest {}
 export interface GeneratePasswordResponse {
   /** Generated password specification. */
-  passwordSpec?: string | Redacted.Redacted<string> | undefined;
+  passwordSpec?: Redacted.Redacted<PasswordSpec> | undefined;
 }
 export interface GetSelfPasswordMetadataRequest {}
 /** Types of passwords. */
@@ -291,7 +291,7 @@ export interface GetUserResponse {
   /** Timestamp when the user account expires. */
   expiresAt?: string | undefined;
   /** Timestamp when the user's current password was created. For synchronized passwords, this is the time when the password was last set in the source directory. */
-  passwordCreatedAt?: string | Redacted.Redacted<string> | undefined;
+  passwordCreatedAt?: Redacted.Redacted<string> | undefined;
 }
 export interface ListUsersRequest {
   /** ID of the userpool to list users in. */
@@ -340,7 +340,7 @@ export interface User {
   /** Timestamp when the user account expires. */
   expiresAt?: string | undefined;
   /** Timestamp when the user's current password was created. For synchronized passwords, this is the time when the password was last set in the source directory. */
-  passwordCreatedAt?: string | Redacted.Redacted<string> | undefined;
+  passwordCreatedAt?: Redacted.Redacted<string> | undefined;
 }
 export type UserList = Array<User>;
 export interface ListUsersResponse {
@@ -389,7 +389,7 @@ export interface ResolvedUser {
   /** ID of the userpool the user belongs to. */
   userpoolId: string;
   /** Timestamp when the user's current password was created. For synchronized passwords, this is the time when the password was last set in the source directory. Omitted if the timestamp is unknown. */
-  passwordCreatedAt?: string | Redacted.Redacted<string> | undefined;
+  passwordCreatedAt?: Redacted.Redacted<string> | undefined;
 }
 export type ResolvedUserList = Array<ResolvedUser>;
 export interface ResolveExternalIdsResponse {

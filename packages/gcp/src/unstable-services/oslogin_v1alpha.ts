@@ -227,7 +227,7 @@ export interface SecurityKey {
   /** The Web Authentication protocol type. */
   webAuthn?: WebAuthn | undefined;
   /** Hardware-backed private key text in SSH format. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityKeyList = Array<SecurityKey>;
 /** The user profile information used for logging in to a virtual machine on Google Compute Engine. */

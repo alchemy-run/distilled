@@ -322,7 +322,7 @@ export interface DedicatedStorageMetricsTokenResult {
   /** The url of the endpoint */
   endpoint?: string | undefined;
   /** The token value */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetDedicatedNashaPartitionRequest {
   /** The internal name of your storage */

@@ -344,7 +344,7 @@ export type SecretTextEnvVarType = "secret_text";
 export interface SecretTextEnvVar {
   type: SecretTextEnvVarType;
   /** Secret value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type EnvVar = PlainTextEnvVar | SecretTextEnvVar;
 /** Environment variables used for builds and Pages Functions. */
@@ -2034,7 +2034,7 @@ export interface GetUploadTokenRequest {
 }
 export interface GetUploadTokenResponse {
   /** Short-lived JWT used to authenticate Pages Direct Upload asset operations. */
-  jwt: string | Redacted.Redacted<string>;
+  jwt: Redacted.Redacted<string>;
 }
 /** Deployment environment to return. Valid values are `production` and `preview`. */
 export type ListDeploymentsRequestEnv = "production" | "preview";

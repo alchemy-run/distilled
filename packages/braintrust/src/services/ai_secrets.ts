@@ -94,7 +94,7 @@ export interface AISecret {
   metadata?: AISecretMetadataMap | null | undefined;
   /** User id of the last update to the encrypted secret value */
   secret_updated_by_user_id?: string | null | undefined;
-  preview_secret?: string | Redacted.Redacted<string> | null | undefined;
+  preview_secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeleteAiSecretRequest {
   /** Name of the AI secret */

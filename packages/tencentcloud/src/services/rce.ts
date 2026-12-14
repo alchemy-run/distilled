@@ -60,7 +60,7 @@ export interface Device {
   Platform?: string | undefined;
   SystemVersion?: string | undefined;
   SdkBuildVersion?: string | undefined;
-  SignToken?: string | Redacted.Redacted<string> | undefined;
+  SignToken?: Redacted.Redacted<string> | undefined;
   TokenTime?: string | undefined;
   PrivacyBrowser?: string | undefined;
 }

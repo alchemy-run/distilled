@@ -33,7 +33,7 @@ export interface GetEncryptionKeyRequest {
   encryption_key_id: string;
 }
 export interface EncryptionKey {
-  encryption_key?: string | Redacted.Redacted<string> | undefined;
+  encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export type GetEncryptionKeyError = ScalewayOpError;
 export const getEncryptionKey: API.OperationMethod<

@@ -282,13 +282,13 @@ export type CompositeMediaReferenceTypeEnum =
 /** # gdata.* are outside protos with mising documentation */
 export interface Blobstore2Info {
   /** # gdata.* are outside protos with mising documentation */
-  readToken?: string | Redacted.Redacted<string> | undefined;
+  readToken?: Redacted.Redacted<string> | undefined;
   /** # gdata.* are outside protos with mising documentation */
   blobId?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
   downloadReadHandle?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  downloadExternalReadToken?: string | Redacted.Redacted<string> | undefined;
+  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
   /** # gdata.* are outside protos with mising documentation */
   uploadMetadataContainer?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */

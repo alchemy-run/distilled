@@ -831,11 +831,11 @@ export interface CreateTemporaryCredentialsRequest {
 }
 export interface CreateTemporaryCredentialsResponse {
   /** ID for new access key. */
-  accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
+  accessKeyId?: Redacted.Redacted<string> | null | undefined;
   /** Secret access key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | null | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | null | undefined;
   /** Security token. */
-  sessionToken?: string | Redacted.Redacted<string> | null | undefined;
+  sessionToken?: Redacted.Redacted<string> | null | undefined;
 }
 export type DeleteBucketRequestJurisdiction = "default" | "eu" | "us" | "fedramp" | "fedramp-high";
 export interface DeleteBucketRequest {
@@ -1087,7 +1087,7 @@ export type EnableBucketSippyResponseDestinationProvider = "r2";
 /** Details about the configured destination bucket. */
 export interface EnableBucketSippyResponseDestination {
   /** ID of the Cloudflare API token used when writing objects to this bucket. */
-  accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
+  accessKeyId?: Redacted.Redacted<string> | null | undefined;
   account?: string | null | undefined;
   /** Name of the bucket on the provider. */
   bucket?: string | null | undefined;
@@ -1437,7 +1437,7 @@ export type GetBucketSippyResponseDestinationProvider = "r2";
 /** Details about the configured destination bucket. */
 export interface GetBucketSippyResponseDestination {
   /** ID of the Cloudflare API token used when writing objects to this bucket. */
-  accessKeyId?: string | Redacted.Redacted<string> | null | undefined;
+  accessKeyId?: Redacted.Redacted<string> | null | undefined;
   account?: string | null | undefined;
   /** Name of the bucket on the provider. */
   bucket?: string | null | undefined;

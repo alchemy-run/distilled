@@ -487,7 +487,7 @@ export interface FormattedApiInstance {
   type: FormattedApiInstanceType;
   stackType: string;
   k6OrgId: number | null;
-  machineLearningLogsToken: string | Redacted.Redacted<string>;
+  machineLearningLogsToken: Redacted.Redacted<string>;
   usageStatsId: string;
   regionStackStateServiceUrl: string;
   regionSyntheticMonitoringApiUrl: string;
@@ -814,7 +814,7 @@ export interface CreateTokenResponse {
   updatedAt?: string | undefined;
   orgId?: string | undefined;
   /** This token is auto generated and will be shown only once. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteAccessPolicyRequest {
   id: string;
@@ -1959,7 +1959,7 @@ export interface FormattedApiPluginJsonRoutesItemTokenAuthParams {
   /** OAuth client ID */
   client_id?: string | undefined;
   /** OAuth client secret. Usually populated by decrypting the secret from the SecureJson blob. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** OAuth resource */
   resource?: string | undefined;
   [key: string]: unknown;
@@ -1979,7 +1979,7 @@ export type FormattedApiPluginJsonRoutesItemJwtTokenAuthScopesList = Array<strin
 export interface FormattedApiPluginJsonRoutesItemJwtTokenAuthParams {
   token_uri?: string | undefined;
   client_email?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 /** For data source plugins. Token authentication section used with an JWT OAuth API. */
 export interface FormattedApiPluginJsonRoutesItemJwtTokenAuth {
@@ -2885,7 +2885,7 @@ export interface RenewMarketplaceLicenseRequest {
   token: string | Redacted.Redacted<string>;
 }
 export interface MarketplaceLicenseRenewalResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface SearchInstanceServiceAccountsRequest {
   /** id or slug of the instance */

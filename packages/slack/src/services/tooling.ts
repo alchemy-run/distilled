@@ -33,9 +33,9 @@ export interface RotateTokenResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The app configuration token used to access App Manifest APIs */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Refresh token for this credential */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** ID of the team associated with the access token. */
   team_id: string;
   /** The ID of the user associated with the token. */

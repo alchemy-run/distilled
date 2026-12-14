@@ -463,7 +463,7 @@ export interface Service {
   /** Service creation timestamp. ISO-8601. */
   createdAt?: string | undefined;
   /** Optional customer provided disk encryption key */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Optional role to use for disk encryption */
   encryptionAssumedRoleIdentifier?: string | undefined;
   /** IAM role used for accessing objects in s3 */
@@ -511,7 +511,7 @@ export interface Service {
 export interface ServicePostResponse {
   service: Service;
   /** Password for the newly created service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateServicePrivateEndpointRequest {
   /** ID of the requested organization. */
@@ -797,7 +797,7 @@ export interface UpdateServicePasswordRequest {
 }
 export interface ServicePasswordPatchResponse {
   /** New service password. Provided only if there was no 'newPasswordHash' in the request */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Target autoscaling mode. Omit to keep the service on its current mode. "vertical" runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Switching to horizontal requires the feature to be enabled for the organization. */
 export type UpdateServiceReplicaScalingRequestAutoscalingMode = "vertical" | "horizontal";
@@ -942,7 +942,7 @@ export interface ServiceScalingPatchResponse {
   /** Service creation timestamp. ISO-8601. */
   createdAt?: string | undefined;
   /** Optional customer provided disk encryption key */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Optional role to use for disk encryption */
   encryptionAssumedRoleIdentifier?: string | undefined;
   /** IAM role used for accessing objects in s3 */

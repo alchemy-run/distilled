@@ -420,9 +420,9 @@ export interface CreateDatabaseClickhouseResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseDragonflyRequestTagsList = Array<string>;
@@ -474,9 +474,9 @@ export interface CreateDatabaseDragonflyResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 export type DatabaseImportRequestCase0Source = "upload";
 export interface DatabaseImportRequestCase0 {
@@ -583,9 +583,9 @@ export interface CreateDatabaseKeydbResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseMariadbRequestTagsList = Array<string>;
@@ -645,9 +645,9 @@ export interface CreateDatabaseMariadbResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseMongodbRequestTagsList = Array<string>;
@@ -701,9 +701,9 @@ export interface CreateDatabaseMongodbResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseMysqlRequestTagsList = Array<string>;
@@ -763,9 +763,9 @@ export interface CreateDatabaseMysqlResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabasePostgresqlRequestTagsList = Array<string>;
@@ -827,9 +827,9 @@ export interface CreateDatabasePostgresqlResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseRedisRequestTagsList = Array<string>;
@@ -883,9 +883,9 @@ export interface CreateDatabaseRedisResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseSqliteRequestTagsList = Array<string>;
@@ -931,9 +931,9 @@ export interface CreateDatabaseSqliteResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateDigitaloceanServerRequest {}
 export interface CreateDigitaloceanServerResponse {}
@@ -3773,7 +3773,7 @@ export interface Application {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?: ApplicationHttpBasicAuthHashAlgorithm | undefined;
   /** Bcrypt cost for the HTTP Basic Authentication password. */
@@ -4060,7 +4060,7 @@ export interface ServerSetting {
   is_swarm_worker?: boolean | undefined;
   is_terminal_enabled?: boolean | undefined;
   is_usable?: boolean | undefined;
-  logdrain_axiom_api_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_axiom_api_key?: Redacted.Redacted<string> | undefined;
   logdrain_axiom_dataset_name?: string | undefined;
   /** Base domain of the Axiom edge deployment, for example us-east-1.aws.edge.axiom.co or eu-central-1.aws.edge.axiom.co. */
   logdrain_axiom_domain?: string | undefined;
@@ -4070,10 +4070,10 @@ export interface ServerSetting {
   logdrain_custom_config?: string | undefined;
   logdrain_custom_config_parser?: string | undefined;
   logdrain_newrelic_base_uri?: string | undefined;
-  logdrain_newrelic_license_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_newrelic_license_key?: Redacted.Redacted<string> | undefined;
   sentinel_metrics_history_days?: number | undefined;
   sentinel_metrics_refresh_rate_seconds?: number | undefined;
-  sentinel_token?: string | Redacted.Redacted<string> | undefined;
+  sentinel_token?: Redacted.Redacted<string> | undefined;
   docker_cleanup_frequency?: string | undefined;
   docker_cleanup_threshold?: number | undefined;
   server_id?: number | undefined;
@@ -4179,9 +4179,9 @@ export interface Database {
   /** PostgreSQL, MongoDB and MySQL only. */
   ssl_mode?: string | null | undefined;
   /** Connection URL inside the Docker network. Contains the password. Not returned for SQLite. */
-  internal_db_url?: string | Redacted.Redacted<string> | null | undefined;
+  internal_db_url?: Redacted.Redacted<string> | null | undefined;
   /** Public connection URL, when the database is public. Contains the password. Not returned for SQLite. */
-  external_db_url?: string | Redacted.Redacted<string> | null | undefined;
+  external_db_url?: Redacted.Redacted<string> | null | undefined;
   /** PostgreSQL only. */
   init_scripts?: DatabaseInitScriptsList | null | undefined;
   custom_docker_run_options?: string | null | undefined;
@@ -4212,32 +4212,32 @@ export interface Database {
   /** Only returned by GET /databases. The scheduled backups of the database, as returned by GET /databases/{uuid}/backups. */
   backup_configs?: DatabaseBackupConfigsList | undefined;
   postgres_user?: string | undefined;
-  postgres_password?: string | Redacted.Redacted<string> | undefined;
+  postgres_password?: Redacted.Redacted<string> | undefined;
   postgres_db?: string | undefined;
   postgres_initdb_args?: string | null | undefined;
   postgres_host_auth_method?: string | null | undefined;
   postgres_conf?: string | null | undefined;
-  redis_password?: string | Redacted.Redacted<string> | undefined;
+  redis_password?: Redacted.Redacted<string> | undefined;
   redis_conf?: string | null | undefined;
   mongo_initdb_root_username?: string | undefined;
-  mongo_initdb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mongo_initdb_root_password?: Redacted.Redacted<string> | undefined;
   mongo_initdb_database?: string | undefined;
   mongo_conf?: string | null | undefined;
   mysql_user?: string | undefined;
-  mysql_password?: string | Redacted.Redacted<string> | undefined;
-  mysql_root_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_password?: Redacted.Redacted<string> | undefined;
+  mysql_root_password?: Redacted.Redacted<string> | undefined;
   mysql_database?: string | undefined;
   mysql_conf?: string | null | undefined;
   mariadb_user?: string | undefined;
-  mariadb_password?: string | Redacted.Redacted<string> | undefined;
-  mariadb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_password?: Redacted.Redacted<string> | undefined;
+  mariadb_root_password?: Redacted.Redacted<string> | undefined;
   mariadb_database?: string | undefined;
   mariadb_conf?: string | null | undefined;
-  keydb_password?: string | Redacted.Redacted<string> | undefined;
+  keydb_password?: Redacted.Redacted<string> | undefined;
   keydb_conf?: string | null | undefined;
-  dragonfly_password?: string | Redacted.Redacted<string> | undefined;
+  dragonfly_password?: Redacted.Redacted<string> | undefined;
   clickhouse_admin_user?: string | undefined;
-  clickhouse_admin_password?: string | Redacted.Redacted<string> | undefined;
+  clickhouse_admin_password?: Redacted.Redacted<string> | undefined;
   clickhouse_db?: string | undefined;
   /** Comma-separated SQLite database file names. */
   sqlite_databases?: string | undefined;
@@ -4589,7 +4589,7 @@ export interface PrivateKey {
   uuid?: string | undefined;
   name?: string | undefined;
   description?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The public key of the private key. */
   public_key?: string | undefined;
   /** The fingerprint of the private key. */
@@ -4751,13 +4751,13 @@ export interface GetServerLogDrainsRequest {
 export interface GetServerLogDrainsResponse {
   is_logdrain_newrelic_enabled?: boolean | undefined;
   /** Only present with read:sensitive. */
-  logdrain_newrelic_license_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_newrelic_license_key?: Redacted.Redacted<string> | undefined;
   logdrain_newrelic_base_uri?: string | null | undefined;
   is_logdrain_axiom_enabled?: boolean | undefined;
   logdrain_axiom_dataset_name?: string | null | undefined;
   logdrain_axiom_domain?: string | null | undefined;
   /** Only present with read:sensitive. */
-  logdrain_axiom_api_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_axiom_api_key?: Redacted.Redacted<string> | undefined;
   is_logdrain_custom_enabled?: boolean | undefined;
   /** Only present with read:sensitive. */
   logdrain_custom_config?: string | undefined;
@@ -4797,7 +4797,7 @@ export interface GetServerSentinelResponse {
   is_metrics_enabled?: boolean | undefined;
   is_sentinel_debug_enabled?: boolean | undefined;
   /** Only present with read:sensitive. */
-  sentinel_token?: string | Redacted.Redacted<string> | undefined;
+  sentinel_token?: Redacted.Redacted<string> | undefined;
   sentinel_metrics_refresh_rate_seconds?: number | undefined;
   sentinel_metrics_history_days?: number | undefined;
   sentinel_push_interval_seconds?: number | undefined;
@@ -4813,7 +4813,7 @@ export interface GetServerSentinelResponse {
   /** How Sentinel stores client IPs for the Top IPs breakdown. */
   traffic_ip_mode?: GetServerSentinelResponseTrafficIpMode | undefined;
   /** Only present with read:sensitive. */
-  geoip_maxmind_license_key?: string | Redacted.Redacted<string> | undefined;
+  geoip_maxmind_license_key?: Redacted.Redacted<string> | undefined;
 }
 export interface GetServerTransferStatusRequest {
   uuid: string;
@@ -5200,8 +5200,8 @@ export interface EnvironmentVariable {
   /** If true, the saved value is hidden in the UI and API responses. A lock is permanent: false does not unlock a locked variable, but a new value can still replace the locked one. MCP never returns environment variable values. */
   is_shown_once?: boolean | undefined;
   key?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
-  real_value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
+  real_value?: Redacted.Redacted<string> | undefined;
   comment?: string | null | undefined;
   version?: string | undefined;
   created_at?: string | undefined;

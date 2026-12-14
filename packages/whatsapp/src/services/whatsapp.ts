@@ -1765,7 +1765,7 @@ export interface SipServerInfo {
   /** SIP server port (optional) */
   port?: number | undefined;
   /** SIP password (only included when include_sip_credentials=true) */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** SIP server configuration */
 export type SipSettingsResponseServersList = Array<SipServerInfo>;
@@ -1823,7 +1823,7 @@ export interface PayloadEncryptionSettingsResponse {
   /** Client encryption key fingerprint (when encryption is enabled) */
   client_encryption_key_fingerprint?: string | undefined;
   /** Cloud encryption key (when encryption is enabled) */
-  cloud_encryption_key?: string | Redacted.Redacted<string> | undefined;
+  cloud_encryption_key?: Redacted.Redacted<string> | undefined;
 }
 /** Data storage configuration status */
 export type StorageConfigurationSettingsResponseStatus = "default" | "in_country_storage_enabled";
@@ -1971,7 +1971,7 @@ export interface GetSolutionAccessTokenRequest {
 /** Granular BISU access token response for Multi-Partner Solution partners */
 export interface WhatsAppBusinessSolutionAccessToken {
   /** Granular BISU access token for accessing customer business resources */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Unix timestamp indicating when the access token expires */
   expires_at: number;
 }

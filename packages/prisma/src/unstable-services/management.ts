@@ -280,7 +280,7 @@ export interface CreateAuthGithubActionsTokenResponseData {
   id: string;
   type: string;
   /** The minted integration token. Returned once -- copy it immediately. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** ISO 8601 instant after which the token is invalid. */
   expiresAt: string;
   /** Prefixed workspace ID the token is scoped to. */
@@ -295,7 +295,7 @@ export interface CreateAuthSandboxTokenResponseData {
   id: string;
   type: string;
   /** The minted integration token. It is returned once and cannot be read again. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** ISO 8601 instant after which the token is invalid. */
   expiresAt: string;
   /** Prefixed workspace ID the token is scoped to. */

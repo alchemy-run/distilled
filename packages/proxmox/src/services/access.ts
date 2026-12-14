@@ -389,10 +389,10 @@ export interface PostAccessOpenidLoginRequest {
 }
 export type PostAccessOpenidLoginResultCap = { [key: string]: unknown | undefined };
 export interface PostAccessOpenidLoginResult {
-  CSRFPreventionToken: string | Redacted.Redacted<string>;
+  CSRFPreventionToken: Redacted.Redacted<string>;
   cap: PostAccessOpenidLoginResultCap;
   clustername?: string | undefined;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   username: string;
 }
 export type PostAccessOpenidLoginResponse = PostAccessOpenidLoginResult;
@@ -429,9 +429,9 @@ export interface PostAccessTicketRequest {
   username: string;
 }
 export interface PostAccessTicketResult {
-  CSRFPreventionToken?: string | Redacted.Redacted<string> | undefined;
+  CSRFPreventionToken?: Redacted.Redacted<string> | undefined;
   clustername?: string | undefined;
-  ticket?: string | Redacted.Redacted<string> | undefined;
+  ticket?: Redacted.Redacted<string> | undefined;
   username: string;
 }
 export type PostAccessTicketResponse = PostAccessTicketResult;

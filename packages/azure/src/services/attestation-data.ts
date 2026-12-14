@@ -40,7 +40,7 @@ export interface AddPolicyCertificateRequest {
 /** The response to an attestation policy management API */
 export interface PolicyCertificatesModifyResponse {
   /** An RFC7519 JSON Web Token structure whose body is a PolicyCertificatesModificationResult object. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface AttestationAttestAzureGuestRequest {
   endpoint: string;
@@ -50,7 +50,7 @@ export interface AttestationAttestAzureGuestRequest {
 /** The sealed result of an attestation operation */
 export interface SealedAttestationResponse {
   /** A sealed RFC 7519 JSON Web Token, the body of which is an AttestationResult object. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Specifies the type of the data encoded contained within the "data" field of a "RuntimeData" or "InitTimeData" object */
 export type DataType = "Binary" | "JSON";
@@ -84,7 +84,7 @@ export interface AttestationAttestOpenEnclaveRequest {
 /** The result of an attestation operation */
 export interface AttestationResponse {
   /** An RFC 7519 JSON Web Token, the body of which is an AttestationResult object. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface AttestationAttestSevSnpVmRequest {
   endpoint: string;
@@ -174,7 +174,7 @@ export interface GetPolicyRequest {
 /** The response to an attestation policy operation */
 export interface PolicyResponse {
   /** An RFC7519 JSON Web Token structure whose body is an PolicyResult object. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetPolicyCertificateRequest {
   endpoint: string;
@@ -182,7 +182,7 @@ export interface GetPolicyCertificateRequest {
 /** The response to an attestation policy management API */
 export interface PolicyCertificatesResponse {
   /** An RFC7519 JSON Web Token structure containing a PolicyCertificatesResults object which contains the certificates used to validate policy changes */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetSigningCertificateRequest {
   endpoint: string;

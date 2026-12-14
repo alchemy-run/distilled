@@ -3348,7 +3348,7 @@ export interface ComponentsSchemaProductFeed {
   /** The username needed to access the URL. */
   username?: string | null | undefined;
   /** The password needed to access the URL. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The feed's update mode. */
   mode?: ComponentsSchemaProductFeedMode | undefined;
   /** When to update the feed. */

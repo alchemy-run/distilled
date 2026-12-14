@@ -247,7 +247,7 @@ export type PatchOrganizationMembersOutputStatus = "success";
 export interface PatchOrganizationMembersOutputAddedUsersItem {
   id: string;
   email?: string | null | undefined;
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   token_name?: string | null | undefined;
 }
 /** The users who were added by this request. api_key and token_name are only present for the inline service-account create-and-mint compatibility path. */

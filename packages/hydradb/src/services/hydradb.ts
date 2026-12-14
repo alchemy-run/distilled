@@ -135,7 +135,7 @@ export interface WebhooksWebhookRegisterResponse {
   /** Whether a webhook is registered for your organization. */
   registered?: boolean | undefined;
   /** Secret that signs deliveries: `X-HydraDB-Signature: sha256=<hex>` is the HMAC-SHA256 of the raw request body keyed by it. */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** Whether a signing secret has been configured for payload verification. */
   signing_secret_configured?: boolean | undefined;
   /** Registered endpoint URL that receives webhook event deliveries. */
@@ -1382,7 +1382,7 @@ export interface FetchV2SourceFetchResponse {
   /** Human-readable result message. */
   message?: string | undefined;
   /** Time-limited URL that downloads the stored content, valid for `expiry_seconds`. `null` in `content` mode. */
-  presigned_url?: string | Redacted.Redacted<string> | null | undefined;
+  presigned_url?: Redacted.Redacted<string> | null | undefined;
   /** Size of the stored content in bytes. */
   size_bytes?: number | null | undefined;
   /** Deprecated: check the HTTP status instead. Always equals the envelope's top-level `success`. */
@@ -2585,7 +2585,7 @@ export interface WebhooksSigningSecretResponse {
   /** Human-readable result message. */
   message?: string | undefined;
   /** Signing secret. Store it securely to verify webhook deliveries. */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 /** The `context_id`s that actually contain the answer, as returned by /query. At most 100. */
 export type FeedbackGroundTruthSourceIdsList = Array<string>;

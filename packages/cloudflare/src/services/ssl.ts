@@ -1042,7 +1042,7 @@ export interface CreateOriginTlsClientAuthZoneCertificateResponse {
   /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled?: boolean | null | undefined;
   /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
   expiresOn2?: string | null | undefined;
   uploadedOn2?: string | null | undefined;
 }
@@ -1215,7 +1215,7 @@ export interface DeleteOriginTlsClientAuthZoneCertificateResponse {
   /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled?: boolean | null | undefined;
   /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface EditAutoOriginTlsKexRequest {
   zoneId: string;
@@ -1860,7 +1860,7 @@ export interface GetOriginTlsClientAuthZoneCertificateResponse {
   /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled?: boolean | null | undefined;
   /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
   expiresOn2?: string | null | undefined;
   uploadedOn2?: string | null | undefined;
 }
@@ -2349,7 +2349,7 @@ export interface ZoneAuthenticatedOriginPull {
   /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled?: boolean | null | undefined;
   /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
 }
 export type ListOriginTlsClientAuthZoneCertificatesResponseResult =
   Array<ZoneAuthenticatedOriginPull>;
@@ -2475,7 +2475,7 @@ export interface HostnameAuthenticatedOriginPull {
   /** Certificate identifier tag. */
   id?: string | null | undefined;
   /** The hostname certificate's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpdateOriginTlsClientAuthHostnameResponseResult =
   Array<HostnameAuthenticatedOriginPull>;

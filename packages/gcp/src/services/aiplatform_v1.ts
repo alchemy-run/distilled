@@ -15807,7 +15807,7 @@ export interface GoogleCloudAiplatformV1GenerateFetchAccessTokenResponse {
   /** Token expiration time. This is always set */
   expireTime?: string | undefined;
   /** The OAuth 2.0 access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 /** Request message for EvaluationService.GenerateInstanceRubrics. */
 export interface GoogleCloudAiplatformV1GenerateInstanceRubricsRequest {

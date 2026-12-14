@@ -116,8 +116,8 @@ export interface CreateMeAccessRestrictionTotpRequest {}
 /** Describe TOTP secret keys */
 export interface NichandleAccessRestrictionTOTPSecret {
   id?: number | undefined;
-  qrcodeHelper?: string | Redacted.Redacted<string> | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  qrcodeHelper?: Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMeAccessRestrictionU2fRequest {}
 /** U2F Register Request */
@@ -616,7 +616,7 @@ export interface BillingOrder {
   expirationDate?: string | null | undefined;
   metadatas?: BillingOrderMetadatasList | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -1410,7 +1410,7 @@ export interface AuthPersonalAccessTokenResponse {
   /** Name of this token */
   name?: string | undefined;
   /** Personal access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Ip registries */
 export type NichandleIpRegistryEnum = "ARIN" | "RIPE";
@@ -1482,7 +1482,7 @@ export interface Oauth2ClientSecret {
   /** client's client_id */
   clientId?: string | undefined;
   /** client's client_secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMeOrderBalanceRequest {
   orderId: number;
@@ -2436,7 +2436,7 @@ export interface BillingBill {
   eInvoicingId?: string | null | undefined;
   eInvoicingStatus?: BillingEInvoicingStatusEnum | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -2821,7 +2821,7 @@ export interface BillingCorrectiveInvoice {
   eInvoicingId?: string | null | undefined;
   eInvoicingStatus?: BillingEInvoicingStatusEnum | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -3006,7 +3006,7 @@ export interface BillingDeposit {
   date?: string | undefined;
   depositId?: string | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   paymentInfo?: DebtAssociatedObjectPaymentInfo | null | undefined;
   pdfUrl?: string | undefined;
   url?: string | undefined;
@@ -3069,7 +3069,7 @@ export interface BillingDownPaymentInvoice {
   eInvoicingId?: string | null | undefined;
   eInvoicingStatus?: BillingEInvoicingStatusEnum | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -3184,7 +3184,7 @@ export interface AuthUser {
   /** User's login suffix */
   login?: string | undefined;
   /** User's password last update date */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Current user's status */
   status?: AuthUserStatusEnum | undefined;
   /** Type of user */
@@ -3215,7 +3215,7 @@ export interface GetMeInsightRequest {}
 /** Insight access token */
 export interface MeInsightAccess {
   /** Access token */
-  access?: string | Redacted.Redacted<string> | undefined;
+  access?: Redacted.Redacted<string> | undefined;
   /** Token creation date */
   createdAt?: string | undefined;
   /** Token expiration date */
@@ -3854,7 +3854,7 @@ export interface BillingRefund {
   date?: string | undefined;
   orderId?: number | undefined;
   originalBillId?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -3887,7 +3887,7 @@ export interface GetMeReverseBillRequest {
 export interface BillingReverseBill {
   date?: string | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -4284,7 +4284,7 @@ export interface BillingWithdrawal {
   country?: string | undefined;
   date?: string | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   url?: string | undefined;
   withdrawalId?: string | undefined;
@@ -5058,7 +5058,7 @@ export interface AuditLogUserDetails {
   /** Group of the user */
   group?: string | undefined;
   /** Email of the user */
-  passwordRecoveryEmail?: string | Redacted.Redacted<string> | null | undefined;
+  passwordRecoveryEmail?: Redacted.Redacted<string> | null | undefined;
   /** Type of user created */
   userType?: AuthUserTypeEnum | null | undefined;
 }

@@ -2055,7 +2055,7 @@ export type AccessKeyAuthTypeConnectionPropertiesReadSharedUserListList = Array<
 export type AccessKeyAuthTypeConnectionPropertiesReadAuthType = "AccessKey";
 /** Access key identifier returned without the secret access key. */
 export interface ConnectionAccessKeyRead {
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
 }
 /** Access key connection properties returned by ordinary resource operations. */
 export interface AccessKeyAuthTypeConnectionPropertiesRead {
@@ -4644,9 +4644,9 @@ export interface ListAccountKeysRequest {
 /** The access keys for the cognitive services account. */
 export interface ApiKeys {
   /** Gets the value of key 1. */
-  key1?: string | Redacted.Redacted<string> | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Gets the value of key 2. */
-  key2?: string | Redacted.Redacted<string> | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListAccountModelsRequest {
   /** The ID of the target subscription. */

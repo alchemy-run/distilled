@@ -916,7 +916,7 @@ export interface FunctionGetFlashAuthTokenRequest {
   functionId?: string | undefined;
 }
 export interface FunctionGetFlashAuthTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface FunctionGetMetricsRequest {
   functionId?: string | undefined;

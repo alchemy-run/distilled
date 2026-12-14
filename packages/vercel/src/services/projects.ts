@@ -1314,7 +1314,7 @@ export interface CreateProjectResponseEnvItem {
   type: CreateProjectResponseEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: CreateProjectResponseEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -4398,7 +4398,7 @@ export interface CreateProjectEnvResponseCreatedCase0 {
   type: CreateProjectEnvResponseCreatedCase0Type;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: CreateProjectEnvResponseCreatedCase0Visibility | undefined;
   vsmValue?: string | undefined;
@@ -4567,7 +4567,7 @@ export interface CreateProjectEnvResponseCreatedCase1Item {
   type: CreateProjectEnvResponseCreatedCase1ItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: CreateProjectEnvResponseCreatedCase1ItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -4654,7 +4654,7 @@ export interface CreateTraceSessionRequest {
   hostname: string;
 }
 export interface CreateTraceSessionResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteProjectRequest {
   /** The unique project identifier or the project name */
@@ -5391,7 +5391,7 @@ export interface DeleteProjectAvatarResponseEnvItem {
   type: DeleteProjectAvatarResponseEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: DeleteProjectAvatarResponseEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -8551,7 +8551,7 @@ export interface EditProjectEnvResponse {
   type: EditProjectEnvResponseType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: EditProjectEnvResponseVisibility | undefined;
 }
@@ -8733,7 +8733,7 @@ export interface FilterProjectEnvsResponseBodyCase0Item {
   type: FilterProjectEnvsResponseBodyCase0ItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: FilterProjectEnvsResponseBodyCase0ItemVisibility | undefined;
 }
@@ -8904,7 +8904,7 @@ export interface FilterProjectEnvsResponseBodyCase1EnvsItem {
   type: FilterProjectEnvsResponseBodyCase1EnvsItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: FilterProjectEnvsResponseBodyCase1EnvsItemVisibility | undefined;
 }
@@ -9089,7 +9089,7 @@ export interface FilterProjectEnvsResponseBodyCase2EnvsItem {
   type: FilterProjectEnvsResponseBodyCase2EnvsItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: FilterProjectEnvsResponseBodyCase2EnvsItemVisibility | undefined;
 }
@@ -9786,7 +9786,7 @@ export interface GetProjectResponseEnvItem {
   type: GetProjectResponseEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: GetProjectResponseEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -13033,7 +13033,7 @@ export interface GetProjectEnvResponseBodyCase1 {
   type: GetProjectEnvResponseBodyCase1Type;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: GetProjectEnvResponseBodyCase1Visibility | undefined;
 }
@@ -13187,7 +13187,7 @@ export interface GetProjectEnvResponseBodyCase2 {
   type: GetProjectEnvResponseBodyCase2Type;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: GetProjectEnvResponseBodyCase2Visibility | undefined;
 }
@@ -13623,7 +13623,7 @@ export interface GetProjectsResponseBodyCase0ItemEnvItem {
   type: GetProjectsResponseBodyCase0ItemEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: GetProjectsResponseBodyCase0ItemEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -15363,7 +15363,7 @@ export interface GetProjectsResponseBodyCase1ProjectsItemEnvItem {
   type: GetProjectsResponseBodyCase1ProjectsItemEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: GetProjectsResponseBodyCase1ProjectsItemEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -17566,7 +17566,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItemEnvItem {
   type: GetProjectsResponseBodyCase2ProjectsItemEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: GetProjectsResponseBodyCase2ProjectsItemEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -21068,7 +21068,7 @@ export interface GetProjectTokenRequest {
   source?: string | undefined;
 }
 export interface GetProjectTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetProjectTraceRequest {
   /** The project ID */
@@ -21422,7 +21422,7 @@ export interface RemoveProjectEnvResponseBodyCase0Item {
   type: RemoveProjectEnvResponseBodyCase0ItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: RemoveProjectEnvResponseBodyCase0ItemVisibility | undefined;
 }
@@ -21587,7 +21587,7 @@ export interface RemoveProjectEnvResponseBodyCase1 {
   type: RemoveProjectEnvResponseBodyCase1Type;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: RemoveProjectEnvResponseBodyCase1Visibility | undefined;
 }
@@ -21749,7 +21749,7 @@ export interface RemoveProjectEnvResponseBodyCase2 {
   type: RemoveProjectEnvResponseBodyCase2Type;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: RemoveProjectEnvResponseBodyCase2Visibility | undefined;
 }
@@ -22531,7 +22531,7 @@ export interface UpdateMicrofrontendsResponseEnvItem {
   type: UpdateMicrofrontendsResponseEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: UpdateMicrofrontendsResponseEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -26846,7 +26846,7 @@ export interface UpdateProjectResponseEnvItem {
   type: UpdateProjectResponseEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: UpdateProjectResponseEnvItemVisibility | undefined;
   vsmValue?: string | undefined;
@@ -30540,7 +30540,7 @@ export interface UploadProjectAvatarResponseEnvItem {
   type: UploadProjectAvatarResponseEnvItemType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: UploadProjectAvatarResponseEnvItemVisibility | undefined;
   vsmValue?: string | undefined;

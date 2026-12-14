@@ -9246,7 +9246,7 @@ export interface GetSubscriptionCenterTokenRequest {
 }
 export interface GetSubscriptionCenterTokenResponse {
   /** A signed token representing the person's subscription center session. The token expires after 24 hours. If you want to use a custom link tracking domain, you can point your customers to `https://<your-tracking-domain>/u/i/<your-token>/<language-code (optional)>`. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A full URL to the person's standalone subscription center page. You can use this URL directly as a link. */
   url?: string | undefined;
 }
