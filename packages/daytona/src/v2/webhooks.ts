@@ -35,13 +35,13 @@
  */
 
 import * as Category from "@distilled.cloud/core/category";
-import { reveal } from "@distilled.cloud/core/redacted";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
 import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 //#region Errors
@@ -627,7 +627,7 @@ export const verifySignature = ({
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
 }: VerifySignatureOptions): Effect.Effect<void, DaytonaWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
-    const key = StandardWebhooks.secretKey(reveal(secret));
+    const key = StandardWebhooks.secretKey(Redacted.value(secret));
     if (key === undefined) {
       return yield* signatureError("Daytona webhook secret is not a whsec_ base64 secret");
     }

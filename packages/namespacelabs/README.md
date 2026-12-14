@@ -131,5 +131,4 @@ lists, ...) expose `.pages(input)` and `.items(input)` streams that follow
 `paginationCursor` until the last page.
 
 Tokens, vault values, issued private keys and the third-party API keys a
-devbox template carries are `Redacted` in responses and accepted as
-`string | Redacted<string>` in requests.
+devbox template carries are `Redacted`, in requests and in responses.

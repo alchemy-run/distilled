@@ -195,7 +195,7 @@ export const build = (
         new SdkError({ message: "operation input is missing the Http() trait" }),
       );
     }
-    // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
+    // Sensitive members are `Redacted<string>`; the wire wants the string.
     const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
 
     const query = new URLSearchParams();

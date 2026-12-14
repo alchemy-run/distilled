@@ -67,15 +67,11 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings (API key tokens, access tokens, passwords, signed
-  // URLs): Redacted on the way out, `string | Redacted` accepted on the way
-  // in (the REST protocol unwraps).
+  // URLs) are `Redacted` both ways (the generator types them; the REST
+  // protocol unwraps them for the wire).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits && m.target === "smithy.api#String"
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // A code's error class (scripts/convert.ts) holds the error envelope's
   // members. Core always fills `message`; the envelope's other members and a

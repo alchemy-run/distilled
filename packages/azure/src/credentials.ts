@@ -34,7 +34,6 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -628,10 +627,7 @@ export interface ClientAssertionOptions {
    * each time; the token cache bounds how often. Its failure fails the
    * request with `TokenRequestFailed`.
    */
-  readonly assertion: Effect.Effect<
-    string | Redacted.Redacted<string>,
-    { readonly message: string }
-  >;
+  readonly assertion: Effect.Effect<Redacted.Redacted<string>, { readonly message: string }>;
   /**
    * Subscription for ARM operations that take `{subscriptionId}`.
    * @default none
@@ -680,7 +676,7 @@ const clientAssertionConfig = (
             }),
         ),
         Effect.flatMap((assertion) =>
-          requestClientAssertionToken(identity, reveal(assertion), scope),
+          requestClientAssertionToken(identity, Redacted.value(assertion), scope),
         ),
       ),
     {

@@ -35,7 +35,8 @@ export type { WebhookEvent, WebhookEventData } from "./services/sandbox.ts";
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
 export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+/** The webhook's signing secret: wrap a plain one with `Redacted.make`. */
+export type WebhookSecret = Redacted.Redacted<string>;
 
 /** The three signature headers, already read off the request. */
 export interface WebhookHeaders {
@@ -100,7 +101,7 @@ const readHeaders = (source: WebhookHeaderSource): WebhookHeaders => {
 };
 
 const secretKeyBytes = (secret: WebhookSecret): Uint8Array<ArrayBuffer> | undefined => {
-  const value = Redacted.isRedacted(secret) ? Redacted.value(secret) : secret;
+  const value = Redacted.value(secret);
   const key = fromBase64(value.startsWith("whsec_") ? value.slice("whsec_".length) : value);
   return key === undefined || key.byteLength === 0 ? undefined : key;
 };

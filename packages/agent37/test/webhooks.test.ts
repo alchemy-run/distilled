@@ -4,7 +4,8 @@ import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { constructEvent, verifySignature, type WebhookEvent } from "../src/webhooks.ts";
 
-const SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw6Yv1mF4bYzk=";
+const SECRET_TEXT = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw6Yv1mF4bYzk=";
+const SECRET = Redacted.make(SECRET_TEXT);
 const ID = "6f1c0d0e-2a4b-4c1e-9d3a-8b7e5f0a1c2d";
 const TIMESTAMP = "1794940800";
 const PAYLOAD = JSON.stringify({
@@ -21,7 +22,7 @@ const PAYLOAD = JSON.stringify({
 });
 
 const sign = (id: string, timestamp: string, payload: string) =>
-  `v1,${createHmac("sha256", Buffer.from(SECRET.slice("whsec_".length), "base64"))
+  `v1,${createHmac("sha256", Buffer.from(SECRET_TEXT.slice("whsec_".length), "base64"))
     .update(`${id}.${timestamp}.${payload}`)
     .digest("base64")}`;
 
@@ -57,12 +58,12 @@ describe("verifySignature", () => {
     );
   });
 
-  test("accepts a Redacted secret and a byte payload", async () => {
+  test("accepts a byte payload", async () => {
     await Effect.runPromise(
       verifySignature({
         payload: new TextEncoder().encode(PAYLOAD),
         headers,
-        secret: Redacted.make(SECRET),
+        secret: SECRET,
         toleranceSeconds: 0,
       }),
     );
@@ -78,7 +79,7 @@ describe("verifySignature", () => {
       verifySignature({
         payload: PAYLOAD,
         headers,
-        secret: "whsec_" + Buffer.from("another-webhook-secret").toString("base64"),
+        secret: Redacted.make("whsec_" + Buffer.from("another-webhook-secret").toString("base64")),
         toleranceSeconds: 0,
       }),
     );

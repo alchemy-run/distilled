@@ -49,11 +49,11 @@ export const apiBaseUrlFor = (serverPrefix: string): string =>
 const trimSlash = (url: string): string => url.replace(/\/+$/, "");
 
 const resolve = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly serverPrefix?: string | undefined;
   readonly apiBaseUrl?: string | undefined;
 }): Effect.Effect<Config, ConfigError> => {
-  const apiKey = Redacted.isRedacted(config.apiKey) ? config.apiKey : Redacted.make(config.apiKey);
+  const apiKey = config.apiKey;
   if (config.apiBaseUrl !== undefined) {
     return Effect.succeed({ apiKey, apiBaseUrl: trimSlash(config.apiBaseUrl) });
   }
@@ -85,7 +85,7 @@ const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credenti
  * checked when the layer is built.
  */
 export const fromApiKey = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly serverPrefix?: string;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials, ConfigError> => layer(resolve(config));
@@ -144,16 +144,16 @@ export type TransactionalCredentialsError = Effect.Error<
 >;
 
 const resolveTransactional = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string | undefined;
 }): TransactionalConfig => ({
-  apiKey: Redacted.isRedacted(config.apiKey) ? config.apiKey : Redacted.make(config.apiKey),
+  apiKey: config.apiKey,
   apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_TRANSACTIONAL_API_BASE_URL),
 });
 
 /** Layer from a Transactional API key. */
 export const fromTransactionalApiKey = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<TransactionalCredentials> =>
   Layer.succeed(TransactionalCredentials, Effect.succeed(resolveTransactional(config)));

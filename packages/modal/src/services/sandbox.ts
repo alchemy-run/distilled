@@ -672,7 +672,7 @@ export interface SandboxCreateV2Request {
   outboundPolicyEphemeralSecrets?: StringMap2Map | undefined;
 }
 export interface CommandRouterAccess {
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   url: string;
 }
 export interface SandboxCreateV2Response {
@@ -725,7 +725,7 @@ export interface SandboxGetCommandRouterAccessRequest {
   taskId?: string | undefined;
 }
 export interface SandboxGetCommandRouterAccessResponse {
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   url: string;
   /** Worker's public IPv4 address. When set, clients should connect directly to this IP while still using the URL's hostname for TLS SNI and the HTTP/2 :authority header. */
   workerIpv4Address: string;
@@ -2128,7 +2128,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           url: S.String,
         }),
       ).annotate({ identifier: "CommandRouterAccess" });
@@ -2201,7 +2201,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           url: S.String,
           workerIpv4Address: S.String,
         }),
