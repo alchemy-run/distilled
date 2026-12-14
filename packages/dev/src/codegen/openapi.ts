@@ -1578,6 +1578,8 @@ interface Param {
   name: string;
   required: boolean;
   description?: string;
+  /** OpenAPI 3 `allowReserved`: the value is not percent-encoded past what a URI needs, so it may keep a `/`. */
+  allowReserved?: boolean;
   schema: any;
 }
 
@@ -1607,6 +1609,7 @@ const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
     name: p.name,
     required: p.required === true || p.in === "path",
     description: typeof p.description === "string" ? p.description : undefined,
+    ...(p.allowReserved === true ? { allowReserved: true } : {}),
     schema,
   };
 };
@@ -2178,6 +2181,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         const san = memberIdent(raw);
         if (san !== raw) uri = uri.split(`{${raw}}`).join(`{${san}}`);
         const p = params.find((x) => x.in === "path" && x.name === raw);
+        // `allowReserved: true` on a path parameter: its value may span
+        // segments and keeps its `/`, so it is a greedy label (`{key+}`).
+        if (p?.allowReserved === true) uri = uri.split(`{${san}}`).join(`{${san}+}`);
         addMember(san, {
           target: labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`),
           traits: {
