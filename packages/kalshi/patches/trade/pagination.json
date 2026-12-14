@@ -1,0 +1,334 @@
+{
+  "description": "Page Kalshi Trade API list operations, which the converter's detection does not recognise. A Kalshi list takes a `cursor` query parameter and answers with a `cursor` (`next_cursor` on `GET /incentive_programs`) beside the list; per the spec, an empty cursor means there are no more pages (for example `GET /markets/trades`: \"The response includes a 'cursor' field - pass this value in the 'cursor' parameter of your next request to get the next page. An empty cursor indicates no more pages are available.\"). The page size is `limit` (`page_size` on `GET /structured_targets`; `GET /fcm/fills` has none). Positions lists page by event (\"These results paginate by event ticker\") and return each event's market positions on the same page, so `market_positions` is the item list. Every operation whose request takes `cursor` and whose response returns a cursor is listed (30).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetBlockTradeProposals/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "block_trade_proposals",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetCreditHistory/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "credits",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetDeposits/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "deposits",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetEventFeeChanges/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "event_fee_changes",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetEvents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "events",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetFCMFills/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "fills"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetFCMOrders/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "orders",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetFCMPositions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "market_positions",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetFills/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "fills",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetFillsHistorical/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "fills",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetHistoricalMarkets/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "markets",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetHistoricalOrders/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "orders",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetHistoricalPositions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "market_positions",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetIncentivePrograms/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "incentive_programs",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetIntraExchangeInstanceTransfers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "transfers",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetMarkets/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "markets",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetMilestones/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "milestones",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetMultivariateEventCollections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "multivariate_contracts",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetMultivariateEvents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "events",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetOrders/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "orders",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetPositions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "market_positions",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetQuotes/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "quotes",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetRFQBatches/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "rfq_batches",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetRFQs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "rfqs",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetSettlements/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "settlements",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetStructuredTargets/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "structured_targets",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetSubaccountTransfers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "transfers",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetTrades/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "trades",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetTradesHistorical/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "trades",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.trade#GetWithdrawals/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "withdrawals",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}
