@@ -25,10 +25,22 @@ export const DEFAULT_TRAIT = "smithy.api#default";
 /**
  * A server-streaming operation (gRPC server streaming, or a REST body
  * framed as NDJSON or SSE), whose output is `{ items }` with one message
- * per item; generated as `API.makeStreaming`, whose call returns the stream
- * (see the proto converter).
+ * per item; generated as `API.makeStreaming`, whose call returns the stream.
+ * The proto converter sets it to `{}` (the gRPC transport frames the
+ * stream). The OpenAPI converter (`serverStreaming`) sets `{ mediaType }`,
+ * the media type the response is streamed as (`text/event-stream`): the SDK
+ * must name a framing for it.
  */
 export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
+
+/** The media type an OpenAPI server-streaming operation is streamed as, if its trait names one. */
+export const streamMediaTypeOf = (
+  traits: Record<string, unknown> | undefined,
+): string | undefined => {
+  const mediaType = (traits?.[SERVER_STREAMING_TRAIT] as { mediaType?: unknown } | undefined)
+    ?.mediaType;
+  return typeof mediaType === "string" ? mediaType : undefined;
+};
 
 /**
  * An operation that streams only when its input asks, e.g. a REST route

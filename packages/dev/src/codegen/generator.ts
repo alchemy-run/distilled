@@ -35,6 +35,7 @@ import {
   memberBases,
   smithyWireName,
   STREAM_WHEN_TRAIT,
+  streamMediaTypeOf,
   streamsOutput,
 } from "./members.ts";
 import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
@@ -1792,6 +1793,17 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             "set `streams: true` on the SdkSpec only if its protocol implements `stream`",
         );
       }
+      const extraConfig = decl.extraConfig?.(ctx) ?? [];
+      const streamMediaType =
+        kind === "stream" || kind === "streamable"
+          ? streamMediaTypeOf(ctx.op.def.traits)
+          : undefined;
+      if (streamMediaType !== undefined && !extraConfig.some((l) => /^framing\s*:/.test(l))) {
+        throw new Error(
+          `${ctx.op.id}: streams as ${streamMediaType} but the SdkSpec sets no \`framing\` for it: ` +
+            "return one from `operationDecl.extraConfig`, or `.stream()` would fail on every call",
+        );
+      }
       const streamLines: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
@@ -1848,7 +1860,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         (decl.serviceErrors ? `  serviceErrors: ${decl.serviceErrors},\n` : "") +
         `  protocol: ${protocol},\n` +
         (decl.retry ? `  retry: ${decl.retry},\n` : "") +
-        (decl.extraConfig?.(ctx) ?? []).map((l) => `  ${l},\n`).join("") +
+        extraConfig.map((l) => `  ${l},\n`).join("") +
         streamLines.map((l) => `  ${l},\n`).join("") +
         ctx.telemetry.map((l) => `  ${l},\n`).join("") +
         (ctx.retryPolicy !== undefined ? `  ${ctx.retryPolicy},\n` : "") +
