@@ -436,7 +436,7 @@ export interface Variant {
   image: unknown | null;
   /** Initial purchase price, in `currency`. */
   initial_price: number;
-  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`. */
+  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with `trial_eligibility: always` can apply the configured trial regardless of this history. Stated in `currency`. */
   initial_price_due: Money;
   /** Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account. */
   internal_notes: string | null;
@@ -604,7 +604,7 @@ export interface VariantListItem {
   image: unknown | null;
   /** Initial purchase price, in `currency`. */
   initial_price: number;
-  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`. */
+  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with `trial_eligibility: always` can apply the configured trial regardless of this history. Stated in `currency`. */
   initial_price_due: Money;
   /** Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account. */
   internal_notes: string | null;

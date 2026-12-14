@@ -490,6 +490,16 @@ export interface AccountPartner {
   /** When the user became a verified Whop Partner, as an ISO 8601 timestamp. Null if not verified. */
   whop_partner_verified_at: string | null;
 }
+export interface Money {
+  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
+  amount: string;
+  /** Three-letter ISO 4217 currency code, lowercase. */
+  currency: string;
+  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
+  decimals: number;
+  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
+  display_decimals: number;
+}
 export interface AccountDisputeAlertAutoRefundControl {
   /** Whether the account owner is prevented from changing this threshold. */
   locked: boolean;
@@ -591,6 +601,8 @@ export interface AccountWithdrawalScheduleControl {
   next_payout_date: string | null;
 }
 export interface AccountPaymentControls {
+  /** Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable. */
+  checkout_limit: Money | null;
   /** Automatic refund settings for pre-chargeback dispute alerts. */
   dispute_alert_auto_refund: AccountDisputeAlertAutoRefundControl;
   /** Fee charged for each dispute alert in USD. `null` when unavailable. */
@@ -625,16 +637,6 @@ export interface CheckoutSessionPaymentMethodConfiguration {
   enabled: CheckoutSessionPaymentMethodConfigurationEnabledList;
   /** Whether Whop's default set is the starting point. When `false`, only `enabled` is offered. */
   include_platform_defaults: boolean;
-}
-export interface Money {
-  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
-  amount: string;
-  /** Three-letter ISO 4217 currency code, lowercase. */
-  currency: string;
-  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
-  decimals: number;
-  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
-  display_decimals: number;
 }
 export type AccountPlatformCreditsList = Array<Money>;
 /** The recommendation; new values may be added, so handle unknown actions gracefully */
@@ -1122,8 +1124,6 @@ export interface Account {
   card_present_readiness: AccountCardPresentReadinessList | null;
   /** Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review. */
   cards: AccountCards | null;
-  /** The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase. */
-  checkout_limit_usd: number;
   /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. */
   collect_vat_id: boolean;
   /** Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable. */
@@ -6039,6 +6039,7 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          checkout_limit: S.NullOr(__S(704, __c22, 0)),
           dispute_alert_auto_refund: __S(797, __c24, 29),
           dispute_alert_fee_usd: S.NullOr(S.Number),
           dispute_insurance: S.NullOr(__S(736, __c23, 0)),
@@ -6283,7 +6284,6 @@ function __c26(j: number): any {
           capabilities: S.NullOr(__S(776, __c24, 8)),
           card_present_readiness: S.NullOr(__S(778, __c24, 10)),
           cards: S.NullOr(__S(779, __c24, 11)),
-          checkout_limit_usd: S.Number,
           collect_vat_id: S.Boolean,
           company_formation: __S(784, __c24, 16),
           country: S.NullOr(S.String),
