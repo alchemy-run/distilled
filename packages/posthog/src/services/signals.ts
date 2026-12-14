@@ -1155,6 +1155,8 @@ export type CreateSignalsConfigRequestAutostartBaseBranchesMap = {
 export type CreateSignalsConfigRequestIssueTrackingConfigMap = {
   [key: string]: string | undefined;
 };
+/** * `day` - Day * `week` - Week * `month` - Month */
+export type CalendarUnitEnum = "day" | "week" | "month";
 /** Extra GitHub repositories, as 'organization/repository', that self-driving implementation tasks can read and write within the connected GitHub App's permissions, for example an assets repository for PR screenshots. A task gets only the entries with the same owner as its selected repository. They are not cloned, and the PR still targets the selected repository. Each new entry must be reachable through one of the project's GitHub installations. Changes apply to tasks started afterwards. Empty by default. */
 export type CreateSignalsConfigRequestImplementationRepositoriesList = Array<string>;
 export interface CreateSignalsConfigRequest {
@@ -1193,6 +1195,10 @@ export interface CreateSignalsConfigRequest {
   issue_tracking_config?: CreateSignalsConfigRequestIssueTrackingConfigMap | undefined;
   /** Daily cap on new reports surfacing to the inbox, counted per calendar day in the project's timezone. Once reached, signal ingestion, scout runs, and report research pause until local midnight. Null means unlimited. */
   max_reports_per_day?: number | null | undefined;
+  /** The most all of this project's scouts may spend together in `scout_spend_limit_window`, in USD. Null means no overall limit. Each scout's own spend limit still applies, and a scout stops at whichever limit it reaches first. The limit is soft: it is checked before each run starts and never during a run, so the scouts can go over it by the cost of the runs already in progress. Set it together with `scout_spend_limit_window`, or set both to null. */
+  scout_spend_limit_usd?: number | null | undefined;
+  /** The rolling window `scout_spend_limit_usd` covers: `day` (the last 24 hours), `week` (the last 7 days), or `month` (the last 30 days). Set it together with `scout_spend_limit_usd`, or set both to null. * `day` - Day * `week` - Week * `month` - Month */
+  scout_spend_limit_window?: CalendarUnitEnum | (string & {}) | null | undefined;
   /** Whether self-driving pull requests open ready for review instead of draft, so the full CI matrix starts when the pull request is created. False by default. A reviewer's own github_open_pull_request_ready overrides this for reports that suggest them as reviewer. */
   default_open_pull_request_ready?: boolean | undefined;
   /** Whether self-driving comments back on a GitHub issue that raised a report, linking to the report so everybody watching the issue knows it is being researched. The comment is public on the issue thread and carries a link only, never report content. False by default. Needs a GitHub integration that can reach the issue's repository. */
@@ -1259,6 +1265,16 @@ export interface SignalTeamConfig {
   issue_tracking_config?: SignalTeamConfigIssueTrackingConfigMap | undefined;
   /** Daily cap on new reports surfacing to the inbox, counted per calendar day in the project's timezone. Once reached, signal ingestion, scout runs, and report research pause until local midnight. Null means unlimited. */
   max_reports_per_day?: number | null | undefined;
+  /** The most all of this project's scouts may spend together in `scout_spend_limit_window`, in USD. Null means no overall limit. Each scout's own spend limit still applies, and a scout stops at whichever limit it reaches first. The limit is soft: it is checked before each run starts and never during a run, so the scouts can go over it by the cost of the runs already in progress. Set it together with `scout_spend_limit_window`, or set both to null. */
+  scout_spend_limit_usd?: number | null | undefined;
+  /** The rolling window `scout_spend_limit_usd` covers: `day` (the last 24 hours), `week` (the last 7 days), or `month` (the last 30 days). Set it together with `scout_spend_limit_usd`, or set both to null. * `day` - Day * `week` - Week * `month` - Month */
+  scout_spend_limit_window?: CalendarUnitEnum | null | undefined;
+  /** What all of this project's scouts spent in the current overall spend limit window, in USD. Null when no overall limit is set, or when spend limits are not available on this project. */
+  scout_spend_in_window_usd: number | null;
+  /** Whether this project's scouts are at or over their overall spend limit. While they are, no scout run starts, whether scheduled, from Run now, or from a workflow. Scouts stay enabled and run again when earlier spend leaves the window, or when the limit is raised or removed. */
+  scout_spend_limit_reached: boolean;
+  /** The earliest time this project's scout spend in the window drops below the overall limit if the scouts spend nothing more, so runs can start again. An estimate, because a run in progress can still add cost. Null when the scouts are under the limit, there is none, or spend limits are not available on this project. */
+  scout_spend_limit_resumes_at: string | null;
   /** Whether self-driving pull requests open ready for review instead of draft, so the full CI matrix starts when the pull request is created. False by default. A reviewer's own github_open_pull_request_ready overrides this for reports that suggest them as reviewer. */
   default_open_pull_request_ready?: boolean | undefined;
   /** Whether self-driving comments back on a GitHub issue that raised a report, linking to the report so everybody watching the issue knows it is being researched. The comment is public on the issue thread and carries a link only, never report content. False by default. Needs a GitHub integration that can reach the issue's repository. */
@@ -2510,8 +2526,6 @@ export type SignalScoutConfigRepositoriesList = Array<string>;
 export type SignalScoutConfigWriteScopesList = Array<string>;
 /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
 export type SignalScoutConfigReportActionsList = Array<string>;
-/** * `day` - Day * `week` - Week * `month` - Month */
-export type CalendarUnitEnum = "day" | "week" | "month";
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
@@ -13051,6 +13065,8 @@ function __c3(j: number): any {
           issue_tracking_integration: S.optional(S.NullOr(S.Number)),
           issue_tracking_config: S.optional(__S(128, __c4, 0)),
           max_reports_per_day: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_usd: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_window: S.optional(S.NullOr(S.String)),
           default_open_pull_request_ready: S.optional(S.Boolean),
           github_issue_writeback_enabled: S.optional(S.Boolean),
           pull_request_label_enabled: S.optional(S.Boolean),
@@ -13094,6 +13110,11 @@ function __c4(j: number): any {
           issue_tracking_integration: S.optional(S.NullOr(S.Number)),
           issue_tracking_config: S.optional(__S(128, __c4, 0)),
           max_reports_per_day: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_usd: S.optional(S.NullOr(S.Number)),
+          scout_spend_limit_window: S.optional(S.NullOr(S.String)),
+          scout_spend_in_window_usd: S.NullOr(S.Number),
+          scout_spend_limit_reached: S.Boolean,
+          scout_spend_limit_resumes_at: S.NullOr(S.String),
           default_open_pull_request_ready: S.optional(S.Boolean),
           github_issue_writeback_enabled: S.optional(S.Boolean),
           pull_request_label_enabled: S.optional(S.Boolean),

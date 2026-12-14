@@ -9166,16 +9166,17 @@ export type RecordingsQueryPropertiesItem =
   | BehavioralPropertyFilter;
 export type RecordingsQueryPropertiesList = Array<RecordingsQueryPropertiesItem>;
 export type Integration = ErrorTrackingExternalReferenceIntegration;
-export type SessionRecordingExternalReferenceMetadataMap = { [key: string]: string | undefined };
-export interface SessionRecordingExternalReference {
+export type RecordingsQueryExternalReferenceMetadataMap = { [key: string]: string | undefined };
+export interface RecordingsQueryExternalReference {
   external_url?: string | undefined;
   id?: string | undefined;
   integration?: ErrorTrackingExternalReferenceIntegration | undefined;
   issue_id?: string | undefined;
-  metadata?: SessionRecordingExternalReferenceMetadataMap | null | undefined;
+  metadata?: RecordingsQueryExternalReferenceMetadataMap | null | undefined;
   title?: string | undefined;
 }
-export type SessionRecordingTypeExternalReferencesList = Array<SessionRecordingExternalReference>;
+export type RecordingsQueryRecordingExternalReferencesList =
+  Array<RecordingsQueryExternalReference>;
 export interface MatchedRecordingEvent {
   timestamp?: string | undefined;
   uuid?: string | undefined;
@@ -9185,7 +9186,7 @@ export interface MatchedRecording {
   events?: MatchedRecordingEventsList | undefined;
   session_id?: string | null | undefined;
 }
-export type SessionRecordingTypeMatchingEventsList = Array<MatchedRecording>;
+export type RecordingsQueryRecordingMatchingEventsList = Array<MatchedRecording>;
 export type PersonTypeDistinctIdsList = Array<string>;
 export type PersonTypePropertiesMap = { [key: string]: unknown | undefined };
 export interface PersonType {
@@ -9200,8 +9201,8 @@ export interface PersonType {
 }
 export type SnapshotSource = "web" | "mobile" | "unknown";
 /** user ids of other users who have viewed this recording */
-export type SessionRecordingTypeViewersList = Array<string>;
-export interface SessionRecordingType {
+export type RecordingsQueryRecordingViewersList = Array<string>;
+export interface RecordingsQueryRecording {
   active_seconds?: number | null | undefined;
   /** calculated on the backend so that we can sort by it, definition may change over time */
   activity_score?: number | null | undefined;
@@ -9218,14 +9219,14 @@ export interface SessionRecordingType {
   /** When the recording expires, in ISO format. */
   expiry_time?: string | null | undefined;
   /** External references to third party issues. */
-  external_references?: SessionRecordingTypeExternalReferencesList | null | undefined;
+  external_references?: RecordingsQueryRecordingExternalReferencesList | null | undefined;
   id?: string | undefined;
   inactive_seconds?: number | null | undefined;
   keypress_count?: number | null | undefined;
   /** False when the recording was included in list results via a direct link despite not matching the filters. */
   matches_filters?: boolean | null | undefined;
   /** List of matching events. * */
-  matching_events?: SessionRecordingTypeMatchingEventsList | null | undefined;
+  matching_events?: RecordingsQueryRecordingMatchingEventsList | null | undefined;
   /** count of all mouse activity in the recording, not just clicks */
   mouse_activity_count?: number | null | undefined;
   /** whether we have received data for this recording in the last 5 minutes (assumes the recording was loaded from ClickHouse) * */
@@ -9248,9 +9249,9 @@ export interface SessionRecordingType {
   /** Whether this recording has been viewed by you already. */
   viewed?: boolean | undefined;
   /** user ids of other users who have viewed this recording */
-  viewers?: SessionRecordingTypeViewersList | undefined;
+  viewers?: RecordingsQueryRecordingViewersList | undefined;
 }
-export type RecordingsQueryResponseResultsList = Array<SessionRecordingType>;
+export type RecordingsQueryResponseResultsList = Array<RecordingsQueryRecording>;
 export type RecordingsQueryResponseTimingsList = Array<QueryTiming>;
 export type RecordingsQueryResponseUsedDataWarehouseSourcesList = Array<DataWarehouseSourceUsage>;
 export type RecordingsQueryResponseWarehouseSuggestionsList = Array<WarehouseSuggestionNote>;
@@ -17918,7 +17919,7 @@ export interface QueryResponseAlternative68 {
   joins: QueryResponseAlternative68JoinsList;
   tables: QueryResponseAlternative68TablesMap;
 }
-export type QueryResponseAlternative69ResultsList = Array<SessionRecordingType>;
+export type QueryResponseAlternative69ResultsList = Array<RecordingsQueryRecording>;
 export type QueryResponseAlternative69TimingsList = Array<QueryTiming>;
 export type QueryResponseAlternative69UsedDataWarehouseSourcesList =
   Array<DataWarehouseSourceUsage>;
